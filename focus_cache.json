@@ -1,187 +1,187 @@
 {
-  "data_coleta": "27/11/2026 19:14",
+  "data_coleta": "01/12/2026 01:17",
   "fonte": "odata",
   "IPCA": {
     "2026": {
-      "mediana": 5.1505,
-      "media": 5.1452,
+      "mediana": 5.1715,
+      "media": 5.1605,
       "minimo": 4.7481,
       "maximo": 5.6427,
-      "data_ref": "2026-11-19"
+      "data_ref": "2026-11-27"
     },
     "2027": {
-      "mediana": 5.1214,
-      "media": 5.1068,
+      "mediana": 5.1885,
+      "media": 5.1928,
       "minimo": 3.5046,
       "maximo": 6.5002,
-      "data_ref": "2026-11-19"
+      "data_ref": "2026-11-27"
     },
     "2028": {
       "mediana": 4.0,
-      "media": 4.091,
+      "media": 4.1257,
       "minimo": 3.0,
       "maximo": 6.0,
-      "data_ref": "2026-11-19"
+      "data_ref": "2026-11-27"
     },
     "2029": {
       "mediana": 4.0,
-      "media": 3.9091,
+      "media": 3.9437,
       "minimo": 3.0,
-      "maximo": 6.0,
-      "data_ref": "2026-11-19"
+      "maximo": 6.34,
+      "data_ref": "2026-11-27"
     }
   },
   "Selic": {
     "2026": {
       "mediana": 13.75,
-      "media": 13.7138,
-      "minimo": 13.25,
+      "media": 13.7465,
+      "minimo": 13.5,
       "maximo": 13.75,
-      "data_ref": "2026-11-19"
+      "data_ref": "2026-11-27"
     },
     "2027": {
       "mediana": 13.0,
-      "media": 12.8837,
-      "minimo": 10.5,
+      "media": 12.979,
+      "minimo": 10.75,
       "maximo": 15.0,
-      "data_ref": "2026-11-19"
+      "data_ref": "2026-11-27"
     },
     "2028": {
-      "mediana": 11.0,
-      "media": 11.4425,
+      "mediana": 11.25,
+      "media": 11.4981,
       "minimo": 9.5,
       "maximo": 15.0,
-      "data_ref": "2026-11-19"
+      "data_ref": "2026-11-27"
     },
     "2029": {
-      "mediana": 10.5,
-      "media": 10.7607,
+      "mediana": 10.75,
+      "media": 10.737,
       "minimo": 8.0,
       "maximo": 13.75,
-      "data_ref": "2026-11-19"
+      "data_ref": "2026-11-27"
     }
   },
   "PIB": {
     "2026": {
-      "mediana": 1.7018,
-      "media": 1.7053,
+      "mediana": 1.6952,
+      "media": 1.6923,
       "minimo": 1.4273,
       "maximo": 2.2825,
-      "data_ref": "2026-11-19"
+      "data_ref": "2026-11-27"
     },
     "2027": {
-      "mediana": 0.9995,
-      "media": 0.9513,
+      "mediana": 0.8988,
+      "media": 0.902,
       "minimo": -0.3315,
       "maximo": 2.3755,
-      "data_ref": "2026-11-19"
+      "data_ref": "2026-11-27"
     },
     "2028": {
-      "mediana": 1.7071,
-      "media": 1.6628,
+      "mediana": 1.7,
+      "media": 1.6334,
       "minimo": 0.5,
       "maximo": 2.803,
-      "data_ref": "2026-11-19"
+      "data_ref": "2026-11-27"
     },
     "2029": {
       "mediana": 2.0,
-      "media": 1.9073,
+      "media": 1.9037,
       "minimo": 1.0,
       "maximo": 2.8,
-      "data_ref": "2026-11-19"
+      "data_ref": "2026-11-27"
     }
   },
   "Cambio": {
     "2026": {
-      "mediana": 5.55,
-      "media": 5.5523,
-      "minimo": 4.9,
+      "mediana": 5.6,
+      "media": 5.6056,
+      "minimo": 5.0755,
       "maximo": 6.0,
-      "data_ref": "2026-11-19"
+      "data_ref": "2026-11-27"
     },
     "2027": {
       "mediana": 5.5,
-      "media": 5.5115,
+      "media": 5.5514,
       "minimo": 4.8,
       "maximo": 6.3,
-      "data_ref": "2026-11-19"
+      "data_ref": "2026-11-27"
     },
     "2028": {
-      "mediana": 5.5,
-      "media": 5.5384,
+      "mediana": 5.512,
+      "media": 5.5575,
       "minimo": 4.7,
-      "maximo": 6.52,
-      "data_ref": "2026-11-19"
+      "maximo": 6.65,
+      "data_ref": "2026-11-27"
     },
     "2029": {
-      "mediana": 5.5469,
-      "media": 5.566,
+      "mediana": 5.55,
+      "media": 5.59,
       "minimo": 4.5,
-      "maximo": 7.0,
-      "data_ref": "2026-11-19"
+      "maximo": 7.1,
+      "data_ref": "2026-11-27"
     }
   },
   "IGPM": {
     "2026": {
-      "mediana": 6.3339,
-      "media": 6.3766,
-      "minimo": 5.4334,
-      "maximo": 8.133,
-      "data_ref": "2026-11-19"
+      "mediana": 6.796,
+      "media": 6.8165,
+      "minimo": 5.7439,
+      "maximo": 7.7525,
+      "data_ref": "2026-11-27"
     },
     "2027": {
-      "mediana": 4.52,
-      "media": 4.6713,
+      "mediana": 4.6906,
+      "media": 4.7264,
       "minimo": 1.4856,
-      "maximo": 6.9263,
-      "data_ref": "2026-11-19"
+      "maximo": 6.7145,
+      "data_ref": "2026-11-27"
     },
     "2028": {
       "mediana": 4.0,
-      "media": 4.0592,
+      "media": 4.1286,
       "minimo": 1.5,
       "maximo": 6.97,
-      "data_ref": "2026-11-19"
+      "data_ref": "2026-11-27"
     },
     "2029": {
       "mediana": 3.94,
-      "media": 3.9197,
+      "media": 3.9668,
       "minimo": 2.02,
-      "maximo": 5.3153,
-      "data_ref": "2026-11-19"
+      "maximo": 6.54,
+      "data_ref": "2026-11-27"
     }
   },
   "IPCA_Modal": {
     "2026": {
-      "mediana": 5.1505,
-      "media": 5.1452,
+      "mediana": 5.1715,
+      "media": 5.1605,
       "minimo": 4.7481,
       "maximo": 5.6427,
-      "data_ref": "2026-11-19"
+      "data_ref": "2026-11-27"
     },
     "2027": {
-      "mediana": 5.1214,
-      "media": 5.1068,
+      "mediana": 5.1885,
+      "media": 5.1928,
       "minimo": 3.5046,
       "maximo": 6.5002,
-      "data_ref": "2026-11-19"
+      "data_ref": "2026-11-27"
     },
     "2028": {
       "mediana": 4.0,
-      "media": 4.091,
+      "media": 4.1257,
       "minimo": 3.0,
       "maximo": 6.0,
-      "data_ref": "2026-11-19"
+      "data_ref": "2026-11-27"
     },
     "2029": {
       "mediana": 4.0,
-      "media": 3.9091,
+      "media": 3.9437,
       "minimo": 3.0,
-      "maximo": 6.0,
-      "data_ref": "2026-11-19"
+      "maximo": 6.34,
+      "data_ref": "2026-11-27"
     }
   },
-  "data_pdf": "20261113",
-  "data_pdf_br": "13/11/2026",
-  "pdf_url": "https://www.bcb.gov.br/content/focus/focus/R20261113.pdf"
+  "data_pdf": "20261127",
+  "data_pdf_br": "27/11/2026",
+  "pdf_url": "https://www.bcb.gov.br/content/focus/focus/R20261127.pdf"
 }
