@@ -41462,3 +41462,204 @@ Stacktrace:
 [13:18:30] =================================================================
 [13:18:30] [FIM] 184 fundos consolidados. Pipeline v18.9/v678 completo.
 [13:18:30] =================================================================
+[18:29:13] =================================================================
+[18:29:13] ⚡ ROBÔ SIPII v18.9 / v678 — modo fundos/full
+[18:29:13] =================================================================
+[18:29:14]   [CAIXA] renda-fixa → HTTP 403
+[18:29:14]   [CAIXA] referenciados → HTTP 403
+[18:29:14]   [CAIXA] fundo-simples → HTTP 403
+[18:29:14]   [CAIXA] curto-prazo → HTTP 403
+[18:29:14]   [CAIXA] multimercado → HTTP 403
+[18:29:14]   [CAIXA] cambiais → HTTP 403
+[18:29:14]   [CAIXA] fundos-de-acoes → HTTP 403
+[18:29:14]   [CAIXA] fundos-de-indices → HTTP 403
+[18:29:14]   [CAIXA] renda-fixa → HTTP 403
+[18:29:14]   [CAIXA] empresa → HTTP 403
+[18:29:14]   [CAIXA] fmp-fgts → HTTP 403
+[18:29:14]   [CAIXA] rpps → HTTP 403
+[18:29:14] [CAIXA] Total URLs dinâmicas: 0
+[18:29:14] [Fundos.json] Baixando catálogo integral da CAIXA Asset...
+[18:29:14] [Fundos.json] HTTP 403 — tentando arquivo local...
+[18:29:14] [Fundos.json] FALLBACK local OK — 210 registros.
+[18:29:14] [Fundos.json DEBUG] Campos do 1º registro (84 campos):
+[18:29:14]   'ItemInternalId'                    = '3e8ffc5f-cd9d-49d9-8f6f-a79b1601d17c'
+[18:29:14]   'co_siico'                          = '5395'
+[18:29:14]   'nu_cnpj'                           = '08070838000163'
+[18:29:14]   'no_fundo'                          = 'CAIXA FIF ACOES SUSTENTABILIDADE EMPRESARIAL ISE-IS RESP LTD'
+[18:29:14]   'ic_flag_exibir_portfolio'          = '1'
+[18:29:14]   'dt_inicial'                        = '2007-11-05T00:00:00Z'
+[18:29:14]   'id_perfil_risco'                   = '3'
+[18:29:14]   'no_perfil_risco'                   = 'Arrojado'
+[18:29:14]   'id_classificacao_cvm'              = '1'
+[18:29:14]   'no_classificacao_cvm'              = 'Ações'
+[18:29:14]   'de_horario_resgate'                = '17h00'
+[18:29:14]   'vr_aplicacao_inicial'              = '0.01'
+[18:29:14]   'co_oferta_siart'                   = 'PF, PJ, GOV'
+[18:29:14]   'ic_aberto_captacao'                = 'True'
+[18:29:14]   'id_estrategia'                     = '32'
+[18:29:14]   'no_estrategia'                     = 'RV - Ações                                                  '
+[18:29:14]   'pc_taxa_adm_cliente'               = '0.8'
+[18:29:14]   'de_link_detalhes'                  = '/Sistemas/#/PortfolioQS/5395'
+[18:29:14]   'dt_cota_atual'                     = '2026-11-17T00:00:00Z'
+[18:29:14]   'vr_cota_atual'                     = '1.65071'
+[18:29:14]   'dt_cota_dia_anterior'              = '2026-11-16T00:00:00Z'
+[18:29:14]   'vr_cota_dia_anterior'              = '1.637173'
+[18:29:14]   'pc_rentabilidade_dia_anterior'     = '0.8268521408549983'
+[18:29:14]   'dt_cota_mes_anterior'              = '2026-10-30T00:00:00Z'
+[18:29:14]   'vr_cota_mes_anterior'              = '1.527307'
+[18:29:14]   'pc_rentabilidade_mes_anterior'     = '8.079777019289507'
+[18:29:14]   'dt_cota_ano_anterior'              = '2025-12-31T00:00:00Z'
+[18:29:14]   'vr_cota_ano_anterior'              = '1.704569'
+[18:29:14]   'pc_rentabilidade_ano_anterior'     = '-3.159684354226787'
+[18:29:14]   'dt_cota_12m_anterior'              = '2025-11-18T00:00:00Z'
+[18:29:14]   'vr_cota_12m_anterior'              = '1.707392'
+[18:29:14]   'pc_rentabilidade_12m_anterior'     = '-3.3198000224904414'
+[18:29:14]   'in_cdi_atual'                      = '20.12893384'
+[18:29:14]   'in_cdi_ano'                        = '17.92159302'
+[18:29:14]   'pc_cdi_ano'                        = '12.316655240768'
+[18:29:14]   'pc_rentabilidade_cdi_ano'          = '-27.92'
+[18:29:14]   'in_cdi_12m'                        = '17.63741883'
+[18:29:14]   'pc_cdi_12m'                        = '14.126301777594'
+[18:29:14]   'pc_rentabilidade_cdi_12m'          = '-23.5'
+[18:29:14]   'co_siico00'                        = '5395'
+[18:29:14]   'de_pesquisa_index'                 = 'CAIXA FIF ACOES SUSTENTABILIDADE EMPRESARIAL ISE-IS RESP LTD'
+[18:29:14]   'de_link_aplicacao'                 = 'http://plataforma.caixa'
+[18:29:14]   'vr_pl'                             = '1395596.5'
+[18:29:14]   'no_benchmark'                      = 'ISE'
+[18:29:14]   'ic_asg'                            = 'True'
+[18:29:14]   'de_tipo_api'                       = 'SIM'
+[18:29:14]   'vr_resgate_minimo'                 = '0.01'
+[18:29:14]   'vr_aplicacao_adicional_minima'     = '0.01'
+[18:29:14]   'vr_saldo_minimo'                   = '0.01'
+[18:29:14]   'de_conversao_aplicacao'            = 'D+1 (du)'
+[18:29:14]   'de_conversao_resgate'              = 'D+1 (du)'
+[18:29:14]   'de_pagamento_resgate'              = 'D+03 (du)'
+[18:29:14]   'ic_adiantamento_resgate'           = 'True'
+[18:29:14]   'de_adiant_manual_automatico'       = 'AUTOMATICO'
+[18:29:14]   'pc_adiant_resgate'                 = '100.0'
+[18:29:14]   'pc_taxa_adm_maxima'                = '0.8'
+[18:29:14]   'co_mn'                             = 'FI657'
+[18:29:14]   'no_classificacao_tributaria'       = 'AÇÕES'
+[18:29:14]   'no_razao_social'                   = 'CAIXA SUSTENTABILIDADE EMPRESARIAL ISE - IS FUNDO DE INVESTI'
+[18:29:14]   'no_classificacao_investidor'       = 'GERAL'
+[18:29:14]   'de_observacao_qs'                  = '\t\t\t\t\t\nNome alterado de CAIXA FI ACOES INDEXA - ISE para CAIX'
+[18:29:14]   'de_tipo_estorno_aplicacao'         = 'NÃO'
+[18:29:14]   'co_oferta_ibc'                     = 'FX, GOV, GR, INST, PJ Atacado, PJ Varejo, RPPS'
+[18:29:14]   'de_due_diligence'                  = 'https://www.caixa.gov.br/Downloads/aplicacao-financeira-qdd/'
+[18:29:14]   'de_horario_limite'                 = '17:00'
+[18:29:14]   'de_destino'                        = 'PF, PJ PRIV, PJ PUB'
+[18:29:14]   'de_link_regulamento'               = 'https://www.caixa.gov.br/downloads/aplicacao-financeira-regu'
+[18:29:14]   'de_link_lamina'                    = 'INDISPONIVEL'
+[18:29:14]   'de_link_termo_adesao'              = 'https://www.caixa.gov.br/Downloads/aplicacao-financeira-term'
+[18:29:14]   'de_link_boletim_comercial'         = 'INDISPONIVEL'
+[18:29:14]   'de_link_fato_relevante'            = 'https://www.caixa.gov.br/Downloads/aplicacao-financeira-comu'
+[18:29:14]   'de_link_raio_x'                    = 'INDISPONIVEL'
+[18:29:14]   'de_link_info_compl'                = 'https://www.caixa.gov.br/Downloads/aplicacao-financeira-inf-'
+[18:29:14]   'de_link_pagina_fundo'              = 'https://www.caixa.gov.br/fundos-investimento/fundos-de-acoes'
+[18:29:14]   'de_link_sumario'                   = 'INDISPONIVEL'
+[18:29:14]   'lista_publico_alvo'                = '["GOV", "Institucional", "Pessoa Física", "PJ Atacado", "PJ '
+[18:29:14]   'lista_segmento'                    = '["GOV", "Institucional", "Pessoa Física", "PJ Atacado", "PJ '
+[18:29:14] [Fundos.json] 209 produtos indexados.
+[18:29:14] [Fundos.json] fundos_caixa.json salvo — 209 CNPJs indexados.
+[18:29:14] Raspando segmento: PESSOA FÍSICA...
+[18:29:27] [PF] Abrindo SIPII...
+[18:31:27] [PF] Erro geral: HTTPConnectionPool(host='localhost', port=47151): Read timed out. (read timeout=120)
+[18:34:29] Raspando segmento: PESSOA JURÍDICA...
+[18:34:29] [PJ] Abrindo SIPII...
+[18:36:29] [PJ] Erro geral: HTTPConnectionPool(host='localhost', port=50777): Read timed out. (read timeout=120)
+[18:39:31] Raspando segmento: GOVERNO...
+[18:39:32] [GOV] Abrindo SIPII...
+[18:41:32] [GOV] Erro geral: HTTPConnectionPool(host='localhost', port=53421): Read timed out. (read timeout=120)
+[18:44:34] Raspando segmento: RPPS...
+[18:44:34] [RPPS] Abrindo SIPII...
+[18:46:34] [RPPS] Erro geral: HTTPConnectionPool(host='localhost', port=41803): Read timed out. (read timeout=120)
+[18:49:36] Raspando segmento: TODOS...
+[18:49:37] [TODOS] Abrindo SIPII...
+[18:51:37] [TODOS] Erro geral: HTTPConnectionPool(host='localhost', port=60335): Read timed out. (read timeout=120)
+[18:54:39] [AVISO] SIPII sem dados. Ativando fallback...
+[18:54:39] [FALLBACK SIPII] 184 fundos de 'dados_atuais.csv'.
+[18:54:39] [FALLBACK] Continuando com 184 fundos.
+[18:54:39] [VALIDAÇÃO] Publicação segura: 184 fundos; 170 com rentabilidade válida.
+[18:54:39]   [Meta] Fallback nome→codfundo 5980 para 'CAIXA FIF E-SIMPLES RENDA FIXA LP RESP LTDA' (fallback_estatico:e simples renda fixa)
+[18:54:39]   [Meta] Fallback nome→codfundo 5972 para 'CAIXA FIC FIF EXCLUSIVO FUNC RF CREDITO PRIVADO LP RESP' (fallback_estatico:exclusivo func)
+[18:54:39]   [Meta] Fallback nome→codfundo 5570 para 'CAIXA FIC FIF GERAÇÃO JOVEM CRED PRIV RF LP RESP LTDA' (fallback_estatico:geracao jovem)
+[18:54:39]   [Meta] Fallback nome→codfundo 89 para 'CAIXA FIC FIFINVESTIDOR RF LP RESP LTDA' (fallback_estatico:fifinvestidor)
+[18:54:39]   [Meta] Fallback nome→codfundo 6533 para 'CAIXA FIC FIF PLUS QUALI RF CREDI PRIV LP RESP LTDA' (fallback_estatico:plus quali)
+[18:54:39]   [Meta] Fallback nome→codfundo 82 para 'CAIXA FIF MULTIMERCADO RV 30 LP RESP LTDA' (fallback_estatico:multimercado rv 30)
+[18:54:39]   [Meta] Fallback nome→codfundo 7991 para 'CAIXA CARTEIRA QUANT QUALI FIC FIF MM LP RESP LTDA' (fallback_estatico:carteira quant quali)
+[18:54:39]   [Meta] Fallback nome→codfundo 7980 para 'CAIXA HASHDEX NASDAQ CRYPTO INDEX FIC FIF MM RESP LTDA' (fallback_estatico:hashdex nasdaq crypto)
+[18:54:39]   [Meta] Fallback nome→codfundo 5842 para 'CAIXA ETF IBOVESPA FUNDO DE ÍNDICE RESP LTDA' (fallback_estatico:etf ibovespa)
+[18:54:39]   [Meta] Fallback nome→codfundo 5413 para 'CAIXA FIC FIF TRANSFERÊNCIA VOLUNTÁRIA RF CP RESP LTDA' (fallback_estatico:transferencia voluntaria)
+[18:54:39]   [Meta] Fallback nome→codfundo 5825 para 'CAIXA FIF BRASIL IDKA IPCA 2A TIT PUB RF LP RESP LTDA' (fallback_estatico:brasil idka ipca 2a)
+[18:54:39]   [Meta] Fallback nome→codfundo 5842 para 'CAIXA FIF AÇÕES BRASIL ETF IBOVESPA RESP LTDA' (fallback_estatico:etf ibovespa)
+[18:54:39] [Fundos.json] Vinculados: 178/184 | URLs válidas: 157/184 | codfundo: 184/184
+[18:54:39] [Auditoria] auditoria_fundos.json salvo — 178/184 vinculados.
+[18:54:39] Excel salvo: /home/runner/work/catalogo-fundos-caixa/catalogo-fundos-caixa/dados_atuais.xlsx
+[18:54:40] Excel salvo: /home/runner/work/catalogo-fundos-caixa/catalogo-fundos-caixa/sipii_caixa_20261204.xlsx
+[18:54:40] [KPIs] JSON exportado: kpis_dashboard.json
+[18:54:40] [MODO indicadores] Atualizando mercado_atual.json...
+[18:54:40] [MERCADO] Coletando indicadores macro (v17 — índices mercado ampliados)...
+[18:54:41] [SELIC] SGS 432 por período OK — 731 registros | último=13.75% em 2026-12-04
+[18:54:41] [Poupança] Buscando série 196 (nova) para acum. ano...
+[18:54:41]   [Poupança] nova: mensal=0.6714% | acum. ano=8.242% (12 meses)
+[18:54:41]   [Poupança] antiga = nova (Selic 13.75% > 8,5% → TR+0,50% para ambas)
+[18:54:41] [CDI] Calculando CDI mensal/ano/12M/24M/36M...
+[18:54:42]   [CDI] Série 4391 BCB carregada: 44 competências
+[18:54:42]   [CDI] Série diária SGS 12: 0.1524% no mês até 03/12/2026 (3 observações)
+[18:54:42]   [CDI] mês fechado=0.97% (nov/2026) | parcial=0.1524% (dez/2026 até 03/12/2026; origem=bcb_sgs_12_diario) | ano fechado=12.7653% | ano c/ parcial=12.9372% | 12M=14.141% | 24M=30.1267% | 36M=44.2379%
+[18:54:42] [IPCA] Base local: 562 meses.
+[18:54:43] [IPCA] Base salva: 562 meses.
+[18:54:43]   [IPCA] 12M=4.6284% | 24M=9.5258% | 36M=14.7372%
+[18:54:43]   [META INFLAÇÃO] gráfico sincronizado: out/2026 = 4.6284% em 12 meses.
+[18:54:43] [PTAX] Buscando histórico 37M via CotacaoDolarPeriodo mês a mês...
+[18:55:15]   [PTAX] CotacaoDolarPeriodo OK — 37 meses
+[18:55:15]   [PTAX] Cache salvo: ptax_historico_cache.json (37 meses)
+[18:55:15] [PTAX] Dólar PTAX: último=5.6934 (2026-12-04) | mês fechado=2.38% | mês atual=2.58% | ano=3.47% | 12M=3.47% | 24M=-8.06% | 36M=17.6%
+[18:55:15] [Índices] Calculando Ibovespa (^BVSP)...
+[18:55:15] [Yahoo Histórico] Buscando ^BVSP...
+[18:55:15] [Yahoo Histórico] ^BVSP OK — 855 registros
+[18:55:15] [Índices] Ibovespa: mês fechado=6.21% | mês atual=-4.52% | ano=5.68% | 12M=3.54% | 24M=35.05% | 36M=34.29%
+[18:55:15] [Índices] Calculando IFIX (^IFIX)...
+[18:55:15] [Yahoo Histórico] Buscando ^IFIX...
+[18:55:15] [Yahoo Histórico] ^IFIX HTTP 404
+[18:55:15]   [IFIX] Indisponível no Yahoo — campo virá vazio no JSON
+[18:55:15] [Índices] Calculando S&P 500 (^GSPC)...
+[18:55:15] [Yahoo Histórico] Buscando ^GSPC...
+[18:55:15] [Yahoo Histórico] ^GSPC OK — 860 registros
+[18:55:15] [Índices] S&P 500: mês fechado=-3.1% | mês atual=-0.65% | ano=6.6% | 12M=6.42% | 24M=19.89% | 36M=59.68%
+[18:55:15] [Índices] Calculando Dow Jones (^DJI)...
+[18:55:15] [Yahoo Histórico] Buscando ^DJI...
+[18:55:15] [Yahoo Histórico] ^DJI OK — 860 registros
+[18:55:15] [Índices] Dow Jones: mês fechado=-1.83% | mês atual=-0.12% | ano=5.61% | 12M=6.08% | 24M=12.77% | 36M=40.21%
+[18:55:15] [Índices] Calculando Nasdaq (^IXIC)...
+[18:55:15] [Yahoo Histórico] Buscando ^IXIC...
+[18:55:15] [Yahoo Histórico] ^IXIC OK — 860 registros
+[18:55:15] [Índices] Nasdaq: mês fechado=-3.77% | mês atual=-1.19% | ano=4.07% | 12M=2.9% | 24M=22.56% | 36M=70.5%
+[18:55:15] [Índices] Calculando Ouro futuro COMEX (USD/onça-troy) (GC=F)...
+[18:55:15] [Yahoo Histórico] Buscando GC=F...
+[18:55:16] [Yahoo Histórico] GC=F OK — 863 registros
+[18:55:16] [Índices] Ouro futuro COMEX (USD/onça-troy): mês fechado=-5.98% | mês atual=4.08% | ano=-12.11% | 12M=-10.08% | 24M=42.57% | 36M=86.83%
+[18:55:16] [OURO] GC=F + PTAX: 698.42 R$/g (2026-12) | mês=6.77% | ano=-9.06% | 12M=-9.06% | 36M=116.58%
+[18:55:16] [Indicadores mensais] Série consolidada: 37 competências
+[18:55:16] [Focus] Coletando expectativas do Banco Central...
+[18:55:16] [Focus PDF] Procurando PDF oficial mais recente disponível...
+[18:55:16] [Focus PDF] R20261204.pdf indisponível — HTTP 401 | 16 bytes
+[18:55:16] [Focus PDF] PDF disponível encontrado: R20261127.pdf (27/11/2026)
+[18:55:16]   [Focus] -> IPCA
+[18:55:18]   [Focus] -> Selic
+[18:55:19]   [Focus] -> PIB Total
+[18:55:21]   [Focus] -> Câmbio
+[18:55:23]   [Focus] -> IGP-M
+[18:55:24] [SUCESSO] mercado_atual.json exportado
+[18:55:24]   Selic: valor=13.75% | vigente_desde=17/09/2026 | data_ref=2026-09-17 | fonte=BCB SGS 432 | fallback=False
+[18:55:24]   CDI: mensal=0.97% | 12M=14.141% | 24M=30.1267% | 36M=44.2379%
+[18:55:24]   IPCA: 12M=4.6284% | 24M=9.5258% | 36M=14.7372%
+[18:55:24]   PTAX: 37 fechamentos mensais pré-salvos
+[18:55:24]   Ouro GC=F: USD/oz=3815.5 | BRL/g=698.4161 | data_ouro=2026-12-04 | data_ptax=2026-12-04 | cache=False
+[18:55:24]   Poupança nova:  mensal=0.6714% | acum. ano=8.242%
+[18:55:24]   Poupança antiga: mensal=0.6714% | acum. ano=8.242%
+[18:55:24] [LIMPEZA] Removido: sipii_caixa_20261126.csv
+[18:55:24] [LIMPEZA] Removido: sipii_caixa_20261126.xlsx
+[18:55:24] =================================================================
+[18:55:24] [FIM] 184 fundos consolidados. Pipeline v18.9/v678 completo.
+[18:55:24] =================================================================
