@@ -1,0 +1,68 @@
+/* V902 — filtro e indicação de aplicação inicial, apenas no catálogo */
+#applicationFilterV902{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 0;border-top:1px solid rgba(140,157,186,.18);color:inherit}
+#applicationFilterV902>label{flex:0 0 168px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#abc4ec}
+.application-controls-v902{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.application-input-v902{display:flex;align-items:center;gap:8px;border:1px solid #303a51;border-radius:9px;padding:0 10px;background:#101625;color:#e2e9fb}
+#applicationLimitV902{width:145px;max-width:100%;min-height:38px;background:transparent;border:0;color:inherit;font:inherit;outline-offset:2px}
+#applicationLimitV902[aria-invalid=true]{outline:2px solid #e99a91}
+#applicationClearV902,#applicationOrderV902{min-height:38px;border:1px solid #303a51;background:#101625;color:#e2e9fb;border-radius:8px;padding:6px 10px;font:inherit}
+#applicationHelpV902,#applicationStatusV902{font-size:12px;color:#a8b6ce}
+#applicationHelpV902{flex-basis:100%}
+#applicationStatusV902:empty{display:none}
+#sec-fundos .application-min-v902{display:inline-block;font-size:11px;font-weight:650;color:inherit;white-space:normal;padding:2px 6px;border:1px solid rgba(140,157,186,.3);border-radius:5px;margin:3px 4px 0 0}
+@media(max-width:820px){#applicationFilterV902{padding:12px 8px}#applicationFilterV902>label{flex-basis:100%}.application-controls-v902{width:100%}#applicationOrderV902{max-width:100%}}
+
+/* V901 — filtro experimental de estratégia; isolado da V900 */
+#strategyFilterV901{display:flex;align-items:center;gap:14px;min-height:59px;padding:12px 0;border-top:1px solid rgba(140,157,186,.18);flex-wrap:wrap}
+#strategyFilterV901 .strategy-label{width:168px;flex:none;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#abc4ec}
+#strategyFilterV901 .strategy-picker{position:relative;width:min(360px,calc(100vw - 75px));max-width:100%}
+#strategyToggleV901{width:100%;min-height:40px;background:#101625;color:#e2e9fb;border:1px solid #303a51;border-radius:10px;padding:0 13px;text-align:left;display:flex;align-items:center;justify-content:space-between;font:inherit;cursor:pointer}
+#strategyToggleV901:focus-visible,#strategySearchV901:focus-visible{outline:2px solid #c69d5c;outline-offset:2px}
+#strategyMenuV901{position:absolute;top:calc(100% + 5px);left:0;z-index:999;width:min(400px,90vw);max-height:355px;overflow:auto;background:#151c2b;border:1px solid #38465b;border-radius:10px;padding:12px;box-shadow:0 18px 40px #0009}
+#strategyMenuV901[hidden]{display:none!important}
+#strategySearchV901{width:100%;height:37px;border:1px solid #3b4860;border-radius:8px;color:#fff;background:#0d1320;padding:9px;box-sizing:border-box}
+#strategyOptionsV901{max-height:240px;overflow:auto;margin-top:8px}
+#strategyOptionsV901 label{display:flex;align-items:center;gap:9px;padding:7px;border-radius:6px;color:#e3e9f5;font-size:13px;cursor:pointer}
+#strategyOptionsV901 label:hover{background:#263249}
+#strategyOptionsV901 input{accent-color:#c89b50}
+#strategyFilterV901 .strategy-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#strategyClearV901{background:transparent;border:1px solid #33425a;border-radius:8px;color:#c7d7ed;padding:7px 11px;cursor:pointer}
+#strategyCountV901{font-size:12px;color:#a8b6ce}
+#tableBody tr.strategy-hidden-v901,.mobile-fund-cards > .strategy-hidden-v901{display:none!important}
+@media(max-width:768px){#strategyFilterV901{padding:12px 8px}#strategyFilterV901 .strategy-label{width:100%}#strategyFilterV901 .strategy-picker{width:100%}#strategyMenuV901{width:100%;box-sizing:border-box}}
+
+/* V903: remove alturas fixas legadas e mantém a sequência natural dos controles. */
+@media(min-width:821px){
+html.v903-layout body #sec-fundos #fundFilterShell.fund-filter-shell-v217{
+ display:flex!important;flex-direction:column!important;position:relative!important;
+ height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;
+ gap:0!important;padding:12px 14px!important;margin-bottom:16px!important;box-sizing:border-box!important;
+}
+html.v903-layout body #sec-fundos #fundFilterShell > .fund-primary-toolbar-v217{order:1!important;flex:0 0 auto!important}
+html.v903-layout body #sec-fundos #fundFilterShell > .desktop-audience-filter-v488{order:2!important}
+html.v903-layout body #sec-fundos #fundFilterShell > .catalog-shortcuts-category-grid-v69{order:3!important}
+html.v903-layout body #sec-fundos #fundFilterShell > .fund-secondary-controls-v217{order:4!important}
+html.v903-layout body #sec-fundos #fundFilterShell > #strategyFilterV901{order:5!important}
+html.v903-layout body #sec-fundos #fundFilterShell > #applicationFilterV902{order:6!important}
+html.v903-layout body #sec-fundos #fundFilterShell > #activeFilterStrip{order:7!important}
+html.v903-layout body #sec-fundos #fundFilterShell > :is(.desktop-audience-filter-v488,.catalog-shortcuts-category-grid-v69,.fund-secondary-controls-v217,#strategyFilterV901,#applicationFilterV902){
+ position:relative!important;inset:auto!important;transform:none!important;flex:0 0 auto!important;height:auto!important;min-height:40px!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:8px 0!important;box-sizing:border-box!important;
+}
+html.v903-layout body #sec-fundos #fundFilterShell .category-grid-v69{margin-left:0!important;min-height:28px!important;max-height:none!important;height:auto!important}
+html.v903-layout body #sec-fundos .table-wrap{position:relative!important;clear:both!important;margin-top:0!important}
+html.v903-layout body #sec-fundos #mainTable :is(th,td).application-column-v903{display:table-cell!important;min-width:112px;width:128px;text-align:right!important;white-space:nowrap!important;padding:8px 10px!important;font:inherit;font-size:12px!important;font-variant-numeric:tabular-nums}
+#mainTable th.application-column-v903 button{background:none;border:0;color:inherit;font:inherit;font-size:10px;text-transform:uppercase;letter-spacing:.5px;cursor:pointer;padding:0;white-space:normal}
+}
+html.v903-layout #strategyFilterV901 .strategy-label,html.v903-layout #applicationFilterV902>label{font:700 10px/1.4 Inter,system-ui,sans-serif!important;letter-spacing:1.2px!important;flex:0 0 140px;width:140px}
+html.v903-layout #strategyFilterV901 .strategy-picker{width:min(300px,100%)}
+html.v903-layout #strategyToggleV901,html.v903-layout #applicationLimitV902,html.v903-layout #applicationOrderV902,html.v903-layout #clearAllV903{font:500 12px/1.3 Inter,system-ui,sans-serif!important;min-height:32px!important;height:32px!important}
+html.v903-layout #strategyToggleV901{padding:0 10px}
+html.v903-layout #applicationFilterV902 .application-controls-v902>label{font:500 11px Inter,system-ui,sans-serif;color:#a8b6ce}
+html.v903-layout #applicationFilterV902 .application-input-v902{font:500 12px Inter,system-ui,sans-serif}
+html.v903-layout #applicationLimitV902{width:132px}
+html.v903-layout #applicationHelpV902{display:none}
+html.v903-layout #strategyClearV901,html.v903-layout #applicationClearV902{display:none!important}
+html.v903-layout #clearAllV903{border:1px solid #303a51;background:transparent;color:#c7d7ed;border-radius:7px;padding:0 10px;cursor:pointer}
+html.v903-layout #strategyCountV901,html.v903-layout #applicationStatusV902{font:400 11px Inter,system-ui,sans-serif}
+html.v903-layout #sec-fundos .application-min-v902{border:0!important;padding:0!important;font:500 12px/1.4 Inter,system-ui,sans-serif!important;color:#a8b6ce}
+@media(max-width:820px){html.v903-layout #strategyFilterV901 .strategy-label,html.v903-layout #applicationFilterV902>label{flex-basis:100%;width:100%}html.v903-layout #strategyFilterV901 .strategy-picker{width:100%}}
