@@ -1,0 +1,61 @@
+{
+  "versao": 1,
+  "metodologia": "Evidências documentais CAIXA; não comprovam vigência atual nem autorizam alterações. Identidade da classe e metadados comerciais devem ser validados separadamente.",
+  "homologado": false,
+  "aplicar": false,
+  "publicar": false,
+  "registros": [
+    {
+      "fundo": "CAIXA FIF BRASIL IMA-B 5 TP RF LP - RESP LTDA",
+      "cnpj_original": "10740658000193",
+      "cnpj_documento": "11060913000110",
+      "benchmark_original": "IMA-B TOTAL",
+      "benchmark_documentado": "IMA-B 5",
+      "codigo_documento": "5187",
+      "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5187.pdf",
+      "fonte": "Lâmina de setembro de 2024, seção 2",
+      "homologado": false,
+      "aplicar": false,
+      "publicar": false
+    },
+    {
+      "fundo": "CAIXA FIF BRASIL IMA-B 5+ TP RF LP - RESP LTDA",
+      "cnpj_original": "10740658000193",
+      "cnpj_documento": "10577503000188",
+      "benchmark_original": "IMA-B TOTAL",
+      "benchmark_documentado": "IMA-B 5+",
+      "codigo_documento": "5568",
+      "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-regulamentos/RG_5568.pdf",
+      "fonte": "Regulamento, artigo 4, página 6",
+      "homologado": false,
+      "aplicar": false,
+      "publicar": false
+    },
+    {
+      "fundo": "CAIXA FIF BRASIL IRF-M TP RF LP - RESP LTDA",
+      "cnpj_original": "10740670000106",
+      "cnpj_documento": "14508605000100",
+      "benchmark_original": "IRF-M 1",
+      "benchmark_documentado": "IRF-M",
+      "codigo_documento": "5824",
+      "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-regulamentos/RG_5824.pdf",
+      "fonte": "Regulamento, artigo 4, página 6",
+      "homologado": false,
+      "aplicar": false,
+      "publicar": false
+    },
+    {
+      "fundo": "CAIXA FI BRASIL IRF-M 1+ TP RF LP",
+      "cnpj_original": "10740670000106",
+      "cnpj_documento": "10577519000190",
+      "benchmark_original": "IRF-M 1",
+      "benchmark_documentado": "IRF-M 1+",
+      "codigo_documento": "5569",
+      "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-demonstracoes-financeiras/DF_5569.pdf",
+      "fonte": "Demonstrações financeiras de 2024, nota sobre benchmark",
+      "homologado": false,
+      "aplicar": false,
+      "publicar": false
+    }
+  ]
+}

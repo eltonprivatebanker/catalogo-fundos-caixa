@@ -1,0 +1,47 @@
+name: Laboratorio auditorias consolidadas
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - Testes-da-versão-01
+    paths:
+      - 'laboratorio-integracao/diagnosticos/executar_complementar.py'
+      - 'laboratorio-integracao/benchmark_evidencias.json'
+      - '.github/workflows/laboratorio-complementar.yml'
+permissions:
+  contents: write
+concurrency:
+  group: laboratorio-integracao-cvm
+  cancel-in-progress: false
+jobs:
+  complementar:
+    if: github.ref == 'refs/heads/Testes-da-versão-01'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: Testes-da-versão-01
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install requests tzdata
+      - name: Auditorias em fotografia isolada
+        id: complementar
+        run: |
+          rm -f laboratorio-integracao/diagnostico_complementar.json
+          python laboratorio-integracao/diagnosticos/executar_complementar.py
+      - name: Gravar exclusivamente os relatorios
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f laboratorio-integracao/diagnostico_complementar.json ]; then
+            git add -- laboratorio-integracao/diagnostico_complementar.json
+          fi
+          if [ "${{ steps.complementar.outcome }}" = "success" ]; then
+            git add -- laboratorio-integracao/auditoria_cadastral.json laboratorio-integracao/propostas_vinculos.json laboratorio-integracao/propostas_vinculos.csv laboratorio-integracao/simulacao_vinculos.json laboratorio-integracao/investigacao_referencia.json laboratorio-integracao/pendencias_complementares.json laboratorio-integracao/benchmark_revisao.json
+          fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Laboratorio: auditorias complementares consolidadas"
+          git push origin HEAD:refs/heads/Testes-da-versão-01
