@@ -1,0 +1,35 @@
+name: Laboratorio associacao segura CAIXA
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - Testes-da-versão-01
+    paths:
+      - 'laboratorio-integracao/diagnosticos/associar_caixa_v2.py'
+      - '.github/workflows/laboratorio-associacao.yml'
+permissions:
+  contents: write
+concurrency:
+  group: laboratorio-integracao-cvm
+  cancel-in-progress: false
+jobs:
+  associar:
+    if: github.ref == 'refs/heads/Testes-da-versão-01'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: Testes-da-versão-01
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python laboratorio-integracao/diagnosticos/associar_caixa_v2.py
+      - name: Gravar exclusivamente relatorio de sombra
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- laboratorio-integracao/associacao_v2.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Laboratorio: auditoria do novo mecanismo de associacao"
+          git push origin HEAD:refs/heads/Testes-da-versão-01
