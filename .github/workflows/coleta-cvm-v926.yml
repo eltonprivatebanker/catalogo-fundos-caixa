@@ -1,0 +1,34 @@
+name: V926 - Coleta experimental CVM
+on:
+  push:
+    branches:
+      - Testes-da-versão-01
+    paths:
+      - 'laboratorio-integracao/coletor_cvm_v926.py'
+      - '.github/workflows/coleta-cvm-v926.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cvm-v926-laboratorio
+  cancel-in-progress: false
+jobs:
+  coletar:
+    if: github.ref == 'refs/heads/Testes-da-versão-01'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Testes de identidade e ambiguidades
+        run: python laboratorio-integracao/coletor_cvm_v926.py --self-test --output /tmp/cvm.json
+      - name: Coletar informes CVM
+        run: python laboratorio-integracao/coletor_cvm_v926.py --output /tmp/cvm-v926/cotas.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cotas-cvm-v926-experimental
+          path: /tmp/cvm-v926/cotas.json
+          if-no-files-found: error
+          retention-days: 14
