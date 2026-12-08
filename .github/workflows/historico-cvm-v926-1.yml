@@ -1,0 +1,38 @@
+name: V926.1 - Historico CVM e CDI experimental
+on:
+  push:
+    branches:
+      - Testes-da-versão-01
+    paths:
+      - 'laboratorio-integracao/historico_cvm_v926_1.py'
+      - '.github/workflows/historico-cvm-v926-1.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cvm-v926-1-laboratorio
+  cancel-in-progress: false
+jobs:
+  historico:
+    if: github.ref == 'refs/heads/Testes-da-versão-01'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Testes de identidade
+        run: python laboratorio-integracao/coletor_cvm_v926.py --self-test --output /tmp/cvm.json
+      - name: Testes de rentabilidade e CDI
+        run: python laboratorio-integracao/historico_cvm_v926_1.py --self-test --output /tmp/cvm.json
+      - name: Coletar historico e calcular retornos preliminares
+        run: python laboratorio-integracao/historico_cvm_v926_1.py --output /tmp/cvm-v926-1/historico.json
+      - uses: actions/upload-artifact@v6
+        with:
+          name: historico-cvm-cdi-v926-1-experimental
+          path: /tmp/cvm-v926-1/historico.json
+          if-no-files-found: error
+          retention-days: 14
