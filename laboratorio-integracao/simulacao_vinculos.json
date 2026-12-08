@@ -1,10 +1,10 @@
 {
   "versao": 1,
-  "gerado_em": "2026-12-07T23:51:13.482966-03:00",
+  "gerado_em": "2026-12-08T00:03:04.916228-03:00",
   "run_financeiro": "47974045974",
   "sha256_caixa": "66d789ce812ebbbf33930cdde637527410f9430aae69abea16c86d7d19e0181f",
   "sha256_triagem": "5151cc7c28af95b8afb3366e71282f720c4289749e2c60ed2c81973e08df6038",
-  "sha256_propostas": "5525416d54334f50278dde8a8e92c9f1645ca29c1ecdfe7d9a6c503975bc1163",
+  "sha256_propostas": "c896a4c9b87bb88ec59e8ed9d242f654a85ec56c069e01dff7ef73ac33732b49",
   "total": 14,
   "situacoes": {
     "recuperado_preliminar": 14

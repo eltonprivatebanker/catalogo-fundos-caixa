@@ -1,7 +1,7 @@
 {
   "versao": 1,
-  "gerado_em": "2026-12-07T23:41:02.399760-03:00",
-  "run_financeiro": "47972693934",
+  "gerado_em": "2026-12-08T00:02:50.380112-03:00",
+  "run_financeiro": "47974045974",
   "sha256_caixa": "66d789ce812ebbbf33930cdde637527410f9430aae69abea16c86d7d19e0181f",
   "sha256_triagem": "5151cc7c28af95b8afb3366e71282f720c4289749e2c60ed2c81973e08df6038",
   "fonte": "https://dados.cvm.gov.br/dados/FI/CAD/DADOS/registro_fundo_classe.zip",

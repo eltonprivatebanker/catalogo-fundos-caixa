@@ -1,0 +1,47 @@
+{
+  "versao": 1,
+  "run_id": "47975635765",
+  "run_financeiro": "47974045974",
+  "sha256_caixa": "66d789ce812ebbbf33930cdde637527410f9430aae69abea16c86d7d19e0181f",
+  "sha256_triagem": "5151cc7c28af95b8afb3366e71282f720c4289749e2c60ed2c81973e08df6038",
+  "inicio": "2026-12-08T03:02:43.632430+00:00",
+  "estado": "ok",
+  "homologado": false,
+  "publicar": false,
+  "etapas": [
+    {
+      "nome": "Cadastro CVM",
+      "estado": "ok"
+    },
+    {
+      "nome": "Propostas",
+      "estado": "ok"
+    },
+    {
+      "nome": "Simulacao de vinculos",
+      "estado": "ok"
+    },
+    {
+      "nome": "Referencias",
+      "estado": "ok"
+    },
+    {
+      "nome": "Pendencias",
+      "estado": "ok"
+    },
+    {
+      "nome": "Benchmarks",
+      "estado": "ok"
+    }
+  ],
+  "arquivos": {
+    "auditoria_cadastral.json": "e5ea950544364ecd784f29f7951d07e188178e19ed6036dd2c6626c0f95fbf71",
+    "propostas_vinculos.json": "c896a4c9b87bb88ec59e8ed9d242f654a85ec56c069e01dff7ef73ac33732b49",
+    "propostas_vinculos.csv": "7efd25afef6eb5979c8de77c725df21070b2f782d864957719ef43d25c5b904e",
+    "simulacao_vinculos.json": "af68cf4c3f9b94c816e3d849b8d8a29381c9591f5a00aac1e11ee9f0f504ea6a",
+    "investigacao_referencia.json": "e829b871b0512fe4d37d7e57d6ede35642339013fabf4939295b67a10a2483ed",
+    "pendencias_complementares.json": "b77e45b352414a2aba4bb2a114c0f1a9d138ccdd0fa97bcd6cada01e733c7221",
+    "benchmark_revisao.json": "67318bc2e29e325f53990c0d762769c61e169a7434d26734e1f8623faf4c4880"
+  },
+  "fim": "2026-12-08T03:03:39.356589+00:00"
+}
