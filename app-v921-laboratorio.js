@@ -5560,67 +5560,8 @@ function unificarUniversoCatalogoV699(csvRows, headers){
 }
 
 
-let v921Snapshot=null;
-async function v921Bytes(path){const ctrl=new AbortController(),t=setTimeout(()=>ctrl.abort(),20000);try{const res=await fetch(BASE_URL+path+'?v='+Date.now(),{cache:'no-store',signal:ctrl.signal});if(!res.ok)throw Error('HTTP '+res.status+' · '+path);const bytes=await res.arrayBuffer(),hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');return {text:new TextDecoder().decode(bytes),hash}}finally{clearTimeout(t)}}
-async function carregarFundosMetaJson(){
-  v921Snapshot=null;_fundosMetaMap={};_fundosMetaByCode={};_fundosMetaByName={};_fundosMetaLista=[];
-  const [asset,base,report,triage,diag]=await Promise.all(['fundos.json','dados_atuais.csv','laboratorio-integracao/associacao_v2.json','laboratorio-integracao/triagem_com_cdi.csv','laboratorio-integracao/diagnostico_execucao.json'].map(v921Bytes));
-  const a=JSON.parse(asset.text),p=JSON.parse(report.text),d=JSON.parse(diag.text);
-  if(d.estado!=='ok'||d.homologado!==false||d.publicar!==false||p.sha256_caixa!==base.hash||p.sha256_asset!==asset.hash||p.sha256_triagem!==triage.hash||d.sha256_caixa!==base.hash||d.sha256_triagem!==triage.hash)throw Error('Fotografia não verificada');
-  const keys=['simulacao_vinculos.json','investigacao_referencia.json','pendencias_complementares.json'];
-  const evid=await Promise.all(keys.map(async n=>(await v921Bytes('laboratorio-integracao/'+n)).hash===p.fontes_evidencias?.[n]));if(!evid.every(Boolean))throw Error('Evidências divergentes');
-  const parsed=parseCsv(base.text);if(parsed.errors?.length)throw Error('CSV inválido');
-  const plan=V921Identity.plan(parsed.data,a,p);
-  _fundosMetaLista=a;for(const m of a)_fundosMetaByCode[V921Identity.assetCode(m)]=m;
-  v921Snapshot={plan,headers:Object.keys(parsed.data[0]||{})};return a;
-}
-async function carregarFundosMetaJsonLegadoV921(){
-  try{
-    const r=await fetch(BASE_URL+'fundos.json?v='+Date.now());
-    if(!r.ok) throw new Error('HTTP '+r.status);
-    const payload=await r.json();
-    const lista=Array.isArray(payload) ? payload : (payload?.value || payload?.fundos || payload?.data || []);
-    if(!Array.isArray(lista)) throw new Error('estrutura inesperada');
-
-    const porCnpj={}, porCodigo={}, porNome={};
-    lista.forEach(meta=>{
-      if(!meta || typeof meta!=='object') return;
-      const cnpj=limparCnpjMeta(meta.nu_cnpj || meta.cnpj);
-      const codigoRaw=String(meta.co_siico00 || meta.co_siico || meta.codfundo || '').replace(/\D/g,'');
-      const codigo=codigoRaw.replace(/^0+(?=\d)/,'');
-      const nome=normalizarNomeMeta(meta.no_fundo || meta.nome);
-      if(cnpj && (!porCnpj[cnpj] || pontuarMeta(meta)>=pontuarMeta(porCnpj[cnpj]))) porCnpj[cnpj]=meta;
-      [codigoRaw,codigo].filter(Boolean).forEach(ch=>{ if(!porCodigo[ch] || pontuarMeta(meta)>=pontuarMeta(porCodigo[ch])) porCodigo[ch]=meta; });
-      if(nome && (!porNome[nome] || pontuarMeta(meta)>=pontuarMeta(porNome[nome]))) porNome[nome]=meta;
-    });
-    _fundosMetaMap=porCnpj;
-    _fundosMetaByCode=porCodigo;
-    _fundosMetaByName=porNome;
-    _fundosMetaLista=lista;
-    console.log(`[fundos.json] ${lista.length} registros · ${Object.keys(porCnpj).length} CNPJs indexados`);
-    return lista;
-  }catch(e){
-    _fundosMetaMap={}; _fundosMetaByCode={}; _fundosMetaByName={}; _fundosMetaLista=[];
-    console.info('[fundos.json] metadados operacionais não disponíveis:',e.message);
-    return [];
-  }
-}
-
-function obterMetaFundo(row){
- const k=V921Identity.code(row?.codfundo||row?.co_siico00||row?.co_siico);
- const m=_fundosMetaByCode[k];return m&&V921Identity.assetCnpj(m)===V921Identity.digits(row?.CNPJ||row?.nu_cnpj)?m:null;
-}
-function obterMetaFundoLegadoV921(row){
-  const cnpj=limparCnpjMeta(row?.['CNPJ'] || row?.nu_cnpj);
-  if(cnpj && _fundosMetaMap[cnpj]) return _fundosMetaMap[cnpj];
-  const codigoRaw=String(row?.['codfundo'] || row?.co_siico00 || row?.co_siico || '').replace(/\D/g,'');
-  const codigo=codigoRaw.replace(/^0+(?=\d)/,'');
-  if(codigoRaw && _fundosMetaByCode[codigoRaw]) return _fundosMetaByCode[codigoRaw];
-  if(codigo && _fundosMetaByCode[codigo]) return _fundosMetaByCode[codigo];
-  const nome=normalizarNomeMeta(row?.['Fundo'] || row?.no_fundo);
-  return nome ? (_fundosMetaByName[nome] || null) : null;
-}
-
+async function carregarFundosMetaJson(){return []}
+function obterMetaFundo(row){const code=v921Code(row?.codfundo||row?.co_siico00||row?.co_siico);const meta=_fundosMetaByCode[code];return meta&&v921Digits(row?.CNPJ||row?.nu_cnpj)===v921Digits(meta.nu_cnpj)?meta:null;}
 function preencherSeVazio(row,chave,valor){
   if(!valorMetaValido(row?.[chave]) && valorMetaValido(valor)) row[chave]=valor;
 }
@@ -5677,19 +5618,6 @@ function mesclarMetadadosFundo(row){
 }
 
 async function carregarFundosJson(){_fundosDocMap={};return {}}
-async function carregarFundosJsonLegadoV921(){
-  try{
-    const r = await fetch(BASE_URL+'fundos_caixa.json?v='+Date.now());
-    if(!r.ok) throw new Error('HTTP '+r.status);
-    const d = await r.json();
-    _fundosDocMap = d.por_cnpj || {};
-    console.log(`[fundos_caixa.json] ${Object.keys(_fundosDocMap).length} fundos indexados`);
-  }catch(e){
-    // Silencioso — fallback usa código extraído da URL
-    console.info('[fundos_caixa.json] não disponível, usando fallback por URL:', e.message);
-  }
-}
-
 function htmlAttr(s){
   return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 }
@@ -5746,8 +5674,8 @@ function obterDocsFundoCompactos(row){
   DOC_TIPOS.forEach(d=>{
     const urlCsv = String(row?.[d.csvKey]||'').trim();
     const urlJson = String(fundoDoc?.docs?.[d.jsonKey]||'').trim();
-    const urlFallback = mkUrl(d.cod,d.pasta);
-    const url = [urlCsv].find(u=>/^https:\/\/[^/]*\.caixa\.gov\.br\//i.test(u)) || '';
+    const urlFallback = '';
+    const url = [urlCsv,urlJson,urlFallback].find(u=>u && u.startsWith('http')) || '';
     if(url && !urlsVistas.has(url)){
       urlsVistas.add(url);
       docs.push({ ...d, url, estimado: url === urlFallback && !urlCsv && !urlJson });
@@ -7280,14 +7208,45 @@ $('searchInput')?.addEventListener('input',e=>{
 $('perPage')?.addEventListener('change',e=>{ perPage=parseInt(e.target.value); currentPage=1; render(); updateFundResultSummary(); });
 $('toggleSemDados')?.addEventListener('change',e=>{ hideSemDados=e.target.checked; applyFilter(); });
 
+
+function v921Code(v){return String(v??'').replace(/\D/g,'').replace(/^0+(?=\d)/,'')}
+function v921Digits(v){return String(v??'').replace(/\D/g,'')}
+function v921Build(base,asset,report){
+ if(report.versao!==1||report.homologado!==false||report.publicar!==false||report.aplicar!==false||report.total!==base.length||report.registros.length!==base.length||report.registros_asset!==asset.length)throw Error('Relatório de associação incompatível');
+ const byCode=new Map(),matches=new Map();
+ for(const m of asset){const c=v921Code(m.co_siico00||m.co_siico);if(!c||byCode.has(c))throw Error('Código Asset ausente ou duplicado');byCode.set(c,m)}
+ for(let i=0;i<base.length;i++){const x=base[i],r=report.registros[i];if(r.fundo!==x.Fundo||r.cnpj_atual!==v921Digits(x.CNPJ)||r.codigo_atual!==v921Code(x.codfundo)||r.homologado!==false||r.publicar!==false||r.aplicar!==false)throw Error('Registro de associação incompatível');
+ const c=r.candidato,meta=byCode.get(c?.codigo);
+ // Exceção explícita e restrita: abreviação ESTRAT. no cadastro Asset, com identidade financeira independente.
+ const alias=r.fundo==='CAIXA FIC FIF ESTRATÉGIA LIVRE MULTIMERCADO LP RESP LTDA'&&c?.codigo==='6440'&&c.cnpj==='34660333000169'&&meta?.no_fundo==='CAIXA FIC FIF ESTRAT. LIVRE MULTIMERCADO LP - RESP LTDA'&&r.resultado==='evidencia_financeira_revisar';
+ if(r.resultado!=='nome_e_financeiro_concordantes'&&!alias)continue;
+ if(!meta||matches.has(c.codigo)||v921Digits(meta.nu_cnpj)!==c.cnpj||meta.no_fundo!==c.nome||!r.evidencias_cvm.some(e=>e.cnpj===c.cnpj))throw Error('Vínculo financeiro incompatível');
+ matches.set(c.codigo,x)
+ }
+ const keys=Object.keys(base[0]||{}),financial=['Cota (R$)','Variacao Dia (%)','Acum. Mes (%)','Acum. Ano (%)','Acum. 12M (%)','PL (milhoes R$)','Data Base Consulta','Data Rentabilidade Ref','Fallback Rentabilidade','Dias Úteis Fallback','Alerta Rentabilidade Defasada','Perfil','Perfis'];
+ const output=[];
+ for(const [code,m] of byCode){if(m.ic_flag_exibir_portfolio===false||m.ic_flag_exibir_portfolio===0)continue;const x=matches.get(code),row=Object.fromEntries(keys.map(k=>[k,'']));
+ row.Fundo=x?.Fundo||m.no_fundo;row.Fundo_norm=normalizarNomeMeta(row.Fundo);row.Categoria=x?.Categoria||categoriaCatalogoMetaV699(m);row['Data Inicio']=x?.['Data Inicio']||formatarDataIsoBrV699(m.dt_inicial);row.CNPJ=formatarCnpjMeta(m.nu_cnpj);row.codfundo=code;
+ if(x)for(const k of financial)row[k]=x[k]??'';
+ else row['Alerta Rentabilidade Defasada']='Sem associação financeira validada no laboratório';
+ mesclarMetadadosFundo(row);
+ row['Observação Operacional']=['LABORATÓRIO · cadastro histórico CAIXA Asset; confirmar condições vigentes.',row['Observação Operacional']].filter(Boolean).join(' ');
+ output.push(row);
+ }
+ return {rows:output,linked:matches.size,unlinked:base.length-matches.size};
+}
+async function v921Checked(path){const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),20000);try{const res=await fetch(BASE_URL+path+'?v='+Date.now(),{cache:'no-store',signal:ctrl.signal});if(!res.ok)throw Error('HTTP '+res.status+' · '+path);const bytes=await res.arrayBuffer();const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');return {text:new TextDecoder().decode(bytes),hash}}finally{clearTimeout(timer)}}
+
 async function carregarDados(){
   try{
-    if(!v921Snapshot)throw Error('Base experimental não verificada');
-    const {plan,headers}=v921Snapshot;
-    allRows=plan.products.map(p=>{const row=p.finance?mesclarMetadadosFundo({...p.finance}):criarLinhaCatalogoMetaV699(p.meta,headers);if(!p.finance){row['PL (milhoes R$)']='';row['Alerta Rentabilidade Defasada']='Sem série SIPII vinculada nesta versão';}return row;});
-    const keys=allRows.map(r=>V921Identity.code(r.codfundo));if(keys.some(k=>!k)||new Set(keys).size!==keys.length){allRows=[];throw Error('Código duplicado')}
-    window.__V921_DIAGNOSTICO__={total:allRows.length,vinculados:plan.matched,pendentes:plan.pending.length,alteracoes:plan.changes,comCota:allRows.filter(temDados).length};
-    const banner=document.getElementById('v921Status');if(banner)banner.textContent='Laboratório V921 · '+allRows.length+' produtos · '+plan.matched+' vínculos experimentais · '+plan.pending.length+' registros SIPII em revisão · cotas SIPII históricas, não homologadas. Não utilizar no atendimento.';
+    const [raw,metaFile,assoc,tri]=await Promise.all([v921Checked('dados_atuais.csv'),v921Checked('fundos.json'),v921Checked('laboratorio-integracao/associacao_v2.json'),v921Checked('laboratorio-integracao/triagem_com_cdi.csv')]);
+    const report=JSON.parse(assoc.text),asset=JSON.parse(metaFile.text);
+    if(report.sha256_caixa!==raw.hash||report.sha256_asset!==metaFile.hash||report.sha256_triagem!==tri.hash)throw Error('Base alterada: nova auditoria de associação necessária');
+    const result=parseCsv(raw.text);if(result.errors.length)throw Error('CSV inválido');
+    _fundosMetaLista=asset;_fundosMetaByCode=Object.fromEntries(asset.map(m=>[v921Code(m.co_siico00||m.co_siico),m]));_fundosMetaMap={};_fundosMetaByName={};_fundosDocMap={};
+    const built=v921Build(result.data,asset,report);allRows=built.rows;const headers=Object.keys(allRows[0]||{});
+    window.__V921_AUDIT__={total:allRows.length,linked:built.linked,unlinked:built.unlinked,financial:allRows.filter(temDados).length};
+    document.getElementById('v921Status').textContent='Laboratório V921 · '+allRows.length+' produtos · '+built.linked+' vínculos históricos · '+built.unlinked+' registros SIPII em revisão. Fonte comercial histórica; não usar para contratação.';
     displayHeaders=headers;
     const di=displayHeaders.indexOf(DEFAULT_SORT);
     if(di>=0){sortCol=di;sortDir=-1;}
@@ -7298,7 +7257,7 @@ async function carregarDados(){
     document.documentElement.classList.add('catalog-table-ready-v591','catalog-table-ready-v692');
     /* v726: applyFilter() acima já publicou o ranking uma vez. */
   }catch(err){
-    $('loadMsg').innerHTML=`<div style="color:var(--red)">Base experimental bloqueada<br><small>Consulte a Central de Controle; nenhuma associação foi publicada.</small></div>`;
+    $('loadMsg').innerHTML=`<div style="color:var(--red)">Erro ao carregar dados_atuais.csv<br><small>${err.message}</small></div>`;
   }
 }
 
