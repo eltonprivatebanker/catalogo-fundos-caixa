@@ -1,0 +1,1125 @@
+{
+  "versao": 1,
+  "gerado_em": "2026-12-07T23:56:12.546708-03:00",
+  "run_financeiro": "47974045974",
+  "sha256_caixa": "66d789ce812ebbbf33930cdde637527410f9430aae69abea16c86d7d19e0181f",
+  "sha256_triagem": "5151cc7c28af95b8afb3366e71282f720c4289749e2c60ed2c81973e08df6038",
+  "fontes_sha256": {
+    "202510": "6b8b700d8ca251c75755b5d0c51daba126eed4ba8b705fdda8fca183fb8079e5",
+    "202511": "4b67be52107576e0d8c51bf5018264eb89e815b4c28207785b0c3254ec3b83cb",
+    "202512": "415363652777dd833ac1060429b4ad8f8f25acff98013477764996ff2fa7012b",
+    "202609": "767baab2c7d11af44c959da984bcef0a33298a0f0b6af1e3f861a0f123ebc7bf",
+    "202610": "947b7fd72e24a96c3dded4bd29ad83236ce5ac3592a3a9c58611f72720143c83",
+    "202611": "eeb9c384970a54fef5f1e09e767067dc50031a4924a70cdba3318d6c2a7aec7b"
+  },
+  "total": 24,
+  "controles": 122,
+  "controles_cota_exata": 122,
+  "controles_periodos": {
+    "dia": {
+      "comparaveis": 122,
+      "compativeis": 122
+    },
+    "mes": {
+      "comparaveis": 122,
+      "compativeis": 122
+    },
+    "ano": {
+      "comparaveis": 121,
+      "compativeis": 121
+    },
+    "12m": {
+      "comparaveis": 121,
+      "compativeis": 121
+    }
+  },
+  "situacoes": {
+    "indicio_cota_preliminar": 22,
+    "inconclusivo": 2
+  },
+  "metodologia": "Compara a cota CAIXA com a CVM na data informada e calcula a variacao da cota CAIXA sobre a cota CVM anterior; compara acumulados com bases CVM. Tolerancia de uma unidade da ultima casa decimal informada (permite truncamento ou arredondamento). Indicios nao comprovam metodologia ou data e nao autorizam publicacao.",
+  "homologado": false,
+  "publicar": false,
+  "registros": [
+    {
+      "fundo": "CAIXA EXPERT VINLAND DEB IN INFRA RF CRED PRIV LP RESP LTDA",
+      "cnpj": "65789297000161",
+      "grupo": "revisar_possivel_defasagem",
+      "data_caixa": "2026-11-26",
+      "cota_caixa": "1.00615844",
+      "homologado": false,
+      "publicar": false,
+      "cota_cvm_mesma_data": "1.002581800000",
+      "cota_cvm_anterior": "1.006183360000",
+      "data_cvm_anterior": "2026-11-25",
+      "comparacoes": {
+        "dia": {
+          "base": "2026-11-25",
+          "calculado": "-0.0024766857603369628374693100",
+          "caixa": "-0.002",
+          "diferenca_pp": "-0.0004766857603369628374693100",
+          "compativel": true
+        },
+        "mes": {
+          "base": "2026-10-30",
+          "calculado": "-2.033358172307442808466583660",
+          "caixa": "-2.03",
+          "diferenca_pp": "-0.003358172307442808466583660",
+          "compativel": true
+        },
+        "ano": null,
+        "12m": null
+      },
+      "cota_cvm_mais_proxima": "2026-11-25",
+      "diferenca_mesma_data_pct": "-0.3554748295904569463234836100",
+      "periodos_acumulados_disponiveis": 1,
+      "periodos_acumulados_compativeis": 1,
+      "resultado": "indicio_cota_preliminar"
+    },
+    {
+      "fundo": "CAIXA EXPERT ABSOLUTE CRETA FIC FIF RF CRED PRIV LP - RESP LTDA",
+      "cnpj": "59861817000105",
+      "grupo": "revisar_possivel_defasagem",
+      "data_caixa": "2026-11-26",
+      "cota_caixa": "1.23779200",
+      "homologado": false,
+      "publicar": false,
+      "cota_cvm_mesma_data": "1.238287000000",
+      "cota_cvm_anterior": "1.237810000000",
+      "data_cvm_anterior": "2026-11-25",
+      "comparacoes": {
+        "dia": {
+          "base": "2026-11-25",
+          "calculado": "-0.0014541811748168135658946000",
+          "caixa": "-0.001",
+          "diferenca_pp": "-0.0004541811748168135658946000",
+          "compativel": true
+        },
+        "mes": {
+          "base": "2026-10-30",
+          "calculado": "0.357878930871152233946122000",
+          "caixa": "0.35",
+          "diferenca_pp": "0.007878930871152233946122000",
+          "compativel": true
+        },
+        "ano": {
+          "base": "2025-12-31",
+          "calculado": "11.46830589233305986889916910",
+          "caixa": "11.46",
+          "diferenca_pp": "0.00830589233305986889916910",
+          "compativel": true
+        },
+        "12m": {
+          "base": "2025-11-26",
+          "calculado": "12.90024526637716295483504950",
+          "caixa": "12.90",
+          "diferenca_pp": "0.00024526637716295483504950",
+          "compativel": true
+        }
+      },
+      "cota_cvm_mais_proxima": "2026-11-25",
+      "diferenca_mesma_data_pct": "0.039990563842713476900804000",
+      "periodos_acumulados_disponiveis": 3,
+      "periodos_acumulados_compativeis": 3,
+      "resultado": "indicio_cota_preliminar"
+    },
+    {
+      "fundo": "CAIXA EXPERT RB ASSET CDI DEB INCENTIVADAS FIC FIF RF CRED PRIV RESP LTDA",
+      "cnpj": "62890286000185",
+      "grupo": "revisar_possivel_defasagem",
+      "data_caixa": "2026-11-26",
+      "cota_caixa": "1.07451596",
+      "homologado": false,
+      "publicar": false,
+      "cota_cvm_mesma_data": "1.074630010000",
+      "cota_cvm_anterior": "1.074530540000",
+      "data_cvm_anterior": "2026-11-25",
+      "comparacoes": {
+        "dia": {
+          "base": "2026-11-25",
+          "calculado": "-0.0013568716250726573113501300",
+          "caixa": "-0.001",
+          "diferenca_pp": "-0.0003568716250726573113501300",
+          "compativel": true
+        },
+        "mes": {
+          "base": "2026-10-30",
+          "calculado": "-2.117264581011044133107575100",
+          "caixa": "-2.11",
+          "diferenca_pp": "-0.007264581011044133107575100",
+          "compativel": true
+        },
+        "ano": {
+          "base": "2025-12-31",
+          "calculado": "3.987536158721275599691423400",
+          "caixa": "3.98",
+          "diferenca_pp": "0.007536158721275599691423400",
+          "compativel": true
+        },
+        "12m": {
+          "base": "2025-11-26",
+          "calculado": "5.316193280268024701666297000",
+          "caixa": "5.31",
+          "diferenca_pp": "0.006193280268024701666297000",
+          "compativel": true
+        }
+      },
+      "cota_cvm_mais_proxima": "2026-11-25",
+      "diferenca_mesma_data_pct": "0.010614081525601536900391900",
+      "periodos_acumulados_disponiveis": 3,
+      "periodos_acumulados_compativeis": 3,
+      "resultado": "indicio_cota_preliminar"
+    },
+    {
+      "fundo": "CAIXA EXPERT VOX DESENV SUSTENTAVEL IS RF CRED PRIV LP - RESP LTDA",
+      "cnpj": "63455348000193",
+      "grupo": "revisar_possivel_defasagem",
+      "data_caixa": "2026-11-26",
+      "cota_caixa": "1.10195000",
+      "homologado": false,
+      "publicar": false,
+      "cota_cvm_mesma_data": "1.102563000000",
+      "cota_cvm_anterior": "1.101965000000",
+      "data_cvm_anterior": "2026-11-25",
+      "comparacoes": {
+        "dia": {
+          "base": "2026-11-25",
+          "calculado": "-0.0013612047569568906453471800",
+          "caixa": "-0.001",
+          "diferenca_pp": "-0.0003612047569568906453471800",
+          "compativel": true
+        },
+        "mes": {
+          "base": "2026-10-30",
+          "calculado": "0.781687996100248490263882600",
+          "caixa": "0.78",
+          "diferenca_pp": "0.001687996100248490263882600",
+          "compativel": true
+        },
+        "ano": {
+          "base": "2025-12-31",
+          "calculado": "12.38137974289808218898673700",
+          "caixa": "12.38",
+          "diferenca_pp": "0.00137974289808218898673700",
+          "compativel": true
+        },
+        "12m": {
+          "base": "2025-11-26",
+          "calculado": "10.20778410295594288937516750",
+          "caixa": "10.20",
+          "diferenca_pp": "0.00778410295594288937516750",
+          "compativel": true
+        }
+      },
+      "cota_cvm_mais_proxima": "2026-11-25",
+      "diferenca_mesma_data_pct": "0.055628658287581106220790400",
+      "periodos_acumulados_disponiveis": 3,
+      "periodos_acumulados_compativeis": 3,
+      "resultado": "indicio_cota_preliminar"
+    },
+    {
+      "fundo": "CAIXA EXPERT ARX IPCA DEB INCENTIVADAS FIC FIF RF CRED PRIV - RESP LTDA",
+      "cnpj": "60138811000185",
+      "grupo": "revisar_possivel_defasagem",
+      "data_caixa": "2026-11-26",
+      "cota_caixa": "1.14249569",
+      "homologado": false,
+      "publicar": false,
+      "cota_cvm_mesma_data": "1.147847650000",
+      "cota_cvm_anterior": "1.142511050000",
+      "data_cvm_anterior": "2026-11-25",
+      "comparacoes": {
+        "dia": {
+          "base": "2026-11-25",
+          "calculado": "-0.0013444071284912299097676100",
+          "caixa": "-0.001",
+          "diferenca_pp": "-0.0003444071284912299097676100",
+          "compativel": true
+        },
+        "mes": {
+          "base": "2026-10-30",
+          "calculado": "-0.2289119801732050087458312100",
+          "caixa": "-0.22",
+          "diferenca_pp": "-0.0089119801732050087458312100",
+          "compativel": true
+        },
+        "ano": {
+          "base": "2025-12-31",
+          "calculado": "5.914365784656398178406946800",
+          "caixa": "5.91",
+          "diferenca_pp": "0.004365784656398178406946800",
+          "compativel": true
+        },
+        "12m": {
+          "base": "2025-11-26",
+          "calculado": "6.216810143108656181126738400",
+          "caixa": "6.21",
+          "diferenca_pp": "0.006810143108656181126738400",
+          "compativel": true
+        }
+      },
+      "cota_cvm_mais_proxima": "2026-11-25",
+      "diferenca_mesma_data_pct": "0.468444655576775086127458400",
+      "periodos_acumulados_disponiveis": 3,
+      "periodos_acumulados_compativeis": 3,
+      "resultado": "indicio_cota_preliminar"
+    },
+    {
+      "fundo": "CAIXA FIC FIF ESTRATÉGICO MULTIMERCADO LP RESP LTDA",
+      "cnpj": "03737200000110",
+      "grupo": "revisar_possivel_defasagem",
+      "data_caixa": "2026-11-26",
+      "cota_caixa": "5.47279468",
+      "homologado": false,
+      "publicar": false,
+      "cota_cvm_mesma_data": "5.513378620000",
+      "cota_cvm_anterior": "5.472987440000",
+      "data_cvm_anterior": "2026-11-25",
+      "comparacoes": {
+        "dia": {
+          "base": "2026-11-25",
+          "calculado": "-0.0035220252579275058595785900",
+          "caixa": "-0.003",
+          "diferenca_pp": "-0.0005220252579275058595785900",
+          "compativel": true
+        },
+        "mes": {
+          "base": "2026-10-30",
+          "calculado": "-0.1596850045945689986482996900",
+          "caixa": "-0.15",
+          "diferenca_pp": "-0.0096850045945689986482996900",
+          "compativel": true
+        },
+        "ano": {
+          "base": "2025-12-31",
+          "calculado": "6.659061971577020097225224000",
+          "caixa": "6.65",
+          "diferenca_pp": "0.009061971577020097225224000",
+          "compativel": true
+        },
+        "12m": {
+          "base": "2025-11-26",
+          "calculado": "7.737062749641853350867750300",
+          "caixa": "7.73",
+          "diferenca_pp": "0.007062749641853350867750300",
+          "compativel": true
+        }
+      },
+      "cota_cvm_mais_proxima": "2026-11-25",
+      "diferenca_mesma_data_pct": "0.741557876240297763189610500",
+      "periodos_acumulados_disponiveis": 3,
+      "periodos_acumulados_compativeis": 3,
+      "resultado": "indicio_cota_preliminar"
+    },
+    {
+      "fundo": "CAIXA CARTEIRA QUANT DUO FIC FIF MM LP RESP LTDA",
+      "cnpj": "65795043000156",
+      "grupo": "revisar_possivel_defasagem",
+      "data_caixa": "2026-11-26",
+      "cota_caixa": "1.04457900",
+      "homologado": false,
+      "publicar": false,
+      "cota_cvm_mesma_data": "1.049318000000",
+      "cota_cvm_anterior": "1.044672000000",
+      "data_cvm_anterior": "2026-11-25",
+      "comparacoes": {
+        "dia": {
+          "base": "2026-11-25",
+          "calculado": "-0.0089023157507811064142620800",
+          "caixa": "-0.008",
+          "diferenca_pp": "-0.0009023157507811064142620800",
+          "compativel": true
+        },
+        "mes": {
+          "base": "2026-10-30",
+          "calculado": "0.749123274036180136803972200",
+          "caixa": "0.74",
+          "diferenca_pp": "0.009123274036180136803972200",
+          "compativel": true
+        },
+        "ano": null,
+        "12m": null
+      },
+      "cota_cvm_mais_proxima": "2026-11-25",
+      "diferenca_mesma_data_pct": "0.453675595622734134996012700",
+      "periodos_acumulados_disponiveis": 1,
+      "periodos_acumulados_compativeis": 1,
+      "resultado": "indicio_cota_preliminar"
+    },
+    {
+      "fundo": "CAIXA FIC FIF FOF SMART LONG SHORT LP RESP LTDA",
+      "cnpj": "51408738000123",
+      "grupo": "revisar_possivel_defasagem",
+      "data_caixa": "2026-11-26",
+      "cota_caixa": "1.30057600",
+      "homologado": false,
+      "publicar": false,
+      "cota_cvm_mesma_data": "1.300171000000",
+      "cota_cvm_anterior": "1.300657000000",
+      "data_cvm_anterior": "2026-11-25",
+      "comparacoes": {
+        "dia": {
+          "base": "2026-11-25",
+          "calculado": "-0.0062276218864773725893913600",
+          "caixa": "-0.006",
+          "diferenca_pp": "-0.0002276218864773725893913600",
+          "compativel": true
+        },
+        "mes": {
+          "base": "2026-10-30",
+          "calculado": "1.100653987004214030131753500",
+          "caixa": "1.10",
+          "diferenca_pp": "0.000653987004214030131753500",
+          "compativel": true
+        },
+        "ano": {
+          "base": "2025-12-31",
+          "calculado": "6.488587432215234388113276600",
+          "caixa": "6.48",
+          "diferenca_pp": "0.008587432215234388113276600",
+          "compativel": true
+        },
+        "12m": {
+          "base": "2025-11-26",
+          "calculado": "7.144793133248039912707429000",
+          "caixa": "7.14",
+          "diferenca_pp": "0.004793133248039912707429000",
+          "compativel": true
+        }
+      },
+      "cota_cvm_mais_proxima": "2026-11-25",
+      "diferenca_mesma_data_pct": "-0.0311400487168762148463450000",
+      "periodos_acumulados_disponiveis": 3,
+      "periodos_acumulados_compativeis": 3,
+      "resultado": "indicio_cota_preliminar"
+    },
+    {
+      "fundo": "CAIXA CARTEIRA QUANT QUALI FIC FIF MM LP RESP LTDA",
+      "cnpj": "65795384000121",
+      "grupo": "revisar_divergencia_sem_correspondencia",
+      "data_caixa": "2026-11-26",
+      "cota_caixa": "0.98398900",
+      "homologado": false,
+      "publicar": false,
+      "cota_cvm_mesma_data": "0.992678000000",
+      "cota_cvm_anterior": "0.986458000000",
+      "data_cvm_anterior": "2026-11-25",
+      "comparacoes": {
+        "dia": {
+          "base": "2026-11-25",
+          "calculado": "-0.2502894193163824511535209800",
+          "caixa": "-0.019",
+          "diferenca_pp": "-0.2312894193163824511535209800",
+          "compativel": false
+        },
+        "mes": {
+          "base": "2026-10-30",
+          "calculado": "0.374060767788542948133368400",
+          "caixa": "0.37",
+          "diferenca_pp": "0.004060767788542948133368400",
+          "compativel": true
+        },
+        "ano": null,
+        "12m": null
+      },
+      "cota_cvm_mais_proxima": "2026-11-23",
+      "diferenca_mesma_data_pct": "0.883038326647960495493343900",
+      "periodos_acumulados_disponiveis": 1,
+      "periodos_acumulados_compativeis": 1,
+      "resultado": "inconclusivo"
+    },
+    {
+      "fundo": "CAIXA FIC FIF FOF SMART LONG BIAS MM RESP LTDA",
+      "cnpj": "51408950000190",
+      "grupo": "revisar_possivel_defasagem",
+      "data_caixa": "2026-11-26",
+      "cota_caixa": "1.36543900",
+      "homologado": false,
+      "publicar": false,
+      "cota_cvm_mesma_data": "1.395567000000",
+      "cota_cvm_anterior": "1.365511000000",
+      "data_cvm_anterior": "2026-11-25",
+      "comparacoes": {
+        "dia": {
+          "base": "2026-11-25",
+          "calculado": "-0.0052727513729292550554334600",
+          "caixa": "-0.005",
+          "diferenca_pp": "-0.0002727513729292550554334600",
+          "compativel": true
+        },
+        "mes": {
+          "base": "2026-10-30",
+          "calculado": "1.608469561490195144602269300",
+          "caixa": "1.60",
+          "diferenca_pp": "0.008469561490195144602269300",
+          "compativel": true
+        },
+        "ano": {
+          "base": "2025-12-31",
+          "calculado": "0.028057456983449763233156700",
+          "caixa": "0.02",
+          "diferenca_pp": "0.008057456983449763233156700",
+          "compativel": true
+        },
+        "12m": {
+          "base": "2025-11-26",
+          "calculado": "-0.2553810078637773159426853700",
+          "caixa": "-0.25",
+          "diferenca_pp": "-0.0053810078637773159426853700",
+          "compativel": true
+        }
+      },
+      "cota_cvm_mais_proxima": "2026-11-25",
+      "diferenca_mesma_data_pct": "2.206469860608932365341842400",
+      "periodos_acumulados_disponiveis": 3,
+      "periodos_acumulados_compativeis": 3,
+      "resultado": "indicio_cota_preliminar"
+    },
+    {
+      "fundo": "CAIXA CARTEIRA QUANT UNO FIC FIF MM LP RESP LTDA",
+      "cnpj": "65794476000197",
+      "grupo": "revisar_possivel_defasagem",
+      "data_caixa": "2026-11-26",
+      "cota_caixa": "1.07371600",
+      "homologado": false,
+      "publicar": false,
+      "cota_cvm_mesma_data": "1.075707000000",
+      "cota_cvm_anterior": "1.073751000000",
+      "data_cvm_anterior": "2026-11-25",
+      "comparacoes": {
+        "dia": {
+          "base": "2026-11-25",
+          "calculado": "-0.0032596011552026494038189500",
+          "caixa": "-0.003",
+          "diferenca_pp": "-0.0002596011552026494038189500",
+          "compativel": true
+        },
+        "mes": {
+          "base": "2026-10-30",
+          "calculado": "0.877130348183919276949961500",
+          "caixa": "0.87",
+          "diferenca_pp": "0.007130348183919276949961500",
+          "compativel": true
+        },
+        "ano": null,
+        "12m": null
+      },
+      "cota_cvm_mais_proxima": "2026-11-25",
+      "diferenca_mesma_data_pct": "0.185430784304229423795491500",
+      "periodos_acumulados_disponiveis": 1,
+      "periodos_acumulados_compativeis": 1,
+      "resultado": "indicio_cota_preliminar"
+    },
+    {
+      "fundo": "CAIXA FIC FIF FOF SMART CRED PRIV MM LP RESP LTDA",
+      "cnpj": "51943346000164",
+      "grupo": "revisar_divergencia_sem_correspondencia",
+      "data_caixa": "2026-11-26",
+      "cota_caixa": "1.49418900",
+      "homologado": false,
+      "publicar": false,
+      "cota_cvm_mesma_data": "1.495032000000",
+      "cota_cvm_anterior": "1.494785000000",
+      "data_cvm_anterior": "2026-11-25",
+      "comparacoes": {
+        "dia": {
+          "base": "2026-11-25",
+          "calculado": "-0.0398719548296243272443863200",
+          "caixa": "-0.013",
+          "diferenca_pp": "-0.0268719548296243272443863200",
+          "compativel": false
+        },
+        "mes": {
+          "base": "2026-10-30",
+          "calculado": "0.475956401371518333197723600",
+          "caixa": "0.47",
+          "diferenca_pp": "0.005956401371518333197723600",
+          "compativel": true
+        },
+        "ano": {
+          "base": "2025-12-31",
+          "calculado": "11.60241998730253575830003360",
+          "caixa": "11.60",
+          "diferenca_pp": "0.00241998730253575830003360",
+          "compativel": true
+        },
+        "12m": {
+          "base": "2025-11-26",
+          "calculado": "13.03061501604090373717881310",
+          "caixa": "13.03",
+          "diferenca_pp": "0.00061501604090373717881310",
+          "compativel": true
+        }
+      },
+      "cota_cvm_mais_proxima": "2026-11-24",
+      "diferenca_mesma_data_pct": "0.056418565522835464589821000",
+      "periodos_acumulados_disponiveis": 3,
+      "periodos_acumulados_compativeis": 3,
+      "resultado": "inconclusivo"
+    },
+    {
+      "fundo": "CAIXA FIC MULTIGESTOR GLOBAL EQUITIES IE",
+      "cnpj": "39528038000177",
+      "grupo": "revisar_possivel_defasagem",
+      "data_caixa": "2026-11-26",
+      "cota_caixa": "1327.20049800",
+      "homologado": false,
+      "publicar": false,
+      "cota_cvm_mesma_data": "1316.769416000000",
+      "cota_cvm_anterior": "1327.248762000000",
+      "data_cvm_anterior": "2026-11-25",
+      "comparacoes": {
+        "dia": {
+          "base": "2026-11-25",
+          "calculado": "-0.0036363944259606700616383800",
+          "caixa": "-0.003",
+          "diferenca_pp": "-0.0006363944259606700616383800",
+          "compativel": true
+        },
+        "mes": {
+          "base": "2026-10-30",
+          "calculado": "0.858996723927445791717924000",
+          "caixa": "0.85",
+          "diferenca_pp": "0.008996723927445791717924000",
+          "compativel": true
+        },
+        "ano": {
+          "base": "2025-12-31",
+          "calculado": "5.770927204033025451801995700",
+          "caixa": "5.77",
+          "diferenca_pp": "0.000927204033025451801995700",
+          "compativel": true
+        },
+        "12m": {
+          "base": "2025-11-26",
+          "calculado": "10.03083283802550809053831950",
+          "caixa": "10.03",
+          "diferenca_pp": "0.00083283802550809053831950",
+          "compativel": true
+        }
+      },
+      "cota_cvm_mais_proxima": "2026-11-25",
+      "diferenca_mesma_data_pct": "-0.7859462090105394158765603500",
+      "periodos_acumulados_disponiveis": 3,
+      "periodos_acumulados_compativeis": 3,
+      "resultado": "indicio_cota_preliminar"
+    },
+    {
+      "fundo": "CAIXA FIC FIF FOF SMART MULTIESTRATEGIA MM RESP LTDA",
+      "cnpj": "18007710000109",
+      "grupo": "revisar_possivel_defasagem",
+      "data_caixa": "2026-11-26",
+      "cota_caixa": "2.93009800",
+      "homologado": false,
+      "publicar": false,
+      "cota_cvm_mesma_data": "2.931997000000",
+      "cota_cvm_anterior": "2.930227000000",
+      "data_cvm_anterior": "2026-11-25",
+      "comparacoes": {
+        "dia": {
+          "base": "2026-11-25",
+          "calculado": "-0.0044023893029447889190837400",
+          "caixa": "-0.004",
+          "diferenca_pp": "-0.0004023893029447889190837400",
+          "compativel": true
+        },
+        "mes": {
+          "base": "2026-10-30",
+          "calculado": "0.763576664073724833161043700",
+          "caixa": "0.76",
+          "diferenca_pp": "0.003576664073724833161043700",
+          "compativel": true
+        },
+        "ano": {
+          "base": "2025-12-31",
+          "calculado": "4.906562885442642554478877100",
+          "caixa": "4.90",
+          "diferenca_pp": "0.006562885442642554478877100",
+          "compativel": true
+        },
+        "12m": {
+          "base": "2025-11-26",
+          "calculado": "5.758368618029791099918825000",
+          "caixa": "5.75",
+          "diferenca_pp": "0.008368618029791099918825000",
+          "compativel": true
+        }
+      },
+      "cota_cvm_mais_proxima": "2026-11-25",
+      "diferenca_mesma_data_pct": "0.064810118978955652677828500",
+      "periodos_acumulados_disponiveis": 3,
+      "periodos_acumulados_compativeis": 3,
+      "resultado": "indicio_cota_preliminar"
+    },
+    {
+      "fundo": "CAIXA HASHDEX NASDAQ CRYPTO INDEX FIC FIF MM RESP LTDA",
+      "cnpj": "62769135000173",
+      "grupo": "revisar_possivel_defasagem",
+      "data_caixa": "2026-11-26",
+      "cota_caixa": "0.48683779",
+      "homologado": false,
+      "publicar": false,
+      "cota_cvm_mesma_data": "0.482776700000",
+      "cota_cvm_anterior": "0.486856690000",
+      "data_cvm_anterior": "2026-11-25",
+      "comparacoes": {
+        "dia": {
+          "base": "2026-11-25",
+          "calculado": "-0.0038820458644616755702792100",
+          "caixa": "-0.003",
+          "diferenca_pp": "-0.0008820458644616755702792100",
+          "compativel": true
+        },
+        "mes": {
+          "base": "2026-10-30",
+          "calculado": "-17.10034369184714006381449846",
+          "caixa": "-17.10",
+          "diferenca_pp": "-0.00034369184714006381449846",
+          "compativel": true
+        },
+        "ano": {
+          "base": "2025-12-31",
+          "calculado": "-32.57949497209204405900980039",
+          "caixa": "-32.57",
+          "diferenca_pp": "-0.00949497209204405900980039",
+          "compativel": true
+        },
+        "12m": {
+          "base": "2025-11-26",
+          "calculado": "-33.44310677022870019706174126",
+          "caixa": "-33.44",
+          "diferenca_pp": "-0.00310677022870019706174126",
+          "compativel": true
+        }
+      },
+      "cota_cvm_mais_proxima": "2026-11-25",
+      "diferenca_mesma_data_pct": "-0.8341772318044579078382555300",
+      "periodos_acumulados_disponiveis": 3,
+      "periodos_acumulados_compativeis": 3,
+      "resultado": "indicio_cota_preliminar"
+    },
+    {
+      "fundo": "CAIXA CAPITAL PROTEGIDO CÍCLICO III FIC FIF MM LP - RESP LTDA",
+      "cnpj": "44683343000173",
+      "grupo": "revisar_possivel_defasagem",
+      "data_caixa": "2026-11-26",
+      "cota_caixa": "1.59355200",
+      "homologado": false,
+      "publicar": false,
+      "cota_cvm_mesma_data": "1.597604000000",
+      "cota_cvm_anterior": "1.593619000000",
+      "data_cvm_anterior": "2026-11-25",
+      "comparacoes": {
+        "dia": {
+          "base": "2026-11-25",
+          "calculado": "-0.0042042671428992751717945100",
+          "caixa": "-0.004",
+          "diferenca_pp": "-0.0002042671428992751717945100",
+          "compativel": true
+        },
+        "mes": {
+          "base": "2026-10-30",
+          "calculado": "0.496062902743670562772200800",
+          "caixa": "0.49",
+          "diferenca_pp": "0.006062902743670562772200800",
+          "compativel": true
+        },
+        "ano": {
+          "base": "2025-12-31",
+          "calculado": "6.725603262944284824496192600",
+          "caixa": "6.72",
+          "diferenca_pp": "0.005603262944284824496192600",
+          "compativel": true
+        },
+        "12m": {
+          "base": "2025-11-26",
+          "calculado": "9.624639870559779423297588700",
+          "caixa": "9.62",
+          "diferenca_pp": "0.004639870559779423297588700",
+          "compativel": true
+        }
+      },
+      "cota_cvm_mais_proxima": "2026-11-25",
+      "diferenca_mesma_data_pct": "0.254274727150416177194092200",
+      "periodos_acumulados_disponiveis": 3,
+      "periodos_acumulados_compativeis": 3,
+      "resultado": "indicio_cota_preliminar"
+    },
+    {
+      "fundo": "CAIXA FIC FIF CAPITAL PROTEGIDO CESTA AGRO MM",
+      "cnpj": "42229068000197",
+      "grupo": "revisar_possivel_defasagem",
+      "data_caixa": "2026-11-26",
+      "cota_caixa": "1.43829300",
+      "homologado": false,
+      "publicar": false,
+      "cota_cvm_mesma_data": "1.438964000000",
+      "cota_cvm_anterior": "1.438350000000",
+      "data_cvm_anterior": "2026-11-25",
+      "comparacoes": {
+        "dia": {
+          "base": "2026-11-25",
+          "calculado": "-0.0039628741266033997288559800",
+          "caixa": "-0.003",
+          "diferenca_pp": "-0.0009628741266033997288559800",
+          "compativel": true
+        },
+        "mes": {
+          "base": "2026-10-30",
+          "calculado": "0.730321143805611875072223200",
+          "caixa": "0.73",
+          "diferenca_pp": "0.000321143805611875072223200",
+          "compativel": true
+        },
+        "ano": {
+          "base": "2025-12-31",
+          "calculado": "6.055822074878739033422162200",
+          "caixa": "6.05",
+          "diferenca_pp": "0.005822074878739033422162200",
+          "compativel": true
+        },
+        "12m": {
+          "base": "2025-11-26",
+          "calculado": "7.762084614214654605965566600",
+          "caixa": "7.76",
+          "diferenca_pp": "0.002084614214654605965566600",
+          "compativel": true
+        }
+      },
+      "cota_cvm_mais_proxima": "2026-11-25",
+      "diferenca_mesma_data_pct": "0.046652524902784064164951100",
+      "periodos_acumulados_disponiveis": 3,
+      "periodos_acumulados_compativeis": 3,
+      "resultado": "indicio_cota_preliminar"
+    },
+    {
+      "fundo": "CAIXA EXPERT GIANT ZARATHUSTRA FIC MULTIMERCADO - RESP LTDA",
+      "cnpj": "40209061000188",
+      "grupo": "revisar_possivel_defasagem",
+      "data_caixa": "2026-11-26",
+      "cota_caixa": "1.36609800",
+      "homologado": false,
+      "publicar": false,
+      "cota_cvm_mesma_data": "1.376362000000",
+      "cota_cvm_anterior": "1.366126000000",
+      "data_cvm_anterior": "2026-11-25",
+      "comparacoes": {
+        "dia": {
+          "base": "2026-11-25",
+          "calculado": "-0.0020495913261295078199229100",
+          "caixa": "-0.002",
+          "diferenca_pp": "-0.0000495913261295078199229100",
+          "compativel": true
+        },
+        "mes": {
+          "base": "2026-10-30",
+          "calculado": "3.317415828060691224094978600",
+          "caixa": "3.31",
+          "diferenca_pp": "0.007415828060691224094978600",
+          "compativel": true
+        },
+        "ano": {
+          "base": "2025-12-31",
+          "calculado": "6.435703734176031713382823200",
+          "caixa": "6.43",
+          "diferenca_pp": "0.005703734176031713382823200",
+          "compativel": true
+        },
+        "12m": {
+          "base": "2025-11-26",
+          "calculado": "6.192044563256301688145822500",
+          "caixa": "6.19",
+          "diferenca_pp": "0.002044563256301688145822500",
+          "compativel": true
+        }
+      },
+      "cota_cvm_mais_proxima": "2026-11-25",
+      "diferenca_mesma_data_pct": "0.751337019745289137382530400",
+      "periodos_acumulados_disponiveis": 3,
+      "periodos_acumulados_compativeis": 3,
+      "resultado": "indicio_cota_preliminar"
+    },
+    {
+      "fundo": "CAIXA FIC FIF EXPERT PIMCO INCOME IE MM LP RESP LTDA",
+      "cnpj": "51659921000100",
+      "grupo": "revisar_tolerancia_ou_identidade",
+      "data_caixa": "2026-11-26",
+      "cota_caixa": "1.45273500",
+      "homologado": false,
+      "publicar": false,
+      "cota_cvm_mesma_data": "1.452742000000",
+      "cota_cvm_anterior": "1.452790000000",
+      "data_cvm_anterior": "2026-11-25",
+      "comparacoes": {
+        "dia": {
+          "base": "2026-11-25",
+          "calculado": "-0.0037858190103180776299396300",
+          "caixa": "-0.003",
+          "diferenca_pp": "-0.0007858190103180776299396300",
+          "compativel": true
+        },
+        "mes": {
+          "base": "2026-10-30",
+          "calculado": "0.320213134746405284725205100",
+          "caixa": "0.32",
+          "diferenca_pp": "0.000213134746405284725205100",
+          "compativel": true
+        },
+        "ano": {
+          "base": "2025-12-31",
+          "calculado": "5.447161553034427193345382500",
+          "caixa": "5.44",
+          "diferenca_pp": "0.007161553034427193345382500",
+          "compativel": true
+        },
+        "12m": {
+          "base": "2025-11-26",
+          "calculado": "6.938269242094105176373594000",
+          "caixa": "6.93",
+          "diferenca_pp": "0.008269242094105176373594000",
+          "compativel": true
+        }
+      },
+      "cota_cvm_mais_proxima": "",
+      "diferenca_mesma_data_pct": "0.000481849752363645124541000",
+      "periodos_acumulados_disponiveis": 3,
+      "periodos_acumulados_compativeis": 3,
+      "resultado": "indicio_cota_preliminar"
+    },
+    {
+      "fundo": "FIC FIF CAIXA EXPERT BTG PACTUAL X10 MM LP RESP LTDA",
+      "cnpj": "17433039000103",
+      "grupo": "revisar_tolerancia_ou_identidade",
+      "data_caixa": "2026-11-26",
+      "cota_caixa": "7.10428300",
+      "homologado": false,
+      "publicar": false,
+      "cota_cvm_mesma_data": "7.104358000000",
+      "cota_cvm_anterior": "7.104576000000",
+      "data_cvm_anterior": "2026-11-25",
+      "comparacoes": {
+        "dia": {
+          "base": "2026-11-25",
+          "calculado": "-0.0041241025502436739363475000",
+          "caixa": "-0.004",
+          "diferenca_pp": "-0.0001241025502436739363475000",
+          "compativel": true
+        },
+        "mes": {
+          "base": "2026-10-30",
+          "calculado": "0.740463963392282969598266600",
+          "caixa": "0.74",
+          "diferenca_pp": "0.000463963392282969598266600",
+          "compativel": true
+        },
+        "ano": {
+          "base": "2025-12-31",
+          "calculado": "10.46401122010912240274531940",
+          "caixa": "10.46",
+          "diferenca_pp": "0.00401122010912240274531940",
+          "compativel": true
+        },
+        "12m": {
+          "base": "2025-11-26",
+          "calculado": "11.19045740905252099919678110",
+          "caixa": "11.19",
+          "diferenca_pp": "0.00045740905252099919678110",
+          "compativel": true
+        }
+      },
+      "cota_cvm_mais_proxima": "",
+      "diferenca_mesma_data_pct": "0.001055701187579379931796100",
+      "periodos_acumulados_disponiveis": 3,
+      "periodos_acumulados_compativeis": 3,
+      "resultado": "indicio_cota_preliminar"
+    },
+    {
+      "fundo": "CAIXA FIC FIF EXPERT SPX NIMITZ MULTIMERCADO RESP LTDA",
+      "cnpj": "34660453000166",
+      "grupo": "revisar_possivel_defasagem",
+      "data_caixa": "2026-11-26",
+      "cota_caixa": "1.93605800",
+      "homologado": false,
+      "publicar": false,
+      "cota_cvm_mesma_data": "1.928336000000",
+      "cota_cvm_anterior": "1.936097000000",
+      "data_cvm_anterior": "2026-11-25",
+      "comparacoes": {
+        "dia": {
+          "base": "2026-11-25",
+          "calculado": "-0.0020143618837279330529410500",
+          "caixa": "-0.002",
+          "diferenca_pp": "-0.0000143618837279330529410500",
+          "compativel": true
+        },
+        "mes": {
+          "base": "2026-10-30",
+          "calculado": "2.431078012473361310570612900",
+          "caixa": "2.43",
+          "diferenca_pp": "0.001078012473361310570612900",
+          "compativel": true
+        },
+        "ano": {
+          "base": "2025-12-31",
+          "calculado": "9.596915075124849563493546100",
+          "caixa": "9.59",
+          "diferenca_pp": "0.006915075124849563493546100",
+          "compativel": true
+        },
+        "12m": {
+          "base": "2025-11-26",
+          "calculado": "10.41320447616321046430327130",
+          "caixa": "10.41",
+          "diferenca_pp": "0.00320447616321046430327130",
+          "compativel": true
+        }
+      },
+      "cota_cvm_mais_proxima": "2026-11-25",
+      "diferenca_mesma_data_pct": "-0.3988516872944922104606370300",
+      "periodos_acumulados_disponiveis": 3,
+      "periodos_acumulados_compativeis": 3,
+      "resultado": "indicio_cota_preliminar"
+    },
+    {
+      "fundo": "CAIXA FIC FIF AÇÕES MULTIGESTOR RESP LTDA",
+      "cnpj": "30068224000104",
+      "grupo": "revisar_divergencia_sem_correspondencia",
+      "data_caixa": "2026-11-26",
+      "cota_caixa": "1.18963600",
+      "homologado": false,
+      "publicar": false,
+      "cota_cvm_mesma_data": "1.262339000000",
+      "cota_cvm_anterior": "1.190058000000",
+      "data_cvm_anterior": "2026-11-25",
+      "comparacoes": {
+        "dia": {
+          "base": "2026-11-25",
+          "calculado": "-0.0354604565491765947542052600",
+          "caixa": "-0.035",
+          "diferenca_pp": "-0.0004604565491765947542052600",
+          "compativel": true
+        },
+        "mes": {
+          "base": "2026-10-30",
+          "calculado": "3.723324486543230113031984500",
+          "caixa": "3.72",
+          "diferenca_pp": "0.003324486543230113031984500",
+          "compativel": true
+        },
+        "ano": {
+          "base": "2025-12-31",
+          "calculado": "-7.571797509424345734415255480",
+          "caixa": "-7.57",
+          "diferenca_pp": "-0.001797509424345734415255480",
+          "compativel": true
+        },
+        "12m": {
+          "base": "2025-11-26",
+          "calculado": "-8.797801891146386751242339350",
+          "caixa": "-8.79",
+          "diferenca_pp": "-0.007801891146386751242339350",
+          "compativel": true
+        }
+      },
+      "cota_cvm_mais_proxima": "2026-11-25",
+      "diferenca_mesma_data_pct": "6.111365157073256021169500600",
+      "periodos_acumulados_disponiveis": 3,
+      "periodos_acumulados_compativeis": 3,
+      "resultado": "indicio_cota_preliminar"
+    },
+    {
+      "fundo": "CAIXA EXPERT VERDE AM AÇÕES FIC FIF EM AÇÕES - RESP LTDA",
+      "cnpj": "30068071000197",
+      "grupo": "revisar_possivel_defasagem",
+      "data_caixa": "2026-11-26",
+      "cota_caixa": "971.41697400",
+      "homologado": false,
+      "publicar": false,
+      "cota_cvm_mesma_data": "1012.389140000000",
+      "cota_cvm_anterior": "971.448745000000",
+      "data_cvm_anterior": "2026-11-25",
+      "comparacoes": {
+        "dia": {
+          "base": "2026-11-25",
+          "calculado": "-0.0032704761999563857586742800",
+          "caixa": "-0.003",
+          "diferenca_pp": "-0.0002704761999563857586742800",
+          "compativel": true
+        },
+        "mes": {
+          "base": "2026-10-30",
+          "calculado": "1.698559467903338625802513900",
+          "caixa": "1.69",
+          "diferenca_pp": "0.008559467903338625802513900",
+          "compativel": true
+        },
+        "ano": {
+          "base": "2025-12-31",
+          "calculado": "-0.9114498066906337355259215100",
+          "caixa": "-0.91",
+          "diferenca_pp": "-0.0014498066906337355259215100",
+          "compativel": true
+        },
+        "12m": {
+          "base": "2025-11-26",
+          "calculado": "-2.080030669038777635234728670",
+          "caixa": "-2.08",
+          "diferenca_pp": "-0.000030669038777635234728670",
+          "compativel": true
+        }
+      },
+      "cota_cvm_mais_proxima": "2026-11-25",
+      "diferenca_mesma_data_pct": "4.217773324599123177355556500",
+      "periodos_acumulados_disponiveis": 3,
+      "periodos_acumulados_compativeis": 3,
+      "resultado": "indicio_cota_preliminar"
+    },
+    {
+      "fundo": "CAIXA EXPERT CLARITAS VALOR FIC FIF AÇÕES - RESP LTDA",
+      "cnpj": "30068060000107",
+      "grupo": "revisar_possivel_defasagem",
+      "data_caixa": "2026-11-26",
+      "cota_caixa": "1410.62821000",
+      "homologado": false,
+      "publicar": false,
+      "cota_cvm_mesma_data": "1502.207951000000",
+      "cota_cvm_anterior": "1410.666799000000",
+      "data_cvm_anterior": "2026-11-25",
+      "comparacoes": {
+        "dia": {
+          "base": "2026-11-25",
+          "calculado": "-0.0027355148662572301738846000",
+          "caixa": "-0.002",
+          "diferenca_pp": "-0.0007355148662572301738846000",
+          "compativel": true
+        },
+        "mes": {
+          "base": "2026-10-30",
+          "calculado": "1.776408553393070662435051900",
+          "caixa": "1.77",
+          "diferenca_pp": "0.006408553393070662435051900",
+          "compativel": true
+        },
+        "ano": {
+          "base": "2025-12-31",
+          "calculado": "-5.693788452988213998349306600",
+          "caixa": "-5.69",
+          "diferenca_pp": "-0.003788452988213998349306600",
+          "compativel": true
+        },
+        "12m": {
+          "base": "2025-11-26",
+          "calculado": "-7.368615936368111087690842280",
+          "caixa": "-7.36",
+          "diferenca_pp": "-0.008615936368111087690842280",
+          "compativel": true
+        }
+      },
+      "cota_cvm_mais_proxima": "2026-11-25",
+      "diferenca_mesma_data_pct": "6.492124597451514173249094500",
+      "periodos_acumulados_disponiveis": 3,
+      "periodos_acumulados_compativeis": 3,
+      "resultado": "indicio_cota_preliminar"
+    }
+  ]
+}
