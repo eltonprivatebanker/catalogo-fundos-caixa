@@ -29,6 +29,7 @@ jobs:
       - name: Testes e coleta de laboratorio
         id: motor
         run: |
+          rm -f laboratorio-integracao/diagnostico_execucao.json
           python laboratorio-integracao/motor/executar.py --self-test
           python laboratorio-integracao/motor/executar.py
       - name: Guardar diagnostico isolado
@@ -36,7 +37,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [ ! -f laboratorio-integracao/diagnostico_execucao.json ]; then
+          if ! python -c 'import json,os,pathlib; p=pathlib.Path("laboratorio-integracao/diagnostico_execucao.json"); assert p.is_file() and json.loads(p.read_text()).get("run_id")==os.environ.get("GITHUB_RUN_ID")'; then
             python -c 'import json,os,datetime,pathlib; p=pathlib.Path("laboratorio-integracao/diagnostico_execucao.json"); p.write_text(json.dumps({"versao":1,"estado":"falha","fim":datetime.datetime.now(datetime.timezone.utc).isoformat(),"erro":"Motor nao produziu diagnostico; consultar logs do Actions","run_id":os.environ.get("GITHUB_RUN_ID",""),"homologado":False,"publicar":False,"etapas":[]},ensure_ascii=False),encoding="utf-8")'
           fi
           git config user.name "github-actions[bot]"
@@ -55,6 +56,5 @@ jobs:
           name: laboratorio-integracao-${{ github.run_id }}
           path: |
             laboratorio-integracao/diagnostico_execucao.json
-            laboratorio-integracao/triagem_com_cdi.csv
           if-no-files-found: warn
           retention-days: 14
