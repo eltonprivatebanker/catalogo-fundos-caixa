@@ -1,0 +1,53 @@
+name: V927.2 - Fixar relatorio auditado
+on:
+  push:
+    branches:
+      - Testes-da-versão-01
+    paths:
+      - '.github/workflows/fixar-auditoria-v927-2.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: fixar-auditoria-v927-2
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    if: github.ref == 'refs/heads/Testes-da-versão-01'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: Testes-da-versão-01
+      - name: Baixar exclusivamente o artefato auditado
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 48208001508 --name auditoria-asset-cvm-v927-1 --dir /tmp/v9272
+          echo 'e804c26f848a5b4742b15f8bd7eb95c6b21fba1d2e87eced19196d40a83aec0b  /tmp/v9272/auditoria.json' | sha256sum -c -
+          echo '62b374977d3899ef64726eaefebb28cded24d244631ab880b623cfc9ad871bd9  fundos.json' | sha256sum -c -
+      - name: Verificar escopo e flags do relatorio
+        run: |
+          python - <<'PY'
+          import json
+          from collections import Counter
+          p=json.load(open('/tmp/v9272/auditoria.json'))
+          assert p['versao']=='927.1'
+          assert all(p[k] is False for k in ('homologado','publicar','aplicar'))
+          assert p['total_catalogo']==210 and p['total_validado_anterior']==122 and p['total_pendente']==88
+          c=Counter(r['status'] for r in p['registros'])
+          assert len(p['registros'])==88 and c['candidato_duas_ancoras_exatas']==56
+          print(dict(c))
+          PY
+      - name: Fixar arquivo historico somente na branch de laboratorio
+        run: |
+          target=laboratorio-integracao/auditoria_asset_cvm_v927_1_snapshot.json
+          cp /tmp/v9272/auditoria.json "$target"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$target"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'V927.2: fixar relatorio experimental auditado de 56 candidatos'
+          git push origin HEAD:refs/heads/Testes-da-versão-01
