@@ -65,7 +65,12 @@ def approve(old,new,asset_hash):
     require(nq>=oq and all(nc[p]>=oc[p] for p in PERIODS),"Cobertura caiu")
     return {"data_referencia":new["data_referencia"],"cotas":nq,"calculos":dict(nc)}
 def market(old,new):
-    def stamp(x): return datetime.strptime(x["atualizado_em"],"%d/%m/%Y %H:%M")
+    def stamp(x):
+        raw=x["atualizado_em"]
+        for fmt in ("%d/%m/%Y %H:%M:%S","%d/%m/%Y %H:%M"):
+            try: return datetime.strptime(raw,fmt)
+            except ValueError: pass
+        raise ValueError("Horário de indicadores inválido")
     require(stamp(new)>=stamp(old),"Indicadores retrocederam")
     for k,fields in {"cdi":["valor","mensal","acum_12m"],"selic_meta":["valor"],"ipca":["ultimo_mes","acum_12m"]}.items():
         for f in fields: number(new["cards"][k][f])
