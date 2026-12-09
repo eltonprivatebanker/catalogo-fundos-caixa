@@ -1,0 +1,3353 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-09T02:22:19.038702+00:00",
+  "counts": {
+    "unavailable": 418
+  },
+  "entries": {
+    "5395|08070838000163": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5395.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.002547+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5395.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.002869+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5461|05164358000173": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5461.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.003240+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5461.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.004631+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5565|10577509000155": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5565.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.007000+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5565.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.007991+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5929|17502937000168": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5929.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.312515+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5929.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.313895+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "85|01165796000103": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_85.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.315973+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_0085.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.318170+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5251|04602186000100": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5251.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.319580+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5251.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.320958+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5392|05164370000188": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5392.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.418853+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5392.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.420767+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5492|08070841000187": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5492.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.423241+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5492.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.424656+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "54|00068305000135": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_54.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.425812+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_0054.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.427582+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "84|03737190000112": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_84.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.524596+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_0084.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.527121+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5184|10740658000193": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5184.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.530095+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5184.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.531629+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5582|14120520000142": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5582.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.534141+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5582.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.539935+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "55|00834074000123": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_55.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.630094+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_0055.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.632023+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "89|03164294000185": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_89.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.633938+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_0089.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.644448+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5187|11060913000110": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5187.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.650639+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5187.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.652264+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5203|03915903000190": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5203.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.738288+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5203.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.740428+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "5420|11060594000142": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5420.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.742040+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5420.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.743589+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "5948|10551370000170": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5948.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.746108+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5948.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.826702+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5396|03737217000177": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5396.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.829151+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5396.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.831123+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "5462|05164356000184": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5462.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.832661+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5462.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.853300+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "5930|17502869000137": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5930.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.932575+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5930.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.934822+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "5902|16916060000199": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5902.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.936249+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5902.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.938040+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "59|68623479000156": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_59.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.939166+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_0059.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:12.940837+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5157|10646885000154": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5157.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.041126+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5157.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.043036+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5566|10577505000177": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5566.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.045127+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5566.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.046426+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "5908|17322725000107": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5908.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.048196+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5908.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.049606+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "5156|10646888000198": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5156.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.148119+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5156.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.150198+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5206|04885824000147": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5206.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.152486+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5206.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.160033+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5390|05900798000141": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5390.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.161709+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5390.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.163246+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "5569|10577519000190": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5569.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.230661+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5569.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.232651+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "58|01165781000137": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_58.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.259647+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_0058.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.261329+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "88|05114716000133": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_88.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.263161+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_0088.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.263897+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5202|03915910000192": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5202.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.318428+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5202.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.320380+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5490|03737200000110": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5490.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.367113+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5490.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.368960+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "6481|35536532000122": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6481.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.370982+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6481.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.468577+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "6601|45443366000173": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6601.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.470847+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6601.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.472763+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "83|02201163000168": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_83.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.474381+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_0083.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.492045+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5394|08046355000123": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5394.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.554154+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5394.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.555695+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5563|14507699000195": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5563.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.557628+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5563.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.559259+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "6621|42229068000197": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6621.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.561006+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6621.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.576047+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "53|01525057000177": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_53.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.643222+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_0053.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.644899+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "87|03218183000104": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_87.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.649932+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_0087.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.651714+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5301|04885820000169": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5301.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.652904+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5301.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.687396+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5975|21918896000162": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5975.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.724550+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5975.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.726015+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5993|23215097000155": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5993.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.732443+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5993.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.734622+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "86|02201164000102": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_86.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.736238+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_0086.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.766345+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5148|10384413000170": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5148.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.805930+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5148.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.807636+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5393|05164361000197": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5393.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.811427+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5393.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.820008+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5972|15154319000149": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5972.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.821606+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5972.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.847142+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "57|02323746000161": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_57.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.911249+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_0057.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.913012+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5154|10551353000133": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5154.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.916525+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5154.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:13.929579+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5171|10731794000117": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5171.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.007986+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5171.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.009919+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5189|11061230000187": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5189.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.011623+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5189.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.013064+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "5946|30068141000107": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5946.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.095275+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5946.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.098142+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "5980|22791329000150": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5980.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.262761+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5980.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.264753+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "48|03914671000156": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_48.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.276010+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_0048.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.281491+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "82|03737188000143": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_82.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.314907+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_0082.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.318451+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "5460|05164364000120": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5460.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.342145+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5460.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.344391+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5576|14120511000151": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5576.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.354931+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5576.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.363321+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "5567|10577512000179": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5567.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.419865+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5567.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.429562+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5969|19769018000180": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5969.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.435310+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5969.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.436652+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5168|10646895000190": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5168.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.438407+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5168.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.441032+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5911|17433039000103": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5911.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.498119+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5911.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.509431+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "6445|29157520000194": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6445.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.515779+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6445.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.517565+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "6520|39594941000136": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6520.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.519117+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6520.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.520648+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5205|04885818000190": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5205.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.583354+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5205.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.591615+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "56|00834072000134": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_56.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.687116+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_0056.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.688850+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5188|11061217000128": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5188.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.707433+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5188.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.711380+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5204|03555959000181": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5204.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.713413+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5204.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.714767+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5253|04885832000193": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5253.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.773063+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5253.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.777274+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5397|10551375000101": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5397.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.788755+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5397.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.804659+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5445|13058816000118": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5445.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.807444+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5445.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.809243+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5464|10740670000106": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5464.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.858692+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5464.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.860932+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5498|10740508000180": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5498.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.866923+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5498.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.887102+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5978|22791154000181": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5978.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.889237+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5978.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.891286+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "6160|15154441000115": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6160.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.950569+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6160.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.955572+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "6446|29157511000101": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6446.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.958367+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6446.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.968691+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "6530|40209029000100": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6530.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.970941+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6530.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:14.972546+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "7799|50568762000167": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7799.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.039549+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7799.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.041190+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "7908|54390568000195": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7908.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.053547+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7908.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.055725+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "7924|56208863000103": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7924.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.118236+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7924.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.119796+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "7940|59861817000105": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7940.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.140155+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7940.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.142391+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "8517|68375792000112": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_8517.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.198687+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_8517.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.200511+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "5571|10577516000157": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5571.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.218495+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5571.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.221239+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "5940|17687735000138": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5940.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.222778+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5940.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.240960+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "6425|30068169000144": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6425.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.281134+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6425.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.286171+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "6591|42120405000103": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6591.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.299592+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6591.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.301737+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "7877|51408738000123": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7877.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.303813+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7877.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.320321+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "6397|30068060000107": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6397.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.363285+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6397.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.364886+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "6482|35536542000168": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6482.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.382746+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6482.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.384757+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "6634|45163710000170": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6634.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.387432+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6634.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.410013+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "6999|30036235000102": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6999.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.446527+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6999.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.448074+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "6619|45443514000150": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6619.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.463668+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6619.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.465262+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "7855|50569054000140": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7855.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.470348+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7855.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.491938+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "7925|56209124000136": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7925.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.527542+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7925.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.536636+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5410|10322668000109": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5410.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.542472+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5410.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.550619+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "6353|29157485000103": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6353.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.552190+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6353.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.578527+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5132|09548725000193": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5132.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.608260+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5132.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.623347+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5475|14239659000100": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5475.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.628339+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5475.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.637748+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5568|10577503000188": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5568.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.639236+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5568.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.666913+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5970|14120488000103": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5970.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.689961+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5970.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.708369+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "7910|54483566000140": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7910.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.709929+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7910.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.727552+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "6440|34660333000169": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6440.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.731061+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6440.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.746411+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "6475|34660453000166": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6475.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.787323+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6475.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.790566+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "6608|44683343000173": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6608.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.817170+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6608.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.821558+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "7869|50803936000129": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7869.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.829759+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7869.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.872553+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "7935|56209706000112": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7935.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.878337+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7935.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.896483+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "7971|59815671000153": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7971.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.914700+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7971.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.919289+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "7987|63455348000193": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7987.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.950681+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7987.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.958513+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "8520|68538613000110": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_8520.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.971046+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_8520.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.980084+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "6421|30068224000104": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6421.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.997009+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6421.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:15.998955+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "6535|40209061000188": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6535.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.035564+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6535.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.051089+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "6996|52699555000177": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6996.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.054005+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6996.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.065906+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "7864|50658938000171": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7864.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.077499+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7864.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.082940+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "7934|56209467000109": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7934.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.117764+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7934.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.136068+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "6620|45443601000107": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6620.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.137857+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6620.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.156089+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "7874|51408514000111": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7874.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.173844+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7874.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.197987+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "6602|45443475000190": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6602.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.215384+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6602.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.216990+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "7992|65794476000197": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7992.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.235097+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7992.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.256155+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "8524|68692031000194": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_8524.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.278693+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_8524.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.307587+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "6994|30068071000197": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6994.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.308815+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6994.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.313107+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "7862|50642114000103": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7862.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.326142+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7862.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.339985+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "5570|10577485000134": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5570.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.368019+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5570.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.387892+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5954|18007710000109": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5954.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.394702+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5954.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.397084+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "6623|45443651000194": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6623.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.419227+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6623.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.422340+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "5982|23215008000170": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5982.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.456997+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5982.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.485015+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "6533|40194314000197": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6533.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.486543+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6533.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.488035+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "6600|45160183000140": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6600.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.500913+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6600.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.502838+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "7887|56349290000138": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7887.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.539091+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7887.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.566792+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "7938|60138811000185": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7938.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.568869+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7938.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.571150+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5834|15154422000199": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5834.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.596695+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5834.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.601731+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "6286|20139534000100": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6286.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.623814+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6286.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.650237+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "6420|30068205000170": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6420.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.658145+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6420.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.660523+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "6518|39528038000177": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6518.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.688006+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6518.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.694914+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "7991|65795384000121": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7991.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.705240+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7991.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.729764+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5133|09548719000136": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5133.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.738593+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5133.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.743628+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "6478|35536497000141": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6478.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.770114+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6478.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.787887+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5833|15154429000100": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5833.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.789596+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5833.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.812007+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5892|16877609000183": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5892.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.822615+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5892.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.828884+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "7876|51408950000190": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7876.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.851869+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7876.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.870483+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "7980|62769135000173": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7980.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.872175+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7980.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.891114+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "8528|68693513000169": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_8528.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.902073+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_8528.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.909172+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5053|03737227000102": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5053.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.930630+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5053.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.949403+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "5403|05114733000170": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5403.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.950574+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5403.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.977126+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "6399|30068135000150": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6399.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.991803+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6399.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:16.996636+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "6447|30068271000140": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6447.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.019008+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6447.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.039420+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "6499|30068049000147": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6499.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.056279+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6499.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.071553+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "6532|40194309000184": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6532.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.097933+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6532.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.121181+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "5408|09181287000178": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5408.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.143097+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5408.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.185591+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "7909|54390771000161": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7909.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.202248+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7909.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.216044+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "7798|50470807000166": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7798.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.239235+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7798.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.259707+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "7875|51659921000100": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7875.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.265166+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7875.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.285623+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "7990|65795043000156": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7990.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.289025+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7990.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.298031+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "5066|05164366000110": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5066.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.319342+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5066.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.344507+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "5402|03737211000108": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5402.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.346489+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5402.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.366894+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "7972|61160298000191": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7972.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.368742+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7972.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.379818+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "7999|65789297000161": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7999.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.401523+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7999.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.430646+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "5823|14508652000146": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5823.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.432383+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5823.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.449841+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "6273|19769046000106": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6273.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.451526+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6273.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.459254+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "6439|34660276000118": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6439.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.481849+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6439.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.511354+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "6593|43760251000187": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6593.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.513113+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6593.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.531721+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "6950|54439846000151": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6950.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.539648+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6950.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.567927+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "6617|45102454000101": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6617.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.590415+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6617.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.592050+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "8503|67702501000190": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_8503.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.608608+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_8503.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.618329+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "8523|68691547000114": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_8523.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.639881+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_8523.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.646381+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5080|09181268000141": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5080.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.671089+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5080.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.673061+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "7916|55986292000175": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7916.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.687429+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7916.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.708111+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "7932|68786122000199": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7932.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.718586+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7932.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.728656+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "8500|66034762000117": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_8500.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.752838+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_8500.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.754431+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5901|16916063000122": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5901.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.770789+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5901.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.785950+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "8526|68692457000148": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_8526.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.799154+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_8526.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.814942+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5859|17098794000170": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5859.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.839847+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5859.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.841680+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "7931|58113332000162": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7931.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.854009+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7931.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.866710+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "6479|35536472000148": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6479.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.887129+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6479.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.897104+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5825|14386926000171": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5825.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.921195+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5825.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.922907+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "6606|42196029000130": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6606.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.938025+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6606.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.951300+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "7861|51255391000126": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7861.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.973852+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7861.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:17.988158+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "8512|68100663000111": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_8512.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.001746+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_8512.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.019508+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5487|14507897000159": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5487.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.029651+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5487.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.056700+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "6589|42066916000194": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6589.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.074883+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6589.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.086944+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "5411|10322633000170": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5411.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.097782+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5411.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.136445+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "8522|68693139000100": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_8522.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.158763+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_8522.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.166826+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "46|03191874000161": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_46.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.177474+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_0046.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.180403+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "5832|15154410000164": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5832.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.219991+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5832.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.242859+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "5928|17503172000180": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5928.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.246849+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5928.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.260313+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "7880|51943346000164": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7880.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.262193+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7880.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.291369+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "7914|55036101000104": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7914.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.314154+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7914.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.324600+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "7989|69516203000131": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7989.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.327287+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7989.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.340209+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "8527|68692739000145": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_8527.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.341746+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_8527.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.370837+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "5404|03737206000197": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5404.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.397409+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5404.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.407578+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5824|14508605000100": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5824.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.412161+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5824.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.417762+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "7978|62890286000185": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7978.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.419342+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7978.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.451215+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "6422|30068214000160": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6422.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.478225+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6422.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.490647+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5406|07986178000100": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5406.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.492052+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5406.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.501370+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "6360|31887401000139": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6360.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.503272+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_6360.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.535651+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5842|15154236000150": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5842.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.564375+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5842.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.570944+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5826|14508643000155": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5826.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.572680+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5826.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.585220+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5401|03737207000131": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5401.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.599567+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5401.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.630166+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5414|09548729000171": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5414.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.646205+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5414.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.654568+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "7787|49852449000177": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7787.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.660936+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7787.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.665063+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "7936|56209979000167": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7936.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.687306+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7936.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.714279+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "8521|68538922000190": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_8521.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.732987+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_8521.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.734684+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "5398|10551382000103": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5398.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.741235+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5398.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.744643+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5413|10740552000190": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5413.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.777171+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5413.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.794993+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "7928|68785726000110": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_7928.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.818033+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_7928.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.823542+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "8515|68258527000154": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_8515.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.831390+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_8515.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.857693+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "8530|68801932000177": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_8530.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.878105+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_8530.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.897273+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    },
+    "5841|15154220000147": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5841.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.911073+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5841.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.912752+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      }
+    },
+    "5405|07986172000125": {
+      "boletim": {
+        "url": "https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_5405.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.944761+00:00",
+        "http_status": 429,
+        "reason": "HTTP 429"
+      },
+      "lamina": {
+        "url": "https://www.caixa.gov.br/downloads/aplicacao-financeira-laminas/LA_5405.pdf",
+        "status": "unavailable",
+        "checked_at": "2026-12-09T02:22:18.957843+00:00",
+        "http_status": 403,
+        "reason": "HTTP 403"
+      }
+    }
+  }
+}
