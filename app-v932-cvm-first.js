@@ -2459,6 +2459,14 @@ function syncDesktopNavUpdateV730(data,opcoes={}){
   const main=document.getElementById('desktopNavUpdateV730');
   const sub=document.getElementById('desktopNavUpdateSubV730');
   if(!box || !main || !sub) return;
+  // O relógio do catálogo indica a geração do snapshot, não a atualização do mercado.
+  const audit=window.__V932_AUDIT__;
+  if(audit){
+    const parts=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(audit.generated));
+    const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));
+    const stamp=formatarAtualizacaoHeader(p.day+'/'+p.month+'/'+p.year+' '+p.hour+':'+p.minute);
+    box.dataset.state='ok';main.textContent=stamp.compacto;main.title='Snapshot financeiro gerado em '+stamp.completo+' (Brasília)';sub.textContent='Snapshot CVM/BCB experimental';return;
+  }
 
   if(opcoes.cache){
     box.dataset.state='cache';
@@ -7419,6 +7427,7 @@ async function carregarDados(){
   const applied=v932ApplySnapshot(built.rows,asset,metaFile.hash,snapshot);
   allRows=built.rows;
   window.__V932_AUDIT__={asof:applied.asof,generated:applied.generated,financial:applied.financial,cdi:applied.counts,total:allRows.length,snapshotHash:finance.hash};
+  syncDesktopNavUpdateV730({});
   window.__V927_CDI_AUDIT__=applied.counts;
   window.__V921_AUDIT__={total:allRows.length,linked:built.linked,unlinked:built.unlinked,financial:applied.financial};
   if(window.parent!==window&&new URLSearchParams(location.search).has('diagnostico')){
