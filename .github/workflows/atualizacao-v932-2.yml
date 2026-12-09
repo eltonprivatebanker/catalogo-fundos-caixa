@@ -1,0 +1,129 @@
+name: V932.2 - Atualizacao automatica CVM e indicadores
+on:
+  schedule:
+    - cron: '0 10 * * 1-5'
+    - cron: '0 17 * * 1-5'
+    - cron: '0 1 * * 2-6'
+  workflow_dispatch:
+    inputs:
+      rotina:
+        description: Rotina a executar
+        type: choice
+        options: [cvm, indicadores]
+        default: cvm
+  push:
+    branches: ['Testes-da-versão-01']
+    paths: ['.github/workflows/atualizacao-v932-2.yml']
+permissions:
+  contents: write
+concurrency:
+  group: catalogo-fundos-atualizacao
+  cancel-in-progress: false
+jobs:
+  cvm:
+    if: github.event_name == 'push' || (github.event_name == 'schedule' && github.event.schedule != '0 10 * * 1-5') || (github.event_name == 'workflow_dispatch' && inputs.rotina == 'cvm')
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      TZ: America/Sao_Paulo
+      BASE_COMERCIAL: 3fe27e4347161b1c489333b540b1596834f27405
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: Testes-da-versão-01
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Preparar base comercial auditada e historico anterior
+        shell: bash
+        run: |
+          set -euo pipefail
+          git worktree add --detach /tmp/caixa-auditada "$BASE_COMERCIAL"
+          mkdir -p /tmp/v932-2
+          mkdir -p laboratorio-integracao/base-comercial-v932-2
+          for f in dados_atuais.csv fundos.json kpis_dashboard.json; do
+            cp "/tmp/caixa-auditada/$f" "laboratorio-integracao/base-comercial-v932-2/$f"
+          done
+          cp /tmp/caixa-auditada/laboratorio-integracao/associacao_v2.json laboratorio-integracao/base-comercial-v932-2/
+          cp /tmp/caixa-auditada/laboratorio-integracao/snapshots/financeiro-v931-4.json /tmp/v932-2/original.json
+          if test -f laboratorio-integracao/snapshots/financeiro-v932-2.json; then
+            cp laboratorio-integracao/snapshots/financeiro-v932-2.json /tmp/v932-2/anterior.json
+          else
+            cp /tmp/v932-2/original.json /tmp/v932-2/anterior.json
+          fi
+          python laboratorio-integracao/validar_publicacao_v932_2.py snapshot /tmp/v932-2/original.json /tmp/v932-2/anterior.json --asset /tmp/caixa-auditada/fundos.json
+      - name: Autotestes, coleta CVM e CDI
+        working-directory: /tmp/caixa-auditada
+        run: |
+          set -euo pipefail
+          python laboratorio-integracao/auditoria_cadastro_cvm_v931_1.py --self-test --output /tmp/v932-2/test.json
+          python laboratorio-integracao/historico_cvm_v926_1.py --self-test --output /tmp/v932-2/test.json
+          python laboratorio-integracao/motor_financeiro_cvm_v931_4.py --self-test --output /tmp/v932-2/test.json
+          python laboratorio-integracao/auditoria_cadastro_cvm_v931_1.py --output /tmp/v932-2/auditoria.json
+          python laboratorio-integracao/motor_financeiro_cvm_v931_4.py --input /tmp/v932-2/auditoria.json --output /tmp/v932-2/candidato.json
+      - name: Impedir retrocesso, troca de identidade ou perda de cobertura
+        run: python laboratorio-integracao/validar_publicacao_v932_2.py snapshot /tmp/v932-2/anterior.json /tmp/v932-2/candidato.json --asset /tmp/caixa-auditada/fundos.json
+      - name: Publicar somente arquivos do laboratorio experimental
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, pathlib, shutil
+          root=pathlib.Path('/tmp/v932-2')
+          a=json.loads((root/'anterior.json').read_text())
+          b=json.loads((root/'candidato.json').read_text())
+          # Se não houve alteração nos valores ou evidências, conservar a geração anterior.
+          same=(a['data_referencia']==b['data_referencia'] and a['registros']==b['registros'])
+          shutil.copyfile(root/('anterior.json' if same else 'candidato.json'), 'laboratorio-integracao/snapshots/financeiro-v932-2.json')
+          print('Sem alteração financeira' if same else 'Novo snapshot aprovado pelas travas experimentais')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- laboratorio-integracao/base-comercial-v932-2/ laboratorio-integracao/snapshots/financeiro-v932-2.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "V932.2: atualizar snapshot CVM-first experimental"
+          git fetch origin Testes-da-versão-01
+          git rebase origin/Testes-da-versão-01
+          git push origin HEAD:Testes-da-versão-01
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: auditoria-financeira-v932-2
+          path: /tmp/v932-2/
+          if-no-files-found: warn
+          retention-days: 14
+  indicadores:
+    if: (github.event_name == 'schedule' && github.event.schedule == '0 10 * * 1-5') || (github.event_name == 'workflow_dispatch' && inputs.rotina == 'indicadores')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TZ: America/Sao_Paulo
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: Testes-da-versão-01
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - name: Coletar somente indicadores e verificar dados
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp mercado_atual.json /tmp/mercado-anterior.json
+          python robo_sipii_simples.py --modo indicadores
+          python laboratorio-integracao/validar_publicacao_v932_2.py market /tmp/mercado-anterior.json mercado_atual.json
+      - name: Publicar somente indicadores
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- mercado_atual.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "V932.2: atualizar indicadores economicos"
+          git fetch origin Testes-da-versão-01
+          git rebase origin/Testes-da-versão-01
+          git push origin HEAD:Testes-da-versão-01
