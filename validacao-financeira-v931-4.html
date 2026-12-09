@@ -11,7 +11,7 @@
 <body>
 <div class="lab">LABORATÓRIO V931.4 · Resultados experimentais, não homologados · Não utilizar para contratação</div>
 <main class="wrap">
-<header class="header"><div><div class="eyebrow">Catálogo de Fundos CAIXA · Engenharia de dados</div><h1>Validação financeira CVM-first</h1><p class="muted">Confira cotas, rentabilidades, CDI e evidências de identidade em uma mesma data-base.</p></div><nav class="nav"><a class="btn" href="./central-controle.html#financeiro">Central de Controle</a><a class="btn" href="./index-catalogo-teste-v930-1-rankings-refinamento.html">Catálogo V930.1</a><a class="btn" href="https://github.com/eltonprivatebanker/catalogo-fundos-caixa/actions/runs/48232977149" target="_blank" rel="noopener">Execução da coleta</a></nav></header>
+<header class="header"><div><div class="eyebrow">Catálogo de Fundos CAIXA · Engenharia de dados</div><h1>Validação financeira CVM-first</h1><p class="muted">Confira cotas, rentabilidades, CDI e evidências de identidade em uma mesma data-base.</p></div><nav class="nav"><a class="btn" href="./central-controle.html#financeiro">Central de Controle</a><a class="btn" href="./index-catalogo-teste-v932-2-automacao.html">Catálogo V932.2</a><a class="btn" href="https://github.com/eltonprivatebanker/catalogo-fundos-caixa/actions/workflows/atualizacao-v932-2.yml" target="_blank" rel="noopener">Execução da coleta</a></nav></header>
 <div class="strip"><div><strong id="base">Carregando snapshot experimental...</strong><div class="status" id="loadStatus" role="status" aria-live="polite">Consultando a base de validação.</div></div><div><label id="fileLabel" for="file">Importar snapshot JSON (alternativa)</label><br><input type="file" id="file" accept=".json,application/json"></div></div>
 <section class="metrics" id="metrics" aria-label="Resumo da cobertura"></section>
 <section class="panel"><h2>Conferência dos fundos</h2><p class="notes">Rentabilidades calculadas exclusivamente com cotas CVM. A cota CAIXA Asset é histórica e aparece somente para conferência. Clique no nome para consultar intervalos, CDI acumulado e divergências de mesma data.</p>
@@ -24,7 +24,7 @@
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-const SNAP="laboratorio-integracao/snapshots/financeiro-v931-4.json";
+const SNAP="laboratorio-integracao/snapshots/financeiro-v932-2.json";
 const RAW="https://raw.githubusercontent.com/eltonprivatebanker/catalogo-fundos-caixa/Testes-da-vers%C3%A3o-01/"+SNAP;
 let data=null,page=0;
 const pageSize=30;
