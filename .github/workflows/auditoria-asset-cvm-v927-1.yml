@@ -1,0 +1,36 @@
+name: V927.1 - Auditoria Asset CVM
+on:
+  push:
+    branches:
+      - Testes-da-versão-01
+    paths:
+      - 'laboratorio-integracao/auditoria_asset_cvm_v927_1.py'
+      - '.github/workflows/auditoria-asset-cvm-v927-1.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: auditoria-asset-cvm-v927-1
+  cancel-in-progress: false
+jobs:
+  auditar:
+    if: github.ref == 'refs/heads/Testes-da-versão-01'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Autotestes
+        run: python laboratorio-integracao/auditoria_asset_cvm_v927_1.py --self-test --output /tmp/audit.json
+      - name: Auditar pendencias com fontes oficiais
+        run: python laboratorio-integracao/auditoria_asset_cvm_v927_1.py --output /tmp/v927-1/auditoria.json
+      - uses: actions/upload-artifact@v6
+        with:
+          name: auditoria-asset-cvm-v927-1
+          path: /tmp/v927-1/auditoria.json
+          if-no-files-found: error
+          retention-days: 14
