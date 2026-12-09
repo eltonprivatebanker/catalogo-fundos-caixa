@@ -1,0 +1,41 @@
+name: V931.3 - Diagnostico de cotas CVM
+on:
+  push:
+    branches:
+      - Testes-da-versão-01
+    paths:
+      - 'laboratorio-integracao/diagnostico_cotas_cvm_v931_3.py'
+      - '.github/workflows/diagnostico-cotas-cvm-v931-3.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: diagnostico-cotas-cvm-v931-3
+  cancel-in-progress: false
+jobs:
+  diagnostico:
+    if: github.ref == 'refs/heads/Testes-da-versão-01'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Autotestes cadastrais e financeiros
+        run: |
+          python laboratorio-integracao/mapa_cadastral_cvm_v931_2.py --self-test --output /tmp/test.json
+          python -m py_compile laboratorio-integracao/diagnostico_cotas_cvm_v931_3.py
+          python laboratorio-integracao/diagnostico_cotas_cvm_v931_3.py --self-test --output /tmp/test.json
+      - name: Atualizar auditoria cadastral
+        run: python laboratorio-integracao/auditoria_cadastro_cvm_v931_1.py --output /tmp/v931-3/auditoria-origem.json
+      - name: Diagnosticar cotas recentes por identidade
+        run: python laboratorio-integracao/diagnostico_cotas_cvm_v931_3.py --input /tmp/v931-3/auditoria-origem.json --output /tmp/v931-3/diagnostico.json
+      - uses: actions/upload-artifact@v6
+        with:
+          name: diagnostico-cotas-cvm-v931-3
+          path: /tmp/v931-3/
+          if-no-files-found: error
+          retention-days: 30
