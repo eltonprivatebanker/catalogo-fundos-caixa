@@ -1,0 +1,50 @@
+name: V931.4 - Motor financeiro CVM e CDI
+on:
+  push:
+    branches:
+      - Testes-da-versão-01
+    paths:
+      - 'laboratorio-integracao/motor_financeiro_cvm_v931_4.py'
+      - '.github/workflows/motor-financeiro-cvm-v931-4.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: motor-financeiro-cvm-v931-4
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    if: github.ref == 'refs/heads/Testes-da-versão-01'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Autotestes
+        run: |
+          python laboratorio-integracao/historico_cvm_v926_1.py --self-test --output /tmp/test.json
+          python laboratorio-integracao/motor_financeiro_cvm_v931_4.py --self-test --output /tmp/test.json
+      - name: Consultar cadastro oficial
+        run: python laboratorio-integracao/auditoria_cadastro_cvm_v931_1.py --output /tmp/v931-4/auditoria.json
+      - name: Gerar snapshot financeiro experimental
+        run: python laboratorio-integracao/motor_financeiro_cvm_v931_4.py --input /tmp/v931-4/auditoria.json --output /tmp/v931-4/snapshot.json
+      - uses: actions/upload-artifact@v6
+        with:
+          name: motor-financeiro-cvm-v931-4
+          path: /tmp/v931-4/snapshot.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Disponibilizar somente snapshot isolado do laboratório
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p laboratorio-integracao/snapshots
+          cp /tmp/v931-4/snapshot.json laboratorio-integracao/snapshots/financeiro-v931-4.json
+          git add -- laboratorio-integracao/snapshots/financeiro-v931-4.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "V931.4: snapshot financeiro experimental, nao homologado"
+          git push origin HEAD:refs/heads/Testes-da-versão-01
