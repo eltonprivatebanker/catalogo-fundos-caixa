@@ -1,0 +1,39 @@
+name: V931.1 - Auditoria cadastral CVM-first
+on:
+  push:
+    branches:
+      - Testes-da-versão-01
+    paths:
+      - 'laboratorio-integracao/auditoria_cadastro_cvm_v931_1.py'
+      - '.github/workflows/auditoria-cadastro-cvm-v931-1.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: auditoria-cadastro-cvm-v931-1
+  cancel-in-progress: false
+jobs:
+  auditar:
+    if: github.ref == 'refs/heads/Testes-da-versão-01'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Validar sintaxe e regras de identidade
+        run: |
+          python -m py_compile laboratorio-integracao/auditoria_cadastro_cvm_v931_1.py
+          python laboratorio-integracao/auditoria_cadastro_cvm_v931_1.py --self-test --output /tmp/auditoria.json
+      - name: Consultar cadastro oficial CVM e gerar inventário
+        run: python laboratorio-integracao/auditoria_cadastro_cvm_v931_1.py --output /tmp/v931-1/auditoria.json
+      - name: Disponibilizar relatórios JSON e CSV
+        uses: actions/upload-artifact@v6
+        with:
+          name: auditoria-cadastro-cvm-v931-1
+          path: /tmp/v931-1/
+          if-no-files-found: error
+          retention-days: 30
