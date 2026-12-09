@@ -1,0 +1,41 @@
+name: Auditoria documental V927.6
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - Testes-da-versão-01
+    paths:
+      - '.github/workflows/auditoria-documentos-v9276.yml'
+      - 'scripts/auditoria_documentos_v9276.py'
+permissions:
+  contents: write
+concurrency:
+  group: auditoria-documental-v9276
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: Testes-da-versão-01
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update -q
+          sudo apt-get install -y poppler-utils
+          python -m pip install requests
+      - run: python scripts/auditoria_documentos_v9276.py
+      - name: Publicar somente relatório documental
+        run: |
+          git config user.name "actions-user"
+          git config user.email "actions@github.com"
+          git add laboratorio-integracao/auditoria_documentos_v9276.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Auditoria documental: PDFs e identidade CNPJ"
+          git fetch origin Testes-da-versão-01
+          git rebase origin/Testes-da-versão-01
+          git push origin HEAD:Testes-da-versão-01
