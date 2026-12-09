@@ -1,0 +1,40 @@
+name: V931.2 - Mapa cadastral CVM-first
+on:
+  push:
+    branches:
+      - Testes-da-versão-01
+    paths:
+      - 'laboratorio-integracao/mapa_cadastral_cvm_v931_2.py'
+      - '.github/workflows/mapa-cadastral-cvm-v931-2.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mapa-cadastral-cvm-v931-2
+  cancel-in-progress: false
+jobs:
+  mapa:
+    if: github.ref == 'refs/heads/Testes-da-versão-01'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Validar regras
+        run: |
+          python -m py_compile laboratorio-integracao/mapa_cadastral_cvm_v931_2.py
+          python laboratorio-integracao/mapa_cadastral_cvm_v931_2.py --self-test --output /tmp/test.json
+      - name: Atualizar auditoria cadastral
+        run: python laboratorio-integracao/auditoria_cadastro_cvm_v931_1.py --output /tmp/v931-2/auditoria-origem.json
+      - name: Construir mapa candidato de identidades
+        run: python laboratorio-integracao/mapa_cadastral_cvm_v931_2.py --input /tmp/v931-2/auditoria-origem.json --output /tmp/v931-2/mapa.json
+      - uses: actions/upload-artifact@v6
+        with:
+          name: mapa-cadastral-cvm-v931-2
+          path: /tmp/v931-2/
+          if-no-files-found: error
+          retention-days: 30
