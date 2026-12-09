@@ -7904,5 +7904,25 @@ html.v918-layout.v917-layout.v916-layout.v915-layout.v914-layout.v910-layout.v90
 html.v918-layout.v917-layout.v916-layout.v915-layout.v914-layout.v910-layout.v909-layout.v908-layout.v907-layout body #sec-fundos.v915-wide-filters #fundFilterShell.fund-filter-shell-v217 > :is(.fund-secondary-controls-v217,#strategyFilterV901,#applicationFilterV902){grid-row:auto!important;min-width:0!important;max-width:none!important;width:100%!important}
 }
 </style>
-<style id="docs-v9276">#mainTable .doc-consult-v9276{color:#dcb16b!important;border-color:#695533!important}#mainTable .doc-mini-primary-v768{font-size:10px!important}</style><style id="docs-v9277">#mainTable .doc-candidate-v9277{color:#dcb16b!important;border-color:#695533!important}</style><script>(()=>{function add(){const el=document.getElementById('catalogResultV915');if(!el||document.getElementById('docLegendV9277'))return;const span=document.createElement('small');span.id='docLegendV9277';span.style.cssText='font-size:11px;color:var(--muted,#9ca9be);margin-left:auto;';span.textContent='* Lâmina: link direto ainda não conferido automaticamente';el.append(span)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add,{once:true});else add();const root=document.getElementById('fundFilterShell');if(root){let pending=false;new MutationObserver(()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;add()})}}).observe(root,{childList:true,subtree:true})}})();</script></body>
+<style id="docs-v9276">#mainTable .doc-consult-v9276{color:#dcb16b!important;border-color:#695533!important}#mainTable .doc-mini-primary-v768{font-size:10px!important}</style><style id="docs-v9277">#mainTable .doc-candidate-v9277{color:#dcb16b!important;border-color:#695533!important}</style><script>(()=>{function add(){const el=document.getElementById('catalogResultV915');if(!el||document.getElementById('docLegendV9277'))return;const span=document.createElement('small');span.id='docLegendV9277';span.style.cssText='font-size:11px;color:var(--muted,#9ca9be);margin-left:auto;';span.textContent='* Lâmina: link direto ainda não conferido automaticamente';el.append(span)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add,{once:true});else add();const root=document.getElementById('fundFilterShell');if(root){let pending=false;new MutationObserver(()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;add()})}}).observe(root,{childList:true,subtree:true})}})();</script><style id="catalog-header-align-v9277">
+@media(min-width:821px){
+html body #sec-fundos #mainTable#mainTable#mainTable #tableHead th[data-column]{display:table-cell!important;vertical-align:middle!important;padding-block:10px!important;line-height:1.3!important;font:600 10px/1.3 Inter,system-ui,sans-serif!important;letter-spacing:.15px!important}
+html body #sec-fundos #mainTable#mainTable#mainTable #tableHead th[data-column]:is([data-column="Variacao Dia (%)"],[data-column="Acum. Mes (%)"],[data-column="Acum. Ano (%)"],[data-column="Acum. 12M (%)"]){white-space:nowrap!important;padding-inline:3px!important;text-align:center!important}
+html body #sec-fundos #mainTable#mainTable#mainTable #tableHead th[data-column] > .si{display:none!important;margin:0!important;padding:0!important;vertical-align:middle!important}
+html body #sec-fundos #mainTable#mainTable#mainTable #tableHead th[data-column]:is(.sa,.sd) > .si{display:inline-block!important;white-space:nowrap!important;font-size:8px!important;line-height:1!important;margin-left:2px!important}
+html body #sec-fundos #mainTable#mainTable#mainTable #tableHead th[data-column] > .si::after{line-height:1!important}
+html body #sec-fundos #mainTable#mainTable#mainTable #tableHead th[data-column="Conv / Pag"]{text-align:center!important;white-space:nowrap!important}
+}
+</style>
+<script id="catalog-header-labels-v9277">
+(()=>{'use strict';
+const labels={'Variacao Dia (%)':'Variação dia (%)','Acum. Mes (%)':'Acum. mês (%)','Acum. Ano (%)':'Acum. ano (%)','Acum. 12M (%)':'Acum. 12M (%)','Conv / Pag':'Conv. / Pag.'};
+function init(){const head=document.getElementById('tableHead');if(!head)return;
+function polish(){for(const th of head.querySelectorAll('th[data-column]')){const key=th.getAttribute('data-column'),label=labels[key];if(!label)continue;for(const node of th.childNodes){if(node.nodeType!==3||!node.nodeValue.trim())continue;const current=node.nodeValue.trim();if(current===key||current.toLowerCase()===key.toLowerCase()){const suffix=/\s$/.test(node.nodeValue)?' ':'';if(node.nodeValue!==label+suffix)node.nodeValue=label+suffix;break;}}}}
+let queued=false;function schedule(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;polish()})}
+new MutationObserver(schedule).observe(head,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['data-column']});schedule();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+</body>
 </html>
