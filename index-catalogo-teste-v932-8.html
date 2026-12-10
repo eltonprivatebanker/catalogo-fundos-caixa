@@ -16,7 +16,7 @@ html.v93286-boot *{animation:none!important;transition:none!important}
 'use strict';
 const root=document.documentElement;
 root.classList.add('v93286-boot','v875-real');
-const route=(location.hash||'').match(/^#v875-(inicio|catalogo|comparador|rankings|mercado|fontes)(?:-(indicadores|selic|poupanca|dolar|focus|juros))?$/);
+const route=(location.hash||'').match(/^#v875-(inicio|catalogo|comparador|rankings|mercado|fontes)(?:-(indicadores|comparar|selic|poupanca|curva|dolar|focus|juros))?$/);
 root.dataset.v875View=route?route[1]:({'#siteSources':'fontes','#sec-fundos':'catalogo','#comparWorkspaceV723':'comparador','#rankingsSection':'rankings','#sec-mercado':'mercado','#sec-dolar':'mercado','#sec-focus':'mercado','#sec-graficos':'mercado'}[location.hash]||'inicio');
 root.dataset.v875Market=route&&route[2]?route[2]:'indicadores';
 let released=false,started=false,frame=0,watchdog=0;
@@ -4633,7 +4633,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <small class="v9328a-base-notice">Dados experimentais · não usar para contratação</small>
 <a class="base-sources-link-v929" href="#siteSources">Ver fontes →</a>
 </div>
-<small id="platformVersionV917">V932.8.11 · Laboratório</small>
+<small id="platformVersionV917">V932.8.12 · Laboratório</small>
 </div>
 </nav>
 <!-- ════════════════ BLOCO 1: QUEBRA-GELO — visão geral ════════════════ -->
@@ -5546,10 +5546,11 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
     <div class="unified-collapse-title-block-v518">
       <h2 class="section-title-v302 page-section-title-v302" id="evolutionTitle">
         <span aria-hidden="true" class="section-title-icon-v302">📈</span>
-        <span class="section-title-text-v302">Inflação e juros</span>
+        <span class="section-title-text-v302">Inflação</span>
       </h2>
-      <p class="section-title-subtitle-v518">IPCA, IPCA-15, Selic e CDI em perspectiva.</p>
+      <p class="section-title-subtitle-v518">IPCA oficial, meta de inflação e IPCA-15.</p>
     </div>
+    <div id="v932812InflationRange" role="group" aria-label="Período histórico dos dois gráficos de inflação"><span>Período</span><button type="button" data-inflation-range="12" aria-pressed="true">12M</button><button type="button" data-inflation-range="24" aria-pressed="false">24M</button><button type="button" data-inflation-range="36" aria-pressed="false">36M</button></div>
   </header>
 
   <div class="section-collapsible-body" id="sec-graficos-body">
@@ -5636,6 +5637,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
             <span aria-hidden="true" class="ipca-meta-range-label-v680">Período exibido</span>
             <button aria-label="Exibir os últimos 12 meses" class="active" data-dash-range-target="meta" data-dash-range="12" title="Últimos 12 meses" type="button" aria-pressed="true">12M</button>
             <button aria-label="Exibir os últimos 24 meses" data-dash-range-target="meta" data-dash-range="24" title="Últimos 24 meses" type="button" aria-pressed="false">24M</button>
+            <button aria-label="Exibir os últimos 36 meses" data-dash-range-target="meta" data-dash-range="36" title="Últimos 36 meses" type="button" aria-pressed="false">36M</button>
           </div>
         </header>
         <div aria-live="polite" class="econ-dash-pill-v378 alert" id="evoCardMetaNote" role="status">IPCA em 12 meses: aguardando atualização.</div>
@@ -5645,7 +5647,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
           <span aria-label="Limite superior da faixa de tolerância: 4,50%" class="econ-meta-item-v680" role="listitem"><small>Limite superior</small><b>4,50%</b></span>
         </div>
         <div id="v860IpcaMetaSummary" role="group" aria-label="Resumo do IPCA em 12 meses frente à meta">
-          <div><small>Atual</small><strong data-v860-meta-current>—</strong></div>
+          <div><small>IPCA 12M</small><strong data-v860-meta-current>—</strong></div>
           <div><small>Meta</small><strong data-v860-meta-target>3,00%</strong></div>
           <div><small>Situação</small><strong data-v860-meta-status>—</strong></div>
           <div class="iv-upper"><small>Limite superior</small><strong id="ivMetaUpperV932811">4,50%</strong></div>
@@ -5966,7 +5968,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <script src="rates-reference-v851-desktop.js?v=rates-reference-v851" defer></script>
 <script src="rates-reference-v852-final.js?v=rates-reference-v852" defer></script>
 <script src="rates-reference-v856-final.js?v=rates-reference-v856" defer></script>
-<script src="inflacao-juros-v932811-origin.js?v=1" defer></script>
+<script src="inflacao-juros-v932812-origin.js?v=1" defer></script>
 <script id="gold-v865-test-script">
 /* OURO TESTE V865 - adiciona dados sem modificar o motor do Catálogo.
  * Contrato JSON: indices_mercado.ouro, indices_mercado.ouro_usd,
@@ -6732,7 +6734,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
    var root=by(id);if(!root)return;
    var active=current==='mercado'&&
      ((sub==='dolar'&&id==='sec-dolar')||(sub==='focus'&&id==='sec-focus')||
-       (sub==='juros'&&id==='sec-graficos'));
+       (['juros','selic','curva'].includes(sub)&&id==='sec-graficos'));
    if(!desktop){
     if(root.dataset.v886Corrected==='1'){
      props.forEach(function(p){root.style.removeProperty(p[0])});
@@ -6776,7 +6778,8 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
    for(var i=0;i<allIds.length;i++){
     var id=allIds[i],def=modules[id];
     var show=def.page===current&&(!def.sub||def.sub===sub);
-    if(id==='sec-mercado'&&current==='mercado'&&(sub==='selic'||sub==='poupanca'))show=true;
+    if(id==='sec-mercado'&&current==='mercado'&&['comparar','selic','poupanca','dolar'].includes(sub))show=true;
+    if(id==='sec-graficos'&&current==='mercado'&&['selic','curva'].includes(sub))show=true;
     var el=by(id);
     if(!el)continue;
     var expected=show?def.display:'none';
@@ -6812,7 +6815,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
    a.classList.toggle('active',!!active);
    if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
-  document.querySelectorAll('[data-v875-market]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.v875Market===sub))});
+  document.querySelectorAll('[data-v875-market]').forEach(function(b){var isMainRate=b.hasAttribute('data-v932812-rates-main');b.setAttribute('aria-pressed',String(isMainRate?['selic','poupanca','curva'].includes(sub):b.dataset.v875Market===sub))});
  }
 
  function openTabPanel(sectionId,bodyId){
@@ -6831,17 +6834,16 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 
  function navigate(page,market,updateUrl){
   if(!['inicio','catalogo','comparador','rankings','mercado','fontes'].includes(page))page='inicio';
-  if(market&&['indicadores','selic','poupanca','dolar','focus','juros'].includes(market))sub=market;
+  if(market&&['indicadores','comparar','selic','poupanca','curva','dolar','focus','juros'].includes(market))sub=market;
   current=page;document.documentElement.dataset.v875View=current;document.documentElement.dataset.v875Market=sub;
   var header=document.querySelector("#topo > header.site-header-clean");
   if(header){if(current==="inicio"){header.removeAttribute("aria-hidden");header.removeAttribute("inert")}else{header.setAttribute("aria-hidden","true");header.setAttribute("inert","")}}
   var workspace=by("v877-stage");if(workspace)workspace.setAttribute("aria-label",({inicio:"Início",catalogo:"Catálogo de fundos",comparador:"Comparador de fundos",rankings:"Rankings de rentabilidade",mercado:"Indicadores de mercado",fontes:"Fontes e metodologia"})[current]);
   if(current==='mercado'){
    if(sub==='focus')openTabPanel('sec-focus','sec-focus-body');
-   if(sub==='juros'){
+   if(['juros','selic','curva'].includes(sub)){
      openTabPanel('sec-graficos','sec-graficos-body');
-     var historyPanel=by('diHistoryDetailsV719');
-     if(historyPanel)historyPanel.open=true;
+     if(sub==='curva'){var historyPanel=by('diHistoryDetailsV719');if(historyPanel)historyPanel.open=true;}
    }
   }
   if(current==='fontes'){var disclosure=by('footerDisclaimer');if(disclosure)disclosure.open=true;}
@@ -6867,9 +6869,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
  }
  function updateMarketCaption(){
   var e=by('v877-market-caption');if(!e)return;
-  var labels={'indicadores':'Índices, ouro e comparação de indicadores','selic':'Selic e CDI · taxas e decisões do Copom',
-     'poupanca':'Poupança · rendimento e regras','dolar':'Dólar PTAX',
-     'focus':'Boletim Focus · expectativas de mercado','juros':'Inflação e juros'};
+  var labels={'indicadores':'Resumo de mercado','comparar':'Comparar índices','selic':'Juros e Poupança','poupanca':'Juros e Poupança','curva':'Juros e Poupança','dolar':'Câmbio e Ouro','focus':'Boletim Focus','juros':'Inflação'};
   e.textContent=labels[sub]||'Mercado';
  }
 
@@ -6884,13 +6884,13 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
   else{el.setAttribute('inert','');el.setAttribute('aria-hidden','true')}
  }
  function v879Market(){
-  if(current!=='mercado'||!['indicadores','selic','poupanca'].includes(sub))return;
+  if(current!=='mercado'||!['indicadores','comparar','selic','poupanca','dolar'].includes(sub))return;
   var root=by('sec-mercado');if(!root)return;
   var month=by('monthlyIndicatorsV445'),bar=root.querySelector('.indic-ref-bar');
   var rates=root.querySelector('.rates-reference-v167');
   var saving=root.querySelector('.savings-reference-v167');
-  v879Show(month,sub==='indicadores','block');
-  v879Show(bar,sub!=='indicadores','block');
+  v879Show(month,['indicadores','comparar','dolar'].includes(sub),'block');
+  v879Show(bar,['selic','poupanca'].includes(sub),'block');
   v879Show(rates,sub==='selic','grid');
   v879Show(saving,sub==='poupanca','block');
   var title=root.querySelector(':scope > .section-title');
@@ -6922,14 +6922,15 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
   if(m){
    var menu=document.createElement('div');menu.id='v875-market-menu';menu.setAttribute('aria-label','Navegação de mercado');
    menu.innerHTML='<div class="v875-market-bar"><span>Mercado</span>'+
-    '<button type="button" data-v875-market="indicadores">Índices e ouro</button>'+ 
-    '<button type="button" data-v875-market="selic">Selic e CDI</button>'+
-    '<button type="button" data-v875-market="poupanca">Poupança</button>'+
-    '<button type="button" data-v875-market="dolar">Dólar PTAX</button>'+
+    '<button type="button" data-v875-market="indicadores">Resumo</button>'+
+    '<button type="button" data-v875-market="comparar">Comparar índices</button>'+
+    '<button type="button" data-v875-market="selic" data-v932812-rates-main>Juros e Poupança</button>'+
+    '<button type="button" data-v875-market="dolar">Câmbio e Ouro</button>'+
+    '<button type="button" data-v875-market="juros">Inflação</button>'+
     '<button type="button" data-v875-market="focus">Boletim Focus</button>'+
-    '<button type="button" data-v875-market="juros">Inflação e juros</button>'+
     '<a href="https://eltonprivatebanker.github.io/curva-juros-brasil/v3" target="_blank" rel="noopener noreferrer">Juros Brasil ↗</a></div>'+
     '<p class="v875-market-caption">Dados de mercado com datas de referência próprias. A sincronização do painel não significa que todas as fontes foram divulgadas hoje.</p>';
+   menu.insertAdjacentHTML('beforeend','<div id="v932812RateNav" role="group" aria-label="Visões de juros e poupança"><div><strong>Juros e Poupança</strong><small>Taxas, remuneração e curva de mercado.</small></div><div class="v932812-subtabs"><button type="button" data-v875-market="selic">Selic e CDI</button><button type="button" data-v875-market="poupanca">Poupança</button><button type="button" data-v875-market="curva">Curva de juros</button></div></div>');
    m.parentNode.insertBefore(menu,m);
   }
   // Identificações internas de teste não são exibidas ao público.
@@ -6964,11 +6965,11 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
   unifyWorkspace();
   window.addEventListener('click',clickCapture,true);
    window.addEventListener('resize',function(){v884NormalizeCatalog();v885NormalizeComparator();v887NormalizeMarketSections();},{passive:true});
-  var hash=(location.hash||'').match(/^#v875-(inicio|catalogo|comparador|rankings|mercado|fontes)(?:-(indicadores|selic|poupanca|dolar|focus|juros))?$/);
+  var hash=(location.hash||'').match(/^#v875-(inicio|catalogo|comparador|rankings|mercado|fontes)(?:-(indicadores|comparar|selic|poupanca|curva|dolar|focus|juros))?$/);
   var legacy=(location.hash||'').slice(1);
    navigate(hash?hash[1]:(navId[legacy]||'inicio'),hash?hash[2]:(subId[legacy]||null),false);
   window.addEventListener('hashchange',function(){
-   var m=(location.hash||'').match(/^#v875-(inicio|catalogo|comparador|rankings|mercado|fontes)(?:-(indicadores|selic|poupanca|dolar|focus|juros))?$/);
+   var m=(location.hash||'').match(/^#v875-(inicio|catalogo|comparador|rankings|mercado|fontes)(?:-(indicadores|comparar|selic|poupanca|curva|dolar|focus|juros))?$/);
    if(m)navigate(m[1],m[2],false);else {var k=(location.hash||'').slice(1);if(navId[k])navigate(navId[k],subId[k]||null,false);}
   });
  }
@@ -7027,8 +7028,8 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
   function expected(tab){
     return {
       area:'block',
-      indices:tab==='indicadores'?'block':'none',
-      container:tab==='indicadores'?'none':'block',
+      indices:['indicadores','comparar','dolar'].includes(tab)?'block':'none',
+      container:['selic','poupanca'].includes(tab)?'block':'none',
       selic:tab==='selic'?'grid':'none',
       poupanca:tab==='poupanca'?'block':'none'
     };
@@ -7077,7 +7078,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
   }
   function enforce(){
     var tab=currentTab();
-    if(!['indicadores','selic','poupanca'].includes(tab))return;
+    if(!['indicadores','comparar','selic','poupanca','dolar'].includes(tab))return;
     var nodes=getNodes(),want=expected(tab);
     Object.entries(nodes).forEach(function(entry){
       var key=entry[0],node=entry[1];
@@ -8708,5 +8709,58 @@ html.v932811-inflation body #sec-graficos :is(#econSparkIpcaV367,#econSparkMetaV
 html.v932811-inflation body #sec-graficos .iv-caption{text-align:center}
 @media(min-width:769px){html.v932811-inflation body #sec-graficos .econ-dashboard-grid-v378{align-items:stretch!important}html.v932811-inflation body #sec-graficos #mobileIpcaMensalV400 #econSparkIpcaV367{padding-bottom:19px!important}}
 @media(max-width:768px){html.v932811-inflation body #sec-graficos :is(#mobileIpcaMensalV400,#mobileIpcaMetaV400){padding:12px!important}html.v932811-inflation body #sec-graficos :is(#mobileIpcaMensalV400,#mobileIpcaMetaV400) .econ-dash-card-head-v378{flex-wrap:wrap!important}html.v932811-inflation body #sec-graficos #mobileIpcaMensalV400 > #ipca15PreviewV712{order:4!important}html.v932811-inflation body #sec-graficos :is(#mobileIpcaMensalV400,#mobileIpcaMetaV400) .econ-dash-card-head-v378 h3{font-size:16px!important}}
-</style><script defer src="inflacao-v932811.js?v=1"></script></body>
+</style><script defer src="inflacao-v932812.js?v=1"></script><style id="v932812-market-layout">
+/* V932.8.12: um único roteador; componentes e ancestrais originais preservados. */
+#v932812RateNav,#v932812InflationRange{display:none}
+html.v875-real[data-v875-view="mercado"]:is([data-v875-market="selic"],[data-v875-market="poupanca"],[data-v875-market="curva"]) body #v932812RateNav{display:flex!important;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 0 0;color:#e8eef8}
+#v932812RateNav strong{display:block;font:650 18px/1.3 Inter,system-ui,sans-serif}
+#v932812RateNav small{display:block;color:#a3afc2;font:400 12px/1.5 Inter,system-ui,sans-serif}
+#v932812RateNav .v932812-subtabs{display:flex;flex-wrap:wrap;gap:5px}
+#v932812RateNav button,#v932812InflationRange button{font:550 12px/1.2 Inter,system-ui,sans-serif;color:#b7c4d8;background:#151f2f;border:1px solid #2a364a;padding:8px 11px;border-radius:8px;cursor:pointer}
+#v932812RateNav button[aria-pressed="true"],#v932812InflationRange button[aria-pressed="true"]{background:#3f3023;border-color:#cf9c50;color:#ffe0a0}
+html.v875-real[data-v875-view="mercado"] body #v877-market-caption{display:none!important}
+html.v875-real[data-v875-market="indicadores"] body #sec-mercado #monthlyComparisonChartV580,html.v875-real[data-v875-market="indicadores"] body #sec-mercado #goldQuotesV865{display:none!important}
+html.v875-real[data-v875-market="comparar"] body #sec-mercado :is(#goldQuotesV865,.monthly-indicators-picker-v446,#monthlyIndicatorsSummaryV445,.monthly-indicators-table-shell-v445,#monthlyIndicatorsMoreV445){display:none!important}
+html.v875-real[data-v875-market="comparar"] body #sec-mercado #monthlyComparisonChartV580{display:block!important;visibility:visible!important}
+html.v875-real[data-v875-market="comparar"] body #sec-mercado #monthlyIndicatorsV445 .monthly-indicators-head-v445>div:first-child{display:none!important}
+html.v875-real[data-v875-market="dolar"] body #sec-mercado #monthlyIndicatorsV445>:not(#goldQuotesV865){display:none!important}
+html.v875-real[data-v875-market="dolar"] body #sec-mercado #monthlyIndicatorsV445{margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+html.v875-real[data-v875-market="dolar"] body #sec-mercado #goldQuotesV865{display:block!important;visibility:visible!important;margin:0!important}
+html.v875-real[data-v875-market="juros"] body #sec-graficos :is(#mobileSelicV400,#diFuturoV719,.mobile-econ-jump-v400){display:none!important}
+html.v875-real:is([data-v875-market="selic"],[data-v875-market="curva"]) body #sec-graficos#sec-graficos :is(#mobileIpcaMensalV400,#mobileIpcaMetaV400,#v860Ipca15Row,.mobile-econ-jump-v400){display:none!important}
+html.v875-real:is([data-v875-market="selic"],[data-v875-market="curva"]) body #sec-graficos#sec-graficos > header.evolution-title{display:none!important}
+html.v875-real[data-v875-market="selic"] body #sec-graficos #diFuturoV719,html.v875-real[data-v875-market="curva"] body #sec-graficos #mobileSelicV400{display:none!important}
+html.v875-real:is([data-v875-market="selic"],[data-v875-market="curva"]) body #sec-graficos .econ-dashboard-grid-v378{grid-template-columns:minmax(0,1fr)!important}
+html.v875-real[data-v875-market="juros"] body #sec-graficos > header.evolution-title{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;flex-wrap:wrap!important}
+html.v875-real[data-v875-market="juros"] body #v932812InflationRange{display:flex!important;align-items:center;gap:6px;flex-wrap:wrap}
+#v932812InflationRange>span{font:400 11px/1.4 Inter,system-ui,sans-serif;color:#a3afc2}
+html.v875-real[data-v875-market="juros"] body #sec-graficos :is(#mobileIpcaMensalV400,#mobileIpcaMetaV400) .econ-dash-range-v378{display:none!important}
+html.v875-real body #sec-graficos #mobileIpcaMetaV400 #ipcaMetaTitleV680 .ipca-meta-copy-default-v680,html.v875-real body #sec-graficos #mobileIpcaMetaV400 #ipcaMetaSubtitleV680 .ipca-meta-copy-default-v680{display:none!important}
+html.v875-real body #sec-graficos #mobileIpcaMetaV400 #ipcaMetaTitleV680 .ipca-meta-copy-desktop-v680,html.v875-real body #sec-graficos #mobileIpcaMetaV400 #ipcaMetaSubtitleV680 .ipca-meta-copy-desktop-v680{display:inline!important}
+html.v875-real body #sec-graficos #mobileIpcaMetaV400 #v860IpcaMetaSummary>div:first-child :is(small,strong)::before,html.v875-real body #sec-graficos #mobileIpcaMetaV400 #v860IpcaMetaSummary>div:first-child :is(small,strong)::after{display:none!important;content:none!important}
+html.v875-real body #sec-graficos #mobileIpcaMetaV400[data-iv-status="above"] #v860IpcaMetaSummary [data-v860-meta-current]{color:#f87171!important}
+html.v875-real body #sec-graficos :is(#econSparkIpcaV367,#econSparkMetaV367) .iv-chart{aspect-ratio:640/264!important;margin-bottom:5px!important}
+html.v875-real body #sec-graficos :is(#econSparkIpcaV367,#econSparkMetaV367) .iv-caption{padding-bottom:4px!important}
+@media(max-width:768px){html.v875-real[data-v875-market="juros"] body #sec-graficos > header.evolution-title{align-items:flex-start!important}#v932812RateNav .v932812-subtabs{width:100%}}
+</style><script id="v932812-market-controls">
+(function(){
+'use strict';
+function init(){
+ const group=document.getElementById('v932812InflationRange');if(!group)return;
+ const state=()=>window.__ECON_DASH_STATE_V378__;
+ const sync=()=>{const p=Number(state()?.range?.ipca)||12;group.querySelectorAll('[data-inflation-range]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.inflationRange)===p)));};
+ group.addEventListener('click',e=>{
+  const b=e.target.closest('[data-inflation-range]');if(!b)return;
+  const n=b.dataset.inflationRange;
+  const native=['ipca','meta'].map(t=>document.querySelector('#sec-graficos [data-dash-range-target="'+t+'"][data-dash-range="'+n+'"]'));
+  if(native.some(x=>!x))return;
+  if(typeof window.econRenderTargetV378!=='function'||!state())return;
+  for(const t of ['ipca','meta']){state().range[t]=Number(n);window.econUpdateRangeButtonsV378(t,n);window.econRenderTargetV378(t);}
+  sync();
+ });
+ sync();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script></body>
 </html>
