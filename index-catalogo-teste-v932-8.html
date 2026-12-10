@@ -4633,7 +4633,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <small class="v9328a-base-notice">Dados experimentais · não usar para contratação</small>
 <a class="base-sources-link-v929" href="#siteSources">Ver fontes →</a>
 </div>
-<small id="platformVersionV917">V932.8.9 · Laboratório</small>
+<small id="platformVersionV917">V932.8.10 · Laboratório</small>
 </div>
 </nav>
 <!-- ════════════════ BLOCO 1: QUEBRA-GELO — visão geral ════════════════ -->
@@ -5580,8 +5580,8 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
                 <div class="ipca15-title-line-v712">
                   <h4 id="ipca15TitleV712">IPCA-15</h4>
                   <span class="ipca15-badge-v712">Prévia da inflação</span>
+                  <small id="ipca15PeriodoV712">Referência: aguardando IBGE</small>
                 </div>
-                <small id="ipca15PeriodoV712">Referência: aguardando IBGE</small>
               </div>
             </div>
             <a class="ipca15-source-v712" href="https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9260-indice-nacional-de-precos-ao-consumidor-amplo-15.html?edicao=47841" target="_blank" rel="noopener noreferrer" aria-label="Abrir página oficial do IPCA-15 no IBGE" title="Abrir página oficial do IPCA-15 no IBGE">Fonte: IBGE/SIDRA ↗</a>
@@ -5598,7 +5598,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
               <span class="ipca15-compare-label-v712">COMPARAÇÃO COM O IPCA</span>
               <div class="ipca15-compare-copy-v712">
                 <strong id="ipca15CompareTextV712">Comparando com o IPCA oficial…</strong>
-                <small>Período de coleta próprio; não antecipa necessariamente o próximo IPCA.</small>
+                <small>Período de coleta próprio; não antecipa necessariamente o próximo IPCA. <a class="ipca15-education-v932810" href="https://www.ibge.gov.br/explica/inflacao.php" target="_blank" rel="noopener noreferrer">Entenda a inflação e seus índices ↗</a></small>
               </div>
             </div>
           </div>
@@ -5944,7 +5944,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 
 <!-- Desktop section toggle agora fica somente no app.js v542. -->
 
-<script src="ipca15.js?v=oficial-v720"></script>
+<script src="ipca15-v932810.js?v=1"></script>
 <script defer src="juros-futuros-v93287-history.js?v=1"></script>
 <script src="focus-v806.js?v=focus-v806" defer></script>
 <script src="focus-v864-executive.js?v=focus-v864" defer></script>
@@ -8644,5 +8644,26 @@ html body #sec-graficos #ipca15PreviewV712 .ipca15-calendar-v712{display:flex!im
 html body #sec-graficos #ipca15PreviewV712 .ipca15-calendar-v712 :is(span,strong,b){font:inherit!important;color:inherit!important}
 html body #sec-graficos #ipca15PreviewV712 .ipca15-calendar-v712 b{color:#cbd5e1!important;font-weight:550!important;font-variant-numeric:tabular-nums}
 @media(max-width:540px){html body #ipca15PreviewV712#ipca15PreviewV712{padding:14px!important;gap:10px!important}html body #sec-graficos #ipca15PreviewV712 .ipca15-metrics-v712{gap:6px!important}html body #sec-graficos #ipca15PreviewV712 .ipca15-metrics-v712 dd{font-size:clamp(15px,4.5vw,20px)!important}html body #sec-graficos #ipca15PreviewV712 .ipca15-calendar-v712>span{flex-basis:100%!important}html body #sec-graficos #ipca15PreviewV712 .ipca15-calendar-v712 i{display:none!important}}
+</style><style id="v932810-ipca15-density">
+/* Refinamento exclusivamente visual, preservando a estrutura e os IDs financeiros. */
+html body #ipca15PreviewV712#ipca15PreviewV712{padding:12px 16px!important;gap:8px!important}
+html body #ipca15PreviewV712 .ipca15-head-v712{align-items:baseline!important;gap:6px 16px!important}
+html body #ipca15PreviewV712 .ipca15-title-line-v712{gap:5px 9px!important}
+html body #sec-graficos #ipca15PreviewV712 #ipca15PeriodoV712{border-left:1px solid #394353!important;padding-left:9px!important;white-space:normal!important}
+html body #ipca15PreviewV712 .ipca15-live-v712{gap:8px!important}
+html body #sec-graficos #ipca15PreviewV712 .ipca15-metrics-v712{max-width:840px!important;gap:10px 24px!important}
+html body #sec-graficos #ipca15PreviewV712 .ipca15-metrics-v712>div{gap:3px!important;padding:0!important}
+html body #sec-graficos #ipca15PreviewV712 .ipca15-metrics-v712 dd{font-size:clamp(18px,1.65vw,22px)!important}
+html body #sec-graficos #ipca15PreviewV712 .ipca15-compare-v712{padding:7px 0 0!important}
+html body #sec-graficos #ipca15PreviewV712 .ipca15-compare-copy-v712{gap:2px!important}
+html body #sec-graficos #ipca15PreviewV712 .ipca15-education-v932810{color:#aebfda!important;font:inherit!important;text-decoration:underline!important;text-underline-offset:2px;margin-left:5px;display:inline}
+html body #sec-graficos #ipca15PreviewV712 .ipca15-education-v932810:is(:hover,:focus-visible){color:#f1f5f9!important}
+html body #sec-graficos #ipca15PreviewV712 .ipca15-calendar-v712{gap:3px 8px!important}
+@media(max-width:540px){
+html body #ipca15PreviewV712#ipca15PreviewV712{padding:12px!important}
+html body #sec-graficos #ipca15PreviewV712 .ipca15-metrics-v712{gap:6px!important}
+html body #sec-graficos #ipca15PreviewV712 .ipca15-metrics-v712 dd{font-size:clamp(15px,4.5vw,20px)!important}
+html body #sec-graficos #ipca15PreviewV712 #ipca15PeriodoV712{border:0!important;padding:0!important;flex-basis:100%}
+}
 </style></body>
 </html>
