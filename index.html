@@ -16,9 +16,19 @@ html.v93286-boot *{animation:none!important;transition:none!important}
 'use strict';
 const root=document.documentElement;
 root.classList.add('v93286-boot','v875-real');
-const route=(location.hash||'').match(/^#v875-(inicio|catalogo|comparador|rankings|mercado|fontes)(?:-(indicadores|comparar|selic|poupanca|curva|dolar|focus|juros))?$/);
-root.dataset.v875View=route?route[1]:({'#siteSources':'fontes','#sec-fundos':'catalogo','#comparWorkspaceV723':'comparador','#rankingsSection':'rankings','#sec-mercado':'mercado','#sec-dolar':'mercado','#sec-focus':'mercado','#sec-graficos':'mercado'}[location.hash]||'inicio');
-root.dataset.v875Market=route&&route[2]?route[2]:'indicadores';
+const routesV932825={"inicio":["inicio"],"catalogo":["catalogo"],"comparador":["comparador"],"rankings":["rankings"],"indicadores":["mercado","indicadores"],"comparar-indices":["mercado","comparar"],"selic-cdi":["mercado","selic"],"poupanca":["mercado","poupanca"],"curva-de-juros":["mercado","curva"],"cambio-e-ouro":["mercado","dolar"],"inflacao":["mercado","juros"],"focus":["mercado","focus"],"fontes":["fontes"]},aliasesV932825={"sec-kpi":"inicio","sec-fundos":"catalogo","comparWorkspaceV723":"comparador","rankingsSection":"rankings","sec-mercado":"indicadores","sec-dolar":"cambio-e-ouro","sec-focus":"focus","sec-graficos":"inflacao","siteSources":"fontes"};
+function resolveRouteV932825(hash){
+ const key=String(hash||'').replace(/^#/,'');
+ if(Object.prototype.hasOwnProperty.call(routesV932825,key))return routesV932825[key];
+ if(Object.prototype.hasOwnProperty.call(aliasesV932825,key))return routesV932825[aliasesV932825[key]];
+ const m=key.match(/^v875-(inicio|catalogo|comparador|rankings|mercado|fontes)(?:-(indicadores|comparar|selic|poupanca|curva|dolar|focus|juros))?$/);
+ return m?(m[1]==='mercado'?['mercado',m[2]||'indicadores']:[m[1]]):null;
+}
+function urlRouteV932825(page,sub){return '#'+(Object.keys(routesV932825).find(k=>routesV932825[k][0]===page&&(page!=='mercado'||routesV932825[k][1]===sub))||'inicio');}
+window.__routesV932825={resolve:resolveRouteV932825,url:urlRouteV932825};
+const route=resolveRouteV932825(location.hash)||['inicio'];
+root.dataset.v875View=route[0];
+root.dataset.v875Market=route[1]||'indicadores';
 let released=false,started=false,frame=0,watchdog=0;
 function release(reason){
  if(released)return;released=true;clearTimeout(watchdog);if(frame)cancelAnimationFrame(frame);
@@ -4594,34 +4604,34 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 
 <div class="desktop-nav-group-v730" role="group" aria-label="Visão geral">
 <span class="desktop-nav-group-label-v730">Visão geral</span>
-<a aria-label="Ir para o início" class="desktop-anchor-link-v131 active" data-anchor-target="sec-kpi" href="#sec-kpi" title="Início"><span>⌂</span><strong>Início</strong></a>
+<a aria-label="Ir para o início" class="desktop-anchor-link-v131 active" data-anchor-target="sec-kpi" href="#inicio" title="Início"><span>⌂</span><strong>Início</strong></a>
 </div>
 
 <div class="desktop-nav-group-v730" role="group" aria-label="Investimentos">
 <span class="desktop-nav-group-label-v730">Investimentos</span>
-<a class="desktop-anchor-link-v131" data-anchor-target="sec-fundos" href="#sec-fundos"><span>📁</span><strong>Catálogo</strong></a>
-<a class="desktop-anchor-link-v131 desktop-compar-nav-v723" data-anchor-target="comparWorkspaceV723" data-compar-workspace="1" href="#comparWorkspaceV723"><span>⚖️</span><strong>Comparador</strong><em aria-label="Nenhum fundo selecionado" id="comparNavCountV723">0</em></a>
-<a class="desktop-anchor-link-v131" data-anchor-target="rankingsSection" href="#rankingsSection"><span>🏆</span><strong>Rankings</strong></a>
+<a class="desktop-anchor-link-v131" data-anchor-target="sec-fundos" href="#catalogo"><span>📁</span><strong>Catálogo</strong></a>
+<a class="desktop-anchor-link-v131 desktop-compar-nav-v723" data-anchor-target="comparWorkspaceV723" data-compar-workspace="1" href="#comparador"><span>⚖️</span><strong>Comparador</strong><em aria-label="Nenhum fundo selecionado" id="comparNavCountV723">0</em></a>
+<a class="desktop-anchor-link-v131" data-anchor-target="rankingsSection" href="#rankings"><span>🏆</span><strong>Rankings</strong></a>
 </div>
 
 <div class="desktop-nav-group-v730" role="group" aria-label="Mercado">
 <span class="desktop-nav-group-label-v730">Mercado</span>
-<a class="desktop-anchor-link-v131" data-anchor-target="sec-mercado" href="#sec-mercado"><span>📈</span><strong>Indicadores</strong></a>
-<a class="desktop-anchor-link-v131" data-anchor-target="sec-dolar" href="#sec-dolar"><span>💵</span><strong>Dólar PTAX</strong></a>
-<a class="desktop-anchor-link-v131" data-anchor-target="sec-focus" data-open-section="sec-focus-body" href="#sec-focus"><span>📋</span><strong>Boletim Focus</strong></a>
-<a class="desktop-anchor-link-v131" data-anchor-target="sec-graficos" data-open-section="sec-graficos-body" href="#sec-graficos"><span>📉</span><strong>Inflação e juros</strong></a>
+<a class="desktop-anchor-link-v131" data-anchor-target="sec-mercado" href="#indicadores"><span>📈</span><strong>Indicadores</strong></a>
+<a class="desktop-anchor-link-v131" data-anchor-target="sec-dolar" href="#cambio-e-ouro"><span>💵</span><strong>Dólar PTAX</strong></a>
+<a class="desktop-anchor-link-v131" data-anchor-target="sec-focus" data-open-section="sec-focus-body" href="#focus"><span>📋</span><strong>Boletim Focus</strong></a>
+<a class="desktop-anchor-link-v131" data-anchor-target="sec-graficos" data-open-section="sec-graficos-body" href="#inflacao"><span>📉</span><strong>Inflação e juros</strong></a>
 </div>
 
 <div class="desktop-nav-group-v730" role="group" aria-label="Informações">
 <span class="desktop-nav-group-label-v730">Informações</span>
-<a class="desktop-anchor-link-v131" data-anchor-target="siteSources" data-open-details="footerDisclaimer" href="#siteSources"><span>ℹ️</span><strong>Fontes e metodologia</strong></a>
+<a class="desktop-anchor-link-v131" data-anchor-target="siteSources" data-open-details="footerDisclaimer" href="#fontes"><span>ℹ️</span><strong>Fontes e metodologia</strong></a>
 </div>
 
 <div class="desktop-nav-spacer-v730" aria-hidden="true"></div>
 
 <div class="desktop-nav-quick-v730" role="group" aria-label="Ação rápida">
 <span class="desktop-nav-group-label-v730">Ação rápida</span>
-<a class="desktop-anchor-link-v131 desktop-anchor-search-v135" data-anchor-target="sec-fundos" data-search-focus="1" href="#sec-fundos"><span>🔎</span><strong>Buscar fundo</strong></a>
+<a class="desktop-anchor-link-v131 desktop-anchor-search-v135" data-anchor-target="sec-fundos" data-search-focus="1" href="#catalogo"><span>🔎</span><strong>Buscar fundo</strong></a>
 </div>
 
 <div class="desktop-nav-update-v730" id="desktopNavUpdateBoxV730" data-state="loading" role="status" aria-label="Status da base de dados">
@@ -4631,9 +4641,9 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <div class="v93283-processing"><span>Último processamento:</span> <strong id="desktopNavUpdateV730">Atualizando…</strong></div>
 <small id="desktopNavUpdateSubV730">Aguardando sincronização</small>
 <small class="v9328a-base-notice">Dados experimentais · não usar para contratação</small>
-<a class="base-sources-link-v929" href="#siteSources">Ver fontes →</a>
+<a class="base-sources-link-v929" href="#fontes">Ver fontes →</a>
 </div>
-<small id="platformVersionV917">V932.8.24 · Laboratório</small>
+<small id="platformVersionV917">V932.8.25 · Principal</small>
 </div>
 </nav>
 <!-- ════════════════ BLOCO 1: QUEBRA-GELO — visão geral ════════════════ -->
@@ -5815,49 +5825,40 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 </div>
 </div>
 <footer class="site-footer-clean site-footer-v2 footer-responsible-v254" id="siteSources" style="display:none!important" aria-hidden="true" inert><section id="sourceAuditV929" aria-label="Diagnóstico da base experimental" hidden inert aria-hidden="true" style="display:none!important"><strong>Diagnóstico da base experimental</strong><p>V932.8 · Dados não homologados para contratação. SEBRAE e ARX IPCA são candidatos experimentais (ARX com ressalva). FIIs: valor patrimonial mensal, não cotação de mercado nem rentabilidade diária.</p><p id="sourceAuditTextV929">Aguardando diagnóstico.</p><p id="fundReferenceV918">Rentabilidade: aguardando dados</p><p class="v9291-date-note">Cada fundo exibe a data e a fonte da cota. Indicador verde: cota CVM alinhada à data-base comum; amarelo: data ou fonte divergente; vermelho: cota indisponível. A informação é experimental e não homologa os dados.</p></section>
-<details class="footer-disclaimer-clean footer-disclaimer-v2" id="ivMethodV932819"><summary>Inflação — cobertura e metodologia</summary><div class="footer-clean-body"><p>IPCA mensal e acumulado: fontes oficiais IBGE e Banco Central. Na ausência do acumulado publicado, a série utiliza a composição geométrica de 12 resultados mensais completos; pontos vazios indicam indisponibilidade. A meta e a faixa vigentes são referências visuais; antes de janeiro de 2025 o regime era anual.</p><p id="ivMonthlyAuditV932819">Série mensal: aguardando dados.</p><p id="ivMetaAuditV932819">Série acumulada: aguardando dados.</p></div></details>
-<details class="footer-disclaimer-clean footer-disclaimer-v2" id="footerDisclaimer">
-<summary>
-<span class="footer-summary-main">
-<span class="footer-summary-title">Transparência e uso responsável</span>
-<span class="footer-summary-sub">dados públicos · painel independente · uso informativo</span>
-</span>
-<span aria-hidden="true" class="footer-summary-action"></span>
-</summary>
-<div class="footer-clean-body">
-<div class="footer-clean-grid">
-<div class="footer-clean-item">
-<strong>Objetivo</strong>
-<span>Consolidar indicadores de mercado e informações públicas de fundos para facilitar consulta, comparação e acompanhamento.</span>
+<div class="sources-v932825">
+<header class="src-heading"><div><h1>Fontes e metodologia</h1><p>Origem dos dados, critérios de cálculo e transparência das informações.</p></div></header>
+<details open class="src-card src-transparency" id="footerDisclaimer" aria-labelledby="srcTransparencyV932825"><summary class="src-static-summary" id="srcTransparencyV932825">Transparência e uso responsável</summary>
+<div class="src-three">
+<article><h3>Objetivo</h3><p>Consolidar indicadores de mercado e informações públicas de fundos para facilitar consulta, comparação e acompanhamento.</p></article>
+<article><h3>Independência</h3><p>Este painel é uma iniciativa independente. Não representa canal oficial, ferramenta institucional ou comunicação da CAIXA, CAIXA Asset ou qualquer instituição financeira.</p></article>
+<article><h3>Uso informativo</h3><p>As informações têm caráter informativo e consultivo. Não constituem recomendação de investimento, oferta, análise oficial ou garantia de rentabilidade.</p></article>
+</div></details>
+<section class="src-card" aria-labelledby="srcDataV932825"><h2 id="srcDataV932825">Fontes de dados</h2>
+<div class="src-sources">
+<article><div><h3>CVM</h3><p>Cotas e informações financeiras dos fundos de investimento.</p></div><a href="https://dados.cvm.gov.br/" target="_blank" rel="noopener noreferrer">Dados abertos ↗</a></article>
+<article><div><h3>Banco Central do Brasil</h3><p>Selic, CDI, PTAX, poupança e expectativas do Boletim Focus.</p></div><a href="https://www.bcb.gov.br/" target="_blank" rel="noopener noreferrer">Fonte oficial ↗</a></article>
+<article><div><h3>IBGE</h3><p>IPCA e IPCA-15.</p></div><a href="https://www.ibge.gov.br/" target="_blank" rel="noopener noreferrer">Fonte oficial ↗</a></article>
+<article><div><h3>B3</h3><p>Referências do mercado de capitais, incluindo índices e juros futuros.</p></div><a href="https://www.b3.com.br/" target="_blank" rel="noopener noreferrer">Fonte oficial ↗</a></article>
+<article><div><h3>CAIXA Asset / SIPII</h3><p>Referências cadastrais, comerciais e documentais históricas dos fundos.</p></div></article>
+</div></section>
+<section class="src-card" aria-labelledby="srcMethodV932825"><h2 id="srcMethodV932825">Metodologia de cálculo</h2>
+<div class="src-methods">
+<details><summary>Cotas e rentabilidades</summary><div><p>Integração financeira experimental CVM-first: snapshot financeiro e suplemento de evidências. Cada fundo identifica a data e a fonte da cota disponível; não se substituem cotas ou rentabilidades ausentes por valores da base comercial histórica.</p><p>Os FIIs com valor patrimonial mensal não representam cotação de mercado nem rentabilidade diária. SEBRAE e ARX IPCA são candidatos experimentais, com ressalva para ARX.</p></div></details>
+<details><summary>Rentabilidade em percentual do CDI</summary><div><p>CDI diário da série SGS 12 do Banco Central, capitalizado no intervalo correspondente às cotas. Quando não há período compatível, o indicador não é disponibilizado. Os cálculos são experimentais.</p></div></details>
+<details id="ivMethodV932819"><summary>Inflação e indicadores econômicos</summary><div><p>IPCA mensal e acumulado: fontes oficiais IBGE e Banco Central. Na ausência do acumulado publicado, a série utiliza a composição geométrica de 12 resultados mensais completos; pontos vazios indicam indisponibilidade. A meta e a faixa vigentes são referências visuais; antes de janeiro de 2025 o regime era anual.</p><p id="ivMonthlyAuditV932819">Série mensal: aguardando dados.</p><p id="ivMetaAuditV932819">Série acumulada: aguardando dados.</p><p>Os indicadores têm datas de referência próprias; a sincronização do painel não significa que todas as fontes foram divulgadas no mesmo dia.</p></div></details>
+<details><summary>Cobertura, atualização e limitações</summary><div><p>Cadastro comercial, documentos e patrimônio líquido CAIXA permanecem históricos. As cotas possuem referências individuais; a data-base comum não significa que todos os produtos tenham dados na mesma competência. Os dados não estão homologados para contratação.</p></div></details>
+</div></section>
+
+<p class="src-warning">Dados experimentais · não usar para contratação.</p>
 </div>
-<div class="footer-clean-item">
-<strong>Independência</strong>
-<span>Este painel é uma iniciativa independente. Não representa canal oficial, ferramenta institucional ou comunicação da CAIXA, CAIXA Asset ou qualquer instituição financeira.</span>
-</div>
-<div class="footer-clean-item">
-<strong>Uso informativo</strong>
-<span>As informações têm caráter informativo e consultivo. Não constituem recomendação de investimento, oferta, análise oficial ou garantia de rentabilidade.</span>
-</div>
-</div>
-<ul aria-label="Fontes públicas consultadas" class="footer-clean-sources">
-<li class="sources-title">Fontes públicas consultadas</li>
-<li>BCB</li>
-<li>CVM</li>
-<li>IBGE</li>
-<li>B3</li>
-<li>SIPII</li>
-<li>CAIXA Asset / Fundos</li>
-</ul>
-</div>
-</details>
 </footer>
 </div><!-- /page -->
 <nav aria-label="Atalhos principais no celular" class="mobile-bottom-nav">
-<a data-target="sec-kpi" href="#sec-kpi"><span>🏠</span><small>Início</small></a>
-<a data-target="sec-fundos" href="#sec-fundos"><span>📁</span><small>Fundos</small></a>
-<a aria-label="Ir para indicadores de mercado" data-target="sec-mercado" href="#sec-mercado"><span>📊</span><small>Mercado</small></a>
-<a data-target="rankingsSection" href="#rankingsSection"><span>🏆</span><small>Ranking</small></a>
-<a aria-label="Ir para o Boletim Focus" data-target="sec-focus" href="#sec-focus"><span>📋</span><small>Focus</small></a>
+<a data-target="sec-kpi" href="#inicio"><span>🏠</span><small>Início</small></a>
+<a data-target="sec-fundos" href="#catalogo"><span>📁</span><small>Fundos</small></a>
+<a aria-label="Ir para indicadores de mercado" data-target="sec-mercado" href="#indicadores"><span>📊</span><small>Mercado</small></a>
+<a data-target="rankingsSection" href="#rankings"><span>🏆</span><small>Ranking</small></a>
+<a aria-label="Ir para o Boletim Focus" data-target="sec-focus" href="#focus"><span>📋</span><small>Focus</small></a>
 </nav>
 <a aria-label="Voltar ao topo" class="mobile-section-top-btn" href="#topo">↑</a>
 <!-- ════════════════════════════════════════════════════════════
@@ -6879,7 +6880,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
   }
   if(current==='fontes'){var disclosure=by('footerDisclaimer');if(disclosure)disclosure.open=true;}
   keepIsolation();v879Market();v883NormalizeMarket();v884NormalizeCatalog();v885NormalizeComparator();v887NormalizeMarketSections();navUpdate();updateMarketCaption();
-  if(updateUrl){try{history.replaceState(null,'','#v875-'+current+(current==='mercado'?'-'+sub:''))}catch(e){}}
+  if(updateUrl){try{history.replaceState(null,'',window.__routesV932825.url(current,sub))}catch(e){}}
   var top=by('topo');if(top)top.scrollIntoView({block:'start',behavior:'instant'});else window.scrollTo(0,0);
   reflow();
  }
@@ -6979,16 +6980,16 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
  }
  function clickCapture(ev){
   var route=ev.target.closest('[data-v875-go]');if(route){
-    ev.preventDefault();ev.stopImmediatePropagation();navigate(route.dataset.v875Go,null,true);return
+    ev.preventDefault();ev.stopImmediatePropagation();navigate(route.dataset.v875Go,route.dataset.v875Go==='mercado'?'indicadores':null,true);return
   }
   var market=ev.target.closest('button[data-v875-market]');if(market){
     ev.preventDefault();ev.stopImmediatePropagation();navigate('mercado',market.dataset.v875Market,true);return
   }
   var a=ev.target.closest('a[href^="#"]');if(!a)return;
   var k=a.getAttribute('data-anchor-target')||a.getAttribute('data-target')||(a.getAttribute('href')||'').slice(1);
-  if(!navId[k])return;
+  var resolved=window.__routesV932825.resolve('#'+k);if(!resolved)return;
   ev.preventDefault();ev.stopImmediatePropagation();
-  navigate(navId[k],subId[k]||null,true);
+  navigate(resolved[0],resolved[1]||null,true);
   if(a.hasAttribute('data-search-focus'))setTimeout(function(){var s=by('searchInput');if(s)s.focus()},80);
  }
  function init(){
@@ -6996,12 +6997,11 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
   unifyWorkspace();
   window.addEventListener('click',clickCapture,true);
    window.addEventListener('resize',function(){v884NormalizeCatalog();v885NormalizeComparator();v887NormalizeMarketSections();},{passive:true});
-  var hash=(location.hash||'').match(/^#v875-(inicio|catalogo|comparador|rankings|mercado|fontes)(?:-(indicadores|comparar|selic|poupanca|curva|dolar|focus|juros))?$/);
-  var legacy=(location.hash||'').slice(1);
-   navigate(hash?hash[1]:(navId[legacy]||'inicio'),hash?hash[2]:(subId[legacy]||null),false);
+  var initial=window.__routesV932825.resolve(location.hash)||['inicio'];
+  navigate(initial[0],initial[1]||null,true);
   window.addEventListener('hashchange',function(){
-   var m=(location.hash||'').match(/^#v875-(inicio|catalogo|comparador|rankings|mercado|fontes)(?:-(indicadores|comparar|selic|poupanca|curva|dolar|focus|juros))?$/);
-   if(m)navigate(m[1],m[2],false);else {var k=(location.hash||'').slice(1);if(navId[k])navigate(navId[k],subId[k]||null,false);}
+   var next=window.__routesV932825.resolve(location.hash);
+   if(next)navigate(next[0],next[1]||null,true);
   });
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
@@ -7639,7 +7639,7 @@ function build(){
  $('strategyResetV908').addEventListener('click',()=>{draft.clear();options()});
  $('strategyApplyV908').addEventListener('click',applyDraft);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panelOpen()){e.preventDefault();close()}});
- window.addEventListener('hashchange',()=>{if(panelOpen()&&!['#v875-catalogo','#sec-fundos'].includes(location.hash))close(false)});
+ window.addEventListener('hashchange',()=>{if(panelOpen()&&!['#catalogo','#v875-catalogo','#sec-fundos'].includes(location.hash))close(false)});
  const catalog=$('sec-fundos');if(catalog)new MutationObserver(()=>{if(panelOpen()&&getComputedStyle(catalog).display==='none')close(false)}).observe(catalog,{attributes:true,attributeFilter:['style','hidden']});
  const input=$('applicationLimitV902');
  let moneyTimer=null;
@@ -7908,8 +7908,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <style id="v927-cdi-style">#mainTable .pct12m-sub{white-space:nowrap;font-size:10px!important;line-height:1.3!important;letter-spacing:0!important}</style>
-<script>(()=>{function init(){const s=document.getElementById('siteSources');if(!s||document.getElementById('v927CdiNote'))return;const p=document.createElement('p');p.id='v927CdiNote';p.textContent='V932 · % CDI experimental: CDI diário SGS 12/BCB capitalizado no intervalo da cota CVM. Ausência de período compatível = indicador não disponível. Snapshot não homologado.';s.append(p)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init()})();</script>
-<script id="v9272-note">(()=>{function init(){const s=document.getElementById('siteSources');if(!s)return;const p=document.createElement('p');p.textContent='V932.8 · Cotas e rentabilidades calculadas exclusivamente a partir do snapshot CVM-first V931.4, em data-base comum. CDI composto pelo SGS 12/BCB. Cadastro comercial, documentos e patrimônio líquido CAIXA permanecem históricos. Sem fallback de cotas ou rentabilidades.';s.append(p)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init()})();</script>
+
+
 <style id="docs-v9273">
 #mainTable .doc-unavailable-v9273{opacity:.42!important;cursor:default!important;pointer-events:none!important}
 #mainTable .doc-more-button-v768{font-size:17px!important;line-height:1!important;letter-spacing:0!important}
@@ -7918,7 +7918,7 @@ body #docMenuPortalV559 .doc-menu-head-v559 strong{color:#f0c36b!important;font-
 body #docMenuPortalV559 .doc-menu-list-v768 a{display:grid!important;grid-template-columns:20px minmax(0,1fr) 16px!important;gap:8px!important;align-items:center!important;min-height:42px!important}
 body #docMenuPortalV559 .doc-menu-icon-v9273{color:#91acd4!important;font-size:15px!important;text-align:center}
 </style>
-<script id="v9273-central-link">(()=>{function init(){const s=document.getElementById('siteSources');if(!s||document.getElementById('v9273CentralLink'))return;const p=document.createElement('p'),a=document.createElement('a');a.id='v9273CentralLink';a.href='central-controle.html';a.textContent='Central de Controle · manutenção do desenvolvedor';p.append(a);s.append(p)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init()})();</script>
+
 <style id="catalog-compact-v9274">
 @media(min-width:821px){
 html.v918-layout.v917-layout.v916-layout.v915-layout.v914-layout.v910-layout.v909-layout.v908-layout.v907-layout body #sec-fundos.v915-wide-filters #fundFilterShell.fund-filter-shell-v217{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:14px!important;row-gap:0!important}
@@ -8447,7 +8447,7 @@ html body #rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid .r93
 html body #rankingsSection#rankingsSection[data-r9301-refined] > .ranking-toolbar.ranking-toolbar-v136{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 </style>
-<script id="v932-source-links">(()=>{function init(){const s=document.getElementById('siteSources');if(!s)return;const p=document.createElement('p');p.id='v932SnapshotSource';const a=document.createElement('a');a.href='central-controle.html#financeiro';a.textContent='Conferir cotas, intervalos e evidências na Central de Controle';p.append(a);s.append(p);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init()})();</script><style id="v9321-cota-individual">
+<style id="v9321-cota-individual">
 @media(min-width:821px){
 html.v929-ui body #sec-fundos #mainTable#mainTable#mainTable#mainTable .col-fundo .v9252-finance-line:not(:has([data-v929-exception=true])){display:flex!important}
 html.v929-ui body #sec-fundos #mainTable#mainTable#mainTable#mainTable .col-fundo .v923-fund-source[data-v9321-cota]{display:inline-flex!important;align-items:center!important;gap:5px!important;width:auto!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#94a3b8!important;opacity:1!important;font:400 10px/1.35 Inter,system-ui,sans-serif!important;white-space:normal!important;font-variant-numeric:tabular-nums}
@@ -9195,5 +9195,41 @@ observer.observe(document.documentElement,{attributes:true,attributeFilter:['dat
 window.addEventListener('pageshow',schedule);window.addEventListener('load',schedule,{once:true});refresh();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
-</script></body>
+</script>
+<style id="v932825-sources">
+html.v875-real[data-v875-view="fontes"] body #v877-stage #siteSources#siteSources{box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:12px 0 24px!important;border:0!important;background:transparent!important;box-shadow:none!important}
+#siteSources .sources-v932825{display:grid;gap:14px;width:100%;min-width:0;box-sizing:border-box;font:400 13px/1.5 Inter,system-ui,sans-serif;color:#e2e8f0}
+#siteSources .sources-v932825 :is(h1,h2,h3,p,summary,a){font-family:Inter,system-ui,sans-serif!important;letter-spacing:normal;text-transform:none}
+#siteSources .src-heading{margin:0 0 2px;padding:0}
+#siteSources .src-heading h1{font:700 25px/1.25 Inter,system-ui,sans-serif!important;color:#f1f5f9;margin:0 0 4px}
+#siteSources .sources-v932825 p{color:#aebbd0;margin:4px 0 0;line-height:1.5}
+#siteSources .src-card{box-sizing:border-box;width:100%;min-width:0;border:1px solid #263249;border-radius:12px;background:#111827;padding:16px 18px;margin:0;box-shadow:none}
+#siteSources .src-card h2{font:650 17px/1.35 Inter,system-ui,sans-serif!important;color:#f1f5f9;margin:0 0 12px}
+#siteSources .src-static-summary{font:650 17px/1.35 Inter,system-ui,sans-serif!important;color:#f1f5f9;margin:0 0 12px;cursor:pointer;list-style:none}
+#siteSources .src-static-summary::-webkit-details-marker{display:none}
+#siteSources .src-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#siteSources .src-three article{border:1px solid #263249;border-radius:9px;background:#0f1524;padding:12px;min-width:0}
+#siteSources .src-three h3{font:650 13px/1.4 Inter,system-ui,sans-serif!important;color:#e5a93c;margin:0}
+#siteSources .src-sources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px}
+#siteSources .src-sources article{display:flex;justify-content:space-between;align-items:center;gap:12px;min-width:0;padding:8px 0;border-bottom:1px solid #263249}
+#siteSources .src-sources article h3{font:600 13px/1.4 Inter,system-ui,sans-serif!important;color:#e2e8f0;margin:0}
+#siteSources .src-sources article p{font-size:12px}
+#siteSources .sources-v932825 a{color:#e5a93c;text-decoration:none;font-weight:550;font-size:12px}
+#siteSources .src-sources a{white-space:nowrap}
+#siteSources .sources-v932825 a:hover{text-decoration:underline;text-underline-offset:3px}
+#siteSources .src-methods{display:grid;gap:6px}
+#siteSources .src-methods details{box-sizing:border-box;min-width:0;margin:0!important;padding:0!important;border:1px solid #263249!important;border-radius:8px!important;background:#0f1524!important}
+#siteSources .src-methods summary{cursor:pointer;display:flex!important;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px!important;min-height:0!important;color:#e2e8f0;font:550 13px/1.4 Inter,system-ui,sans-serif!important;list-style:none}
+#siteSources .src-methods summary::-webkit-details-marker{display:none}
+#siteSources .src-methods summary::after{content:"+";color:#e5a93c;font-size:17px;line-height:1}
+#siteSources .src-methods details[open] summary::after{content:"−"}
+#siteSources .src-methods details>div{padding:0 12px 12px}
+#siteSources .src-methods details>div p+p{margin-top:8px}
+#siteSources .src-control{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#siteSources .src-control h2{margin:0}
+#siteSources .src-cta{border:1px solid #66502e;border-radius:8px;background:#29271f;padding:9px 13px;white-space:nowrap}
+#siteSources .src-warning{text-align:center;font-size:11px}
+html.v875-real[data-v875-view="fontes"] body #comparBar{display:none!important}
+@media(max-width:900px){#siteSources .src-three,#siteSources .src-sources{grid-template-columns:minmax(0,1fr)}}
+</style></body>
 </html>
