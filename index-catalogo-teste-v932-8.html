@@ -324,7 +324,7 @@ html.desktop-ranking-stable-v566 body #rankingsSection .ranking-toolbar-v136{wid
   else cleanupLegacyUi();
 })();
 </script>
-<script defer="" src="app-v932-8-experimental.js?v=9328.1"></script>
+<script defer="" src="app-v932-8-14-experimental.js?v=932814"></script>
 
 <style id="desktop-detail-cleanup-v505-critical-inline">
 @media (min-width:769px){
@@ -4633,7 +4633,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <small class="v9328a-base-notice">Dados experimentais · não usar para contratação</small>
 <a class="base-sources-link-v929" href="#siteSources">Ver fontes →</a>
 </div>
-<small id="platformVersionV917">V932.8.13 · Laboratório</small>
+<small id="platformVersionV917">V932.8.14 · Laboratório</small>
 </div>
 </nav>
 <!-- ════════════════ BLOCO 1: QUEBRA-GELO — visão geral ════════════════ -->
@@ -4946,11 +4946,16 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 </section>
 
 <!-- ═══════════════════════════════════════════ RANKINGS ══ -->
-<div class="section-gap section-expanded" id="rankingsSection" data-r9301-refined="true" aria-expanded="true">
+<div class="section-gap section-expanded" id="rankingsSection" data-r9301-refined="true" data-r932814-view="lideres" aria-expanded="true">
 <div class="ranking-head">
 <div class="ranking-title-group">
 <h2 class="section-title-v302 page-section-title-v302 ranking-title-hero-v305 section-hero-premium-v306"><span aria-hidden="true" class="section-title-icon-v302">🏆</span><span class="section-title-text-v302">Rankings de fundos</span><span class="ranking-title-info-v790" tabindex="0" role="img" aria-label="Líder por categoria exibe o fundo de maior rentabilidade em cada categoria no período selecionado. Fundos sem histórico completo para o período selecionado não participam da classificação. Diversificados exclui estratégias concentradas em uma única companhia ou ação." title="Líder por categoria: fundo de maior rentabilidade em cada categoria no período. Diversificados: exclui estratégias concentradas em uma única companhia ou ação.">ⓘ</span></h2>
 <p class="ranking-section-subtitle-v136">Compare os fundos por desempenho dentro de cada categoria.</p>
+</div>
+<div class="r930-views" role="group" aria-label="Visão dos rankings">
+<button type="button" data-r930-view="lideres" aria-pressed="true">Líder por categoria</button>
+<button type="button" data-r930-view="geral" aria-pressed="false">Ranking geral</button>
+<button type="button" data-r930-view="negativos" aria-pressed="false">Retornos negativos</button>
 </div>
 </div>
 <div aria-label="Filtros dos rankings no mobile" class="ranking-mobile-toolbar-v617" role="group">
@@ -4990,11 +4995,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 </select>
 </div>
 </div>
-<div class="r930-views" role="group" aria-label="Visão dos rankings">
-<button type="button" data-r930-view="lideres" aria-pressed="true">Líder por categoria</button>
-<button type="button" data-r930-view="geral" aria-pressed="false">Ranking geral</button>
-<button type="button" data-r930-view="negativos" aria-pressed="false">Retornos negativos</button>
-</div>
+
 <div aria-label="Filtros dos rankings" class="ranking-toolbar ranking-toolbar-v136" role="group">
 <div class="ranking-control-card-v136">
 <label for="rankingPeriodSelectV136">Período</label>
@@ -5008,8 +5009,10 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <div class="ranking-control-card-v136 ranking-universe-control-v685">
 <label for="rankingUniverseSelectV685">Universo</label>
 <select aria-label="Selecionar o universo do ranking" class="ranking-select-v136" id="rankingUniverseSelectV685"><option value="todos">Todos</option>
+<option value="abertos" title="Abertos no cadastro histórico disponível; confirme a vigência na fonte oficial">Apenas abertos</option>
 <option title="Exclui os Fundos Mútuos de Privatização" value="sem-fmp">Sem FMP</option>
 <option title="Exclui fundos com estratégia concentrada em uma única companhia ou ação" value="diversificados">Diversificados</option></select>
+<div class="r932814-pills" role="group" aria-label="Universo do ranking"><button type="button" data-r932814-universe="todos" aria-pressed="true">Todos</button><button type="button" data-r932814-universe="abertos" aria-pressed="false" title="Abertos no cadastro histórico disponível; não confirma captação vigente">Apenas abertos</button><button type="button" data-r932814-universe="sem-fmp" aria-pressed="false">Sem FMP</button><button type="button" data-r932814-universe="diversificados" aria-pressed="false">Diversificados</button></div>
 </div>
 <div class="ranking-control-card-v136 ranking-category-control-v685">
 <label for="rankingClassSelectV136">Categoria</label>
@@ -5036,6 +5039,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <option value="Agressivo">Agressivo</option>
 <option value="Sem classificação">Sem classificação</option>
 </select>
+<div class="r932814-pills" role="group" aria-label="Perfil de risco"><button type="button" data-r932814-risk="" aria-pressed="true">Todos</button><button type="button" data-r932814-risk="Conservador" aria-pressed="false">Conservador</button><button type="button" data-r932814-risk="Moderado" aria-pressed="false">Moderado</button><button type="button" data-r932814-risk="Arrojado" aria-pressed="false">Arrojado</button><button type="button" data-r932814-risk="Agressivo" aria-pressed="false">Agressivo</button><button type="button" data-r932814-risk="Sem classificação" aria-pressed="false">Sem classificação</button></div>
 </div><div class="ranking-control-card-v136 ranking-view-control-v790">
 <label for="rankingViewSelectV790">Visão</label>
 <select aria-label="Selecionar a visão do ranking" class="ranking-select-v136" id="rankingViewSelectV790">
@@ -8821,5 +8825,40 @@ function init(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
-</script></body>
+</script><style id="r932814-rankings-compact">
+#rankingsSection .r932814-pills{display:none}
+@media(min-width:769px){
+html body #rankingsSection#rankingsSection[data-r9301-refined] .ranking-head{display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:8px 14px!important;margin:0 0 12px!important;padding:0!important}
+html body #rankingsSection#rankingsSection[data-r9301-refined] .ranking-title-group{flex:1 1 220px!important;min-width:0!important}
+html body #rankingsSection#rankingsSection[data-r9301-refined] .ranking-section-subtitle-v136{display:none!important}
+html body #rankingsSection#rankingsSection[data-r9301-refined] .ranking-head .r930-views{display:flex!important;flex-wrap:wrap!important;margin:0!important;max-width:100%!important;gap:3px!important}
+html body #rankingsSection#rankingsSection[data-r9301-refined] .ranking-head .r930-views button{min-height:32px!important;padding:6px 10px!important}
+html body #rankingsSection#rankingsSection[data-r9301-refined] > .ranking-toolbar.ranking-toolbar-v136{display:flex!important;flex-wrap:wrap!important;align-items:flex-end!important;justify-content:flex-start!important;gap:9px 14px!important;margin:0 0 9px!important;padding:10px 12px!important;border:1px solid #263249!important;border-radius:10px!important;background:#111827!important}
+html body #rankingsSection#rankingsSection[data-r9301-refined] > .ranking-toolbar > .ranking-control-card-v136{flex:0 1 auto!important;width:auto!important;max-width:100%!important;gap:5px!important}
+html body #rankingsSection#rankingsSection[data-r9301-refined] > .ranking-toolbar > :is(.ranking-view-control-v790,#rankingFilterRow){display:none!important}
+html body #rankingsSection#rankingsSection[data-r9301-refined][data-r932814-view=lideres] > .ranking-toolbar > .ranking-category-control-v685{display:none!important}
+html body #rankingsSection#rankingsSection[data-r9301-refined] :is(#rankingUniverseSelectV685,#rankingRiskSelectV198){display:none!important}
+html body #rankingsSection#rankingsSection[data-r9301-refined] .r932814-pills{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:4px!important}
+html body #rankingsSection#rankingsSection[data-r9301-refined] .r932814-pills button{font:550 12px/1.2 Inter,system-ui,sans-serif!important;min-height:32px;padding:6px 9px;border:1px solid #30405b;border-radius:7px;background:#111827;color:#b7c4d8;cursor:pointer;white-space:nowrap}
+html body #rankingsSection#rankingsSection[data-r9301-refined] .r932814-pills button[hidden]{display:none!important}
+html body #rankingsSection#rankingsSection[data-r9301-refined] .r932814-pills button[aria-pressed=true]{background:#3f3023!important;border-color:#cf9c50!important;color:#ffe0a0!important}
+html body #rankingsSection#rankingsSection[data-r9301-refined] .r932814-pills button:focus-visible{outline:2px solid #e5a93c;outline-offset:2px}
+html body #rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid[data-active-rank-view=lideres] .ranking-v682-summary{display:none!important}
+html body #rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid .r930-results{margin:0 0 7px!important;font:400 12px/1.35 Inter,system-ui,sans-serif!important}
+html body #rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid table.ranking-v792-leader-table col.col-position{width:5%!important}
+html body #rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid table.ranking-v792-leader-table col.r932814-col-category{width:12%!important}
+html body #rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid table.ranking-v792-leader-table col.col-fund{width:32%!important}
+html body #rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid table.ranking-v792-leader-table col.r930-col-admin{width:9%!important}
+html body #rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid table.ranking-v792-leader-table col.r930-col-resgate{width:10%!important}
+html body #rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid table.ranking-v792-leader-table col.col-return{width:12%!important}
+html body #rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid table.ranking-v792-leader-table col.col-cdi{width:11%!important}
+html body #rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid table.ranking-v792-leader-table col.r930-col-actions{width:9%!important}
+html body #rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid table.ranking-v792-leader-table thead th:nth-child(3){text-align:left!important}
+html body #rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid table.ranking-v792-leader-table tbody td.r932814-category{text-align:left!important}
+html body #rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid .r932814-category span{display:inline-block;max-width:100%;padding:4px 6px;border:1px solid #344257;border-radius:5px;background:#192334;color:#d9e2f0;font:600 11px/1.2 Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+html body #rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid table.ranking-v792-leader-table tbody tr.ranking-v682-row>*{padding-block:5px!important}
+html body #rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid table.ranking-v792-leader-table .ranking-v682-icon{display:none!important}
+}
+@media(min-width:769px) and (max-width:1100px){html body #rankingsSection#rankingsSection[data-r9301-refined] .ranking-head .r930-views{flex-basis:auto!important}}
+</style></body>
 </html>
