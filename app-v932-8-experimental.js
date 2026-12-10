@@ -3766,7 +3766,8 @@ function syncMobileKpis(){
   const setTxt = (id, value) => { const el=$(id); if(el) el.textContent=value; };
 
   setTxt('mKpiFundos', getTxt('kpiFundos'));
-  setTxt('mKpiFundosSub', getTxt('kpiFundosSub'));
+  setTxt('mKpiFundosSub', $('kpiFundosSub')?.textContent||'');
+  if($('mKpiFundosSub'))$('mKpiFundosSub').title=$('kpiFundosSub')?.title||'';
   setTxt('mKpiCats', getTxt('kpiCats'));
   setTxt('mKpiPL', getTxt('kpiPL'));
   setTxt('mKpiPLSub', getTxt('kpiPLSub'));
@@ -3790,7 +3791,10 @@ function updateKPIs(){
   });
   $('kpiFundos').textContent=allRows.length;
   const semDados=allRows.filter(r=>!temDados(r)).length;
-  $('kpiFundosSub').textContent=`${allRows.length-semDados} cotas diárias · 3 FIIs patrimoniais · 1 pré-operacional`;
+  const fiiCount=allRows.filter(r=>v9328Info(r)?.tipo==='fii').length;
+  const preCount=allRows.filter(r=>v9328Info(r)?.tipo==='pre').length;
+  $('kpiFundosSub').textContent=`${allRows.length-semDados} com cota diária\n${fiiCount} FIIs · ${preCount} pré-operacional`;
+  $('kpiFundosSub').title=`${allRows.length-semDados} fundos com cota diária; ${fiiCount} FIIs com valor patrimonial mensal; ${preCount} fundo pré-operacional em monitoramento.`;
   $('kpiCats').textContent=new Set(allRows.map(r=>r['Categoria']||'')).size;
   $('kpiPL').textContent=pl>0?fmtPLBilhoes(pl):'—';
   if($('kpiPLSub')){ $('kpiPLSub').textContent='PL CAIXA histórico'; $('kpiPLSub').title=fmtPLMilhoes(pl); }
