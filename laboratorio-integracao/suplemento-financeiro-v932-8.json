@@ -1,0 +1,264 @@
+{
+  "versao": "932.8",
+  "homologado": false,
+  "publicar": false,
+  "aplicar": false,
+  "sha256_base": "0fc6b25e309c891b3d1c3936cba619551dcc21353df513a10777038f8dfc5e64",
+  "sha256_asset": "62b374977d3899ef64726eaefebb28cded24d244631ab880b623cfc9ad871bd9",
+  "origem": {
+    "run_id": 48449714584,
+    "artifact_id": 16357050276,
+    "sha256_integracao_original": "bb6621c59c4145c1b7834354010c13ac973ee55bd423897a161d95516bdac63c",
+    "gerado_em": "2026-12-10T01:36:09.608736+00:00",
+    "sha256_cadastro_cvm": "e246f60c5a3b9db028af001a0ad9a0f7245d7d16c72f18008774cdd5615b8c29"
+  },
+  "data_base": "2026-12-07",
+  "candidatos": [
+    {
+      "siico": "5053",
+      "cnpj": "03737227000102",
+      "nome": "CAIXA FIF SEBRAE RF LP - RESP LTDA",
+      "estado": "candidato_prioritario",
+      "homologado": false,
+      "publicar": false,
+      "cota": "19.124381000000",
+      "data_cota": "2026-12-07",
+      "candidato": {
+        "cnpj_financeiro": "03737227000102",
+        "id_registro_fundo": "29870",
+        "id_registro_classe": "511",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "18.996399",
+          "cvm": "18.996399000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "18.986052",
+          "cvm": "18.986052000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "18.890128",
+          "cvm": "18.890128000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "16.929985",
+          "cvm": "16.929985000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "16.666219",
+          "cvm": "16.666219000000",
+          "status": "exata"
+        }
+      ],
+      "rentabilidades": {
+        "dia": {
+          "fim": "2026-12-07",
+          "alvo_base": "2026-12-06",
+          "base": "2026-12-04",
+          "cdi_pct": "0.05078800",
+          "dias_cdi": 1,
+          "retorno_pct": "0.052824369461079473340461000",
+          "percentual_cdi": "104.0095484387640256368846972",
+          "status": "calculado_preliminar"
+        },
+        "mes": {
+          "fim": "2026-12-07",
+          "alvo_base": "2026-11-30",
+          "base": "2026-11-30",
+          "cdi_pct": "0.254198073131301345038822200",
+          "dias_cdi": 5,
+          "retorno_pct": "0.252755205252208711761509700",
+          "percentual_cdi": "99.43238441530304347352175992",
+          "status": "calculado_preliminar"
+        },
+        "ano": {
+          "fim": "2026-12-07",
+          "alvo_base": "2025-12-31",
+          "base": "2025-12-31",
+          "cdi_pct": "13.06048318459166400242228390",
+          "dias_cdi": 232,
+          "retorno_pct": "12.96159447276533322386286820",
+          "percentual_cdi": "99.24284032658916872940260981",
+          "status": "calculado_preliminar"
+        },
+        "12m": {
+          "fim": "2026-12-07",
+          "alvo_base": "2025-12-07",
+          "base": "2025-12-05",
+          "cdi_pct": "14.12480295874252678298131370",
+          "dias_cdi": 249,
+          "retorno_pct": "14.02868977182314433392926310",
+          "percentual_cdi": "99.31954316672507400780154819",
+          "status": "calculado_preliminar"
+        }
+      }
+    },
+    {
+      "siico": "7938",
+      "cnpj": "60138811000185",
+      "nome": "CAIXA EXPERT ARX IPCA DEB INCENT FIC FIF RF CRED PRIV - RESP LTDA",
+      "estado": "candidato_com_ressalva",
+      "homologado": false,
+      "publicar": false,
+      "cota": "1.152834830000",
+      "data_cota": "2026-12-07",
+      "candidato": {
+        "cnpj_financeiro": "60138811000185",
+        "id_registro_fundo": "84428",
+        "id_registro_classe": "21916",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.14053452",
+          "cvm": "1.143996580000",
+          "status": "divergente"
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.14054977",
+          "cvm": "1.140549770000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.145117",
+          "cvm": "1.145117000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.07869757",
+          "cvm": "1.078697570000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.07056012",
+          "cvm": "1.070560120000",
+          "status": "exata"
+        }
+      ],
+      "rentabilidades": {
+        "dia": {
+          "fim": "2026-12-07",
+          "alvo_base": "2026-12-06",
+          "base": "2026-12-04",
+          "cdi_pct": "0.05078800",
+          "dias_cdi": 1,
+          "retorno_pct": "0.056460585342119311988542100",
+          "percentual_cdi": "111.1691449596741592276563361",
+          "status": "calculado_preliminar"
+        },
+        "mes": {
+          "fim": "2026-12-07",
+          "alvo_base": "2026-11-30",
+          "base": "2026-11-30",
+          "cdi_pct": "0.254198073131301345038822200",
+          "dias_cdi": 5,
+          "retorno_pct": "0.005367058575003355387517100",
+          "percentual_cdi": "2.111368709011063145965216702",
+          "status": "calculado_preliminar"
+        },
+        "ano": {
+          "fim": "2026-12-07",
+          "alvo_base": "2025-12-31",
+          "base": "2025-12-31",
+          "cdi_pct": "13.06048318459166400242228390",
+          "dias_cdi": 232,
+          "retorno_pct": "6.872849449359564238195141200",
+          "percentual_cdi": "52.62324029074153944783061482",
+          "status": "calculado_preliminar"
+        },
+        "12m": {
+          "fim": "2026-12-07",
+          "alvo_base": "2025-12-07",
+          "base": "2025-12-05",
+          "cdi_pct": "14.12480295874252678298131370",
+          "dias_cdi": 249,
+          "retorno_pct": "7.334084562327954563525278100",
+          "percentual_cdi": "51.92344688807523019418988523",
+          "status": "calculado_preliminar"
+        }
+      }
+    }
+  ],
+  "fii": {
+    "fonte": "https://dados.cvm.gov.br/dados/FII/DOC/INF_MENSAL/DADOS/inf_mensal_fii_2026.zip",
+    "sha256": "1762724504b9ce1999392eb9fa3baf1884bc26172c61a907b5ebf05a27a705ea",
+    "registros": [
+      {
+        "siico": "5859",
+        "cnpj": "17098794000170",
+        "nome": "CAIXA RIO BRAVO FUNDO DE FII",
+        "valor_patrimonial_por_cota": "76.8880099888308",
+        "patrimonio_liquido": "121157050.62",
+        "cotas_emitidas": "1575760",
+        "competencia": "2026-10",
+        "data_referencia": "2026-10-01",
+        "versao_informe": 1,
+        "informes_localizados": 10,
+        "arquivo": "inf_mensal_fii_complemento_2026.csv",
+        "metrica": "patrimonial_mensal",
+        "homologado": false,
+        "estado": "patrimonial_experimental"
+      },
+      {
+        "siico": "6589",
+        "cnpj": "42066916000194",
+        "nome": "FII CAIXA CARTEIRA IMOBILIÁRIA",
+        "valor_patrimonial_por_cota": "72.4430015366477",
+        "patrimonio_liquido": "149067847.78",
+        "cotas_emitidas": "2057726",
+        "competencia": "2026-10",
+        "data_referencia": "2026-10-01",
+        "versao_informe": 1,
+        "informes_localizados": 10,
+        "arquivo": "inf_mensal_fii_complemento_2026.csv",
+        "metrica": "patrimonial_mensal",
+        "homologado": false,
+        "estado": "patrimonial_experimental"
+      },
+      {
+        "siico": "6360",
+        "cnpj": "31887401000139",
+        "nome": "CAIXA RIO BRAVO FUNDO DE FII II",
+        "valor_patrimonial_por_cota": "76.9571394266999",
+        "patrimonio_liquido": "53103504.49",
+        "cotas_emitidas": "690040",
+        "competencia": "2026-10",
+        "data_referencia": "2026-10-01",
+        "versao_informe": 1,
+        "informes_localizados": 10,
+        "arquivo": "inf_mensal_fii_complemento_2026.csv",
+        "metrica": "patrimonial_mensal",
+        "homologado": false,
+        "estado": "patrimonial_experimental"
+      }
+    ]
+  },
+  "pre_operacional": {
+    "siico": "8512",
+    "cnpj": "68100663000111",
+    "situacao": "Fase Pré-Operacional",
+    "data_verificacao": "2026-12-09",
+    "id_classe": "25625",
+    "integracao_automatica": false
+  }
+}
