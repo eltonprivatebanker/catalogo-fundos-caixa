@@ -1,4 +1,4 @@
-name: V932.3 - Atualizacao automatica CVM e indicadores
+name: V932.4 - Atualizacao automatica CVM e indicadores
 on:
   schedule:
     - cron: '0 10 * * 1-5'
@@ -81,6 +81,8 @@ jobs:
           (root/'divergencias-cadastrais.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
           print(json.dumps({'divergencias_cadastrais':len(diffs),'publicacao_cvm':False}))
           PY
+      - name: Classificar alteracoes cadastrais sem homologar
+        run: python laboratorio-integracao/diagnostico_v932_4.py /tmp/v932-2
       - name: Impedir retrocesso, troca de identidade ou perda de cobertura
         run: python laboratorio-integracao/validar_publicacao_v932_2.py snapshot /tmp/v932-2/anterior.json /tmp/v932-2/candidato.json --asset /tmp/caixa-auditada/fundos.json
       - name: Registrar teste financeiro sem publicar
@@ -88,7 +90,7 @@ jobs:
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: auditoria-financeira-v932-3
+          name: auditoria-financeira-v932-4
           path: /tmp/v932-2/
           if-no-files-found: warn
           retention-days: 14

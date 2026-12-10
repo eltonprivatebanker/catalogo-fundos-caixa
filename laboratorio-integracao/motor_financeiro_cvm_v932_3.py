@@ -165,7 +165,35 @@ def main():
         fin=inspect(r,s,today.isoformat())
         pts=exact_points(r,s,today.isoformat())
         prepared.append((r,fin,pts))
+    # Diagnóstico de disponibilidade: mantém a data comum e as travas existentes.
+    floor=previous["data_referencia"]
+    prior={r["codigo_siico"]:r for r in previous["registros"]}
+    days=sorted({d.isoformat() for d in rates if d.isoformat()>=floor} |
+                {p["data"] for _,_,pts in prepared for p in pts if p["data"]>=floor})
+    coverage=[]
+    for day in days:
+        missing=[]; available=0; lost=[]
+        for r,fin,pts in prepared:
+            sid=r["codigo_siico"]; old=prior[sid]
+            present=fin["status"]=="cotas_localizadas_experimental" and any(p["data"]==day for p in pts)
+            available+=int(present)
+            if old["cota_data_comum"] is not None and not present: missing.append(sid)
+            if day in {d.isoformat() for d in rates} and present:
+                rr=calculate(r,fin,pts,rates,day)
+                if any(old["rentabilidades"][p]["status"]=="calculado_preliminar" and rr[p]["status"]!="calculado_preliminar" for p in PERIODS):
+                    lost.append(sid)
+        coverage.append({"data":day,"cdi_disponivel":date.fromisoformat(day) in rates,
+                         "cotas":available,"faltantes_da_base_anterior":missing,"perdas_de_periodo":lost})
+    date_report={"data_base_anterior":floor,"ultima_data_cdi":max(rates).isoformat() if rates else None,
+                 "ultima_cota_identificada":max((p["data"] for _,_,pts in prepared for p in pts),default=None),
+                 "datas":coverage,"data_selecionada":None}
+    a.output.parent.mkdir(parents=True,exist_ok=True)
+    date_path=a.output.parent/"diagnostico-datas-v932-4.json"
+    date_path.write_text(json.dumps(date_report,ensure_ascii=False,indent=2),encoding="utf-8")
     asof=select_date(prepared,rates,previous)
+    date_report["data_selecionada"]=asof
+    date_path.write_text(json.dumps(date_report,ensure_ascii=False,indent=2),encoding="utf-8")
+    print(json.dumps({"diagnostico_datas":date_report},ensure_ascii=False),flush=True)
     for r,fin,pts in prepared:
         m=asset[r["codigo_siico"]]
         r["financeiro"]=fin

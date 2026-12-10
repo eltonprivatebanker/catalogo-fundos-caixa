@@ -1,0 +1,19 @@
+{
+  "versao": "932.4",
+  "origem": "Execução CVM V932.3 nº 5; revisão do ZIP da auditoria",
+  "run_id": 48443861537,
+  "artifact_id": 16353392655,
+  "data_referencia": "2026-12-07",
+  "total": 210,
+  "com_cota": 204,
+  "registros_financeiros_identicos": 210,
+  "divergencias": 207,
+  "alteracao_id_fundo": 137,
+  "alteracao_id_fundo_e_classe": 52,
+  "candidato_perdido": 18,
+  "evidencia_cadastral_consistente": 207,
+  "com_cota_e_ancora_divergente": 25,
+  "com_cota_sem_ancora_exata": 1,
+  "homologado": false,
+  "publicar": false
+}
