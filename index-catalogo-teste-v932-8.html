@@ -324,7 +324,7 @@ html.desktop-ranking-stable-v566 body #rankingsSection .ranking-toolbar-v136{wid
   else cleanupLegacyUi();
 })();
 </script>
-<script defer="" src="app-v932-8-14-experimental.js?v=932814"></script>
+<script defer="" src="app-v932-8-15-experimental.js?v=932815"></script>
 
 <style id="desktop-detail-cleanup-v505-critical-inline">
 @media (min-width:769px){
@@ -4633,7 +4633,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <small class="v9328a-base-notice">Dados experimentais · não usar para contratação</small>
 <a class="base-sources-link-v929" href="#siteSources">Ver fontes →</a>
 </div>
-<small id="platformVersionV917">V932.8.14 · Laboratório</small>
+<small id="platformVersionV917">V932.8.15 · Laboratório</small>
 </div>
 </nav>
 <!-- ════════════════ BLOCO 1: QUEBRA-GELO — visão geral ════════════════ -->
@@ -4952,11 +4952,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <h2 class="section-title-v302 page-section-title-v302 ranking-title-hero-v305 section-hero-premium-v306"><span aria-hidden="true" class="section-title-icon-v302">🏆</span><span class="section-title-text-v302">Rankings de fundos</span><span class="ranking-title-info-v790" tabindex="0" role="img" aria-label="Líder por categoria exibe o fundo de maior rentabilidade em cada categoria no período selecionado. Fundos sem histórico completo para o período selecionado não participam da classificação. Diversificados exclui estratégias concentradas em uma única companhia ou ação." title="Líder por categoria: fundo de maior rentabilidade em cada categoria no período. Diversificados: exclui estratégias concentradas em uma única companhia ou ação.">ⓘ</span></h2>
 <p class="ranking-section-subtitle-v136">Compare os fundos por desempenho dentro de cada categoria.</p>
 </div>
-<div class="r930-views" role="group" aria-label="Visão dos rankings">
-<button type="button" data-r930-view="lideres" aria-pressed="true">Líder por categoria</button>
-<button type="button" data-r930-view="geral" aria-pressed="false">Ranking geral</button>
-<button type="button" data-r930-view="negativos" aria-pressed="false">Retornos negativos</button>
-</div>
+
 </div>
 <div aria-label="Filtros dos rankings no mobile" class="ranking-mobile-toolbar-v617" role="group">
 <div class="ranking-mobile-control-v617 ranking-mobile-control-period-v617">
@@ -4996,10 +4992,21 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 </div>
 </div>
 
-<div aria-label="Filtros dos rankings" class="ranking-toolbar ranking-toolbar-v136" role="group">
+<div id="r932815Quick" aria-label="Filtros rápidos dos rankings">
+<div class="r932815-line"><span>Visão</span><div class="r930-views" role="group" aria-label="Visão dos rankings">
+<button type="button" data-r930-view="lideres" aria-pressed="true">Líder por categoria</button>
+<button type="button" data-r930-view="geral" aria-pressed="false">Ranking geral</button>
+<button type="button" data-r930-view="negativos" aria-pressed="false">Retornos negativos</button>
+</div></div>
+<div class="r932815-line"><span>Período</span><div class="r930-period" role="group" aria-label="Período de rentabilidade"><button type="button" data-r930-period="mes" aria-pressed="false">Mês</button><button type="button" data-r930-period="ano" aria-pressed="false">Ano</button><button type="button" data-r930-period="12m" aria-pressed="true">12M</button></div></div>
+<div class="r932815-line"><span>Público-alvo</span><div role="group" aria-label="Público-alvo" class="r932815-buttons"><button type="button" data-r932815-audience="" aria-pressed="true">Todos</button><button type="button" data-r932815-audience="PF" aria-pressed="false">PF</button><button type="button" data-r932815-audience="PJ" aria-pressed="false">PJ</button><button type="button" data-r932815-audience="Private" aria-pressed="false">Private</button><button type="button" data-r932815-audience="Qualificado" aria-pressed="false">Qualificado</button><button type="button" data-r932815-audience="Institucional" aria-pressed="false">Institucional</button></div></div>
+<div class="r932815-line"><span>Categoria</span><div role="group" aria-label="Categoria" class="r932815-buttons"><button type="button" data-r932815-category="todos" aria-pressed="true">Todos</button><button type="button" data-r932815-category="renda-fixa-simples" aria-pressed="false">RF Simples</button><button type="button" data-r932815-category="renda-fixa" aria-pressed="false">Renda Fixa</button><button type="button" data-r932815-category="renda-fixa-referenciado" aria-pressed="false">RF Ref.</button><button type="button" data-r932815-category="renda-fixa-curto-prazo" aria-pressed="false">Curto Prazo</button><button type="button" data-r932815-category="multimercado" aria-pressed="false">Multimercado</button><button type="button" data-r932815-category="cambial" aria-pressed="false">Cambial</button><button type="button" data-r932815-category="acoes" aria-pressed="false">Ações</button><button type="button" data-r932815-category="fundo-de-indice" aria-pressed="false">Índice</button><button type="button" data-r932815-category="fmp" aria-pressed="false">FMP</button></div></div>
+<div class="r932815-bottom"><button type="button" id="r932815AdvancedToggle" aria-expanded="false" aria-controls="r932815Advanced">Filtros avançados <span id="r932815AdvancedCount"></span> ▾</button><span id="r932815Active" aria-live="polite"></span><button type="button" id="r932815Clear">Limpar filtros</button></div>
+</div>
+<div aria-label="Filtros dos rankings" class="ranking-toolbar ranking-toolbar-v136" role="group" id="r932815Advanced">
 <div class="ranking-control-card-v136">
 <label for="rankingPeriodSelectV136">Período</label>
-<div class="r930-period" role="group" aria-label="Período de rentabilidade"><button type="button" data-r930-period="mes" aria-pressed="false">Mês</button><button type="button" data-r930-period="ano" aria-pressed="false">Ano</button><button type="button" data-r930-period="12m" aria-pressed="true">12M</button></div>
+
 <select aria-label="Selecionar o período de análise dos rankings" class="ranking-select-v136" id="rankingPeriodSelectV136">
 <option value="mes">Mês</option>
 <option value="ano">Ano</option>
@@ -5048,6 +5055,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <option value="negativos">Retornos negativos</option>
 </select>
 </div><!-- Critério fixo redundante retirado da interface; a ordenação permanece explícita na tabela. -->
+<div id="r932815Extra"><label>Estratégia <select id="r932815Strategy" multiple size="3" aria-label="Estratégias do ranking"><option value="" selected>Todas</option></select><small>Ctrl + clique para selecionar várias.</small></label><label>Valor disponível (R$)<input id="r932815Amount" type="text" inputmode="decimal" placeholder="Ex.: 10.000,00" autocomplete="off"></label><label>Pagamento do resgate (até)<select id="r932815Liquidity"><option value="">Qualquer prazo</option><option value="0">D+0 (du)</option><option value="1">D+1 (du)</option><option value="5">D+5 (du)</option><option value="30">D+30 (du)</option></select><small>Somente prazos explícitos em dias úteis.</small></label><label>Taxa de adm. máxima (% a.a.)<input id="r932815Fee" type="number" min="0" step="0.01" placeholder="Ex.: 1,00"></label><p>Filtros cadastrais históricos. Campos ausentes são excluídos apenas quando o critério correspondente é aplicado.</p></div>
 <div aria-label="Categorias do ranking" class="ranking-filter-row ranking-filter-row-compat-v136" id="rankingFilterRow">
 <span class="ranking-filter-label">Categoria</span>
 <button class="ranking-filter-chip active" data-rank-filter="todos" type="button">Todos</button>
@@ -8860,5 +8868,36 @@ html body #rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid tabl
 html body #rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid table.ranking-v792-leader-table .ranking-v682-icon{display:none!important}
 }
 @media(min-width:769px) and (max-width:1100px){html body #rankingsSection#rankingsSection[data-r9301-refined] .ranking-head .r930-views{flex-basis:auto!important}}
+</style><style id="r932815-ranking-power">
+#r932815Quick,#r932815Extra{display:none}
+@media(min-width:769px){
+html.v875-real body #v877-stage > #rankingsSection#rankingsSection#rankingsSection{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;margin-inline:0!important;overflow:visible!important}
+html body #rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] :is(.ranking-layout-v136,#rankingGrid,.ranking-v682-board,.ranking-v682-table-shell){width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+html body #rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #r932815Quick{display:grid!important;gap:5px;padding:8px 0 9px;margin:0 0 7px;border-bottom:1px solid #273042;min-width:0;max-width:100%}
+#r932815Quick .r932815-line{display:grid;grid-template-columns:142px minmax(0,1fr);align-items:center;gap:8px;min-width:0}
+#r932815Quick .r932815-line>span{font:650 12px/1.3 Inter,system-ui,sans-serif;color:#a9bbd5;text-transform:uppercase;letter-spacing:.02em}
+html body #rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #r932815Quick :is(.r930-views,.r930-period,.r932815-buttons){display:flex!important;flex-wrap:wrap!important;gap:5px!important;align-items:center!important;justify-content:flex-start!important;position:static!important;visibility:visible!important;opacity:1!important;width:auto!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;background:none!important;overflow:visible!important;transform:none!important}
+html body #rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #r932815Quick :is(.r930-views,.r930-period,.r932815-buttons) button{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;width:auto!important;height:32px!important;min-height:32px!important;padding:5px 10px!important;border:1px solid #303b50!important;border-radius:7px!important;background:#111622!important;color:#cbd5e1!important;font:600 12px/1.25 Inter,system-ui,sans-serif!important;white-space:nowrap!important;cursor:pointer!important}
+html body #rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #r932815Quick button[aria-pressed=true]{background:#302718!important;color:#f5cf80!important;border-color:#c49a50!important}
+#r932815Quick .r932815-bottom{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:3px;min-width:0}
+#r932815Quick .r932815-bottom button{font:550 12px/1.3 Inter,system-ui,sans-serif;border:1px solid #344257;border-radius:7px;background:#151d2c;color:#cbd5e1;padding:7px 10px;cursor:pointer}
+#r932815Quick #r932815Active{flex:1 1 180px;font:400 11px/1.4 Inter,system-ui,sans-serif;color:#d4b16c;overflow-wrap:anywhere}
+#r932815Quick button:focus-visible,#r932815Extra :is(input,select):focus-visible{outline:2px solid #e5a93c;outline-offset:2px}
+html body #rankingsSection#rankingsSection#rankingsSection[data-r9301-refined]:not(.r932815-open)>#r932815Advanced{display:none!important}
+html body #rankingsSection#rankingsSection#rankingsSection[data-r9301-refined].r932815-open>#r932815Advanced{display:flex!important;flex-wrap:wrap!important;align-items:flex-start!important;gap:12px!important;padding:12px!important;background:#111827!important;border:1px solid #273042!important;border-radius:9px!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+html body #rankingsSection#rankingsSection#rankingsSection[data-r9301-refined]>#r932815Advanced>:is(.ranking-control-card-v136:first-child,.ranking-category-control-v685,.ranking-view-control-v790,#rankingFilterRow){display:none!important}
+html body #rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #r932815Extra{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;width:100%;min-width:0}
+#r932815Extra label{display:flex;flex-direction:column;gap:5px;color:#b9c6d9;font:550 12px/1.3 Inter,system-ui,sans-serif;min-width:0}
+#r932815Extra :is(input,select){box-sizing:border-box;min-width:0;width:100%;background:#0d1421;color:#e2e8f0;border:1px solid #344257;border-radius:7px;padding:7px;font:400 12px/1.3 Inter,system-ui,sans-serif}
+#r932815Extra small,#r932815Extra p{font:400 11px/1.4 Inter,system-ui,sans-serif;color:#a3afc2;margin:0}
+#r932815Extra p{grid-column:1/-1}
+html body #rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid .ranking-v682-table-shell{overflow-x:auto!important}
+html body #rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid table.ranking-v685-table{width:100%!important;max-width:100%!important;min-width:700px!important;table-layout:fixed!important}
+html body #rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid .r930-actions{white-space:normal!important}
+html body #rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid .r930-link,html body #rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid .r930-compare{width:26px!important;height:26px!important;margin:1px!important}
+html body #rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid table.ranking-v792-leader-table col.col-fund{width:30%!important}
+html body #rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid table.ranking-v792-leader-table col.r930-col-actions{width:11%!important}
+}
+@media(min-width:769px) and (max-width:1040px){#r932815Quick .r932815-line{grid-template-columns:115px minmax(0,1fr)}}
 </style></body>
 </html>
