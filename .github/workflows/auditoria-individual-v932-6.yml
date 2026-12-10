@@ -1,0 +1,40 @@
+name: V932.6 - Auditoria individual de pendencias
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: catalogo-auditoria-v932-6
+  cancel-in-progress: false
+jobs:
+  investigar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: Testes-da-versão-01
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Preparar base comercial isolada
+        run: |
+          set -euo pipefail
+          git worktree add --detach /tmp/caixa-auditada 3fe27e4347161b1c489333b540b1596834f27405
+          cp laboratorio-integracao/investigar_pendencias_v932_6.py /tmp/caixa-auditada/laboratorio-integracao/
+          mkdir -p /tmp/v932-6
+          cp laboratorio-integracao/snapshots/financeiro-v932-2.json /tmp/v932-6/base.json
+      - name: Investigar CNPJ, cotas historicas e informes FII
+        working-directory: /tmp/caixa-auditada
+        run: |
+          set -euo pipefail
+          python laboratorio-integracao/investigar_pendencias_v932_6.py --self-test
+          python laboratorio-integracao/investigar_pendencias_v932_6.py --base /tmp/v932-6/base.json --output /tmp/v932-6/investigacao.json
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: auditoria-individual-v932-6
+          path: /tmp/v932-6/
+          if-no-files-found: warn
+          retention-days: 14

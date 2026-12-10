@@ -1,0 +1,1258 @@
+{
+  "versao": "932.6",
+  "origem": "Snapshot financeiro preservado e auditoria da execução nº 8",
+  "run_id": 48446858028,
+  "artifact_id": 16355257010,
+  "data_referencia": "2026-12-07",
+  "homologado": false,
+  "publicar": false,
+  "total": 210,
+  "com_cota": 204,
+  "sem_cota": [
+    {
+      "siico": "7938",
+      "nome": "CAIXA EXPERT ARX IPCA DEB INCENT FIC FIF RF CRED PRIV - RESP LTDA",
+      "cnpj": "60138811000185",
+      "status": "nome_cadastral_residual",
+      "financeiro": "identidade_pendente",
+      "classe_cvm_auditoria": "21916",
+      "tipo": "nome_cadastral",
+      "classe": "21916",
+      "nome_cvm": "CAIXA EXPERT ARX IPCA DEBÊNTURES INCENTIVADAS FIC DE CLASSE DE FIF - INC EM INFRA RF CRÉD PRIV - RL",
+      "acao": "Confrontar a diferença de denominação (incluindo LP) com série CVM e documentos do administrador.",
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.14053452",
+          "cvm": null,
+          "status": "sem_cvm_mesma_data"
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.14054977",
+          "cvm": null,
+          "status": "sem_cvm_mesma_data"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.145117",
+          "cvm": null,
+          "status": "sem_cvm_mesma_data"
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.07869757",
+          "cvm": null,
+          "status": "sem_cvm_mesma_data"
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.07056012",
+          "cvm": null,
+          "status": "sem_cvm_mesma_data"
+        }
+      ]
+    },
+    {
+      "siico": "5053",
+      "nome": "CAIXA FIF SEBRAE RF LP - RESP LTDA",
+      "cnpj": "03737227000102",
+      "status": "nome_cadastral_residual",
+      "financeiro": "identidade_pendente",
+      "classe_cvm_auditoria": "511",
+      "tipo": "nome_cadastral",
+      "classe": "511",
+      "nome_cvm": "CAIXA SEBRAE FUNDO DE INVESTIMENTO FINANCEIRO RENDA FIXA LONGO PRAZO - RESPONSABILIDADE LIMITADA",
+      "acao": "Confirmar denominação SEBRAE/CAIXA e estrutura cadastral; comparar as cinco âncoras financeiras.",
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "18.996399",
+          "cvm": null,
+          "status": "sem_cvm_mesma_data"
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "18.986052",
+          "cvm": null,
+          "status": "sem_cvm_mesma_data"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "18.890128",
+          "cvm": null,
+          "status": "sem_cvm_mesma_data"
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "16.929985",
+          "cvm": null,
+          "status": "sem_cvm_mesma_data"
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "16.666219",
+          "cvm": null,
+          "status": "sem_cvm_mesma_data"
+        }
+      ]
+    },
+    {
+      "siico": "5859",
+      "nome": "CAIXA RIO BRAVO FUNDO DE FII",
+      "cnpj": "17098794000170",
+      "status": "candidato_alias_explicito",
+      "financeiro": "fonte_especifica_necessaria_FII",
+      "classe_cvm_auditoria": "35016",
+      "tipo": "fii",
+      "classe": "35016",
+      "acao": "Consultar informe mensal FII; não confundir valor patrimonial com cotação de mercado.",
+      "ancoras": []
+    },
+    {
+      "siico": "8512",
+      "nome": "CAIXA EXPERT ARX INCOME FIC ACOES - RESP LTDA",
+      "cnpj": "68100663000111",
+      "status": "classe_pre_operacional",
+      "financeiro": "identidade_pendente",
+      "classe_cvm_auditoria": "25625",
+      "tipo": "pre_operacional",
+      "classe": "25625",
+      "acao": "Monitorar mudança de situação cadastral; não calcular até haver série válida.",
+      "ancoras": []
+    },
+    {
+      "siico": "6589",
+      "nome": "FII CAIXA CARTEIRA IMOBILIÁRIA",
+      "cnpj": "42066916000194",
+      "status": "candidato_alias_explicito",
+      "financeiro": "fonte_especifica_necessaria_FII",
+      "classe_cvm_auditoria": "35449",
+      "tipo": "fii",
+      "classe": "35449",
+      "acao": "Consultar informe mensal FII; não confundir valor patrimonial com cotação de mercado.",
+      "ancoras": []
+    },
+    {
+      "siico": "6360",
+      "nome": "CAIXA RIO BRAVO FUNDO DE FII II",
+      "cnpj": "31887401000139",
+      "status": "candidato_alias_explicito",
+      "financeiro": "fonte_especifica_necessaria_FII",
+      "classe_cvm_auditoria": "35222",
+      "tipo": "fii",
+      "classe": "35222",
+      "acao": "Consultar informe mensal FII; não confundir valor patrimonial com cotação de mercado.",
+      "ancoras": []
+    }
+  ],
+  "divergencias_historicas": [
+    {
+      "siico": "5490",
+      "nome": "CAIXA FIC FIF ESTRATEGICO MULTIMERCADO LP RESP LTDA",
+      "cnpj": "03737200000110",
+      "subclasse": null,
+      "exatas": 4,
+      "divergentes": 1,
+      "maior_diferenca_abs_pct": 0.10979615527417774,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "5.47629376",
+          "cvm": "5.482306520000",
+          "status": "divergente",
+          "diferenca_pct": 0.10979615527417774
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "5.47648657",
+          "cvm": "5.476486570000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "5.48154789",
+          "cvm": "5.481547890000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "5.13111083",
+          "cvm": "5.131110830000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "5.04883684",
+          "cvm": "5.048836840000",
+          "status": "exata",
+          "diferenca_pct": 0
+        }
+      ],
+      "prioridade": "divergencia_pontual"
+    },
+    {
+      "siico": "5911",
+      "nome": "CAIXA EXPERT BTG PACTUAL X 10 FIC FF MM LP - RESP LTDA",
+      "cnpj": "17433039000103",
+      "subclasse": null,
+      "exatas": 4,
+      "divergentes": 1,
+      "maior_diferenca_abs_pct": 0.01233296635814174,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "7.078589",
+          "cvm": "7.079462000000",
+          "status": "divergente",
+          "diferenca_pct": 0.01233296635814174
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "7.078882",
+          "cvm": "7.078882000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "7.052065",
+          "cvm": "7.052065000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "6.43131",
+          "cvm": "6.431310000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "6.363738",
+          "cvm": "6.363738000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        }
+      ],
+      "prioridade": "divergencia_pontual"
+    },
+    {
+      "siico": "7940",
+      "nome": "CAIXA EXPERT ABSOLUTE CRETA FIC FIF RF CRED PRIV LP - RESP LTDA",
+      "cnpj": "59861817000105",
+      "subclasse": null,
+      "exatas": 4,
+      "divergentes": 1,
+      "maior_diferenca_abs_pct": 0.03344270366039126,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.234948",
+          "cvm": "1.235361000000",
+          "status": "divergente",
+          "diferenca_pct": 0.03344270366039126
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.234966",
+          "cvm": "1.234966000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.233378",
+          "cvm": "1.233378000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.110443",
+          "cvm": "1.110443000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.093522",
+          "cvm": "1.093522000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        }
+      ],
+      "prioridade": "divergencia_pontual"
+    },
+    {
+      "siico": "7877",
+      "nome": "CAIXA FIC FIF FOF SMART LONG SHORT LP RESP LTDA",
+      "cnpj": "51408738000123",
+      "subclasse": null,
+      "exatas": 4,
+      "divergentes": 1,
+      "maior_diferenca_abs_pct": 0.048127797813879436,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.296548",
+          "cvm": "1.295924000000",
+          "status": "divergente",
+          "diferenca_pct": -0.048127797813879436
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.296628",
+          "cvm": "1.296628000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.286417",
+          "cvm": "1.286417000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.221329",
+          "cvm": "1.221329000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.204809",
+          "cvm": "1.204809000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        }
+      ],
+      "prioridade": "divergencia_pontual"
+    },
+    {
+      "siico": "6397",
+      "nome": "CAIXA EXPERT CLARITAS VALOR FIC FIF AÇÕES - RESP LTDA",
+      "cnpj": "30068060000107",
+      "subclasse": null,
+      "exatas": 4,
+      "divergentes": 1,
+      "maior_diferenca_abs_pct": 0.4514582122444377,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1419.176089",
+          "cvm": "1425.583076000000",
+          "status": "divergente",
+          "diferenca_pct": 0.4514582122444377
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1419.214639",
+          "cvm": "1419.214639000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1386.007062",
+          "cvm": "1386.007062000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1495.79565",
+          "cvm": "1495.795650000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1496.111399",
+          "cvm": "1496.111399000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        }
+      ],
+      "prioridade": "divergencia_pontual"
+    },
+    {
+      "siico": "6475",
+      "nome": "CAIXA EXPERT SPX NIMITZ FIC FIF MM - RESP LTDA",
+      "cnpj": "34660453000166",
+      "subclasse": null,
+      "exatas": 4,
+      "divergentes": 1,
+      "maior_diferenca_abs_pct": 0.018370878816931224,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.916076",
+          "cvm": "1.916428000000",
+          "status": "divergente",
+          "diferenca_pct": 0.018370878816931224
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.916115",
+          "cvm": "1.916115000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.890108",
+          "cvm": "1.890108000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.766526",
+          "cvm": "1.766526000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.742421",
+          "cvm": "1.742421000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        }
+      ],
+      "prioridade": "divergencia_pontual"
+    },
+    {
+      "siico": "7987",
+      "nome": "CAIXA EXPERT VOX DESENV SUSTENTAVEL IS RF CRED PRIV LP - RESP LTDA",
+      "cnpj": "63455348000193",
+      "subclasse": null,
+      "exatas": 4,
+      "divergentes": 1,
+      "maior_diferenca_abs_pct": 0.04977501148828445,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.098945",
+          "cvm": "1.099492000000",
+          "status": "divergente",
+          "diferenca_pct": 0.04977501148828445
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.098959",
+          "cvm": "1.098959000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.093403",
+          "cvm": "1.093403000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "0.980545",
+          "cvm": "0.980545000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.00109",
+          "cvm": "1.001090000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        }
+      ],
+      "prioridade": "divergencia_pontual"
+    },
+    {
+      "siico": "6421",
+      "nome": "CAIXA FIC FIF ACOES ACOES MULTIGESTOR RESP LTDA",
+      "cnpj": "30068224000104",
+      "subclasse": null,
+      "exatas": 4,
+      "divergentes": 1,
+      "maior_diferenca_abs_pct": 0.43573826151348527,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.191082",
+          "cvm": "1.196272000000",
+          "status": "divergente",
+          "diferenca_pct": 0.43573826151348527
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.19137",
+          "cvm": "1.191370000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.146932",
+          "cvm": "1.146932000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.287092",
+          "cvm": "1.287092000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.280505",
+          "cvm": "1.280505000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        }
+      ],
+      "prioridade": "divergencia_pontual"
+    },
+    {
+      "siico": "6535",
+      "nome": "CAIXA EXPERT GIANT ZARATHUSTRA FIC FIF MM - RESP LTDA",
+      "cnpj": "40209061000188",
+      "subclasse": null,
+      "exatas": 4,
+      "divergentes": 1,
+      "maior_diferenca_abs_pct": 0.24538636729284358,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.355006",
+          "cvm": "1.351681000000",
+          "status": "divergente",
+          "diferenca_pct": -0.24538636729284358
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.355034",
+          "cvm": "1.355034000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.322234",
+          "cvm": "1.322234000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.283496",
+          "cvm": "1.283496000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.291256",
+          "cvm": "1.291256000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        }
+      ],
+      "prioridade": "divergencia_pontual"
+    },
+    {
+      "siico": "7874",
+      "nome": "CAIXA FIC FOF SMART MACRO MM LP RESP LTDA",
+      "cnpj": "51408514000111",
+      "subclasse": null,
+      "exatas": 4,
+      "divergentes": 1,
+      "maior_diferenca_abs_pct": 0.05220868192178374,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.335027",
+          "cvm": "1.334330000000",
+          "status": "divergente",
+          "diferenca_pct": -0.05220868192178374
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.335086",
+          "cvm": "1.335086000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.323785",
+          "cvm": "1.323785000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.262147",
+          "cvm": "1.262147000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.237199",
+          "cvm": "1.237199000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        }
+      ],
+      "prioridade": "divergencia_pontual"
+    },
+    {
+      "siico": "7992",
+      "nome": "CAIXA CARTEIRA QUANTITATIVA UNO FIC FIF MM LP - RESP LTDA",
+      "cnpj": "65794476000197",
+      "subclasse": null,
+      "exatas": 2,
+      "divergentes": 1,
+      "maior_diferenca_abs_pct": 0.0849738261939681,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.070918",
+          "cvm": "1.071828000000",
+          "status": "divergente",
+          "diferenca_pct": 0.0849738261939681
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.070953",
+          "cvm": "1.070953000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.06438",
+          "cvm": "1.064380000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        }
+      ],
+      "prioridade": "divergencia_pontual"
+    },
+    {
+      "siico": "6994",
+      "nome": "CAIXA EXPERT VERDE AM ACOES FIC FIF ACOES - RESP LTDA",
+      "cnpj": "30068071000197",
+      "subclasse": null,
+      "exatas": 4,
+      "divergentes": 1,
+      "maior_diferenca_abs_pct": 0.3927372659488171,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "967.863335",
+          "cvm": "971.664495000000",
+          "status": "divergente",
+          "diferenca_pct": 0.3927372659488171
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "967.89498",
+          "cvm": "967.894980000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "955.192462",
+          "cvm": "955.192462000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "980.352394",
+          "cvm": "980.352394000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "972.087773",
+          "cvm": "972.087773000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        }
+      ],
+      "prioridade": "divergencia_pontual"
+    },
+    {
+      "siico": "5954",
+      "nome": "CAIXA FIC FOF SMART MULTIESTRATEGIA MM RESP LTDA",
+      "cnpj": "18007710000109",
+      "subclasse": null,
+      "exatas": 4,
+      "divergentes": 1,
+      "maior_diferenca_abs_pct": 0.025978444709373605,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "2.933201",
+          "cvm": "2.932439000000",
+          "status": "divergente",
+          "diferenca_pct": -0.025978444709373605
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "2.93333",
+          "cvm": "2.933330000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "2.907894",
+          "cvm": "2.907894000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "2.793055",
+          "cvm": "2.793055000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "2.743233",
+          "cvm": "2.743233000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        }
+      ],
+      "prioridade": "divergencia_pontual"
+    },
+    {
+      "siico": "6518",
+      "nome": "CAIXA FIC FIF MULTIGESTOR GLOBAL EQUITIES IE MM RESP LTDA",
+      "cnpj": "39528038000177",
+      "subclasse": null,
+      "exatas": 3,
+      "divergentes": 2,
+      "maior_diferenca_abs_pct": 1.1172334329103473,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1364.771703",
+          "cvm": "1365.068335000000",
+          "status": "divergente",
+          "diferenca_pct": 0.021734917228144468
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1369.701134",
+          "cvm": "1385.003893000000",
+          "status": "divergente",
+          "diferenca_pct": 1.1172334329103473
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1315.896986",
+          "cvm": "1315.896986000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1254.787618",
+          "cvm": "1254.787618000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1190.860138",
+          "cvm": "1190.860138000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        }
+      ],
+      "prioridade": "multiplas_datas"
+    },
+    {
+      "siico": "7991",
+      "nome": "CAIXA CARTEIRA QUANTITATIVA QUALI FIC FIF MM LP - RESP LTDA",
+      "cnpj": "65795384000121",
+      "subclasse": null,
+      "exatas": 2,
+      "divergentes": 1,
+      "maior_diferenca_abs_pct": 0.10231103162607891,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "0.985231",
+          "cvm": "0.986239000000",
+          "status": "divergente",
+          "diferenca_pct": 0.10231103162607891
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "0.985352",
+          "cvm": "0.985352000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "0.980322",
+          "cvm": "0.980322000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        }
+      ],
+      "prioridade": "divergencia_pontual"
+    },
+    {
+      "siico": "7876",
+      "nome": "CAIXA FIC FOF SMART LONG BIAS MM RESP LTDA",
+      "cnpj": "51408950000190",
+      "subclasse": null,
+      "exatas": 4,
+      "divergentes": 1,
+      "maior_diferenca_abs_pct": 0.2245552361131109,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.363139",
+          "cvm": "1.366200000000",
+          "status": "divergente",
+          "diferenca_pct": 0.2245552361131109
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.36321",
+          "cvm": "1.363210000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.343824",
+          "cvm": "1.343824000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.365056",
+          "cvm": "1.365056000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.348806",
+          "cvm": "1.348806000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        }
+      ],
+      "prioridade": "divergencia_pontual"
+    },
+    {
+      "siico": "7980",
+      "nome": "CAIXA EXPERT HASHDEX NASDAQ CRYPTO INDEX FIC FIF MM - RESP LTDA",
+      "cnpj": "62769135000173",
+      "subclasse": null,
+      "exatas": 4,
+      "divergentes": 1,
+      "maior_diferenca_abs_pct": 1.7753848005662487,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "0.52156693",
+          "cvm": "0.512307110000",
+          "status": "divergente",
+          "diferenca_pct": -1.7753848005662487
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "0.52158684",
+          "cvm": "0.521586840000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "0.58726153",
+          "cvm": "0.587261530000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "0.72209158",
+          "cvm": "0.722091580000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "0.74749625",
+          "cvm": "0.747496250000",
+          "status": "exata",
+          "diferenca_pct": 0
+        }
+      ],
+      "prioridade": "divergencia_pontual"
+    },
+    {
+      "siico": "7875",
+      "nome": "CAIXA EXPERT PIMCO INCOME IE FIC FIF MM LP - RESP LTDA",
+      "cnpj": "51659921000100",
+      "subclasse": null,
+      "exatas": 4,
+      "divergentes": 1,
+      "maior_diferenca_abs_pct": 0.0969420764129092,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.435909",
+          "cvm": "1.437301000000",
+          "status": "divergente",
+          "diferenca_pct": 0.0969420764129092
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.435964",
+          "cvm": "1.435964000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.448098",
+          "cvm": "1.448098000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.37769",
+          "cvm": "1.377690000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.346843",
+          "cvm": "1.346843000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        }
+      ],
+      "prioridade": "divergencia_pontual"
+    },
+    {
+      "siico": "7990",
+      "nome": "CAIXA CARTEIRA QUANTITATIVA DUO FIC FIF MM LP - RESP LTDA",
+      "cnpj": "65795043000156",
+      "subclasse": null,
+      "exatas": 2,
+      "divergentes": 1,
+      "maior_diferenca_abs_pct": 0.08386318894806344,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.043366",
+          "cvm": "1.044241000000",
+          "status": "divergente",
+          "diferenca_pct": 0.08386318894806344
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.043452",
+          "cvm": "1.043452000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.036812",
+          "cvm": "1.036812000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        }
+      ],
+      "prioridade": "divergencia_pontual"
+    },
+    {
+      "siico": "7999",
+      "nome": "CAIXA EXPERT VINLAND DEB INCENT FIC FIF RF CRED PRIV - RESP LTDA",
+      "cnpj": "65789297000161",
+      "subclasse": null,
+      "exatas": 2,
+      "divergentes": 1,
+      "maior_diferenca_abs_pct": 0.08608958006224299,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.01110959",
+          "cvm": "1.010239130000",
+          "status": "divergente",
+          "diferenca_pct": -0.08608958006224299
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.01113459",
+          "cvm": "1.011134590000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.02704188",
+          "cvm": "1.027041880000",
+          "status": "exata",
+          "diferenca_pct": 0
+        }
+      ],
+      "prioridade": "divergencia_pontual"
+    },
+    {
+      "siico": "7931",
+      "nome": "CAIXA FIF FIC EXPERT SULAMERICA RF CRED PRI LP - RESP LTDA",
+      "cnpj": "58113332000162",
+      "subclasse": null,
+      "exatas": 4,
+      "divergentes": 1,
+      "maior_diferenca_abs_pct": 0.04985048671022341,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.309917",
+          "cvm": "1.310570000000",
+          "status": "divergente",
+          "diferenca_pct": 0.04985048671022341
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.309935",
+          "cvm": "1.309935000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.305495",
+          "cvm": "1.305495000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.171207",
+          "cvm": "1.171207000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.152775",
+          "cvm": "1.152775000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        }
+      ],
+      "prioridade": "divergencia_pontual"
+    },
+    {
+      "siico": "6479",
+      "nome": "CAIXA FIC FIF FUNCIONARIOS ESTRATEGIA LIVRE MM LP RESP LTDA",
+      "cnpj": "35536472000148",
+      "subclasse": null,
+      "exatas": 4,
+      "divergentes": 1,
+      "maior_diferenca_abs_pct": 0.012470307815704018,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1716.348972",
+          "cvm": "1716.134938000000",
+          "status": "divergente",
+          "diferenca_pct": -0.012470307815704018
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1716.398628",
+          "cvm": "1716.398628000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1716.230426",
+          "cvm": "1716.230426000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1581.484756",
+          "cvm": "1581.484756000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1555.479265",
+          "cvm": "1555.479265000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        }
+      ],
+      "prioridade": "divergencia_pontual"
+    },
+    {
+      "siico": "7880",
+      "nome": "CAIXA FIC FIF FOF SMART CRED PRIV MM LP RESP LTDA",
+      "cnpj": "51943346000164",
+      "subclasse": null,
+      "exatas": 4,
+      "divergentes": 1,
+      "maior_diferenca_abs_pct": 0.03702369717835108,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.490937",
+          "cvm": "1.491489000000",
+          "status": "divergente",
+          "diferenca_pct": 0.03702369717835108
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.49094",
+          "cvm": "1.490940000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.487111",
+          "cvm": "1.487111000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.33885",
+          "cvm": "1.338850000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.318391",
+          "cvm": "1.318391000000",
+          "status": "exata",
+          "diferenca_pct": 0
+        }
+      ],
+      "prioridade": "divergencia_pontual"
+    },
+    {
+      "siico": "7978",
+      "nome": "CAIXA EXPERT RB ASSET CDI DEB INC FIC FIF RF CRED PRIV - RESP LTDA",
+      "cnpj": "62890286000185",
+      "subclasse": null,
+      "exatas": 4,
+      "divergentes": 1,
+      "maior_diferenca_abs_pct": 0.1512118239825555,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.07636424",
+          "cvm": "1.074736650000",
+          "status": "divergente",
+          "diferenca_pct": -0.1512118239825555
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.07637875",
+          "cvm": "1.076378750000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.09775841",
+          "cvm": "1.097758410000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.03331226",
+          "cvm": "1.033312260000",
+          "status": "exata",
+          "diferenca_pct": 0
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.01795072",
+          "cvm": "1.017950720000",
+          "status": "exata",
+          "diferenca_pct": 0
+        }
+      ],
+      "prioridade": "divergencia_pontual"
+    },
+    {
+      "siico": "8515",
+      "nome": "CAIXA IMPULSO DEBENT INCENT FIF RF LP - SINGULAR",
+      "cnpj": "68258527000154",
+      "subclasse": "7TMPF1787344237",
+      "exatas": 0,
+      "divergentes": 3,
+      "maior_diferenca_abs_pct": 1.8569382963355308,
+      "ancoras": [
+        {
+          "data": "2026-11-13",
+          "asset": "1.00656064",
+          "cvm": "1.025251850000",
+          "status": "divergente",
+          "diferenca_pct": 1.8569382963355308
+        },
+        {
+          "data": "2026-11-12",
+          "asset": "1.00619762",
+          "cvm": "1.024864030000",
+          "status": "divergente",
+          "diferenca_pct": 1.8551435253842063
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.00358505",
+          "cvm": "1.021823810000",
+          "status": "divergente",
+          "diferenca_pct": 1.8173606711259893
+        }
+      ],
+      "prioridade": "alta_sem_ancora_exata"
+    }
+  ],
+  "fonte_fii": "https://dados.cvm.gov.br/dataset/fii-doc-inf_mensal",
+  "observacao": "Fotografia de revisão; diferenças de cota não provam erro de identidade nem causa. Não utilizar para contratação."
+}
