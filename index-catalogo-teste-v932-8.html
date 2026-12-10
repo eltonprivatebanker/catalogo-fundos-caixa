@@ -4633,7 +4633,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <small class="v9328a-base-notice">Dados experimentais · não usar para contratação</small>
 <a class="base-sources-link-v929" href="#siteSources">Ver fontes →</a>
 </div>
-<small id="platformVersionV917">V932.8.7 · Laboratório</small>
+<small id="platformVersionV917">V932.8.8 · Laboratório</small>
 </div>
 </nav>
 <!-- ════════════════ BLOCO 1: QUEBRA-GELO — visão geral ════════════════ -->
@@ -5741,7 +5741,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
               <iframe
                 class="di-native-frame-v719"
                 id="diHistoryFrameV719"
-                data-src="https://eltonprivatebanker.github.io/curva-juros-brasil/widgets/evolucao-di-fundos.html"
+                src="https://eltonprivatebanker.github.io/curva-juros-brasil/widgets/evolucao-di-fundos.html"
                 title="Evolução histórica da Curva DI"
                 loading="lazy"
                 scrolling="no"></iframe>
@@ -6836,7 +6836,11 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
   var workspace=by("v877-stage");if(workspace)workspace.setAttribute("aria-label",({inicio:"Início",catalogo:"Catálogo de fundos",comparador:"Comparador de fundos",rankings:"Rankings de rentabilidade",mercado:"Indicadores de mercado",fontes:"Fontes e metodologia"})[current]);
   if(current==='mercado'){
    if(sub==='focus')openTabPanel('sec-focus','sec-focus-body');
-   if(sub==='juros')openTabPanel('sec-graficos','sec-graficos-body');
+   if(sub==='juros'){
+     openTabPanel('sec-graficos','sec-graficos-body');
+     var historyPanel=by('diHistoryDetailsV719');
+     if(historyPanel)historyPanel.open=true;
+   }
   }
   if(current==='fontes'){var disclosure=by('footerDisclaimer');if(disclosure)disclosure.open=true;}
   keepIsolation();v879Market();v883NormalizeMarket();v884NormalizeCatalog();v885NormalizeComparator();v887NormalizeMarketSections();navUpdate();updateMarketCaption();
