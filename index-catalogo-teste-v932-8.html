@@ -4550,7 +4550,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 
 <div class="desktop-nav-group-v730" role="group" aria-label="Visão geral">
 <span class="desktop-nav-group-label-v730">Visão geral</span>
-<a aria-label="Voltar ao topo da página" class="desktop-anchor-link-v131 active" data-anchor-target="sec-kpi" href="#sec-kpi" title="Voltar ao topo"><span>⌂</span><strong>Início</strong></a>
+<a aria-label="Ir para o início" class="desktop-anchor-link-v131 active" data-anchor-target="sec-kpi" href="#sec-kpi" title="Início"><span>⌂</span><strong>Início</strong></a>
 </div>
 
 <div class="desktop-nav-group-v730" role="group" aria-label="Investimentos">
@@ -4589,7 +4589,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <small class="v9328a-base-notice">Dados experimentais · não usar para contratação</small>
 <a class="base-sources-link-v929" href="#siteSources">Ver fontes →</a>
 </div>
-<small id="platformVersionV917">V932.8.4 · Laboratório</small>
+<small id="platformVersionV917">V932.8.5 · Laboratório</small>
 </div>
 </nav>
 <!-- ════════════════ BLOCO 1: QUEBRA-GELO — visão geral ════════════════ -->
@@ -5774,7 +5774,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 </footer>
 </div><!-- /page -->
 <nav aria-label="Atalhos principais no celular" class="mobile-bottom-nav">
-<a data-target="topo" href="#topo"><span>🏠</span><small>Início</small></a>
+<a data-target="sec-kpi" href="#sec-kpi"><span>🏠</span><small>Início</small></a>
 <a data-target="sec-fundos" href="#sec-fundos"><span>📁</span><small>Fundos</small></a>
 <a aria-label="Ir para indicadores de mercado" data-target="sec-mercado" href="#sec-mercado"><span>📊</span><small>Mercado</small></a>
 <a data-target="rankingsSection" href="#rankingsSection"><span>🏆</span><small>Ranking</small></a>
@@ -6785,6 +6785,9 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
   if(!['inicio','catalogo','comparador','rankings','mercado'].includes(page))page='inicio';
   if(market&&['indicadores','selic','poupanca','dolar','focus','juros'].includes(market))sub=market;
   current=page;document.documentElement.dataset.v875View=current;document.documentElement.dataset.v875Market=sub;
+  var header=document.querySelector("#topo > header.site-header-clean");
+  if(header){if(current==="inicio"){header.removeAttribute("aria-hidden");header.removeAttribute("inert")}else{header.setAttribute("aria-hidden","true");header.setAttribute("inert","")}}
+  var workspace=by("v877-stage");if(workspace)workspace.setAttribute("aria-label",({inicio:"Início",catalogo:"Catálogo de fundos",comparador:"Comparador de fundos",rankings:"Rankings de rentabilidade",mercado:"Indicadores de mercado"})[current]);
   if(current==='mercado'){
    if(sub==='focus')openTabPanel('sec-focus','sec-focus-body');
    if(sub==='juros')openTabPanel('sec-graficos','sec-graficos-body');
@@ -6800,12 +6803,11 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
   var stage=document.createElement('div');
   stage.id='v877-stage';stage.setAttribute('role','main');stage.setAttribute('aria-label','Área de trabalho do catálogo');
   target.parentNode.insertBefore(stage,target);
+  var note=document.createElement("small");note.id="v93285MobileNotice";note.textContent="Dados experimentais · não usar para contratação";stage.appendChild(note);
   ['v875-home','sec-fundos','comparWorkspaceV723','rankingsSection','v875-market-menu',
     'sec-mercado','sec-dolar','sec-focus','sec-graficos'].forEach(function(id){
      var e=by(id);if(e)stage.appendChild(e);
   });
-  var intro=document.querySelector('#v875-home .v875-intro .v875-kicker');
-  if(intro)intro.textContent='CATÁLOGO DE FUNDOS CAIXA';
   var label=document.createElement('div');
   label.id='v877-market-caption';label.setAttribute('role','heading');label.setAttribute('aria-level','2');
   var mm=by('v875-market-menu');if(mm)mm.appendChild(label);
@@ -6860,7 +6862,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
  function createPanels(){
   var catalog=by('sec-fundos');
   if(!catalog)return;
-  var home=document.createElement('section');home.id='v875-home';home.setAttribute('aria-labelledby','v93283HomeTitle');home.innerHTML="<div class=\"v875-intro\"><h2 id=\"v93283HomeTitle\">Central de análise de investimentos</h2><p>Pesquise, compare e acompanhe o desempenho dos fundos de investimento.</p></div><div class=\"v875-workgrid\"><button type=\"button\" data-v875-go=\"catalogo\" class=\"v875-workcard\"><span class=\"v875-icon\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"m16 16 4 4\"/></svg></span><strong>Explorar fundos</strong><span class=\"v93283-card-desc\">Consulte rentabilidade, risco, liquidez e condições de aplicação.</span><span class=\"v93283-card-cta\" aria-hidden=\"true\">Acessar catálogo<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14m-6-6 6 6-6 6\"/></svg></span></button><button type=\"button\" data-v875-go=\"comparador\" class=\"v875-workcard\"><span class=\"v875-icon\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v17M5 21h14M4 6h16M6 6l-4 8h8zM18 6l-4 8h8z\"/></svg></span><strong>Comparar fundos</strong><span class=\"v93283-card-desc\">Compare rentabilidade, risco, custos e liquidez de 2 a 6 fundos.</span><span class=\"v93283-card-cta\" aria-hidden=\"true\">Iniciar comparação<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14m-6-6 6 6-6 6\"/></svg></span></button><button type=\"button\" data-v875-go=\"rankings\" class=\"v875-workcard\"><span class=\"v875-icon\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3h8v7a4 4 0 0 1-8 0zM8 5H4v3a4 4 0 0 0 4 4M16 5h4v3a4 4 0 0 1-4 4M12 14v5M7 21h10\"/></svg></span><strong>Rankings de rentabilidade</strong><span class=\"v93283-card-desc\">Identifique os destaques por período, categoria e público-alvo.</span><span class=\"v93283-card-cta\" aria-hidden=\"true\">Consultar rankings<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14m-6-6 6 6-6 6\"/></svg></span></button><button type=\"button\" data-v875-go=\"mercado\" class=\"v875-workcard\"><span class=\"v875-icon\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3v18h18M6 15l5-5 4 3 6-7\"/></svg></span><strong>Indicadores de mercado</strong><span class=\"v93283-card-desc\">Acompanhe CDI, Selic, inflação, câmbio e expectativas econômicas.</span><span class=\"v93283-card-cta\" aria-hidden=\"true\">Consultar indicadores<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14m-6-6 6 6-6 6\"/></svg></span></button></div><div class=\"v875-bottom-note\"><div class=\"v93283-source-row\"><span>Referência das cotas: <strong id=\"v93283HomeDate\">—</strong> · CVM</span><a href=\"#siteSources\" class=\"v93283-sources\">Fontes e metodologia</a></div><p>Ambiente experimental de consulta. Dados não homologados para contratação. Rentabilidade passada não garante resultados futuros. Confira a referência de cada indicador.</p></div>";
+  var home=document.createElement('section');home.id='v875-home';home.setAttribute('aria-label','Escolher área de análise');home.innerHTML="<div class=\"v875-workgrid\"><button type=\"button\" data-v875-go=\"catalogo\" class=\"v875-workcard\"><span class=\"v875-icon\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"m16 16 4 4\"/></svg></span><strong>Explorar fundos</strong><span class=\"v93283-card-desc\">Rentabilidade, risco, liquidez e condições de aplicação.</span><span class=\"v93283-card-cta\" aria-hidden=\"true\">Acessar catálogo<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14m-6-6 6 6-6 6\"/></svg></span></button><button type=\"button\" data-v875-go=\"comparador\" class=\"v875-workcard\"><span class=\"v875-icon\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v17M5 21h14M4 6h16M6 6l-4 8h8zM18 6l-4 8h8z\"/></svg></span><strong>Comparar fundos</strong><span class=\"v93283-card-desc\">Compare de 2 a 6 fundos lado a lado.</span><span class=\"v93283-card-cta\" aria-hidden=\"true\">Iniciar comparação<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14m-6-6 6 6-6 6\"/></svg></span></button><button type=\"button\" data-v875-go=\"rankings\" class=\"v875-workcard\"><span class=\"v875-icon\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3h8v7a4 4 0 0 1-8 0zM8 5H4v3a4 4 0 0 0 4 4M16 5h4v3a4 4 0 0 1-4 4M12 14v5M7 21h10\"/></svg></span><strong>Rankings de rentabilidade</strong><span class=\"v93283-card-desc\">Destaques por período, categoria e público-alvo.</span><span class=\"v93283-card-cta\" aria-hidden=\"true\">Consultar rankings<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14m-6-6 6 6-6 6\"/></svg></span></button><button type=\"button\" data-v875-go=\"mercado\" class=\"v875-workcard\"><span class=\"v875-icon\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3v18h18M6 15l5-5 4 3 6-7\"/></svg></span><strong>Indicadores de mercado</strong><span class=\"v93283-card-desc\">CDI, Selic, inflação, câmbio e expectativas.</span><span class=\"v93283-card-cta\" aria-hidden=\"true\">Consultar indicadores<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14m-6-6 6 6-6 6\"/></svg></span></button></div><div class=\"v875-bottom-note\"><div class=\"v93283-source-row\"><span>Referência das cotas: <strong id=\"v93283HomeDate\">—</strong> · CVM</span><a href=\"#siteSources\" class=\"v93283-sources\">Fontes e metodologia</a></div><p>Ambiente experimental de consulta. Dados não homologados para contratação. Rentabilidade passada não garante resultados futuros. Confira a referência de cada indicador.</p></div>";
   home.querySelector('.v93283-sources').addEventListener('click',function(ev){var a=document.querySelector('#desktopAnchorNavV131 [data-anchor-target="siteSources"]');if(a){ev.preventDefault();a.click()}});
   catalog.parentNode.insertBefore(home,catalog);
   var m=by('sec-mercado');
@@ -8544,5 +8546,15 @@ html.v929-ui body #desktopAnchorNavV131 a[data-anchor-target="siteSources"] stro
 @media(max-width:1280px){html.v875-real body #v875-home .v875-workgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:600px){html.v875-real body #v875-home .v875-workgrid{grid-template-columns:1fr!important}html.v875-real body #v875-home .v875-intro{padding:18px 14px!important}}
 @media(prefers-reduced-motion:reduce){#v875-home .v875-workcard,#v875-home button{transition:none!important;animation:none!important}}
+</style><style id="v93285-context">
+/* V932.8.5: cabeçalho institucional somente no início; nenhum componente financeiro removido. */
+html.v875-real[data-v875-view]:not([data-v875-view="inicio"]) body #topo#topo > header.site-header-clean.site-header-clean.site-header-v217{
+ display:none!important; margin:0!important; padding:0!important; min-height:0!important; height:0!important; border:0!important;
+}
+html.v875-real[data-v875-view]:not([data-v875-view="inicio"]) body #sec-kpi-mobile#sec-kpi-mobile{display:none!important}
+html.v875-real[data-v875-view="inicio"] body #v875-home .v875-workgrid{margin-top:16px!important}
+html.v875-real[data-v875-view]:not([data-v875-view="inicio"]) body #v877-stage#v877-stage{margin-block-start:0!important}
+#v93285MobileNotice{display:none}
+html.v875-real[data-v875-view]:not([data-v875-view="inicio"]):not(.v929-sidebar-visible) body #v93285MobileNotice{display:block;margin:0 0 10px;color:#aebbd0;font:400 11px/1.4 Inter,system-ui,sans-serif}
 </style></body>
 </html>
