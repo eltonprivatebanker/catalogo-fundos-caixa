@@ -1,0 +1,63 @@
+name: Conferencia publica CVM 08-12-2026 (isolada)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/conferencia-cvm-20261208.yml']
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: conferencia-cvm-20261208
+  cancel-in-progress: false
+jobs:
+  publicar-previa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: Testes-da-versão-01
+      - uses: actions/download-artifact@v4
+        with:
+          name: auditoria-financeira-v932-5
+          run-id: 48574467796
+          github-token: ${{ github.token }}
+          path: /tmp/conferencia-cvm
+      - name: Gerar somente dados publicos de conferencia, sem alterar snapshot oficial
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, hashlib
+          from pathlib import Path
+          root=Path('/tmp/conferencia-cvm')
+          raw=(root/'candidato.json').read_bytes()
+          assert hashlib.sha256(raw).hexdigest()=='e53bd45e643ccc934b3393753a67f4fe78ff9739e6612fa0640a26ececb99267'
+          new=json.loads(raw)
+          old=json.loads((root/'anterior.json').read_bytes())
+          decision=json.loads((root/'decisao-v932-5.json').read_bytes())
+          assert new['data_referencia']=='2026-12-08' and old['data_referencia']=='2026-12-07'
+          assert new['homologado'] is False and decision['publicacao_autorizada'] is False
+          assert len(new['registros'])==210 and new['resumo']['data_comum']==204
+          previous={r['codigo_siico']:r for r in old['registros']}
+          rows=[]
+          for r in new['registros']:
+              p=previous[r['codigo_siico']]
+              assert r['cnpj_caixa']==p['cnpj_caixa']
+              a=r.get('asset') or {}
+              anchors=a.get('ancoras') or []
+              warning=not any(x.get('status')=='exata' for x in anchors) or any(x.get('status')=='divergente' for x in anchors)
+              def returns(x):
+                  return [x.get('rentabilidades',{}).get(k,{}).get('retorno_pct') for k in ('dia','mes','ano','12m')]
+              rows.append(dict(siico=r['codigo_siico'],nome=r['nome_caixa'],cnpj=r['cnpj_caixa'],cnpj_cvm=(r.get('candidato') or {}).get('cnpj_financeiro'),categoria=r.get('categoria_caixa'),anterior=p.get('cota_data_comum'),nova=r.get('cota_data_comum'),retornos=returns(r),anteriores=returns(p),ressalva=warning))
+          out=dict(referencia=new['data_referencia'],anterior=old['data_referencia'],gerado_em=new['gerado_em'],homologado=False,total=210,cotas=204,rows=rows)
+          Path('conferencia-cvm-20261208.json').write_text(json.dumps(out,ensure_ascii=False),encoding='utf-8')
+          PY
+      - name: Publicar apenas arquivo de conferencia
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- conferencia-cvm-20261208.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Publicar previa CVM 08/12 somente para conferencia'
+            git push origin HEAD:Testes-da-versão-01
+          fi
