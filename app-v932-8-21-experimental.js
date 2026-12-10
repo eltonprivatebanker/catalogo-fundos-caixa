@@ -9890,12 +9890,12 @@ function copomAgendaV932821(today=_dataKeyHojeLocal()){
  const year=Number(today.slice(0,4));
  return year===2026?COPOM_2026:year===2027?COPOM_2027_V932821:[];
 }
-function copomOfficialRowsV932821(rows){
+function copomOfficialRowsV932821(rows,live=false){
  for(const row of Array.isArray(rows)?rows:[]){
    const key=_dateKeyCopom(row?.DataReuniaoCopom||row?.data);
    const rate=_selicValorRegistro(row);
    const num=Number(row?.NumeroReuniaoCopom??row?.NumeroReuniao??row?.numero_reuniao);
-   if(key&&rate!==null&&Number.isInteger(num)&&num>0&&key<=_dataKeyHojeLocal())COPOM_OFFICIAL_V932821.set(key,rate);
+   if(key&&rate!==null&&Number.isInteger(num)&&num>0&&key<=_dataKeyHojeLocal()&&(live||!COPOM_OFFICIAL_V932821.has(key)))COPOM_OFFICIAL_V932821.set(key,rate);
  }
 }
 function copomRateV932821(key){
@@ -9932,7 +9932,7 @@ function copomRefreshOfficialV932821(){
      const data=await response.json();
      const rows=Array.isArray(data)?data:data?.conteudo??data?.value;
      if(!Array.isArray(rows))throw Error('Formato não reconhecido');
-     copomOfficialRowsV932821(rows);
+     copomOfficialRowsV932821(rows,true);
      buildCopomCalendario();
    }catch(e){console.warn('[Copom] consulta oficial indisponível; mantendo evidências identificadas',e);}
  })();
@@ -9986,7 +9986,7 @@ function _renderCopomExecutiveCardsV270(ultima, proxima){
         <span class="copom-exec-kicker-v270">Próxima reunião</span>
         <strong class="copom-exec-date-v270">Calendário concluído</strong>
         <div class="copom-exec-meta-v270">
-          <span class="copom-exec-pill-v270">2026</span>
+          <span class="copom-exec-pill-v270">${_dataKeyHojeLocal().slice(0,4)}</span>
           <span class="copom-exec-status-v270 is-hold">encerrado</span>
         </div>
         <p class="copom-exec-desc-v270">Não há novas reuniões previstas para o restante do calendário informado.</p>`;
@@ -34697,7 +34697,7 @@ console.info('[Catálogo CAIXA] Selic oficial v720 ativo');
         <header>
           <div>
             <strong id="copomTitleV932821">Agenda Copom</strong>
-            <a href="https://www.bcb.gov.br/controleinflacao/historicotaxasjuros" target="_blank" rel="noopener noreferrer" class="copom-source-v932821">Fonte: BCB ↗</a>
+            <a href="https://www.bcb.gov.br/controleinflacao/historicotaxasjuros" target="_blank" rel="noopener noreferrer" class="copom-source-v932821">Fonte: BCB ↗</a> <a href="https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?numero=45452&amp;tipo=Comunicado" target="_blank" rel="noopener noreferrer" class="copom-source-v932821">Calendário 2027 ↗</a>
           </div>
         </header>
         <div id="ratesV745Copom" class="rates-clean-copom-grid-v745" role="list"></div>
