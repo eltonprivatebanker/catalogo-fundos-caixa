@@ -1,0 +1,47 @@
+{
+  "versao": "932.5",
+  "descricao": "Histórico operacional persistente (últimas 100 execuções registradas); não equivale à homologação nem à confirmação do GitHub Pages.",
+  "execucoes": [
+    {
+      "versao": "932.4",
+      "run_id": 48445372958,
+      "numero": 7,
+      "tentativa": 1,
+      "origem": "workflow_dispatch",
+      "rotina": "cvm",
+      "registrado_em": "2026-12-10T01:05:43Z",
+      "resultado_tecnico": "success",
+      "publicou": false,
+      "decisao": "sem_novas_cotas",
+      "data_base_anterior": "2026-12-07",
+      "data_base_candidata": "2026-12-07",
+      "data_base_publicada": "2026-12-07",
+      "ultima_cota_identificada": "2026-12-07",
+      "ultima_data_cdi": "2026-12-08",
+      "cotas": 204,
+      "total": 210,
+      "pendencias_cadastrais": 207,
+      "pendencias_ancoras": 25,
+      "motivos": [
+        "Coleta de 08/12 sem cotas dos fundos monitorados",
+        "Publicação CVM mantida bloqueada"
+      ],
+      "fonte": "Logs da execução nº 7, registro inicial conferido"
+    },
+    {
+      "versao": "932.3",
+      "run_id": 48444118545,
+      "numero": 6,
+      "tentativa": 1,
+      "origem": "workflow_dispatch",
+      "rotina": "indicadores",
+      "registrado_em": "2026-12-10T00:57:38Z",
+      "resultado_tecnico": "success",
+      "publicou": true,
+      "decisao": "indicadores_publicados",
+      "indicadores_gerados_em": "09/12/2026 21:57:36",
+      "indicadores_publicados_em": "09/12/2026 21:57:36",
+      "fonte": "Logs e commit 006001d; registro inicial conferido"
+    }
+  ]
+}
