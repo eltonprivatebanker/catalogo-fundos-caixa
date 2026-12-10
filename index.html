@@ -340,7 +340,7 @@ html.desktop-ranking-stable-v566 body #rankingsSection .ranking-toolbar-v136{wid
   else cleanupLegacyUi();
 })();
 </script>
-<script defer="" src="app-v932-8-22-experimental.js?v=932822"></script>
+<script defer="" src="app-v932-8-27-conferencia.js?v=932827"></script>
 
 <style id="desktop-detail-cleanup-v505-critical-inline">
 @media (min-width:769px){
@@ -4649,7 +4649,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <small class="v9328a-base-notice">Dados experimentais · não usar para contratação</small>
 <a class="base-sources-link-v929" data-v932826-route="fontes" href="#fontes">Ver fontes →</a>
 </div>
-<small id="platformVersionV917">V932.8.26 · Principal</small>
+<small id="platformVersionV917">V932.8.27 · Conferência</small>
 </div>
 </nav>
 <!-- ════════════════ BLOCO 1: QUEBRA-GELO — visão geral ════════════════ -->
@@ -9244,5 +9244,26 @@ html.v875-real[data-v875-view="fontes"] body #comparBar{display:none!important}
 </style><style id="v932826-sources-route">
 html.v875-real[data-v875-view="fontes"] body #v877-stage #siteSources#siteSources{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;height:auto!important;max-height:none!important;overflow:visible!important}
 html.v875-real[data-v875-view="fontes"] body #siteSources #fontes{display:grid!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
-</style></body>
+</style>
+<style id="v932827-public-conference">
+#v932827Conference{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 14px;margin:8px 0 10px;padding:8px 12px;background:#231f19;border:1px solid #6b5430;border-radius:8px;color:#eac17b;font:500 12px/1.45 Inter,system-ui,sans-serif}
+#v932827Conference[hidden]{display:none!important}
+#v932827Conference a{color:#f0c36b;text-decoration:underline;font-weight:600}
+html.v875-real[data-v875-view=mercado] #v932827Conference{display:none}
+html.v929-ui.v918-layout.v917-layout.v875-real body #desktopNavUpdateBoxV730#desktopNavUpdateBoxV730{height:auto!important;min-height:0!important;max-height:none!important;gap:4px!important;padding:9px 10px!important;flex:0 0 auto!important}
+html[data-v932827-conference=active] #desktopNavUpdateBoxV730 .base-status-dot-v929{background:#e5a93c!important}
+html[data-v932827-conference=active] #desktopNavUpdateBoxV730 .v9328a-base-notice{font-size:10px!important;line-height:1.35!important}
+html[data-v932827-conference=active] #mainTable td.col-fundo .v923-fund-source[data-v9321-cota=aligned]::before{background:#e5a93c!important}
+</style>
+<script id="v932827-public-conference-ui">
+(()=>{'use strict';const root=document.documentElement;
+function update(){const stage=document.getElementById('v877-stage');if(!stage)return;const audit=window.__V932_AUDIT__,state=window.__CVM_CONFERENCIA__;if(!audit||!state)return;let n=document.getElementById('v932827Conference');if(!n){n=document.createElement('aside');n.id='v932827Conference';n.setAttribute('role','status');const label=document.createElement('span');label.id='v932827ConferenceLabel';const link=document.createElement('a');link.href='conferencia-cvm-20261208.html';link.textContent='Conferir cotas com o banco';n.append(label,link);stage.prepend(n);}
+const active=state.ativa===true&&audit.asof==='2026-12-08';root.dataset.v932827Conference=active?'active':'fallback';const label=document.getElementById('v932827ConferenceLabel');const msg=active?'Prévia CVM 08/12/2026 · 204 cotas · dados não homologados, somente para conferência. Não usar para contratação.':'Prévia de 08/12 indisponível. Base anterior mantida: '+audit.asof.split('-').reverse().join('/')+' · dados experimentais.';
+if(label.textContent!==msg)label.textContent=msg;
+const warning=document.querySelector('#desktopNavUpdateBoxV730 .v9328a-base-notice');const t=active?'Prévia não homologada · não usar para contratação':'Dados experimentais · não usar para contratação';if(warning&&warning.textContent!==t)warning.textContent=t;}
+function init(){const status=document.getElementById('v921Status');if(status)new MutationObserver(update).observe(status,{subtree:true,childList:true,characterData:true});window.addEventListener('load',update,{once:true});update();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+</body>
 </html>
