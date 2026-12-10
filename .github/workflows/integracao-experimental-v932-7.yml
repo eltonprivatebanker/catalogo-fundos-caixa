@@ -1,0 +1,49 @@
+name: V932.7 - Integracao experimental e monitor pre-operacional
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 18 * * 1-5'
+permissions:
+  contents: read
+concurrency:
+  group: catalogo-integracao-v932-7
+  cancel-in-progress: false
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: Testes-da-versão-01
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Preparar fotografia auditada
+        run: |
+          set -euo pipefail
+          git worktree add --detach /tmp/caixa-auditada 3fe27e4347161b1c489333b540b1596834f27405
+          cp laboratorio-integracao/integracao_experimental_v932_7.py laboratorio-integracao/investigar_pendencias_v932_6.py /tmp/caixa-auditada/laboratorio-integracao/
+          mkdir -p /tmp/v932-7
+          cp laboratorio-integracao/snapshots/financeiro-v932-2.json /tmp/v932-7/base.json
+          cp laboratorio-integracao/evidencias-v932-7.json /tmp/v932-7/evidencias.json
+      - name: Autotestes e calculo isolado
+        if: github.event_name == 'workflow_dispatch'
+        working-directory: /tmp/caixa-auditada
+        run: |
+          set -euo pipefail
+          python laboratorio-integracao/integracao_experimental_v932_7.py --self-test
+          python laboratorio-integracao/historico_cvm_v926_1.py --self-test --output /tmp/v932-7/teste.json
+          python laboratorio-integracao/integracao_experimental_v932_7.py --base /tmp/v932-7/base.json --seed /tmp/v932-7/evidencias.json --output /tmp/v932-7/integracao.json
+      - name: Monitorar situacao do ARX Income
+        if: github.event_name == 'schedule'
+        working-directory: /tmp/caixa-auditada
+        run: python laboratorio-integracao/integracao_experimental_v932_7.py --monitor-only --base /tmp/v932-7/base.json --seed /tmp/v932-7/evidencias.json --output /tmp/v932-7/monitor-pre-operacional.json
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: integracao-experimental-v932-7
+          path: /tmp/v932-7/
+          if-no-files-found: warn
+          retention-days: 30
