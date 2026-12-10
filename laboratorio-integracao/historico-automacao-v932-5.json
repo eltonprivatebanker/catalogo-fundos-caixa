@@ -3,6 +3,36 @@
   "descricao": "Histórico operacional persistente (últimas 100 execuções registradas); não equivale à homologação nem à confirmação do GitHub Pages.",
   "execucoes": [
     {
+      "versao": "932.5",
+      "run_id": 48446858028,
+      "numero": 8,
+      "tentativa": 1,
+      "origem": "workflow_dispatch",
+      "rotina": "cvm",
+      "registrado_em": "2026-12-10T01:16:22.332587+00:00",
+      "workflow_sha": "7cbc493413075a72914c98ef28fa119623b7afe7",
+      "resultado_tecnico": "success",
+      "publicou": false,
+      "decisao": "sem_novas_cotas",
+      "motivos": [
+        "Política CVM desativada: revisão pendente",
+        "207 vínculos cadastrais requerem revisão",
+        "25 fundos com âncoras históricas divergentes ou sem âncora exata",
+        "Nenhuma cota posterior localizada nos fundos monitorados"
+      ],
+      "data_base_anterior": "2026-12-07",
+      "data_base_candidata": "2026-12-07",
+      "ultima_cota_identificada": "2026-12-07",
+      "ultima_data_cdi": "2026-12-08",
+      "cotas": 204,
+      "total": 210,
+      "pendencias_cadastrais": 207,
+      "pendencias_ancoras": 25,
+      "publicacao_autorizada": false,
+      "homologado": false,
+      "data_base_publicada": "2026-12-07"
+    },
+    {
       "versao": "932.4",
       "run_id": 48445372958,
       "numero": 7,
