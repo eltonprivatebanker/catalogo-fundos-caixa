@@ -51,12 +51,13 @@ jobs:
               rows.append(dict(siico=r['codigo_siico'],nome=r['nome_caixa'],cnpj=r['cnpj_caixa'],cnpj_cvm=(r.get('candidato') or {}).get('cnpj_financeiro'),categoria=r.get('categoria_caixa'),anterior=p.get('cota_data_comum'),nova=r.get('cota_data_comum'),retornos=returns(r),anteriores=returns(p),ressalva=warning))
           out=dict(referencia=new['data_referencia'],anterior=old['data_referencia'],gerado_em=new['gerado_em'],homologado=False,total=210,cotas=204,rows=rows)
           Path('conferencia-cvm-20261208.json').write_text(json.dumps(out,ensure_ascii=False),encoding='utf-8')
+          Path('laboratorio-integracao/snapshots/financeiro-conferencia-20261208.json').write_bytes(raw)
           PY
       - name: Publicar apenas arquivo de conferencia
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- conferencia-cvm-20261208.json
+          git add -- conferencia-cvm-20261208.json laboratorio-integracao/snapshots/financeiro-conferencia-20261208.json
           if ! git diff --cached --quiet; then
             git commit -m 'Publicar previa CVM 08/12 somente para conferencia'
             git push origin HEAD:Testes-da-versão-01
