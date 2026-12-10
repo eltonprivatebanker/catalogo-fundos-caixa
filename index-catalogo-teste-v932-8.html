@@ -6831,6 +6831,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
    if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
   document.querySelectorAll('[data-v875-market]').forEach(function(b){var isMainRate=b.hasAttribute('data-v932812-rates-main');b.setAttribute('aria-pressed',String(isMainRate?['selic','poupanca','curva'].includes(sub):b.dataset.v875Market===sub))});
+  var rateSubtitle=by('v932812RateNav')?.querySelector('div:first-child > small');if(rateSubtitle){var txt=sub==='selic'?'Taxa Selic, CDI e agenda de decisões do Copom.':'Taxas, remuneração e curva de mercado.';if(rateSubtitle.textContent!==txt)rateSubtitle.textContent=txt;}
  }
 
  function openTabPanel(sectionId,bodyId){
@@ -9147,6 +9148,10 @@ html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-mer
 html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-mercado#sec-mercado #ratesDesktopCleanV745#ratesDesktopCleanV745[data-rates-v932822] #ratesV745Copom{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-mercado#sec-mercado #ratesDesktopCleanV745#ratesDesktopCleanV745[data-rates-v932822] .rates-clean-groups-v745{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:10px!important}
 html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-mercado#sec-mercado #ratesDesktopCleanV745#ratesDesktopCleanV745[data-rates-v932822] .rates-clean-group-v745:nth-child(2) .rates-clean-kpi-v745:first-child{border-left:0!important}
+}
+@media(min-width:769px){
+html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #v932812RateNav#v932812RateNav .v932812-subtabs>button[data-v875-market="selic"]{border-radius:9px 0 0 9px!important;margin-right:-3px!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #v932812RateNav#v932812RateNav .v932812-subtabs>button[data-v875-market="poupanca"]{border-radius:0 9px 9px 0!important}
 }
 </style></body>
 </html>
