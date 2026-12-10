@@ -1,0 +1,89 @@
+{
+  "versao": "932.7",
+  "origem": "Auditoria V932.6, execução 48448084462, artefato 16355552680",
+  "gerado_em": "2026-12-10T01:24:38.681398+00:00",
+  "sha256_base": "0fc6b25e309c891b3d1c3936cba619551dcc21353df513a10777038f8dfc5e64",
+  "sha256_asset": "62b374977d3899ef64726eaefebb28cded24d244631ab880b623cfc9ad871bd9",
+  "homologado": false,
+  "publicar": false,
+  "data_referencia": "2026-12-07",
+  "total": 210,
+  "cotas_base": 204,
+  "candidatos_diarios": [
+    {
+      "siico": "5053",
+      "cnpj": "03737227000102",
+      "id_fundo": "29870",
+      "id_classe": "511",
+      "nome_cvm": "CAIXA SEBRAE FUNDO DE INVESTIMENTO FINANCEIRO RENDA FIXA LONGO PRAZO - RESPONSABILIDADE LIMITADA",
+      "exatas": 5,
+      "divergentes": 0,
+      "cota": "19.124381000000",
+      "data_cota": "2026-12-07",
+      "estado": "candidato_prioritario_nao_homologado",
+      "nome": "CAIXA FIF SEBRAE RF LP - RESP LTDA"
+    },
+    {
+      "siico": "7938",
+      "cnpj": "60138811000185",
+      "id_fundo": "84428",
+      "id_classe": "21916",
+      "nome_cvm": "CAIXA EXPERT ARX IPCA DEBÊNTURES INCENTIVADAS FIC DE CLASSE DE FIF - INC EM INFRA RF CRÉD PRIV - RL",
+      "exatas": 4,
+      "divergentes": 1,
+      "cota": "1.152834830000",
+      "data_cota": "2026-12-07",
+      "estado": "candidato_com_ressalva_nao_homologado",
+      "nome": "CAIXA EXPERT ARX IPCA DEB INCENT FIC FIF RF CRED PRIV - RESP LTDA"
+    }
+  ],
+  "fii": {
+    "fonte": "https://dados.cvm.gov.br/dados/FII/DOC/INF_MENSAL/DADOS/inf_mensal_fii_2026.zip",
+    "sha256": "1762724504b9ce1999392eb9fa3baf1884bc26172c61a907b5ebf05a27a705ea",
+    "metrica": "valor_patrimonial_por_cota_mensal",
+    "registros": [
+      {
+        "siico": "5859",
+        "cnpj": "17098794000170",
+        "data_referencia": "2026-10-01",
+        "versao": "1",
+        "valor": "76.8880099888308",
+        "pl": "121157050.62",
+        "cotas_emitidas": "1575760",
+        "informes": 10,
+        "nome": "CAIXA RIO BRAVO FUNDO DE FII"
+      },
+      {
+        "siico": "6589",
+        "cnpj": "42066916000194",
+        "data_referencia": "2026-10-01",
+        "versao": "1",
+        "valor": "72.4430015366477",
+        "pl": "149067847.78",
+        "cotas_emitidas": "2057726",
+        "informes": 10,
+        "nome": "FII CAIXA CARTEIRA IMOBILIÁRIA"
+      },
+      {
+        "siico": "6360",
+        "cnpj": "31887401000139",
+        "data_referencia": "2026-10-01",
+        "versao": "1",
+        "valor": "76.9571394266999",
+        "pl": "53103504.49",
+        "cotas_emitidas": "690040",
+        "informes": 10,
+        "nome": "CAIXA RIO BRAVO FUNDO DE FII II"
+      }
+    ]
+  },
+  "pre_operacional": {
+    "siico": "8512",
+    "cnpj": "68100663000111",
+    "id_classe": "25625",
+    "situacao": "Fase Pré-Operacional",
+    "cota": null,
+    "nome": "CAIXA EXPERT ARX INCOME FIC ACOES - RESP LTDA"
+  },
+  "observacao": "Fotografia da auditoria anterior. Candidatos e valores patrimoniais não compõem a base financeira publicada. Rentabilidades aguardam cálculo isolado com série completa."
+}
