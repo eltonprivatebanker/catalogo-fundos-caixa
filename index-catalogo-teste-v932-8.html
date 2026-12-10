@@ -26,6 +26,12 @@ function resolveRouteV932825(hash){
 }
 function urlRouteV932825(page,sub){return '#'+(Object.keys(routesV932825).find(k=>routesV932825[k][0]===page&&(page!=='mercado'||routesV932825[k][1]===sub))||'inicio');}
 window.__routesV932825={resolve:resolveRouteV932825,url:urlRouteV932825};
+window.addEventListener('click',function(e){
+ const target=e.target instanceof Element?e.target:e.target?.parentElement;
+ const link=target?.closest('a[data-v932826-route="fontes"],a[data-anchor-target="siteSources"],a[href="#fontes"],a[href="#siteSources"],a[href="#v875-fontes"]');
+ if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||typeof window.__openSourcesV932826!=='function')return;
+ e.preventDefault();e.stopImmediatePropagation();window.__openSourcesV932826();
+},true);
 const route=resolveRouteV932825(location.hash)||['inicio'];
 root.dataset.v875View=route[0];
 root.dataset.v875Market=route[1]||'indicadores';
@@ -4624,7 +4630,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 
 <div class="desktop-nav-group-v730" role="group" aria-label="Informações">
 <span class="desktop-nav-group-label-v730">Informações</span>
-<a class="desktop-anchor-link-v131" data-anchor-target="siteSources" data-open-details="footerDisclaimer" href="#fontes"><span>ℹ️</span><strong>Fontes e metodologia</strong></a>
+<a class="desktop-anchor-link-v131" data-anchor-target="siteSources" data-v932826-route="fontes" href="#fontes"><span>ℹ️</span><strong>Fontes e metodologia</strong></a>
 </div>
 
 <div class="desktop-nav-spacer-v730" aria-hidden="true"></div>
@@ -4641,9 +4647,9 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <div class="v93283-processing"><span>Último processamento:</span> <strong id="desktopNavUpdateV730">Atualizando…</strong></div>
 <small id="desktopNavUpdateSubV730">Aguardando sincronização</small>
 <small class="v9328a-base-notice">Dados experimentais · não usar para contratação</small>
-<a class="base-sources-link-v929" href="#fontes">Ver fontes →</a>
+<a class="base-sources-link-v929" data-v932826-route="fontes" href="#fontes">Ver fontes →</a>
 </div>
-<small id="platformVersionV917">V932.8.25 · Laboratório</small><script>(function(){var e=document.getElementById('platformVersionV917');if(e&&/(?:\/|\/index\.html)$/.test(location.pathname))e.textContent='V932.8.25 · Principal';})();</script>
+<small id="platformVersionV917">V932.8.26 · Laboratório</small><script>(function(){var e=document.getElementById('platformVersionV917');if(e&&/(?:\/|\/index\.html)$/.test(location.pathname))e.textContent='V932.8.26 · Principal';})();</script>
 </div>
 </nav>
 <!-- ════════════════ BLOCO 1: QUEBRA-GELO — visão geral ════════════════ -->
@@ -5825,7 +5831,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 </div>
 </div>
 <footer class="site-footer-clean site-footer-v2 footer-responsible-v254" id="siteSources" style="display:none!important" aria-hidden="true" inert><section id="sourceAuditV929" aria-label="Diagnóstico da base experimental" hidden inert aria-hidden="true" style="display:none!important"><strong>Diagnóstico da base experimental</strong><p>V932.8 · Dados não homologados para contratação. SEBRAE e ARX IPCA são candidatos experimentais (ARX com ressalva). FIIs: valor patrimonial mensal, não cotação de mercado nem rentabilidade diária.</p><p id="sourceAuditTextV929">Aguardando diagnóstico.</p><p id="fundReferenceV918">Rentabilidade: aguardando dados</p><p class="v9291-date-note">Cada fundo exibe a data e a fonte da cota. Indicador verde: cota CVM alinhada à data-base comum; amarelo: data ou fonte divergente; vermelho: cota indisponível. A informação é experimental e não homologa os dados.</p></section>
-<div class="sources-v932825">
+<div class="sources-v932825" id="fontes">
 <header class="src-heading"><div><h1>Fontes e metodologia</h1><p>Origem dos dados, critérios de cálculo e transparência das informações.</p></div></header>
 <details open class="src-card src-transparency" id="footerDisclaimer" aria-labelledby="srcTransparencyV932825"><summary class="src-static-summary" id="srcTransparencyV932825">Transparência e uso responsável</summary>
 <div class="src-three">
@@ -6814,7 +6820,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
     var el=by(id);
     if(!el)continue;
     var expected=show?def.display:'none';
-    if(el.style.getPropertyValue('display')!==expected||el.style.getPropertyPriority('display')!=='important'){
+    if(el.style.getPropertyValue('display')!==expected||el.style.getPropertyPriority('display')!=='important'||el.hasAttribute('inert')===show||el.hasAttribute('aria-hidden')===show){
       mark(id,show,def.display);
     }
    }
@@ -6878,7 +6884,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
      if(sub==='curva'){var historyPanel=by('diHistoryDetailsV719');if(historyPanel)historyPanel.open=true;}
    }
   }
-  if(current==='fontes'){var disclosure=by('footerDisclaimer');if(disclosure)disclosure.open=true;}
+  if(current==='fontes'){mark('siteSources',true,'block');var sources=by('siteSources');if(sources)sources.hidden=false;var disclosure=by('footerDisclaimer');if(disclosure)disclosure.open=true;}
   keepIsolation();v879Market();v883NormalizeMarket();v884NormalizeCatalog();v885NormalizeComparator();v887NormalizeMarketSections();navUpdate();updateMarketCaption();
   if(updateUrl){try{history.replaceState(null,'',window.__routesV932825.url(current,sub))}catch(e){}}
   var top=by('topo');if(top)top.scrollIntoView({block:'start',behavior:'instant'});else window.scrollTo(0,0);
@@ -6979,13 +6985,16 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
   }
  }
  function clickCapture(ev){
-  var route=ev.target.closest('[data-v875-go]');if(route){
+  var target=ev.target instanceof Element?ev.target:ev.target?.parentElement;if(!target)return;
+  var sourceLink=target.closest('a[data-v932826-route="fontes"],a[data-anchor-target="siteSources"],a[href="#fontes"],a[href="#siteSources"],a[href="#v875-fontes"]');
+  if(sourceLink){ev.preventDefault();ev.stopImmediatePropagation();navigate('fontes',null,true);return;}
+  var route=target.closest('[data-v875-go]');if(route){
     ev.preventDefault();ev.stopImmediatePropagation();navigate(route.dataset.v875Go,route.dataset.v875Go==='mercado'?'indicadores':null,true);return
   }
-  var market=ev.target.closest('button[data-v875-market]');if(market){
+  var market=target.closest('button[data-v875-market]');if(market){
     ev.preventDefault();ev.stopImmediatePropagation();navigate('mercado',market.dataset.v875Market,true);return
   }
-  var a=ev.target.closest('a[href^="#"]');if(!a)return;
+  var a=target.closest('a[href^="#"]');if(!a)return;
   var k=a.getAttribute('data-anchor-target')||a.getAttribute('data-target')||(a.getAttribute('href')||'').slice(1);
   var resolved=window.__routesV932825.resolve('#'+k);if(!resolved)return;
   ev.preventDefault();ev.stopImmediatePropagation();
@@ -6996,6 +7005,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
   createPanels();
   unifyWorkspace();
   window.addEventListener('click',clickCapture,true);
+  window.__openSourcesV932826=function(){navigate('fontes',null,true);};
    window.addEventListener('resize',function(){v884NormalizeCatalog();v885NormalizeComparator();v887NormalizeMarketSections();},{passive:true});
   var initial=window.__routesV932825.resolve(location.hash)||['inicio'];
   navigate(initial[0],initial[1]||null,true);
@@ -9231,5 +9241,8 @@ html.v875-real[data-v875-view="fontes"] body #v877-stage #siteSources#siteSource
 #siteSources .src-warning{text-align:center;font-size:11px}
 html.v875-real[data-v875-view="fontes"] body #comparBar{display:none!important}
 @media(max-width:900px){#siteSources .src-three,#siteSources .src-sources{grid-template-columns:minmax(0,1fr)}}
+</style><style id="v932826-sources-route">
+html.v875-real[data-v875-view="fontes"] body #v877-stage #siteSources#siteSources{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;height:auto!important;max-height:none!important;overflow:visible!important}
+html.v875-real[data-v875-view="fontes"] body #siteSources #fontes{display:grid!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
 </style></body>
 </html>
