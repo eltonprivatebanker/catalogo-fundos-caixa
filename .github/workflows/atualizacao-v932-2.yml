@@ -1,4 +1,4 @@
-name: V932.2 - Atualizacao automatica CVM e indicadores
+name: V932.3 - Atualizacao automatica CVM e indicadores
 on:
   schedule:
     - cron: '0 10 * * 1-5'
@@ -11,9 +11,10 @@ on:
         type: choice
         options: [cvm, indicadores]
         default: cvm
-  push:
-    branches: ['Testes-da-versão-01']
-    paths: ['.github/workflows/atualizacao-v932-2.yml']
+      publicar_indicadores:
+        description: Publicar indicadores se a validacao passar (somente rotina indicadores)
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -21,7 +22,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   cvm:
-    if: github.event_name == 'push' || (github.event_name == 'schedule' && github.event.schedule != '0 10 * * 1-5') || (github.event_name == 'workflow_dispatch' && inputs.rotina == 'cvm')
+    if: (github.event_name == 'schedule' && github.event.schedule != '0 10 * * 1-5') || (github.event_name == 'workflow_dispatch' && inputs.rotina == 'cvm')
     runs-on: ubuntu-latest
     timeout-minutes: 35
     env:
@@ -41,11 +42,7 @@ jobs:
           set -euo pipefail
           git worktree add --detach /tmp/caixa-auditada "$BASE_COMERCIAL"
           mkdir -p /tmp/v932-2
-          mkdir -p laboratorio-integracao/base-comercial-v932-2
-          for f in dados_atuais.csv fundos.json kpis_dashboard.json; do
-            cp "/tmp/caixa-auditada/$f" "laboratorio-integracao/base-comercial-v932-2/$f"
-          done
-          cp /tmp/caixa-auditada/laboratorio-integracao/associacao_v2.json laboratorio-integracao/base-comercial-v932-2/
+          cp laboratorio-integracao/motor_financeiro_cvm_v932_3.py /tmp/caixa-auditada/laboratorio-integracao/
           cp /tmp/caixa-auditada/laboratorio-integracao/snapshots/financeiro-v931-4.json /tmp/v932-2/original.json
           if test -f laboratorio-integracao/snapshots/financeiro-v932-2.json; then
             cp laboratorio-integracao/snapshots/financeiro-v932-2.json /tmp/v932-2/anterior.json
@@ -53,43 +50,45 @@ jobs:
             cp /tmp/v932-2/original.json /tmp/v932-2/anterior.json
           fi
           python laboratorio-integracao/validar_publicacao_v932_2.py snapshot /tmp/v932-2/original.json /tmp/v932-2/anterior.json --asset /tmp/caixa-auditada/fundos.json
-      - name: Autotestes, coleta CVM e CDI
+      - name: Autotestes, coleta CVM e CDI com vinculos fixos
+        working-directory: /tmp/caixa-auditada
+        run: |
+          set -euo pipefail
+          python laboratorio-integracao/historico_cvm_v926_1.py --self-test --output /tmp/v932-2/test.json
+          python laboratorio-integracao/motor_financeiro_cvm_v932_3.py --self-test --output /tmp/v932-2/test.json
+          python laboratorio-integracao/motor_financeiro_cvm_v932_3.py --input /tmp/v932-2/anterior.json --output /tmp/v932-2/candidato.json
+      - name: Auditoria cadastral independente e relatorio de divergencias
         working-directory: /tmp/caixa-auditada
         run: |
           set -euo pipefail
           python laboratorio-integracao/auditoria_cadastro_cvm_v931_1.py --self-test --output /tmp/v932-2/test.json
-          python laboratorio-integracao/historico_cvm_v926_1.py --self-test --output /tmp/v932-2/test.json
-          python laboratorio-integracao/motor_financeiro_cvm_v931_4.py --self-test --output /tmp/v932-2/test.json
           python laboratorio-integracao/auditoria_cadastro_cvm_v931_1.py --output /tmp/v932-2/auditoria.json
-          python laboratorio-integracao/motor_financeiro_cvm_v931_4.py --input /tmp/v932-2/auditoria.json --output /tmp/v932-2/candidato.json
+          python laboratorio-integracao/mapa_cadastral_cvm_v931_2.py --input /tmp/v932-2/auditoria.json --output /tmp/v932-2/mapa-atual.json
+          python - <<'PY'
+          import json, sys
+          from pathlib import Path
+          sys.path.insert(0, 'laboratorio-integracao')
+          from diagnostico_cotas_cvm_v931_3 import extend
+          root=Path('/tmp/v932-2')
+          prior=json.loads((root/'anterior.json').read_text())
+          current={r['codigo_siico']:r for r in extend(json.loads((root/'auditoria.json').read_text()))}
+          diffs=[]
+          for r in prior['registros']:
+              n=current.get(r['codigo_siico'],{})
+              if r['candidato']!=n.get('candidato'):
+                  diffs.append({'siico':r['codigo_siico'],'nome':r['nome_caixa'],'anterior':r['candidato'],'atual':n.get('candidato'),'status_atual':n.get('status'),'evidencias_atual':n.get('evidencias')})
+          report={'total':len(prior['registros']),'divergencias':len(diffs),'registros':diffs,'publicacao_cvm':False}
+          (root/'divergencias-cadastrais.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          print(json.dumps({'divergencias_cadastrais':len(diffs),'publicacao_cvm':False}))
+          PY
       - name: Impedir retrocesso, troca de identidade ou perda de cobertura
         run: python laboratorio-integracao/validar_publicacao_v932_2.py snapshot /tmp/v932-2/anterior.json /tmp/v932-2/candidato.json --asset /tmp/caixa-auditada/fundos.json
-      - name: Publicar somente arquivos do laboratorio experimental
-        shell: bash
-        run: |
-          set -euo pipefail
-          python - <<'PY'
-          import json, pathlib, shutil
-          root=pathlib.Path('/tmp/v932-2')
-          a=json.loads((root/'anterior.json').read_text())
-          b=json.loads((root/'candidato.json').read_text())
-          # Se não houve alteração nos valores ou evidências, conservar a geração anterior.
-          same=(a['data_referencia']==b['data_referencia'] and a['registros']==b['registros'])
-          shutil.copyfile(root/('anterior.json' if same else 'candidato.json'), 'laboratorio-integracao/snapshots/financeiro-v932-2.json')
-          print('Sem alteração financeira' if same else 'Novo snapshot aprovado pelas travas experimentais')
-          PY
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- laboratorio-integracao/base-comercial-v932-2/ laboratorio-integracao/snapshots/financeiro-v932-2.json
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m "V932.2: atualizar snapshot CVM-first experimental"
-          git fetch origin Testes-da-versão-01
-          git rebase origin/Testes-da-versão-01
-          git push origin HEAD:Testes-da-versão-01
+      - name: Registrar teste financeiro sem publicar
+        run: echo "Candidato experimental validado. Publicacao CVM desativada ate revisao das divergencias e homologacao do teste."
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: auditoria-financeira-v932-2
+          name: auditoria-financeira-v932-3
           path: /tmp/v932-2/
           if-no-files-found: warn
           retention-days: 14
@@ -112,18 +111,31 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          cp mercado_atual.json /tmp/mercado-anterior.json
-          python robo_sipii_simples.py --modo indicadores
-          python laboratorio-integracao/validar_publicacao_v932_2.py market /tmp/mercado-anterior.json mercado_atual.json
+          mkdir -p /tmp/v932-3-indicadores
+          git worktree add --detach /tmp/coleta-indicadores HEAD
+          cp mercado_atual.json /tmp/v932-3-indicadores/anterior.json
+          (cd /tmp/coleta-indicadores && python robo_sipii_simples.py --modo indicadores)
+          cp /tmp/coleta-indicadores/mercado_atual.json /tmp/v932-3-indicadores/candidato.json
+          python laboratorio-integracao/validar_publicacao_v932_2.py market /tmp/v932-3-indicadores/anterior.json /tmp/v932-3-indicadores/candidato.json
       - name: Publicar somente indicadores
+        if: github.event_name == 'schedule' || inputs.publicar_indicadores == true
         shell: bash
         run: |
           set -euo pipefail
+          cp /tmp/v932-3-indicadores/candidato.json mercado_atual.json
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- mercado_atual.json
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m "V932.2: atualizar indicadores economicos"
-          git fetch origin Testes-da-versão-01
-          git rebase origin/Testes-da-versão-01
+          if git diff --cached --quiet; then echo "Sem alteracao de indicadores"; exit 0; fi
+          test "$(git diff --cached --name-only)" = "mercado_atual.json"
+          git diff --quiet
+          git commit -m "V932.3: atualizar somente indicadores economicos"
+          # Push sem force/rebase: se outro commit chegou ao branch, falhar com seguranca.
           git push origin HEAD:Testes-da-versão-01
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: auditoria-indicadores-v932-3
+          path: /tmp/v932-3-indicadores/
+          if-no-files-found: warn
+          retention-days: 14
