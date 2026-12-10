@@ -4633,7 +4633,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <small class="v9328a-base-notice">Dados experimentais · não usar para contratação</small>
 <a class="base-sources-link-v929" href="#siteSources">Ver fontes →</a>
 </div>
-<small id="platformVersionV917">V932.8.10 · Laboratório</small>
+<small id="platformVersionV917">V932.8.11 · Laboratório</small>
 </div>
 </nav>
 <!-- ════════════════ BLOCO 1: QUEBRA-GELO — visão geral ════════════════ -->
@@ -5562,7 +5562,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
       <article class="econ-dash-card-v378 econ-dash-card-ipca-v378" id="mobileIpcaMensalV400">
         <header class="econ-dash-card-head-v378">
           <div>
-            <h3><span aria-hidden="true">🎯</span> IPCA mensal</h3>
+            <h3>Inflação mensal</h3>
             <p>Resultado oficial divulgado pelo IBGE.</p>
           </div>
           <div aria-label="Período exibido do IPCA oficial" class="econ-dash-range-v378" role="group">
@@ -5624,12 +5624,12 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
           <div>
             <h3 id="ipcaMetaTitleV680">
               <span aria-hidden="true">🎯</span>
-              <span class="ipca-meta-copy-default-v680">IPCA em 12 meses</span>
-              <span class="ipca-meta-copy-desktop-v680">IPCA em 12 meses</span>
+              <span class="ipca-meta-copy-default-v680">Inflação acumulada e meta</span>
+              <span class="ipca-meta-copy-desktop-v680">Inflação acumulada e meta</span>
             </h3>
             <p id="ipcaMetaSubtitleV680">
-              <span class="ipca-meta-copy-default-v680">Evolução frente à meta de inflação.</span>
-              <span class="ipca-meta-copy-desktop-v680">Evolução frente à meta de inflação.</span>
+              <span class="ipca-meta-copy-default-v680">IPCA acumulado em 12 meses.</span>
+              <span class="ipca-meta-copy-desktop-v680">IPCA acumulado em 12 meses.</span>
             </p>
           </div>
           <div aria-label="Período histórico exibido no gráfico" class="econ-dash-range-v378 ipca-meta-range-v680" role="group">
@@ -5648,7 +5648,9 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
           <div><small>Atual</small><strong data-v860-meta-current>—</strong></div>
           <div><small>Meta</small><strong data-v860-meta-target>3,00%</strong></div>
           <div><small>Situação</small><strong data-v860-meta-status>—</strong></div>
+          <div class="iv-upper"><small>Limite superior</small><strong id="ivMetaUpperV932811">4,50%</strong></div>
         </div>
+        <div id="ivMetaGaugeV932811" role="group" aria-label="Posição da inflação frente à meta"></div>
         <div class="econ-dash-chart-v378 econ-dash-chart-meta-v378" id="econSparkMetaV367" aria-label="Evolução do IPCA acumulado em 12 meses em comparação com a meta central de 3,00% e a faixa de tolerância de 1,50% a 4,50%" role="img"></div>
       </article>
 
@@ -5964,7 +5966,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <script src="rates-reference-v851-desktop.js?v=rates-reference-v851" defer></script>
 <script src="rates-reference-v852-final.js?v=rates-reference-v852" defer></script>
 <script src="rates-reference-v856-final.js?v=rates-reference-v856" defer></script>
-<script src="inflacao-juros-v863-origin.js?v=inflacao-juros-v863" defer></script>
+<script src="inflacao-juros-v932811-origin.js?v=1" defer></script>
 <script id="gold-v865-test-script">
 /* OURO TESTE V865 - adiciona dados sem modificar o motor do Catálogo.
  * Contrato JSON: indices_mercado.ouro, indices_mercado.ouro_usd,
@@ -8665,5 +8667,46 @@ html body #sec-graficos #ipca15PreviewV712 .ipca15-metrics-v712{gap:6px!importan
 html body #sec-graficos #ipca15PreviewV712 .ipca15-metrics-v712 dd{font-size:clamp(15px,4.5vw,20px)!important}
 html body #sec-graficos #ipca15PreviewV712 #ipca15PeriodoV712{border:0!important;padding:0!important;flex-basis:100%}
 }
-</style></body>
+</style><style id="v932811-inflation-css">
+#ivMetaGaugeV932811,.iv-upper{display:none}
+html.v932811-inflation body #sec-graficos#sec-graficos > header.evolution-title{background:none!important;border:0!important;box-shadow:none!important;padding:0 0 10px!important;margin:0!important;min-height:0!important}
+html.v932811-inflation body #sec-graficos #evolutionTitle .section-title-icon-v302{display:none!important}
+html.v932811-inflation body #sec-graficos #evolutionTitle{font:650 22px/1.25 Inter,system-ui,sans-serif!important;margin:0!important}
+html.v932811-inflation body #sec-graficos > header .section-title-subtitle-v518{font:400 12px/1.4 Inter,system-ui,sans-serif!important;margin:4px 0 0!important;color:#a3afc2!important}
+html.v932811-inflation body #sec-graficos #sec-graficos-body{border:0!important;background:none!important;padding:0!important}
+html.v932811-inflation body #sec-graficos :is(#mobileIpcaMensalV400,#mobileIpcaMetaV400){display:flex!important;flex-direction:column!important;min-width:0!important;gap:10px!important;padding:16px!important;background:#111622!important;border:1px solid #273042!important;border-radius:12px!important;box-shadow:none!important}
+html.v932811-inflation body #sec-graficos :is(#mobileIpcaMensalV400,#mobileIpcaMetaV400) .econ-dash-card-head-v378{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:8px!important;background:none!important;border:0!important;padding:0!important;margin:0!important;min-height:0!important}
+html.v932811-inflation body #sec-graficos :is(#mobileIpcaMensalV400,#mobileIpcaMetaV400) .econ-dash-card-head-v378 h3{font:650 17px/1.3 Inter,system-ui,sans-serif!important;margin:0!important}
+html.v932811-inflation body #sec-graficos :is(#mobileIpcaMensalV400,#mobileIpcaMetaV400) .econ-dash-card-head-v378 h3 > span[aria-hidden="true"]{display:none!important}
+html.v932811-inflation body #sec-graficos :is(#mobileIpcaMensalV400,#mobileIpcaMetaV400) .econ-dash-card-head-v378 p{font:400 12px/1.4 Inter,system-ui,sans-serif!important;margin:4px 0 0!important;color:#a3afc2!important}
+html.v932811-inflation body #sec-graficos :is(#mobileIpcaMensalV400,#mobileIpcaMetaV400) .econ-dash-range-v378{gap:5px!important;flex-wrap:nowrap!important}
+html.v932811-inflation body #sec-graficos :is(#mobileIpcaMensalV400,#mobileIpcaMetaV400) .econ-dash-range-v378 button{font:550 12px/1.2 Inter,system-ui,sans-serif!important;min-width:34px!important;min-height:30px!important;padding:6px 9px!important}
+html.v932811-inflation body #sec-graficos :is(#evoCardIpcaNote,#evoCardMetaNote,#mobileIpcaMetaV400 .econ-meta-band-v378,#mobileIpcaMensalV400 .ipca-accum-card-v420){position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;padding:0!important;margin:0!important;border:0!important;display:block!important}
+html.v932811-inflation body #sec-graficos #mobileIpcaMensalV400 .ipca-kpis-v378,html.v932811-inflation body #sec-graficos #mobileIpcaMetaV400 #v860IpcaMetaSummary{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;border:0!important;background:none!important;padding:0!important;margin:0!important;order:1!important}
+html.v932811-inflation body #sec-graficos #mobileIpcaMensalV400 .ipca-kpis-v378>div:not(.ipca-accum-card-v420),html.v932811-inflation body #sec-graficos #mobileIpcaMetaV400 #v860IpcaMetaSummary>div{border:0!important;box-shadow:none!important;background:none!important;padding:0!important;margin:0!important;min-height:0!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:3px!important}
+html.v932811-inflation body #sec-graficos #mobileIpcaMetaV400 #v860IpcaMetaSummary>div:nth-child(3){display:none!important}
+html.v932811-inflation body #sec-graficos #mobileIpcaMensalV400 .ipca-kpis-v378>div>span,html.v932811-inflation body #sec-graficos #mobileIpcaMetaV400 #v860IpcaMetaSummary>div>small{font:400 12px/1.4 Inter,system-ui,sans-serif!important;text-transform:none!important;letter-spacing:0!important;color:#a3afc2!important;margin:0!important}
+html.v932811-inflation body #sec-graficos #mobileIpcaMensalV400 .ipca-kpis-v378>div>strong,html.v932811-inflation body #sec-graficos #mobileIpcaMetaV400 #v860IpcaMetaSummary>div>strong{font:650 clamp(17px,1.7vw,23px)/1.25 Inter,system-ui,sans-serif!important;color:#f1f5f9!important;margin:0!important;font-variant-numeric:tabular-nums!important}
+html.v932811-inflation body #sec-graficos #mobileIpcaMensalV400 .ipca-kpis-v378>div>small{font:400 11px/1.3 Inter,system-ui,sans-serif!important;color:#a3afc2!important}
+html.v932811-inflation body #sec-graficos #mobileIpcaMensalV400 #ipcaResumoUltimoV250,html.v932811-inflation body #sec-graficos #mobileIpcaMetaV400 [data-v860-meta-target]{color:#e5a93c!important}
+html.v932811-inflation body #sec-graficos #mobileIpcaMetaV400[data-iv-status=above] [data-v860-meta-current]{color:#f87171!important}
+html.v932811-inflation body #sec-graficos #mobileIpcaMetaV400[data-iv-status=below] [data-v860-meta-current]{color:#e5a93c!important}
+html.v932811-inflation body #sec-graficos #mobileIpcaMetaV400[data-iv-status=within] [data-v860-meta-current]{color:#34d399!important}
+html.v932811-inflation body #sec-graficos #ivMetaGaugeV932811{display:block!important;order:2!important;margin:0!important;padding:2px 0 0!important;min-height:0!important}
+.iv-gauge-track{height:7px;position:relative;border-radius:4px;background:#344257;margin:5px 0 3px}
+.iv-gauge-band{position:absolute;top:0;bottom:0;background:#36765d;opacity:.8}
+.iv-gauge-target{position:absolute;top:-3px;bottom:-3px;width:2px;background:#e5a93c}
+.iv-gauge-marker{position:absolute;top:50%;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);background:#f1f5f9;border:2px solid #111622}
+[data-iv-status=above] .iv-gauge-marker{background:#f87171}[data-iv-status=below] .iv-gauge-marker{background:#e5a93c}[data-iv-status=within] .iv-gauge-marker{background:#34d399}
+.iv-gauge-labels{position:relative;height:16px;color:#a3afc2;font:400 10px/1.4 Inter,system-ui,sans-serif}
+.iv-gauge-labels span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.iv-gauge-message{font:500 12px/1.4 Inter,system-ui,sans-serif;color:#a3afc2}[data-iv-status=above] .iv-gauge-message{color:#f87171}[data-iv-status=below] .iv-gauge-message{color:#e5a93c}
+html.v932811-inflation body #sec-graficos :is(#econSparkIpcaV367,#econSparkMetaV367){display:flex!important;flex-direction:column!important;order:3!important;justify-content:flex-end!important;gap:4px!important;margin:auto 0 0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;height:auto!important;min-height:0!important;max-height:none!important;width:100%!important}
+html.v932811-inflation body #sec-graficos :is(#econSparkIpcaV367,#econSparkMetaV367) .iv-chart{display:block!important;width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:640/252!important;overflow:visible!important}
+.iv-chart .iv-axis{fill:#a3afc2;font:400 11px Inter,system-ui,sans-serif}.iv-chart .iv-grid{stroke:#273042;stroke-width:.7}.iv-chart .iv-zero{stroke:#8b9bb0;stroke-width:1.2}.iv-chart .iv-bar{fill:#579ce0;opacity:.82}.iv-chart .iv-latest{fill:#e5a93c;opacity:1}.iv-chart .iv-series{stroke:#579ce0;stroke-width:2.6;fill:none;stroke-linejoin:round;stroke-linecap:round}.iv-chart .iv-band{fill:#34d399;opacity:.075}.iv-chart .iv-target{stroke:#e5a93c;stroke-width:1.4;stroke-dasharray:5 4}.iv-chart .iv-limit{stroke:#64748b;stroke-width:1;stroke-dasharray:4 4}.iv-chart .iv-dot{fill:#579ce0;stroke:#111622;stroke-width:1}.iv-chart .iv-derived{fill:#111622;stroke:#579ce0;stroke-width:1.5}.iv-chart .iv-above{fill:#f87171}.iv-chart .iv-below{fill:#e5a93c}.iv-chart .iv-within{fill:#34d399}
+.iv-caption,.iv-legend{color:#a3afc2;font:400 11px/1.4 Inter,system-ui,sans-serif!important}.iv-legend{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center}.iv-legend span{display:inline-flex;align-items:center;gap:4px}.iv-legend i{display:inline-block;width:12px;height:3px;background:#579ce0}.iv-legend .iv-key-target{background:none;border-top:1px dashed #e5a93c}.iv-legend .iv-key-band{height:8px;background:#19382f;border:1px solid #36765d}
+html.v932811-inflation body #sec-graficos .iv-caption{text-align:center}
+@media(min-width:769px){html.v932811-inflation body #sec-graficos .econ-dashboard-grid-v378{align-items:stretch!important}html.v932811-inflation body #sec-graficos #mobileIpcaMensalV400 #econSparkIpcaV367{padding-bottom:19px!important}}
+@media(max-width:768px){html.v932811-inflation body #sec-graficos :is(#mobileIpcaMensalV400,#mobileIpcaMetaV400){padding:12px!important}html.v932811-inflation body #sec-graficos :is(#mobileIpcaMensalV400,#mobileIpcaMetaV400) .econ-dash-card-head-v378{flex-wrap:wrap!important}html.v932811-inflation body #sec-graficos #mobileIpcaMensalV400 > #ipca15PreviewV712{order:4!important}html.v932811-inflation body #sec-graficos :is(#mobileIpcaMensalV400,#mobileIpcaMetaV400) .econ-dash-card-head-v378 h3{font-size:16px!important}}
+</style><script defer src="inflacao-v932811.js?v=1"></script></body>
 </html>
