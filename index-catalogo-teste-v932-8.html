@@ -4633,7 +4633,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <small class="v9328a-base-notice">Dados experimentais · não usar para contratação</small>
 <a class="base-sources-link-v929" href="#siteSources">Ver fontes →</a>
 </div>
-<small id="platformVersionV917">V932.8.23 · Laboratório</small>
+<small id="platformVersionV917">V932.8.24 · Laboratório</small>
 </div>
 </nav>
 <!-- ════════════════ BLOCO 1: QUEBRA-GELO — visão geral ════════════════ -->
@@ -5316,10 +5316,25 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 </div>
 </section>
 <section aria-labelledby="savingsReferenceTitleV167" class="market-reference-block-v167 savings-reference-v167 savings-clean-v205 savings-balanced-v207 savings-table-v208 savings-cards-v209 savings-mobile-v210 savings-mobile-compact-v211 savings-mobile-minimal-v212 savings-mobile-professional-v213 savings-mobile-semantic-v214 savings-mobile-summary-v215 savings-optimized-v259 savings-simplified-v262">
+<div id="poupDesktopExecutiveV741" class="poup-v932824" aria-labelledby="savingsReferenceTitleV167">
+<header class="sv-head"><h3 id="savingsReferenceTitleV167">Poupança</h3><p>Rendimento atual, acumulado no ano e regras oficiais.</p></header>
+<dl class="sv-kpis" aria-label="Resumo do rendimento da poupança">
+<div><dt>Rendimento do mês</dt><dd class="sv-month"><output id="svMonthV932824">—</output> <small>a.m.</small></dd><p>Último ciclo mensal</p></div>
+<div><dt id="svYearLabelV932824">Acumulado no ano</dt><dd><output id="svYearV932824">—</output></dd><p>Isento de IR para pessoa física</p></div>
+<div><dt>Regra vigente</dt><dd><strong id="svFormulaV932824">—</strong></dd><p id="svConditionV932824">Aguardando Selic vigente.</p></div>
+</dl>
+<div class="sv-actions"><button type="button" id="poupRulesToggleV741" aria-expanded="false" aria-controls="poupRulesPanelV741">Entender as regras <span aria-hidden="true">▾</span></button><a href="https://www3.bcb.gov.br/CALCIDADAO/publico/exibirFormCorrecaoValores.do?method=exibirFormCorrecaoValores" target="_blank" rel="noopener">Simular rendimento ↗</a></div>
+<section id="poupRulesPanelV741" class="sv-panel" hidden aria-label="Detalhamento das regras da poupança">
+<div class="sv-rules"><article><header><strong>Regra atual</strong><small>Desde 04/05/2012</small></header>
+<div class="sv-branch" data-sv-branch="above"><span>Selic &gt; 8,50% a.a.</span><strong>TR + 0,50% a.m. <small class="sv-badge" hidden>Vigente</small></strong></div>
+<div class="sv-branch" data-sv-branch="below"><span>Selic ≤ 8,50% a.a.</span><strong>70% da Selic + TR <small class="sv-badge" hidden>Vigente</small></strong></div></article>
+<article class="sv-old"><header><strong>Regra antiga</strong><small>Até 03/05/2012</small></header><div class="sv-branch"><span>Em qualquer nível da Selic</span><strong>TR + 0,50% a.m.</strong></div><p>A fórmula permanece fixa para depósitos anteriores a maio de 2012.</p></article></div>
+<footer><span>Crédito mensal na data de aniversário, calculado sobre o menor saldo do período.</span><a href="https://www.bcb.gov.br/acessoinformacao/legado?url=https:%2F%2Fwww.bcb.gov.br%2Fpec%2Fpoupanca%2Fpoupanca.asp" target="_blank" rel="noopener">Regras oficiais no Banco Central ↗</a></footer></section></div>
+
 <header class="market-reference-head-v167 savings-head-v167 savings-head-v207">
 <div class="savings-title-v207">
 <span class="market-reference-kicker-v167">Rendimento da poupança</span>
-<h3 id="savingsReferenceTitleV167" class="card-title-v304">Poupança</h3>
+<h3 id="savingsLegacyTitleV932824" class="card-title-v304">Poupança</h3>
 <p>Resumo do rendimento e regra vigente.</p>
 </div>
 <div aria-labelledby="poupCurrentLabelV214" aria-live="polite" class="savings-current-v167 savings-current-v207" role="status">
@@ -6881,7 +6896,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
   });
   var label=document.createElement('div');
   label.id='v877-market-caption';label.setAttribute('role','heading');label.setAttribute('aria-level','2');
-  var mm=by('v875-market-menu');if(mm)mm.appendChild(label);
+  var mm=by('v875-market-menu');if(mm){mm.appendChild(label);var rateNav=by('v932812RateNav');if(rateNav)mm.after(rateNav);}
  }
  function updateMarketCaption(){
   var e=by('v877-market-caption');if(!e)return;
@@ -7141,117 +7156,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 })();
 </script>
 
-<script id="v897-poupanca-semantic-js">
-/* V897: complementa o componente V741 sem substituir suas fontes ou interações.
-   Apenas a apresentação desktop é alterada; o texto de síntese acompanha a Selic
-   informada pelo componente original. */
-(function(){
-  'use strict';
-  if(window.__v897SavingsReady)return;
-  window.__v897SavingsReady=true;
-  var mq=window.matchMedia('(min-width:769px)');
-  var subtitleObserver=null,formulaObserver=null,conditionObserver=null,ytdObserver=null;
-  var observedSubtitle=null,observedFormula=null,observedCondition=null,observedYtd=null;
-  var scheduled=false,attempts=0;
-  function get(id){return document.getElementById(id)}
-  function updateText(el,txt){if(el&&el.textContent!==txt)el.textContent=txt}
-  function schedule(){if(scheduled)return;scheduled=true;requestAnimationFrame(function(){scheduled=false;apply()})}
-  function observeSlot(el,old,field){
-    if(!el||el===old)return old;
-    if(field==='subtitle'){
-      if(subtitleObserver)subtitleObserver.disconnect();
-      subtitleObserver=new MutationObserver(schedule);
-      subtitleObserver.observe(el,{childList:true,subtree:true,characterData:true});
-    }else if(field==='formula'){
-      if(formulaObserver)formulaObserver.disconnect();
-      formulaObserver=new MutationObserver(schedule);
-      formulaObserver.observe(el,{childList:true,subtree:true,characterData:true});
-    }else if(field==='condition'){
-      if(conditionObserver)conditionObserver.disconnect();
-      conditionObserver=new MutationObserver(schedule);
-      conditionObserver.observe(el,{childList:true,subtree:true,characterData:true});
-    }else if(field==='ytd'){
-      if(ytdObserver)ytdObserver.disconnect();
-      ytdObserver=new MutationObserver(schedule);
-      ytdObserver.observe(el,{childList:true,subtree:true,characterData:true});
-    }
-    return el;
-  }
-  function apply(){
-    if(!mq.matches)return;
-    var root=document.querySelector('#sec-mercado .savings-reference-v167');
-    var shell=get('poupDesktopExecutiveV741');
-    if(!root||!shell||!root.contains(shell))return;
 
-    var subtitle=root.querySelector('.savings-title-v207 p');
-    var formula=get('poupNewTodayFormulaV741');
-    var condition=get('poupNewTodayConditionV741');
-    var ytd=root.querySelector('.poup-current-ytd-v748 > span');
-
-    // O renderizador V741 pode repor o texto; a correção preserva sua lógica.
-    updateText(subtitle,'Veja quanto rende e qual regra se aplica a cada depósito.');
-    updateText(ytd,'Acumulado 2026');
-
-    observedSubtitle=observeSlot(subtitle,observedSubtitle,'subtitle');
-    observedFormula=observeSlot(formula,observedFormula,'formula');
-    observedCondition=observeSlot(condition,observedCondition,'condition');
-    observedYtd=observeSlot(ytd,observedYtd,'ytd');
-
-    var cards=shell.querySelector('.poup-two-rules-v741');
-    if(!cards)return;
-    var intro=get('v897PoupSynthesis');
-    if(!intro){
-      intro=document.createElement('div');
-      intro.id='v897PoupSynthesis';
-      intro.className='v897-poup-synthesis';
-      intro.setAttribute('role','note');
-      intro.innerHTML='<strong id="v897PoupSynthTitle"></strong><span id="v897PoupSynthBody"></span>';
-      cards.parentNode.insertBefore(intro,cards);
-    }
-
-    shell.querySelectorAll('.poup-rule-summary-v741 header strong').forEach(function(heading){
-      heading.setAttribute('role','heading');
-      heading.setAttribute('aria-level','4');
-    });
-    shell.querySelectorAll('.poup-rule-main-v741 > span').forEach(function(el){
-      updateText(el,'Rendimento aplicável');
-    });
-
-    var current=(formula&&formula.textContent||'').replace(/\s+/g,' ').trim();
-    var context=(condition&&condition.textContent||'').replace(/\s+/g,' ').trim();
-    var selic=context.match(/Selic em\s+([\d.,]+%\s*a\.a\.)/i);
-    var label=selic?selic[1]:'';
-    var title,body;
-    if(/^TR\s*\+\s*0[,.]50%/i.test(current)){
-      title='As duas regras seguem a mesma fórmula neste cenário.';
-      body=(label?'Com Selic de '+label+', ':'Com Selic acima de 8,50% a.a., ')+
-        'ambas usam TR + 0,50% ao mês. Para depósitos desde 04/05/2012, isso muda quando a Selic chega a 8,50% a.a. ou menos.';
-    }else if(/70%\s*da\s*Selic/i.test(current)){
-      title='As duas regras são diferentes neste cenário.';
-      body=(label?'Com Selic de '+label+', ':'Com Selic em 8,50% a.a. ou menos, ')+
-        'depósitos desde 04/05/2012 seguem 70% da Selic (mensalizada) + TR; depósitos anteriores seguem TR + 0,50% a.m.';
-    }else{
-      title='Qual regra vale para o seu depósito?';
-      body='A data do depósito define a regra. A fórmula dos depósitos desde 04/05/2012 depende da Selic; a dos depósitos anteriores permanece TR + 0,50% a.m.';
-    }
-    updateText(get('v897PoupSynthTitle'),title);
-    updateText(get('v897PoupSynthBody'),body);
-  }
-  function ensure(){
-    apply();
-    if(!get('poupDesktopExecutiveV741')&&attempts++<24){
-      setTimeout(ensure,250);
-    }
-  }
-  if(document.readyState==='loading'){
-    document.addEventListener('DOMContentLoaded',ensure,{once:true});
-  }else{ensure()}
-  window.addEventListener('pageshow',schedule,{passive:true});
-  window.addEventListener('load',schedule,{once:true});
-  if(mq.addEventListener)mq.addEventListener('change',schedule);
-  else if(mq.addListener)mq.addListener(schedule);
-})();
-</script>
 
 <script src="focus-v898-semantic.js?v=898" defer></script>
 <script defer src="inflacao-juros-v899.js?v=899"></script>
@@ -9054,10 +8959,6 @@ html.v875-real[data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-gra
 
 /* V932.8.20: compactação do fluxo, sem zoom ou alteração da fonte global. */
 @media(min-width:1000px){
-html.v875-real[data-v875-market="juros"] body #v875-market-menu#v875-market-menu{margin:8px 0 10px!important;padding:7px 12px!important;min-height:0!important;height:auto!important}
-html.v875-real[data-v875-market="juros"] body #v875-market-menu#v875-market-menu .v875-market-bar{gap:6px!important}
-html.v875-real[data-v875-market="juros"] body #v875-market-menu#v875-market-menu .v875-market-bar button{padding:6px 10px!important;min-height:30px!important;font-weight:600!important}
-html.v875-real[data-v875-market="juros"] body #v875-market-menu#v875-market-menu .v875-market-caption{margin:5px 0 0!important;line-height:1.25!important}
 html.v875-real[data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos{margin-top:0!important;padding-top:0!important}
 html.v875-real[data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos>header.evolution-title{padding:0 0 8px!important;margin:0!important;min-height:0!important;height:auto!important}
 html.v875-real[data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos>header.evolution-title .unified-collapse-title-block-v518{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:4px 12px!important;min-height:0!important}
@@ -9092,9 +8993,6 @@ html body #ratesDesktopCleanV745 .rates-clean-copom-v745 header .copom-source-v9
 </style><style id="v932822-rates-executive">
 /* Só a subvisão Selic e CDI desktop. Os módulos e controles originais continuam disponíveis. */
 @media(min-width:769px){
-html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #v875-market-menu{margin:8px 0 12px!important;padding:9px 12px!important}
-html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #v875-market-menu .v875-market-bar>button{min-height:32px!important;height:32px!important;max-height:none!important;padding:6px 10px!important;font-weight:600!important}
-html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #v875-market-menu .v875-market-caption{margin:5px 0 0!important}
 html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #v932812RateNav#v932812RateNav{padding:10px 0 0!important;border-top:1px solid #273042!important;margin-top:8px!important}
 html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #v932812RateNav#v932812RateNav>div:first-child>strong{font:650 21px/1.3 Inter,system-ui,sans-serif!important}
 html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #v932812RateNav#v932812RateNav>div:first-child>small{font-size:12px!important}
@@ -9189,15 +9087,7 @@ html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-gra
 @media(min-width:1000px){
 html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos :is(#mobileIpcaMensalV400,#mobileIpcaMetaV400){gap:9px!important;padding:14px 16px!important}
 html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos :is(#mobileIpcaMensalV400,#mobileIpcaMetaV400) :is(#econSparkIpcaV367,#econSparkMetaV367){margin:auto 0 0!important;padding:0!important}
-@supports(grid-template-rows:subgrid){
-html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos .econ-dashboard-grid-v378{grid-template-rows:auto auto auto auto auto!important;row-gap:9px!important}
-html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos :is(#mobileIpcaMensalV400,#mobileIpcaMetaV400){display:grid!important;grid-template-rows:subgrid!important;grid-row:1/span 4!important;align-items:start!important;row-gap:9px!important}
-html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos :is(#mobileIpcaMensalV400,#mobileIpcaMetaV400) .econ-dash-card-head-v378{grid-row:1!important}
-html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos :is(#mobileIpcaMensalV400,#mobileIpcaMetaV400) :is(.ipca-kpis-v378,#v860IpcaMetaSummary){grid-row:2!important}
-html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #ivMetaGaugeV932811{grid-row:3!important}
-html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos :is(#mobileIpcaMensalV400,#mobileIpcaMetaV400) :is(#econSparkIpcaV367,#econSparkMetaV367){grid-row:4!important;align-self:start!important;margin:0!important}
-html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #v860Ipca15Row{grid-row:5!important}
-}}
+}
 @media(max-width:1199px){
 html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #ipca15PreviewV712#ipca15PreviewV712 .ipca15-compare-v712{grid-column:1/-1!important}
 html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #ipca15PreviewV712#ipca15PreviewV712 .ipca15-calendar-v712{grid-column:1/-1!important;grid-row:4!important;justify-content:flex-start!important;text-align:left!important}
@@ -9206,5 +9096,104 @@ html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-gra
 html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #ipca15PreviewV712#ipca15PreviewV712{padding:12px!important;grid-template-columns:minmax(0,1fr)!important}
 html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos>header.evolution-title{align-items:flex-start!important}
 }
-</style></body>
+</style>
+<style id="v932824-market-stable">
+html.v875-real[data-v875-view="mercado"]{scrollbar-gutter:stable!important}
+html.v875-real[data-v875-view="mercado"] body #v877-stage #v875-market-menu#v875-market-menu{box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;margin:12px 0 14px!important;padding:12px 16px!important;background:#101827!important;border:1px solid #273447!important;border-radius:13px!important}
+html.v875-real[data-v875-view="mercado"] body #v877-stage #v875-market-menu#v875-market-menu .v875-market-bar{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:wrap!important;margin:0!important;padding:0!important}
+html.v875-real[data-v875-view="mercado"] body #v877-stage #v875-market-menu#v875-market-menu .v875-market-bar>span{display:none!important}
+html.v875-real[data-v875-view="mercado"] body #v877-stage #v875-market-menu#v875-market-menu .v875-market-bar>button{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;height:38px!important;min-height:38px!important;max-height:38px!important;margin:0!important;padding:0 12px!important;font:600 13px/1 Inter,system-ui,sans-serif!important;white-space:nowrap!important;background:#151f2f!important;color:#d6dfed!important;border:1px solid #2a364a!important;border-radius:9px!important;box-shadow:none!important}
+html.v875-real[data-v875-view="mercado"] body #v877-stage #v875-market-menu#v875-market-menu .v875-market-bar>button[aria-pressed=true]{background:#E5A93C!important;border-color:#E5A93C!important;color:#0b0f19!important}
+html.v875-real[data-v875-view="mercado"] body #v877-stage #v875-market-menu#v875-market-menu .v875-market-bar>a{margin-left:auto!important;color:#e5a93c!important;font:500 12px/1.3 Inter,system-ui,sans-serif!important;white-space:nowrap!important}
+html.v875-real[data-v875-view="mercado"] body #v877-stage #v875-market-menu#v875-market-menu .v875-market-caption{display:block!important;margin:8px 0 0!important;padding:0!important;font:400 12px/1.4 Inter,system-ui,sans-serif!important;color:#a3afc2!important}
+html.v875-real[data-v875-view="mercado"] body #v877-stage #v932812RateNav#v932812RateNav{display:none!important}
+html.v875-real[data-v875-view="mercado"]:is([data-v875-market="selic"],[data-v875-market="poupanca"],[data-v875-market="curva"]) body #v877-stage #v932812RateNav#v932812RateNav{display:flex!important;box-sizing:border-box!important;justify-content:space-between!important;align-items:center!important;flex-wrap:wrap!important;gap:10px 16px!important;width:100%!important;margin:0 0 14px!important;padding:0 2px!important;background:none!important;border:0!important;box-shadow:none!important}
+html.v875-real[data-v875-view="mercado"] body #v877-stage #v932812RateNav#v932812RateNav>div:first-child>strong{font:650 21px/1.25 Inter,system-ui,sans-serif!important}
+html.v875-real[data-v875-view="mercado"] body #v877-stage #v932812RateNav#v932812RateNav>div:first-child>small{font:400 12px/1.4 Inter,system-ui,sans-serif!important}
+html.v875-real[data-v875-view="mercado"] body #v877-stage #v932812RateNav#v932812RateNav .v932812-subtabs{display:flex!important;align-items:center!important;gap:6px!important;flex-wrap:wrap!important}
+html.v875-real[data-v875-view="mercado"] body #v877-stage #v932812RateNav#v932812RateNav .v932812-subtabs>button{height:34px!important;min-height:34px!important;margin:0!important;padding:0 12px!important;font:600 12px/1 Inter,system-ui,sans-serif!important;background:#151f2f!important;color:#d6dfed!important;border:1px solid #344257!important;border-radius:8px!important}
+html.v875-real[data-v875-view="mercado"] body #v877-stage #v932812RateNav#v932812RateNav .v932812-subtabs>button[aria-pressed=true]{background:#E5A93C!important;color:#0b0f19!important;border-color:#E5A93C!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos>header.evolution-title .unified-collapse-title-block-v518{width:auto!important;max-width:none!important;min-width:0!important;flex:1 1 auto!important;align-items:flex-start!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #evolutionTitle,html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #evolutionTitle .section-title-text-v302{width:auto!important;max-width:none!important;min-width:max-content!important;white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos :is(#mobileIpcaMensalV400,#mobileIpcaMetaV400){display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;min-width:0!important;grid-template-rows:none!important;grid-template-columns:none!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos :is(#mobileIpcaMensalV400,#mobileIpcaMetaV400)>:is(.econ-dash-card-head-v378,.ipca-kpis-v378,#v860IpcaMetaSummary,#ivMetaGaugeV932811,#econSparkIpcaV367,#econSparkMetaV367){width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;align-self:stretch!important;grid-column:auto!important;grid-row:auto!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos :is(#mobileIpcaMensalV400,#mobileIpcaMetaV400)>:is(#econSparkIpcaV367,#econSparkMetaV367){margin:auto 0 0!important;flex:0 0 auto!important;padding:0!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos :is(#mobileIpcaMensalV400,#mobileIpcaMetaV400) .iv-chart{width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;aspect-ratio:640/240!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #ipca15PreviewV712#ipca15PreviewV712 .ipca15-metrics-v712{width:100%!important;max-width:none!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(min-width:1000px){
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos .econ-dashboard-grid-v378{grid-template-rows:auto auto!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #mobileIpcaMensalV400{grid-row:1!important;grid-column:1!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #mobileIpcaMetaV400{grid-row:1!important;grid-column:2!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #v860Ipca15Row{grid-row:2!important;grid-column:1/-1!important}
+}
+html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167{box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;min-height:0!important;height:auto!important;overflow:visible!important;padding:0!important;margin:0!important;border:1px solid #263249!important;border-radius:12px!important;background:#0F1524!important;box-shadow:none!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167>:not(#poupDesktopExecutiveV741){display:none!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741{display:flex!important;flex-direction:column!important;align-items:stretch!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;min-height:0!important;height:auto!important;margin:0!important;padding:0!important;gap:0!important;border:0!important;background:none!important;box-shadow:none!important;font:400 13px/1.45 Inter,system-ui,sans-serif!important;color:#e2e8f0!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 :is(header,article,footer,dl,dt,dd,p,output,strong,small,a,button,span){font-family:Inter,system-ui,sans-serif!important;box-sizing:border-box!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 .sv-head{display:block!important;padding:18px 20px!important;margin:0!important;background:none!important;border:0!important;border-bottom:1px solid #273042!important;min-height:0!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 .sv-head h3{font:650 21px/1.3 Inter,system-ui,sans-serif!important;color:#f1f5f9!important;margin:0!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 .sv-head p{margin:4px 0 0!important;color:#a3afc2!important;font-size:13px!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 .sv-kpis{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important;margin:0!important;padding:0!important;border:0!important;border-bottom:1px solid #273042!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 .sv-kpis>div{display:flex!important;flex-direction:column!important;gap:6px!important;min-width:0!important;padding:18px 20px!important;margin:0!important;background:none!important;border:0!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 .sv-kpis>div+div{border-left:1px solid #273042!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 .sv-kpis dt{font:600 12px/1.3 Inter,system-ui,sans-serif!important;color:#a3afc2!important;text-transform:uppercase!important;letter-spacing:.02em!important;margin:0!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 .sv-kpis dd,html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 .sv-kpis dd :is(output,strong){font:700 clamp(20px,1.8vw,29px)/1.25 Inter,system-ui,sans-serif!important;font-variant-numeric:tabular-nums!important;color:#f1f5f9!important;margin:0!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 .sv-kpis .sv-month,html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 .sv-kpis .sv-month output,html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 .sv-kpis .sv-month small{color:#E5A93C!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 .sv-kpis .sv-month small{font:650 14px/1.25 Inter,system-ui,sans-serif!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 .sv-kpis p{margin:auto 0 0!important;color:#a3afc2!important;font:400 12px/1.4 Inter,system-ui,sans-serif!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 .sv-actions{display:flex!important;align-items:center!important;gap:10px!important;flex-wrap:wrap!important;padding:15px 20px!important;margin:0!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 .sv-actions :is(button,a){display:inline-flex!important;align-items:center!important;gap:6px!important;height:35px!important;min-height:35px!important;padding:0 13px!important;margin:0!important;background:none!important;color:#e2e8f0!important;border:1px solid #344257!important;border-radius:8px!important;text-decoration:none!important;font:550 12px/1 Inter,system-ui,sans-serif!important;cursor:pointer!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 .sv-actions button[aria-expanded=true]{color:#e5a93c!important;background:#29271f!important;border-color:#6b5430!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 #poupRulesPanelV741[hidden]{display:none!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 #poupRulesPanelV741:not([hidden]){display:block!important;padding:18px 20px!important;margin:0!important;border:0!important;border-top:1px solid #273042!important;background:none!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 .sv-rules{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 .sv-rules article{padding:15px 17px!important;background:#111827!important;border:1px solid #263249!important;border-radius:10px!important;min-width:0!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 .sv-rules article header{display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:6px!important;padding:0 0 8px!important;margin:0 0 8px!important;border:0!important;border-bottom:1px solid #66502e!important;background:none!important;min-height:0!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 .sv-rules article header strong{color:#e5a93c!important;text-transform:uppercase!important;font:650 13px/1.3 Inter,system-ui,sans-serif!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 .sv-rules article.sv-old header strong{color:#c2a36c!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 .sv-rules article header small{color:#a3afc2!important;font-size:12px!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 .sv-branch{display:flex!important;justify-content:space-between!important;align-items:center!important;flex-wrap:wrap!important;gap:6px 12px!important;padding:9px 0!important;color:#cbd5e1!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 .sv-branch+.sv-branch{border-top:1px solid #273042!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 .sv-branch strong{color:#f1f5f9!important;font:650 14px/1.4 Inter,system-ui,sans-serif!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 .sv-branch.is-current strong{color:#e5a93c!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 .sv-badge:not([hidden]){display:inline-block!important;color:#e5a93c!important;background:#322a20!important;border:1px solid #6b5430!important;border-radius:20px!important;padding:3px 7px!important;margin-left:5px!important;font:550 10px/1 Inter,system-ui,sans-serif!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 .sv-badge[hidden]{display:none!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 .sv-old p{margin:0!important;color:#a3afc2!important;font-size:12px!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 .sv-panel footer{display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:8px 12px!important;padding:12px 0 0!important;margin:16px 0 0!important;border:0!important;border-top:1px solid #273042!important;background:none!important;color:#a3afc2!important;font-size:12px!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 .sv-panel footer a{color:#e5a93c!important;text-decoration:none!important}
+@media(max-width:850px){html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 .sv-kpis,html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 .sv-rules{grid-template-columns:minmax(0,1fr)!important}html.v875-real[data-v875-view="mercado"][data-v875-market="poupanca"] body #sec-mercado#sec-mercado .savings-reference-v167.savings-reference-v167 #poupDesktopExecutiveV741#poupDesktopExecutiveV741 .sv-kpis>div+div{border-left:0!important;border-top:1px solid #273042!important}}
+</style>
+<script id="v932824-savings-ui">
+(function(){
+'use strict';
+const by=id=>document.getElementById(id);
+const text=(id,value)=>{const el=by(id);if(el&&el.textContent!==value)el.textContent=value;};
+function num(v){if(v===null||v===undefined||v==='')return null;if(typeof v==='number')return Number.isFinite(v)?v:null;const m=String(v).match(/[-+]?\d+(?:[.,]\d+)?/);return m?Number(m[0].replace(',','.')):null;}
+function rule(s){return s===null?null:s>8.5?'above':'below';}
+function signed(v){const n=num(v);return n===null?'—':(n>0?'+':'')+n.toFixed(2).replace('.',',')+'%';}
+function refresh(){
+const data=window._dadosMercado||window.__ECON_DASH_STATE_V378__?.mercado||window.__mercadoAtualV230||{};
+const cards=data.cards||{},saving=cards.poupanca_nova||{};
+const monthly=num(by('mc-poup')?.textContent),annual=num(by('poupYearCompactV199')?.textContent);
+const rawMonthly=monthly===null?num(saving.mensal??saving.valor):monthly,rawAnnual=annual===null?num(saving.acum_ano):annual;
+let selic=null;try{const n=window.selicOfficialPositiveV666?.(data);if(Number.isFinite(n)&&n>0)selic=n;}catch(_){}
+if(selic===null)selic=num(cards.selic_meta?.valor??cards.selic_meta?.taxa??cards.selic_meta?.valor_atual??by('mc-selic')?.textContent);
+const year=(saving.historico_ano||[]).map(x=>String(x.data||'').match(/(?:\/|^)(20\d{2})(?:$|-)/)?.[1]).filter(Boolean).sort().at(-1)||new Intl.DateTimeFormat('pt-BR',{year:'numeric',timeZone:'America/Sao_Paulo'}).format(new Date());
+text('svYearLabelV932824','Acumulado '+year);
+text('svMonthV932824',signed(rawMonthly));text('svYearV932824',signed(rawAnnual));
+const mode=rule(selic);
+text('svFormulaV932824',mode===null?'—':mode==='above'?'TR + 0,50% a.m.':'70% da Selic + TR');
+text('svConditionV932824',mode===null?'Aguardando Selic vigente.':'Selic '+(mode==='above'?'acima de':'igual ou abaixo de')+' 8,50% a.a. (hoje '+selic.toFixed(2).replace('.',',')+'%)');
+document.querySelectorAll('#poupDesktopExecutiveV741 [data-sv-branch]').forEach(el=>{const active=el.dataset.svBranch===mode;el.classList.toggle('is-current',active);el.querySelector('.sv-badge').hidden=!active;});
+}
+function init(){const btn=by('poupRulesToggleV741'),panel=by('poupRulesPanelV741');if(!btn||!panel)return;
+btn.addEventListener('click',()=>{const open=panel.hidden;panel.hidden=!open;btn.setAttribute('aria-expanded',String(open));btn.innerHTML=open?'Ocultar regras <span aria-hidden="true">▴</span>':'Entender as regras <span aria-hidden="true">▾</span>';});
+let pending=false;const schedule=()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;refresh();});};
+const observer=new MutationObserver(schedule);
+['mc-poup','poupYearCompactV199','mc-selic'].forEach(id=>{const el=by(id);if(el)observer.observe(el,{childList:true,subtree:true,characterData:true});});
+observer.observe(document.documentElement,{attributes:true,attributeFilter:['data-v875-market','data-v875-view']});
+window.addEventListener('pageshow',schedule);window.addEventListener('load',schedule,{once:true});refresh();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script></body>
 </html>
