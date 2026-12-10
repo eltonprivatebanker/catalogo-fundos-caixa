@@ -4633,7 +4633,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <small class="v9328a-base-notice">Dados experimentais · não usar para contratação</small>
 <a class="base-sources-link-v929" href="#siteSources">Ver fontes →</a>
 </div>
-<small id="platformVersionV917">V932.8.8 · Laboratório</small>
+<small id="platformVersionV917">V932.8.9 · Laboratório</small>
 </div>
 </nav>
 <!-- ════════════════ BLOCO 1: QUEBRA-GELO — visão geral ════════════════ -->
@@ -5579,7 +5579,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
               <div>
                 <div class="ipca15-title-line-v712">
                   <h4 id="ipca15TitleV712">IPCA-15</h4>
-                  <span class="ipca15-badge-v712">PRÉVIA</span>
+                  <span class="ipca15-badge-v712">Prévia da inflação</span>
                 </div>
                 <small id="ipca15PeriodoV712">Referência: aguardando IBGE</small>
               </div>
@@ -5598,7 +5598,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
               <span class="ipca15-compare-label-v712">COMPARAÇÃO COM O IPCA</span>
               <div class="ipca15-compare-copy-v712">
                 <strong id="ipca15CompareTextV712">Comparando com o IPCA oficial…</strong>
-                <small>Possui período de coleta próprio e não prevê exatamente o próximo IPCA oficial.</small>
+                <small>Período de coleta próprio; não antecipa necessariamente o próximo IPCA.</small>
               </div>
             </div>
           </div>
@@ -8618,5 +8618,31 @@ html.v875-real[data-v875-view]:not([data-v875-view="fontes"]) body #siteSources#
 html.v875-real[data-v875-view="fontes"] body #siteSources#siteSources{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;box-sizing:border-box;text-align:left}
 html.v875-real[data-v875-view="fontes"] body #siteSources > p{margin:12px 0;color:#aebbd0;font:400 12px/1.6 Inter,system-ui,sans-serif}
 html.v875-real body #modalPtax:not(.open),html.v875-real body #fundSpotlightOverlay:not(.open),html.v875-real body #comparPickerOverlay:not(.open),html.v875-real body #comparOverlay:not(.open),html.v875-real body #elton-fav-toast:not(.show){display:none!important}
+</style><style id="v93289-ipca15-clean">
+/* Escopo exclusivo do IPCA-15. IDs e atualização financeira preservados. */
+html body #ipca15PreviewV712#ipca15PreviewV712{display:grid!important;gap:12px!important;padding:18px 20px!important;background:#111622!important;border:1px solid #273042!important;border-radius:12px!important;box-shadow:none!important}
+html body #ipca15PreviewV712#ipca15PreviewV712.is-error{border-color:#a45c66!important}
+html body #ipca15PreviewV712 .ipca15-icon-v712{display:none!important}
+html body #ipca15PreviewV712 .ipca15-head-v712{gap:10px!important;align-items:flex-start!important;flex-wrap:wrap!important}
+html body #ipca15PreviewV712 .ipca15-title-line-v712{gap:9px!important;flex-wrap:wrap!important;align-items:baseline!important}
+html body #ipca15PreviewV712 .ipca15-title-line-v712 h4#ipca15TitleV712{font:650 18px/1.25 Inter,system-ui,sans-serif!important;letter-spacing:0!important;color:#f1f5f9!important}
+html body #sec-graficos #ipca15PreviewV712 .ipca15-badge-v712{display:inline!important;min-height:0!important;border:0!important;background:none!important;padding:0!important;border-radius:0!important;text-transform:none!important;letter-spacing:0!important;font:400 12px/1.4 Inter,system-ui,sans-serif!important;color:#a3afc2!important}
+html body #sec-graficos #ipca15PreviewV712 #ipca15PeriodoV712,html body #sec-graficos #ipca15PreviewV712 .ipca15-source-v712{display:inline-block!important;color:#a3afc2!important;font:400 12px/1.45 Inter,system-ui,sans-serif!important;letter-spacing:0!important;background:none!important;border:0!important;padding:0!important}
+html body #sec-graficos #ipca15PreviewV712 .ipca15-source-v712{text-decoration:underline!important;text-underline-offset:3px}
+html body #ipca15PreviewV712 .ipca15-live-v712{gap:12px!important}
+html body #sec-graficos #ipca15PreviewV712 .ipca15-metrics-v712{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+html body #sec-graficos #ipca15PreviewV712 .ipca15-metrics-v712>div{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:4px!important;padding:2px 0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html body #sec-graficos #ipca15PreviewV712 .ipca15-metrics-v712 dt{font:400 12px/1.4 Inter,system-ui,sans-serif!important;text-transform:none!important;letter-spacing:0!important;color:#a3afc2!important}
+html body #sec-graficos #ipca15PreviewV712 .ipca15-metrics-v712 dd{font:650 clamp(18px,2vw,24px)/1.25 Inter,system-ui,sans-serif!important;letter-spacing:0!important;color:#f1f5f9!important;font-variant-numeric:tabular-nums!important}
+html body #sec-graficos #ipca15PreviewV712 #ipca15MensalV712{color:#e5a93c!important}
+html body #sec-graficos #ipca15PreviewV712 .ipca15-compare-v712{display:block!important;background:none!important;border:0!important;border-top:1px solid #273042!important;border-radius:0!important;padding:10px 0 0!important}
+html body #sec-graficos #ipca15PreviewV712 .ipca15-compare-label-v712{display:none!important}
+html body #sec-graficos #ipca15PreviewV712 .ipca15-compare-copy-v712{gap:3px!important}
+html body #sec-graficos #ipca15PreviewV712 .ipca15-compare-copy-v712 strong{font:500 13px/1.5 Inter,system-ui,sans-serif!important;color:#cbd5e1!important}
+html body #sec-graficos #ipca15PreviewV712 .ipca15-compare-copy-v712 small{font:400 11px/1.45 Inter,system-ui,sans-serif!important;color:#a3afc2!important}
+html body #sec-graficos #ipca15PreviewV712 .ipca15-calendar-v712{display:flex!important;flex-wrap:wrap!important;gap:4px 9px!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;white-space:normal!important;font:400 12px/1.5 Inter,system-ui,sans-serif!important;color:#a3afc2!important}
+html body #sec-graficos #ipca15PreviewV712 .ipca15-calendar-v712 :is(span,strong,b){font:inherit!important;color:inherit!important}
+html body #sec-graficos #ipca15PreviewV712 .ipca15-calendar-v712 b{color:#cbd5e1!important;font-weight:550!important;font-variant-numeric:tabular-nums}
+@media(max-width:540px){html body #ipca15PreviewV712#ipca15PreviewV712{padding:14px!important;gap:10px!important}html body #sec-graficos #ipca15PreviewV712 .ipca15-metrics-v712{gap:6px!important}html body #sec-graficos #ipca15PreviewV712 .ipca15-metrics-v712 dd{font-size:clamp(15px,4.5vw,20px)!important}html body #sec-graficos #ipca15PreviewV712 .ipca15-calendar-v712>span{flex-basis:100%!important}html body #sec-graficos #ipca15PreviewV712 .ipca15-calendar-v712 i{display:none!important}}
 </style></body>
 </html>
