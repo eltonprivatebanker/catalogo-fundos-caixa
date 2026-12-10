@@ -1,4 +1,4 @@
-name: V932.4 - Atualizacao automatica CVM e indicadores
+name: V932.5 - Atualizacao automatica CVM e indicadores
 on:
   schedule:
     - cron: '0 10 * * 1-5'
@@ -30,6 +30,7 @@ jobs:
       BASE_COMERCIAL: 3fe27e4347161b1c489333b540b1596834f27405
     steps:
       - uses: actions/checkout@v6
+        id: checkout
         with:
           ref: Testes-da-versão-01
           fetch-depth: 0
@@ -85,12 +86,31 @@ jobs:
         run: python laboratorio-integracao/diagnostico_v932_4.py /tmp/v932-2
       - name: Impedir retrocesso, troca de identidade ou perda de cobertura
         run: python laboratorio-integracao/validar_publicacao_v932_2.py snapshot /tmp/v932-2/anterior.json /tmp/v932-2/candidato.json --asset /tmp/caixa-auditada/fundos.json
-      - name: Registrar teste financeiro sem publicar
-        run: echo "Candidato experimental validado. Publicacao CVM desativada ate revisao das divergencias e homologacao do teste."
+      - name: Decidir publicacao financeira por politica e evidencias
+        id: decisao
+        run: |
+          python laboratorio-integracao/controle_publicacao_v932_5.py test
+          python laboratorio-integracao/controle_publicacao_v932_5.py decidir --root /tmp/v932-2 --asset /tmp/caixa-auditada/fundos.json
+      - name: Registrar resultado e publicar somente se autorizado
+        if: always() && steps.checkout.outcome == 'success'
+        shell: bash
+        env:
+          OUTCOME: ${{ steps.decisao.outcome }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/v932-2
+          python laboratorio-integracao/controle_publicacao_v932_5.py registrar --root /tmp/v932-2 --rotina cvm --outcome "$OUTCOME"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- laboratorio-integracao/historico-automacao-v932-5.json laboratorio-integracao/snapshots/financeiro-v932-2.json
+          if git diff --cached --quiet; then exit 0; fi
+          git diff --quiet
+          git commit -m "V932.5: registrar decisao financeira CVM"
+          git push origin HEAD:Testes-da-versão-01
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: auditoria-financeira-v932-4
+          name: auditoria-financeira-v932-5
           path: /tmp/v932-2/
           if-no-files-found: warn
           retention-days: 14
@@ -102,6 +122,7 @@ jobs:
       TZ: America/Sao_Paulo
     steps:
       - uses: actions/checkout@v6
+        id: checkout
         with:
           ref: Testes-da-versão-01
           fetch-depth: 0
@@ -110,6 +131,7 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install -r requirements.txt
       - name: Coletar somente indicadores e verificar dados
+        id: coleta
         shell: bash
         run: |
           set -euo pipefail
@@ -120,6 +142,7 @@ jobs:
           cp /tmp/coleta-indicadores/mercado_atual.json /tmp/v932-3-indicadores/candidato.json
           python laboratorio-integracao/validar_publicacao_v932_2.py market /tmp/v932-3-indicadores/anterior.json /tmp/v932-3-indicadores/candidato.json
       - name: Publicar somente indicadores
+        id: publicar
         if: github.event_name == 'schedule' || inputs.publicar_indicadores == true
         shell: bash
         run: |
@@ -134,10 +157,28 @@ jobs:
           git commit -m "V932.3: atualizar somente indicadores economicos"
           # Push sem force/rebase: se outro commit chegou ao branch, falhar com seguranca.
           git push origin HEAD:Testes-da-versão-01
+      - name: Registrar resultado dos indicadores
+        if: always() && steps.checkout.outcome == 'success'
+        shell: bash
+        env:
+          OUTCOME: ${{ job.status }}
+          COLLECT: ${{ steps.coleta.outcome }}
+          PUBLISH: ${{ steps.publicar.outcome }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/v932-3-indicadores
+          python laboratorio-integracao/controle_publicacao_v932_5.py registrar --root /tmp/v932-3-indicadores --rotina indicadores --outcome "$OUTCOME" --collect "$COLLECT" --publish "$PUBLISH"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- laboratorio-integracao/historico-automacao-v932-5.json
+          if git diff --cached --quiet; then exit 0; fi
+          git diff --quiet
+          git commit -m "V932.5: registrar resultado dos indicadores"
+          git push origin HEAD:Testes-da-versão-01
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: auditoria-indicadores-v932-3
+          name: auditoria-indicadores-v932-5
           path: /tmp/v932-3-indicadores/
           if-no-files-found: warn
           retention-days: 14
