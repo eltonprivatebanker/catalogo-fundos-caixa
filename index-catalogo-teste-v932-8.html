@@ -4633,7 +4633,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <small class="v9328a-base-notice">Dados experimentais · não usar para contratação</small>
 <a class="base-sources-link-v929" href="#siteSources">Ver fontes →</a>
 </div>
-<small id="platformVersionV917">V932.8.12 · Laboratório</small>
+<small id="platformVersionV917">V932.8.13 · Laboratório</small>
 </div>
 </nav>
 <!-- ════════════════ BLOCO 1: QUEBRA-GELO — visão geral ════════════════ -->
@@ -5500,17 +5500,12 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <div class="focus-title-line">
 <h2 class="section-title-v302 page-section-title-v302"><span aria-hidden="true" class="section-title-icon-v302">📋</span><span class="section-title-text-v302">Boletim Focus</span></h2>
 </div>
-<div class="focus-ref" id="focusRef">Carregando último boletim...</div>
 </div>
-
-</div>
-<div class="section-collapsible-body" id="sec-focus-body">
-<div class="focus-explain-card">
-<button class="focus-explain-header" onclick="toggleFocusExplain()" type="button">
-<span>ℹ️ Como interpretar o Boletim Focus</span>
-<span id="focusExplainIcon">Mostrar ▼</span>
-</button>
-<div class="focus-explain-body" id="focusExplainBody">
+<div class="focus-header-actions-v932813">
+  <div class="focus-ref" id="focusRef">Carregando último boletim...</div>
+  <div class="focus-help-anchor-v932813">
+    <button type="button" class="focus-help-v932813" id="focusHelpV932813" aria-controls="focusExplainBody" aria-expanded="false" aria-haspopup="dialog">ⓘ Entenda o Focus</button>
+    <div class="focus-explain-body" id="focusExplainBody" hidden role="dialog" aria-modal="false" aria-label="Entenda o Focus"><button type="button" class="focus-help-close-v932813" aria-label="Fechar explicação">×</button>
 <div class="focus-explain-content">
 <div class="focus-explain-grid">
 <div class="focus-explain-item">
@@ -5532,7 +5527,10 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 </div>
 </div>
 </div>
+  </div>
 </div>
+</div>
+<div class="section-collapsible-body" id="sec-focus-body">
 <div class="focus-grid" id="focusGrid">
 <div style="grid-column:1/-1;text-align:center;padding:30px;color:var(--muted);font-size:.8rem">
 <div class="spinner"></div>Buscando expectativas...
@@ -5951,7 +5949,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <script src="ipca15-v932810.js?v=1"></script>
 <script defer src="juros-futuros-v93287-history.js?v=1"></script>
 <script src="focus-v806.js?v=focus-v806" defer></script>
-<script src="focus-v864-executive.js?v=focus-v864" defer></script>
+<script src="focus-v932813-executive.js?v=1" defer></script>
 <script src="catalog-risk-v813.js?v=catalog-risk-v813" defer></script>
 <script src="market-table-v814.js?v=market-table-v814" defer></script>
 <script src="market-month-focus-v816.js?v=market-month-focus-v816" defer></script>
@@ -8759,6 +8757,67 @@ function init(){
   sync();
  });
  sync();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script><style id="focus-v932813-compact">
+html body #sec-focus#sec-focus{overflow:visible!important}
+html body #sec-focus#sec-focus > .focus-section-title{display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:10px 16px!important;overflow:visible!important;position:relative!important;z-index:5!important;padding:12px 16px!important;min-height:0!important}
+html body #sec-focus .focus-title-block{flex:1 1 320px!important;min-width:0!important;max-width:none!important;gap:3px!important}
+html body #sec-focus .focus-title-line h2{font:650 18px/1.3 Inter,system-ui,sans-serif!important;margin:0!important}
+html body #sec-focus .focus-title-line .section-title-icon-v302{display:none!important}
+html body #sec-focus #v898FocusIntro{display:block!important;color:#a3afc2!important;font:400 12px/1.4 Inter,system-ui,sans-serif!important;margin:3px 0 0!important;max-width:none!important}
+html body #sec-focus .focus-header-actions-v932813{display:flex!important;align-items:center!important;justify-content:flex-end!important;flex-wrap:wrap!important;gap:7px!important;min-width:0}
+html body #sec-focus #focusRef{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:8px!important;margin:0!important;padding:0!important;min-width:0!important}
+html body #sec-focus .focus-help-anchor-v932813{position:relative!important;flex:0 0 auto;overflow:visible!important}
+html body #sec-focus .focus-help-v932813{appearance:none;border:1px solid #30405b!important;border-radius:7px!important;background:#151f2f!important;color:#b9cbe6!important;padding:7px 10px!important;font:550 12px/1.2 Inter,system-ui,sans-serif!important;cursor:pointer;white-space:nowrap}
+html body #sec-focus .focus-help-v932813[aria-expanded="true"]{background:#3f3023!important;border-color:#cf9c50!important;color:#ffe0a0!important}
+html body #sec-focus .focus-help-v932813:focus-visible,html body #sec-focus .focus-help-close-v932813:focus-visible{outline:2px solid #e5a93c;outline-offset:2px}
+html body #sec-focus #focusExplainBody[hidden]{display:none!important}
+html body #sec-focus #focusExplainBody:not([hidden]){display:block!important;position:absolute!important;top:calc(100% + 9px)!important;right:0!important;left:auto!important;z-index:20!important;width:min(340px,calc(100vw - 44px))!important;max-height:min(440px,70vh)!important;overflow:auto!important;box-sizing:border-box!important;padding:14px!important;border:1px solid #344257!important;border-radius:10px!important;background:#151d2c!important;box-shadow:0 12px 30px #0009!important;margin:0!important;opacity:1!important;visibility:visible!important}
+html body #sec-focus #focusExplainBody .focus-help-close-v932813{position:absolute;top:8px;right:9px;background:none;border:0;color:#aebbd0;font:400 20px/1 Inter,system-ui,sans-serif;cursor:pointer;padding:4px}
+html body #sec-focus #focusExplainBody .focus-explain-content{padding:0!important;display:block!important}
+html body #sec-focus #focusExplainBody .focus-explain-grid{display:grid!important;grid-template-columns:1fr!important;gap:12px!important;padding:0!important}
+html body #sec-focus #focusExplainBody .focus-explain-item{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+html body #sec-focus #focusExplainBody .focus-explain-kicker{font:600 13px/1.4 Inter,system-ui,sans-serif!important;color:#e5a93c!important}
+html body #sec-focus #focusExplainBody p{font:400 12px/1.5 Inter,system-ui,sans-serif!important;color:#c3cede!important;margin:4px 0 0!important}
+html body #sec-focus #focusExplainBody .focus-explain-note{font:400 12px/1.45 Inter,system-ui,sans-serif!important;margin:12px 0 0!important;padding:9px!important;border-radius:7px!important}
+html body #sec-focus #sec-focus-body{padding:12px 14px!important;overflow:visible!important}
+html body #sec-focus #focusGrid{gap:10px!important;margin:0!important;align-items:stretch!important}
+html body #sec-focus #focusGrid .focus-summary-v802{min-height:0!important;padding:9px 12px!important;margin:0!important;grid-template-columns:32px minmax(0,1fr)!important;gap:10px!important}
+html body #sec-focus .focus-trend-icon-v595{width:30px!important;height:30px!important;font-size:18px!important;color:#a3afc2!important;background:#1a2434!important;border-color:#344257!important}
+html body #sec-focus #focusGrid .v898-focus-basis{font:400 11px/1.35 Inter,system-ui,sans-serif!important;margin:0!important;padding:0!important}
+html body #sec-focus #focusGrid .focus-card-v802{height:auto!important;min-height:0!important;max-height:none!important;padding:12px!important;gap:0!important;display:flex!important;flex-direction:column!important}
+html body #sec-focus #focusGrid .focus-card-v802 .fcad-label{font:650 13px/1.3 Inter,system-ui,sans-serif!important;margin:0 0 3px!important}
+html body #sec-focus #focusGrid .focus-card-v802 .v898-focus-unit{font:400 11px/1.35 Inter,system-ui,sans-serif!important;min-height:0!important;margin:0 0 6px!important}
+html body #sec-focus #focusGrid .focus-trend-v806{min-height:0!important;padding:3px 0 6px!important;margin:0!important}
+html body #sec-focus #focusGrid .focus-trend-state-v806.is-estavel{color:#a3afc2!important}
+html body #sec-focus #focusGrid .fcad-rows{flex:0 0 auto!important;display:block!important;margin:0!important;padding:0!important}
+html body #sec-focus #focusGrid .fcad-row{height:auto!important;min-height:0!important;padding:9px 0!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:space-between!important}
+html body #sec-focus #focusGrid .fcad-year{font:400 12px/1.3 Inter,system-ui,sans-serif!important}
+html body #sec-focus #focusGrid .fcad-val{font:650 clamp(16px,1.35vw,21px)/1.2 Inter,system-ui,sans-serif!important;font-variant-numeric:tabular-nums!important}
+html body #sec-focus #focusGrid .fcad-hr{margin:0!important;opacity:.65!important}
+html body #sec-focus #focusGrid .focus-sparkline-v595{display:block!important;width:100%!important;height:36px!important;min-height:0!important;max-height:36px!important;margin:8px 0 0!important;flex:0 0 auto!important}
+@media(min-width:1180px){html body #sec-focus #focusGrid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+@media(max-width:768px){html body #sec-focus .focus-header-actions-v932813{justify-content:flex-start!important;width:100%!important}html body #sec-focus #focusExplainBody:not([hidden]){right:auto!important;left:0!important;width:min(320px,calc(100vw - 38px))!important}html body #sec-focus #focusGrid .fcad-row{padding:8px 0!important}}
+</style><script id="focus-v932813-help">
+(function(){
+'use strict';
+function init(){
+ const section=document.getElementById('sec-focus'),button=document.getElementById('focusHelpV932813'),body=document.getElementById('focusExplainBody');if(!section||!button||!body)return;
+ const close=body.querySelector('.focus-help-close-v932813');
+ function setOpen(open,returnFocus){body.hidden=!open;button.setAttribute('aria-expanded',String(open));if(open)close?.focus();else if(returnFocus)button.focus();}
+ button.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();setOpen(body.hidden,!body.hidden);});
+ close?.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();setOpen(false,true);});
+ body.addEventListener('click',e=>e.stopPropagation());
+ document.addEventListener('pointerdown',e=>{if(!body.hidden&&!body.contains(e.target)&&!button.contains(e.target))setOpen(false,false);});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!body.hidden){e.preventDefault();setOpen(false,true);}});
+ window.addEventListener('hashchange',()=>setOpen(false,false));
+ new MutationObserver(()=>{if(document.documentElement.dataset.v875View!=='mercado'||document.documentElement.dataset.v875Market!=='focus')setOpen(false,false);}).observe(document.documentElement,{attributes:true,attributeFilter:['data-v875-view','data-v875-market']});
+ window.toggleFocusExplain=function(){setOpen(body.hidden,!body.hidden);};
+ const grid=document.getElementById('focusGrid');
+ const normalize=()=>{const icon=grid?.querySelector('.focus-trend-icon-v595');if(icon&&icon.textContent!=='▤')icon.textContent='▤';grid?.querySelectorAll('.focus-trend-state-v806').forEach(el=>{if(/estável/i.test(el.textContent)){if(el.textContent!=='→ Estável')el.textContent='→ Estável';el.classList.add('is-estavel');}});};
+ normalize();if(grid)new MutationObserver(normalize).observe(grid,{childList:true,subtree:true});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
