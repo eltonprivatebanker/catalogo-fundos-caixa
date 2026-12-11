@@ -4648,7 +4648,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <small id="desktopNavUpdateSubV730">Aguardando sincronização</small>
 <div class="v932829-status-row"><small class="v9328a-base-notice">Em conferência</small><a class="base-sources-link-v929" data-v932826-route="fontes" href="#fontes" aria-label="Fontes e metodologia" title="Fontes e metodologia"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></a></div>
 </div>
-<small id="platformVersionV917">v932.8.32</small>
+<small id="platformVersionV917">v932.8.33</small>
 </div>
 </nav>
 <!-- ════════════════ BLOCO 1: QUEBRA-GELO — visão geral ════════════════ -->
@@ -9399,11 +9399,14 @@ function buildRange(rows,range,official,custom={}){
  const map=new Map();
  for(const row of rows||[]){
    if(!(row._dt instanceof Date)||!Number.isFinite(row._dt.getTime())||row._valor==null||!Number.isFinite(Number(row._valor)))continue;
-   const k=keyOf(row._dt),d=dateOf(k);
+   // A primeira decisão da meta Selic ocorreu em 04/03/1999 (vigência 05/03).
+   // O histórico usa datas das decisões/registros, não a TBC anterior.
+   const k=keyOf(row._dt);if(k<'1999-03-04')continue;
+   const d=dateOf(k);
    map.set(k,{...row,_dt:d,_ts:+d,_valor:Number(row._valor),_periodContextOnly:false});
  }
  for(const [k,v] of official||[]){
-   if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!Number.isFinite(v)||v<0||v>100)continue;
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||k<'1999-03-04'||!Number.isFinite(v)||v<0||v>100)continue;
    const d=dateOf(k);
    if(!Number.isFinite(+d))continue;
    map.set(k,{...map.get(k),_dt:d,_ts:+d,_valor:v,_periodContextOnly:false});
@@ -9433,16 +9436,37 @@ function buildRange(rows,range,official,custom={}){
 }
 function install(){
  if(typeof econSelicVisibleRowsV381!=='function'||typeof econRenderSelicLegacyV380!=='function')return;
- const oldRange=econSelicVisibleRowsV381,oldRender=econRenderSelicLegacyV380;
+ const oldRender=econRenderSelicLegacyV380;
  const official=()=>typeof COPOM_OFFICIAL_V932821!=='undefined'?COPOM_OFFICIAL_V932821:new Map();
  econSelicVisibleRowsV381=function(rows,range){
-   if(!active())return oldRange.apply(this,arguments);
    return buildRange(rows,range,official(),window.__ECON_DASH_STATE_V378__?.selicCustomV596);
  };
  econRenderSelicLegacyV380=function(id,rows,range){
    const result=oldRender.apply(this,arguments);
-   if(!active()||id!=='econSparkSelicV367')return result;
-   const el=document.getElementById(id),svg=el?.querySelector('svg.econ-selic-legacy-svg-v380');
+   if(id!=='econSparkSelicV367')return result;
+   const el=document.getElementById(id);
+   const mobile=el?.querySelector('svg.econ-selic-mobile-svg-v407');
+   if(mobile){
+     const data=econSelicVisibleRowsV381(rows,range);
+     const line=mobile.querySelector('polyline.main-line'),area=mobile.querySelector('polygon.area'),bg=mobile.querySelector('rect.plot-bg');
+     const originalPoints=(line?.getAttribute('points')||'').trim().split(/\s+/).map(p=>p.split(',').map(Number));
+     const duration=data.at(-1)?._ts-data[0]?._ts;
+     if(line&&area&&bg&&data.length>=2&&duration>0&&originalPoints.length===data.length){
+       const left=Number(bg.getAttribute('x')),width=Number(bg.getAttribute('width')),bottom=Number(bg.getAttribute('y'))+Number(bg.getAttribute('height'));
+       const x=t=>left+(t-data[0]._ts)/duration*width;
+       const points=[];
+       data.forEach((row,i)=>{const xi=x(row._ts).toFixed(2),yi=originalPoints[i][1];if(i)points.push(xi+','+originalPoints[i-1][1]);points.push(xi+','+yi)});
+       line.setAttribute('points',points.join(' '));
+       area.setAttribute('points',left+','+bottom+' '+points.join(' ')+' '+(left+width)+','+bottom);
+       const max=Math.max(...data.map(d=>d._valor)),min=Math.min(...data.map(d=>d._valor));
+       for(const [cls,idx] of [['max',data.findIndex(d=>d._valor===max)],['min',data.findIndex(d=>d._valor===min)],['current',data.length-1]]){
+         mobile.querySelector('circle.dot.'+cls)?.setAttribute('cx',x(data[idx]._ts).toFixed(2));
+       }
+       mobile.dataset.selicStepV932832='1';
+     }
+     return result;
+   }
+   const svg=el?.querySelector('svg.econ-selic-legacy-svg-v380');
    if(!svg)return result;
    const data=econSelicVisibleRowsV381(rows,range);
    const dots=[...svg.querySelectorAll('circle.dot')],hits=[...svg.querySelectorAll('circle.selic-hit-dot-v596')];
@@ -9475,13 +9499,17 @@ function install(){
      label.textContent=econLabelMonthV378(new Date(t));svg.appendChild(label);
    }
    svg.dataset.selicStepV932832='1';
+   const legend=el.querySelector('.econ-selic-legend-v380 strong');
+   if(range==='all'&&legend)legend.title='Primeira decisão da meta Selic: 04/03/1999, vigente a partir de 05/03/1999. Datas das decisões/registros. Fonte: BCB.';
    return result;
  };
  function refresh(){
-   if(active()&&window.__ECON_DASH_STATE_V378__?.selicNorm?.length&&typeof econRenderTargetV378==='function')econRenderTargetV378('selic');
+   const visible=root.dataset.v875View==='mercado'&&root.dataset.v875Market==='selic';
+   if(visible&&window.__ECON_DASH_STATE_V378__?.selicNorm?.length&&typeof econRenderTargetV378==='function')econRenderTargetV378('selic');
  }
  // The official cache and live requests already belong to the Copom module.
  if(typeof copomRefreshOfficialV932821==='function')Promise.resolve(copomRefreshOfficialV932821()).then(refresh,()=>{});
+ new MutationObserver(()=>requestAnimationFrame(refresh)).observe(root,{attributes:true,attributeFilter:['data-v875-view','data-v875-market']});
  requestAnimationFrame(refresh);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
