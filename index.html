@@ -6987,6 +6987,95 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 
  };
  var current='inicio',sub='indicadores',checking=false;
+ // V932.8.75 — only mobile: native history entries for route changes.
+ var mobileHistoryMq=window.matchMedia('(max-width:820px)'),mobileEntry=null,mobileSerial=0,mobilePositions=new Map(),mobileRestore=0,mobileRestoring=false,mobileOverlay=null,mobileBackPending=false;
+ var mobileSession=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),mobileScrollMode=null;
+ function mobileManualScroll(){if(mobileScrollMode!==null)return;try{mobileScrollMode=history.scrollRestoration;history.scrollRestoration='manual';}catch(e){}}
+ function mobileResetScrollMode(){if(mobileScrollMode===null)return;try{history.scrollRestoration=mobileScrollMode;}catch(e){}mobileScrollMode=null;}
+ function mobileKey(){return mobileSession+'-'+(++mobileSerial);}
+ function mobileRoute(){return window.__routesV932825.url(current,sub);}
+ function mobileState(){return history.state&&typeof history.state==='object'?history.state:{};}
+ function mobileWrite(mode,key,hash,overlay){
+  var state=Object.assign({},mobileState(),{v932875:{key:key,route:hash,overlay:overlay||null}});
+  try{history[mode](state,'',hash);return true;}catch(e){return false;}
+ }
+ function mobileRemember(){
+  if(mobileEntry&&!mobileRestoring)mobilePositions.set(mobileEntry,Math.max(0,window.scrollY||0));
+ }
+ function mobileStopRestore(){
+  if(mobileRestore)cancelAnimationFrame(mobileRestore);mobileRestore=0;mobileRestoring=false;
+ }
+ function mobileRestorePosition(key){
+  mobileStopRestore();mobileRestoring=true;
+  var y=mobilePositions.get(key)||0;
+  window.scrollTo({top:y,left:0,behavior:'instant'});
+  mobileRestore=requestAnimationFrame(function(){
+   if(!mobileHistoryMq.matches||mobileEntry!==key){mobileStopRestore();return;}
+   window.scrollTo({top:y,left:0,behavior:'instant'});
+   mobileRestore=requestAnimationFrame(function(){
+    mobileRestore=0;mobileRestoring=false;
+    if(mobileHistoryMq.matches&&mobileEntry===key)mobileRemember();
+   });
+  });
+ }
+ function mobileDismissOverlay(){
+  var active=mobileOverlay;mobileOverlay=null;
+  if(active){try{active.close();}catch(e){}}
+ }
+ function mobileInitialize(hash){
+  mobileManualScroll();
+  var mark=mobileState().v932875;
+  mobileEntry=mark&&mark.route===hash&&typeof mark.key==='string'?mark.key:mobileKey();
+  mobileWrite('replaceState',mobileEntry,hash,null);
+  if(!mobilePositions.has(mobileEntry))mobilePositions.set(mobileEntry,0);
+ }
+ function mobileNavigateHistory(next,mode,changed){
+  var old=mobileState().v932875;
+  if(mode==='initial'){mobileInitialize(next);return;}
+  if(!changed&&next===location.hash){if(!mobileEntry)mobileInitialize(next);return;}
+  if(!mobileEntry){mobileInitialize(old?.route||location.hash||'#inicio');}
+  var key=mobileKey();
+  // If a modal is open, reuse its temporary entry instead of adding a redundant step.
+  var method=old?.overlay?'replaceState':'pushState';
+  mobileDismissOverlay();mobileBackPending=false;
+  if(mobileWrite(method,key,next,null)){mobileEntry=key;mobilePositions.set(key,0);}
+  else mobileInitialize(next);
+ }
+ function mobileTravel(){
+  if(!mobileHistoryMq.matches)return;
+  mobileStopRestore();mobileBackPending=false;
+  var route=window.__routesV932825.resolve(location.hash);
+  if(!route)return;
+  var hash=window.__routesV932825.url(route[0],route[1]||'indicadores'),mark=mobileState().v932875;
+  mobileDismissOverlay();
+  var key=mark&&mark.route===hash&&typeof mark.key==='string'?mark.key:mobileKey();
+  if(!mark||mark.route!==hash||mark.overlay||location.hash!==hash)mobileWrite('replaceState',key,hash,null);
+  mobileEntry=key;
+  if(hash!==mobileRoute())navigate(route[0],route[1]||null,false);
+  mobileRestorePosition(key);
+ }
+ window.__mobileHistoryV932875={
+  open:function(id,close){
+   if(!mobileHistoryMq.matches||mobileOverlay||mobileBackPending||typeof close!=='function')return false;
+   if(!mobileEntry)mobileInitialize(mobileRoute());
+   mobileRemember();
+   if(!mobileWrite('pushState',mobileEntry,mobileRoute(),id))return false;
+   mobileOverlay={id:id,close:close};return true;
+  },
+  close:function(id){
+   if(!mobileOverlay||mobileOverlay.id!==id)return;
+   mobileOverlay=null;
+   if(mobileHistoryMq.matches&&mobileState().v932875?.overlay===id&&!mobileBackPending){
+    mobileBackPending=true;history.back();
+   }
+  }
+ };
+ window.addEventListener('scroll',function(){if(mobileHistoryMq.matches)mobileRemember();},{passive:true});
+ window.addEventListener('popstate',mobileTravel);
+ mobileHistoryMq.addEventListener('change',function(){
+  if(!mobileHistoryMq.matches){mobileDismissOverlay();mobileStopRestore();mobileResetScrollMode();mobileEntry=null;mobileBackPending=false;return;}
+  mobileInitialize(mobileRoute());mobileRemember();
+ });
  var navId={'sec-kpi':'inicio','sec-fundos':'catalogo','comparWorkspaceV723':'comparador','rankingsSection':'rankings',
  'sec-mercado':'mercado','sec-dolar':'mercado','sec-focus':'mercado','sec-graficos':'mercado','siteSources':'fontes'};
  var subId={'sec-mercado':'indicadores','sec-dolar':'dolar','sec-focus':'focus','sec-graficos':'juros'};
@@ -7228,6 +7317,8 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 
  function navigate(page,market,updateUrl){
   var previousPage=current,previousSub=sub;
+  var mobile=mobileHistoryMq.matches;
+  if(mobile&&updateUrl&&updateUrl!=='initial'){mobileRemember();mobileStopRestore();}
   if(!['inicio','catalogo','comparador','rankings','mercado','fontes'].includes(page))page='inicio';
   if(market&&['indicadores','comparar','selic','poupanca','curva','dolar','focus','juros'].includes(market))sub=market;
   current=page;var changed=previousPage!==current||previousSub!==sub;
@@ -7245,11 +7336,14 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
   }
   if(current==='fontes'){mark('siteSources',true,'block');var sources=by('siteSources');if(sources)sources.hidden=false;var disclosure=by('footerDisclaimer');if(disclosure&&disclosure.tagName!=='DETAILS')disclosure.open=true;}
   keepIsolation();v879Market();navUpdate();updateMarketCaption();
-  if(updateUrl){try{history.replaceState(null,'',window.__routesV932825.url(current,sub))}catch(e){}}
+  if(updateUrl){
+   if(mobile)mobileNavigateHistory(mobileRoute(),updateUrl,changed);
+   else{try{history.replaceState(null,'',window.__routesV932825.url(current,sub))}catch(e){}}
+  }
   if(current==='mercado'){
    // New market view opens at the same origin; reselecting the current tab does not jump.
    if(changed)window.scrollTo({top:0,left:0,behavior:'instant'});
-  }else{var top=by('topo');if(top)top.scrollIntoView({block:'start',behavior:'instant'});else window.scrollTo(0,0);}
+  }else if(!mobile||changed||updateUrl==='initial'){var top=by('topo');if(top)top.scrollIntoView({block:'start',behavior:'instant'});else window.scrollTo(0,0);}
   reflow();
  }
 
@@ -7378,10 +7472,12 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
   window.__openSourcesV932826=function(){navigate('fontes',null,true);};
    window.addEventListener('resize',function(){v884NormalizeCatalog();v885NormalizeComparator();normalizeMarketShellV932855();},{passive:true});
   var initial=window.__routesV932825.resolve(location.hash)||['inicio'];
-  navigate(initial[0],initial[1]||null,true);
+  navigate(initial[0],initial[1]||null,mobileHistoryMq.matches?'initial':true);
   window.addEventListener('hashchange',function(){
    var next=window.__routesV932825.resolve(location.hash);
-   if(next)navigate(next[0],next[1]||null,true);
+   if(!next)return;
+   if(mobileHistoryMq.matches){if(window.__routesV932825.url(next[0],next[1]||'indicadores')!==mobileRoute())mobileTravel();return;}
+   navigate(next[0],next[1]||null,true);
   });
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
@@ -10950,7 +11046,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(loaded||!mq.matches)return;
   loaded=true;
   const script=document.createElement('script');
-  script.src='mobile-catalog-v932862.js?v=932871';
+  script.src='mobile-catalog-v932862.js?v=932875';
   script.onerror=function(){loaded=false;script.remove();};
   document.head.appendChild(script);
  }

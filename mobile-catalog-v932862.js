@@ -113,8 +113,9 @@ function mc868Label(select){
 function mc868Button(label,cls=''){
  const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;return b;
 }
-function mc868Close(restore=true){
+function mc868Close(restore=true,fromHistory=false){
  const dialog=mc868Dialog,invoker=mc868Invoker;mc868Dialog=mc868Invoker=null;
+ if(dialog&&!fromHistory)window.__mobileHistoryV932875?.close('catalog-dialog');
  if(dialog?.open)dialog.close();
  dialog?.remove();
  if(restore&&invoker?.isConnected)invoker.focus({preventScroll:true});
@@ -173,7 +174,7 @@ function mc868Open(select,invoker,title){
  dialog.addEventListener('cancel',e=>{e.preventDefault();mc868Close();});
  dialog.addEventListener('click',e=>{if(e.target===dialog)mc868Close();});
  render();
- try{dialog.showModal();close.focus({preventScroll:true});}catch(e){mc868Close();}
+ try{dialog.showModal();close.focus({preventScroll:true});window.__mobileHistoryV932875?.open('catalog-dialog',()=>mc868Close(true,true));}catch(e){mc868Close();}
 }
 function mc868SyncMenus(){
  if(!active()||!shell)return;
