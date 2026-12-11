@@ -4434,7 +4434,7 @@ function setCdiSort(dir){
     if(typeof allRows === 'undefined' || !Array.isArray(allRows)) return [];
     const f=rankExtraStateV932815();
     return allRows.filter(function(r){ return typeof temDados === 'function' ? temDados(r) : true; })
-      .filter(universeOkV685).filter(categoryOkV685).filter(riskOk)
+      .filter(r=>universeOkV685(r)).filter(r=>categoryOkV685(r)).filter(riskOk)
       .filter(r=>!rankAudienceV932815||catalogAudienceMatchesV553(r,rankAudienceV932815))
       .filter(r=>rankExtraMatchesV932815(r,f));
   }

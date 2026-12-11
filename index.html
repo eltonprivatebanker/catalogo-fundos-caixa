@@ -340,7 +340,7 @@ html.desktop-ranking-stable-v566 body #rankingsSection .ranking-toolbar-v136{wid
   else cleanupLegacyUi();
 })();
 </script>
-<script defer="" src="app-v932-8-31-executive.js?v=932887"></script>
+<script defer="" src="app-v932-8-31-executive.js?v=932888"></script>
 
 <style id="desktop-detail-cleanup-v505-critical-inline">
 @media (min-width:769px){
@@ -11799,7 +11799,7 @@ function build(){
  host.append(filters);
  const hd=el('details','mr-box mr-highlights');hd.append(el('summary','','Destaques do período'));high=el('div');hd.append(high);host.append(hd);
  results=el('section','mr-box mr-board');results.setAttribute('aria-label','Resultado do ranking');host.append(results);
- legacy.before(host);syncControls();
+ section.append(host);syncControls();
 }
 function render(snapshot){
  const s=snapshot;const list=expanded?s.rows:s.rows.slice(0,5);
@@ -11826,17 +11826,28 @@ function run(){
  frame=0;const active=mq.matches&&root.dataset.v875View==='rankings';
  if(!active){section.removeAttribute('data-mr887');return;}
  if(typeof window.__rankingMobileSnapshotV932887!=='function')return;
- if(!host)build();section.setAttribute('data-mr887','');
- const s=window.__rankingMobileSnapshotV932887(state);if(!s)return;
+ try{
+ if(!host)build();
+ const s=window.__rankingMobileSnapshotV932887(state);if(!s){section.removeAttribute('data-mr887');return;}
  const options=s.strategies.map(x=>[x,x]);
  if(JSON.stringify(fields.strategies.options)!==JSON.stringify(options)){fields.strategies.options=options;paint('strategies');}
  const key=JSON.stringify([state,expanded,s.loaded,s.invalid,s.total,s.excluded,s.rows.map(x=>[x.row.Fundo,x.row.Categoria,x.value]),s.best?.row.Fundo,s.best?.value,s.worst?.row.Fundo,s.worst?.value]);
- if(key!==lastKey){lastKey=key;render(s);}
+ if(key!==lastKey){render(s);lastKey=key;}
+ if(host.parentNode!==section||!results.childElementCount)throw Error('Ranking mobile não montado');
+ section.setAttribute('data-mr887','');
+ }catch(err){section.removeAttribute('data-mr887');lastKey='';console.error('[Ranking mobile V932.8.88] Fallback para ranking anterior',err);}
 }
 function schedule(){if(!frame)frame=requestAnimationFrame(run);}
 function init(){section=document.getElementById('rankingsSection');legacy=document.getElementById('rankingGrid');if(!section||!legacy)return;new MutationObserver(schedule).observe(legacy,{childList:true,subtree:true,characterData:true});new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['data-v875-view']});mq.addEventListener('change',schedule);window.addEventListener('pageshow',schedule);window.addEventListener('load',schedule,{once:true});schedule();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
+<!-- V932.8.88 — montagem segura do Ranking Mobile; fallback para a interface anterior. -->
+<style id="mobile-ranking-v932888">
+@media(max-width:820px){
+html.v875-real[data-v875-view="rankings"] body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-mr887]>.ranking-head,html.v875-real[data-v875-view="rankings"] body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-mr887]>.ranking-layout-v136{display:none!important}
+html.v875-real[data-v875-view="rankings"] body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-mr887]>#mr887{display:flex!important;visibility:visible!important;opacity:1!important;height:auto!important;max-height:none!important;overflow:visible!important;position:relative!important;transform:none!important}
+}
+</style>
 </body>
 </html>
