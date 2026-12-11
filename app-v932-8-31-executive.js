@@ -10381,6 +10381,8 @@ document.addEventListener('DOMContentLoaded', function(){
     </article>`;
   }
 
+  // V932.8.65: no catálogo mobile, não destruir DOM idêntico em resize/scroll.
+  let mobileCardSnapshotV932865=null;
   window.renderMobileFundCards=function(){
     const box=qs('#mobileFundCards');
     if(!box) return;
@@ -10388,8 +10390,16 @@ document.addEventListener('DOMContentLoaded', function(){
     const start=(currentPage-1)*perPage;
     const end=perPage===9999?filtered.length:Math.min(start+perPage,filtered.length);
     const rows=filtered.slice(start,end);
-    if(!rows.length){box.innerHTML='<div class="rank-empty">Nenhum fundo encontrado.</div>';return;}
-    box.innerHTML=rows.map((r,i)=>buildMobileFundCard(r,start+i)).join('');
+    const mobileCatalog=window.matchMedia('(max-width:820px)').matches&&document.documentElement.dataset.v875View==='catalogo';
+    if(!rows.length){
+      mobileCardSnapshotV932865=null;
+      if(!mobileCatalog||!box.querySelector(':scope > .rank-empty'))box.innerHTML='<div class="rank-empty">Nenhum fundo encontrado.</div>';
+      return;
+    }
+    const markup=rows.map((r,i)=>buildMobileFundCard(r,start+i)).join('');
+    if(mobileCatalog&&mobileCardSnapshotV932865?.box===box&&mobileCardSnapshotV932865.markup===markup&&mobileCardSnapshotV932865.first===box.firstElementChild&&box.children.length===rows.length)return;
+    box.innerHTML=markup;
+    mobileCardSnapshotV932865=mobileCatalog?{box,markup,first:box.firstElementChild}:null;
     qsa('.fund-card-detail-btn',box).forEach(btn=>{
       btn.addEventListener('click',(ev)=>{
         ev.preventDefault();
@@ -14804,7 +14814,8 @@ async function sharePainelMercado(){
   },true);
   window.addEventListener('resize',()=>setTimeout(()=>applyMode(getMode()),160),{passive:true});
   window.addEventListener('orientationchange',()=>setTimeout(()=>applyMode(getMode()),260),{passive:true});
-  setInterval(()=>{ if(isMobile()) { ensureToggle(); applyMode(getMode()); } },1800);
+  // O adaptador atual não precisa reconstruir o catálogo a cada 1,8 s.
+  setInterval(()=>{ if(isMobile()) { ensureToggle(); if(document.documentElement.dataset.v875View!=='catalogo')applyMode(getMode()); } },1800);
 })();
 
 /* Build UI: ELTAUM_BUSCA_SCROLL_RESULTADOS_20260605_v46 */
@@ -15333,7 +15344,8 @@ async function sharePainelMercado(){
       openPanelForCard(card);
     },true);
     window.addEventListener('resize',()=>{
-      if(!isDesktopCards()) closePanel();
+      const mobileCatalog=window.matchMedia('(max-width:820px)').matches&&document.documentElement.dataset.v875View==='catalogo';
+      if(!isDesktopCards()&&(!mobileCatalog||document.body.classList.contains('fund-detail-panel-open-v58'))) closePanel();
     },{passive:true});
     const box=document.getElementById('mobileFundCards');
     if(box){
