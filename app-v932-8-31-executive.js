@@ -9102,7 +9102,7 @@ function econRenderSelicLegacyV380(containerId, rows, range){
   const css = getComputedStyle(el);
   const available = el.clientWidth - (parseFloat(css.paddingLeft)||0) - (parseFloat(css.paddingRight)||0);
   const width = desktop && available > 100 ? Math.round(available) : 1280;
-  const height = desktop ? Math.round(Math.max(200,Math.min(260,window.innerHeight*.28))) : 350;
+  const height = desktop ? Math.round(Math.max(260,Math.min(540,window.innerHeight*.48))) : 350;
   const left = 58;
   const right = 22;
   const topPad = 16;
