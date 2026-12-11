@@ -1,3 +1,13 @@
+function cdiAnnualNoteV932837(card){
+  if(!card||card.valor==null||card.valor===''||!Number.isFinite(Number(card.valor)))return 'Taxa indisponível';
+  const ref=String(card.data_ref||'');
+  if(card.valor_estimado===false&&card.serie_sgs===4389&&/^\d{4}-\d{2}-\d{2}$/.test(ref)){
+    const [y,m,d]=ref.split('-');
+    return 'Referência: '+d+'/'+m+'/'+y+(card.fallback_valor?' · último dado':'');
+  }
+  return card.valor_estimado===false?'Taxa anualizada · referência não informada':'Taxa anualizada · estimada';
+}
+
 
 /* V740 terminal flag: impede patches antigos de reassumirem Juros/CDI no desktop. */
 window.__ELTAUM_DESKTOP_RATES_TERMINAL_V740__ = true;
@@ -2566,6 +2576,8 @@ async function carregarMercado(){
     // ── CDI — v229: taxa, mês e acumulados independentes entre si ──
     const cdiCard = c.cdi || {};
     const cdi = numeroFinitoV229(cdiCard.valor);
+    const cdiAnnualNote = $('cdiYearHistoryTotal');
+    if(cdiAnnualNote)cdiAnnualNote.textContent=cdiAnnualNoteV932837(cdiCard);
     const cdiMensalInformado = numeroFinitoV229(cdiCard.mensal);
     const cdiMensal = cdiMensalInformado ?? (cdi !== null ? ((Math.pow(1 + cdi / 100, 1 / 12) - 1) * 100) : null);
 
@@ -34033,7 +34045,7 @@ console.info('[Catálogo CAIXA] Selic oficial v720 ativo');
     }
 
     const cdiNote = document.getElementById('cdiYearHistoryTotal');
-    if(cdiNote) cdiNote.textContent = '≈ Selic − 0,10 p.p.';
+    if(cdiNote) cdiNote.textContent = cdiAnnualNoteV932837(window.__mercadoAtualV230?.cards?.cdi||_dadosMercado?.cards?.cdi);
 
     const copomTitle = document.getElementById('copomCompactTitleV167');
     if(copomTitle) copomTitle.textContent = 'Calendário Copom '+_dataKeyHojeLocal().slice(0,4);
@@ -34888,9 +34900,9 @@ console.info('[Catálogo CAIXA] Selic oficial v720 ativo');
     });
 
     const data=_dadosMercado?.cards||{},refYear=_dataKeyHojeLocal().slice(0,4);
-    const captions={ratesCdiDiffV932822:numeroFinitoV229(data.cdi?.valor)===null?'Taxa indisponível':'Taxa anualizada'+(data.cdi?.valor_estimado?' · estimada':''),ratesYearLabelV932822:'CDI EM '+refYear,ratesYearNoteV932822:'Acumulado em '+refYear,ratesCdiChartTitleV932822:'· '+refYear};
+    const captions={ratesCdiDiffV932822:cdiAnnualNoteV932837(data.cdi),ratesYearLabelV932822:'CDI EM '+refYear,ratesYearNoteV932822:'Acumulado em '+refYear,ratesCdiChartTitleV932822:'· '+refYear};
     Object.entries(captions).forEach(([id,txt])=>{const el=document.getElementById(id);if(el&&el.textContent!==txt)el.textContent=txt;});
-    const cdiNote=document.getElementById('ratesCdiDiffV932822');if(cdiNote)cdiNote.title=differenceV932822(numeroFinitoV229(data.selic_meta?.valor),numeroFinitoV229(data.cdi?.valor))+(data.cdi?.valor_estimado?' · estimado':'');
+    const cdiNote=document.getElementById('ratesCdiDiffV932822');if(cdiNote)cdiNote.title=differenceV932822(numeroFinitoV229(data.selic_meta?.valor),numeroFinitoV229(data.cdi?.valor))+' · '+(data.cdi?.fonte_valor||'Fonte não informada');
     const title=document.getElementById('copomTitleV932821');
     if(title){const label='Copom · '+_dataKeyHojeLocal().slice(0,4);if(title.textContent!==label)title.textContent=label;}
     const last=copomUltimaV932821(),lastEl=document.getElementById('ratesV745LastDecisionV932821');
