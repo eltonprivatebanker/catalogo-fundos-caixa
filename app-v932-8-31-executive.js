@@ -2680,6 +2680,7 @@ async function carregarMercado(){
     }
 
     atualizarTabelaIndicadores();
+    document.dispatchEvent(new CustomEvent('elton:monthly-market-ready'));
     carregarFocus(d.focus, d.atualizado_em);
     await inicializarGraficos(d);
 
@@ -25862,13 +25863,20 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
     );
   }
 
+  // V932.8.40: preserve unchanged KPI nodes, including the gold extension's labels.
+  const monthlyKpiStateV932840 = new WeakMap();
   function setSummaryV445(id, value, label){
     const el = document.getElementById(id);
-    if(!el) return;
+    if(!el) return false;
+    const stable = window.matchMedia('(min-width:1180px)').matches;
+    const signature = JSON.stringify([range,label,pctV445(value),clsV445(value)]);
+    if(stable && monthlyKpiStateV932840.get(el) === signature) return false;
+    monthlyKpiStateV932840.set(el,signature);
     const labelEl = el.closest('article')?.querySelector('span');
-    if(labelEl && label) labelEl.textContent = label;
-    el.textContent = pctV445(value);
-    el.className = clsV445(value);
+    if(labelEl && label && labelEl.textContent !== label) labelEl.textContent = label;
+    if(el.textContent !== pctV445(value)) el.textContent = pctV445(value);
+    if(el.className !== clsV445(value)) el.className = clsV445(value);
+    return true;
   }
 
   function usCurrencyCodeV799(){
@@ -25892,7 +25900,7 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
   function setUsSummaryV799(id, value, key){
     const baseLabel = usIndicatorNameV799(key);
     const code = usCurrencyCodeV799();
-    setSummaryV445(id,value,`${baseLabel} ${code}`);
+    if(!setSummaryV445(id,value,`${baseLabel} ${code}`)) return;
 
     const valueEl = document.getElementById(id);
     const article = valueEl?.closest('article');
@@ -26254,6 +26262,15 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
 
     if(activeView === 'all'){
       if(desktop){
+        // Keep the existing header (and gold column) on currency changes.
+        const existingToggle = thead.querySelector('.monthly-table-group-row-v800 [data-monthly-us-header-toggle-v593]');
+        if(window.matchMedia('(min-width:1180px)').matches && existingToggle && thead.querySelector('.monthly-table-subhead-row-v800')){
+          const unit = existingToggle.querySelector('small');
+          if(unit && unit.textContent !== usLabel) unit.textContent = usLabel;
+          const title = `Índices dos EUA em ${usLabel}. Clique para alternar USD/BRL.`;
+          if(existingToggle.title !== title) existingToggle.title = title;
+          return;
+        }
         thead.innerHTML = `
           <tr class="monthly-table-group-row-v800">
             <th scope="col" rowspan="2" class="monthly-table-rowspan-v800">Mês</th>
@@ -26332,6 +26349,7 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
     });
   }
 
+  let monthlyRenderSignatureV932840 = null;
   function renderMonthlyIndicatorsV445(){
     const root = document.getElementById('monthlyIndicatorsV445');
     const tbody = document.getElementById('monthlyIndicatorsRowsV445');
@@ -26397,6 +26415,18 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
       view = 'all';
     }
 
+    // Idempotent desktop render: legacy retries may call this function many times.
+    const stableDesktopV932840 = window.matchMedia('(min-width:1180px)').matches;
+    const signatureV932840 = stableDesktopV932840 ? JSON.stringify([
+      range,activeView,usCurrency,monthlyComparisonViewV797,[...selectedChartIndicatorsV580],
+      document.documentElement.dataset.v875View,document.documentElement.dataset.v875Market,!!window.Chart,
+      keys,Object.values(maps).map(map=>keys.map(key=>map.get(key) ?? null)),
+      [cdiCard.acum_12m,cdiCard.acum_ano_com_parcial,cdiCard.acum_ano,cdiCard.ano,
+       ipcaCard.acum_12m,ipcaCard.acum_ano,ipcaCard.ano,ibovIdx.acum_12m,ibovCard.acum_12m,ibovIdx.acum_ano,ibovCard.acum_ano,
+       dolarIdx.acum_12m,dolarCard.acum_12m,dolarIdx.acum_ano,dolarCard.acum_ano],
+      ['sp500','nasdaq','dow'].map(k=>directIndexCandidatesV576(dados,k,range==='12m'?'12m':'year',usCurrency))
+    ]) : null;
+    if(stableDesktopV932840 && signatureV932840 === monthlyRenderSignatureV932840 && tbody.rows.length) return;
     root.dataset.monthlyViewV630 = activeView;
     root.dataset.monthlyUsCurrencyV632 = usCurrency;
     root.dataset.monthlyAccumulationV799 = 'compound';
@@ -26465,7 +26495,24 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
     // A ordem cronológica original de `keys` permanece intacta para o gráfico.
     const tableKeysV789 = [...keys].reverse();
 
-    tbody.innerHTML = tableKeysV789.map(key => {
+    const sameRowsV932840 = stableDesktopV932840 && activeView==='all' &&
+      tbody.rows.length===tableKeysV789.length &&
+      tableKeysV789.every((key,i)=>tbody.rows[i].cells.length>=8 &&
+        tbody.rows[i].cells[0].textContent.trim()===tableLabelFromKeyV800(key));
+    if(sameRowsV932840){
+      // Update only changed cells. USD/BRL affects columns 5–7, not Brazil or gold.
+      tableKeysV789.forEach((key,i)=>{
+        const row=tbody.rows[i];
+        [cdiMap,ipcaMap,ibovMap,dolarMap,sp500Map,nasdaqMap,dowMap].forEach((map,j)=>{
+          const cell=row.cells[j+1],value=map.get(key),txt=pctV445(value),cls=clsV445(value);
+          if(cell.textContent!==txt) cell.textContent=txt;
+          if(!cell.classList.contains(cls)){
+            cell.classList.remove('pos','neg','muted');
+            cell.classList.add(cls);
+          }
+        });
+      });
+    }else tbody.innerHTML = tableKeysV789.map(key => {
       const label = tableLabelFromKeyV800(key);
       if(activeView !== 'all'){
         const value = maps[activeView]?.get(key);
@@ -26509,8 +26556,9 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
     if(desktopV576){
       renderMonthlyComparisonChartV580(root, maps, keys);
     }
+    monthlyRenderSignatureV932840 = signatureV932840;
     const shell = root.querySelector('.monthly-indicators-table-shell-v445');
-    if(shell){
+    if(shell && !sameRowsV932840){
       requestAnimationFrame(() => {
         // V789 — com a ordem recente → antiga, o topo sempre é o mês atual/mais recente.
         shell.scrollTop = 0;
@@ -26598,7 +26646,11 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
 
   window.addEventListener('load', initMonthlyIndicatorsV445, {once:true});
   document.addEventListener('elton:market-data-refresh', initMonthlyIndicatorsV445);
-  [400, 1200, 2500, 5000, 9000].forEach(ms => setTimeout(initMonthlyIndicatorsV445, ms));
+  document.addEventListener('elton:monthly-market-ready', initMonthlyIndicatorsV445);
+  document.addEventListener('elton:market-cdi-ready', initMonthlyIndicatorsV445);
+  // Retain legacy mobile retries; desktop is event-driven and deduplicated.
+  if(!window.matchMedia('(min-width:1180px)').matches)
+    [400, 1200, 2500, 5000, 9000].forEach(ms => setTimeout(initMonthlyIndicatorsV445, ms));
 
   window.__ELTAUM_MOBILE_MONTHLY_INDICATORS_V445__ = {
     build: BUILD,

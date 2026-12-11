@@ -340,7 +340,7 @@ html.desktop-ranking-stable-v566 body #rankingsSection .ranking-toolbar-v136{wid
   else cleanupLegacyUi();
 })();
 </script>
-<script defer="" src="app-v932-8-31-executive.js?v=932837"></script>
+<script defer="" src="app-v932-8-31-executive.js?v=932840"></script>
 
 <style id="desktop-detail-cleanup-v505-critical-inline">
 @media (min-width:769px){
@@ -4649,7 +4649,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <small id="desktopNavUpdateSubV730">Aguardando sincronização</small>
 <div class="v932829-status-row"><small class="v9328a-base-notice">Em conferência</small><a class="base-sources-link-v929" data-v932826-route="fontes" href="#fontes" aria-label="Fontes e metodologia" title="Fontes e metodologia"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></a></div>
 </div>
-<small id="platformVersionV917">v932.8.39</small>
+<small id="platformVersionV917">v932.8.40</small>
 </div>
 </nav>
 <!-- ════════════════ BLOCO 1: QUEBRA-GELO — visão geral ════════════════ -->
@@ -6072,9 +6072,12 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
   function updateSummaryValue(id,label,value,detail){
     var strong=el(id);if(!strong)return;
     if(strong.textContent!==pct(value))strong.textContent=pct(value);
-    strong.classList.remove('gold-summary-pos-v871','gold-summary-neg-v871','gold-summary-na-v871');
-    strong.classList.add(!valid(value)?'gold-summary-na-v871':Number(value)<0?'gold-summary-neg-v871':'gold-summary-pos-v871');
-    strong.title=detail;
+    var cls=!valid(value)?'gold-summary-na-v871':Number(value)<0?'gold-summary-neg-v871':'gold-summary-pos-v871';
+    if(!strong.classList.contains(cls)){
+      strong.classList.remove('gold-summary-pos-v871','gold-summary-neg-v871','gold-summary-na-v871');
+      strong.classList.add(cls);
+    }
+    if(strong.title!==detail)strong.title=detail;
     var span=strong.parentElement && strong.parentElement.querySelector('span');
     if(span && label && span.textContent!==label)span.textContent=label;
   }
@@ -6149,9 +6152,13 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
       var td=tr.querySelector('td.gold-cell-v865');
       if(!td){td=document.createElement('td');td.className='gold-cell-v865';tr.appendChild(td);}
       var t=pct(val);if(td.textContent!==t)td.textContent=t;
-      td.classList.remove('gold-pos-v865','gold-neg-v865','gold-neu-v865');
-      td.classList.add(!valid(val)?'gold-neu-v865':Number(val)>0?'gold-pos-v865':Number(val)<0?'gold-neg-v865':'gold-neu-v865');
-      td.title='Ouro futuro COMEX convertido em R$/grama · '+(key||'mês sem referência');
+      var cls=!valid(val)?'gold-neu-v865':Number(val)>0?'gold-pos-v865':Number(val)<0?'gold-neg-v865':'gold-neu-v865';
+      if(!td.classList.contains(cls)){
+        td.classList.remove('gold-pos-v865','gold-neg-v865','gold-neu-v865');
+        td.classList.add(cls);
+      }
+      var title='Ouro futuro COMEX convertido em R$/grama · '+(key||'mês sem referência');
+      if(td.title!==title)td.title=title;
     });
   }
   function activeComparisons(){
@@ -6422,7 +6429,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
   }
   function queueUpdate(){
     if(refreshScheduled)return;refreshScheduled=true;
-    window.setTimeout(function(){refreshScheduled=false;updateTable();renderSummary();displayMode();},90);
+    window.setTimeout(function(){refreshScheduled=false;if(!jsonData)return;updateTable();renderSummary();displayMode();},90);
   }
   async function fetchMarket(){
     var urls=location.protocol==='file:'?[BRANCH_JSON]:['./mercado_atual.json',BRANCH_JSON];
@@ -6463,9 +6470,11 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
       window.setTimeout(function(){renderComparison();},150);
     });
     var currency=document.querySelector('.monthly-us-currency-toggle-v578');if(currency)currency.addEventListener('click',function(){window.setTimeout(function(){renderComparison();renderSummary();},110);});
-    var tbody=el('monthlyIndicatorsRowsV445');if(tbody){var tableObs=new MutationObserver(queueUpdate);tableObs.observe(tbody,{childList:true,subtree:true});}
     var table=document.querySelector('#monthlyIndicatorsV445 .monthly-indicators-table-v445');
-    if(table){var headObs=new MutationObserver(queueUpdate);headObs.observe(table,{childList:true,subtree:true});}
+    // One observer covers header and body. Ignore changes made to the gold cells themselves.
+    if(table){var tableObs=new MutationObserver(function(records){
+      if(records.some(function(r){return !(r.target.nodeType===1 && r.target.closest('.gold-th-v865,.gold-cell-v865,.gold-colgroup-v866')) && Array.from(r.addedNodes).concat(Array.from(r.removedNodes)).some(function(n){return !(n.nodeType===1 && n.matches('.gold-th-v865,.gold-cell-v865,.gold-colgroup-v866'));});}))queueUpdate();
+    });tableObs.observe(table,{childList:true,subtree:true});}
     ensureGoldHeader();
     var section=el('monthlyComparisonChartV580');if(section){var stateObs=new MutationObserver(queueUpdate);stateObs.observe(section,{attributes:true,attributeFilter:['class']});}
     // Grid responsivo controlado pela largura real do painel, não só viewport.
