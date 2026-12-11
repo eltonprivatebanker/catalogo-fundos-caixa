@@ -11173,7 +11173,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 
-<!-- V932.8.80 — acabamento do resultado do comparador exclusivamente mobile. -->
+<!-- V932.8.81 — resultado mobile: identificação visual da versão e validação da tabela. -->
 <style id="mobile-comparador-v932880">
 
 @media (max-width:820px), (pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px){
@@ -11181,7 +11181,7 @@ html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay
 html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc880] .compar-title{font:650 16px/1.25 Inter,system-ui,sans-serif!important;min-height:44px!important}
 html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc880] .compar-header-actions-v724{gap:4px!important;flex-wrap:wrap!important;min-height:44px!important}
 html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc880] .compar-header-actions-v724 button:not(#comparClose){padding:3px 7px!important;font-size:12px!important}
-html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc880] #mc880Count{font:500 11px/1.3 Inter,system-ui,sans-serif!important;color:#aebbd0!important;white-space:nowrap!important;margin-left:auto!important}
+html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc880] #mc880Count{display:inline-flex!important;align-items:center!important;font:500 10px/1.3 Inter,system-ui,sans-serif!important;color:#aebbd0!important;white-space:nowrap!important;margin-left:auto!important}
 html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc880][data-mc880-count="2"] #mc866ScrollHint,html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc880][data-mc880-count="1"] #mc866ScrollHint{display:none!important}
 html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc880] #mc866ScrollHint{font-size:11px!important;padding:3px 9px!important}
 html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc880] .compar-scroll{overscroll-behavior:contain!important;touch-action:pan-x pan-y!important}
@@ -11202,6 +11202,8 @@ html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay
 html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc880] #comparInsightsV728 [data-mc880-hide]{display:none!important}
 html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc880] #comparInsightsV728 [data-mc880-note]{font:400 11px/1.4 Inter,system-ui,sans-serif!important;color:#aebbd0!important;margin:0 0 5px!important}
 html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc880] #comparInsightsV728:not([data-mc866-expanded]) [data-mc880-note]{display:none!important}
+html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc880] #mc880Count{flex:0 0 auto!important}
+html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc880] .compar-header-actions-v724 .compar-selected-count-v724{display:none!important}
 }
 @media (max-width:820px) and (orientation:landscape), (pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px){
 html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc880] .compar-header{padding-right:56px!important}
@@ -11242,7 +11244,7 @@ function organize(body,n){
  if(state?.body===body)return;
  const rows=Array.from(body.rows);
  if(rows.length!==11||rows.some(r=>r.cells.length!==n+1)||rows.some(r=>!r.querySelector('.ct-indicator-label-v757')))return;
- const original=rows.map(r=>clean(r.querySelector('.ct-indicator-label-v757').textContent));
+ const original=rows.map(r=>clean(Array.from(r.querySelector('.ct-indicator-label-v757').childNodes).filter(node=>node.nodeType===3).map(node=>node.textContent).join(' ')));
  if(!/^Perfil de risco$/i.test(original[0])||original[1]!=='CNPJ'||!/^Data de início/i.test(original[2])||!/^Taxa/i.test(original[3])||!/^Aplicação/i.test(original[4])||!/^Retorno/i.test(original[5])||!/^Pagamento/i.test(original[10]))return;
  const groups=[['Rentabilidade',rows.slice(5,9)],['Custos e acesso',rows.slice(3,5)],['Liquidez',rows.slice(9,11)],['Perfil de risco',[rows[0]]],['Informações cadastrais',rows.slice(1,3),true]];
  const bands=[];state={body,rows,bands,cad:rows.slice(1,3)};
@@ -11263,13 +11265,15 @@ function sync(){
  const headers=Array.from(table.querySelectorAll('thead th.ct-fundo')),n=headers.length;
  if(!n)return;overlay.dataset.mc880Count=String(n);
  const actions=overlay.querySelector('.compar-header-actions-v724');
- if(actions&&!count){count=element('span');count.id='mc880Count';actions.append(count);}
- if(count&&count.textContent!==n+' fundos')count.textContent=n+' fundos';
+ if(actions&&(!count||!count.isConnected)){count=element('span');count.id='mc880Count';count.setAttribute('aria-live','polite');actions.append(count);}
+ const summary=n+(n===1?' fundo':' fundos')+' · V8.81';
+ if(count&&count.textContent!==summary)count.textContent=summary;
  // The legacy premium desktop renderer owns its DOM and export model. Never reorder it.
  if(overlay.dataset.v826Bound==='1')return;
  const body=table.tBodies[0];if(!body)return;
  if(state&&state.body!==body){state=null;for(const td of titles.keys())if(!td.isConnected)titles.delete(td);}
  organize(body,n);if(!state)return;
+ if(count)count.title='V932.8.81 · Organização mobile ativa';
  let anyTie=false;
  for(const row of state.rows){
   const cells=Array.from(row.cells).slice(1),values=cells.map(val);
