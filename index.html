@@ -10031,7 +10031,7 @@ html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-
    put(period,on?'Período dos cartões':original.period);
    put(method,on?'Cálculos e fontes':original.method);
    var y=mainYear?.textContent?.trim();
-   put(year,on&&/^\\d{4}$/.test(y||'')?y:original.year);
+   put(year,on&&/^\d{4}$/.test(y||'')?y:original.year);
  }
  var obs=new MutationObserver(sync);
  obs.observe(root,{attributes:true,attributeFilter:['data-v875-view','data-v875-market']});
