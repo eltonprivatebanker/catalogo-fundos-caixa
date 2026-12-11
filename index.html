@@ -10923,6 +10923,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <!-- V932.8.60: camada mobile independente; desktop continua V932.8.59. -->
 <link rel="stylesheet" href="mobile-foundation-v932860.css?v=932860" media="(max-width:820px)">
+<link rel="stylesheet" href="mobile-home-v932861.css?v=932861" media="(max-width:820px)">
 <script id="mobile-foundation-loader-v932860">
 (function(){
  const mq=window.matchMedia('(max-width:820px)');
@@ -10931,7 +10932,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(loaded||!mq.matches)return;
   loaded=true;
   const script=document.createElement('script');
-  script.src='mobile-foundation-v932860.js?v=932860';
+  script.src='mobile-foundation-v932860.js?v=932861';
   script.onerror=function(){loaded=false;script.remove();};
   document.head.appendChild(script);
  }
