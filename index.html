@@ -10920,5 +10920,24 @@ function init(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
+
+<!-- V932.8.60: camada mobile independente; desktop continua V932.8.59. -->
+<link rel="stylesheet" href="mobile-foundation-v932860.css?v=932860" media="(max-width:820px)">
+<script id="mobile-foundation-loader-v932860">
+(function(){
+ const mq=window.matchMedia('(max-width:820px)');
+ let loaded=false;
+ function load(){
+  if(loaded||!mq.matches)return;
+  loaded=true;
+  const script=document.createElement('script');
+  script.src='mobile-foundation-v932860.js?v=932860';
+  script.onerror=function(){loaded=false;script.remove();};
+  document.head.appendChild(script);
+ }
+ mq.addEventListener('change',load);
+ load();
+})();
+</script>
 </body>
 </html>
