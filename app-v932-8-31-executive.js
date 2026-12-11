@@ -26592,6 +26592,22 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
       tbody.innerHTML = `<tr class="monthly-empty-row-v447"><td colspan="2">Série mensal de ${label} indisponível no JSON atual.</td></tr>`;
     }
 
+    // Mark the publication month as partial only in the annual view; never mark closed 12M rows.
+    const publicationV932846=marketReferenceV932842(dados);
+    const partialKeyV932846=keyFromPartsV445(publicationV932846.getFullYear(),publicationV932846.getMonth());
+    Array.from(tbody.rows).forEach((row,i)=>{
+      const cell=row.cells[0];
+      if(!cell || cell.hasAttribute('colspan'))return;
+      const partial=range==='year' && tableKeysV789[i]===partialKeyV932846;
+      if(cell.hasAttribute('data-month-partial-v932846')!==partial)cell.toggleAttribute('data-month-partial-v932846',partial);
+      if(partial){
+        const label=cell.textContent.trim()+' · mês em andamento; valores parciais';
+        if(cell.title!==label)cell.title=label;
+        if(cell.getAttribute('aria-label')!==label)cell.setAttribute('aria-label',label);
+      }else if(cell.getAttribute('aria-label')?.endsWith('mês em andamento; valores parciais')){
+        cell.removeAttribute('aria-label');cell.removeAttribute('title');
+      }
+    });
     const active = root.querySelector(`[data-monthly-indicators-range-v445="${range}"]`);
     root.querySelectorAll('[data-monthly-indicators-range-v445]').forEach(btn => {
       const isActive = btn === active;
