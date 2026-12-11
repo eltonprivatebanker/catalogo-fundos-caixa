@@ -34720,7 +34720,7 @@ console.info('[Catálogo CAIXA] Selic oficial v720 ativo');
     if(root.dataset.renderKey===key)return;root.dataset.renderKey=key;
     if(!rows.length){root.textContent='Histórico mensal indisponível.';return;}
     const slot=(width-16)/12,bw=Math.max(1,slot*.68),max=Math.max(...rows.map(d=>d.value),0.01);
-    const fmtV=v=>(v>0?'+':'')+v.toFixed(2).replace('.',',')+'%';
+    const fmtV=v=>v.toFixed(2).replace('.',',')+'%';
     const byMonth=new Map(rows.map(d=>[Number(d.key.slice(5))-1,d]));
     const labelWidth=width<620?11:12;
     const bars=monthsV932822.map((month,i)=>{
@@ -34780,12 +34780,12 @@ console.info('[Catálogo CAIXA] Selic oficial v720 ativo');
             <article class="rates-clean-kpi-v745">
               <small id="ratesYearLabelV932822">CDI NO ANO</small>
               <strong id="ratesV745Year">—</strong>
-              <em id="ratesYearNoteV932822">Acumulado no ano</em>
+              <em id="ratesYearNoteV932822" class="jp-redundant-v932834">Acumulado no ano</em>
             </article>
             <article class="rates-clean-kpi-v745">
               <small>CDI EM 12 MESES</small>
               <strong id="ratesV74512m">—</strong>
-              <em>Acumulado em 12M</em>
+              <em class="jp-redundant-v932834">Acumulado em 12M</em>
             </article>
           </div>
         </div>
@@ -34804,9 +34804,9 @@ console.info('[Catálogo CAIXA] Selic oficial v720 ativo');
       <section class="rates-clean-recent-v745">
         <header>
           <strong>CDI mensal</strong>
-          <small id="ratesCdiChartTitleV932822">Rendimento mês a mês</small>
+          <small id="ratesCdiChartTitleV932822">Rendimento mês a mês</small><small id="ratesCdiPartialV932822" class="jp-partial"></small>
         </header>
-        <div id="ratesCdiChartV932822" class="jp-cdi-chart"></div><small id="ratesCdiPartialV932822" class="jp-partial"></small><div class="rates-clean-recent-grid-v745">
+        <div id="ratesCdiChartV932822" class="jp-cdi-chart"></div><div class="rates-clean-recent-grid-v745">
           <article>
             <small id="ratesV745CurrentLabel">Mês atual</small>
             <strong id="ratesV745CurrentValue">—</strong>
@@ -34839,8 +34839,9 @@ console.info('[Catálogo CAIXA] Selic oficial v720 ativo');
       const kind=official?r.result.tipo:future?'future':'pending';
       const move=official?(kind==='hold'?'Mantida':extractMove(r.result.texto,kind)||'Taxa informada'):future?'Prevista':'Aguardando atualização';
       const current=official&&r.decision===effective;
+      const compactMove=move.replace(/^(Corte|Alta)\s+([-+−])/i,(_,kind,sign)=>sign==='-'?'−':sign);
       const secondary=!official&&r.source==='imprensa'?'Resultado noticiado pela imprensa; aguardando confirmação oficial.':'';
-      return '<article class="rates-clean-meeting-v745 is-'+esc(kind)+(current?' is-current':'')+'" role="listitem" title="'+esc(secondary)+'"><span class="num">'+r.num+'ª</span><div class="jp-meeting-copy"><div class="jp-date-row"><strong>'+esc(r.short)+'</strong>'+(current?'<span class="jp-current">Última decisão</span>':'')+'</div><b>'+esc(move)+'</b></div><span class="jp-rate">'+(official?_fmtPctCopom(r.rate):'—')+'</span></article>';
+      return '<article class="rates-clean-meeting-v745 is-'+esc(kind)+(current?' is-current':'')+'" role="listitem" title="'+esc(secondary)+'"><span class="num">'+r.num+'ª</span><div class="jp-meeting-copy"><div class="jp-date-row"><strong>'+esc(r.short)+'</strong>'+(current?'<span class="jp-current">Última decisão</span>':'')+'</div><b>'+esc(compactMove)+'</b></div><span class="jp-rate">'+(official?_fmtPctCopom(r.rate):'—')+'</span></article>';
     }).join('');
     if(box.dataset.htmlV745 !== html){
       box.dataset.htmlV745 = html;
@@ -34882,12 +34883,13 @@ console.info('[Catálogo CAIXA] Selic oficial v720 ativo');
     });
 
     const data=_dadosMercado?.cards||{},refYear=_dataKeyHojeLocal().slice(0,4);
-    const captions={ratesCdiDiffV932822:differenceV932822(numeroFinitoV229(data.selic_meta?.valor),numeroFinitoV229(data.cdi?.valor))+(data.cdi?.valor_estimado?' · estimado':''),ratesYearLabelV932822:'CDI NO ANO ('+refYear+')',ratesYearNoteV932822:'Acumulado em '+refYear,ratesCdiChartTitleV932822:'· '+refYear};
+    const captions={ratesCdiDiffV932822:numeroFinitoV229(data.cdi?.valor)===null?'Taxa indisponível':'Taxa anualizada'+(data.cdi?.valor_estimado?' · estimada':''),ratesYearLabelV932822:'CDI EM '+refYear,ratesYearNoteV932822:'Acumulado em '+refYear,ratesCdiChartTitleV932822:'· '+refYear};
     Object.entries(captions).forEach(([id,txt])=>{const el=document.getElementById(id);if(el&&el.textContent!==txt)el.textContent=txt;});
+    const cdiNote=document.getElementById('ratesCdiDiffV932822');if(cdiNote)cdiNote.title=differenceV932822(numeroFinitoV229(data.selic_meta?.valor),numeroFinitoV229(data.cdi?.valor))+(data.cdi?.valor_estimado?' · estimado':'');
     const title=document.getElementById('copomTitleV932821');
-    if(title){const label='Decisões do Copom · '+_dataKeyHojeLocal().slice(0,4);if(title.textContent!==label)title.textContent=label;}
+    if(title){const label='Copom · '+_dataKeyHojeLocal().slice(0,4);if(title.textContent!==label)title.textContent=label;}
     const last=copomUltimaV932821(),lastEl=document.getElementById('ratesV745LastDecisionV932821');
-    if(lastEl){const txt=last?'Última decisão: '+_dataBrCopom(last.decision)+(copomRateV932821(last.decision)?.source==='imprensa'?' · imprensa; BCB pendente':''):'Última decisão: não confirmada';if(lastEl.textContent!==txt)lastEl.textContent=txt;}
+    if(lastEl){const txt=last?'Última decisão: '+_dataBrCopom(last.decision)+(copomRateV932821(last.decision)?.source==='imprensa'?' · imprensa; BCB pendente':''):'Última decisão: não confirmada';if(lastEl.textContent!==txt)lastEl.textContent=txt;lastEl.classList.toggle('jp-confirmed-v932834',!!last&&copomRateV932821(last.decision)?.source==='BCB');}
     renderCopom();
     scheduleResizeV932822();
 
