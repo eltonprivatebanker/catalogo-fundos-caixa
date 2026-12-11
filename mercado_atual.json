@@ -2025,8 +2025,11 @@
         },
         "cdi": {
             "valor": 13.65,
-            "valor_estimado": true,
-            "fonte_valor": "Referência estimada: Selic Meta - 0,10 p.p.; CDI mensal/acumulado: BCB SGS 4391",
+            "valor_estimado": false,
+            "fonte_valor": "BCB SGS 4389 - CDI anualizado (base 252)",
+            "data_ref": "2026-12-09",
+            "serie_sgs": 4389,
+            "fallback_valor": false,
             "mensal": 0.97,
             "mes_ref": "nov/2026",
             "parcial_mes_atual": 0.3051,
