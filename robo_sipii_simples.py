@@ -1457,6 +1457,53 @@ class ColetorMercado:
             log(f"[BCB] Erro ao buscar série {codigo_serie}: {e}")
             return []
 
+    def _buscar_cdi_anualizado_4389(self, selic_meta):
+        """CDI anualizado oficial, com data de referência e contingência explícita."""
+        hoje = self._hoje_key_brasilia()
+
+        def normalizar(valor, data):
+            n = self._parse_num_bcb(valor)
+            key = self._date_key(data)
+            if n is None or not (0 <= n <= 100) or not key:
+                return None
+            try:
+                datetime.strptime(key, "%Y-%m-%d")
+            except ValueError:
+                return None
+            if key > hoje:
+                return None
+            return {"valor": n, "data_ref": key}
+
+        cache = None
+        try:
+            anterior = json.loads((BASE_DIR / "mercado_atual.json").read_text(encoding="utf-8-sig"))
+            card = anterior.get("cards", {}).get("cdi", {})
+            if card.get("valor_estimado") is False and card.get("serie_sgs") == 4389:
+                cache = normalizar(card.get("valor"), card.get("data_ref"))
+        except Exception as e:
+            log(f"[CDI 4389] Cache indisponível: {e}")
+
+        validos = []
+        for item in self._buscar_bcb_ultimos(4389, 10):
+            row = normalizar(item.get("valor"), item.get("data_key"))
+            if row is not None:
+                validos.append(row)
+        atual = max(validos, key=lambda x: x["data_ref"]) if validos else None
+        if atual is not None and (cache is None or atual["data_ref"] >= cache["data_ref"]):
+            log(f"[CDI 4389] Oficial: {atual['valor']}% a.a. em {atual['data_ref']}")
+            return {**atual, "valor_estimado": False, "serie_sgs": 4389,
+                    "fonte_valor": "BCB SGS 4389 - CDI anualizado (base 252)", "fallback_valor": False}
+        if cache is not None:
+            log(f"[CDI 4389] Mantendo último dado oficial de {cache['data_ref']}")
+            return {**cache, "valor_estimado": False, "serie_sgs": 4389,
+                    "fonte_valor": "BCB SGS 4389 - CDI anualizado (base 252)", "fallback_valor": True}
+        n = self._parse_num_bcb(selic_meta)
+        estimado = round(n - 0.10, 4) if n is not None and 0.10 <= n <= 100 else None
+        log("[CDI 4389] Sem dado oficial; contingência identificada como estimativa")
+        return {"valor": estimado, "data_ref": None, "valor_estimado": True,
+                "serie_sgs": None, "fonte_valor": "Referência estimada: Selic Meta - 0,10 p.p.",
+                "fallback_valor": True}
+
     def _buscar_selic_sgs_432(self):
         """Busca a série oficial 432 por duas rotas do SGS e devolve registros normalizados."""
         hoje = self._agora_brasilia().date()
@@ -3286,7 +3333,8 @@ class ColetorMercado:
         poup_detalhado = self._buscar_poupanca_detalhada(selic_meta)
         poupanca_nova  = poup_detalhado["nova"]["valor"] if poup_detalhado else self._buscar_bcb(196)
 
-        # CDI acumulado server-side (resolve CORS/400 no browser)
+        # CDI anualizado oficial e acumulados independentes
+        cdi_anual = self._buscar_cdi_anualizado_4389(selic_meta)
         cdi_acum = self._buscar_cdi_acumulado()
         cdi_mensal_atual = cdi_acum["mensal"] if cdi_acum else self._buscar_bcb(4391)
 
@@ -3410,9 +3458,7 @@ class ColetorMercado:
                     "historico": selic_historico,
                 },
                 "cdi": {
-                    "valor":   round(selic_meta - 0.10, 4) if selic_meta else None,
-                    "valor_estimado": True,
-                    "fonte_valor": "Referência estimada: Selic Meta - 0,10 p.p.; CDI mensal/acumulado: BCB SGS 4391",
+                    **cdi_anual,
                     "mensal":  cdi_mensal_atual,
                     "mes_ref": cdi_acum["mes_ref"] if cdi_acum else None,
                     "parcial_mes_atual": cdi_acum.get("parcial_mes_atual") if cdi_acum else None,
