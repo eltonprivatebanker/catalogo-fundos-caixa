@@ -124,6 +124,7 @@ function mc868Open(select,invoker,title){
  mc868Close(false);
  const dialog=document.createElement('dialog');dialog.id='mc868Dialog';dialog.setAttribute('aria-labelledby','mc868DialogTitle');
  const panel=document.createElement('div');panel.className='mc868-panel';
+ if(select===sort)dialog.dataset.mc871Sort='';
  const head=document.createElement('header');const h=document.createElement('h2');h.id='mc868DialogTitle';h.textContent=title;
  const close=mc868Button('×','mc868-close');close.setAttribute('aria-label','Fechar sem aplicar');close.addEventListener('click',()=>mc868Close());head.append(h,close);
  const body=document.createElement('div');body.className='mc868-body';
@@ -151,6 +152,8 @@ function mc868Open(select,invoker,title){
      b.disabled=!Array.from(select.options).some(o=>o.value===mc868SortValue(metric,key));choices.append(b);
     }
     direction.append(choices);
+   }else{
+    const hint=document.createElement('p');hint.className='mc871-sort-hint';hint.textContent='Escolha um critério para definir o sentido da ordenação.';direction.hidden=false;direction.append(hint);
    }
   }else{
    for(const opt of select.options)if(!opt.disabled)body.append(makeOption(opt.textContent.trim(),value===opt.value,()=>{value=opt.value;render();}));
@@ -184,9 +187,7 @@ function mc868SyncMenus(){
   }
   const label=mc868Label(select);if(b.textContent!==label)b.textContent=label;
  }
- const source=$('footerDisclaimer');if(source&&!$('mc868DocNote')){
-  const note=document.createElement('p');note.id='mc868DocNote';note.textContent='Lâminas: alguns links diretos ainda não foram conferidos automaticamente.';source.append(note);
- }
+
 }
 function mc868RestoreMenus(){
  mc868Close(false);
@@ -515,6 +516,12 @@ function present(card){
  restoreDetailState(card);
  refineCardHierarchy(card);
  refineDetails(card);
+ const risk=card.querySelector('.fund-card-list-tags .perfil-chip');
+ if(risk){
+  const key=risk.textContent.trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const level={conservador:'conservador',moderado:'moderado',arrojado:'arrojado'}[key];
+  if(level){if(risk.dataset.mc871Risk!==level)risk.dataset.mc871Risk=level;}else risk.removeAttribute('data-mc871-risk');
+ }
  const category=card.querySelector('.fund-card-list-tags .cat-badge');
  if(category&&/^ACOES$/i.test(category.textContent.trim()))mobileCopy(category,'AÇÕES');
  const page=card.querySelector('.fund-card-list-actions .fund-card-page-btn');
@@ -609,7 +616,7 @@ function mc870SyncPagination(){
    btn('›',page+1,page===total,false,'Próxima página');
   }
  }
- const raw=copyOriginals.get(result)?.original??result.textContent;
+ const prior=copyOriginals.get(result);const raw=prior&&result.textContent===prior.applied?prior.original:result.textContent;
  if(/^Resultado:\s*[\d.]+\s+fundos?\s+encontrados?\s*·\s*exibindo\s+\d+[–-]\d+$/i.test(raw)&&filtered.length&&perPage!==9999){
   const start=(page-1)*perPage+1,end=Math.min(page*perPage,filtered.length);
   mobileCopy(result,'Exibindo '+start+'–'+end+' de '+filtered.length.toLocaleString('pt-BR')+' fundos');
@@ -647,6 +654,7 @@ function disable(){
  observer?.disconnect();observer=null;searchObserver?.disconnect();searchObserver=null;searchJump?.remove();searchJump=null;restoreCardHierarchy();restoreCopy();clearDetailPresentation();open(false);toolbar?.remove();status?.remove();filterFooter?.remove();filterFooter=filterApply=null;
  for(const [el,old] of originals){if(el.isConnected&&el.textContent===old.formatted)el.textContent=old.text;el.removeAttribute('data-mc862-sign');}
  originals.clear();cards?.querySelectorAll('.mc862Compare').forEach(b=>b.remove());
+ cards?.querySelectorAll('[data-mc871-risk]').forEach(b=>b.removeAttribute('data-mc871-risk'));
  mobileDetailStates.clear();
  root.removeAttribute('data-mobile-catalog-v932862');shell=cards=toolbar=status=sort=toggle=clear=null;
 }
@@ -661,6 +669,7 @@ function enable(){
  status=document.createElement('div');status.id='mc862Status';status.innerHTML='<span aria-live="polite">Carregando fundos…</span><button id="mc862Clear" type="button" hidden>Limpar filtros</button>';
  mc870Chips=document.createElement('div');mc870Chips.id='mc870Chips';mc870Chips.hidden=true;mc870Chips.setAttribute('aria-label','Filtros ativos');
  bar.append(toolbar,mc870Chips,status);toggle=$('mc862Toggle');sort=$('mc862Sort');clear=$('mc862Clear');
+ open(false);
  toggle.addEventListener('click',()=>open(!shell.hasAttribute('data-mc862-open')));
  clear.addEventListener('click',()=>{$('clearFiltersTop')?.click();schedule();});
  sort.addEventListener('change',()=>{
@@ -686,7 +695,7 @@ function init(){
  routeObserver=new MutationObserver(()=>{enable();syncCompareCount();syncSearchJump();});routeObserver.observe(root,{attributes:true,attributeFilter:['data-v875-view','data-mobile-foundation-v932860','data-mf860-keyboard']});
  const count=$('comparNavCountV723');if(count){countObserver=new MutationObserver(syncCompareCount);countObserver.observe(count,{subtree:true,childList:true,characterData:true});}
  window.addEventListener('scroll',syncSearchJump,{passive:true,capture:true});
- mq.addEventListener('change',()=>{const note=$('mc868DocNote');if(note){if(mq.matches)note.style.removeProperty('display');else note.style.setProperty('display','none','important');}enable();});
+ mq.addEventListener('change',enable);
  document.addEventListener('click',captureDetailIntent,true);
  document.addEventListener('input',schedule);document.addEventListener('change',schedule);document.addEventListener('click',schedule);
  document.addEventListener('elton:fund-cards-rendered',enable);
