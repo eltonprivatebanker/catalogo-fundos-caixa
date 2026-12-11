@@ -16,11 +16,12 @@ function mobileCopy(el,value){
 function mobileStyle(el,prop,value){
  if(!el)return;
  const current=el.style.getPropertyValue(prop),priority=el.style.getPropertyPriority(prop);
- if(current===value&&priority==='important')return;
  let props=styleOriginals.get(el);if(!props){props=new Map();styleOriginals.set(el,props);}
  const prev=props.get(prop);
- if(!prev||current!==prev.applied||priority!=='important')props.set(prop,{value:current,priority,applied:value});
+ if(prev&&current===prev.applied&&priority==='important')return;
+ if(current===value&&priority==='important')return;
  el.style.setProperty(prop,value,'important');
+ props.set(prop,{value:current,priority,applied:el.style.getPropertyValue(prop)});
 }
 function refineTitle(){
  const h=$('sec-fundos')?.querySelector('.section-title h2');
