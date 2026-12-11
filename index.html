@@ -4649,7 +4649,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <small id="desktopNavUpdateSubV730">Aguardando sincronização</small>
 <div class="v932829-status-row"><small class="v9328a-base-notice">Em conferência</small><a class="base-sources-link-v929" data-v932826-route="fontes" href="#fontes" aria-label="Fontes e metodologia" title="Fontes e metodologia"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></a></div>
 </div>
-<small id="platformVersionV917">v932.8.54</small>
+<small id="platformVersionV917">v932.8.55</small>
 </div>
 </nav>
 <!-- ════════════════ BLOCO 1: QUEBRA-GELO — visão geral ════════════════ -->
@@ -7143,6 +7143,18 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
   return result;
  };
 
+ function normalizeMarketShellV932855(){
+  if(!window.matchMedia('(min-width:1180px)').matches){
+   v883NormalizeMarket();v887NormalizeMarketSections();return;
+  }
+  if(current!=='mercado')return;
+  var props={'margin-left':'0px','margin-right':'0px','margin-inline-start':'0px','margin-inline-end':'0px','left':'auto','right':'auto','transform':'none','width':'100%','max-width':'100%','min-width':'0px'};
+  ['sec-mercado','sec-dolar','sec-focus','sec-graficos'].forEach(function(id){
+   var el=by(id);if(!el)return;
+   Object.keys(props).forEach(function(k){if(el.style.getPropertyValue(k)!==props[k]||el.style.getPropertyPriority(k)!=='important')el.style.setProperty(k,props[k],'important');});
+   if(id!=='sec-mercado')el.dataset.v886Corrected='1';
+  });
+ }
  function keepIsolation(){
   if(checking)return;checking=true;
   try{
@@ -7154,29 +7166,34 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
     var el=by(id);
     if(!el)continue;
     var expected=show?def.display:'none';
+    if(id==='v932848MarketHeading'){if(el.dataset.v875Visibility!==(show?'visible':'hidden')||el.hasAttribute('inert')===show||el.hasAttribute('aria-hidden')===show)mark(id,show,def.display);continue;}
     if(el.style.getPropertyValue('display')!==expected||el.style.getPropertyPriority('display')!=='important'||el.hasAttribute('inert')===show||el.hasAttribute('aria-hidden')===show){
       mark(id,show,def.display);
     }
    }
   }finally{checking=false}
-  v883NormalizeMarket();
+  normalizeMarketShellV932855();
   v884NormalizeCatalog();
   v885NormalizeComparator();
-  v887NormalizeMarketSections();
  }
- var layoutFrame=0;
+ var layoutFrame=0,layoutFrame2=0;
  function reflow(){
   if(layoutFrame)cancelAnimationFrame(layoutFrame);
-  layoutFrame=requestAnimationFrame(function(){
-   layoutFrame=0;
-   // Atualiza APENAS gráficos visíveis, sem disparar resize global em todos os widgets.
+  if(layoutFrame2)cancelAnimationFrame(layoutFrame2);
+  var pageAtSchedule=current,subAtSchedule=sub;
+  function resizeVisible(){
+   if(current!==pageAtSchedule||sub!==subAtSchedule)return;
    if(!window.Chart||typeof window.Chart.getChart!=='function')return;
    var stage=by('v877-stage');if(!stage)return;
    stage.querySelectorAll('canvas').forEach(function(el){
-    if(!el.getClientRects().length||el.getBoundingClientRect().width<70)return;
-    var ch=window.Chart.getChart(el);
-    if(ch){try{ch.resize()}catch(err){}}
+    if(el.closest('[inert],[hidden],[aria-hidden="true"]')||!el.getClientRects().length)return;
+    var bounds=el.getBoundingClientRect();if(bounds.width<70||bounds.height<1)return;
+    var ch=window.Chart.getChart(el);if(ch){try{ch.resize()}catch(err){}}
    });
+  }
+  layoutFrame=requestAnimationFrame(function(){
+   layoutFrame=0;resizeVisible();
+   if(pageAtSchedule==='mercado')layoutFrame2=requestAnimationFrame(function(){layoutFrame2=0;resizeVisible();});
   });
  }
  function navUpdate(){
@@ -7205,9 +7222,12 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
  }
 
  function navigate(page,market,updateUrl){
+  var previousPage=current,previousSub=sub;
   if(!['inicio','catalogo','comparador','rankings','mercado','fontes'].includes(page))page='inicio';
   if(market&&['indicadores','comparar','selic','poupanca','curva','dolar','focus','juros'].includes(market))sub=market;
-  current=page;document.documentElement.dataset.v875View=current;document.documentElement.dataset.v875Market=sub;
+  current=page;var changed=previousPage!==current||previousSub!==sub;
+  if(document.documentElement.dataset.v875View!==current)document.documentElement.dataset.v875View=current;
+  if(document.documentElement.dataset.v875Market!==sub)document.documentElement.dataset.v875Market=sub;
   var header=document.querySelector("#topo > header.site-header-clean");
   if(header){if(current==="inicio"){header.removeAttribute("aria-hidden");header.removeAttribute("inert")}else{header.setAttribute("aria-hidden","true");header.setAttribute("inert","")}}
   var workspace=by("v877-stage");if(workspace)workspace.setAttribute("aria-label",({inicio:"Início",catalogo:"Catálogo de fundos",comparador:"Comparador de fundos",rankings:"Rankings de rentabilidade",mercado:"Indicadores de mercado",fontes:"Fontes e metodologia"})[current]);
@@ -7219,16 +7239,19 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
    }
   }
   if(current==='fontes'){mark('siteSources',true,'block');var sources=by('siteSources');if(sources)sources.hidden=false;var disclosure=by('footerDisclaimer');if(disclosure&&disclosure.tagName!=='DETAILS')disclosure.open=true;}
-  keepIsolation();v879Market();v883NormalizeMarket();v884NormalizeCatalog();v885NormalizeComparator();v887NormalizeMarketSections();navUpdate();updateMarketCaption();
+  keepIsolation();v879Market();navUpdate();updateMarketCaption();
   if(updateUrl){try{history.replaceState(null,'',window.__routesV932825.url(current,sub))}catch(e){}}
-  var top=by('topo');if(top)top.scrollIntoView({block:'start',behavior:'instant'});else window.scrollTo(0,0);
+  if(current==='mercado'){
+   // New market view opens at the same origin; reselecting the current tab does not jump.
+   if(changed)window.scrollTo({top:0,left:0,behavior:'instant'});
+  }else{var top=by('topo');if(top)top.scrollIntoView({block:'start',behavior:'instant'});else window.scrollTo(0,0);}
   reflow();
  }
 
  function unifyWorkspace(){
   var parent=by('topo'),target=by('sec-fundos');if(!parent||!target)return;
   var stage=document.createElement('div');
-  stage.id='v877-stage';stage.setAttribute('role','main');stage.setAttribute('aria-label','Área de trabalho do catálogo');
+  stage.id='v877-stage';stage.setAttribute('data-market-shell-v932855','');stage.setAttribute('role','main');stage.setAttribute('aria-label','Área de trabalho do catálogo');
   target.parentNode.insertBefore(stage,target);
   var note=document.createElement("small");note.id="v93285MobileNotice";note.textContent="Cotas em conferência";stage.appendChild(note);
   ['v875-home','sec-fundos','comparWorkspaceV723','rankingsSection','v932848MarketHeading','v875-market-menu',
@@ -7284,6 +7307,12 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
   }));
  };
 
+ window.__v932855Diagnostico=function(){
+  var ids=['v877-stage','v932848MarketHeading','v875-market-menu','v932812RateNav','sec-mercado','sec-dolar','sec-graficos','sec-focus'];
+  var rows=ids.map(function(id){var el=by(id);if(!el||!el.getClientRects().length)return null;var b=el.getBoundingClientRect();return {id:id,x:Math.round(b.left),y:Math.round(b.top+window.scrollY),largura:Math.round(b.width),altura:Math.round(b.height)};}).filter(Boolean);
+  var report={aba:sub,viewport:document.documentElement.clientWidth,gutter:window.innerWidth-document.documentElement.clientWidth,scroll:window.scrollY,elementos:rows};
+  console.table(rows);return report;
+ };
  function createPanels(){
   var catalog=by('sec-fundos');
   if(!catalog)return;
@@ -7342,7 +7371,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
   unifyWorkspace();
   window.addEventListener('click',clickCapture,true);
   window.__openSourcesV932826=function(){navigate('fontes',null,true);};
-   window.addEventListener('resize',function(){v884NormalizeCatalog();v885NormalizeComparator();v887NormalizeMarketSections();},{passive:true});
+   window.addEventListener('resize',function(){v884NormalizeCatalog();v885NormalizeComparator();normalizeMarketShellV932855();},{passive:true});
   var initial=window.__routesV932825.resolve(location.hash)||['inicio'];
   navigate(initial[0],initial[1]||null,true);
   window.addEventListener('hashchange',function(){
@@ -10110,14 +10139,6 @@ html.v875-real[data-v875-view="mercado"][data-v875-market="indicadores"] body #s
 <style id="v932846-market-vertical">
 /* Scoped desktop vertical refinement. Keep fonts, KPI geometry and table rows intact. */
 @media(min-width:1180px){
-html.v875-real[data-v875-view="mercado"][data-v875-market="indicadores"] body #v877-stage#v877-stage>#v875-market-menu#v875-market-menu{
- position:sticky!important;top:6px!important;z-index:45!important;
- margin-block:0 8px!important;padding-block:6px!important;
- background:#101827!important;overflow:visible!important;
-}
-html.v875-real[data-v875-view="mercado"][data-v875-market="indicadores"] body #v877-stage#v877-stage>#v875-market-menu#v875-market-menu .v875-market-bar>button{
- height:32px!important;min-height:32px!important;max-height:32px!important;
-}
 html.v875-real[data-v875-view="mercado"][data-v875-market="indicadores"] body #v877-stage#v877-stage>#sec-mercado#sec-mercado{margin-block-start:0!important;padding-block-start:0!important}
 html.v875-real[data-v875-view="mercado"][data-v875-market="indicadores"] body #v877-stage#v877-stage>#sec-mercado#sec-mercado>.section-title.market-section-head{
  margin:0 0 6px!important;padding-block:0!important;min-height:0!important;
@@ -10322,7 +10343,6 @@ html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-
 <style id="v932850-compare-fit">
 /* Desktop comparison only; no page-wide zoom or reduction of financial font sizes. */
 @media(min-width:1180px){
-html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #v877-stage#v877-stage>#v875-market-menu#v875-market-menu{padding-block:6px!important;margin-block:0 8px!important}
 html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445{padding-block:8px!important;margin-block-end:8px!important}
 html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445>.monthly-indicators-head-v445{gap:4px 12px!important;margin-block:0 5px!important;padding-block:0 5px!important;background:transparent!important;box-shadow:none!important}
 html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445 :is(.monthly-indicators-tabs-v445,.monthly-us-currency-toggle-v578){padding-block:3px!important;min-height:0!important}
@@ -10587,5 +10607,39 @@ html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready
 html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-monthly[open]>.fx-scroll{margin-top:6px}
 html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 button:focus-visible,html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 summary:focus-visible{outline:2px solid #e5a93c!important;outline-offset:2px!important}
 @media(max-width:850px){html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-canvas{height:240px!important}html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 table:has(#fxReturnsV932853){min-width:550px!important}html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-monthly>summary{flex-wrap:wrap}}
+</style>
+<style id="v932855-market-shell">
+/* Single geometry contract. Existing direct children are intentional: legacy finance renderers keep their DOM. */
+@media(min-width:1180px){
+html.v875-real[data-v875-view="mercado"]{scrollbar-gutter:stable!important;overflow-anchor:none}
+html.v875-real[data-v875-view="mercado"] body #topo#topo.page{padding-top:16px!important;box-sizing:border-box!important}
+html.v875-real[data-v875-view="mercado"] body #topo#topo.page>#v877-stage#v877-stage[data-market-shell-v932855]{
+ --market-gap:12px;--market-radius:12px;--market-panel-padding:14px;--market-border:#263249;--market-panel:#111827;--market-heading:16px;
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:auto!important;align-content:start!important;align-items:start!important;row-gap:var(--market-gap)!important;
+ min-width:0!important;min-height:0!important;box-sizing:border-box!important;padding-block:0!important;overflow:visible!important;overflow-anchor:none;
+}
+html.v875-real[data-v875-view="mercado"] body #topo#topo.page>#v877-stage#v877-stage[data-market-shell-v932855]>#v932848MarketHeading{display:block!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:34px!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+html.v875-real[data-v875-view="mercado"] body #topo#topo.page>#v877-stage#v877-stage[data-market-shell-v932855]>#v932848MarketHeading h2{margin:0!important;padding:0!important;min-height:34px!important;display:flex!important;align-items:center!important;gap:10px!important;font:700 var(--shell-title-v932847)/1.25 Inter,system-ui,sans-serif!important}
+html.v875-real[data-v875-view="mercado"] body #topo#topo.page>#v877-stage#v877-stage[data-market-shell-v932855]>#v875-market-menu#v875-market-menu{position:sticky!important;top:6px!important;z-index:45!important;align-self:start!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:48px!important;margin:0!important;padding:7px 12px!important;border:1px solid #273447!important;border-radius:var(--market-radius)!important;background:#101827!important;overflow:visible!important;transform:none!important;inset-inline:auto!important;box-shadow:none!important}
+html.v875-real[data-v875-view="mercado"] body #topo#topo.page>#v877-stage#v877-stage[data-market-shell-v932855]>#v875-market-menu#v875-market-menu .v875-market-bar{display:flex!important;align-items:center!important;gap:6px!important;flex-wrap:wrap!important;margin:0!important;padding:0!important}
+html.v875-real[data-v875-view="mercado"] body #topo#topo.page>#v877-stage#v877-stage[data-market-shell-v932855]>#v875-market-menu#v875-market-menu .v875-market-bar>button{height:32px!important;min-height:32px!important;max-height:32px!important;margin:0!important;padding:0 11px!important;flex:0 0 auto!important;font:600 12px/1 Inter,system-ui,sans-serif!important;border-radius:8px!important}
+html.v875-real[data-v875-view="mercado"] body #topo#topo.page>#v877-stage#v877-stage[data-market-shell-v932855]>#v932812RateNav#v932812RateNav{margin:0!important;padding:0!important;width:100%!important;min-width:0!important;align-self:start!important}
+html.v875-real[data-v875-view="mercado"] body #topo#topo.page>#v877-stage#v877-stage[data-market-shell-v932855]>#v932812RateNav#v932812RateNav .v932812-subtabs>button{height:32px!important;min-height:32px!important;max-height:32px!important}
+html.v875-real[data-v875-view="mercado"] body #topo#topo.page>#v877-stage#v877-stage[data-market-shell-v932855]>:is(#sec-mercado#sec-mercado,#sec-dolar#sec-dolar,#sec-graficos#sec-graficos,#sec-focus#sec-focus){box-sizing:border-box!important;align-self:start!important;justify-self:stretch!important;position:relative!important;inset:auto!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:0!important;min-height:0!important;transform:none!important;float:none!important}
+html.v875-real[data-v875-view="mercado"] body #topo#topo.page>#v877-stage#v877-stage[data-market-shell-v932855]>#sec-mercado#sec-mercado>.section-title.market-section-head{display:none!important;margin:0!important;padding:0!important;height:0!important;min-height:0!important}
+html.v875-real[data-v875-view="mercado"] body #topo#topo.page>#v877-stage#v877-stage[data-market-shell-v932855]>#sec-mercado#sec-mercado>.indic-ref-bar,html.v875-real[data-v875-view="mercado"] body #topo#topo.page>#v877-stage#v877-stage[data-market-shell-v932855]>#sec-graficos#sec-graficos>#sec-graficos-body,html.v875-real[data-v875-view="mercado"] body #topo#topo.page>#v877-stage#v877-stage[data-market-shell-v932855]>#sec-focus#sec-focus>#sec-focus-body{box-sizing:border-box!important;min-width:0!important;width:100%!important;max-width:100%!important;margin:0!important}
+html.v875-real[data-v875-view="mercado"] body #topo#topo.page>#v877-stage#v877-stage[data-market-shell-v932855]>#sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445{box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;padding:10px var(--market-panel-padding)!important;border-radius:var(--market-radius)!important;border-color:var(--market-border)!important}
+html.v875-real[data-v875-view="mercado"] body #topo#topo.page>#v877-stage#v877-stage[data-market-shell-v932855]>#sec-mercado#sec-mercado :is(.rates-reference-v167,.savings-reference-v167){margin:0!important;border-radius:var(--market-radius)!important;border-color:var(--market-border)!important}
+html.v875-real[data-v875-view="mercado"] body #topo#topo.page>#v877-stage#v877-stage[data-market-shell-v932855]>#sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445 #monthlyIndicatorsTitleV445,html.v875-real[data-v875-view="mercado"] body #topo#topo.page>#v877-stage#v877-stage[data-market-shell-v932855]>#sec-mercado#sec-mercado .market-reference-head-v167 h3{font:700 var(--market-heading)/1.3 Inter,system-ui,sans-serif!important;margin:0!important}
+html.v875-real[data-v875-view="mercado"] body #topo#topo.page>#v877-stage#v877-stage[data-market-shell-v932855]>#sec-dolar#sec-dolar>#fxDeskV932853 .fx-block{border-radius:var(--market-radius)!important;border-color:var(--market-border)!important}
+html.v875-real[data-v875-view="mercado"] body #topo#topo.page>#v877-stage#v877-stage[data-market-shell-v932855]>#sec-dolar#sec-dolar>#fxDeskV932853 .fx-intro h3,html.v875-real[data-v875-view="mercado"] body #topo#topo.page>#v877-stage#v877-stage[data-market-shell-v932855]>#sec-dolar#sec-dolar>#fxDeskV932853 .fx-block h4{font:700 var(--market-heading)/1.3 Inter,system-ui,sans-serif!important}
+html.v875-real[data-v875-view="mercado"] body #topo#topo.page>#v877-stage#v877-stage[data-market-shell-v932855]>#sec-focus#sec-focus{border-radius:var(--market-radius)!important;border-color:var(--market-border)!important}
+html.v875-real[data-v875-view="mercado"] body #topo#topo.page>#v877-stage#v877-stage[data-market-shell-v932855]>#sec-focus#sec-focus>.focus-section-title{margin:0!important;padding:10px var(--market-panel-padding)!important;min-height:0!important}
+html.v875-real[data-v875-view="mercado"] body #topo#topo.page>#v877-stage#v877-stage[data-market-shell-v932855]>#sec-focus#sec-focus .focus-title-line h2{font:700 var(--market-heading)/1.3 Inter,system-ui,sans-serif!important}
+html.v875-real[data-v875-view="mercado"] body #topo#topo.page>#v877-stage#v877-stage[data-market-shell-v932855]>#sec-graficos#sec-graficos :is(#mobileIpcaMensalV400,#mobileIpcaMetaV400,#mobileSelicV400,#diFuturoV719){border-radius:var(--market-radius)!important;border-color:var(--market-border)!important}
+html.v875-real[data-v875-view="mercado"] body #topo#topo.page>#v877-stage#v877-stage[data-market-shell-v932855]>#sec-graficos#sec-graficos .econ-dashboard-grid-v378{gap:var(--market-gap)!important;margin-block-start:0!important}
+html.v875-real[data-v875-view="mercado"] body #topo#topo.page>#v877-stage#v877-stage[data-market-shell-v932855]>#sec-graficos#sec-graficos .econ-dash-card-head-v378 h3{font:700 var(--market-heading)/1.3 Inter,system-ui,sans-serif!important}
+}
+@media(min-width:1180px) and (max-width:1450px){html.v875-real[data-v875-view="mercado"] body #topo#topo.page>#v877-stage#v877-stage[data-market-shell-v932855]>#v875-market-menu#v875-market-menu{padding-inline:9px!important}html.v875-real[data-v875-view="mercado"] body #topo#topo.page>#v877-stage#v877-stage[data-market-shell-v932855]>#v875-market-menu#v875-market-menu .v875-market-bar{gap:5px!important}}
 </style></body>
 </html>
