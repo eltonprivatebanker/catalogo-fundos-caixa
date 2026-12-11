@@ -1,0 +1,65 @@
+name: Copom - comunicados oficiais
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/copom-comunicados-oficiais.yml']
+  schedule:
+    - cron: '20 10 * * 1-5'
+    - cron: '15 22 * * 3'
+    - cron: '15 0 * * 4'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: catalogo-fundos-atualizacao
+  cancel-in-progress: false
+jobs:
+  coleta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: Testes-da-versão-01
+      - name: Coletar comunicados oficiais e preservar reunioes anteriores
+        run: |
+          python - <<'PY'
+          import json, re, urllib.request
+          from pathlib import Path
+          from datetime import date
+          url='https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20'
+          req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0','Accept':'application/json'})
+          with urllib.request.urlopen(req,timeout=30) as response:
+              payload=json.load(response)
+          path=Path('copom-comunicados-oficiais.json')
+          previous=json.loads(path.read_text(encoding='utf-8'))
+          def valid(row):
+              d=date.fromisoformat(str(row['dataReferencia'])[:10])
+              n=int(row['nro_reuniao'])
+              m=re.search(r'Selic\s+(?:em|para|de)\s*(\d{1,2}[,.]\d{1,2})\s*%',row['titulo'],re.I)
+              return d<=date.today() and n>0 and m is not None and 0<=float(m[1].replace(',','.'))<=100
+          old={int(r['nro_reuniao']):r for r in previous['conteudo'] if valid(r)}
+          new={}
+          for r in payload['conteudo']:
+              if valid(r):
+                  n=int(r['nro_reuniao'])
+                  new[n]={k:r[k] for k in ('nro_reuniao','dataReferencia','titulo')}
+          if not new or max(new)<max(old,default=0):
+              raise SystemExit('Fonte incompleta ou retrocesso; arquivo preservado')
+          for n,r in new.items():
+              if n in old and old[n]['dataReferencia']!=r['dataReferencia']:
+                  raise SystemExit('Data de reuniao divergente; revisar')
+          old.update(new)
+          result={'fonte':url,'conteudo':[old[n] for n in sorted(old,reverse=True)]}
+          path.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print('Ultima reuniao oficial:',result['conteudo'][0])
+          PY
+      - name: Publicar exclusivamente comunicados oficiais
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- copom-comunicados-oficiais.json
+          if git diff --cached --quiet; then exit 0; fi
+          test "$(git diff --cached --name-only)" = "copom-comunicados-oficiais.json"
+          git commit -m 'Copom: atualizar comunicados oficiais BCB'
+          git push origin HEAD:Testes-da-versão-01
