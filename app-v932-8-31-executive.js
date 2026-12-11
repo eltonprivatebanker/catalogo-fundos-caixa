@@ -15556,7 +15556,9 @@ async function sharePainelMercado(){
     ano_desc:{campo:'ano',dir:'desc'},
     ano_asc:{campo:'ano',dir:'asc'},
     mes_desc:{campo:'mes',dir:'desc'},
+    mes_asc:{campo:'mes',dir:'asc'},
     dia_desc:{campo:'dia',dir:'desc'},
+    dia_asc:{campo:'dia',dir:'asc'},
     cdi_desc:{campo:'cdi',dir:'desc'},
     cdi_asc:{campo:'cdi',dir:'asc'}
   };
