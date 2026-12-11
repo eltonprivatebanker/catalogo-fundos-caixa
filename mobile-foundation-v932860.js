@@ -12,8 +12,32 @@ const items=[
  ['rankings','rankings','Rankings','<path d="M8 3h8v7a4 4 0 0 1-8 0zM8 5H4v3a4 4 0 0 0 4 4M16 5h4v3a4 4 0 0 1-4 4M12 14v5M7 21h10"/>'],
  ['mercado','indicadores','Mercado','<path d="M3 3v18h18M6 15l5-5 4 3 6-7"/>']
 ];
+// V932.8.61: textos compactos apenas no celular; restauração integral ao sair do breakpoint.
+const homeOriginal=new Map();
+const homeCopy={
+ catalogo:['Explorar fundos','Rentabilidade, risco e liquidez'],
+ comparador:['Comparar fundos','Compare de 2 a 6 fundos'],
+ rankings:['Rankings','Destaques de rentabilidade'],
+ mercado:['Indicadores','Juros, inflação e mercado']
+};
+function compactHome(){
+ if(!mq.matches)return;
+ document.querySelectorAll('#v875-home .v875-workcard[data-v875-go]').forEach(card=>{
+  const copy=homeCopy[card.dataset.v875Go];if(!copy)return;
+  [card.querySelector('strong'),card.querySelector('.v93283-card-desc')].forEach((el,i)=>{
+   if(!el)return;
+   if(!homeOriginal.has(el))homeOriginal.set(el,el.textContent);
+   if(el.textContent!==copy[i])el.textContent=copy[i];
+  });
+ });
+}
+function restoreHome(){
+ for(const [el,value] of homeOriginal)el.textContent=value;
+ homeOriginal.clear();
+}
 function sync(){
  queued=false;if(!mq.matches||!nav||!header)return;
+ compactHome();
  const active=root.dataset.v875View||'inicio';
  nav.querySelectorAll('[data-v875-go]').forEach(a=>{
    if(a.dataset.v875Go===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
@@ -32,6 +56,7 @@ function keyboard(){
  root.toggleAttribute('data-mf860-keyboard',!!(typing&&reduced));
 }
 function disable(){
+ restoreHome();
  observer?.disconnect();sourceObserver?.disconnect();observer=sourceObserver=null;
  nav?.remove();header?.remove();nav=header=null;
  root.removeAttribute('data-mobile-foundation-v932860');root.removeAttribute('data-mf860-keyboard');
