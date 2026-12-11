@@ -11237,7 +11237,7 @@ function restore(){
 }
 function band(label,n,click){
  const tr=element('tr');tr.setAttribute('data-mc880-band','');const th=element('th');th.colSpan=n;th.scope='rowgroup';
- if(click){const b=element('button');b.type='button';b.setAttribute('aria-expanded',String(cadastro));b.textContent=label+(cadastro?' −':' +');b.addEventListener('click',()=>{cadastro=!cadastro;b.setAttribute('aria-expanded',String(cadastro));b.textContent=label+(cadastro?' −':' +');for(const r of state?.cad||[])r.toggleAttribute('data-mc880-collapsed',!cadastro);});th.append(b);}else th.append(element('span',label));
+ if(click){const b=element('button');b.type='button';b.setAttribute('aria-expanded',String(cadastro));b.textContent=label;b.setAttribute('data-mc885-cad-toggle','');b.addEventListener('click',()=>{cadastro=!cadastro;b.setAttribute('aria-expanded',String(cadastro));for(const r of state?.cad||[])r.toggleAttribute('data-mc880-collapsed',!cadastro);});th.append(b);}else th.append(element('span',label));
  tr.append(th);return tr;
 }
 function organize(body,n){
@@ -11348,12 +11348,28 @@ html.v875-real[data-v875-view="comparador"] body #v877-stage #comparWorkspaceV72
 'use strict';
 const mq=matchMedia('(max-width:820px), (pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)'),wmq=matchMedia('(max-width:820px)');
 let overlay,table,scroll,workspace,pager,left,right,caption,frame=0,timer=0,header=null,layout=null,resize=null;
-const originals=new Map(), shortLabels=[['Perfil de risco','Perfil de risco'],['CNPJ','CNPJ'],['Data de início','Data de início'],['Taxa','Taxa adm.'],['Aplicação','Aplicação mín.'],['Retorno mês','No mês'],['Retorno no mês','No mês'],['Retorno ano','No ano'],['Retorno no ano','No ano'],['Retorno 12M','Em 12 meses'],['Retorno em 12 meses','Em 12 meses'],['% do CDI','% CDI · 12M'],['Conversão','Cotização'],['Pagamento','Pagamento']];
+const originals=new Map(), headerOriginals=new Map(), shortLabels=[['Perfil de risco','Classificação'],['CNPJ','CNPJ'],['Data de início','Início'],['Taxa','Taxa adm.'],['Aplicação','Aplic. mín.'],['Retorno mês','No mês'],['Retorno no mês','No mês'],['Retorno ano','No ano'],['Retorno no ano','No ano'],['Retorno 12M','Em 12M'],['Retorno em 12 meses','Em 12M'],['% do CDI','% CDI · 12M'],['Conversão','Cotização'],['Pagamento','Pagamento']];
 function labels(){
  for(const el of table.querySelectorAll('.ct-indicator-label-v757')){
   const name=Array.from(el.childNodes).filter(n=>n.nodeType===3).map(n=>n.nodeValue).join(' ').trim();
   const hit=shortLabels.find(([key])=>name.startsWith(key));if(hit&&el.dataset.mc882Short!==hit[1])el.dataset.mc882Short=hit[1];
  }
+}
+function headerCopy(){
+ for(const [node,original] of headerOriginals){
+  if(!node.isConnected||node.nodeValue!==original.applied)headerOriginals.delete(node);
+ }
+ for(const el of table.querySelectorAll('thead th.ct-fundo .ct-fundo-doc-label-v755,thead th.ct-fundo .ct-fundo-nome:not(:has(.ct-fundo-doc-label-v755))')){
+  for(const node of el.childNodes){
+   if(node.nodeType!==3||headerOriginals.has(node))continue;
+   const raw=node.nodeValue,applied=raw.replace(/\bACOES\b/g,'AÇÕES').replace(/\bNIVEL\b/g,'NÍVEL').replace(/\s+[-–—]\s*$/,'');
+   if(raw!==applied){headerOriginals.set(node,{raw,applied});node.nodeValue=applied;}
+  }
+ }
+}
+function restoreHeaderCopy(){
+ for(const [node,original] of headerOriginals)if(node.isConnected&&node.nodeValue===original.applied)node.nodeValue=original.raw;
+ headerOriginals.clear();
 }
 function workspaceCopy(){
  const active=wmq.matches&&document.documentElement.dataset.v875View==='comparador';
@@ -11400,7 +11416,7 @@ function makePager(){
 }
 function reset(){
  if(!overlay.hasAttribute('data-mc882'))return;
- clearTimeout(timer);overlay.removeAttribute('data-mc882');table.removeAttribute('data-mc882-sized');scroll.style.removeProperty('--mc882-label');
+ clearTimeout(timer);restoreHeaderCopy();overlay.removeAttribute('data-mc882');table.removeAttribute('data-mc882-sized');scroll.style.removeProperty('--mc882-label');
  for(const k of ['--mc882-label','--mc882-fund','--mc882-total'])table.style.removeProperty(k);
  table.querySelectorAll('[data-mc882-short]').forEach(el=>el.removeAttribute('data-mc882-short'));
  pager?.remove();pager=null;layout=null;header=null;
@@ -11410,7 +11426,7 @@ function sync(){
  if(!mq.matches||!overlay.classList.contains('open')||overlay.dataset.v826Bound==='1'){reset();return;}
  const h=table.querySelector('thead tr'),n=h?.querySelectorAll('th.ct-fundo').length||0;if(!n)return;
  const width=scroll.clientWidth;if(width<=0)return;
- overlay.setAttribute('data-mc882','');labels();
+ overlay.setAttribute('data-mc882','');labels();headerCopy();
  if(!pager||!pager.isConnected)makePager();
  const label=Math.max(88,Math.min(112,Math.floor(width*.27))),visible=Math.min(n,width>=320?2:1),fund=(width-label)/visible,total=label+fund*n;
  const changed=header!==h||layout?.width!==width||layout?.n!==n;
@@ -11530,5 +11546,35 @@ function init(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
+<!-- V932.8.85 — acabamento visual exclusivamente no resultado mobile. -->
+<style id="mobile-comparador-polish-v932885">
+@media (max-width:820px), (pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px){
+ html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc882] #comparTable#comparTable#comparTable thead th.ct-fundo{padding:4px 6px 45px!important}
+ html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc882] #comparTable#comparTable#comparTable thead th.ct-fundo .ct-fundo-nome{font:650 12px/1.22 Inter,system-ui,sans-serif!important;letter-spacing:0!important;word-break:normal!important;overflow-wrap:anywhere!important}
+ html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc882] #comparTable#comparTable#comparTable thead th.ct-fundo .ct-fundo-meta-v756{inset:auto 5px 0 5px!important}
+ html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc882] #comparTable#comparTable#comparTable thead th.ct-fundo .ct-fundo-meta-left-v756{gap:1px!important;justify-content:center!important}
+ html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc882] #comparTable#comparTable#comparTable tbody .ct-indicator-label-v757[data-mc882-short]{display:flex!important;flex-wrap:nowrap!important;align-items:flex-start!important;gap:3px!important}
+ html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc882] #comparTable#comparTable#comparTable tbody .ct-indicator-label-v757[data-mc882-short]::before{display:block!important;min-width:0!important;flex:0 1 auto!important;overflow-wrap:normal!important;word-break:normal!important}
+ html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc882] #comparTable#comparTable#comparTable tbody .ct-indicator-label-v757[data-mc882-short] .ct-help-v757{display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;margin:1px 0 0!important;line-height:1.35!important}
+ html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc882] #comparTable#comparTable#comparTable tbody tr[data-mc880-band]>th:has(>button[data-mc885-cad-toggle]){padding:0 5px!important}
+ html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc882] #comparTable#comparTable#comparTable tbody tr[data-mc880-band]>th>button[data-mc885-cad-toggle]{
+  width:min(100%,calc(100vw - 12px))!important;min-height:44px!important;justify-content:space-between!important;
+  padding:0 3px!important;box-sizing:border-box!important;font:650 10px/1.35 Inter,system-ui,sans-serif!important;
+  text-transform:uppercase!important;letter-spacing:.045em!important
+ }
+ html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc882] #comparTable#comparTable#comparTable tbody button[data-mc885-cad-toggle]::after{
+  content:"";width:8px;height:8px;flex:0 0 8px;margin:0 7px 3px 3px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)
+ }
+ html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc882] #comparTable#comparTable#comparTable tbody button[data-mc885-cad-toggle][aria-expanded="true"]::after{transform:rotate(225deg);margin-bottom:0;margin-top:3px}
+ html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc882] #comparTable#comparTable#comparTable tbody button[data-mc885-cad-toggle]:focus-visible{outline:2px solid #e5a93c!important;outline-offset:-2px!important}
+ html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc882] #comparTable#comparTable#comparTable tbody .ct-value-wrap-v757{gap:4px!important;align-items:center!important;justify-content:flex-start!important}
+ html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc882] #comparTable#comparTable#comparTable tbody .ct-value-wrap-v757>.ct-cell-text-v728{order:0!important;min-width:0!important}
+ html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc882] #comparTable#comparTable#comparTable tbody .ct-value-wrap-v757>.ct-best-trophy-v757{order:1!important;flex:0 0 11px!important;margin:0!important}
+ html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc882] #comparTable#comparTable#comparTable tbody tr:has(.ct-indicator-label-v757[data-mc882-short="CNPJ"]) .ct-cell-text-v728{
+  font:500 11px/1.35 Inter,system-ui,sans-serif!important;letter-spacing:-.015em!important;font-variant-numeric:tabular-nums!important;
+  white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important
+ }
+}
+</style>
 </body>
 </html>
