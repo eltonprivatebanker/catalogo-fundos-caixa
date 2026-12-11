@@ -11734,7 +11734,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function mobileRanking887(){
 'use strict';
 const mq=matchMedia('(max-width:820px)'),root=document.documentElement;
-let section,legacy,host,results,high,summary,filterStatus,strategiesBox,frame=0,lastKey='',expanded=false;
+let section,legacy,host,results,high,summary,filterStatus,clearBtn,sheet,sheetTitle,sheetList,sheetSearch,sheetActions,sheetTrigger,sheetKey,draft=[],frame=0,lastKey='',expanded=false;
+const hiddenLegacy=new Map();
 const defaults=()=>({period:'12m',view:'geral',universe:'todos',categories:[],risk:'',audience:'',strategies:[],amount:'',fee:'',liquidity:''});
 let state=defaults(),fields={};
 const labels={geral:'Ranking geral',lideres:'Líder por categoria',negativos:'Retornos negativos',mes:'Mês',ano:'Ano','12m':'12 meses'};
@@ -11750,30 +11751,73 @@ function val(n){return el('span','mr-val '+(n>0?'mr-positive':n<0?'mr-negative':
 function change(){expanded=false;lastKey='';syncControls();schedule();}
 function segment(key,options){const wrap=el('div','mr-seg');fields[key]={options,buttons:[]};for(const [v,label] of options){const b=button(label,()=>{state[key]=v;change();});fields[key].buttons.push([v,b]);wrap.append(b);}return wrap;}
 function choices(key,title,options,multi=false,searchable=false){
- const wrap=el('div','mr-field');wrap.append(el('span','mr-label',title));
- const d=el('details'),sum=el('summary'),list=el('div','mr-choices');
- d.append(sum);let search=null;
- if(searchable){search=el('input');search.type='search';search.placeholder='Buscar estratégia';search.setAttribute('aria-label','Buscar estratégia');d.append(search);}
- d.append(list);wrap.append(d);
- fields[key]={options,multi,sum,list,detail:d,search};
- if(search)search.addEventListener('input',()=>paint(key));
- paint(key);return wrap;
+ const wrap=el('div','mr-field');const label=el('span','mr-label',title);wrap.append(label);
+ const trigger=button('',()=>openSheet(key));trigger.className='mr889-trigger';trigger.setAttribute('aria-haspopup','dialog');trigger.setAttribute('aria-expanded','false');
+ trigger.setAttribute('aria-controls','mr889Sheet');wrap.append(trigger);
+ fields[key]={options,multi,title,trigger,searchable};paint(key);return wrap;
 }
 function paint(key){
- const f=fields[key];if(!f?.list)return;
+ const f=fields[key];if(!f?.trigger)return;
  const selected=f.multi?state[key]:[state[key]];
- const query=String(f.search?.value||'').toLowerCase();
- const options=f.multi?[['','Todas'],...f.options]:f.options;
- f.list.replaceChildren();
- for(const [v,label] of options){if(query&&v&&!label.toLowerCase().includes(query))continue;
- const b=button(label,()=>{if(f.multi){state[key]=!v?[]:state[key].includes(v)?state[key].filter(x=>x!==v):[...state[key],v];}else{state[key]=v;f.detail.open=false;}change();});
- b.setAttribute('aria-pressed',String(f.multi?!v?!selected.length:selected.includes(v):selected.includes(v)));f.list.append(b);}
- f.sum.textContent=f.multi?selected.length?selected.length===1?(f.options.find(x=>x[0]===selected[0])?.[1]||'1 selecionado'):selected.length+' selecionados':'Todas':f.options.find(x=>x[0]===state[key])?.[1]||'Todos';
+ const text=f.multi?selected.length?selected.length===1?(f.options.find(x=>x[0]===selected[0])?.[1]||'1 selecionado'):selected.length+' selecionados':'Todas':f.options.find(x=>x[0]===state[key])?.[1]||'Todos';
+ f.trigger.textContent=text;f.trigger.setAttribute('aria-label',f.title+': '+text);
+}
+function fold(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
+function paintSheet(){
+ const f=fields[sheetKey];if(!f)return;
+ const query=fold(sheetSearch.value);const selected=f.multi?draft:[state[sheetKey]];
+ sheetList.replaceChildren();
+ for(const [v,label] of f.options){
+  if(query&&!fold(label).includes(query))continue;
+  const b=button('',()=>{
+   if(f.multi){draft=draft.includes(v)?draft.filter(x=>x!==v):[...draft,v];paintSheet();const match=Array.from(sheetList.children).find(n=>n.dataset.value===v);match?.focus({preventScroll:true});}
+   else{state[sheetKey]=v;closeSheet();change();}
+  });
+  b.dataset.value=v;b.className='mr889-option';b.setAttribute('aria-pressed',String(selected.includes(v)));
+  b.append(el('span','mr889-option-label',label),el('span','mr889-mark',selected.includes(v)?'✓':''));sheetList.append(b);
+ }
+ if(!sheetList.childElementCount)sheetList.append(el('p','mr-meta','Nenhuma opção encontrada.'));
+ sheetActions.hidden=!f.multi;
+}
+function closeSheet(){
+ if(sheet?.open)sheet.close();
+}
+function openSheet(key){
+ const f=fields[key];if(!f)return;
+ if(sheet.open)closeSheet();
+ sheetKey=key;sheetTrigger=f.trigger;draft=f.multi?[...state[key]]:[];
+ sheetTitle.textContent='Selecionar '+f.title.toLowerCase();sheetSearch.hidden=!f.searchable;sheetSearch.value='';
+ paintSheet();sheetList.scrollTop=0;sheetTrigger.setAttribute('aria-expanded','true');
+ try{sheet.showModal();sheetTitle.focus({preventScroll:true});}
+ catch(err){sheetTrigger.setAttribute('aria-expanded','false');console.error('[Ranking mobile] Seletor indisponível',err);}
+}
+function buildSheet(){
+ sheet=el('dialog','mr889-sheet');sheet.id='mr889Sheet';sheet.setAttribute('aria-labelledby','mr889SheetTitle');
+ const head=el('div','mr889-sheet-head');sheetTitle=el('h3');sheetTitle.id='mr889SheetTitle';sheetTitle.tabIndex=-1;
+ const close=button('×',closeSheet);close.setAttribute('aria-label','Fechar seleção');head.append(sheetTitle,close);
+ sheetSearch=el('input');sheetSearch.type='search';sheetSearch.placeholder='Buscar estratégia';sheetSearch.setAttribute('aria-label','Buscar estratégia');sheetSearch.addEventListener('input',paintSheet);
+ sheetList=el('div','mr889-sheet-list');sheetActions=el('div','mr889-sheet-actions');
+ const clear=button('Limpar',()=>{draft=[];paintSheet();}),apply=button('Aplicar seleção',()=>{const key=sheetKey;state[key]=[...draft];closeSheet();change();});apply.className='mr889-apply';sheetActions.append(clear,apply);
+ sheet.append(head,sheetSearch,sheetList,sheetActions);
+ sheet.addEventListener('click',ev=>{if(ev.target===sheet){const r=sheet.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)closeSheet();}});
+ sheet.addEventListener('close',()=>{if(sheet.open)return;sheetTrigger?.setAttribute('aria-expanded','false');sheetTrigger?.focus({preventScroll:true});sheetKey=null;sheetTrigger=null;draft=[];});
+ host.append(sheet);
+}
+function hideLegacy(){
+ for(const n of section.querySelectorAll('.ranking-head,.ranking-title-hero-v305,.ranking-mobile-toolbar-v617,#r932815Quick,#r932815Advanced,.ranking-layout-v136')){
+  if(host.contains(n)||n.contains(host))continue;
+  if(!hiddenLegacy.has(n))hiddenLegacy.set(n,[n.style.getPropertyValue('display'),n.style.getPropertyPriority('display')]);
+  if(n.style.getPropertyValue('display')!=='none'||n.style.getPropertyPriority('display')!=='important')n.style.setProperty('display','none','important');
+ }
+}
+function restoreLegacy(){
+ for(const [n,[value,priority]] of hiddenLegacy){if(value)n.style.setProperty('display',value,priority);else n.style.removeProperty('display');}
+ hiddenLegacy.clear();
 }
 function syncControls(){
  for(const [key,f] of Object.entries(fields)){
  if(f.buttons)f.buttons.forEach(([v,b])=>b.setAttribute('aria-pressed',String(state[key]===v)));
- else if(f.list)paint(key);
+ else if(f.trigger)paint(key);
  else if(f.input&&f.input.value!==state[key])f.input.value=state[key];
  }
  const count=Number(!!state.risk)+Number(!!state.audience)+Number(!!state.strategies.length)+Number(!!state.amount)+Number(!!state.fee)+Number(!!state.liquidity);
@@ -11781,6 +11825,7 @@ function syncControls(){
  const active=[];if(state.universe!=='todos')active.push(fields.universe.options.find(x=>x[0]===state.universe)?.[1]);if(state.categories.length)active.push(state.categories.length+' categoria(s)');if(count)active.push(count+' filtro(s) adicional(is)');
  filterStatus.textContent=active.filter(Boolean).join(' · ');
  filterStatus.hidden=!active.length;
+ if(clearBtn)clearBtn.hidden=!active.length;
 }
 function field(key,title,placeholder){const w=el('label','mr-field');w.append(el('span','mr-label',title));const input=el('input');input.type='text';input.inputMode='decimal';input.placeholder=placeholder;input.autocomplete='off';input.addEventListener('change',()=>{state[key]=input.value.trim();change();});w.append(input);fields[key]={input};return w;}
 function build(){
@@ -11795,11 +11840,11 @@ function build(){
  const values=el('div','mr-pair');values.append(field('amount','Valor disponível (R$)','10.000,00'),field('fee','Taxa adm. máxima (% a.a.)','1,00'));
  body.append(values,choices('liquidity','Pagamento do resgate (até)',[['','Qualquer prazo'],...['0','1','5','30'].map(x=>[x,'D+'+x+' (du)'])]),el('p','mr-note','Filtros cadastrais históricos. Campos ausentes são excluídos quando o critério correspondente é aplicado.'));
  advanced.append(body);filters.append(advanced);
- filterStatus=el('p','mr-active');filters.append(filterStatus,button('Limpar filtros',()=>{const view=state.view,period=state.period;state=defaults();state.view=view;state.period=period;for(const f of Object.values(fields))if(f.detail)f.detail.open=false;change();}));
+ filterStatus=el('p','mr-active');clearBtn=button('Limpar filtros',()=>{const view=state.view,period=state.period;state=defaults();state.view=view;state.period=period;closeSheet();change();});clearBtn.className='mr889-clear';filters.append(filterStatus,clearBtn);
  host.append(filters);
  const hd=el('details','mr-box mr-highlights');hd.append(el('summary','','Destaques do período'));high=el('div');hd.append(high);host.append(hd);
  results=el('section','mr-box mr-board');results.setAttribute('aria-label','Resultado do ranking');host.append(results);
- section.append(host);syncControls();
+ buildSheet();section.append(host);syncControls();
 }
 function render(snapshot){
  const s=snapshot;const list=expanded?s.rows:s.rows.slice(0,5);
@@ -11811,12 +11856,12 @@ function render(snapshot){
  const row=el('div','mr-row'),r=entry.row;row.append(el('span','mr-pos',state.view!=='negativos'&&i<3?['🥇','🥈','🥉'][i]:(i+1)+'º'));
  const identity=el('div','mr-name');
  if(typeof window.__openFundSpotlightRowV793==='function'){
- const b=button(name(r),()=>window.__openFundSpotlightRowV793(r,{source:'ranking',position:i+1,period:s.period,periodLabel:labels[s.period],field:s.campo,isLeaderView:state.view==='lideres',view:state.view}));b.setAttribute('aria-label','Ver detalhes de '+r.Fundo);identity.append(b);
+ const b=button(name(r),()=>window.__openFundSpotlightRowV793(r,{source:'ranking',position:i+1,period:s.period,periodLabel:labels[s.period],field:s.campo,isLeaderView:state.view==='lideres',view:state.view}));b.setAttribute('aria-label','Ver detalhes de '+r.Fundo);b.className='mr889-fund';b.replaceChildren(el('span','mr889-fund-title',name(r)),el('span','mr-meta',cat(r)));identity.append(b);
  }else identity.append(el('strong','',name(r)));
- identity.append(el('span','mr-meta',cat(r)));row.append(identity,val(entry.value));results.append(row);
+ if(!identity.querySelector('.mr889-fund'))identity.append(el('span','mr-meta',cat(r)));row.append(identity,val(entry.value));results.append(row);
  });
  }
- const foot=el('div','mr-footer');if(s.rows.length>5)foot.append(button(expanded?'Ver menos':'Ver Top '+s.rows.length,()=>{expanded=!expanded;lastKey='';schedule();}));
+ const foot=el('div','mr-footer');if(s.rows.length>5)foot.append(button(expanded?'Ver menos':'Ver Top '+s.rows.length,()=>{expanded=!expanded;lastKey='';schedule();if(!expanded)requestAnimationFrame(()=>results.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));}));
  if(s.excluded)foot.append(el('p','mr-note',s.excluded+' sem histórico completo no período.'));
  if(state.universe==='abertos')foot.append(el('p','mr-note','Captação: cadastro histórico; confirme vigência na fonte oficial.'));
  foot.append(el('p','mr-note','Rentabilidade histórica não garante resultados futuros.'));results.append(foot);
@@ -11824,18 +11869,18 @@ function render(snapshot){
 }
 function run(){
  frame=0;const active=mq.matches&&root.dataset.v875View==='rankings';
- if(!active){section.removeAttribute('data-mr887');return;}
+ if(!active){closeSheet();restoreLegacy();section.removeAttribute('data-mr887');return;}
  if(typeof window.__rankingMobileSnapshotV932887!=='function')return;
  try{
  if(!host)build();
- const s=window.__rankingMobileSnapshotV932887(state);if(!s){section.removeAttribute('data-mr887');return;}
+ const s=window.__rankingMobileSnapshotV932887(state);if(!s){restoreLegacy();section.removeAttribute('data-mr887');return;}
  const options=s.strategies.map(x=>[x,x]);
- if(JSON.stringify(fields.strategies.options)!==JSON.stringify(options)){fields.strategies.options=options;paint('strategies');}
+ if(JSON.stringify(fields.strategies.options)!==JSON.stringify(options)){fields.strategies.options=options;paint('strategies');if(sheet?.open&&sheetKey==='strategies')paintSheet();}
  const key=JSON.stringify([state,expanded,s.loaded,s.invalid,s.total,s.excluded,s.rows.map(x=>[x.row.Fundo,x.row.Categoria,x.value]),s.best?.row.Fundo,s.best?.value,s.worst?.row.Fundo,s.worst?.value]);
  if(key!==lastKey){render(s);lastKey=key;}
  if(host.parentNode!==section||!results.childElementCount)throw Error('Ranking mobile não montado');
- section.setAttribute('data-mr887','');
- }catch(err){section.removeAttribute('data-mr887');lastKey='';console.error('[Ranking mobile V932.8.88] Fallback para ranking anterior',err);}
+ section.setAttribute('data-mr887','');hideLegacy();
+ }catch(err){closeSheet();restoreLegacy();section.removeAttribute('data-mr887');lastKey='';console.error('[Ranking mobile V932.8.89] Fallback para ranking anterior',err);}
 }
 function schedule(){if(!frame)frame=requestAnimationFrame(run);}
 function init(){section=document.getElementById('rankingsSection');legacy=document.getElementById('rankingGrid');if(!section||!legacy)return;new MutationObserver(schedule).observe(legacy,{childList:true,subtree:true,characterData:true});new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['data-v875-view']});mq.addEventListener('change',schedule);window.addEventListener('pageshow',schedule);window.addEventListener('load',schedule,{once:true});schedule();}
@@ -11847,6 +11892,43 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @media(max-width:820px){
 html.v875-real[data-v875-view="rankings"] body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-mr887]>.ranking-head,html.v875-real[data-v875-view="rankings"] body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-mr887]>.ranking-layout-v136{display:none!important}
 html.v875-real[data-v875-view="rankings"] body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-mr887]>#mr887{display:flex!important;visibility:visible!important;opacity:1!important;height:auto!important;max-height:none!important;overflow:visible!important;position:relative!important;transform:none!important}
+}
+</style>
+<!-- V932.8.89 — seletores em painel inferior e compactação do Ranking Mobile. -->
+<style id="mobile-ranking-v932889">
+@media(max-width:820px){
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887{gap:8px!important}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 [hidden]{display:none!important}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr-head{margin:0!important;padding:0!important;min-height:32px!important}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr-box{padding:8px!important;gap:6px!important}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr-seg{gap:4px!important}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr-seg>button{min-height:44px!important;padding:4px 3px!important;font-size:12px!important;line-height:1.25!important}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr-field{gap:3px!important}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr889-trigger{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:6px!important;text-align:left!important;background:#0d1420!important;min-height:44px!important}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr889-trigger::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);flex:none;margin-right:3px}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr889-clear{min-height:44px!important;color:#aebbd0!important}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr-advanced>summary,html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr-highlights>summary{padding:0 2px!important;margin:0!important;min-height:44px!important}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr-highlights{padding:0 9px!important;gap:0!important}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr-highlights[open]{padding-bottom:8px!important}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr-board{padding:0!important;gap:0!important;scroll-margin-top:12px}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr-board-head{padding:9px 10px 6px!important;gap:2px!important}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr-columns{padding:5px 10px!important}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr-row{min-height:54px!important;height:auto!important;padding:5px 9px!important;gap:7px!important}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr-name{gap:1px!important;min-width:0!important}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr-name button.mr889-fund{position:relative!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;gap:2px!important;min-height:44px!important;height:auto!important;padding:2px 0!important;line-height:1.3!important}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr889-fund-title::after{content:" ↗";font-size:10px;color:#e5a93c}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr-footer{padding:8px 10px!important;gap:6px!important}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr889-sheet{position:fixed!important;inset:auto 0 0!important;margin:0 auto!important;width:100%!important;max-width:540px!important;max-height: min(78dvh,620px)!important;height:auto!important;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px))!important;border:1px solid #344155!important;border-radius:16px 16px 0 0!important;background:#111827!important;color:#edf1f7!important;overflow:hidden!important;box-sizing:border-box!important}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr889-sheet:not([open]){display:none!important}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr889-sheet[open]{display:flex!important;flex-direction:column!important;gap:8px!important}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr889-sheet::backdrop{background:rgba(0,0,0,.65)}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr889-sheet-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;flex:none!important}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr889-sheet-head button{width:44px!important;height:44px!important;flex:none!important;font-size:20px!important}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr889-sheet-list{display:flex!important;flex-direction:column!important;gap:4px!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain!important;touch-action:pan-y!important}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr889-option{display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;text-align:left!important;min-height:44px!important}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr889-mark{color:#e5a93c!important;width:18px!important;text-align:center!important}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr889-sheet-actions{display:grid!important;grid-template-columns:1fr 2fr!important;gap:8px!important;flex:none!important}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr889-apply{background:#e5a93c!important;color:#15100a!important;border-color:#e5a93c!important}
 }
 </style>
 </body>
