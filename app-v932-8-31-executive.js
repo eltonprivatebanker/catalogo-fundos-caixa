@@ -26422,7 +26422,7 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
       document.documentElement.dataset.v875View,document.documentElement.dataset.v875Market,!!window.Chart,
       keys,Object.values(maps).map(map=>keys.map(key=>map.get(key) ?? null)),
       [cdiCard.acum_12m,cdiCard.acum_ano_com_parcial,cdiCard.acum_ano,cdiCard.ano,
-       ipcaCard.acum_12m,ipcaCard.acum_ano,ipcaCard.ano,ibovIdx.acum_12m,ibovCard.acum_12m,ibovIdx.acum_ano,ibovCard.acum_ano,
+       ipcaCard.acum_12m,ipcaCard.acum_ano,ipcaCard.ano,ipcaCard.label_mes,ibovIdx.acum_12m,ibovCard.acum_12m,ibovIdx.acum_ano,ibovCard.acum_ano,
        dolarIdx.acum_12m,dolarCard.acum_12m,dolarIdx.acum_ano,dolarCard.acum_ano],
       ['sp500','nasdaq','dow'].map(k=>directIndexCandidatesV576(dados,k,range==='12m'?'12m':'year',usCurrency))
     ]) : null;
@@ -26449,10 +26449,14 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
       summaryValueForKeysV449(cdiMap, keys, range === '12m' ? [cdiCard.acum_12m] : [cdiCard.acum_ano_com_parcial, cdiCard.acum_ano, cdiCard.ano]),
       'CDI'
     );
+    // IPCA has a publication lag. Its official trailing 12M ends at its own latest published month.
+    const ipcaPublishedRefV932841 = String(ipcaCard.label_mes || '').trim();
+    const ipcaPublished12V932841 = toNumV445(ipcaCard.acum_12m);
+    const ipcaHasPublished12V932841 = range==='12m' && !!ipcaPublishedRefV932841 && ipcaPublished12V932841!==null;
     setSummaryV445(
       'monthlySummaryIpcaV445',
-      summaryValueForKeysV449(ipcaMap, keys, range === '12m' ? [ipcaCard.acum_12m] : [ipcaCard.acum_ano, ipcaCard.ano]),
-      'IPCA'
+      ipcaHasPublished12V932841 ? ipcaPublished12V932841 : (range==='12m' && !monthlySeriesCoverageV799(ipcaMap,keys).complete ? null : summaryValueForKeysV449(ipcaMap, keys, [ipcaCard.acum_ano, ipcaCard.ano])),
+      ipcaHasPublished12V932841 ? 'IPCA · 12M · '+ipcaPublishedRefV932841 : 'IPCA'
     );
     setSummaryV445(
       'monthlySummaryIbovV445',
@@ -26489,7 +26493,17 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
       ['monthlySummarySp500V576',sp500Map],
       ['monthlySummaryNasdaqV576',nasdaqMap],
       ['monthlySummaryDowV576',dowMap]
-    ].forEach(([id,map]) => setSummaryCoverageV799(id,map,keys,summaryRangeLabelV799));
+    ].forEach(([id,map]) => {
+      if(id==='monthlySummaryIpcaV445' && ipcaHasPublished12V932841){
+        const article=document.getElementById(id)?.closest('article');
+        if(article){
+          const note='IPCA acumulado em 12 meses até '+ipcaPublishedRefV932841+'; referência própria do último mês publicado na base, pode diferir da janela dos demais indicadores.';
+          article.dataset.monthlyCoverageV799='complete';
+          if(article.title!==note)article.title=note;
+          if(article.getAttribute('aria-description')!==note)article.setAttribute('aria-description',note);
+        }
+      }else setSummaryCoverageV799(id,map,keys,summaryRangeLabelV799);
+    });
 
     // V789 — a tabela prioriza o dado mais recente.
     // A ordem cronológica original de `keys` permanece intacta para o gráfico.
