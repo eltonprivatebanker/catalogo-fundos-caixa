@@ -340,7 +340,7 @@ html.desktop-ranking-stable-v566 body #rankingsSection .ranking-toolbar-v136{wid
   else cleanupLegacyUi();
 })();
 </script>
-<script defer="" src="app-v932-8-31-executive.js?v=932831"></script>
+<script defer="" src="app-v932-8-31-executive.js?v=932834"></script>
 
 <style id="desktop-detail-cleanup-v505-critical-inline">
 @media (min-width:769px){
@@ -4648,7 +4648,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <small id="desktopNavUpdateSubV730">Aguardando sincronização</small>
 <div class="v932829-status-row"><small class="v9328a-base-notice">Em conferência</small><a class="base-sources-link-v929" data-v932826-route="fontes" href="#fontes" aria-label="Fontes e metodologia" title="Fontes e metodologia"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></a></div>
 </div>
-<small id="platformVersionV917">v932.8.33</small>
+<small id="platformVersionV917">v932.8.34</small>
 </div>
 </nav>
 <!-- ════════════════ BLOCO 1: QUEBRA-GELO — visão geral ════════════════ -->
@@ -9376,7 +9376,7 @@ html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-mer
 <script id="v932831-selic-refinement-js">
 (()=>{'use strict';const root=document.documentElement;let ro,frame=0,last='',legacyOwned=new Map();
 const active=()=>root.dataset.v875View==='mercado'&&root.dataset.v875Market==='selic'&&matchMedia('(min-width:769px)').matches;
-function semantics(){const section=document.querySelector('#sec-mercado .rates-reference-v167');const clean=section?.querySelector('#ratesDesktopCleanV745[data-rates-v932822]');const title=document.getElementById('ratesReferenceTitleV167');if(active()&&clean&&title&&title.textContent!=='Taxas de referência')title.textContent='Taxas de referência';const heading=document.getElementById('copomTitleV932821');if(active()&&heading){const year=heading.textContent.match(/\b20\d{2}\b/)?.[0];if(year){const t='Decisões do Copom · '+year;if(heading.textContent!==t)heading.textContent=t;}}
+function semantics(){const section=document.querySelector('#sec-mercado .rates-reference-v167');const clean=section?.querySelector('#ratesDesktopCleanV745[data-rates-v932822]');const title=document.getElementById('ratesReferenceTitleV167');if(active()&&clean&&title&&title.textContent!=='Taxas de referência')title.textContent='Taxas de referência';const heading=document.getElementById('copomTitleV932821');if(active()&&heading){const year=heading.textContent.match(/\b20\d{2}\b/)?.[0];if(year){const t='Copom · '+year;if(heading.textContent!==t)heading.textContent=t;}}
 const hide=!!(active()&&clean);if(hide){for(const el of section.querySelectorAll(':scope > .rates-summary-v167,:scope > .rates-detail-grid-v167')){if(!legacyOwned.has(el))legacyOwned.set(el,{aria:el.getAttribute('aria-hidden'),inert:el.hasAttribute('inert')});el.setAttribute('aria-hidden','true');el.setAttribute('inert','');}}else{for(const [el,old] of legacyOwned){if(old.aria===null)el.removeAttribute('aria-hidden');else el.setAttribute('aria-hidden',old.aria);if(!old.inert)el.removeAttribute('inert');}legacyOwned.clear();}}
 function schedule(){cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{semantics();const el=document.getElementById('econSparkSelicV367');if(!active()||!el||!el.getClientRects().length||el.clientWidth<100){last='';return;}const css=getComputedStyle(el),w=Math.round(el.clientWidth-(parseFloat(css.paddingLeft)||0)-(parseFloat(css.paddingRight)||0)),h=Math.round(Math.max(200,Math.min(260,innerHeight*.28))),key=w+'x'+h;if(key===last&&el.dataset.selicGeometryV932831===key)return;last=key;if(el.dataset.selicGeometryV932831!==key&&typeof econRenderTargetV378==='function'&&el.querySelector('svg.econ-selic-legacy-svg-v380'))econRenderTargetV378('selic');});}
 function init(){const el=document.getElementById('econSparkSelicV367');if(el&&window.ResizeObserver){ro=new ResizeObserver(schedule);ro.observe(el);}if(el)new MutationObserver(schedule).observe(el,{childList:true});new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['data-v875-view','data-v875-market']});const section=document.querySelector('#sec-mercado .rates-reference-v167');if(section)new MutationObserver(schedule).observe(section,{childList:true});const title=document.getElementById('ratesReferenceTitleV167');if(title)new MutationObserver(schedule).observe(title,{childList:true,characterData:true,subtree:true});addEventListener('resize',schedule,{passive:true});addEventListener('load',schedule,{once:true});schedule();}
@@ -9514,5 +9514,19 @@ function install(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
 })();</script>
+<style id="v932834-selic-semantic">
+@media(min-width:769px){
+html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-mercado#sec-mercado #ratesDesktopCleanV745#ratesDesktopCleanV745[data-rates-v932822] .rates-clean-kpi-v745>em.jp-redundant-v932834,
+html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-mercado#sec-mercado #ratesDesktopCleanV745#ratesDesktopCleanV745[data-rates-v932822] .rates-clean-kpi-v745>#ratesV745LastDecisionV932821.jp-confirmed-v932834,
+html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-mercado#sec-mercado #ratesDesktopCleanV745#ratesDesktopCleanV745[data-rates-v932822] .rates-clean-meeting-v745>.num{display:none!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-mercado#sec-mercado #ratesDesktopCleanV745#ratesDesktopCleanV745[data-rates-v932822] .rates-clean-meeting-v745{gap:8px!important;padding-inline:10px!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-mercado#sec-mercado #ratesDesktopCleanV745#ratesDesktopCleanV745[data-rates-v932822] .rates-clean-copom-v745 header .copom-source-v932821{font-size:11px!important;color:#a3afc2!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-mercado#sec-mercado #ratesDesktopCleanV745#ratesDesktopCleanV745[data-rates-v932822] .rates-clean-recent-v745>header{display:flex!important;align-items:baseline!important;justify-content:flex-start!important;flex-wrap:wrap!important;gap:5px 8px!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-mercado#sec-mercado #ratesDesktopCleanV745#ratesDesktopCleanV745[data-rates-v932822] .rates-clean-recent-v745>header>#ratesCdiPartialV932822{margin-left:auto!important;padding:0!important;text-align:right!important;font:400 11px/1.4 Inter,system-ui,sans-serif!important;color:#a3afc2!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-mercado#sec-mercado #ratesDesktopCleanV745#ratesDesktopCleanV745[data-rates-v932822] .rates-clean-recent-v745>header>#ratesCdiPartialV932822:empty{display:none!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #v932812RateNav#v932812RateNav>div:first-child{display:none!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #v932812RateNav#v932812RateNav{justify-content:flex-end!important}
+}
+</style>
 </body>
 </html>
