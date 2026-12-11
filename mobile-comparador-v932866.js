@@ -42,6 +42,7 @@ function setupOverlay(){
  const open=overlay.classList.contains('open');
  if(!mq.matches||!open){
   insights.querySelector('#mc866InsightsToggle')?.remove();
+  const generated=insights.querySelector('[data-mc866-generated-id]');if(generated){generated.removeAttribute('id');generated.removeAttribute('data-mc866-generated-id');}
   insights.removeAttribute('data-mc866-ready');insights.removeAttribute('data-mc866-expanded');
   overlay.querySelector('#mc866ScrollHint')?.remove();overlay.removeAttribute('data-mc866-mobile');
   overlayWasOpen=false;insightsOpen=false;return;
