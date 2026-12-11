@@ -174,6 +174,36 @@ const sectionSpecs=[
  ['docs','Documentos oficiais',59],['reading','Leitura consultiva',69]
 ];
 let sectionId=0;
+// V932.8.65 — estado de leitura por identidade do fundo, independente do DOM.
+const mobileDetailStates=new Map();
+function detailKey(card){
+ const item=rowFor(card);
+ const name=String(item?.row?.Fundo||card.querySelector('.fund-card-list-name')?.textContent||'').trim();
+ const cnpj=String(item?.row?.CNPJ||card.querySelector('.fund-cnpj-value-mobile-v238')?.textContent||'').replace(/\D/g,'');
+ const code=String(card.querySelector('.fund-code-chip')?.textContent||'').trim();
+ return name?JSON.stringify([cnpj,code,name]):null;
+}
+function detailState(card){
+ const key=detailKey(card);if(!key)return null;
+ if(!mobileDetailStates.has(key))mobileDetailStates.set(key,{open:card.classList.contains('open'),sections:new Map()});
+ return mobileDetailStates.get(key);
+}
+function captureDetailIntent(event){
+ if(!active()||!cards)return;
+ const trigger=event.target?.closest?.('.fund-card-detail-btn');
+ const card=trigger?.closest('.fund-card-mobile-v26');
+ if(!card||!cards.contains(card))return;
+ const state=detailState(card);if(state)state.open=!card.classList.contains('open');
+ schedule();
+}
+function restoreDetailState(card){
+ const state=detailState(card);if(!state)return;
+ if(card.classList.contains('open')!==state.open)card.classList.toggle('open',state.open);
+ const panel=card.querySelector('.fund-card-list-expanded'),trigger=card.querySelector('.fund-card-detail-btn');
+ const hidden=String(!state.open),expanded=String(state.open);
+ if(panel&&panel.getAttribute('aria-hidden')!==hidden)panel.setAttribute('aria-hidden',hidden);
+ if(trigger&&trigger.getAttribute('aria-expanded')!==expanded)trigger.setAttribute('aria-expanded',expanded);
+}
 function refineSections(panel,card){
  const byGroup={facts:[],liquidity:[],docs:[],reading:[]};
  for(const el of panel.querySelectorAll('[data-mc8622-order]')){
@@ -190,11 +220,12 @@ function refineSections(panel,card){
   if(!byGroup[key].length){button?.remove();continue;}
   if(!button){
    button=document.createElement('button');button.type='button';button.className='mc863-section';button.dataset.section=key;
-   button.textContent=label;button.setAttribute('aria-expanded',String(key==='facts'));
+   button.textContent=label;button.setAttribute('aria-expanded',String(detailState(card)?.sections.get(key)??(key==='facts')));
    button.addEventListener('click',event=>{
     event.preventDefault();event.stopPropagation();
     if(!active())return;
     const open=button.getAttribute('aria-expanded')!=='true';
+    detailState(card)?.sections.set(key,open);
     button.setAttribute('aria-expanded',String(open));panel.toggleAttribute('data-mc863-open-'+key,open);
     if(!open)requestAnimationFrame(()=>{if(button.isConnected&&button.getBoundingClientRect().top<0)button.scrollIntoView({block:'nearest',behavior:'instant'});});
    });
@@ -282,6 +313,7 @@ function clearDetailPresentation(){
  });
 }
 function present(card){
+ restoreDetailState(card);
  refineCardHierarchy(card);
  refineDetails(card);
  const category=card.querySelector('.fund-card-list-tags .cat-badge');
@@ -342,6 +374,7 @@ function disable(){
  observer?.disconnect();observer=null;searchObserver?.disconnect();searchObserver=null;searchJump?.remove();searchJump=null;restoreCardHierarchy();restoreCopy();clearDetailPresentation();open(false);toolbar?.remove();status?.remove();
  for(const [el,old] of originals){if(el.isConnected&&el.textContent===old.formatted)el.textContent=old.text;el.removeAttribute('data-mc862-sign');}
  originals.clear();cards?.querySelectorAll('.mc862Compare').forEach(b=>b.remove());
+ mobileDetailStates.clear();
  root.removeAttribute('data-mobile-catalog-v932862');shell=cards=toolbar=status=sort=toggle=clear=null;
 }
 function enable(){
@@ -375,6 +408,7 @@ function init(){
  const count=$('comparNavCountV723');if(count){countObserver=new MutationObserver(syncCompareCount);countObserver.observe(count,{subtree:true,childList:true,characterData:true});}
  window.addEventListener('scroll',syncSearchJump,{passive:true,capture:true});
  mq.addEventListener('change',enable);
+ document.addEventListener('click',captureDetailIntent,true);
  document.addEventListener('input',schedule);document.addEventListener('change',schedule);document.addEventListener('click',schedule);
  document.addEventListener('elton:fund-cards-rendered',enable);
  window.addEventListener('pageshow',()=>{enable();syncCompareCount();});
