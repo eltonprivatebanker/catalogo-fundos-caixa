@@ -4649,7 +4649,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <small id="desktopNavUpdateSubV730">Aguardando sincronização</small>
 <div class="v932829-status-row"><small class="v9328a-base-notice">Em conferência</small><a class="base-sources-link-v929" data-v932826-route="fontes" href="#fontes" aria-label="Fontes e metodologia" title="Fontes e metodologia"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></a></div>
 </div>
-<small id="platformVersionV917">v932.8.58</small>
+<small id="platformVersionV917">v932.8.59</small>
 </div>
 </nav>
 <!-- ════════════════ BLOCO 1: QUEBRA-GELO — visão geral ════════════════ -->
@@ -5620,32 +5620,25 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
     </section>
         <aside class="ipca15-preview-v712 is-loading" id="ipca15PreviewV712" aria-labelledby="ipca15TitleV712">
           <div class="ipca15-head-v712">
-            <div class="ipca15-title-wrap-v712">
-              <span aria-hidden="true" class="ipca15-icon-v712">◔</span>
-              <div>
-                <div class="ipca15-title-line-v712">
-                  <h4 id="ipca15TitleV712">IPCA-15</h4>
-                  <span class="ipca15-badge-v712">Prévia da inflação</span>
-                  <small id="ipca15PeriodoV712">Referência: aguardando IBGE</small>
-                </div>
-              </div>
-            </div>
-            <a class="ipca15-source-v712" href="https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9260-indice-nacional-de-precos-ao-consumidor-amplo-15.html?edicao=47841" target="_blank" rel="noopener noreferrer" aria-label="Abrir página oficial do IPCA-15 no IBGE" title="Abrir página oficial do IPCA-15 no IBGE">Fonte: IBGE ↗</a>
+            <div class="iv59PreviewTitle"><h4 id="ipca15TitleV712">IPCA-15</h4><span class="ipca15-badge-v712">Prévia da inflação</span></div>
+            <small id="ipca15PeriodoV712">Referência: aguardando IBGE</small>
           </div>
 
           <div aria-live="polite" class="ipca15-live-v712" id="ipca15DataV712">
             <dl class="ipca15-metrics-v712" aria-label="Resumo do IPCA-15">
+              <div><dt>12 meses</dt><dd id="ipca15DozeV712">—</dd></div>
               <div><dt>No mês</dt><dd id="ipca15MensalV712">—</dd></div>
               <div><dt>No ano</dt><dd id="ipca15AnoV712">—</dd></div>
-              <div><dt>12 meses</dt><dd id="ipca15DozeV712">—</dd></div>
             </dl>
 
             <div class="ipca15-compare-v712" id="ipca15CompareV712">
               <span class="ipca15-compare-label-v712">COMPARAÇÃO COM O IPCA</span>
               <div class="ipca15-compare-copy-v712">
                 <strong id="ipca15CompareTextV712">Comparando com o IPCA oficial…</strong>
-                <details class="iv56-method"><summary>ⓘ Metodologia</summary><small>Período de coleta próprio; não antecipa necessariamente o próximo IPCA. <a class="ipca15-education-v932810" href="https://www.ibge.gov.br/explica/inflacao.php" target="_blank" rel="noopener noreferrer">Entenda a inflação e seus índices ↗</a></small></details>
+                <button type="button" class="iv59Help" popovertarget="iv59PreviewHelp">ⓘ Metodologia</button>
+                <div id="iv59PreviewHelp" class="iv59Popover" popover="auto" role="region" aria-label="Metodologia do IPCA-15"><strong>Sobre o IPCA-15</strong><p>Período de coleta próprio; não antecipa necessariamente o próximo IPCA.</p><a class="ipca15-education-v932810" href="https://www.ibge.gov.br/explica/inflacao.php" target="_blank" rel="noopener noreferrer">Entenda a inflação e seus índices ↗</a><button type="button" class="iv59Close" popovertarget="iv59PreviewHelp" popovertargetaction="hide" aria-label="Fechar metodologia">×</button></div>
               </div>
+              <a class="ipca15-source-v712" href="https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9260-indice-nacional-de-precos-ao-consumidor-amplo-15.html?edicao=47841" target="_blank" rel="noopener noreferrer" aria-label="Abrir página oficial do IPCA-15 no IBGE" title="Abrir página oficial do IPCA-15 no IBGE">Fonte: IBGE ↗</a>
             </div>
           </div>
 
@@ -5714,7 +5707,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
           <div class="iv-upper"><small>Teto da meta</small><strong id="ivMetaUpperV932811">4,50%</strong></div>
         </div>
         <div class="econ-dash-chart-v378 econ-dash-chart-meta-v378" id="econSparkMetaV367" aria-label="Evolução do IPCA acumulado em 12 meses em comparação com a meta central de 3,00% e a faixa de tolerância de 1,50% a 4,50%" role="img"></div>
-        <footer class="iv58MetaFooter"><details><summary>ⓘ Meta e faixa de tolerância</summary><small>Meta e faixa vigentes como referência visual; antes de jan/2025 o regime era anual.</small></details></footer>
+        <footer class="iv58MetaFooter"><button type="button" class="iv59Help" popovertarget="iv59MetaHelp">ⓘ Meta e faixa de tolerância</button><div id="iv59MetaHelp" class="iv59Popover" popover="auto" role="region" aria-label="Meta e faixa de tolerância"><strong>Meta de inflação</strong><p>Meta e faixa vigentes como referência visual; antes de jan/2025 o regime era anual.</p><button type="button" class="iv59Close" popovertarget="iv59MetaHelp" popovertargetaction="hide" aria-label="Fechar metodologia">×</button></div></footer>
       </article>
 
       <article class="econ-dash-card-v378 econ-dash-card-selic-v378" id="mobileSelicV400">
@@ -9017,7 +9010,7 @@ html.v932811-inflation body #sec-graficos :is(#econSparkIpcaV367,#econSparkMetaV
 html.v932811-inflation body #sec-graficos .iv-caption{text-align:center}
 @media(min-width:769px){html.v932811-inflation body #sec-graficos .econ-dashboard-grid-v378{align-items:stretch!important}html.v932811-inflation body #sec-graficos #mobileIpcaMensalV400 #econSparkIpcaV367{padding-bottom:19px!important}}
 @media(max-width:768px){html.v932811-inflation body #sec-graficos :is(#mobileIpcaMensalV400,#mobileIpcaMetaV400){padding:12px!important}html.v932811-inflation body #sec-graficos :is(#mobileIpcaMensalV400,#mobileIpcaMetaV400) .econ-dash-card-head-v378{flex-wrap:wrap!important}html.v932811-inflation body #sec-graficos #mobileIpcaMensalV400 > #ipca15PreviewV712{order:4!important}html.v932811-inflation body #sec-graficos :is(#mobileIpcaMensalV400,#mobileIpcaMetaV400) .econ-dash-card-head-v378 h3{font-size:16px!important}}
-</style><script defer src="inflacao-v932823.js?v=932823"></script><style id="v932812-market-layout">
+</style><script defer src="inflacao-v932823.js?v=932859"></script><style id="v932812-market-layout">
 /* V932.8.12: um único roteador; componentes e ancestrais originais preservados. */
 #v932812RateNav,#v932812InflationRange{display:none}
 html.v875-real[data-v875-view="mercado"]:is([data-v875-market="selic"],[data-v875-market="poupanca"],[data-v875-market="curva"]) body #v932812RateNav{display:flex!important;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 0 0;color:#e8eef8}
@@ -10852,5 +10845,80 @@ html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-gra
 html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #iv58CurrentGrid #inflationOverviewV932856 .iv56-kpis>div:nth-child(2){border-left:1px solid #273447!important;padding-left:10px!important}
 }
 </style>
+
+<style id="v932859-inflation-finish">
+/* V932.8.59 — acabamento visual e estabilidade dos cards de inflação. */
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #iv58CurrentGrid{grid-template-columns:minmax(0,1fr)!important;align-items:stretch!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #iv58CurrentGrid>#inflationOverviewV932856:not([hidden]),html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #iv58CurrentGrid>#ipca15PreviewV712#ipca15PreviewV712{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;width:100%!important;min-width:0!important;padding:12px 14px!important;overflow:visible!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #iv58CurrentGrid :is(.iv58OfficialHead,.ipca15-head-v712){display:flex!important;flex-direction:row!important;align-items:baseline!important;align-self:stretch!important;justify-content:space-between!important;text-align:left!important;gap:4px 8px!important;flex-wrap:wrap!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:none!important;margin:0 0 7px!important;padding:0 0 6px!important;border:0!important;border-bottom:1px solid #273447!important;background:none!important;box-shadow:none!important;min-height:0!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #iv58CurrentGrid .iv59PreviewTitle{display:flex!important;align-items:baseline!important;justify-content:flex-start!important;flex-wrap:wrap!important;gap:4px 8px!important;min-width:0!important;text-align:left!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #iv58CurrentGrid :is(.iv58OfficialHead h3,#ipca15TitleV712){font:700 16px/1.3 Inter,system-ui,sans-serif!important;margin:0!important;padding:0!important;text-align:left!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #iv58CurrentGrid :is(.iv58OfficialHead small,#ipca15PeriodoV712,.ipca15-badge-v712){font:400 12px/1.4 Inter,system-ui,sans-serif!important;color:#a3afc2!important;margin:0!important;padding:0!important;border:0!important;background:none!important;white-space:normal!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #iv58CurrentGrid #ipca15PeriodoV712:before{content:none!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #iv58CurrentGrid #ipca15PreviewV712 #ipca15DataV712{display:flex!important;flex-direction:column!important;flex:1 1 auto!important;align-items:stretch!important;align-self:stretch!important;justify-content:flex-start!important;width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important;gap:6px!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #iv58CurrentGrid :is(#inflationOverviewV932856 .iv56-kpis,#ipca15PreviewV712 .ipca15-metrics-v712){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important;width:100%!important;min-width:0!important;max-width:none!important;align-self:stretch!important;align-items:stretch!important;box-sizing:border-box!important;margin:0!important;padding:0!important;border:0!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #iv58CurrentGrid :is(#inflationOverviewV932856 .iv56-kpis,#ipca15PreviewV712 .ipca15-metrics-v712)>div{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:flex-start!important;min-width:0!important;width:auto!important;gap:3px!important;box-sizing:border-box!important;margin:0!important;padding:0 10px!important;border:0!important;box-shadow:none!important;background:none!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #iv58CurrentGrid :is(#inflationOverviewV932856 .iv56-kpis,#ipca15PreviewV712 .ipca15-metrics-v712)>div:first-child{padding-left:0!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #iv58CurrentGrid :is(#inflationOverviewV932856 .iv56-kpis,#ipca15PreviewV712 .ipca15-metrics-v712)>div+div{border-left:1px solid #273447!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #iv58CurrentGrid :is(.iv56-kpis>div>span,.ipca15-metrics-v712 dt){font:500 12px/1.4 Inter,system-ui,sans-serif!important;color:#a3afc2!important;margin:0!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #iv58CurrentGrid :is(.iv56-kpis>div>strong,.ipca15-metrics-v712 dd){font:700 clamp(22px,1.8vw,29px)/1.15 Inter,system-ui,sans-serif!important;color:#f1f5f9!important;white-space:nowrap!important;margin:0!important;font-variant-numeric:tabular-nums!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #iv58CurrentGrid :is(.iv56-primary>strong,#ipca15DozeV712){font-size:clamp(25px,2vw,32px)!important;color:#e5a93c!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #iv58CurrentGrid #ipca15MensalV712{color:#f1f5f9!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #iv58CurrentGrid #inflationOverviewV932856 .iv56-kpis>div>small{font:400 11px/1.4 Inter,system-ui,sans-serif!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #iv58CurrentGrid #inflationOverviewV932856 #ivMetaGaugeV932811{margin:auto 0 0!important;padding:6px 0 0!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #iv58CurrentGrid #ipca15PreviewV712 #ipca15CompareV712{display:flex!important;align-items:center!important;justify-content:space-between!important;align-self:stretch!important;flex-wrap:wrap!important;box-sizing:border-box!important;gap:5px 8px!important;width:100%!important;min-width:0!important;max-width:none!important;margin:auto 0 0!important;padding:6px 0 0!important;border-top:1px solid #273447!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #iv58CurrentGrid #ipca15PreviewV712 .ipca15-compare-copy-v712{display:flex!important;flex-direction:column!important;align-items:flex-start!important;flex:1 1 auto!important;min-width:0!important;gap:2px!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #iv58CurrentGrid #ipca15PreviewV712 .ipca15-source-v712{margin:0 0 0 auto!important;white-space:nowrap!important;font:400 12px/1.4 Inter,system-ui,sans-serif!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos .iv59Help{appearance:none!important;display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;width:auto!important;min-width:0!important;margin:0!important;padding:3px 0!important;border:0!important;border-radius:4px!important;background:none!important;box-shadow:none!important;color:#a3afc2!important;font:500 12px/1.4 Inter,system-ui,sans-serif!important;cursor:pointer;text-align:left!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos .iv59Help:hover{color:#e5a93c!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos :is(.iv59Help,.iv59Close):focus-visible{outline:2px solid #e5a93c!important;outline-offset:3px!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos .iv59Popover{position:fixed!important;inset:auto!important;margin:0!important;box-sizing:border-box!important;width:min(350px,calc(100vw - 24px))!important;max-height:min(320px,70vh)!important;overflow:auto!important;padding:15px 30px 15px 15px!important;border:1px solid #344359!important;border-radius:10px!important;background:#151e2e!important;color:#d7dee9!important;box-shadow:0 12px 32px #0009!important;font:400 13px/1.5 Inter,system-ui,sans-serif!important;text-align:left!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos .iv59Popover:not(:popover-open){display:none!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos .iv59Popover:popover-open{display:block!important;top:var(--iv59-top,20vh)!important;left:var(--iv59-left,12px)!important;bottom:var(--iv59-bottom,auto)!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos .iv59Popover strong{display:block!important;font:650 14px/1.4 Inter,system-ui,sans-serif!important;color:#f1f5f9!important;margin:0 0 6px!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos .iv59Popover p{margin:0 0 7px!important;color:#d7dee9!important;font:inherit!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos .iv59Popover a{color:#e5a93c!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos .iv59Close{position:absolute!important;top:6px!important;right:8px!important;appearance:none!important;background:none!important;border:0!important;color:#a3afc2!important;font:400 20px/1 Inter,system-ui,sans-serif!important;cursor:pointer;padding:4px!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos :is(#mobileIpcaMensalV400,#mobileIpcaMetaV400) .iv-chart .iv-axis{font-size:12px!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos :is(#mobileIpcaMensalV400,#mobileIpcaMetaV400) .iv-chart .iv-direct-label{font-size:11px!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #mobileIpcaMensalV400 .ipca-kpis-v378>div>small{white-space:nowrap!important;align-self:baseline!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #iv58Calendar .ipca15-calendar-v712>span{font:500 12px/1.4 Inter,system-ui,sans-serif!important;color:#a3afc2!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #iv58Calendar .ipca15-calendar-v712 :is(strong,b){font:400 12px/1.4 Inter,system-ui,sans-serif!important}
+@media(min-width:1250px){
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #iv58CurrentGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:560px){
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #iv58CurrentGrid :is(#inflationOverviewV932856 .iv56-kpis,#ipca15PreviewV712 .ipca15-metrics-v712){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #iv58CurrentGrid #inflationOverviewV932856 .iv56-kpis>.iv56-primary{grid-column:auto!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #iv58CurrentGrid :is(#inflationOverviewV932856 .iv56-kpis,#ipca15PreviewV712 .ipca15-metrics-v712)>div{padding:0 5px!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #iv58CurrentGrid :is(.iv56-kpis>div>strong,.ipca15-metrics-v712 dd){font-size:clamp(16px,4.5vw,22px)!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #iv58CurrentGrid :is(.iv56-primary>strong,#ipca15DozeV712){font-size:clamp(18px,4.9vw,24px)!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #iv58CurrentGrid #inflationOverviewV932856 #ivMetaGaugeV932811{margin-top:6px!important}
+}
+</style>
+<script id="v932859-inflation-popovers">
+(function(){
+'use strict';
+function init(){
+ const root=document.documentElement;
+ const entries=['iv59PreviewHelp','iv59MetaHelp'].map(id=>({panel:document.getElementById(id),trigger:document.querySelector('.iv59Help[popovertarget="'+id+'"]')})).filter(e=>e.panel&&e.trigger);
+ function close(){for(const {panel} of entries){if(panel.matches(':popover-open'))panel.hidePopover();}}
+ for(const {panel,trigger} of entries){
+  panel.addEventListener('beforetoggle',event=>{
+   if(event.newState!=='open')return;
+   const r=trigger.getBoundingClientRect(),w=Math.min(350,window.innerWidth-24);
+   panel.style.setProperty('--iv59-left',Math.max(12,Math.min(r.left,window.innerWidth-w-12))+'px');
+   const above=window.innerHeight-r.bottom<200&&r.top>200;
+   panel.style.setProperty('--iv59-top',above?'auto':(r.bottom+7)+'px');
+   panel.style.setProperty('--iv59-bottom',above?(window.innerHeight-r.top+7)+'px':'auto');
+  });
+ }
+ window.addEventListener('resize',close,{passive:true});
+ window.addEventListener('scroll',close,{passive:true,capture:true});
+ new MutationObserver(()=>{if(!root.matches('[data-v875-view="mercado"][data-v875-market="juros"]'))close();}).observe(root,{attributes:true,attributeFilter:['data-v875-view','data-v875-market']});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
 </body>
 </html>
