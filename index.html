@@ -4606,6 +4606,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <!-- ════════════════ PATCH v135: Cabeçalho compacto + atalho de busca no menu ════════════════ -->
 <nav aria-label="Navegação principal do catálogo" class="desktop-anchor-nav-ui-v132" id="desktopAnchorNavV131">
 <div class="desktop-anchor-nav-inner-v131">
+<button id="sidebarToggleV932838" type="button" aria-controls="desktopAnchorNavV131" aria-expanded="true" aria-label="Recolher menu lateral" title="Recolher menu lateral"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path class="v932838-chevron" d="m15 9-3 3 3 3"/></svg><span>Recolher menu</span></button>
 <span class="desktop-anchor-kicker-v131">Navegação</span>
 
 <div class="desktop-nav-group-v730" role="group" aria-label="Visão geral">
@@ -4648,7 +4649,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <small id="desktopNavUpdateSubV730">Aguardando sincronização</small>
 <div class="v932829-status-row"><small class="v9328a-base-notice">Em conferência</small><a class="base-sources-link-v929" data-v932826-route="fontes" href="#fontes" aria-label="Fontes e metodologia" title="Fontes e metodologia"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></a></div>
 </div>
-<small id="platformVersionV917">v932.8.37</small>
+<small id="platformVersionV917">v932.8.38</small>
 </div>
 </nav>
 <!-- ════════════════ BLOCO 1: QUEBRA-GELO — visão geral ════════════════ -->
@@ -9554,5 +9555,82 @@ html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-mer
 }
 @media(max-width:768px){#v932836DataNote{margin-left:0;max-width:100%}}
 </style>
+<style id="v932838-sidebar-catalog">
+#sidebarToggleV932838{display:none}
+@media(min-width:1180px){
+html.v875-real body #desktopAnchorNavV131 #sidebarToggleV932838{appearance:none;display:flex!important;align-items:center;justify-content:flex-end;gap:7px;flex:0 0 auto;box-sizing:border-box;width:100%;min-height:30px;padding:4px 7px;margin:0 0 3px;color:#aebbd0;background:transparent;border:1px solid transparent;border-radius:7px;cursor:pointer;font:500 11px/1.3 Inter,system-ui,sans-serif}
+html.v875-real body #desktopAnchorNavV131 #sidebarToggleV932838:hover{color:#e5a93c;border-color:#344257;background:#151f2f}
+html.v875-real body #desktopAnchorNavV131 #sidebarToggleV932838:focus-visible{outline:2px solid #e5a93c;outline-offset:-2px}
+#sidebarToggleV932838 svg{width:18px;height:18px;flex:0 0 18px}
+html.v875-real.v932838-sidebar-collapsed body #desktopAnchorNavV131#desktopAnchorNavV131.desktop-anchor-nav-ui-v132{width:62px!important;min-width:62px!important;max-width:62px!important;box-sizing:border-box!important;padding-inline:6px!important;overflow-x:hidden!important}
+html.v875-real.v932838-sidebar-collapsed body #topo#topo.page > #v877-stage#v877-stage{margin-inline-start:92px!important;margin-left:92px!important;width:calc(100% - 92px)!important;max-width:calc(100% - 92px)!important}
+html.v875-real.v932838-sidebar-collapsed[data-v875-view="inicio"] body #topo#topo.page > header.site-header-clean.site-header-clean.site-header-v217{margin-inline-start:92px!important;margin-left:92px!important;width:calc(100% - 92px)!important;max-width:calc(100% - 92px)!important}
+html.v875-real.v932838-sidebar-collapsed body #desktopAnchorNavV131#desktopAnchorNavV131.desktop-anchor-nav-ui-v132 .desktop-anchor-nav-inner-v131{padding-inline:0!important;align-items:stretch!important;gap:5px!important;overflow-x:hidden!important}
+html.v875-real.v932838-sidebar-collapsed body #desktopAnchorNavV131#desktopAnchorNavV131.desktop-anchor-nav-ui-v132 #sidebarToggleV932838{justify-content:center!important;padding-inline:0!important}
+html.v875-real.v932838-sidebar-collapsed body #desktopAnchorNavV131#desktopAnchorNavV131.desktop-anchor-nav-ui-v132 #sidebarToggleV932838 span{display:none!important}
+html.v875-real.v932838-sidebar-collapsed body #desktopAnchorNavV131#desktopAnchorNavV131.desktop-anchor-nav-ui-v132 #sidebarToggleV932838 .v932838-chevron{transform:rotate(180deg);transform-origin:15px 12px}
+html.v875-real.v932838-sidebar-collapsed body #desktopAnchorNavV131#desktopAnchorNavV131.desktop-anchor-nav-ui-v132 .desktop-nav-group-label-v730,html.v875-real.v932838-sidebar-collapsed body #desktopAnchorNavV131#desktopAnchorNavV131.desktop-anchor-nav-ui-v132 .desktop-anchor-link-v131 strong{display:none!important}
+html.v875-real.v932838-sidebar-collapsed body #desktopAnchorNavV131#desktopAnchorNavV131.desktop-anchor-nav-ui-v132 .desktop-nav-group-v730{width:100%!important;min-width:0!important;gap:4px!important;margin:0!important;padding:0!important}
+html.v875-real.v932838-sidebar-collapsed body #desktopAnchorNavV131#desktopAnchorNavV131.desktop-anchor-nav-ui-v132 .desktop-anchor-link-v131{position:relative!important;display:flex!important;justify-content:center!important;align-items:center!important;gap:0!important;width:100%!important;min-width:0!important;max-width:100%!important;padding:7px 0!important;box-sizing:border-box!important}
+html.v875-real.v932838-sidebar-collapsed body #desktopAnchorNavV131#desktopAnchorNavV131.desktop-anchor-nav-ui-v132 a[data-v875-hide="true"]{display:none!important}
+html.v875-real.v932838-sidebar-collapsed body #desktopAnchorNavV131#desktopAnchorNavV131.desktop-anchor-nav-ui-v132 .desktop-compar-nav-v723 em{position:absolute!important;top:1px!important;right:1px!important;margin:0!important;min-width:12px!important;height:12px!important;font-size:8px!important;padding:0 2px!important}
+html.v875-real.v932838-sidebar-collapsed body #desktopAnchorNavV131#desktopAnchorNavV131.desktop-anchor-nav-ui-v132 .desktop-compar-nav-v723 em[aria-label="Nenhum fundo selecionado"]{display:none!important}
+html.v875-real.v932838-sidebar-collapsed body #desktopNavUpdateBoxV730#desktopNavUpdateBoxV730{width:100%!important;min-width:0!important;padding:6px 2px!important;gap:6px!important;align-items:center!important;text-align:center!important}
+html.v875-real.v932838-sidebar-collapsed body #desktopNavUpdateBoxV730#desktopNavUpdateBoxV730 .base-status-heading-v929{justify-content:center!important;gap:0!important}
+html.v875-real.v932838-sidebar-collapsed body #desktopNavUpdateBoxV730#desktopNavUpdateBoxV730 .desktop-nav-update-label-v730,html.v875-real.v932838-sidebar-collapsed body #desktopNavUpdateBoxV730#desktopNavUpdateBoxV730 #cvmBaseDateV929,html.v875-real.v932838-sidebar-collapsed body #desktopNavUpdateBoxV730#desktopNavUpdateBoxV730 .v93283-processing,html.v875-real.v932838-sidebar-collapsed body #desktopNavUpdateBoxV730#desktopNavUpdateBoxV730 #desktopNavUpdateSubV730,html.v875-real.v932838-sidebar-collapsed body #desktopNavUpdateBoxV730#desktopNavUpdateBoxV730 .v9328a-base-notice{display:none!important}
+html.v875-real.v932838-sidebar-collapsed body #desktopNavUpdateBoxV730#desktopNavUpdateBoxV730 .v932829-status-row{justify-content:center!important;width:100%!important;margin:0!important;padding:0!important;border:0!important}
+html.v875-real.v932838-sidebar-collapsed body #desktopAnchorNavV131#desktopAnchorNavV131.desktop-anchor-nav-ui-v132 #platformVersionV917{font-size:8px!important;white-space:normal!important;overflow-wrap:anywhere!important}
+}
+@media(min-width:821px){
+html.v875-real[data-v875-view="catalogo"] body #v877-stage#v877-stage > #sec-fundos#sec-fundos{margin-block-start:0!important;margin-top:0!important;padding-block-start:0!important}
+html.v875-real[data-v875-view="catalogo"] body #v877-stage#v877-stage > #sec-fundos#sec-fundos > .section-title{display:none!important;margin:0!important;padding:0!important;min-height:0!important;height:0!important}
+html.v875-real[data-v875-view="catalogo"] body #v877-stage#v877-stage > #sec-fundos#sec-fundos > #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell{margin-block-start:0!important;padding-block-start:4px!important}
+}
+</style>
+<script id="v932838-sidebar-js">(()=>{'use strict';
+const root=document.documentElement,key='catalogo.sidebar.collapsed.v932838';
+let collapsed=false;
+try{collapsed=localStorage.getItem(key)==='1'}catch(_){}
+root.classList.toggle('v932838-sidebar-collapsed',collapsed);
+function init(){
+ const nav=document.getElementById('desktopAnchorNavV131'),toggle=document.getElementById('sidebarToggleV932838');
+ if(!nav||!toggle)return;
+ const mq=matchMedia('(min-width:1180px)');
+ const box=document.getElementById('desktopNavUpdateBoxV730');
+ const date=document.getElementById('cvmBaseDateV929');
+ const processed=document.getElementById('desktopNavUpdateV730');
+ function status(){
+   if(!box)return;
+   const text=['Cotas · CVM: '+(date?.textContent?.trim()||'—'),'Processado em '+(processed?.textContent?.trim()||'—'),box.querySelector('.v9328a-base-notice')?.textContent?.trim()].filter(Boolean).join(' · ');
+   if(box.title!==text)box.title=text;
+   const link=box.querySelector('.base-sources-link-v929');
+   if(link&&link.title!==text+' · Fontes e metodologia')link.title=text+' · Fontes e metodologia';
+ }
+ function sync(){
+   const compact=collapsed&&mq.matches;
+   root.classList.toggle('v932838-sidebar-collapsed',collapsed);
+   const action=compact?'Expandir menu lateral':'Recolher menu lateral';
+   toggle.setAttribute('aria-expanded',String(!compact));
+   toggle.setAttribute('aria-label',action);
+   toggle.title=action;
+   toggle.querySelector('span').textContent=compact?'Expandir menu':'Recolher menu';
+ }
+ nav.querySelectorAll('a.desktop-anchor-link-v131').forEach(a=>{
+   const label=a.querySelector('strong')?.textContent?.trim();
+   if(label){if(!a.hasAttribute('aria-label'))a.setAttribute('aria-label',label);if(!a.hasAttribute('title'))a.title=label}
+ });
+ toggle.addEventListener('click',()=>{
+   if(!mq.matches)return;
+   collapsed=!collapsed;
+   try{localStorage.setItem(key,collapsed?'1':'0')}catch(_){}
+   sync();
+   requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
+ });
+ mq.addEventListener?.('change',sync);
+ if(box&&window.MutationObserver)new MutationObserver(status).observe(box,{childList:true,characterData:true,subtree:true});
+ status();sync();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();</script>
 </body>
 </html>
