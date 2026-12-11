@@ -340,7 +340,7 @@ html.desktop-ranking-stable-v566 body #rankingsSection .ranking-toolbar-v136{wid
   else cleanupLegacyUi();
 })();
 </script>
-<script defer="" src="app-v932-8-31-executive.js?v=932841"></script>
+<script defer="" src="app-v932-8-31-executive.js?v=932842"></script>
 
 <style id="desktop-detail-cleanup-v505-critical-inline">
 @media (min-width:769px){
@@ -4649,7 +4649,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <small id="desktopNavUpdateSubV730">Aguardando sincronização</small>
 <div class="v932829-status-row"><small class="v9328a-base-notice">Em conferência</small><a class="base-sources-link-v929" data-v932826-route="fontes" href="#fontes" aria-label="Fontes e metodologia" title="Fontes e metodologia"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></a></div>
 </div>
-<small id="platformVersionV917">v932.8.41</small>
+<small id="platformVersionV917">v932.8.42</small>
 </div>
 </nav>
 <!-- ════════════════ BLOCO 1: QUEBRA-GELO — visão geral ════════════════ -->
@@ -5126,7 +5126,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <div>
 <span class="monthly-indicators-kicker-v445">Visão geral</span>
 <h3 id="monthlyIndicatorsTitleV445">Resumo do período</h3>
-<p>Brasil · câmbio e ouro · bolsas internacionais.</p>
+<p id="monthlyPeriodCaptionV932842">Acumulado no ano · Bolsas EUA em USD</p>
 </div>
 <div class="monthly-indicators-controls-v578">
 <div aria-label="Período dos indicadores mensais" class="monthly-indicators-tabs-v445" role="group"><span class="monthly-period-label-v786">Período</span>
@@ -5164,14 +5164,14 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <button aria-pressed="false" class="monthly-us-picker-v632" data-monthly-indicators-view-v446="dow" type="button">Dow</button>
 </div>
 <div aria-label="Resumo acumulado dos indicadores" class="monthly-indicators-summary-v445" id="monthlyIndicatorsSummaryV445" role="group">
-<article><span>CDI ano</span><strong id="monthlySummaryCdiV445">—</strong></article>
-<article><span>IPCA ano</span><strong id="monthlySummaryIpcaV445">—</strong></article>
-<article><span>Ibov ano</span><strong id="monthlySummaryIbovV445">—</strong></article>
-<article><span>Dólar ano</span><strong id="monthlySummaryDolarV445">—</strong></article>
-<article class="gold-summary-v865"><span id="goldSummaryLabelV865">Ouro R$/g · ano</span><strong id="goldSummaryValueV865">—</strong></article>
-<article class="monthly-us-only-v576"><span>S&amp;P 500 ano</span><strong id="monthlySummarySp500V576">—</strong></article>
-<article class="monthly-us-only-v576"><span>Nasdaq ano</span><strong id="monthlySummaryNasdaqV576">—</strong></article>
-<article class="monthly-us-only-v576"><span>Dow ano</span><strong id="monthlySummaryDowV576">—</strong></article>
+<article><span>CDI</span><strong id="monthlySummaryCdiV445">—</strong></article>
+<article><span>IPCA</span><strong id="monthlySummaryIpcaV445">—</strong><small id="monthlyIpcaRefV932842" hidden></small></article>
+<article><span>Ibovespa</span><strong id="monthlySummaryIbovV445">—</strong></article>
+<article><span>Dólar PTAX</span><strong id="monthlySummaryDolarV445">—</strong></article>
+<article class="gold-summary-v865"><span id="goldSummaryLabelV865">Ouro <small class="monthly-kpi-unit-v932842">R$/g</small></span><strong id="goldSummaryValueV865">—</strong></article>
+<article class="monthly-us-only-v576"><span>S&amp;P 500 <small class="monthly-us-unit-v799">USD</small></span><strong id="monthlySummarySp500V576">—</strong></article>
+<article class="monthly-us-only-v576"><span>Nasdaq <small class="monthly-us-unit-v799">USD</small></span><strong id="monthlySummaryNasdaqV576">—</strong></article>
+<article class="monthly-us-only-v576"><span>Dow Jones <small class="monthly-us-unit-v799">USD</small></span><strong id="monthlySummaryDowV576">—</strong></article>
 </div>
 <section aria-labelledby="monthlyComparisonTitleV580" class="monthly-comparison-chart-v580" id="monthlyComparisonChartV580">
 <header class="monthly-comparison-head-v580">
@@ -6069,7 +6069,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
     }
     return finalReturn(rows,'dolar');
   }
-  function updateSummaryValue(id,label,value,detail){
+  function updateSummaryValue(id,label,value,detail,unit){
     var strong=el(id);if(!strong)return;
     if(strong.textContent!==pct(value))strong.textContent=pct(value);
     var cls=!valid(value)?'gold-summary-na-v871':Number(value)<0?'gold-summary-neg-v871':'gold-summary-pos-v871';
@@ -6079,7 +6079,16 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
     }
     if(strong.title!==detail)strong.title=detail;
     var span=strong.parentElement && strong.parentElement.querySelector('span');
-    if(span && label && span.textContent!==label)span.textContent=label;
+    if(span && label){
+      if(unit){
+        var unitClass=id==='goldSummaryValueV865'?'monthly-kpi-unit-v932842':'monthly-us-unit-v799';
+        var small=span.querySelector('small.'+unitClass);
+        if(!small||span.firstChild?.textContent!==label+' '){
+          small=document.createElement('small');small.className=unitClass;small.textContent=unit;
+          span.replaceChildren(document.createTextNode(label+' '),small);
+        }else if(small.textContent!==unit)small.textContent=unit;
+      }else if(span.textContent!==label||span.querySelector('small'))span.textContent=label;
+    }
   }
   function renderSummary(){
     var r=currentMainRange(),closed=r==='12m';
@@ -6094,28 +6103,34 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
         ['monthlySummaryCdiV445','CDI', 'cdi'],
          ['monthlySummaryIbovV445','Ibovespa','ibov'],
         ['monthlySummaryDolarV445','Dólar PTAX','dolar'],
-        ['monthlySummarySp500V576','S&P 500 '+currency.toUpperCase(),'sp500'+(currency==='brl'?'_brl':'')],
-        ['monthlySummaryNasdaqV576','Nasdaq '+currency.toUpperCase(),'nasdaq'+(currency==='brl'?'_brl':'')],
-        ['monthlySummaryDowV576','Dow Jones '+currency.toUpperCase(),'dow'+(currency==='brl'?'_brl':'')]
+        ['monthlySummarySp500V576','S&P 500','sp500'+(currency==='brl'?'_brl':''),currency.toUpperCase()],
+        ['monthlySummaryNasdaqV576','Nasdaq','nasdaq'+(currency==='brl'?'_brl':''),currency.toUpperCase()],
+        ['monthlySummaryDowV576','Dow Jones','dow'+(currency==='brl'?'_brl':''),currency.toUpperCase()]
       ];
-      pairs.forEach(function(spec){updateSummaryValue(spec[0],spec[1]+' · 12M',spec[2]==='dolar'?dollarClosedReturn(rows):finalReturn(rows,spec[2]),note);});
+      pairs.forEach(function(spec){updateSummaryValue(spec[0],spec[1],spec[2]==='dolar'?dollarClosedReturn(rows):finalReturn(rows,spec[2]),note,spec[3]);});
       // IPCA's last published 12M is not necessarily the shared market window.
       var ipca=((jsonData||{}).cards||{}).ipca||{};
       var ipcaRef=String(ipca.label_mes||'').trim();
       var ipcaPublished=!!ipcaRef && valid(ipca.acum_12m);
       var ipcaValue=ipcaPublished?Number(ipca.acum_12m):(rows.length===12?finalReturn(rows,'ipca'):null);
       var ipcaNote=ipcaPublished?'IPCA acumulado em 12 meses até '+ipcaRef+'; referência própria do último mês publicado na base, pode diferir da janela dos demais indicadores.':note;
-      updateSummaryValue('monthlySummaryIpcaV445','IPCA · 12M'+(ipcaPublished?' · '+ipcaRef:''),ipcaValue,ipcaNote);
+      updateSummaryValue('monthlySummaryIpcaV445','IPCA',ipcaValue,ipcaNote);
+      var refEl=el('monthlyIpcaRefV932842');
+      if(refEl){
+        var refText=ipcaRef?'Até '+ipcaRef.replace(/\/(\d{2})(\d{2})$/,'/$2'):'';
+        if(refEl.textContent!==refText)refEl.textContent=refText;
+        refEl.hidden=!refText;refEl.parentElement?.toggleAttribute('data-ipca-ref-v932842',!!refText);
+      }
       var ipcaArticle=el('monthlySummaryIpcaV445')?.closest('article');
       if(ipcaArticle){
         ipcaArticle.dataset.monthlyCoverageV799=valid(ipcaValue)?'complete':'partial';
         if(ipcaArticle.title!==ipcaNote)ipcaArticle.title=ipcaNote;
         if(ipcaArticle.getAttribute('aria-description')!==ipcaNote)ipcaArticle.setAttribute('aria-description',ipcaNote);
       }
-      updateSummaryValue('goldSummaryValueV865','Ouro R$/g · 12M',goldClosedReturn(rows),note);
+      updateSummaryValue('goldSummaryValueV865','Ouro',goldClosedReturn(rows),note,'R$/g');
     }else{
-      updateSummaryValue('goldSummaryValueV865','Ouro R$/g · ano',(goldBRL||{}).acum_ano,detail);
-      updateSummaryValue('monthlySummaryDolarV445','Dólar · ano',dollar.acum_ano,detail);
+      updateSummaryValue('goldSummaryValueV865','Ouro',(goldBRL||{}).acum_ano,detail,'R$/g');
+      updateSummaryValue('monthlySummaryDolarV445','Dólar PTAX',dollar.acum_ano,detail);
     }
   }
   function ensureGoldHeader(){
@@ -6215,10 +6230,14 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
     // 12M: sempre 12 competências FECHADAS; não incluir o mês da publicação
     // que ainda está em andamento. O IPCA do mês parcial pode estar ausente.
     if(selection==='12m'){
-      var ref=String(jsonData.atualizado_em||'').match(/^(\d{2})\/(\d{2})\/(\d{4})/);
-      var publicationMonth=ref?(ref[3]+'-'+ref[2]):'';
-      var closed=arr.filter(function(item){return !publicationMonth || item.key<publicationMonth;});
-      return closed.slice(-12);
+      var raw=String(jsonData.atualizado_em||'');
+      var br=raw.match(/^(\d{2})\/(\d{2})\/(\d{4})/),iso=raw.match(/^(\d{4})-(\d{2})/);
+      var now=new Date(),base=br&&+br[2]>=1&&+br[2]<=12?new Date(+br[3],+br[2]-1,1):iso&&+iso[2]>=1&&+iso[2]<=12?new Date(+iso[1],+iso[2]-1,1):new Date(now.getFullYear(),now.getMonth(),1);
+      return Array.from({length:12},function(_,i){
+        var d=new Date(base.getFullYear(),base.getMonth()-12+i,1);
+        var k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+        return byKey.get(k)||{key:k,label:k};
+      });
     }
     var count=parseInt(selection,10); // 24m ou 36m, podendo incluir o mês parcial
     return arr.slice(-count);
@@ -9671,6 +9690,27 @@ html.v875-real[data-v875-view="mercado"][data-v875-market="indicadores"] body #s
 html.v875-real[data-v875-view="mercado"][data-v875-market="indicadores"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445 #monthlyIndicatorsSummaryV445>article>strong{
  font-size:clamp(16px,1.12vw,21px)!important;
 }
+}
+</style>
+<style id="v932842-summary-semantics">
+/* Scoped executive KPI hierarchy. The 12-row geometry remains unchanged. */
+#monthlyIndicatorsV445 #monthlyIndicatorsSummaryV445>article>span>small.monthly-us-unit-v799{color:#e5a93c!important;font-weight:650!important;font-size:.92em!important}
+#monthlyIndicatorsV445 #monthlyIndicatorsSummaryV445>article>span>small.monthly-kpi-unit-v932842{color:#a2afc3!important;font-size:.92em!important;text-transform:none!important}
+#monthlyIndicatorsV445 #monthlyIndicatorsSummaryV445>article{position:relative}
+#monthlyIpcaRefV932842{font:500 10px/1.15 Inter,system-ui,sans-serif!important;color:#a2afc3!important;display:block;text-transform:none!important;white-space:nowrap}
+#monthlyIpcaRefV932842[hidden]{display:none!important}
+#monthlyIndicatorsV445 #monthlyIndicatorsSummaryV445>article[data-ipca-ref-v932842]::after{content:none!important;display:none!important}
+@media(min-width:1180px){
+html.v875-real[data-v875-view="mercado"][data-v875-market="indicadores"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445 #monthlyIndicatorsSummaryV445>article{
+ min-height:56px!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:4px!important
+}
+html.v875-real[data-v875-view="mercado"][data-v875-market="indicadores"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445 #monthlyIndicatorsSummaryV445>article>span{
+ font:650 clamp(10px,.61vw,11px)/1.2 Inter,system-ui,sans-serif!important;letter-spacing:.025em!important;color:#a2afc3!important;white-space:nowrap!important;text-transform:uppercase!important
+}
+html.v875-real[data-v875-view="mercado"][data-v875-market="indicadores"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445 #monthlyIndicatorsSummaryV445>article>strong{
+ font-size:clamp(17px,1.18vw,22px)!important;line-height:1.15!important;font-variant-numeric:tabular-nums!important
+}
+html.v875-real[data-v875-view="mercado"][data-v875-market="indicadores"] #monthlyIpcaRefV932842{position:absolute;right:9px;bottom:5px}
 }
 </style>
 </body>

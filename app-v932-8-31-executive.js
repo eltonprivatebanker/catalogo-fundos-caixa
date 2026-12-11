@@ -25785,24 +25785,27 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
     return map;
   }
 
+  // V932.8.42 — reference month is the publication month, not a rolling partial month.
+  function marketReferenceV932842(dados){
+    const raw=String(dados?.atualizado_em||'');
+    const br=raw.match(/^(\d{2})\/(\d{2})\/(\d{4})/), iso=raw.match(/^(\d{4})-(\d{2})/);
+    if(br && +br[2]>=1 && +br[2]<=12) return new Date(+br[3],+br[2]-1,1);
+    if(iso && +iso[2]>=1 && +iso[2]<=12) return new Date(+iso[1],+iso[2]-1,1);
+    const now=new Date();return new Date(now.getFullYear(),now.getMonth(),1);
+  }
   function getMonthKeysV445(maps){
-    const currentYear = (new Date()).getFullYear();
+    const base=marketReferenceV932842(getMercadoV445());
+    const currentYear = base.getFullYear();
     if(range === 'year'){
       const yearKeys = Array.from({length:12}, (_,index) => keyFromPartsV445(currentYear, index));
       const keysWithData = yearKeys.filter(key => maps.some(map => toNumV445(map?.get(key)) !== null));
       if(keysWithData.length) return keysWithData;
-      const currentMonth = (new Date()).getMonth();
+      const currentMonth = base.getMonth();
       return yearKeys.slice(0, currentMonth + 1);
     }
 
-    const union = new Set();
-    maps.forEach(map => map.forEach((_value, key) => union.add(key)));
-    const sorted = [...union].sort();
-    if(sorted.length >= 12) return sorted.slice(-12);
-
-    const base = new Date();
     return Array.from({length:12}, (_,i) => {
-      const d = new Date(base.getFullYear(), base.getMonth() - (11 - i), 1);
+      const d = new Date(base.getFullYear(), base.getMonth() - (12 - i), 1);
       return keyFromPartsV445(d.getFullYear(), d.getMonth());
     });
   }
@@ -25827,6 +25830,7 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
     // Acumulado = produto de (1 + retorno_mensal) - 1.
     // O dado direto (acum_12m / acum_ano etc.) só entra como fallback
     // quando não existe nenhuma observação mensal utilizável.
+    if(range==='12m' && (keys.length!==12 || !monthlySeriesCoverageV799(map,keys).complete)) return null;
     const compoundedV799 = compoundV445(keys.map(key => map?.get(key)));
     if(compoundedV799 !== null) return compoundedV799;
 
@@ -25865,15 +25869,23 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
 
   // V932.8.40: preserve unchanged KPI nodes, including the gold extension's labels.
   const monthlyKpiStateV932840 = new WeakMap();
-  function setSummaryV445(id, value, label){
+  function setSummaryV445(id, value, label, unit=''){
     const el = document.getElementById(id);
     if(!el) return false;
     const stable = window.matchMedia('(min-width:1180px)').matches;
-    const signature = JSON.stringify([range,label,pctV445(value),clsV445(value)]);
+    const signature = JSON.stringify([range,label,unit,pctV445(value),clsV445(value)]);
     if(stable && monthlyKpiStateV932840.get(el) === signature) return false;
     monthlyKpiStateV932840.set(el,signature);
     const labelEl = el.closest('article')?.querySelector('span');
-    if(labelEl && label && labelEl.textContent !== label) labelEl.textContent = label;
+    if(labelEl && label){
+      if(unit){
+        const old=labelEl.querySelector('small.monthly-us-unit-v799');
+        if(!old || labelEl.firstChild?.textContent!==label+' '){
+          const small=document.createElement('small');small.className='monthly-us-unit-v799';small.textContent=unit;
+          labelEl.replaceChildren(document.createTextNode(label+' '),small);
+        }else if(old.textContent!==unit)old.textContent=unit;
+      }else if(labelEl.textContent!==label || labelEl.querySelector('small'))labelEl.textContent=label;
+    }
     if(el.textContent !== pctV445(value)) el.textContent = pctV445(value);
     if(el.className !== clsV445(value)) el.className = clsV445(value);
     return true;
@@ -25900,16 +25912,10 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
   function setUsSummaryV799(id, value, key){
     const baseLabel = usIndicatorNameV799(key);
     const code = usCurrencyCodeV799();
-    if(!setSummaryV445(id,value,`${baseLabel} ${code}`)) return;
+    if(!setSummaryV445(id,value,baseLabel,code)) return;
 
     const valueEl = document.getElementById(id);
     const article = valueEl?.closest('article');
-    const labelEl = article?.querySelector('span');
-
-    if(labelEl){
-      labelEl.innerHTML = `${baseLabel} <small class="monthly-us-unit-v799">${code}</small>`;
-    }
-
     if(article){
       article.dataset.monthlyUsCurrencyV799 = code;
     }
@@ -26418,7 +26424,7 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
     // Idempotent desktop render: legacy retries may call this function many times.
     const stableDesktopV932840 = window.matchMedia('(min-width:1180px)').matches;
     const signatureV932840 = stableDesktopV932840 ? JSON.stringify([
-      range,activeView,usCurrency,monthlyComparisonViewV797,[...selectedChartIndicatorsV580],
+      range,activeView,usCurrency,monthlyComparisonViewV797,[...selectedChartIndicatorsV580],marketReferenceV932842(dados).getTime(),
       document.documentElement.dataset.v875View,document.documentElement.dataset.v875Market,!!window.Chart,
       keys,Object.values(maps).map(map=>keys.map(key=>map.get(key) ?? null)),
       [cdiCard.acum_12m,cdiCard.acum_ano_com_parcial,cdiCard.acum_ano,cdiCard.ano,
@@ -26456,7 +26462,7 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
     setSummaryV445(
       'monthlySummaryIpcaV445',
       ipcaHasPublished12V932841 ? ipcaPublished12V932841 : (range==='12m' && !monthlySeriesCoverageV799(ipcaMap,keys).complete ? null : summaryValueForKeysV449(ipcaMap, keys, [ipcaCard.acum_ano, ipcaCard.ano])),
-      ipcaHasPublished12V932841 ? 'IPCA · 12M · '+ipcaPublishedRefV932841 : 'IPCA'
+      'IPCA'
     );
     setSummaryV445(
       'monthlySummaryIbovV445',
@@ -26466,7 +26472,7 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
     setSummaryV445(
       'monthlySummaryDolarV445',
       summaryValueForKeysV449(dolarMap, keys, range === '12m' ? [dolarIdx.acum_12m, dolarCard.acum_12m] : [dolarIdx.acum_ano, dolarCard.acum_ano]),
-      'Dólar'
+      'Dólar PTAX'
     );
     setUsSummaryV799(
       'monthlySummarySp500V576',
@@ -26484,7 +26490,24 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
       'dow'
     );
 
-    const summaryRangeLabelV799 = range === '12m' ? '12 meses' : 'Ano atual';
+    const ipcaRefElV932842=document.getElementById('monthlyIpcaRefV932842');
+    if(ipcaRefElV932842){
+      const shortRef=ipcaPublishedRefV932841.replace(/\/(\d{4})$/,'/$1').replace(/\/(\d{2})(\d{2})$/,'/$2');
+      const refText=shortRef?'Até '+shortRef:'';
+      if(ipcaRefElV932842.textContent!==refText)ipcaRefElV932842.textContent=refText;
+      ipcaRefElV932842.hidden=!refText;
+      ipcaRefElV932842.parentElement?.toggleAttribute('data-ipca-ref-v932842',!!refText);
+    }
+    if(stableDesktopV932840){
+      const periodYear=marketReferenceV932842(dados).getFullYear();
+      const yearBtn=root.querySelector('[data-monthly-indicators-range-v445="year"]');
+      if(yearBtn && yearBtn.textContent!==String(periodYear))yearBtn.textContent=String(periodYear);
+      const lead=document.getElementById('monthlyPeriodCaptionV932842');
+      const periodText=range==='12m'?'Últimos 12 meses fechados'+(keys.length?' · '+tableLabelFromKeyV800(keys[0])+' a '+tableLabelFromKeyV800(keys[keys.length-1]):''):'Acumulado em '+periodYear;
+      const description=periodText+' · Bolsas EUA em '+usCurrencyCodeV799();
+      if(lead && lead.textContent!==description)lead.textContent=description;
+    }
+    const summaryRangeLabelV799 = range === '12m' ? '12 meses fechados' : 'Ano atual';
     [
       ['monthlySummaryCdiV445',cdiMap],
       ['monthlySummaryIpcaV445',ipcaMap],
