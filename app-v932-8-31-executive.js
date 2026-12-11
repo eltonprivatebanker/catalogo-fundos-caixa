@@ -5049,7 +5049,7 @@ function setCdiSort(dir){
     const sorted=sortedRows(eligible,campo);
     const selected=state.view==='lideres'?categoryWinners(eligible,campo,sorted).map(x=>x.row):state.view==='negativos'?sortedRows(eligible,campo,true).filter(r=>finite(r[campo])<0):sorted;
     const wrap=r=>({row:r,value:finite(r[campo])});
-    return {loaded:source.length>0,period,campo,view:state.view,invalid:f.invalid,excluded:filtered.length-eligible.length,total:selected.length,rows:selected.slice(0,10).map(wrap),best:sorted.length?wrap(sorted[0]):null,worst:sorted.length?wrap(sorted[sorted.length-1]):null,strategies:[...new Set(source.map(rankStrategyV932815).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'))};
+    return {loaded:source.length>0,period,campo,view:state.view,invalid:f.invalid,excluded:filtered.length-eligible.length,total:selected.length,eligibleTotal:sorted.length,rows:(state.mobilePresentationV894===true?selected:selected.slice(0,10)).map(wrap),best:sorted.length?wrap(sorted[0]):null,worst:sorted.length?wrap(sorted[sorted.length-1]):null,strategies:[...new Set(source.map(rankStrategyV932815).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'))};
   };
   window.__renderRankingsV562 = renderRankingsV562;
   /* v726: uma única instalação; sem load + cascata de timers. */
