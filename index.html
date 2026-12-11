@@ -340,7 +340,7 @@ html.desktop-ranking-stable-v566 body #rankingsSection .ranking-toolbar-v136{wid
   else cleanupLegacyUi();
 })();
 </script>
-<script defer="" src="app-v932-8-31-executive.js?v=932888"></script>
+<script defer="" src="app-v932-8-31-executive.js?v=932892"></script>
 
 <style id="desktop-detail-cleanup-v505-critical-inline">
 @media (min-width:769px){
@@ -11642,6 +11642,7 @@ function restore(){
 }
 function sync(){
  frame=0;if(!mq.matches||root.dataset.v875View!=='rankings'){restore();return;}
+ if(window.__rankingMobileOwnsV932892?.())return;
  for(const el of originals.keys())if(!el.isConnected)originals.delete(el);
  for(const el of buttons.keys())if(!el.isConnected)buttons.delete(el);
  for(const card of cards)if(!card.isConnected)cards.delete(card);
@@ -11736,6 +11737,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 const mq=matchMedia('(max-width:820px)'),root=document.documentElement;
 let section,legacy,host,results,high,summary,filterStatus,clearBtn,sheet,sheetTitle,sheetList,sheetSearch,sheetActions,sheetTrigger,sheetKey,draft=[],frame=0,lastKey='',expanded=false;
 const hiddenLegacy=new Map();
+let ownsScreen=false, failedVisit=false, activeVisit=false, legacyObserver=null;
+window.__rankingMobileOwnsV932892=()=>ownsScreen&&mq.matches&&root.dataset.v875View==='rankings'&&section?.hasAttribute('data-mr887');
 const defaults=()=>({period:'12m',view:'geral',universe:'todos',categories:[],risk:'',audience:'',strategies:[],amount:'',fee:'',liquidity:''});
 let state=defaults(),fields={};
 const labels={geral:'Ranking geral',lideres:'Líder por categoria',negativos:'Retornos negativos',mes:'Mês',ano:'Ano','12m':'12 meses'};
@@ -11867,23 +11870,30 @@ function render(snapshot){
  foot.append(el('p','mr-note','Rentabilidade histórica não garante resultados futuros.'));results.append(foot);
  high.replaceChildren();for(const [label,entry] of [['Maior retorno',s.best],['Menor retorno',s.worst]]){const line=el('div','mr-summary-row'),left=el('div');left.append(el('p','mr-label',label+' · '+labels[state.period]),el('strong','',entry?name(entry.row):'—'));line.append(left,val(entry?.value));high.append(line);}
 }
+function release(){
+ ownsScreen=false;closeSheet();restoreLegacy();section.removeAttribute('data-mr887');
+}
 function run(){
  frame=0;const active=mq.matches&&root.dataset.v875View==='rankings';
- if(!active){closeSheet();restoreLegacy();section.removeAttribute('data-mr887');return;}
+ if(!active){if(activeVisit||ownsScreen)release();activeVisit=false;failedVisit=false;return;}
+ activeVisit=true;if(failedVisit)return;
  if(typeof window.__rankingMobileSnapshotV932887!=='function')return;
  try{
+ const s=window.__rankingMobileSnapshotV932887(state);if(!s||!s.loaded)return;
  if(!host)build();
- const s=window.__rankingMobileSnapshotV932887(state);if(!s){restoreLegacy();section.removeAttribute('data-mr887');return;}
  const options=s.strategies.map(x=>[x,x]);
  if(JSON.stringify(fields.strategies.options)!==JSON.stringify(options)){fields.strategies.options=options;paint('strategies');if(sheet?.open&&sheetKey==='strategies')paintSheet();}
  const key=JSON.stringify([state,expanded,s.loaded,s.invalid,s.total,s.excluded,s.rows.map(x=>[x.row.Fundo,x.row.Categoria,x.value]),s.best?.row.Fundo,s.best?.value,s.worst?.row.Fundo,s.worst?.value]);
  if(key!==lastKey){render(s);lastKey=key;}
  if(host.parentNode!==section||!results.childElementCount)throw Error('Ranking mobile não montado');
- section.setAttribute('data-mr887','');hideLegacy();
- }catch(err){closeSheet();restoreLegacy();section.removeAttribute('data-mr887');lastKey='';console.error('[Ranking mobile V932.8.89] Fallback para ranking anterior',err);}
+ if(!ownsScreen){hideLegacy();section.setAttribute('data-mr887','');ownsScreen=true;}
+ }catch(err){failedVisit=true;release();lastKey='';console.error('[Ranking mobile V932.8.92] Fallback para ranking anterior',err);}
 }
 function schedule(){if(!frame)frame=requestAnimationFrame(run);}
-function init(){section=document.getElementById('rankingsSection');legacy=document.getElementById('rankingGrid');if(!section||!legacy)return;new MutationObserver(schedule).observe(legacy,{childList:true,subtree:true,characterData:true});new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['data-v875-view']});mq.addEventListener('change',schedule);window.addEventListener('pageshow',schedule);window.addEventListener('load',schedule,{once:true});schedule();}
+function init(){section=document.getElementById('rankingsSection');legacy=document.getElementById('rankingGrid');if(!section||!legacy)return;
+ legacyObserver=new MutationObserver(()=>{if(!ownsScreen)schedule();});legacyObserver.observe(legacy,{childList:true,subtree:true});
+ new MutationObserver(records=>{if(records.some(r=>r.oldValue!==root.dataset.v875View))schedule();}).observe(root,{attributes:true,attributeOldValue:true,attributeFilter:['data-v875-view']});
+ mq.addEventListener('change',schedule);window.addEventListener('ranking-mobile-data-v932892',schedule);window.addEventListener('pageshow',schedule);window.addEventListener('load',schedule,{once:true});schedule();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
@@ -11931,5 +11941,6 @@ html.v875-real[data-v875-view="rankings"] body #rankingsSection#rankingsSection#
  html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr889-apply{background:#e5a93c!important;color:#15100a!important;border-color:#e5a93c!important}
 }
 </style>
+<!-- V932.8.92 — propriedade exclusiva da interface Ranking Mobile; sem novos recursos financeiros. -->
 </body>
 </html>

@@ -3177,7 +3177,9 @@ function rankPeriodTabs(target, active, periods){
   return `<div class="rank-period-tabs" role="tablist" aria-label="Período do ranking">${periods.map(p=>`<button type="button" class="rank-period-tab ${active===p?'active':''}" data-rank-target="${target}" data-rank-period="${p}">${p==='dia'?'Dia':p==='mes'?'Mês':p==='ano'?'Ano':'12M'}</button>`).join('')}</div>`;
 }
 
+// V932.8.92: when the mobile workspace owns the screen, notify it instead of rebuilding the legacy grid.
 function renderRankings(){
+  if(window.__rankingMobileOwnsV932892?.()){window.dispatchEvent(new Event('ranking-mobile-data-v932892'));return;}
   const grid = $('rankingGrid');
   if(!grid || !allRows.length) return;
 
@@ -4716,6 +4718,7 @@ function setCdiSort(dir){
   }
 
   function renderRankingsV562(){
+    if(window.__rankingMobileOwnsV932892?.()){window.dispatchEvent(new Event('ranking-mobile-data-v932892'));return;}
     const grid = q('#rankingGrid');
     if(!grid || !isDesktop()) return;
     if(typeof allRows === 'undefined' || !Array.isArray(allRows) || !allRows.length) return;
@@ -21951,6 +21954,7 @@ function openCdiAnalyticTableV274(){
     const isMobile = window.matchMedia('(max-width: 768px)').matches;
     const section = document.getElementById('rankingsSection');
     if(!section) return;
+    if(window.__rankingMobileOwnsV932892?.()) return;
 
     const head = section.querySelector('.ranking-head');
     const actions = section.querySelector('.ranking-actions');
@@ -22040,6 +22044,7 @@ function openCdiAnalyticTableV274(){
     const isMobile = window.matchMedia('(max-width: 768px)').matches;
     const ranking = document.getElementById('rankingsSection');
     if(!ranking) return;
+    if(window.__rankingMobileOwnsV932892?.()) return;
 
     const rankingHead = ranking.querySelector('.ranking-head');
     const titleGroup = ranking.querySelector('.ranking-title-group');
@@ -22148,6 +22153,7 @@ function openCdiAnalyticTableV274(){
     const isMobile = window.matchMedia('(max-width: 768px)').matches;
     const ranking = document.getElementById('rankingsSection');
     if(!ranking) return;
+    if(window.__rankingMobileOwnsV932892?.()) return;
 
     const rankingHead = ranking.querySelector('.ranking-head');
     const titleGroup = ranking.querySelector('.ranking-title-group');
@@ -22292,7 +22298,7 @@ function openCdiAnalyticTableV274(){
   function cleanRanking(){
     const isMobile = window.matchMedia('(max-width: 768px)').matches;
     const ranking = document.getElementById('rankingsSection');
-    if(!ranking || !isMobile) return;
+    if(!ranking || !isMobile || window.__rankingMobileOwnsV932892?.()) return;
 
     const head = ranking.querySelector('.ranking-head');
     const titleGroup = ranking.querySelector('.ranking-title-group');
@@ -30901,6 +30907,8 @@ function buildDetailPanel(r,colspan){
     });
     var meta = document.querySelector('meta[name="app-build"]');
     if(meta) meta.content = BUILD;
+    // Keep the shared mobile/catalog classes above, but never restore the legacy renderer over the active workspace.
+    if(window.__rankingMobileOwnsV932892?.()) return;
     if(typeof window.__renderRankingsMobileBaseV607 === 'function'){
       window.renderRankings = window.__renderRankingsMobileBaseV607;
       try{ renderRankings = window.__renderRankingsMobileBaseV607; }catch(e){}
@@ -33681,6 +33689,7 @@ function buildDetailPanel(r,colspan){
   const BUILD='ELTAUM_RANKING_COMPACT_V701';
 
   function apply(){
+    if(window.__rankingMobileOwnsV932892?.()) return;
     if(!(window.matchMedia && window.matchMedia('(min-width:769px)').matches)) return;
 
     /* v706 já define a estrutura final desde o primeiro frame. */
@@ -33727,7 +33736,7 @@ function buildDetailPanel(r,colspan){
 
   function clearLegacyInline(){
     const section=document.getElementById('rankingsSection');
-    if(!section) return;
+    if(!section || window.__rankingMobileOwnsV932892?.()) return;
 
     const nodes=[
       section.querySelector(':scope > .ranking-head'),
