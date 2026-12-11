@@ -8,11 +8,91 @@ function text(el,value){if(el&&el.textContent!==value)el.textContent=value;}
 function selectionCount(){
  try{return typeof comparSet!=='undefined'?comparSet.size:parseInt($('comparWorkspaceAsideCountV758')?.textContent,10)||0;}catch(e){return 0;}
 }
+// V932.8.76: mobile-only bottom sheet, retaining native select values and events.
+const mc876Controls=new Map(),mc876Copy=new Map();
+let mc876Dialog=null,mc876Invoker=null;
+function mc876Set(el,value){
+ if(!el)return;
+ const old=mc876Copy.get(el);
+ if(!old||el.textContent!==old.applied)mc876Copy.set(el,{original:el.textContent,applied:value});
+ if(el.textContent!==value)el.textContent=value;
+}
+function mc876Close(fromHistory=false,restore=true){
+ const d=mc876Dialog,b=mc876Invoker;mc876Dialog=mc876Invoker=null;
+ if(d&&!fromHistory)window.__mobileHistoryV932875?.close('compare-filter');
+ if(d?.open)d.close();d?.remove();
+ if(restore&&b?.isConnected&&active())b.focus({preventScroll:true});
+}
+function mc876Button(label,cls){const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;return b;}
+function mc876Open(select,trigger,title){
+ if(!active()||select.disabled||mc876Dialog)return;
+ if(typeof HTMLDialogElement==='undefined'||typeof HTMLDialogElement.prototype.showModal!=='function')return;
+ const d=document.createElement('dialog');d.id='mc876Dialog';d.setAttribute('aria-labelledby','mc876DialogTitle');
+ const panel=document.createElement('div');panel.className='mc876-panel';
+ const head=document.createElement('header'),heading=document.createElement('h2');heading.id='mc876DialogTitle';heading.textContent=title;
+ const close=mc876Button('×','mc876-close');close.setAttribute('aria-label','Fechar sem aplicar');head.append(heading,close);
+ const body=document.createElement('div');body.className='mc876-options';
+ const footer=document.createElement('footer'),cancel=mc876Button('Cancelar','mc876-cancel'),apply=mc876Button('Selecionar','mc876-primary');
+ let chosen=select.value;
+ const choices=[];
+ for(const opt of select.options){
+  if(opt.hidden)continue;
+  const b=mc876Button(opt.textContent.trim(),'mc876-option');b.disabled=opt.disabled;
+  const v=opt.value;b.setAttribute('aria-pressed',String(v===chosen));
+  b.addEventListener('click',()=>{chosen=v;for(const [item,value] of choices)item.setAttribute('aria-pressed',String(value===chosen));});
+  choices.push([b,v]);body.append(b);
+ }
+ close.addEventListener('click',()=>mc876Close());cancel.addEventListener('click',()=>mc876Close());
+ apply.addEventListener('click',()=>{
+  if(active()&&Array.from(select.options).some(o=>!o.disabled&&o.value===chosen)&&select.value!==chosen){
+   select.value=chosen;select.dispatchEvent(new Event('change',{bubbles:true}));schedule();
+  }
+  mc876Close();
+ });
+ footer.append(cancel,apply);panel.append(head,body,footer);d.append(panel);document.body.append(d);
+ d.addEventListener('cancel',e=>{e.preventDefault();mc876Close();});
+ d.addEventListener('click',e=>{if(e.target===d)mc876Close();});
+ mc876Dialog=d;mc876Invoker=trigger;
+ try{d.showModal();close.focus({preventScroll:true});window.__mobileHistoryV932875?.open('compare-filter',()=>mc876Close(true));}catch(e){mc876Close();}
+}
+function mc876Sync(workspace,list){
+ const supported=typeof HTMLDialogElement!=='undefined'&&typeof HTMLDialogElement.prototype.showModal==='function';
+ if(supported)for(const [id,title] of [['comparWorkspaceCategoryV723','Selecionar categoria'],['comparWorkspaceRiskV723','Selecionar perfil de risco']]){
+  const select=$(id);if(!select)continue;
+  let button=mc876Controls.get(select);
+  if(!button?.isConnected){
+   button=mc876Button('','mc876-trigger');button.setAttribute('aria-haspopup','dialog');
+   // Keep the label associated with the original native control; the trigger has its own accessible name.
+   select.after(button);select.setAttribute('data-mc876-native','');mc876Controls.set(select,button);
+   button.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();mc876Open(select,button,title);});
+  }
+  const label=select.selectedOptions[0]?.textContent.trim()||'Selecionar';
+  text(button,label);button.setAttribute('aria-label',title+': '+label);button.disabled=select.disabled;
+ }
+ const empty=list.querySelector('.compar-workspace-empty-v723');
+ const strong=empty?.querySelector('strong'),desc=empty?.querySelector('span');
+ // Only rewrite the initial empty state; preserve no-results and one-character messages.
+ const search=$('comparWorkspaceSearchV723'),idle=!search?.value.trim()&&!$('comparWorkspaceCategoryV723')?.value&&!$('comparWorkspaceRiskV723')?.value&&list.classList.contains('is-discovery-idle-v779');
+ workspace.toggleAttribute('data-mc876-idle',idle);
+ if(idle&&strong&&desc){
+  mc876Set(strong,'Encontre fundos para comparar');
+  mc876Set(desc,'Digite pelo menos 2 caracteres ou utilize os filtros acima.');
+ }
+ for(const el of mc876Copy.keys())if(!el.isConnected)mc876Copy.delete(el);
+}
+function mc876Restore(){
+ mc876Close(false,false);
+ for(const [select,b] of mc876Controls){select.removeAttribute('data-mc876-native');b.remove();}
+ mc876Controls.clear();
+ for(const [el,old] of mc876Copy){if(el.isConnected&&el.textContent===old.applied)el.textContent=old.original;}
+ mc876Copy.clear();
+}
 function setupWorkspace(){
  const workspace=$('comparWorkspaceV723'),strip=$('comparWorkspaceSelectionStripV765'),list=$('comparWorkspaceListV723');
  if(!workspace||!strip||!list)return;
  if(!active()){
-  if(cta&&originalParent&&cta.parentNode===originalParent&&cta!==originalNext){
+  mc876Restore();workspace.removeAttribute('data-mc876-idle');
+  if(cta&&originalParent&&cta.parentNode&&cta!==originalNext){
    originalParent.insertBefore(cta,originalNext?.parentNode===originalParent?originalNext:null);
   }
   cta=originalParent=originalNext=null;notice?.remove();notice=null;
@@ -34,7 +114,8 @@ function setupWorkspace(){
   notice=document.createElement('p');notice.id='mc866SelectionHelp';notice.setAttribute('aria-live','polite');
   strip.querySelector('.compar-workspace-selection-summary-v765')?.append(notice);
  }
- text(notice,n===0?'Escolha de 2 a 6 fundos.':n===1?'Selecione mais 1 fundo.':n===6?'Limite de 6 fundos atingido.':'Seleção pronta para comparar.');
+ text(notice,n===0?'Selecione pelo menos 2 fundos.':n===1?'Selecione mais 1 fundo.':n===6?'Limite de 6 fundos atingido.':'Seleção pronta para comparar.');
+ mc876Sync(workspace,list);
 }
 function setupOverlay(){
  const overlay=$('comparOverlay'),insights=$('comparInsightsV728');
@@ -80,6 +161,7 @@ function init(){
  if(overlay)new MutationObserver(schedule).observe(overlay,{attributes:true,attributeFilter:['class']});
  if(insights)new MutationObserver(schedule).observe(insights,{childList:true,subtree:true});
  if(workspace)new MutationObserver(schedule).observe(workspace,{childList:true,subtree:true});
+ document.addEventListener('change',e=>{if(active()&&e.target?.closest('#comparWorkspaceV723'))schedule();});
  mq.addEventListener('change',schedule);window.addEventListener('pageshow',schedule);
  sync();
 }
