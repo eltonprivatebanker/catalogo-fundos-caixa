@@ -34715,8 +34715,13 @@ console.info('[Catálogo CAIXA] Selic oficial v720 ativo');
     if(!root||document.documentElement.dataset.v875Market!=='selic'||root.clientWidth<=0)return;
     const card=window.__mercadoAtualV230?.cards?.cdi||_dadosMercado?.cards?.cdi;
     const today=_dataKeyHojeLocal(),rows=monthlyRowsV932822(card,today);
-    const width=Math.max(1,root.clientWidth),H=142,top=25,bottom=112;
-    const key=JSON.stringify([width,rows,card?.parcial_ate]);
+    const width=Math.max(1,root.clientWidth);
+    const stage=document.getElementById('v877-stage');
+    const relativeTop=stage?root.getBoundingClientRect().top-stage.getBoundingClientRect().top:NaN;
+    const H=window.matchMedia('(min-width:769px)').matches&&Number.isFinite(relativeTop)&&relativeTop>=0
+      ? Math.round(Math.max(142,Math.min(340,window.innerHeight-relativeTop-48))) : 142;
+    const top=25,bottom=H-30;
+    const key=JSON.stringify([width,H,rows,card?.parcial_ate]);
     if(root.dataset.renderKey===key)return;root.dataset.renderKey=key;
     if(!rows.length){root.textContent='Histórico mensal indisponível.';return;}
     const slot=(width-16)/12,bw=Math.max(1,slot*.68),max=Math.max(...rows.map(d=>d.value),0.01);
@@ -34725,7 +34730,7 @@ console.info('[Catálogo CAIXA] Selic oficial v720 ativo');
     const labelWidth=width<620?11:12;
     const bars=monthsV932822.map((month,i)=>{
       const d=byMonth.get(i),cx=8+slot*(i+.5);
-      const label='<text class="jp-axis" x="'+cx+'" y="134" text-anchor="middle">'+month+'</text>';
+      const label='<text class="jp-axis" x="'+cx+'" y="'+(H-8)+'" text-anchor="middle">'+month+'</text>';
       if(!d)return label;
       const h=Math.max(0,d.value/max*(bottom-top)),y=bottom-h;
       return '<g><title>'+esc(month+' · '+fmtV(d.value)+(d.partial?' · parcial'+(card?.parcial_ate?' até '+card.parcial_ate:''):''))+'</title><rect x="'+(cx-bw/2)+'" y="'+y+'" width="'+bw+'" height="'+h+'" rx="4" fill="'+(d.partial?'#E5A93C':'#3B4B6B')+'"/><text class="jp-value" x="'+cx+'" y="'+(y-6)+'" text-anchor="middle" font-size="'+labelWidth+'">'+fmtV(d.value)+'</text>'+label+'</g>';
