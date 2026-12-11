@@ -220,6 +220,27 @@ function detailOrder(el,order,wide=false){
  el.toggleAttribute('data-mc8622-wide',wide);
  mobileStyle(el,'--mc8622-order',String(order));
 }
+// V932.8.69 — formatação exclusivamente visual; os valores de origem não mudam.
+function mc869Patrimonio(raw){
+ let millions;
+ if(typeof raw==='number')millions=raw;
+ else{
+  const str=String(raw??'').trim().replace(/\s/g,'');
+  if(!/^[+-]?(?:\d+|\d{1,3}(?:\.\d{3})+)(?:,\d+)?$/.test(str))return null;
+  millions=Number(str.replace(/\./g,'').replace(',','.'));
+ }
+ if(!Number.isFinite(millions)||millions<0)return null;
+ const reais=millions*1e6;
+ if(!Number.isFinite(reais))return null;
+ const scale=reais>=1e9?[1e9,' bi']:reais>=1e6?[1e6,' mi']:reais>=1e3?[1e3,' mil']:[1,''];
+ return 'R$ '+fmt.format(reais/scale[0])+scale[1];
+}
+function mc869Prazo(raw){
+ const match=String(raw??'').trim().match(/^D\+\s*(\d+)\s*\(\s*(du|dc|dias úteis|dias corridos)\s*\)$/i);
+ if(!match)return null;
+ const unit=/^(du|dias úteis)$/i.test(match[2])?'dias úteis':'dias corridos';
+ return 'D+'+Number(match[1])+' ('+unit+')';
+}
 function refineDetails(card){
  const panel=card.querySelector('.fund-card-list-expanded');
  const main=card.querySelector('.fund-card-list-actions .fund-card-detail-btn');
@@ -243,15 +264,29 @@ function refineDetails(card){
  const labels={
   'cota':['Valor da cota',21], 'valor da cota':['Valor da cota',21],
   'inicio':['Início do fundo',22], 'inicio do fundo':['Início do fundo',22],
-  'patrimonio mi':['Patrimônio líquido (R$ mi)',23], 'patrimonio liquido (r$ mi)':['Patrimônio líquido (R$ mi)',23],
+  'patrimonio mi':['Patrimônio líquido (R$ mi)',23], 'patrimonio liquido (r$ mi)':['Patrimônio líquido (R$ mi)',23], 'patrimonio liquido':['Patrimônio líquido (R$ mi)',23],
   'conversao':['Conversão do resgate',43], 'conversao do resgate':['Conversão do resgate',43],
   'pagamento':['Pagamento do resgate',44], 'pagamento do resgate':['Pagamento do resgate',44]
  };
  let cotaMetric=null;
  metrics.querySelectorAll('.fund-detail-row-v468').forEach(el=>{
   const label=el.querySelector('.fund-metric-label'),spec=labels[norm(label?.textContent)];
-  if(spec){mobileCopy(label,spec[0]);detailOrder(el,spec[1]);if(spec[1]===21)cotaMetric=el;}
-  else detailOrder(el,29);
+  if(spec){
+   detailOrder(el,spec[1]);if(spec[1]===21)cotaMetric=el;
+   const value=el.querySelector('.fund-metric-value');
+   if(spec[1]===23&&value){
+    const raw=copyOriginals.get(value)?.original??value.textContent;
+    const formatted=mc869Patrimonio(raw);
+    mobileCopy(label,formatted?'Patrimônio líquido':spec[0]);
+    if(formatted)mobileCopy(value,formatted);
+   }else{
+    mobileCopy(label,spec[0]);
+    if((spec[1]===43||spec[1]===44)&&value){
+     const formatted=mc869Prazo(value.textContent);
+     if(formatted)mobileCopy(value,formatted);
+    }
+   }
+  }else detailOrder(el,29);
  });
  const item=rowFor(card);
  // O campo é a referência da própria cota CVM exibida, não a data global.
@@ -272,8 +307,22 @@ function refineDetails(card){
  };
  grid.querySelectorAll('.fund-fact-mobile-v235').forEach(el=>{
   const label=el.querySelector(':scope > span'),spec=factLabels[norm(label?.textContent)];
-  if(spec){mobileCopy(label,spec[0]);detailOrder(el,spec[1]);}
-  else detailOrder(el,29);
+  if(spec){
+   mobileCopy(label,spec[0]);detailOrder(el,spec[1]);
+   const value=el.querySelector(':scope > strong');
+   if(spec[1]===26&&value&&!value.children.length){
+    const tax={'LONGO PRAZO':'Longo prazo','CURTO PRAZO':'Curto prazo','AÇÕES':'Ações','ACOES':'Ações','ISENTO':'Isento','ISENTA':'Isenta'};
+    const formatted=tax[value.textContent.trim().toUpperCase()];
+    if(formatted)mobileCopy(value,formatted);
+   }
+   if(spec[1]===46&&value){
+    for(const node of value.childNodes){
+     if(node.nodeType!==3)continue;
+     const raw=node.textContent;
+     if(/^\s*Sim\s*·\s*Automático\s*·\s*\d+(?:,\d+)?%\s*$/i.test(raw))mobileCopy(node,raw.replace(/^\s*Sim\s*·\s*/i,''));
+    }
+   }
+  }else detailOrder(el,29);
  });
  Array.from(hours.children).forEach((el,i)=>{
   const label=el.querySelector(':scope > span');
@@ -477,7 +526,7 @@ function present(card){
   }
   const m=old.text.match(/^([+\-−]?\d+(?:[.,]\d+)?)\s*%/);
   const n=m?Number(m[1].replace('−','-').replace(',','.')):NaN;
-  el.dataset.mc862Sign=Number.isFinite(n)&&n<0?'neg':!isCdi&&Number.isFinite(n)&&n>0?'pos':'neutral';
+  el.dataset.mc862Sign=Number.isFinite(n)&&n<0?'neg':Number.isFinite(n)&&(isCdi?Math.round(n*100)>10000:n>0)?'pos':'neutral';
  });
  const actions=card.querySelector('.fund-card-list-actions');if(!actions)return;
  let b=actions.querySelector('.mc862Compare');
@@ -507,7 +556,9 @@ function sync(){
  for(const el of styleOriginals.keys())if(!el.isConnected)styleOriginals.delete(el);
  const n=filterCount(),label='Filtros'+(n?' ('+n+')':'');
  const caption=toggle.querySelector('span');if(caption.textContent!==label)caption.textContent=label;
- clear.hidden=!(n||$('searchInput')?.value.trim());
+ clear.hidden=!n;
+ const search=$('searchInput'),searchClear=$('catalogSearchClearV761');
+ if(search&&searchClear){const empty=!search.value.trim();if(searchClear.hidden!==empty)searchClear.hidden=empty;}
  const total=typeof filtered!=='undefined'&&Array.isArray(filtered)?filtered.length:null;
  const count=total===null?'Carregando fundos…':total.toLocaleString('pt-BR')+(total===1?' fundo encontrado':' fundos encontrados');
  const out=status.querySelector('span');if(out.textContent!==count)out.textContent=count;
