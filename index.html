@@ -340,7 +340,7 @@ html.desktop-ranking-stable-v566 body #rankingsSection .ranking-toolbar-v136{wid
   else cleanupLegacyUi();
 })();
 </script>
-<script defer="" src="app-v932-8-31-executive.js?v=932890"></script>
+<script defer="" src="app-v932-8-31-executive.js?v=932888"></script>
 
 <style id="desktop-detail-cleanup-v505-critical-inline">
 @media (min-width:769px){
@@ -11734,7 +11734,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function mobileRanking887(){
 'use strict';
 const mq=matchMedia('(max-width:820px)'),root=document.documentElement;
-let section,legacy,host,results,high,summary,filterStatus,clearBtn,sheet,sheetTitle,sheetList,sheetSearch,sheetActions,sheetTrigger,sheetKey,draft=[],frame=0,lastKey='',visibleCount=5;
+let section,legacy,host,results,high,summary,filterStatus,clearBtn,sheet,sheetTitle,sheetList,sheetSearch,sheetActions,sheetTrigger,sheetKey,draft=[],frame=0,lastKey='',expanded=false;
 const hiddenLegacy=new Map();
 const defaults=()=>({period:'12m',view:'geral',universe:'todos',categories:[],risk:'',audience:'',strategies:[],amount:'',fee:'',liquidity:''});
 let state=defaults(),fields={};
@@ -11744,11 +11744,11 @@ const categoryNames={'ACOES':'Ações','FUNDOS MUTUOS DE PRIVATIZACAO':'FMP · P
 const format=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n;}
 function button(txt,cb){const b=el('button','',txt);b.type='button';b.addEventListener('click',cb);return b;}
-function name(r){let n=typeof catalogShortFundNameV594==='function'?catalogShortFundNameV594(r.Fundo):String(r.Fundo||'—');return n.replace(/\bACOES\b/gi,'Ações').replace(/\bNIVEL\b/gi,'Nível').replace(/\bDOLAR\b/gi,'Dólar').replace(/\bPETROBRAS\b/gi,'Petrobrás').replace(/\bIe\b/g,'IE').replace(/\bInflacao\b/gi,'Inflação').replace(/\bBanco Do Brasil\b/gi,'Banco do Brasil').replace(/\s+[-–—]\s*$/,'');}
+function name(r){let n=typeof catalogShortFundNameV594==='function'?catalogShortFundNameV594(r.Fundo):String(r.Fundo||'—');return n.replace(/\bACOES\b/gi,'Ações').replace(/\bNIVEL\b/gi,'Nível').replace(/\bDOLAR\b/gi,'Dólar').replace(/\bPETROBRAS\b/gi,'Petrobrás').replace(/\bIe\b/g,'IE').replace(/\s+[-–—]\s*$/,'');}
 function cat(r){const raw=String(r.Categoria||'—');return categoryNames[raw.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase()]||raw;}
 function pct(n){return Number.isFinite(n)?(n>0?'+':'')+format.format(n===0?0:n)+'%':'—';}
 function val(n){return el('span','mr-val '+(n>0?'mr-positive':n<0?'mr-negative':''),pct(n));}
-function change(){visibleCount=5;lastKey='';syncControls();schedule();}
+function change(){expanded=false;lastKey='';syncControls();schedule();}
 function segment(key,options){const wrap=el('div','mr-seg');fields[key]={options,buttons:[]};for(const [v,label] of options){const b=button(label,()=>{state[key]=v;change();});fields[key].buttons.push([v,b]);wrap.append(b);}return wrap;}
 function choices(key,title,options,multi=false,searchable=false){
  const wrap=el('div','mr-field');const label=el('span','mr-label',title);wrap.append(label);
@@ -11847,32 +11847,25 @@ function build(){
  buildSheet();section.append(host);syncControls();
 }
 function render(snapshot){
- const s=snapshot;const isLeader=s.view==='lideres',isNegative=s.view==='negativos';const list=isLeader?s.rows:s.rows.slice(0,visibleCount);
- results.dataset.mr890View=s.view;
- results.replaceChildren();const header=el('div','mr-board-head');header.append(el('h3','',labels[state.view]),el('p','mr-meta',labels[state.period]+' · '+s.total+(isLeader?(s.total===1?' categoria com líder':' categorias com líder'):(s.total===1?' fundo':' fundos'))+(!isLeader&&s.total?' · exibindo '+list.length:'')));results.append(header);
- if(!s.loaded||s.invalid||!list.length){results.append(el('p','mr-footer',!s.loaded?'Carregando base de fundos…':s.invalid?'Revise o valor disponível ou a taxa de administração.':isNegative?'Nenhum fundo com retorno negativo no recorte atual.':'Nenhum fundo elegível para os filtros selecionados.'));}
+ const s=snapshot;const list=expanded?s.rows:s.rows.slice(0,5);
+ results.replaceChildren();const header=el('div','mr-board-head');header.append(el('h3','',labels[state.view]),el('p','mr-meta',labels[state.period]+' · '+s.total+(state.view==='lideres'?' categorias com líder':' fundos')+(s.total?' · exibindo '+list.length:'')));results.append(header);
+ if(!s.loaded||s.invalid||!list.length){results.append(el('p','mr-footer',!s.loaded?'Carregando base de fundos…':s.invalid?'Revise o valor disponível ou a taxa de administração.':'Nenhum fundo elegível para os filtros selecionados.'));}
  else{
- const columns=el('div','mr-columns');columns.append(el('span','',isLeader?'Categoria · Fundo líder':'Posição · Fundo'),el('span','',isNegative?'Perda':'Retorno'));results.append(columns);
+ const columns=el('div','mr-columns');columns.append(el('span','','Posição · Fundo'),el('span','','Retorno'));results.append(columns);
  list.forEach((entry,i)=>{
- const row=el('div','mr-row'),r=entry.row;row.append(el('span','mr-pos',!isLeader&&!isNegative&&i<3?['🥇','🥈','🥉'][i]:(i+1)+'º'));
+ const row=el('div','mr-row'),r=entry.row;row.append(el('span','mr-pos',state.view!=='negativos'&&i<3?['🥇','🥈','🥉'][i]:(i+1)+'º'));
  const identity=el('div','mr-name');
  if(typeof window.__openFundSpotlightRowV793==='function'){
- const b=button(name(r),()=>window.__openFundSpotlightRowV793(r,{source:'ranking',position:i+1,period:s.period,periodLabel:labels[s.period],field:s.campo,isLeaderView:state.view==='lideres',view:state.view}));b.setAttribute('aria-label','Ver detalhes de '+r.Fundo);b.className='mr889-fund';if(isLeader)b.replaceChildren(el('span','mr890-category',cat(r)),el('span','mr889-fund-title mr890-leader-name',name(r)));else b.replaceChildren(el('span','mr889-fund-title',name(r)),el('span','mr-meta',cat(r)));identity.append(b);
- }else if(isLeader)identity.append(el('strong','mr890-category',cat(r)),el('span','mr890-leader-name',name(r)));else identity.append(el('strong','',name(r)),el('span','mr-meta',cat(r)));row.append(identity,val(entry.value));results.append(row);
+ const b=button(name(r),()=>window.__openFundSpotlightRowV793(r,{source:'ranking',position:i+1,period:s.period,periodLabel:labels[s.period],field:s.campo,isLeaderView:state.view==='lideres',view:state.view}));b.setAttribute('aria-label','Ver detalhes de '+r.Fundo);b.className='mr889-fund';b.replaceChildren(el('span','mr889-fund-title',name(r)),el('span','mr-meta',cat(r)));identity.append(b);
+ }else identity.append(el('strong','',name(r)));
+ if(!identity.querySelector('.mr889-fund'))identity.append(el('span','mr-meta',cat(r)));row.append(identity,val(entry.value));results.append(row);
  });
  }
- const foot=el('div','mr-footer');
- if(!isLeader){
-  const more=Math.min(5,s.rows.length-list.length);
-  if(more>0)foot.append(button('Ver mais '+more+(more===1?' fundo':' fundos'),()=>{visibleCount=Math.min(s.rows.length,list.length+5);lastKey='';schedule();}));
-  if(list.length>5)foot.append(button('Recolher lista',()=>{visibleCount=5;lastKey='';schedule();requestAnimationFrame(()=>results.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));}));
- }
- if(s.excluded)foot.append(el('p','mr-note',s.excluded+(s.excluded===1?' fundo sem histórico completo no período.':' fundos sem histórico completo no período.')));
+ const foot=el('div','mr-footer');if(s.rows.length>5)foot.append(button(expanded?'Ver menos':'Ver Top '+s.rows.length,()=>{expanded=!expanded;lastKey='';schedule();if(!expanded)requestAnimationFrame(()=>results.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));}));
+ if(s.excluded)foot.append(el('p','mr-note',s.excluded+' sem histórico completo no período.'));
  if(state.universe==='abertos')foot.append(el('p','mr-note','Captação: cadastro histórico; confirme vigência na fonte oficial.'));
  foot.append(el('p','mr-note','Rentabilidade histórica não garante resultados futuros.'));results.append(foot);
- high.replaceChildren();
- const highlights=isNegative?[['Fundos com retorno negativo',null,s.total],['Maior perda',s.worst]]:isLeader?[['Categorias com líder',null,s.total],['Maior retorno entre os líderes',s.best]]:[['Maior retorno',s.best],['Menor retorno',s.worst]];
- for(const [label,entry,count] of highlights){const line=el('div','mr-summary-row'),left=el('div');left.append(el('p','mr-label',label+' · '+labels[s.period]));if(count===undefined)left.append(el('strong','',entry?name(entry.row):'—'));line.append(left,count===undefined?val(entry?.value):el('span','mr-val mr890-count',s.loaded&&!s.invalid?String(count):'—'));high.append(line);}
+ high.replaceChildren();for(const [label,entry] of [['Maior retorno',s.best],['Menor retorno',s.worst]]){const line=el('div','mr-summary-row'),left=el('div');left.append(el('p','mr-label',label+' · '+labels[state.period]),el('strong','',entry?name(entry.row):'—'));line.append(left,val(entry?.value));high.append(line);}
 }
 function run(){
  frame=0;const active=mq.matches&&root.dataset.v875View==='rankings';
@@ -11883,11 +11876,11 @@ function run(){
  const s=window.__rankingMobileSnapshotV932887(state);if(!s){restoreLegacy();section.removeAttribute('data-mr887');return;}
  const options=s.strategies.map(x=>[x,x]);
  if(JSON.stringify(fields.strategies.options)!==JSON.stringify(options)){fields.strategies.options=options;paint('strategies');if(sheet?.open&&sheetKey==='strategies')paintSheet();}
- const key=JSON.stringify([state,visibleCount,s.loaded,s.invalid,s.total,s.excluded,s.rows.map(x=>[x.row.Fundo,x.row.Categoria,x.value]),s.best?.row.Fundo,s.best?.value,s.worst?.row.Fundo,s.worst?.value]);
+ const key=JSON.stringify([state,expanded,s.loaded,s.invalid,s.total,s.excluded,s.rows.map(x=>[x.row.Fundo,x.row.Categoria,x.value]),s.best?.row.Fundo,s.best?.value,s.worst?.row.Fundo,s.worst?.value]);
  if(key!==lastKey){render(s);lastKey=key;}
  if(host.parentNode!==section||!results.childElementCount)throw Error('Ranking mobile não montado');
  section.setAttribute('data-mr887','');hideLegacy();
- }catch(err){closeSheet();restoreLegacy();section.removeAttribute('data-mr887');lastKey='';console.error('[Ranking mobile V932.8.90] Fallback para ranking anterior',err);}
+ }catch(err){closeSheet();restoreLegacy();section.removeAttribute('data-mr887');lastKey='';console.error('[Ranking mobile V932.8.89] Fallback para ranking anterior',err);}
 }
 function schedule(){if(!frame)frame=requestAnimationFrame(run);}
 function init(){section=document.getElementById('rankingsSection');legacy=document.getElementById('rankingGrid');if(!section||!legacy)return;new MutationObserver(schedule).observe(legacy,{childList:true,subtree:true,characterData:true});new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['data-v875-view']});mq.addEventListener('change',schedule);window.addEventListener('pageshow',schedule);window.addEventListener('load',schedule,{once:true});schedule();}
@@ -11936,19 +11929,6 @@ html.v875-real[data-v875-view="rankings"] body #rankingsSection#rankingsSection#
  html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr889-mark{color:#e5a93c!important;width:18px!important;text-align:center!important}
  html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr889-sheet-actions{display:grid!important;grid-template-columns:1fr 2fr!important;gap:8px!important;flex:none!important}
  html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr889-apply{background:#e5a93c!important;color:#15100a!important;border-color:#e5a93c!important}
-}
-</style>
-<!-- V932.8.90 — destaques por visão, líderes completos e paginação progressiva mobile. -->
-<style id="mobile-ranking-v932890">
-@media(max-width:820px){
- html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 [data-mr890-view="lideres"] .mr-row{grid-template-columns:minmax(0,1fr) minmax(70px,max-content)!important;gap:8px!important}
- html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 [data-mr890-view="lideres"] .mr-row>.mr-pos{display:none!important}
- html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 [data-mr890-view="lideres"] .mr-columns{grid-template-columns:minmax(0,1fr) minmax(70px,max-content)!important}
- html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 [data-mr890-view="lideres"] .mr-columns>span:first-child{grid-column:auto!important}
- html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr890-category{font:650 12px/1.35 Inter,system-ui,sans-serif!important;color:#eac47e!important}
- html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr890-leader-name{font:500 12px/1.35 Inter,system-ui,sans-serif!important;color:#e6edf7!important;overflow-wrap:anywhere!important}
- html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr890-count{color:#edf1f7!important}
- html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887 .mr-footer button+button{color:#aebbd0!important}
 }
 </style>
 </body>
