@@ -340,7 +340,7 @@ html.desktop-ranking-stable-v566 body #rankingsSection .ranking-toolbar-v136{wid
   else cleanupLegacyUi();
 })();
 </script>
-<script defer="" src="app-v932-8-30-executive.js?v=932830"></script>
+<script defer="" src="app-v932-8-31-executive.js?v=932831"></script>
 
 <style id="desktop-detail-cleanup-v505-critical-inline">
 @media (min-width:769px){
@@ -4648,7 +4648,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <small id="desktopNavUpdateSubV730">Aguardando sincronização</small>
 <div class="v932829-status-row"><small class="v9328a-base-notice">Em conferência</small><a class="base-sources-link-v929" data-v932826-route="fontes" href="#fontes" aria-label="Fontes e metodologia" title="Fontes e metodologia"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></a></div>
 </div>
-<small id="platformVersionV917">v932.8.30</small>
+<small id="platformVersionV917">v932.8.31</small>
 </div>
 </nav>
 <!-- ════════════════ BLOCO 1: QUEBRA-GELO — visão geral ════════════════ -->
@@ -5239,7 +5239,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <header class="market-reference-head-v167">
 <div>
 <span class="market-reference-kicker-v167">Referências de juros</span>
-<h3 id="ratesReferenceTitleV167" class="card-title-v304">Selic e CDI</h3>
+<h3 id="ratesReferenceTitleV167" class="card-title-v304">Taxas de referência</h3>
 <p>Taxas atuais usadas como referência no painel.</p>
 </div>
 
@@ -5703,8 +5703,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
       <article class="econ-dash-card-v378 econ-dash-card-selic-v378" id="mobileSelicV400">
         <header class="econ-dash-card-head-v378">
           <div>
-            <h3><span aria-hidden="true">🏦</span> Selic</h3>
-            <p>Trajetória da taxa meta.</p>
+            <h3>Histórico da Selic</h3>
           </div>
           <div aria-label="Período da Selic meta" class="econ-dash-range-v378" role="group">
             <button data-dash-range-target="selic" data-dash-range="ytd" type="button" aria-pressed="false">Ano atual</button>
@@ -9352,5 +9351,37 @@ html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-mer
 html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-mercado .copom-compact-v167 .is-hike{--copom-direction:#34D399}
 }
 </style>
+<style id="v932831-selic-refinement">
+@media(min-width:769px){
+html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-graficos #mobileSelicV400#mobileSelicV400 {background:#111827!important;border:1px solid #29364b!important;border-radius:12px!important;box-shadow:none!important;padding:12px 13px!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-graficos #mobileSelicV400#mobileSelicV400 .econ-dash-card-head-v378{background:none!important;border-bottom:1px solid #273447!important;padding:0 0 8px!important;gap:8px!important;flex-wrap:wrap!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-graficos #mobileSelicV400#mobileSelicV400 .econ-dash-card-head-v378 h3{font:650 16px/1.3 Inter,system-ui,sans-serif!important;color:#e2e8f0!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-graficos #mobileSelicV400#mobileSelicV400 .econ-dash-mini-kpis-v378.selic-kpis-v378.selic-kpis-focus-v415{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-columns:initial!important;width:100%!important;max-width:none!important;min-width:0!important;gap:8px!important;margin:6px 0 8px!important;justify-content:stretch!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-graficos #mobileSelicV400#mobileSelicV400 .econ-dash-mini-kpis-v378.selic-kpis-v378.selic-kpis-focus-v415>.selic-kpi-focus-card-v415{width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;grid-column:auto!important;padding:7px 10px!important;min-height:0!important;border:1px solid #29364b!important;background:#151e2e!important;box-shadow:none!important;border-radius:8px!important;align-items:center!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-graficos #mobileSelicV400#mobileSelicV400 .selic-kpi-focus-card-v415 span{font:550 11px/1.3 Inter,system-ui,sans-serif!important;color:#aebbd0!important;letter-spacing:.02em!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-graficos #mobileSelicV400#mobileSelicV400 .selic-kpi-focus-card-v415 strong{font:650 17px/1.35 Inter,system-ui,sans-serif!important;font-variant-numeric:tabular-nums!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-graficos #mobileSelicV400#mobileSelicV400 .selic-kpi-focus-card-v415 small{font:400 11px/1.3 Inter,system-ui,sans-serif!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-graficos #mobileSelicV400#mobileSelicV400 .selic-kpi-focus-card-v415.is-current strong{color:#e5a93c!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-graficos #mobileSelicV400#mobileSelicV400 .econ-dash-range-v378{gap:5px!important;flex-wrap:wrap!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-graficos #mobileSelicV400#mobileSelicV400 .econ-dash-range-v378 button{height:32px!important;min-height:32px!important;padding:0 10px!important;font:550 12px/1 Inter,system-ui,sans-serif!important;border:1px solid #344257!important;border-radius:7px!important;background:#151e2e!important;color:#d6dfed!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-graficos #mobileSelicV400#mobileSelicV400 .econ-dash-range-v378 button:is(.active,[aria-pressed="true"]){background:#e5a93c!important;color:#0b0f19!important;border-color:#e5a93c!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-graficos #mobileSelicV400#mobileSelicV400 #econSparkSelicV367#econSparkSelicV367{box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;background:#0f1524!important;border:1px solid #263249!important;border-radius:8px!important;padding:8px!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-graficos #mobileSelicV400#mobileSelicV400 #econSparkSelicV367#econSparkSelicV367 svg.econ-selic-legacy-svg-v380{width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;display:block!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-graficos #mobileSelicV400#mobileSelicV400 #econSparkSelicV367#econSparkSelicV367 svg .axis{font:400 11px Inter,system-ui,sans-serif!important;fill:#aebbd0!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-graficos #mobileSelicV400#mobileSelicV400 #econSparkSelicV367#econSparkSelicV367 .econ-selic-legend-v380{font:400 11px/1.35 Inter,system-ui,sans-serif!important;gap:6px 12px!important;padding:4px 0 0!important;flex-wrap:wrap!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-graficos #mobileSelicV400#mobileSelicV400 #econSparkSelicV367#econSparkSelicV367 .econ-selic-legend-v380 strong{font:500 11px/1.35 Inter,system-ui,sans-serif!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-mercado#sec-mercado .rates-reference-v167 :has(>#ratesDesktopCleanV745[data-rates-v932822])> :is(.rates-summary-v167,.rates-detail-grid-v167){display:none!important}
+}
+</style>
+<script id="v932831-selic-refinement-js">
+(()=>{'use strict';const root=document.documentElement;let ro,frame=0,last='',legacyOwned=new Map();
+const active=()=>root.dataset.v875View==='mercado'&&root.dataset.v875Market==='selic'&&matchMedia('(min-width:769px)').matches;
+function semantics(){const section=document.querySelector('#sec-mercado .rates-reference-v167');const clean=section?.querySelector('#ratesDesktopCleanV745[data-rates-v932822]');const title=document.getElementById('ratesReferenceTitleV167');if(active()&&clean&&title&&title.textContent!=='Taxas de referência')title.textContent='Taxas de referência';const heading=document.getElementById('copomTitleV932821');if(active()&&heading){const year=heading.textContent.match(/\b20\d{2}\b/)?.[0];if(year){const t='Decisões do Copom · '+year;if(heading.textContent!==t)heading.textContent=t;}}
+const hide=!!(active()&&clean);if(hide){for(const el of section.querySelectorAll(':scope > .rates-summary-v167,:scope > .rates-detail-grid-v167')){if(!legacyOwned.has(el))legacyOwned.set(el,{aria:el.getAttribute('aria-hidden'),inert:el.hasAttribute('inert')});el.setAttribute('aria-hidden','true');el.setAttribute('inert','');}}else{for(const [el,old] of legacyOwned){if(old.aria===null)el.removeAttribute('aria-hidden');else el.setAttribute('aria-hidden',old.aria);if(!old.inert)el.removeAttribute('inert');}legacyOwned.clear();}}
+function schedule(){cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{semantics();const el=document.getElementById('econSparkSelicV367');if(!active()||!el||!el.getClientRects().length||el.clientWidth<100){last='';return;}const css=getComputedStyle(el),w=Math.round(el.clientWidth-(parseFloat(css.paddingLeft)||0)-(parseFloat(css.paddingRight)||0)),h=Math.round(Math.max(200,Math.min(260,innerHeight*.28))),key=w+'x'+h;if(key===last&&el.dataset.selicGeometryV932831===key)return;last=key;if(el.dataset.selicGeometryV932831!==key&&typeof econRenderTargetV378==='function'&&el.querySelector('svg.econ-selic-legacy-svg-v380'))econRenderTargetV378('selic');});}
+function init(){const el=document.getElementById('econSparkSelicV367');if(el&&window.ResizeObserver){ro=new ResizeObserver(schedule);ro.observe(el);}if(el)new MutationObserver(schedule).observe(el,{childList:true});new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['data-v875-view','data-v875-market']});const section=document.querySelector('#sec-mercado .rates-reference-v167');if(section)new MutationObserver(schedule).observe(section,{childList:true});const title=document.getElementById('ratesReferenceTitleV167');if(title)new MutationObserver(schedule).observe(title,{childList:true,characterData:true,subtree:true});addEventListener('resize',schedule,{passive:true});addEventListener('load',schedule,{once:true});schedule();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
 </body>
 </html>
