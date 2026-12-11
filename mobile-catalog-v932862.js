@@ -88,8 +88,111 @@ function syncStrategyMobileStyle(){
  }`;
  shadow.append(style);
 }
+// V932.8.68 — os seletores nativos continuam sendo a fonte de estado.
+const mc868Triggers=new Map();
+let mc868Dialog=null,mc868Invoker=null;
+const mc868Metrics=[['base','Padrão do catálogo'],['dia','Dia'],['mes','Mês'],['ano','Ano'],['m12','12 meses'],['cdi','% do CDI em 12M'],['app','Aplicação inicial']];
+function mc868SortOptions(){
+ const native=$('mobileSortSelectV75');if(!native)return;
+ for(const [value,label] of [['mes_asc','Menor rentabilidade no mês'],['dia_asc','Menor rentabilidade no dia']]){
+  if(!Array.from(native.options).some(o=>o.value===value))native.add(new Option(label,value));
+ }
+}
+function mc868Mode(value){
+ if(value==='base'||!value)return ['base','desc'];
+ if(value.startsWith('app:'))return ['app',value.slice(4)];
+ const [metric,dir]=value.split('_');return [metric,dir==='asc'?'asc':'desc'];
+}
+function mc868SortValue(metric,dir){return metric==='base'?'base':metric==='app'?'app:'+dir:metric+'_'+dir;}
+function mc868Label(select){
+ if(select!==sort)return select.selectedOptions[0]?.textContent.trim()||'Todos';
+ const [metric,dir]=mc868Mode(select.value);
+ const name=mc868Metrics.find(x=>x[0]===metric)?.[1]||'Padrão';
+ return metric==='base'?'Ordenar: padrão':name+' · '+(dir==='asc'?'menor':'maior');
+}
+function mc868Button(label,cls=''){
+ const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;return b;
+}
+function mc868Close(restore=true){
+ const dialog=mc868Dialog,invoker=mc868Invoker;mc868Dialog=mc868Invoker=null;
+ if(dialog?.open)dialog.close();
+ dialog?.remove();
+ if(restore&&invoker?.isConnected)invoker.focus({preventScroll:true});
+}
+function mc868Open(select,invoker,title){
+ if(!active()||!select||!invoker)return;
+ mc868Close(false);
+ const dialog=document.createElement('dialog');dialog.id='mc868Dialog';dialog.setAttribute('aria-labelledby','mc868DialogTitle');
+ const panel=document.createElement('div');panel.className='mc868-panel';
+ const head=document.createElement('header');const h=document.createElement('h2');h.id='mc868DialogTitle';h.textContent=title;
+ const close=mc868Button('×','mc868-close');close.setAttribute('aria-label','Fechar sem aplicar');close.addEventListener('click',()=>mc868Close());head.append(h,close);
+ const body=document.createElement('div');body.className='mc868-body';
+ const footer=document.createElement('footer');footer.className='mc868-footer';
+ let value=select.value,[metric,dir]=mc868Mode(value);
+ function makeOption(label,selected,onClick){
+  const b=mc868Button(label,'mc868-option');b.setAttribute('aria-pressed',String(selected));
+  b.addEventListener('click',onClick);return b;
+ }
+ function render(){
+  body.replaceChildren();
+  if(select===sort){
+   const cap=document.createElement('p');cap.className='mc868-caption';cap.textContent='Critério';body.append(cap);
+   for(const [key,label] of mc868Metrics){
+    if(!Array.from(select.options).some(o=>o.value===mc868SortValue(key,'desc')||o.value===mc868SortValue(key,'asc')))continue;
+    body.append(makeOption(label,metric===key,()=>{metric=key;if(!Array.from(select.options).some(o=>o.value===mc868SortValue(metric,dir)))dir='desc';render();}));
+   }
+   if(metric!=='base'){
+    const cap=document.createElement('p');cap.className='mc868-caption';cap.textContent='Direção';body.append(cap);
+    const choices=document.createElement('div');choices.className='mc868-directions';
+    for(const [key,label] of [['desc','Maior primeiro'],['asc','Menor primeiro']]){
+     const b=makeOption(label,dir===key,()=>{dir=key;render();});
+     b.disabled=!Array.from(select.options).some(o=>o.value===mc868SortValue(metric,key));choices.append(b);
+    }
+    body.append(choices);
+   }
+  }else{
+   for(const opt of select.options)if(!opt.disabled)body.append(makeOption(opt.textContent.trim(),value===opt.value,()=>{value=opt.value;render();}));
+  }
+ }
+ const cancel=mc868Button('Cancelar','mc868-cancel');cancel.addEventListener('click',()=>mc868Close());
+ const apply=mc868Button(select===sort?'Aplicar ordenação':'Selecionar','mc868-primary');
+ apply.addEventListener('click',()=>{
+  if(!active()){mc868Close(false);return;}
+  const chosen=select===sort?mc868SortValue(metric,dir):value;
+  if(Array.from(select.options).some(o=>o.value===chosen)&&select.value!==chosen)change(select,chosen);
+  mc868Close();schedule();
+ });
+ footer.append(cancel,apply);panel.append(head,body,footer);dialog.append(panel);document.body.append(dialog);
+ mc868Dialog=dialog;mc868Invoker=invoker;
+ dialog.addEventListener('cancel',e=>{e.preventDefault();mc868Close();});
+ dialog.addEventListener('click',e=>{if(e.target===dialog)mc868Close();});
+ render();
+ try{dialog.showModal();close.focus({preventScroll:true});}catch(e){mc868Close();}
+}
+function mc868SyncMenus(){
+ if(!active()||!shell)return;
+ for(const [select,title] of [[sort,'Ordenar fundos'],[$('mobileCategorySelectV74'),'Selecionar categoria'],[$('mobileRiskSelectV198'),'Selecionar perfil de risco']]){
+  if(!select||!select.parentElement)continue;
+  let b=mc868Triggers.get(select);
+  if(!b?.isConnected){
+   b=mc868Button('','mc868-trigger');b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-label',title);
+   select.after(b);select.setAttribute('data-mc868-native','');mc868Triggers.set(select,b);
+   b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();mc868Open(select,b,title);});
+  }
+  const label=mc868Label(select);if(b.textContent!==label)b.textContent=label;
+ }
+ const source=$('footerDisclaimer');if(source&&!$('mc868DocNote')){
+  const note=document.createElement('p');note.id='mc868DocNote';note.textContent='Lâminas: alguns links diretos ainda não foram conferidos automaticamente.';source.append(note);
+ }
+}
+function mc868RestoreMenus(){
+ mc868Close(false);
+ for(const [select,b] of mc868Triggers){select.removeAttribute('data-mc868-native');b.remove();}
+ mc868Triggers.clear();
+}
 function syncSort(){
  const native=$('mobileSortSelectV75'),app=$('applicationOrderV902');if(!native||!app||!sort)return;
+ mc868SortOptions();
  if(!sort.options.length){
   const group=document.createElement('optgroup');group.label='Rentabilidade';
   for(const opt of native.options)group.append(new Option(opt.value==='base'?'Ordenar: padrão':opt.textContent,opt.value));
@@ -399,6 +502,7 @@ function sync(){
  queued=false;syncCompareCount();syncSearchJump();if(!active()||!shell)return;
  refineTitle();
  syncSort();
+ mc868SyncMenus();
  for(const el of copyOriginals.keys())if(!el.isConnected)copyOriginals.delete(el);
  for(const el of styleOriginals.keys())if(!el.isConnected)styleOriginals.delete(el);
  const n=filterCount(),label='Filtros'+(n?' ('+n+')':'');
@@ -408,7 +512,7 @@ function sync(){
  const count=total===null?'Carregando fundos…':total.toLocaleString('pt-BR')+(total===1?' fundo encontrado':' fundos encontrados');
  const out=status.querySelector('span');if(out.textContent!==count)out.textContent=count;
  if(filterApply){
-  const label=total===null?'Aplicar filtros':'Aplicar ('+total.toLocaleString('pt-BR')+')';
+  const label=total===null?'Exibir fundos':'Exibir '+total.toLocaleString('pt-BR')+(total===1?' fundo':' fundos');
   if(filterApply.textContent!==label)filterApply.textContent=label;
  }
  syncStrategyMobileStyle();
@@ -418,6 +522,7 @@ function sync(){
 }
 function schedule(){if(!queued){queued=true;requestAnimationFrame(sync);}}
 function disable(){
+ mc868RestoreMenus();
  observer?.disconnect();observer=null;searchObserver?.disconnect();searchObserver=null;searchJump?.remove();searchJump=null;restoreCardHierarchy();restoreCopy();clearDetailPresentation();open(false);toolbar?.remove();status?.remove();filterFooter?.remove();filterFooter=filterApply=null;
  for(const [el,old] of originals){if(el.isConnected&&el.textContent===old.formatted)el.textContent=old.text;el.removeAttribute('data-mc862-sign');}
  originals.clear();cards?.querySelectorAll('.mc862Compare').forEach(b=>b.remove());
