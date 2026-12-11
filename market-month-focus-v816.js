@@ -133,7 +133,7 @@
     var currency = currentCurrency();
 
     return meta.filter(function(item){ return active.indexOf(item.key) !== -1; }).map(function(item){
-      var td = cells[item.cell];
+      var td = row.querySelector('td[data-market-indicator="'+item.key+'"]') || cells[item.cell];
       return {
         key:item.key,
         label:item.label + (item.us ? ' ' + currency : ''),

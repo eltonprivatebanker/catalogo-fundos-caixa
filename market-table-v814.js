@@ -28,15 +28,18 @@
 
     tbody.querySelectorAll('tr').forEach(function(row){
       Array.from(row.cells || []).slice(1).forEach(function(td){
-        td.classList.remove('v814-pos','v814-neg','v814-neutral');
-        td.style.removeProperty('--v814-heat');
         var v = parsePercent(td.textContent);
-        if(v === null || v === 0){
-          td.classList.add('v814-neutral');
+        var cls=v===null||v===0?'v814-neutral':v>0?'v814-pos':'v814-neg';
+        if(!td.classList.contains(cls)){
+          td.classList.remove('v814-pos','v814-neg','v814-neutral');
+          td.classList.add(cls);
+        }
+        if(cls==='v814-neutral'){
+          if(td.style.getPropertyValue('--v814-heat'))td.style.removeProperty('--v814-heat');
           return;
         }
-        td.classList.add(v > 0 ? 'v814-pos' : 'v814-neg');
-        td.style.setProperty('--v814-heat', heatFor(v));
+        var intensity=heatFor(v);
+        if(td.style.getPropertyValue('--v814-heat')!==intensity)td.style.setProperty('--v814-heat',intensity);
       });
     });
   }

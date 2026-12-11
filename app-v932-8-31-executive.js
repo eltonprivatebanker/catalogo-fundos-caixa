@@ -26253,7 +26253,8 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
   }
 
   function monthlyUsHeaderCellV593(labelHtml, ariaLabel, usLabel){
-    return `<th class="monthly-us-only-v576" scope="col">${labelHtml}</th>`;
+    const key=({'S&P 500':'sp500','Nasdaq':'nasdaq','Dow Jones':'dow'})[ariaLabel];
+    return `<th class="monthly-us-only-v576" scope="col" data-market-indicator="${key}">${labelHtml}</th>`;
   }
 
   function renderMonthlyHeaderV446(table, activeView){
@@ -26270,7 +26271,7 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
       if(desktop){
         // Keep the existing header (and gold column) on currency changes.
         const existingToggle = thead.querySelector('.monthly-table-group-row-v800 [data-monthly-us-header-toggle-v593]');
-        if(window.matchMedia('(min-width:1180px)').matches && existingToggle && thead.querySelector('.monthly-table-subhead-row-v800')){
+        if(window.matchMedia('(min-width:1180px)').matches && existingToggle && thead.querySelector('.monthly-table-subhead-row-v800[data-market-groups-v932843]')){
           const unit = existingToggle.querySelector('small');
           if(unit && unit.textContent !== usLabel) unit.textContent = usLabel;
           const title = `Índices dos EUA em ${usLabel}. Clique para alternar USD/BRL.`;
@@ -26280,10 +26281,8 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
         thead.innerHTML = `
           <tr class="monthly-table-group-row-v800">
             <th scope="col" rowspan="2" class="monthly-table-rowspan-v800">Mês</th>
-            <th scope="col" rowspan="2" class="monthly-table-rowspan-v800">CDI</th>
-            <th scope="col" rowspan="2" class="monthly-table-rowspan-v800">IPCA</th>
-            <th scope="col" rowspan="2" class="monthly-table-rowspan-v800">Ibovespa</th>
-            <th scope="col" rowspan="2" class="monthly-table-rowspan-v800">Dólar</th>
+            <th scope="colgroup" colspan="3" class="market-group-v932843">Brasil</th>
+            <th scope="colgroup" colspan="2" class="market-group-v932843 market-group-start-v932843">Câmbio e ouro</th>
             <th scope="colgroup" colspan="3" class="monthly-us-group-v800">
               <button
                 type="button"
@@ -26292,12 +26291,17 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
                 aria-label="Alternar moeda dos índices dos EUA entre USD e BRL"
                 title="Índices dos EUA em ${usLabel}. Clique para alternar USD/BRL."
               >
-                <span>Índices EUA</span>
+                <span>Bolsas dos EUA</span>
                 <small>${usLabel}</small>
               </button>
             </th>
           </tr>
-          <tr class="monthly-table-subhead-row-v800">
+          <tr class="monthly-table-subhead-row-v800" data-market-groups-v932843>
+            <th scope="col" data-market-indicator="cdi">CDI</th>
+            <th scope="col" data-market-indicator="ipca">IPCA</th>
+            <th scope="col" data-market-indicator="ibov">Ibovespa</th>
+            <th scope="col" data-market-indicator="dolar">Dólar PTAX</th>
+            <th scope="col" class="gold-th-v865" data-market-indicator="ouro" title="Variação mensal do futuro COMEX convertido pela PTAX">Ouro <small>R$/g</small></th>
             ${monthlyUsHeaderCellV593('S&amp;P 500', 'S&P 500', usLabel)}
             ${monthlyUsHeaderCellV593('Nasdaq', 'Nasdaq', usLabel)}
             ${monthlyUsHeaderCellV593('Dow Jones', 'Dow Jones', usLabel)}
@@ -26534,14 +26538,17 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
 
     const sameRowsV932840 = stableDesktopV932840 && activeView==='all' &&
       tbody.rows.length===tableKeysV789.length &&
-      tableKeysV789.every((key,i)=>tbody.rows[i].cells.length>=8 &&
+      tableKeysV789.every((key,i)=>tbody.rows[i].cells.length===9 &&
+        tbody.rows[i].querySelector('td[data-market-indicator="sp500"]') &&
         tbody.rows[i].cells[0].textContent.trim()===tableLabelFromKeyV800(key));
     if(sameRowsV932840){
       // Update only changed cells. USD/BRL affects columns 5–7, not Brazil or gold.
       tableKeysV789.forEach((key,i)=>{
         const row=tbody.rows[i];
-        [cdiMap,ipcaMap,ibovMap,dolarMap,sp500Map,nasdaqMap,dowMap].forEach((map,j)=>{
-          const cell=row.cells[j+1],value=map.get(key),txt=pctV445(value),cls=clsV445(value);
+        Object.entries(maps).forEach(([indicator,map])=>{
+          const cell=row.querySelector('td[data-market-indicator="'+indicator+'"]');
+          if(!cell)return;
+          const value=map.get(key),txt=pctV445(value),cls=clsV445(value);
           if(cell.textContent!==txt) cell.textContent=txt;
           if(!cell.classList.contains(cls)){
             cell.classList.remove('pos','neg','muted');
@@ -26569,10 +26576,14 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
           })}</td>
         </tr>`;
       }
-      const values = [cdiMap.get(key), ipcaMap.get(key), ibovMap.get(key), dolarMap.get(key), sp500Map.get(key), nasdaqMap.get(key), dowMap.get(key)];
+      const indicators=['cdi','ipca','ibov','dolar','ouro','sp500','nasdaq','dow'];
       return `<tr>
         <td>${label}</td>
-        ${values.map(value => `<td class="${clsV445(value)}">${pctV445(value)}</td>`).join('')}
+        ${indicators.map(indicator => {
+          if(indicator==='ouro')return '<td class="gold-cell-v865" data-market-indicator="ouro">—</td>';
+          const value=maps[indicator].get(key);
+          return `<td data-market-indicator="${indicator}" class="${clsV445(value)}">${pctV445(value)}</td>`;
+        }).join('')}
       </tr>`;
     }).join('');
 
