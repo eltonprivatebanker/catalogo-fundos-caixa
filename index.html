@@ -11400,7 +11400,7 @@ function makePager(){
 }
 function reset(){
  if(!overlay.hasAttribute('data-mc882'))return;
- clearTimeout(timer);overlay.removeAttribute('data-mc882');table.removeAttribute('data-mc882-sized');
+ clearTimeout(timer);overlay.removeAttribute('data-mc882');table.removeAttribute('data-mc882-sized');scroll.style.removeProperty('--mc882-label');
  for(const k of ['--mc882-label','--mc882-fund','--mc882-total'])table.style.removeProperty(k);
  table.querySelectorAll('[data-mc882-short]').forEach(el=>el.removeAttribute('data-mc882-short'));
  pager?.remove();pager=null;layout=null;header=null;
@@ -11417,7 +11417,7 @@ function sync(){
  if(changed){
   const prior=header===h?current():0;
   layout={width,n,label,visible};header=h;
-  table.style.setProperty('--mc882-label',label+'px');table.style.setProperty('--mc882-fund',fund+'px');table.style.setProperty('--mc882-total',total+'px');table.setAttribute('data-mc882-sized','');
+  scroll.style.setProperty('--mc882-label',label+'px');table.style.setProperty('--mc882-label',label+'px');table.style.setProperty('--mc882-fund',fund+'px');table.style.setProperty('--mc882-total',total+'px');table.setAttribute('data-mc882-sized','');
   const points=offsets();scroll.scrollLeft=points[Math.min(prior,points.length-1)]||0;
  }
  pager.hidden=n<=visible;update();
