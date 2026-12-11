@@ -160,12 +160,43 @@ function setupWorkspace(){
  text(notice,n===0?'Selecione pelo menos 2 fundos.':n===1?'Selecione mais 1 fundo.':n===6?'Limite de 6 fundos atingido.':'Seleção pronta para comparar.');
  mc876Sync(workspace,list);mc878Workspace(workspace);
 }
+// V932.8.79 — shorten only visible indicator text; retain original help and events.
+const mc879Labels=new Map();
+const mc879ShortLabels=new Map([
+ ['Taxa de administração ↓','Taxa de adm. ↓'],
+ ['Retorno no mês','Retorno mês'],
+ ['Retorno no ano','Retorno ano'],
+ ['Retorno em 12 meses','Retorno 12M'],
+ ['% do CDI em 12 meses','% do CDI em 12M']
+]);
+function mc879Shorten(raw){
+ const short=mc879ShortLabels.get(raw.trim());
+ return short===undefined?raw:raw.replace(raw.trim(),short);
+}
+function mc879SyncLabels(table){
+ for(const [node,old] of mc879Labels){
+  if(!node.isConnected||!table.contains(node))mc879Labels.delete(node);
+  else if(node.nodeValue!==old.short)mc879Labels.delete(node);
+ }
+ for(const label of table.querySelectorAll('tbody .ct-indicator-label-v757')){
+  // Only direct text nodes, never remove the native help icon or tooltip.
+  for(const node of label.childNodes){
+   if(node.nodeType!==3||mc879Labels.has(node))continue;
+   const raw=node.nodeValue,short=mc879Shorten(raw);
+   if(short!==raw){mc879Labels.set(node,{raw,short});node.nodeValue=short;}
+  }
+ }
+}
+function mc879RestoreLabels(){
+ for(const [node,old] of mc879Labels)if(node.isConnected&&node.nodeValue===old.short)node.nodeValue=old.raw;
+ mc879Labels.clear();
+}
 function setupOverlay(){
  const overlay=$('comparOverlay'),insights=$('comparInsightsV728'),table=$('comparTable');
  if(!overlay||!insights||!table)return;
  const open=overlay.classList.contains('open');
  if(!resultMq.matches||!open){
-  mc878Clean(overlay);
+  mc879RestoreLabels();mc878Clean(overlay);
   if(resultHistory){resultHistory=false;if(!resultBack&&!open)window.__mobileHistoryV932875?.close('compare-result');}
   resultBack=false;
   insights.querySelector('#mc866InsightsToggle')?.remove();
@@ -204,7 +235,7 @@ function setupOverlay(){
   toggle.setAttribute('aria-controls',grid.id);toggle.setAttribute('aria-expanded',String(insightsOpen));
   insights.setAttribute('data-mc866-ready','');insights.toggleAttribute('data-mc866-expanded',insightsOpen);
  }
- mc878Result(overlay,table);
+ mc878Result(overlay,table);mc879SyncLabels(table);
  const scroller=overlay.querySelector('.compar-scroll');
  if(scroller){
   let hint=overlay.querySelector('#mc866ScrollHint');
@@ -222,7 +253,7 @@ function init(){
  if(count)new MutationObserver(schedule).observe(count,{childList:true,subtree:true,characterData:true});
  if(overlay)new MutationObserver(schedule).observe(overlay,{attributes:true,attributeFilter:['class']});
  if(insights)new MutationObserver(schedule).observe(insights,{childList:true,subtree:true});
- const table=$('comparTable');if(table)new MutationObserver(schedule).observe(table,{childList:true,subtree:true});
+ const table=$('comparTable');if(table)new MutationObserver(schedule).observe(table,{childList:true,subtree:true,characterData:true});
  if(workspace)new MutationObserver(schedule).observe(workspace,{childList:true,subtree:true});
  document.addEventListener('change',e=>{if(active()&&e.target?.closest('#comparWorkspaceV723'))schedule();});
  mq.addEventListener('change',schedule);resultMq.addEventListener('change',schedule);window.addEventListener('pageshow',schedule);
