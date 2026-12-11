@@ -228,25 +228,50 @@ function syncCompareCount(){
  if(badge.textContent!==String(n))badge.textContent=String(n);
  link.setAttribute('aria-label','Comparar · '+n+' fundo'+(n===1?' selecionado':'s selecionados'));
 }
+// V932.8.64 — busca integrada à navegação, nunca sobre os dados.
 function syncSearchJump(){
  if(!searchJump)return;
+ const nav=$('mf860Nav');
+ if(nav&&searchJump.parentElement!==nav)nav.append(searchJump);
  const rect=$('searchInput')?.getBoundingClientRect();
- searchJump.hidden=!(active()&&rect&&rect.bottom<0&&!root.hasAttribute('data-mf860-keyboard'));
+ const visible=!!(nav&&active()&&rect&&rect.bottom<0&&!root.hasAttribute('data-mf860-keyboard'));
+ if(searchJump.hidden===visible)searchJump.hidden=!visible;
 }
 function addSearchJump(){
  searchJump=document.createElement('button');searchJump.type='button';searchJump.id='mc863SearchJump';searchJump.hidden=true;
- searchJump.textContent='↑ Buscar fundos';
+ searchJump.setAttribute('aria-label','Voltar à busca de fundos');searchJump.title='Voltar à busca de fundos';
+ searchJump.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>';
  searchJump.addEventListener('click',()=>{
   if(!active())return;
   const input=$('searchInput');if(!input)return;
   input.scrollIntoView({block:'center',behavior:'instant'});input.focus({preventScroll:true});syncSearchJump();
  });
- document.body.append(searchJump);
  const input=$('searchInput');
  if(input&&typeof IntersectionObserver!=='undefined'){
   searchObserver=new IntersectionObserver(syncSearchJump);searchObserver.observe(input);
  }
  syncSearchJump();
+}
+const appOriginals=new Map();
+function refineCardHierarchy(card){
+ const app=card.querySelector('.fund-card-list-left .application-min-v902');
+ if(app&&!app.querySelector('.mc864-app-label')){
+  const original=app.textContent;
+  const match=original.match(/^\s*Aplicação inicial:\s*(.+)\s*$/i);
+  if(match){
+   const label=document.createElement('span');label.className='mc864-app-label';label.textContent='Aplicação inicial';
+   const value=document.createElement('strong');value.className='mc864-app-value';value.textContent=match[1].trim();
+   appOriginals.set(app,original);app.replaceChildren(label,value);
+  }
+ }
+ const labels=card.querySelectorAll('.fund-card-perf-highlight-v68 .fund-card-perf-main-v68>small');
+ for(const el of labels){
+  mobileCopy(el,el.closest('.cdi')?'% do CDI em 12M':'Rentabilidade 12M');
+ }
+}
+function restoreCardHierarchy(){
+ for(const [el,value] of appOriginals)if(el.isConnected&&el.querySelector('.mc864-app-label'))el.textContent=value;
+ appOriginals.clear();
 }
 function clearDetailPresentation(){
  if(!cards)return;
@@ -257,6 +282,7 @@ function clearDetailPresentation(){
  });
 }
 function present(card){
+ refineCardHierarchy(card);
  refineDetails(card);
  const category=card.querySelector('.fund-card-list-tags .cat-badge');
  if(category&&/^ACOES$/i.test(category.textContent.trim()))mobileCopy(category,'AÇÕES');
@@ -308,11 +334,12 @@ function sync(){
  const count=match?match[0]+' fundos encontrados':(typeof filtered!=='undefined'&&Array.isArray(filtered)?filtered.length+' fundos encontrados':'Carregando fundos…');
  const out=status.querySelector('span');if(out.textContent!==count)out.textContent=count;
  for(const el of originals.keys())if(!el.isConnected)originals.delete(el);
+ for(const el of appOriginals.keys())if(!el.isConnected)appOriginals.delete(el);
  cards.querySelectorAll('.fund-card-mobile-v26').forEach(present);
 }
 function schedule(){if(!queued){queued=true;requestAnimationFrame(sync);}}
 function disable(){
- observer?.disconnect();observer=null;searchObserver?.disconnect();searchObserver=null;searchJump?.remove();searchJump=null;restoreCopy();clearDetailPresentation();open(false);toolbar?.remove();status?.remove();
+ observer?.disconnect();observer=null;searchObserver?.disconnect();searchObserver=null;searchJump?.remove();searchJump=null;restoreCardHierarchy();restoreCopy();clearDetailPresentation();open(false);toolbar?.remove();status?.remove();
  for(const [el,old] of originals){if(el.isConnected&&el.textContent===old.formatted)el.textContent=old.text;el.removeAttribute('data-mc862-sign');}
  originals.clear();cards?.querySelectorAll('.mc862Compare').forEach(b=>b.remove());
  root.removeAttribute('data-mobile-catalog-v932862');shell=cards=toolbar=status=sort=toggle=clear=null;
