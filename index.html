@@ -11055,16 +11055,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <!-- V932.8.66 — Comparador exclusivamente mobile; Catálogo V932.8.65 preservado. -->
-<link rel="stylesheet" href="mobile-comparador-v932866.css?v=932876" media="(max-width:820px)">
+<link rel="stylesheet" href="mobile-comparador-v932866.css?v=932877" media="(max-width:820px), (pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)">
 <script id="mobile-comparador-loader-v932866">
 (function(){
- const mq=window.matchMedia('(max-width:820px)');
+ const mq=window.matchMedia('(max-width:820px), (pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)');
  let loaded=false;
  function load(){
   if(loaded||!mq.matches)return;
   loaded=true;
   const script=document.createElement('script');
-  script.src='mobile-comparador-v932866.js?v=932876';
+  script.src='mobile-comparador-v932866.js?v=932877';
   script.onerror=function(){loaded=false;script.remove();};
   document.head.appendChild(script);
  }
