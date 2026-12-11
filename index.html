@@ -4648,7 +4648,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <small id="desktopNavUpdateSubV730">Aguardando sincronização</small>
 <div class="v932829-status-row"><small class="v9328a-base-notice">Em conferência</small><a class="base-sources-link-v929" data-v932826-route="fontes" href="#fontes" aria-label="Fontes e metodologia" title="Fontes e metodologia"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></a></div>
 </div>
-<small id="platformVersionV917">v932.8.31</small>
+<small id="platformVersionV917">v932.8.32</small>
 </div>
 </nav>
 <!-- ════════════════ BLOCO 1: QUEBRA-GELO — visão geral ════════════════ -->
@@ -9383,5 +9383,108 @@ function init(){const el=document.getElementById('econSparkSelicV367');if(el&&wi
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
+<style id="v932832-selic-step-css">
+@media(min-width:769px){
+html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-graficos #mobileSelicV400#mobileSelicV400 #econSparkSelicV367#econSparkSelicV367 svg.econ-selic-legacy-svg-v380[data-selic-step-v932832]{width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;max-width:none!important;aspect-ratio:auto!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-graficos #mobileSelicV400#mobileSelicV400 #econSparkSelicV367#econSparkSelicV367 svg[data-selic-step-v932832] .main-line{stroke:#e5a93c!important;stroke-width:2.2px!important;stroke-dasharray:none!important;filter:none!important;stroke-linejoin:round}
+html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-graficos #mobileSelicV400#mobileSelicV400 #econSparkSelicV367#econSparkSelicV367 svg[data-selic-step-v932832] .axis{font:400 12px Inter,system-ui,sans-serif!important}
+}</style>
+<script id="v932832-selic-step">
+(()=>{'use strict';
+const root=document.documentElement;
+const active=()=>root.dataset.v875View==='mercado'&&root.dataset.v875Market==='selic'&&matchMedia('(min-width:769px)').matches;
+const dateOf=k=>new Date(k+'T12:00:00');
+const keyOf=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+function buildRange(rows,range,official,custom={}){
+ const map=new Map();
+ for(const row of rows||[]){
+   if(!(row._dt instanceof Date)||!Number.isFinite(row._dt.getTime())||row._valor==null||!Number.isFinite(Number(row._valor)))continue;
+   const k=keyOf(row._dt),d=dateOf(k);
+   map.set(k,{...row,_dt:d,_ts:+d,_valor:Number(row._valor),_periodContextOnly:false});
+ }
+ for(const [k,v] of official||[]){
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!Number.isFinite(v)||v<0||v>100)continue;
+   const d=dateOf(k);
+   if(!Number.isFinite(+d))continue;
+   map.set(k,{...map.get(k),_dt:d,_ts:+d,_valor:v,_periodContextOnly:false});
+ }
+ const all=[...map.values()].sort((a,b)=>a._ts-b._ts);
+ if(!all.length||range==='all')return all;
+ let end=new Date(all.at(-1)._ts),start=new Date(end);
+ if(range==='ytd')start=new Date(end.getFullYear(),0,1,12);
+ else if(range==='custom'&&/^\d{4}-\d{2}$/.test(custom.start||'')&&/^\d{4}-\d{2}$/.test(custom.end||'')){
+   const a=dateOf(custom.start+'-01'),b=dateOf(custom.end+'-01');
+   start=a<=b?a:b;const z=a<=b?b:a;
+   end=new Date(Math.min(+end,+new Date(z.getFullYear(),z.getMonth()+1,0,12)));
+ }else{
+   const months=Number(range);
+   if(!Number.isFinite(months)||months<=0)return all;
+   const day=start.getDate();start.setDate(1);start.setMonth(start.getMonth()-months);
+   start.setDate(Math.min(day,new Date(start.getFullYear(),start.getMonth()+1,0).getDate()));
+ }
+ if(+start>+end)return [];
+ if(+start<all[0]._ts)start=new Date(all[0]._ts);
+ const selected=all.filter(x=>x._ts>=+start&&x._ts<=+end);
+ const prior=all.filter(x=>x._ts<+start).at(-1);
+ if(prior&&(!selected.length||selected[0]._ts>+start))selected.unshift({...prior,_dt:start,_ts:+start,_periodBoundary:true});
+ const last=selected.at(-1);
+ if(last&&last._ts<+end)selected.push({...last,_dt:end,_ts:+end,_periodBoundary:true});
+ return selected;
+}
+function install(){
+ if(typeof econSelicVisibleRowsV381!=='function'||typeof econRenderSelicLegacyV380!=='function')return;
+ const oldRange=econSelicVisibleRowsV381,oldRender=econRenderSelicLegacyV380;
+ const official=()=>typeof COPOM_OFFICIAL_V932821!=='undefined'?COPOM_OFFICIAL_V932821:new Map();
+ econSelicVisibleRowsV381=function(rows,range){
+   if(!active())return oldRange.apply(this,arguments);
+   return buildRange(rows,range,official(),window.__ECON_DASH_STATE_V378__?.selicCustomV596);
+ };
+ econRenderSelicLegacyV380=function(id,rows,range){
+   const result=oldRender.apply(this,arguments);
+   if(!active()||id!=='econSparkSelicV367')return result;
+   const el=document.getElementById(id),svg=el?.querySelector('svg.econ-selic-legacy-svg-v380');
+   if(!svg)return result;
+   const data=econSelicVisibleRowsV381(rows,range);
+   const dots=[...svg.querySelectorAll('circle.dot')],hits=[...svg.querySelectorAll('circle.selic-hit-dot-v596')];
+   const bg=svg.querySelector('rect.plot-bg'),line=svg.querySelector('polyline.main-line'),area=svg.querySelector('polygon.area');
+   if(data.length<2||dots.length!==data.length||hits.length!==data.length||!bg||!line||!area)return result;
+   const left=Number(bg.getAttribute('x')),width=Number(bg.getAttribute('width')),bottom=Number(bg.getAttribute('y'))+Number(bg.getAttribute('height'));
+   const duration=data.at(-1)._ts-data[0]._ts;if(duration<=0||width<=0)return result;
+   const x=t=>left+(t-data[0]._ts)/duration*width;
+   const points=[];
+   data.forEach((row,i)=>{
+     const xi=x(row._ts).toFixed(2),yi=dots[i].getAttribute('cy');
+     if(i)points.push(xi+','+dots[i-1].getAttribute('cy'));
+     points.push(xi+','+yi);
+     dots[i].setAttribute('cx',xi);hits[i].setAttribute('cx',xi);
+     const tip=row._dt.toLocaleDateString('pt-BR')+' · Selic '+econPctV378(row._valor,false)+' a.a.'+(row._periodBoundary?' · limite do recorte':'');
+     hits[i].setAttribute('data-selic-tooltip-v596',tip);
+     hits[i].querySelector('title')?.replaceChildren(tip);
+     dots[i].querySelector('title')?.replaceChildren(tip);
+   });
+   line.setAttribute('points',points.join(' '));
+   area.setAttribute('points',left+','+bottom+' '+points.join(' ')+' '+(left+width)+','+bottom);
+   const existing=[...svg.querySelectorAll('text.axis.x')],y=existing[0]?.getAttribute('y')||String(svg.viewBox.baseVal.height-10);
+   existing.forEach(node=>node.remove());
+   const count=Math.max(3,Math.min(8,Math.floor(width/125)));
+   for(let i=0;i<count;i++){
+     const t=data[0]._ts+duration*i/(count-1);
+     const label=document.createElementNS('http://www.w3.org/2000/svg','text');
+     label.setAttribute('class','axis x');label.setAttribute('x',x(t).toFixed(2));label.setAttribute('y',y);
+     label.setAttribute('text-anchor',i===0?'start':i===count-1?'end':'middle');
+     label.textContent=econLabelMonthV378(new Date(t));svg.appendChild(label);
+   }
+   svg.dataset.selicStepV932832='1';
+   return result;
+ };
+ function refresh(){
+   if(active()&&window.__ECON_DASH_STATE_V378__?.selicNorm?.length&&typeof econRenderTargetV378==='function')econRenderTargetV378('selic');
+ }
+ // The official cache and live requests already belong to the Copom module.
+ if(typeof copomRefreshOfficialV932821==='function')Promise.resolve(copomRefreshOfficialV932821()).then(refresh,()=>{});
+ requestAnimationFrame(refresh);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
+})();</script>
 </body>
 </html>
