@@ -340,7 +340,7 @@ html.desktop-ranking-stable-v566 body #rankingsSection .ranking-toolbar-v136{wid
   else cleanupLegacyUi();
 })();
 </script>
-<script defer="" src="app-v932-8-31-executive.js?v=932835"></script>
+<script defer="" src="app-v932-8-31-executive.js?v=932836"></script>
 
 <style id="desktop-detail-cleanup-v505-critical-inline">
 @media (min-width:769px){
@@ -4648,7 +4648,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <small id="desktopNavUpdateSubV730">Aguardando sincronização</small>
 <div class="v932829-status-row"><small class="v9328a-base-notice">Em conferência</small><a class="base-sources-link-v929" data-v932826-route="fontes" href="#fontes" aria-label="Fontes e metodologia" title="Fontes e metodologia"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></a></div>
 </div>
-<small id="platformVersionV917">v932.8.35</small>
+<small id="platformVersionV917">v932.8.36</small>
 </div>
 </nav>
 <!-- ════════════════ BLOCO 1: QUEBRA-GELO — visão geral ════════════════ -->
@@ -6957,9 +6957,8 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
     '<button type="button" data-v875-market="dolar">Câmbio e Ouro</button>'+
     '<button type="button" data-v875-market="juros">Inflação</button>'+
     '<button type="button" data-v875-market="focus">Boletim Focus</button>'+
-    '<a href="https://eltonprivatebanker.github.io/curva-juros-brasil/v3" target="_blank" rel="noopener noreferrer">Juros Brasil ↗</a></div>'+
-    '<p class="v875-market-caption">Dados de mercado com datas de referência próprias. A sincronização do painel não significa que todas as fontes foram divulgadas hoje.</p>';
-   menu.insertAdjacentHTML('beforeend','<div id="v932812RateNav" role="group" aria-label="Visões de juros e poupança"><div><strong>Juros e Poupança</strong><small>Taxas, remuneração e curva de mercado.</small></div><div class="v932812-subtabs"><button type="button" data-v875-market="selic">Selic e CDI</button><button type="button" data-v875-market="poupanca">Poupança</button><button type="button" data-v875-market="curva">Curva de juros</button></div></div>');
+    '<details id="v932836DataNote"><summary>ⓘ Datas dos dados</summary><p class="v875-market-caption">Dados de mercado com datas de referência próprias. A sincronização do painel não significa que todas as fontes foram divulgadas hoje.</p></details></div>';
+   menu.insertAdjacentHTML('beforeend','<div id="v932812RateNav" role="group" aria-label="Visões de juros e poupança"><div><strong>Juros e Poupança</strong><small>Taxas, remuneração e curva de mercado.</small></div><div class="v932812-subtabs"><button type="button" data-v875-market="selic">Selic e CDI</button><button type="button" data-v875-market="poupanca">Poupança</button><button type="button" data-v875-market="curva">Curva de juros</button></div><a class="v932836-curve-link" href="https://eltonprivatebanker.github.io/curva-juros-brasil/v3" target="_blank" rel="noopener noreferrer">Juros Brasil ↗</a></div>');
    m.parentNode.insertBefore(menu,m);
   }
   // Identificações internas de teste não são exibidas ao público.
@@ -9310,13 +9309,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 <style id="v932830-selic-executive">
 @media(min-width:769px){
-html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #v877-stage #v875-market-menu#v875-market-menu {margin:0 0 8px!important;padding:7px 10px!important}
-html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #v877-stage #v875-market-menu#v875-market-menu .v875-market-caption{display:none!important}
-html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #v877-stage #v875-market-menu#v875-market-menu .v875-market-bar{gap:5px!important}
-html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #v877-stage #v875-market-menu#v875-market-menu .v875-market-bar>button{min-height:32px!important;height:32px!important;padding:0 10px!important;font-size:12px!important}
-html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #v877-stage #v932812RateNav#v932812RateNav {margin:0 0 8px!important;gap:6px 12px!important}
-html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #v877-stage #v932812RateNav#v932812RateNav >div:first-child>strong{font-size:17px!important}
-html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #v877-stage #v932812RateNav#v932812RateNav >div:first-child>small{display:none!important}
 html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-mercado#sec-mercado .rates-reference-v167{padding:10px 13px!important;margin:0!important;min-height:0!important;height:auto!important}
 html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-mercado#sec-mercado .market-reference-head-v167{margin:0 0 5px!important;padding:0 0 5px!important}
 html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-mercado#sec-mercado .market-reference-head-v167 h3{font-size:15px!important}
@@ -9536,6 +9528,31 @@ html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-gra
 html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-graficos #mobileSelicV400#mobileSelicV400 #econSparkSelicV367#econSparkSelicV367 svg[data-selic-step-v932832] circle.dot.small,html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-graficos #mobileSelicV400#mobileSelicV400 #econSparkSelicV367#econSparkSelicV367 svg[data-selic-step-v932832] circle.dot.context{opacity:0!important;pointer-events:none!important}
 html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-graficos #mobileSelicV400#mobileSelicV400 #econSparkSelicV367#econSparkSelicV367 svg[data-selic-step-v932832] circle.selic-hit-dot-v596{fill:transparent!important;stroke:none!important;opacity:1!important;pointer-events:all!important}
 }
+</style>
+<style id="v932836-market-unified">
+/* Navegação de mercado: mesma geometria e estado ativo em todas as visões. */
+.v932836-curve-link{display:none!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="curva"] body #v932812RateNav .v932836-curve-link{display:inline-flex!important;align-items:center;color:#e5a93c;text-decoration:none;font:500 12px/1.4 Inter,system-ui,sans-serif;margin-left:auto}
+#v932836DataNote{position:relative;margin-left:auto;color:#a3afc2;font:400 12px/1.4 Inter,system-ui,sans-serif}
+#v932836DataNote>summary{cursor:pointer;list-style:none;white-space:nowrap;padding:6px 4px}
+#v932836DataNote>summary::-webkit-details-marker{display:none}
+#v932836DataNote>summary:focus-visible,.v932836-curve-link:focus-visible{outline:2px solid #e5a93c;outline-offset:3px;border-radius:4px}
+#v932836DataNote:not([open])>.v875-market-caption{display:none!important}
+#v932836DataNote[open]>.v875-market-caption{display:block!important;white-space:normal!important}
+@media(min-width:769px){
+html.v875-real[data-v875-view="mercado"] body #v877-stage #v875-market-menu#v875-market-menu{margin:8px 0 12px!important;padding:9px 12px!important}
+html.v875-real[data-v875-view="mercado"] body #v877-stage #v875-market-menu#v875-market-menu .v875-market-bar{gap:6px!important}
+html.v875-real[data-v875-view="mercado"] body #v877-stage #v875-market-menu#v875-market-menu .v875-market-bar>button{height:34px!important;min-height:34px!important;max-height:34px!important;padding:0 11px!important;font:600 12px/1 Inter,system-ui,sans-serif!important}
+html.v875-real[data-v875-view="mercado"] body #v877-stage #v875-market-menu#v875-market-menu #v932836DataNote[open]>.v875-market-caption{position:absolute!important;z-index:30;right:0;top:100%;width: min(320px,70vw);box-sizing:border-box!important;margin:4px 0 0!important;padding:12px!important;border:1px solid #344257!important;border-radius:9px!important;background:#151f2f!important;box-shadow:0 8px 22px #0006}
+html.v875-real[data-v875-view="mercado"]:is([data-v875-market="selic"],[data-v875-market="poupanca"],[data-v875-market="curva"]) body #v877-stage #v932812RateNav#v932812RateNav{margin:0 0 12px!important;padding:0 2px!important;justify-content:flex-start!important;gap:6px 12px!important}
+html.v875-real[data-v875-view="mercado"]:is([data-v875-market="selic"],[data-v875-market="poupanca"],[data-v875-market="curva"]) body #v877-stage #v932812RateNav#v932812RateNav>div:first-child{display:none!important}
+html.v875-real[data-v875-view="mercado"]:is([data-v875-market="selic"],[data-v875-market="poupanca"],[data-v875-market="curva"]) body #v877-stage #v932812RateNav#v932812RateNav .v932812-subtabs{gap:6px!important}
+html.v875-real[data-v875-view="mercado"]:is([data-v875-market="selic"],[data-v875-market="poupanca"],[data-v875-market="curva"]) body #v877-stage #v932812RateNav#v932812RateNav .v932812-subtabs>button{height:34px!important;min-height:34px!important;max-height:34px!important;margin:0!important;padding:0 12px!important;border-radius:8px!important;font:600 12px/1 Inter,system-ui,sans-serif!important;background:#151f2f!important;color:#d6dfed!important;border:1px solid #344257!important}
+html.v875-real[data-v875-view="mercado"]:is([data-v875-market="selic"],[data-v875-market="poupanca"],[data-v875-market="curva"]) body #v877-stage #v932812RateNav#v932812RateNav .v932812-subtabs>button[aria-pressed=true]{background:#e5a93c!important;color:#0b0f19!important;border-color:#e5a93c!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-mercado#sec-mercado #ratesDesktopCleanV745#ratesDesktopCleanV745[data-rates-v932822] #ratesCdiChartV932822{height:auto!important;min-height:142px!important;max-height:none!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-mercado#sec-mercado #ratesDesktopCleanV745#ratesDesktopCleanV745[data-rates-v932822] #ratesCdiChartV932822 svg{height:auto!important;max-height:none!important;aspect-ratio:auto!important;width:100%!important}
+}
+@media(max-width:768px){#v932836DataNote{margin-left:0;max-width:100%}}
 </style>
 </body>
 </html>
