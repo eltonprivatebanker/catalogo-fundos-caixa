@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 const mq=matchMedia('(max-width:820px)'),root=document.documentElement,$=id=>document.getElementById(id);
-let shell,cards,toolbar,status,sort,toggle,clear,observer,routeObserver,queued=false,searchJump,searchObserver,countObserver;
+let shell,cards,toolbar,status,sort,toggle,clear,observer,routeObserver,queued=false,searchJump,searchObserver,countObserver,filterFooter,filterApply;
 const originals=new Map(),fmt=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 // V932.8.62.1 — alterações reversíveis apenas em elementos de apresentação.
 const copyOriginals=new Map(),styleOriginals=new Map();
@@ -44,6 +44,49 @@ function change(el,value){if(!el)return;el.value=value;el.dispatchEvent(new Even
 function open(value){shell?.toggleAttribute('data-mc862-open',value);toggle?.setAttribute('aria-expanded',String(value));}
 function filterCount(){
  return [!!$('mobileAudienceSelectV609')?.value,!!$('mobileCategorySelectV74')?.value,!!$('mobileRiskSelectV198')?.value,!!$('applicationLimitV902')?.value.trim(),!!$('toggleSemDados')?.checked,!!$('strategyToggleV901')?.classList.contains('v915-selected')].filter(Boolean).length;
+}
+// V932.8.67: a aplicação continua instantânea pelo motor nativo.
+// O botão apenas conclui a edição e recolhe o painel.
+function mountFilterFooter(){
+ if(filterFooter)return;
+ filterFooter=document.createElement('div');filterFooter.id='mc867FilterFooter';
+ filterFooter.innerHTML='<button type="button" id="mc867FilterClear">Limpar filtros</button><button type="button" id="mc867FilterApply">Aplicar filtros</button>';
+ shell.append(filterFooter);filterApply=$('mc867FilterApply');
+ $('mc867FilterClear').addEventListener('click',()=>{
+  if(!active())return;
+  $('clearFiltersTop')?.click();schedule();
+ });
+ filterApply.addEventListener('click',()=>{
+  if(!active())return;
+  const amount=$('applicationLimitV902');
+  if(amount?.getAttribute('aria-invalid')==='true'){amount.focus();return;}
+  if(document.activeElement===amount)amount.blur();
+  open(false);
+  requestAnimationFrame(()=>{
+   if(!active()||!shell)return;
+   toggle?.focus({preventScroll:true});
+   if(shell.getBoundingClientRect().top<0)shell.scrollIntoView({block:'start',behavior:'instant'});
+   schedule();
+  });
+ });
+}
+function syncStrategyMobileStyle(){
+ const shadow=$('strategyDockV912')?.shadowRoot;
+ if(!shadow||shadow.getElementById('mc867StrategyStyle'))return;
+ const style=document.createElement('style');style.id='mc867StrategyStyle';
+ style.textContent=`@media(max-width:820px){
+ :host{inset:8px!important;width:auto!important;max-width:none!important;border-color:#344155!important}
+ #strategyPanelV908{gap:8px;padding:12px}
+ #strategyTitleV908{font-size:16px}
+ #strategyCloseV908{min-width:44px;min-height:44px;padding:0}
+ #strategySearchV901{height:42px}
+ #strategyOptionsV901 label{min-height:44px;align-items:center;gap:9px;padding:7px 4px}
+ #strategyOptionsV901 input{width:16px;height:16px;margin:0;accent-color:#e5a93c}
+ .strategy-panel-footer-v908{padding-top:8px;gap:7px;flex-wrap:nowrap}
+ .strategy-panel-footer-v908 button{flex:1 1 0;min-width:0;min-height:44px}
+ #strategyApplyV908{flex:1.2 1 0;background:#e5a93c;border-color:#e5a93c}
+ }`;
+ shadow.append(style);
 }
 function syncSort(){
  const native=$('mobileSortSelectV75'),app=$('applicationOrderV902');if(!native||!app||!sort)return;
@@ -361,17 +404,21 @@ function sync(){
  const n=filterCount(),label='Filtros'+(n?' ('+n+')':'');
  const caption=toggle.querySelector('span');if(caption.textContent!==label)caption.textContent=label;
  clear.hidden=!(n||$('searchInput')?.value.trim());
- const raw=$('strategyCountV901')?.textContent.trim()||$('mobileCategorySelectResultV74')?.textContent.trim()||'';
- const match=raw.match(/\d[\d.]*/);
- const count=match?match[0]+' fundos encontrados':(typeof filtered!=='undefined'&&Array.isArray(filtered)?filtered.length+' fundos encontrados':'Carregando fundos…');
+ const total=typeof filtered!=='undefined'&&Array.isArray(filtered)?filtered.length:null;
+ const count=total===null?'Carregando fundos…':total.toLocaleString('pt-BR')+(total===1?' fundo encontrado':' fundos encontrados');
  const out=status.querySelector('span');if(out.textContent!==count)out.textContent=count;
+ if(filterApply){
+  const label=total===null?'Aplicar filtros':'Aplicar ('+total.toLocaleString('pt-BR')+')';
+  if(filterApply.textContent!==label)filterApply.textContent=label;
+ }
+ syncStrategyMobileStyle();
  for(const el of originals.keys())if(!el.isConnected)originals.delete(el);
  for(const el of appOriginals.keys())if(!el.isConnected)appOriginals.delete(el);
  cards.querySelectorAll('.fund-card-mobile-v26').forEach(present);
 }
 function schedule(){if(!queued){queued=true;requestAnimationFrame(sync);}}
 function disable(){
- observer?.disconnect();observer=null;searchObserver?.disconnect();searchObserver=null;searchJump?.remove();searchJump=null;restoreCardHierarchy();restoreCopy();clearDetailPresentation();open(false);toolbar?.remove();status?.remove();
+ observer?.disconnect();observer=null;searchObserver?.disconnect();searchObserver=null;searchJump?.remove();searchJump=null;restoreCardHierarchy();restoreCopy();clearDetailPresentation();open(false);toolbar?.remove();status?.remove();filterFooter?.remove();filterFooter=filterApply=null;
  for(const [el,old] of originals){if(el.isConnected&&el.textContent===old.formatted)el.textContent=old.text;el.removeAttribute('data-mc862-sign');}
  originals.clear();cards?.querySelectorAll('.mc862Compare').forEach(b=>b.remove());
  mobileDetailStates.clear();
@@ -397,6 +444,7 @@ function enable(){
   schedule();
  });
  root.setAttribute('data-mobile-catalog-v932862','');
+ mountFilterFooter();
  addSearchJump();
  observer=new MutationObserver(schedule);
  observer.observe(shell,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','aria-pressed','data-ux928-strategies']});
