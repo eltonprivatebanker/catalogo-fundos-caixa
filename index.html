@@ -4641,15 +4641,14 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 </div>
 
 <div class="desktop-nav-update-v730" id="desktopNavUpdateBoxV730" data-state="loading" role="status" aria-label="Status da base de dados">
-<div class="base-status-heading-v929"><span class="desktop-nav-update-label-v730">BASE DE DADOS</span><span class="base-status-dot-v929" aria-hidden="true"></span></div>
-<small class="v93283-data-label">Referência das cotas · CVM</small>
+<div class="base-status-heading-v929"><span class="desktop-nav-update-label-v730">COTAS · CVM</span><span class="base-status-dot-v929" aria-hidden="true"></span></div>
+<small class="v93283-data-label" hidden>Referência das cotas · CVM</small>
 <strong id="cvmBaseDateV929">—</strong>
-<div class="v93283-processing"><span>Último processamento:</span> <strong id="desktopNavUpdateV730">Atualizando…</strong></div>
+<div class="v93283-processing"><span>Processado em</span> <strong id="desktopNavUpdateV730">Atualizando…</strong><time id="v932829Processed" hidden></time></div>
 <small id="desktopNavUpdateSubV730">Aguardando sincronização</small>
-<small class="v9328a-base-notice">Cotas em conferência</small>
-<a class="base-sources-link-v929" data-v932826-route="fontes" href="#fontes">Ver fontes →</a>
+<div class="v932829-status-row"><small class="v9328a-base-notice">Em conferência</small><a class="base-sources-link-v929" data-v932826-route="fontes" href="#fontes" aria-label="Fontes e metodologia" title="Fontes e metodologia"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></a></div>
 </div>
-<small id="platformVersionV917">V932.8.28 · Principal</small>
+<small id="platformVersionV917">v932.8.29</small>
 </div>
 </nav>
 <!-- ════════════════ BLOCO 1: QUEBRA-GELO — visão geral ════════════════ -->
@@ -9276,12 +9275,37 @@ html.v875-real[data-v875-view=fontes] body #comparBar#comparBar#comparBar{displa
 <script id="v932827-public-conference-ui">
 (()=>{'use strict';const root=document.documentElement;
 function update(){const stage=document.getElementById('v877-stage'),audit=window.__V932_AUDIT__,state=window.__CVM_CONFERENCIA__;if(!stage||!audit||!state)return;const active=state.ativa===true&&audit.asof==='2026-12-08';root.dataset.v932827Conference=active?'active':'fallback';
-const sidebar=document.querySelector('#desktopNavUpdateBoxV730 .v9328a-base-notice');const label=active?'Cotas em conferência':'Base anterior em conferência';if(sidebar&&sidebar.textContent!==label)sidebar.textContent=label;
+const sidebar=document.querySelector('#desktopNavUpdateBoxV730 .v9328a-base-notice');const label=active?'Em conferência':'Base anterior em conferência';if(sidebar&&sidebar.textContent!==label)sidebar.textContent=label;
 const coverage=document.getElementById('v932828Coverage');const t='Referência exibida: '+audit.asof.split('-').reverse().join('/')+' · '+audit.financial+' cotas diárias de '+audit.total+' produtos.'+(active?' Prévia de 08/12: 25 fundos com ressalvas históricas; 2 candidatos com referência anterior não incorporados nesta fotografia.':' Prévia de 08/12 indisponível; base anterior preservada.');if(coverage&&coverage.textContent!==t)coverage.textContent=t;
 let n=document.getElementById('v932827Conference');if(active){if(n)n.remove();return;}
 if(!n){n=document.createElement('aside');n.id='v932827Conference';n.setAttribute('role','status');stage.prepend(n);}
 const msg='Base mais recente indisponível · referência exibida: '+audit.asof.split('-').reverse().join('/');if(n.textContent!==msg)n.textContent=msg;}
 function init(){const status=document.getElementById('v921Status');if(status)new MutationObserver(update).observe(status,{subtree:true,childList:true,characterData:true});window.addEventListener('load',update,{once:true});update();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+
+<style id="v932829-base-semantics">
+html.v929-ui.v918-layout.v917-layout.v875-real body #desktopNavUpdateBoxV730#desktopNavUpdateBoxV730{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;align-content:start!important;flex:0 0 auto!important;height:auto!important;min-height:0!important;max-height:none!important;gap:6px!important;padding:10px!important;box-sizing:border-box!important}
+#desktopNavUpdateBoxV730 .v93283-data-label[hidden]{display:none!important}
+html.v929-ui.v918-layout.v917-layout.v875-real body #desktopNavUpdateBoxV730#desktopNavUpdateBoxV730 .desktop-nav-update-label-v730{font:650 11px/1.35 Inter,system-ui,sans-serif!important;letter-spacing:.35px!important}
+html.v929-ui.v918-layout.v917-layout.v875-real body #desktopNavUpdateBoxV730#desktopNavUpdateBoxV730 #cvmBaseDateV929{font:650 17px/1.3 Inter,system-ui,sans-serif!important;color:#e5a93c!important;margin:0!important;white-space:normal!important;font-variant-numeric:tabular-nums}
+#desktopNavUpdateBoxV730 .v93283-processing{font:400 11px/1.45 Inter,system-ui,sans-serif!important;color:#aebbd0;overflow-wrap:normal}
+#desktopNavUpdateBoxV730 #v932829Processed{font:500 11px/1.45 Inter,system-ui,sans-serif;color:#aebbd0;font-variant-numeric:tabular-nums}
+#desktopNavUpdateBoxV730 #v932829Processed[hidden]{display:none!important}
+html.v929-ui.v918-layout.v917-layout.v875-real body #desktopNavUpdateBoxV730#desktopNavUpdateBoxV730 .v93283-processing[data-v932829-formatted=true] #desktopNavUpdateV730{display:none!important}
+#desktopNavUpdateBoxV730 .v932829-status-row{display:flex;align-items:center;justify-content:space-between;gap:5px;border-top:1px solid #293346;padding-top:5px;min-width:0}
+html.v929-ui.v918-layout.v917-layout.v875-real body #desktopNavUpdateBoxV730#desktopNavUpdateBoxV730 .v932829-status-row .base-sources-link-v929{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 24px!important;width:24px!important;height:24px!important;min-width:24px!important;padding:0!important;margin:0!important;border-radius:5px}
+#desktopNavUpdateBoxV730 .base-sources-link-v929:focus-visible{outline:2px solid #e5a93c;outline-offset:1px}
+</style>
+<script id="v932829-base-semantics-js">
+(()=>{'use strict';
+function init(){const box=document.getElementById('desktopNavUpdateBoxV730'),raw=document.getElementById('desktopNavUpdateV730'),out=document.getElementById('v932829Processed');if(!box||!raw||!out)return;const row=raw.parentElement;
+function sync(){const audit=window.__V932_AUDIT__,date=new Date(audit?.generated||'');const valid=!!audit&&Number.isFinite(date.getTime())&&box.dataset.state==='ok';
+ if(valid){const parts=Object.fromEntries(new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(date).map(x=>[x.type,x.value]));const value=parts.day+'/'+parts.month+' às '+parts.hour+':'+parts.minute;if(out.textContent!==value)out.textContent=value;out.dateTime=date.toISOString();}
+ if(out.hidden===valid)out.hidden=!valid;const flag=String(valid);if(row.dataset.v932829Formatted!==flag)row.dataset.v932829Formatted=flag;
+}
+const observer=new MutationObserver(sync);observer.observe(raw,{childList:true,subtree:true,characterData:true});observer.observe(box,{attributes:true,attributeFilter:['data-state']});window.addEventListener('load',sync,{once:true});sync();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
