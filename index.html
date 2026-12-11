@@ -4649,7 +4649,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <small id="desktopNavUpdateSubV730">Aguardando sincronização</small>
 <div class="v932829-status-row"><small class="v9328a-base-notice">Em conferência</small><a class="base-sources-link-v929" data-v932826-route="fontes" href="#fontes" aria-label="Fontes e metodologia" title="Fontes e metodologia"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></a></div>
 </div>
-<small id="platformVersionV917">v932.8.53</small>
+<small id="platformVersionV917">v932.8.54</small>
 </div>
 </nav>
 <!-- ════════════════ BLOCO 1: QUEBRA-GELO — visão geral ════════════════ -->
@@ -5449,13 +5449,12 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <!-- ═══════════════════════════════════ SEÇÃO DÓLAR ══ -->
 <div class="section-gap dolar-compact-section section-expanded" id="sec-dolar" aria-expanded="true" data-desktop-dolar-always-open-v549="1">
 <section id="fxDeskV932853" aria-labelledby="fxTitleV932853" hidden>
-<header class="fx-head"><h3 id="fxTitleV932853">Câmbio e ouro</h3><a href="https://www.bcb.gov.br/estabilidadefinanceira/historicocotacoes" target="_blank" rel="noopener noreferrer">Histórico oficial PTAX ↗</a></header>
-<div class="fx-instruction">Selecione uma referência para consultar o histórico</div>
+<div class="fx-head fx-intro"><div><h3 id="fxTitleV932853">Cotações de referência</h3><small class="fx-instruction">Selecione uma cotação ou um retorno para consultar o histórico</small></div><small id="fxSharedRefV932854" hidden></small></div>
 <div id="fxQuotesV932853" class="fx-quotes" role="group" aria-label="Referência do gráfico"></div>
-<section class="fx-block"><div class="fx-head"><h4>Variação acumulada</h4><small>Até a última referência · pode incluir mês parcial</small></div><div class="fx-scroll"><table><thead><tr><th scope="col">Indicador</th><th scope="col">Mês</th><th scope="col">Ano</th><th scope="col">12M</th><th scope="col">24M</th><th scope="col">36M</th></tr></thead><tbody id="fxReturnsV932853"></tbody></table></div></section>
-<section class="fx-block"><div class="fx-head"><div><h4>Histórico de cotações</h4><small id="fxWindowV932853"></small></div><div class="fx-controls" role="group" aria-label="Período do gráfico"><span>Período</span><button type="button" data-fx-range="year">Ano</button><button type="button" data-fx-range="12m">12M</button><button type="button" data-fx-range="24m">24M</button><button type="button" data-fx-range="36m">36M</button></div></div><div class="fx-canvas" id="fxWrapV932853"><canvas id="fxChartV932853" role="img" aria-label="Histórico de cotações"></canvas></div><p id="fxChartMsgV932853" hidden role="status"></p><div class="fx-stats" id="fxStatsV932853"></div></section>
-<section class="fx-block"><div class="fx-head"><h4>Fechamentos mensais</h4><small id="fxMonthlyLabelV932853"></small></div><div class="fx-scroll"><table><thead><tr><th scope="col">Competência</th><th scope="col">Cotação</th><th scope="col">Variação mensal</th></tr></thead><tbody id="fxMonthlyV932853"></tbody></table></div></section>
-<details class="fx-block fx-method"><summary>Fontes e metodologia</summary><p>Dólar: PTAX de venda, Banco Central do Brasil. Ouro internacional: referência do futuro COMEX GC=F, não ouro à vista. Ouro em reais: futuro COMEX × PTAX de venda ÷ 31,1034768. Valores indicativos, sem custos, taxas ou tributos. Datas de referência podem diferir.</p><p>Retorno = última cotação ÷ cotação-base − 1. Ano: dezembro anterior; 12M/24M/36M: competência correspondente anterior à última referência. Máxima, mínima e média aritmética consideram todos os pontos disponíveis exibidos, incluindo a base e a cotação parcial. Não são extremos intramês. A variação mensal usa a competência imediatamente anterior. Lacunas não são interpoladas. Os períodos de 12M nesta aba podem incluir mês parcial, diferentemente dos 12M fechados em Comparar índices.</p><p id="fxAuditV932853"></p><p id="fxSourceV932853"></p></details></section>
+<section class="fx-block"><div class="fx-head"><h4>Variação acumulada</h4><small>Até a última referência · pode incluir mês parcial</small></div><div class="fx-scroll"><table><thead><tr><th scope="col">Indicador</th><th scope="col">Mês</th><th scope="col" id="fxReturnYearV932854">Ano</th><th scope="col">12M</th><th scope="col">24M</th><th scope="col">36M</th></tr></thead><tbody id="fxReturnsV932853"></tbody></table></div></section>
+<section class="fx-block"><div class="fx-head"><div><h4>Histórico de cotações</h4><small id="fxWindowV932853"></small></div><div class="fx-controls" role="group" aria-label="Período do gráfico"><span>Período</span><button type="button" data-fx-range="month">Mês</button><button type="button" data-fx-range="year">Ano</button><button type="button" data-fx-range="12m">12M</button><button type="button" data-fx-range="24m">24M</button><button type="button" data-fx-range="36m">36M</button></div></div><div class="fx-canvas" id="fxWrapV932853"><canvas id="fxChartV932853" role="img" aria-label="Histórico de cotações"></canvas></div><p id="fxChartMsgV932853" hidden role="status"></p><div class="fx-stats" id="fxStatsV932853"></div></section>
+<details class="fx-block fx-monthly" id="fxMonthlyDetailsV932854"><summary><span>Fechamentos mensais</span><small id="fxMonthlyLabelV932853"></small></summary><div class="fx-scroll"><table><thead><tr><th scope="col">Competência</th><th scope="col">Cotação</th><th scope="col">Variação mensal</th></tr></thead><tbody id="fxMonthlyV932853"></tbody></table></div></details>
+<details class="fx-block fx-method"><summary>Fontes e metodologia</summary><p>Dólar: PTAX de venda, Banco Central do Brasil. <a href="https://www.bcb.gov.br/estabilidadefinanceira/historicocotacoes" target="_blank" rel="noopener noreferrer">Histórico oficial PTAX ↗</a>. Ouro internacional: referência do futuro COMEX GC=F, não ouro à vista. Ouro em reais: futuro COMEX × PTAX de venda ÷ 31,1034768. Valores indicativos, sem custos, taxas ou tributos. Datas de referência podem diferir.</p><p>Retorno = última cotação ÷ cotação-base − 1. Ano: dezembro anterior; 12M/24M/36M: competência correspondente anterior à última referência. Máxima, mínima e média aritmética consideram todos os pontos disponíveis exibidos, incluindo a base e a cotação parcial. Não são extremos intramês. A variação mensal usa a competência imediatamente anterior. A opção Mês apresenta a cotação-base do mês anterior e a última referência disponível, não uma série diária. Lacunas não são interpoladas. Os períodos de 12M nesta aba podem incluir mês parcial, diferentemente dos 12M fechados em Comparar índices.</p><p id="fxAuditV932853"></p><p id="fxSourceV932853"></p></details></section>
 <div class="section-title">
 <h2 class="section-title-v302 page-section-title-v302"><span aria-hidden="true" class="section-title-icon-v302">💵</span><span class="section-title-text-v302">Dólar PTAX</span></h2>
 </div>
@@ -6653,7 +6652,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
   }
   function fxWindowV932853(series,range){
     var last=series.last;if(!last)return {points:[],base:null,ret:null,max:null,min:null,mean:null,complete:false};
-    var count=range==='year'?Number(last.key.slice(5,7)):parseInt(range,10),baseKey=fxShiftV932853(last.key,-count),base=series.points.get(baseKey)||null;
+    var count=range==='month'?1:range==='year'?Number(last.key.slice(5,7)):parseInt(range,10),baseKey=fxShiftV932853(last.key,-count),base=series.points.get(baseKey)||null;
     var points=Array.from({length:count+1},function(_,i){var key=fxShiftV932853(baseKey,i);return series.points.get(key)||{key:key,value:null};});
     var observed=points.filter(function(p){return valid(p.value);});
     return {points:points,base:base,ret:fxRatioV932853(last.value,base?.value),max:observed.reduce(function(a,b){return !a||b.value>a.value?b:a;},null),min:observed.reduce(function(a,b){return !a||b.value<a.value?b:a;},null),mean:observed.length?observed.reduce(function(sum,p){return sum+p.value;},0)/observed.length:null,complete:observed.length===points.length,count:count};
@@ -6663,33 +6662,51 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
   function fxSignV932853(v){return !valid(v)||Number(v)===0?'fx-neutral':Number(v)>0?'fx-pos':'fx-neg';}
   function fxMoneyV932853(series,v){return money(v,series.spec.currency,series.spec.digits);}
   function fxMonthlyReturnV932853(series,p){return fxRatioV932853(p?.value,series.points.get(fxShiftV932853(p?.key,-1))?.value);}
+  function fxSharedRefV932854(model){
+    if(!model.length||!model.every(function(x){return x.last&&x.ref&&/^\d{4}-\d{2}-\d{2}$/.test(x.ref);}))return '';
+    return model.every(function(x){return x.ref===model[0].ref;})?model[0].ref:'';
+  }
+  function fxReturnCellV932854(series,range,value,base){
+    var td=fxNodeV932853('td',null,'fx-return-cell'),b=fxNodeV932853('button',pct(value),'fx-return-btn '+fxSignV932853(value));
+    b.type='button';b.dataset.fxAsset=series.spec.key;b.dataset.fxRange=range;
+    b.setAttribute('aria-pressed',String(series.spec.key===fxAssetV932853&&range===fxRangeV932853));
+    var label=range==='month'?'Mês':range==='year'?(series.last?.key.slice(0,4)||'Ano'):range.toUpperCase();
+    b.setAttribute('aria-label',series.spec.name+' · '+label+' · '+pct(value)+' · consultar histórico');
+    b.disabled=!valid(value);
+    if(base)b.title='Base '+fxMonthV932853(base.key)+' · '+fxMoneyV932853(series,base.value);
+    td.appendChild(b);return td;
+  }
   function renderFxV932853(){
     if(!fxModelV932853||!fxActiveV932853())return;
     var quotes=el('fxQuotesV932853'),returns=el('fxReturnsV932853'),audit=[];
+    var focused=returns.contains(document.activeElement)?document.activeElement:null,focusAsset=focused?.dataset.fxAsset,focusRange=focused?.dataset.fxRange;
+    var shared=fxSharedRefV932854(fxModelV932853),sharedEl=el('fxSharedRefV932854');sharedEl.hidden=!shared;sharedEl.textContent=shared?'Referência: '+isoDate(shared):'';
+    var years=Array.from(new Set(fxModelV932853.filter(x=>x.last).map(x=>x.last.key.slice(0,4))));setText('fxReturnYearV932854',years.length===1?years[0]:'Ano');
     if(!quotes.children.length)fxSpecsV932853.forEach(function(spec){
       var b=fxNodeV932853('button');b.type='button';b.dataset.fxAsset=spec.key;b.style.setProperty('--fx-series',spec.color);
-      b.append(fxNodeV932853('span',spec.name,'fx-name'),fxNodeV932853('strong','—'),fxNodeV932853('small',spec.unit,'fx-unit'),fxNodeV932853('span','—','fx-ref'),fxNodeV932853('span','—','fx-change'));quotes.appendChild(b);
+      var name=fxNodeV932853('span',spec.name,'fx-name'),check=fxNodeV932853('i',null,'fx-check');check.setAttribute('aria-hidden','true');name.appendChild(check);
+      b.append(name,fxNodeV932853('strong','—'),fxNodeV932853('small',spec.unit,'fx-unit'),fxNodeV932853('span','—','fx-ref'),fxNodeV932853('span','—','fx-change'));quotes.appendChild(b);
     });
     returns.replaceChildren();
     fxModelV932853.forEach(function(series){
       var spec=series.spec,b=quotes.querySelector('[data-fx-asset="'+spec.key+'"]'),monthly=fxMonthlyReturnV932853(series,series.last);
       b.setAttribute('aria-pressed',String(spec.key===fxAssetV932853));
       b.querySelector('strong').textContent=fxMoneyV932853(series,series.last?.value);
-      b.querySelector('.fx-ref').textContent='Ref. '+(series.ref?isoDate(series.ref):series.last?fxMonthV932853(series.last.key):'—')+(series.idx.fallback?' · cache':'');
+      var refEl=b.querySelector('.fx-ref');refEl.hidden=!!shared&&!series.idx.fallback;refEl.textContent=(shared?'':('Ref. '+(series.ref?isoDate(series.ref):series.last?fxMonthV932853(series.last.key):'—')))+(series.idx.fallback?(shared?'Cache':' · cache'):'');
       var change=b.querySelector('.fx-change');change.className='fx-change '+fxSignV932853(monthly);change.textContent=(series.partial?'Mês parcial: ':'Último mês: ')+pct(monthly);
-      var tr=fxNodeV932853('tr'),th=fxNodeV932853('th',spec.name);th.scope='row';th.style.setProperty('--fx-series',spec.color);tr.append(th,fxNodeV932853('td',pct(monthly),fxSignV932853(monthly)));
+      var tr=fxNodeV932853('tr'),th=fxNodeV932853('th',spec.name);th.scope='row';th.style.setProperty('--fx-series',spec.color);tr.append(th,fxReturnCellV932854(series,'month',monthly,series.points.get(fxShiftV932853(series.last?.key,-1))));
       ['year','12m','24m','36m'].forEach(function(range){
-        var w=fxWindowV932853(series,range),field=range==='year'?'acum_ano':'acum_'+range,td=fxNodeV932853('td',pct(w.ret),fxSignV932853(w.ret));
-        if(w.base)td.title='Base '+fxMonthV932853(w.base.key)+' · '+fxMoneyV932853(series,w.base.value);
+        var w=fxWindowV932853(series,range),field=range==='year'?'acum_ano':'acum_'+range,td=fxReturnCellV932854(series,range,w.ret,w.base);
         if(valid(w.ret)&&valid(series.idx[field])&&Math.abs(w.ret-Number(series.idx[field]))>0.015)audit.push(spec.name+' '+(range==='year'?'ano':range.toUpperCase())+': '+pct(w.ret)+' pela janela exibida (campo da base: '+pct(series.idx[field])+').');
         tr.appendChild(td);
       });returns.appendChild(tr);
     });
+    if(focusAsset&&focusRange){var next=returns.querySelector('[data-fx-asset="'+focusAsset+'"][data-fx-range="'+focusRange+'"]');if(next&&!next.disabled)next.focus({preventScroll:true});}
     var series=fxModelV932853.find(function(x){return x.spec.key===fxAssetV932853;})||fxModelV932853[0],w=fxWindowV932853(series,fxRangeV932853);
-    el('fxDeskV932853').querySelectorAll('[data-fx-range]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.fxRange===fxRangeV932853));if(b.dataset.fxRange==='year')b.textContent=series.last?.key?.slice(0,4)||'Ano';});
-    setText('fxWindowV932853',series.spec.name+' · '+series.spec.unit+(w.points.length?' · '+fxMonthV932853(w.points[0].key)+' (base) – '+fxMonthV932853(w.points.at(-1).key)+(series.partial?' · parcial':''):' · sem histórico')+(!w.complete&&w.points.length?' · série incompleta':''));
+    el('fxDeskV932853').querySelectorAll('.fx-controls [data-fx-range]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.fxRange===fxRangeV932853));if(b.dataset.fxRange==='year')b.textContent=series.last?.key?.slice(0,4)||'Ano';});
+    setText('fxWindowV932853',series.spec.name+' · '+series.spec.unit+(w.points.length?' · '+fxMonthV932853(w.points[0].key)+' (base) – '+fxMonthV932853(w.points.at(-1).key)+(series.partial?' · parcial':''):' · sem histórico')+(!w.complete&&w.points.length?' · série incompleta':'')+(fxRangeV932853==='month'?' · 2 referências mensais (não diário)':''));
     var stats=el('fxStatsV932853');stats.replaceChildren();
-    [['Variação',pct(w.ret),w.base?'Base: '+fxMonthV932853(w.base.key):'Base indisponível',fxSignV932853(w.ret)],['Máxima',fxMoneyV932853(series,w.max?.value),w.max?fxMonthV932853(w.max.key):'—',''],['Mínima',fxMoneyV932853(series,w.min?.value),w.min?fxMonthV932853(w.min.key):'—',''],['Média',fxMoneyV932853(series,w.mean),'Pontos exibidos','']].forEach(function(a){var n=fxNodeV932853('div');n.append(fxNodeV932853('span',a[0]),fxNodeV932853('strong',a[1],a[3]),fxNodeV932853('small',a[2]));stats.appendChild(n);});
+    [['Variação',pct(w.ret),w.base?'Base: '+fxMonthV932853(w.base.key):'Base indisponível',fxSignV932853(w.ret)],['Máxima',fxMoneyV932853(series,w.max?.value),w.max?fxMonthV932853(w.max.key):'—',''],['Mínima',fxMoneyV932853(series,w.min?.value),w.min?fxMonthV932853(w.min.key):'—',''],['Média',fxMoneyV932853(series,w.mean),(w.points.filter(p=>valid(p.value)).length+' registros'),'']].forEach(function(a){var n=fxNodeV932853('div');n.append(fxNodeV932853('span',a[0]),fxNodeV932853('strong',a[1],a[3]),fxNodeV932853('small',a[2]));stats.appendChild(n);});
     var rows=el('fxMonthlyV932853');rows.replaceChildren();
     var history=Array.from(series.points.values()).sort(function(a,b){return b.key.localeCompare(a.key);});
     var chosen=history.filter(function(p){return !series.partial||p.key!==series.last?.key;}).slice(0,6);if(series.partial&&series.last)chosen.unshift(series.last);
@@ -6703,8 +6720,8 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
     wrapper.hidden=!msg.hidden;canvas.setAttribute('aria-label',el('fxWindowV932853').textContent+' · variação '+pct(w.ret)+' · máxima '+fxMoneyV932853(series,w.max?.value)+' · mínima '+fxMoneyV932853(series,w.min?.value));
     if(!msg.hidden){if(fxChartV932853){fxChartV932853.destroy();fxChartV932853=null;}return;}
     var labels=w.points.map(function(p,i){return fxMonthV932853(p.key)+(i===0?' (base)':series.partial&&p.key===series.last.key?'*':'');});
-    var data={labels:labels,datasets:[{label:series.spec.name,data:w.points.map(function(p){return p.value;}),borderColor:series.spec.color,backgroundColor:series.spec.color,borderWidth:2,pointRadius:2,pointHoverRadius:4,tension:0,spanGaps:false,fill:false}]};
-    var options={responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){return series.spec.name+': '+fxMoneyV932853(series,ctx.parsed.y);},title:function(items){var x=items[0]?.label||'';return x.endsWith('*')?x.slice(0,-1)+' · parcial':x;}}}},scales:{x:{ticks:{color:'#a2afc3',maxTicksLimit:10},grid:{color:'rgba(148,163,184,.08)'}},y:{ticks:{color:'#a2afc3',callback:function(v){return fxMoneyV932853(series,v);}},grid:{color:'rgba(148,163,184,.10)'}}}};
+    var data={labels:labels,datasets:[{label:series.spec.name,data:w.points.map(function(p){return p.value;}),borderColor:series.spec.color,backgroundColor:series.spec.color,borderWidth:2,pointRadius:w.points.map((p,i)=>i===w.points.length-1?4:2),pointHoverRadius:5,tension:0,spanGaps:false,fill:false}]};
+    var options={responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){return series.spec.name+': '+fxMoneyV932853(series,ctx.parsed.y);},title:function(items){var x=items[0]?.label||'';return x.endsWith('*')?x.slice(0,-1)+' · parcial':x;}}}},scales:{x:{ticks:{color:'#a2afc3',maxTicksLimit:10},grid:{color:'rgba(148,163,184,.08)'}},y:{ticks:{color:'#a2afc3',callback:function(v){return money(v,series.spec.currency,2);}},grid:{color:'rgba(148,163,184,.10)'}}}};
     if(!fxChartV932853)fxChartV932853=new window.Chart(canvas,{type:'line',data:data,options:options});else{fxChartV932853.data=data;fxChartV932853.options=options;fxChartV932853.update('none');}
   }
   function fxFallbackV932853(err){
@@ -6726,7 +6743,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
     var host=el('fxDeskV932853');if(!host||!data)return;
     var model=fxSpecsV932853.map(function(spec){return fxSeriesV932853(data,spec);});if(!model.some(function(x){return !!x.last;}))return;
     fxModelV932853=model;document.documentElement.dataset.fxReadyV932853='true';host.hidden=false;
-    if(!host.dataset.bound){host.dataset.bound='1';host.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!fxActiveV932853())return;if(b.dataset.fxAsset)fxAssetV932853=b.dataset.fxAsset;else if(b.dataset.fxRange)fxRangeV932853=b.dataset.fxRange;else return;try{renderFxV932853();}catch(err){fxFallbackV932853(err);}});new MutationObserver(fxRouteV932853).observe(document.documentElement,{attributes:true,attributeFilter:['data-v875-view','data-v875-market']});}
+    if(!host.dataset.bound){host.dataset.bound='1';host.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!fxActiveV932853())return;if(!b.dataset.fxAsset&&!b.dataset.fxRange)return;if(b.dataset.fxAsset)fxAssetV932853=b.dataset.fxAsset;if(b.dataset.fxRange)fxRangeV932853=b.dataset.fxRange;try{renderFxV932853();}catch(err){fxFallbackV932853(err);}});new MutationObserver(fxRouteV932853).observe(document.documentElement,{attributes:true,attributeFilter:['data-v875-view','data-v875-market']});}
     fxRouteV932853();
   }
 
@@ -10519,5 +10536,56 @@ html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready
 #fxDeskV932853 .fx-method summary{cursor:pointer;color:#b6c3d5;font-weight:600}
 #fxDeskV932853 .fx-method p{max-width:100ch;color:#aebbd0;font:400 12px/1.6 Inter,system-ui,sans-serif;margin:9px 0 0}
 @media(max-width:850px){#fxDeskV932853 .fx-quotes{grid-template-columns:1fr}#fxDeskV932853 .fx-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#fxDeskV932853 .fx-canvas{height:240px}}
+</style>
+<style id="v932854-fx-finish">
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853:not([hidden]){gap:7px!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-intro{min-height:0!important;height:auto!important;padding:0!important;margin:0!important;background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-intro::before,html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-intro::after{display:none!important;content:none!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-intro h3{font:700 16px/1.25 Inter,system-ui,sans-serif!important;margin:0 0 2px!important;padding:0!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-intro small{font:400 11px/1.4 Inter,system-ui,sans-serif!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-quotes>button{grid-template-columns:minmax(0,1fr) auto!important;gap:2px 10px!important;min-height:0!important;height:auto!important;padding:7px 11px!important;align-content:start!important;align-items:center!important;border:1px solid #263249!important;background:#111827!important;box-shadow:none!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-quotes>button[aria-pressed="true"]{border-color:var(--fx-series)!important;background:color-mix(in srgb,var(--fx-series) 7%,#111827)!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-quotes>button:hover{border-color:var(--fx-series)!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-quotes .fx-name{grid-column:1/-1!important;display:flex!important;justify-content:space-between!important;align-items:center!important;font:650 12px/1.3 Inter,system-ui,sans-serif!important;margin:0!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-name::after{display:none!important;content:none!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-check{display:inline-grid!important;place-items:center;width:13px;height:13px;flex:0 0 13px;border:1px solid #69788d;border-radius:50%;box-sizing:border-box}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 button[aria-pressed="true"] .fx-check{background:var(--fx-series);border-color:var(--fx-series)}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 button[aria-pressed="true"] .fx-check::after{content:"";width:5px;height:3px;border-left:1.5px solid #08111d;border-bottom:1.5px solid #08111d;transform:translateY(-.5px) rotate(-45deg)}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-quotes strong{grid-column:1!important;font:750 clamp(20px,1.65vw,28px)/1.15 Inter,system-ui,sans-serif!important;margin:0!important;white-space:nowrap}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-unit{grid-column:2!important;text-align:right!important;margin:0!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-ref{grid-column:1!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-change{grid-column:2!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-ref[hidden]+.fx-change{grid-column:1/-1!important;text-align:left!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-block{padding:7px 10px!important;background:#0e1420!important;background-image:none!important;box-shadow:none!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-block .fx-head{padding:0!important;min-height:0!important;height:auto!important;background:none!important;margin:0 0 4px!important;border:0!important;box-shadow:none!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-block h4{font:700 15px/1.3 Inter,system-ui,sans-serif!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 table{table-layout:fixed!important;width:100%!important;margin:0!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 table th,html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 table td{padding:3px 8px!important;vertical-align:middle!important;font:500 12px/1.3 Inter,system-ui,sans-serif!important;letter-spacing:normal!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 table thead th{font:600 10px/1.3 Inter,system-ui,sans-serif!important;text-transform:uppercase!important;background:#111a2a!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 table tbody th{text-transform:none!important;font:600 12px/1.3 Inter,system-ui,sans-serif!important;color:var(--fx-series,#cbd5e1)!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 table tbody th.fx-partial{color:#e5a93c!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 table:has(#fxReturnsV932853) th:first-child{width:30%!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 #fxReturnsV932853 td{padding:1px 4px!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 #fxReturnsV932853 .fx-return-btn{display:inline-flex!important;justify-content:flex-end!important;align-items:center!important;width:100%!important;min-height:24px!important;padding:3px 8px!important;margin:0!important;border:1px solid transparent!important;border-radius:5px!important;background:transparent!important;font:600 12px/1.25 Inter,system-ui,sans-serif!important;font-variant-numeric:tabular-nums;box-shadow:none!important;cursor:pointer}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 #fxReturnsV932853 .fx-return-btn[aria-pressed="true"]{border-color:#806237!important;background:#332a1e!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 #fxReturnsV932853 .fx-return-btn:not(:disabled):hover{background:#1b2637!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 #fxReturnsV932853 .fx-return-btn:disabled{cursor:default!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-controls{gap:3px!important;padding:3px!important;min-height:34px!important;background:#0b101b!important;border:1px solid #263249!important;border-radius:10px!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-controls>span{font:650 10px/1.2 Inter,system-ui,sans-serif!important;letter-spacing:.035em!important;padding:0 6px!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-controls>button{height:28px!important;min-height:28px!important;padding:0 10px!important;border:1px solid transparent!important;border-radius:7px!important;background:transparent!important;color:#b5c0d2!important;box-shadow:none!important;font:600 12px/1.2 Inter,system-ui,sans-serif!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-controls>button[aria-pressed="true"]{background:#332a1e!important;border-color:#806237!important;color:#f1ca79!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-canvas{height:clamp(205px,calc(100vh - 485px),360px)!important;min-height:205px!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-stats{gap:6px!important;margin-top:4px!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-stats>div{align-items:center!important;justify-content:center!important;text-align:center!important;padding:5px 8px!important;gap:2px!important;min-height:0!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-stats strong{font:700 16px/1.2 Inter,system-ui,sans-serif!important;margin:0!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-stats small{font:400 10px/1.25 Inter,system-ui,sans-serif!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-monthly>summary{display:flex!important;align-items:center!important;gap:8px;cursor:pointer;list-style:none!important;min-height:24px!important;font:600 13px/1.3 Inter,system-ui,sans-serif!important;color:#cbd5e1}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-monthly>summary::-webkit-details-marker{display:none}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-monthly>summary::before{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);margin-right:4px}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-monthly[open]>summary::before{transform:rotate(45deg)}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-monthly>summary small{margin-left:auto}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-monthly[open]>.fx-scroll{margin-top:6px}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 button:focus-visible,html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 summary:focus-visible{outline:2px solid #e5a93c!important;outline-offset:2px!important}
+@media(max-width:850px){html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-canvas{height:240px!important}html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 table:has(#fxReturnsV932853){min-width:550px!important}html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853 .fx-monthly>summary{flex-wrap:wrap}}
 </style></body>
 </html>
