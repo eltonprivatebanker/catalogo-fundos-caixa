@@ -1,17 +1,17 @@
 {
   "versao": 1,
-  "inicio": "2026-12-10T12:59:05.569691-03:00",
-  "fim": "2026-12-10T12:59:26.035985-03:00",
+  "inicio": "2026-12-11T14:09:19.229758-03:00",
+  "fim": "2026-12-11T14:09:35.209642-03:00",
   "estado": "ok",
   "homologado": false,
   "publicar": false,
   "etapas": [
     {
       "nome": "Coleta CVM",
-      "inicio": "2026-12-10T12:59:05.588194-03:00",
+      "inicio": "2026-12-11T14:09:19.237745-03:00",
       "estado": "ok",
       "resumo": {
-        "gerado_em": "2026-12-10T12:59:18.422720-03:00",
+        "gerado_em": "2026-12-11T14:09:29.490284-03:00",
         "homologado": false,
         "cnpjs_lista": 166,
         "situacoes": {
@@ -65,11 +65,11 @@
         "falhas": {},
         "metodologia": "Variação de cota. Mês e ano: encerramento anterior; 12m: aniversário de 12 meses. Datas efetivas explícitas. Sem %CDI; sem publicação."
       },
-      "fim": "2026-12-10T12:59:18.424202-03:00"
+      "fim": "2026-12-11T14:09:29.492131-03:00"
     },
     {
       "nome": "Auditoria mesma data",
-      "inicio": "2026-12-10T12:59:18.424210-03:00",
+      "inicio": "2026-12-11T14:09:29.492139-03:00",
       "estado": "ok",
       "resumo": {
         "registros": 184,
@@ -84,11 +84,11 @@
         "tolerancia_pct": "0.01",
         "homologado": false
       },
-      "fim": "2026-12-10T12:59:20.527367-03:00"
+      "fim": "2026-12-11T14:09:31.157273-03:00"
     },
     {
       "nome": "Investigacao de divergencias",
-      "inicio": "2026-12-10T12:59:20.527380-03:00",
+      "inicio": "2026-12-11T14:09:31.157287-03:00",
       "estado": "ok",
       "resumo": {
         "registros": 22,
@@ -97,21 +97,21 @@
           "sem_correspondencia_na_janela": 3
         },
         "janela_inicio": "2026-11-11",
-        "janela_fim": "2026-12-10",
+        "janela_fim": "2026-12-11",
         "falhas": {},
         "homologado": false
       },
-      "fim": "2026-12-10T12:59:23.239501-03:00"
+      "fim": "2026-12-11T14:09:33.410696-03:00"
     },
     {
       "nome": "Consolidacao",
-      "inicio": "2026-12-10T12:59:23.239513-03:00",
+      "inicio": "2026-12-11T14:09:33.410709-03:00",
       "estado": "ok",
       "resumo": {
         "versao": 1,
         "homologado": false,
         "publicacao_habilitada": false,
-        "coleta_cvm_em": "2026-12-10T12:59:18.422720-03:00",
+        "coleta_cvm_em": "2026-12-11T14:09:29.490284-03:00",
         "registros_caixa": 184,
         "grupos": {
           "prioridade_exata": 122,
@@ -125,7 +125,7 @@
         "prioridade_exata": {
           "registros": 122,
           "datas_cvm": {
-            "2026-12-08": 122
+            "2026-12-09": 122
           },
           "retornos_disponiveis": {
             "dia": 122,
@@ -135,28 +135,28 @@
           }
         },
         "fontes_sha256": {
-          "cvm_candidatos.csv": "8df52ae3a674c5c32d2052f718df9df31ea1984e53b1b6d8312bb58dd64ec0ab",
-          "auditoria_mesma_data.csv": "024553a2cbf14175408db9bb136b064f4c93ffa0ee84cf17de1a2f00ba931ef7",
-          "investigacao_divergencias.csv": "087a8d54970a7acfb09e98b24ed1d383d3464c46c74db19258226c194ce63f95",
-          "diagnostico_cvm.json": "eb8a4df9d89cc7dc4b3e024ae8d1424e9516eb2db9a5f2802d32162acdeec3eb",
+          "cvm_candidatos.csv": "c23078b34a730a6e5eb8997dc5a77174f2dd1ddac5fb7f226a6e5130c6146512",
+          "auditoria_mesma_data.csv": "c279d2d69eaed396eaa7b23e50c79fdcac78e4652b7b1ed5c424a36453c9ee52",
+          "investigacao_divergencias.csv": "d9a6dafecaec92c059fadb904f710a5f831fda8bd5c2c8a50786f18b2dec3bf4",
+          "diagnostico_cvm.json": "94e40380bee839b38cc0c56d2b2dae21eb523dddd241efcbbe73c039d01c956e",
           "diagnostico_mesma_data.json": "0b7e2f32ab43125f2b50be05bca825ea084afee1251051365ce402102cccf111",
-          "diagnostico_divergencias.json": "bda878eaaea16ddf9166011dfd58ee51f2ef83f48b5a84f5b4d2cda05bdc2bf1"
+          "diagnostico_divergencias.json": "2c61dd2a8f299a32c81e80cc2378c82dc0f550eb8041c6ab3ff63d41253be5dc"
         },
         "observacao": "Triagem de laboratorio. Correspondencia de cota nao confirma identidade nem homologa rentabilidades. Percentuais do CDI nao calculados. Nenhum registro autorizado para publicacao."
       },
-      "fim": "2026-12-10T12:59:23.245955-03:00"
+      "fim": "2026-12-11T14:09:33.415800-03:00"
     },
     {
       "nome": "Calculo CDI",
-      "inicio": "2026-12-10T12:59:23.245962-03:00",
+      "inicio": "2026-12-11T14:09:33.415807-03:00",
       "estado": "ok",
       "resumo": {
-        "gerado_em": "2026-12-10T12:59:26.027799-03:00",
+        "gerado_em": "2026-12-11T14:09:35.202698-03:00",
         "fonte": "BCB SGS 12 (% ao dia); SGS 11 apenas para conferencia de datas",
-        "inicio_consulta": "2025-12-08",
-        "fim_consulta": "2026-12-08",
+        "inicio_consulta": "2025-12-09",
+        "fim_consulta": "2026-12-09",
         "observacoes_cdi": 250,
-        "sha256_triagem": "866f3d7266f897eec4c7f4b2ed9c96a102a84da2955e043d8170f8024e5240bd",
+        "sha256_triagem": "5c948fa3f6b38ea35608ee12de8c2f5f5f0486b91c69faa28eab0dbb653237a5",
         "total": 184,
         "prioritarios": 122,
         "situacoes": {
@@ -179,11 +179,11 @@
         "publicar": false,
         "convencao": "base exclusiva, data final inclusiva; capitalizacao composta; percentual CDI = retorno fundo / retorno CDI x 100. Calendario conferido com SGS 11, nao substitui calendario oficial B3 nem homologacao da convencao."
       },
-      "fim": "2026-12-10T12:59:26.031782-03:00"
+      "fim": "2026-12-11T14:09:35.205897-03:00"
     }
   ],
-  "run_id": "48586902657",
-  "commit_origem": "cfd9cf88e9b47d8027cee071d8e59d2cdfc543af",
+  "run_id": "48833007245",
+  "commit_origem": "794036441e12c5de8e9fb06f3fd288f99d4574d8",
   "sha256_caixa": "66d789ce812ebbbf33930cdde637527410f9430aae69abea16c86d7d19e0181f",
   "registros_caixa": 184,
   "grupos": {
@@ -197,10 +197,10 @@
   },
   "prioritarios": 122,
   "datas_cvm_prioritarias": {
-    "2026-12-08": 122
+    "2026-12-09": 122
   },
   "calculos_cdi": 486,
   "downloads_cvm_distintos": 6,
-  "sha256_triagem": "582c8284d833c745f61e7578a32f04fdf89149c46ffcf4b419f12cd7d233b658",
-  "duracao_segundos": 20.47
+  "sha256_triagem": "558726df024a9c0e4c21677bd57dafcecf1d0678aadb37b968d08c7fc9958ddd",
+  "duracao_segundos": 15.98
 }
