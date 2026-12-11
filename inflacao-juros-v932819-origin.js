@@ -200,6 +200,8 @@
     const preview = document.getElementById('ipca15PreviewV712');
     const selic = document.getElementById('mobileSelicV400');
     if (!grid || !preview || !selic) return;
+    // V932.8.58: a prévia já tem posição própria no resumo; não mover para o histórico.
+    if (preview.closest('#iv58CurrentGrid')) return;
 
     if (!ipca15Home) {
       ipca15Home = { parent: preview.parentNode, next: preview.nextSibling };
