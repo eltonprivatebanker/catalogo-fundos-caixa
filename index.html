@@ -6707,16 +6707,26 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
     var options={responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){return series.spec.name+': '+fxMoneyV932853(series,ctx.parsed.y);},title:function(items){var x=items[0]?.label||'';return x.endsWith('*')?x.slice(0,-1)+' · parcial':x;}}}},scales:{x:{ticks:{color:'#a2afc3',maxTicksLimit:10},grid:{color:'rgba(148,163,184,.08)'}},y:{ticks:{color:'#a2afc3',callback:function(v){return fxMoneyV932853(series,v);}},grid:{color:'rgba(148,163,184,.10)'}}}};
     if(!fxChartV932853)fxChartV932853=new window.Chart(canvas,{type:'line',data:data,options:options});else{fxChartV932853.data=data;fxChartV932853.options=options;fxChartV932853.update('none');}
   }
+  function fxFallbackV932853(err){
+    document.documentElement.removeAttribute('data-fx-ready-v932853');
+    var host=el('fxDeskV932853');if(host)host.hidden=true;
+    fxModelV932853=null;
+    if(fxChartV932853){try{fxChartV932853.destroy();}catch(e){}fxChartV932853=null;}
+    if(fxActiveV932853()){var legacy=el('sec-mercado');if(legacy){legacy.style.setProperty('display','block','important');legacy.dataset.v875Visibility='visible';legacy.removeAttribute('inert');legacy.removeAttribute('aria-hidden');}}
+    console.warn('Câmbio e ouro: painel anterior preservado.',err);
+  }
   function fxRouteV932853(){
     if(!fxModelV932853||!fxActiveV932853())return;
-    var legacy=el('sec-mercado');if(legacy){legacy.style.setProperty('display','none','important');legacy.dataset.v875Visibility='hidden';legacy.setAttribute('inert','');legacy.setAttribute('aria-hidden','true');}
-    renderFxV932853();requestAnimationFrame(function(){if(fxActiveV932853()&&fxChartV932853)fxChartV932853.resize();});
+    try{
+      var legacy=el('sec-mercado');if(legacy){legacy.style.setProperty('display','none','important');legacy.dataset.v875Visibility='hidden';legacy.setAttribute('inert','');legacy.setAttribute('aria-hidden','true');}
+      renderFxV932853();requestAnimationFrame(function(){if(fxActiveV932853()&&fxChartV932853)try{fxChartV932853.resize();}catch(err){fxFallbackV932853(err);}});
+    }catch(err){fxFallbackV932853(err);}
   }
   function loadFxV932853(data){
     var host=el('fxDeskV932853');if(!host||!data)return;
     var model=fxSpecsV932853.map(function(spec){return fxSeriesV932853(data,spec);});if(!model.some(function(x){return !!x.last;}))return;
     fxModelV932853=model;document.documentElement.dataset.fxReadyV932853='true';host.hidden=false;
-    if(!host.dataset.bound){host.dataset.bound='1';host.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!fxActiveV932853())return;if(b.dataset.fxAsset)fxAssetV932853=b.dataset.fxAsset;else if(b.dataset.fxRange)fxRangeV932853=b.dataset.fxRange;else return;renderFxV932853();});new MutationObserver(fxRouteV932853).observe(document.documentElement,{attributes:true,attributeFilter:['data-v875-view','data-v875-market']});}
+    if(!host.dataset.bound){host.dataset.bound='1';host.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!fxActiveV932853())return;if(b.dataset.fxAsset)fxAssetV932853=b.dataset.fxAsset;else if(b.dataset.fxRange)fxRangeV932853=b.dataset.fxRange;else return;try{renderFxV932853();}catch(err){fxFallbackV932853(err);}});new MutationObserver(fxRouteV932853).observe(document.documentElement,{attributes:true,attributeFilter:['data-v875-view','data-v875-market']});}
     fxRouteV932853();
   }
 
@@ -6738,12 +6748,12 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
     }
     var newData=candidates.find(function(d){return valid(d.indices_mercado && d.indices_mercado.ouro && d.indices_mercado.ouro.fechamento_atual);})||candidates[0]||null;
     jsonData=newData;
-    loadFxV932853(newData);
     goldBRL=newData && newData.indices_mercado ?newData.indices_mercado.ouro:null;
     goldUSD=newData && newData.indices_mercado ?newData.indices_mercado.ouro_usd:null;
     goldMonthMap=new Map();
     (newData && newData.indicadores_mensais || []).forEach(function(item){if(item && item.key)goldMonthMap.set(item.key,item);});
     renderPrices();queueUpdate();
+    try{loadFxV932853(newData);}catch(err){fxFallbackV932853(err);}
     if(!newData){setText('goldStatusV865','Fonte não acessível');showAlert('Não foi possível consultar mercado_atual.json. Use a página hospedada ao lado dos outros arquivos no GitHub Pages e verifique a rede.');}
   }
   function init(){
