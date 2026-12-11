@@ -4649,7 +4649,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <small id="desktopNavUpdateSubV730">Aguardando sincronização</small>
 <div class="v932829-status-row"><small class="v9328a-base-notice">Em conferência</small><a class="base-sources-link-v929" data-v932826-route="fontes" href="#fontes" aria-label="Fontes e metodologia" title="Fontes e metodologia"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></a></div>
 </div>
-<small id="platformVersionV917">v932.8.50</small>
+<small id="platformVersionV917">v932.8.51</small>
 </div>
 </nav>
 <!-- ════════════════ BLOCO 1: QUEBRA-GELO — visão geral ════════════════ -->
@@ -6344,28 +6344,119 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
     }
     return chart;
   }
-  function goldRangeLabel(){return goldRange==='year'?'ano corrente (parcial)':goldRange==='12m'?'12M fechados':goldRange.toUpperCase()+' (mês atual parcial)';}
+  function goldRangeLabel(range){range=range||goldRange;return range==='year'?'ano corrente (parcial)':range==='12m'?'12M fechados':range.toUpperCase()+' (mês atual parcial)';}
   function compareRouteV932850(){var r=document.documentElement;return r.dataset.v875View==='mercado'&&r.dataset.v875Market==='comparar';}
   function unifiedCompareV932850(){return compareRouteV932850()&&!!jsonData&&typeof window.Chart==='function';}
+  // V932.8.51: independent desktop comparison state; the Resumo keeps its original controls.
+  var compareRangeV932851=null, compareSelectionV932851=null;
+  var compareKeysV932851=['cdi','ipca','ibov','dolar','ouro','sp500','nasdaq','dow'];
+  var compareSpecsV932851={cdi:['CDI','#399afb'],ipca:['IPCA','#31c6d5'],ibov:['Ibovespa','#29d874'],dolar:['Dólar PTAX','#f66d92'],ouro:['Ouro','#e9c36f'],sp500:['S&P 500','#9470f6'],nasdaq:['Nasdaq','#c59bff'],dow:['Dow Jones','#a5b3ce']};
+  function compactCompareV932851(){return unifiedCompareV932850()&&window.matchMedia('(min-width:1180px)').matches;}
+  function compareMonthV932851(row){
+    if(!row)return '';
+    var key=String(row.key||''),m=/^(\d{4})-(\d{2})$/.exec(key);
+    if(!m)return String(row.label||key).toLowerCase();
+    return Object.keys(mapMonth)[Number(m[2])-1]+'/'+m[1].slice(2);
+  }
+  function partialKeyV932851(){
+    var raw=String((jsonData||{}).atualizado_em||'');
+    var br=/^\d{2}\/(\d{2})\/(\d{4})/.exec(raw),iso=/^(\d{4})-(\d{2})/.exec(raw);
+    return br?br[2]+'-'+br[1]:iso?iso[1]+'-'+iso[2]:'';
+  }
+  function endpointV932851(item,rows){
+    var ix=item.data.length-1;while(ix>=0&&!valid(item.data[ix]))ix--;
+    return {value:ix<0?null:item.data[ix],ix:ix,ref:ix>=0&&ix<rows.length-1?compareMonthV932851(rows[ix]):''};
+  }
+  function ensureCompareControlsV932851(){
+    var scope=el('monthlyIndicatorsV445'),legacy=el('monthlyIndicatorsSummaryV445');
+    if(!scope||!legacy)return null;
+    var host=el('compareCardsV932851');
+    if(host)return host;
+    var controls=scope.querySelector('.monthly-indicators-controls-v578');
+    if(!controls)return null;
+    var ranges=document.createElement('div');ranges.id='compareRangesV932851';ranges.setAttribute('role','group');ranges.setAttribute('aria-label','Período compartilhado pelos cartões e gráfico');
+    ranges.innerHTML='<span>Período</span><button type="button" data-compare-range="year">Ano</button><button type="button" data-compare-range="12m">12M fechados</button><button type="button" data-compare-range="24m">24M</button><button type="button" data-compare-range="36m">36M</button>';
+    controls.prepend(ranges);
+    ranges.addEventListener('click',function(e){var b=e.target.closest('[data-compare-range]');if(!b||!compactCompareV932851())return;compareRangeV932851=b.dataset.compareRange;renderComparison();});
+    host=document.createElement('div');host.id='compareCardsV932851';
+    host.innerHTML='<div class="compare-pick-head-v932851"><span>Clique nos cartões para selecionar os indicadores</span><div><span id="compareCountV932851" role="status" aria-live="polite"></span><button type="button" data-compare-action="all">Selecionar todos</button><button type="button" data-compare-action="clear">Limpar</button></div></div><div class="compare-card-grid-v932851"></div>';
+    var grid=host.querySelector('.compare-card-grid-v932851');
+    [['Brasil',compareKeysV932851.slice(0,3)],['Câmbio e ouro',compareKeysV932851.slice(3,5)],['Bolsas dos EUA',compareKeysV932851.slice(5)]].forEach(function(group){
+      var wrap=document.createElement('div');wrap.className='compare-group-v932851';
+      var heading=document.createElement('span');heading.className='compare-group-label-v932851';heading.textContent=group[0];wrap.appendChild(heading);
+      var cards=document.createElement('div');cards.className='compare-group-cards-v932851';cards.style.setProperty('--group-count',group[1].length);
+      group[1].forEach(function(key){
+        var b=document.createElement('button');b.type='button';b.dataset.compareKey=key;b.setAttribute('aria-pressed','false');b.style.setProperty('--series',compareSpecsV932851[key][1]);
+        b.innerHTML='<span class="compare-card-label-v932851"><span></span><i aria-hidden="true"></i></span><strong>—</strong><small hidden></small>';
+        b.querySelector('.compare-card-label-v932851>span').textContent=compareSpecsV932851[key][0];cards.appendChild(b);
+      });
+      wrap.appendChild(cards);grid.appendChild(wrap);
+    });
+    legacy.after(host);
+    host.addEventListener('click',function(e){
+      if(!compactCompareV932851()||!compareSelectionV932851)return;
+      var b=e.target.closest('button');if(!b)return;
+      var key=b.dataset.compareKey,action=b.dataset.compareAction;
+      if(key){if(compareSelectionV932851.has(key))compareSelectionV932851.delete(key);else compareSelectionV932851.add(key);}
+      else if(action==='all')compareSelectionV932851=new Set(compareKeysV932851);
+      else if(action==='clear')compareSelectionV932851.clear();
+      else return;
+      renderComparison();
+    });
+    return host;
+  }
+  function renderCompareCardsV932851(all,rows,range){
+    var host=ensureCompareControlsV932851();if(!host)return;
+    var scope=el('monthlyIndicatorsV445'),ranges=el('compareRangesV932851');
+    var year=rows[rows.length-1]?.key?.slice(0,4);
+    var yearButton=ranges.querySelector('[data-compare-range="year"]');
+    var currentRows=monthsForRange('year'),currentYear=currentRows[currentRows.length-1]?.key?.slice(0,4);
+    yearButton.textContent=currentYear||'Ano';
+    ranges.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.compareRange===range));});
+    host.querySelectorAll('[data-compare-key]').forEach(function(b){
+      var key=b.dataset.compareKey,item=all.find(function(x){return x.key===key;});
+      var end=item?endpointV932851(item,rows):{value:null,ix:-1,ref:''};
+      var label=compareSpecsV932851[key][0]+(key==='ouro'?' R$/g':['sp500','nasdaq','dow'].includes(key)?' '+currencyUS().toUpperCase():'');
+      var name=b.querySelector('.compare-card-label-v932851>span');if(name.textContent!==label)name.textContent=label;
+      var strong=b.querySelector('strong'),v=pct(end.value);if(strong.textContent!==v)strong.textContent=v;
+      strong.dataset.sign=!valid(end.value)?'na':end.value<0?'neg':end.value>0?'pos':'na';
+      var ref=b.querySelector('small'),detail=end.ref?'Até '+end.ref:end.ix<0?'Sem histórico contínuo':'';
+      if(ref.textContent!==detail)ref.textContent=detail;ref.hidden=!detail;
+      b.setAttribute('aria-pressed',String(compareSelectionV932851.has(key)));
+      b.title=label+' · '+v+(detail?' · '+detail:'')+' · clique para alternar no gráfico';
+    });
+    el('compareCountV932851').textContent=compareSelectionV932851.size+' de 8 selecionados';
+    var caption=el('compareCaptionV932851');
+    if(!caption){caption=document.createElement('p');caption.id='compareCaptionV932851';el('monthlyPeriodCaptionV932842')?.after(caption);}
+    var first=compareMonthV932851(rows[0]),last=compareMonthV932851(rows[rows.length-1]);
+    var windowText=first&&last?first+' – '+last:'Sem histórico disponível';
+    var partial=rows.length&&rows[rows.length-1].key===partialKeyV932851()&&range!=='12m';
+    caption.textContent=windowText+(partial?' · mês atual parcial':'')+' · Bolsas EUA em '+currencyUS().toUpperCase();
+    scope.setAttribute('data-compare-ready-v932851','true');
+  }
   function renderComparison(){
     if((!chartEnabled&&!unifiedCompareV932850()) || !jsonData)return;
     goldChartMode=activeViewMode();
     var note=el('goldChartNoteV865'), title=el('goldChartTitleV865');
-    var selected=monthsForRange(),chartRef=ensureChart(goldChartMode);
+    var compact=compactCompareV932851();
+    if(compact&&!compareSelectionV932851){compareSelectionV932851=new Set(activeComparisons());if(chartEnabled)compareSelectionV932851.add('ouro');}
+    if(compact&&!compareRangeV932851)compareRangeV932851=goldRange;
+    var range=compact?compareRangeV932851:goldRange;
+    var selected=monthsForRange(range),chartRef=ensureChart(goldChartMode);
     if(!chartRef){if(note)note.textContent='Biblioteca Chart.js indisponível. Confira se os recursos do repositório foram carregados.';return;}
     var compareUX=document.documentElement.dataset.v875View==='mercado'&&document.documentElement.dataset.v875Market==='comparar'&&window.matchMedia('(min-width:1180px)').matches;
     var series=[];
     var labels={cdi:['CDI','#399afb'],ipca:['IPCA','#31c6d5'],ibov:['Ibovespa','#29d874'],dolar:['Dólar','#f66d92'],sp500:['S&P 500','#9470f6'],nasdaq:['Nasdaq','#c59bff'],dow:['Dow Jones','#a5b3ce']};
     var hasAnyGold=selected.some(function(v){return valid(v.ouro);});
-    if(hasAnyGold&&(!unifiedCompareV932850()||chartEnabled)){
+    if(hasAnyGold&&(compact||!unifiedCompareV932850()||chartEnabled)){
       var ouroVals=compound(selected,'ouro');
       // O card anual e os outros cartões usam os fechamentos não arredondados.
-      var official=goldBRL && (goldRange==='year'?goldBRL.acum_ano:goldBRL['acum_'+goldRange]);
-      if(goldRange!=='12m' && ouroVals.length && valid(official) && !ouroVals.includes(null))ouroVals[ouroVals.length-1]=Number(official);
-      if(goldRange==='12m' && ouroVals.length && !ouroVals.includes(null))ouroVals[ouroVals.length-1]=goldClosedReturn(selected);
+      var official=goldBRL && (range==='year'?goldBRL.acum_ano:goldBRL['acum_'+range]);
+      if(range!=='12m' && ouroVals.length && valid(official) && !ouroVals.includes(null))ouroVals[ouroVals.length-1]=Number(official);
+      if(range==='12m' && ouroVals.length && !ouroVals.includes(null))ouroVals[ouroVals.length-1]=goldClosedReturn(selected);
       series.push({key:'ouro',label:'Ouro (R$/g)',data:ouroVals,color:'#e9c36f'});
     }
-    var selectedComp=activeComparisons();
+    var selectedComp=compact?compareKeysV932851.filter(function(k){return k!=='ouro';}):activeComparisons();
     selectedComp.forEach(function(key){
       var col=key;
       if(['sp500','nasdaq','dow'].includes(key)){
@@ -6378,14 +6469,20 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
       // O dólar é uma cotação (PTAX) e o robô calcula seus acumulados
       // com os fechamentos sem arredondamento mensal.
       if(key==='dolar' && returns.length && returns.every(function(v){return v!==null;})){
-        var officialDollar=((jsonData.indices_mercado||{}).dolar||{})[goldRange==='year'?'acum_ano':'acum_'+goldRange];
-        if(goldRange!=='12m' && valid(officialDollar))returns[returns.length-1]=Number(officialDollar);
-        if(goldRange==='12m' && returns.length && returns.every(function(v){return v!==null;}))returns[returns.length-1]=dollarClosedReturn(selected);
+        var officialDollar=((jsonData.indices_mercado||{}).dolar||{})[range==='year'?'acum_ano':'acum_'+range];
+        if(range!=='12m' && valid(officialDollar))returns[returns.length-1]=Number(officialDollar);
+        if(range==='12m' && returns.length && returns.every(function(v){return v!==null;}))returns[returns.length-1]=dollarClosedReturn(selected);
       }
       series.push({key:key,label:l[0]+(['sp500','nasdaq','dow'].includes(key)?' ('+currencyUS().toUpperCase()+')':''),data:returns,color:l[1]});
     });
-    var caption=goldChartMode==='return'?'Variação acumulada · '+goldRangeLabel():'Evolução acumulada · '+goldRangeLabel();
-    if(title)title.textContent=caption+' · EUA em '+currencyUS().toUpperCase();
+    if(compact){
+      series.forEach(function(item){if(item.key==='dolar')item.label='Dólar PTAX';});
+      series.sort(function(a,b){return compareKeysV932851.indexOf(a.key)-compareKeysV932851.indexOf(b.key);});
+      renderCompareCardsV932851(series,selected,range);
+      series=series.filter(function(item){return compareSelectionV932851.has(item.key)&&item.data.some(valid);});
+    }
+    var caption=goldChartMode==='return'?'Variação acumulada · '+goldRangeLabel(range):'Evolução acumulada · '+goldRangeLabel(range);
+    if(title)title.textContent=caption+(!compact||series.some(function(x){return ['sp500','nasdaq','dow'].includes(x.key);})?' · EUA em '+currencyUS().toUpperCase():'');
     var holder=document.querySelector('#goldComparisonPanelV865 .gold-comparison-canvas-v865');
     if(goldChartMode==='return'){
       // V896: o mês ainda não divulgado não pode eliminar toda a série.
@@ -6396,8 +6493,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
         while(ix>=0 && !valid(s.data[ix]))ix--;
         if(ix<0)return null; // Não inventar dados de séries sem acumulado íntegro.
         var incomplete=ix<selected.length-1;
-        var dateRef=incomplete && selected[ix]?
-          String(selected[ix].label||selected[ix].key||'').trim():'';
+        var dateRef=incomplete && selected[ix]?(compact?compareMonthV932851(selected[ix]):String(selected[ix].label||selected[ix].key||'').trim()):'';
         return {
           label:s.label+(dateRef?' · até '+dateRef:''),
           value:s.data[ix],
@@ -6428,10 +6524,22 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
       }];
     }else{
       if(holder){holder.style.height='250px';holder.style.setProperty('--compare-min-v932850','215px');}
-      chartRef.data.labels=['Início'].concat(selected.map(function(p){var label=String(p.label||p.key).replace('/20','/');return compareUX?label.toLowerCase():label;}));
+      chartRef.data.labels=['Início'].concat(selected.map(function(p){var label=String(p.label||p.key).replace('/20','/');return compact?compareMonthV932851(p)+(p.key===partialKeyV932851()&&range!=='12m'?'*':''):compareUX?label.toLowerCase():label;}));
       chartRef.data.datasets=series.map(function(s){return {label:s.label,data:[0].concat(s.data),borderColor:s.color,backgroundColor:s.color,borderWidth:s.key==='ouro'?2.8:1.8,pointRadius:1,pointHoverRadius:4,tension:compareUX?0:.15,fill:false,spanGaps:false};});
     }
     // V932.8.49: linha zero mais visível somente na comparação.
+    if(compact){
+      chartRef.options.plugins.legend.onClick=function(e,item,legend){
+        var ds=legend.chart.data.datasets[item.datasetIndex];var match=series.find(function(x){return x.label===ds?.label;});
+        if(match&&compareSelectionV932851){compareSelectionV932851.delete(match.key);renderComparison();}
+      };
+      if(goldChartMode==='evolution')chartRef.options.plugins.tooltip.callbacks.title=function(items){
+        var label=items[0]?.label||'';return label.endsWith('*')?label.slice(0,-1)+' · parcial':label;
+      };
+    }else{
+      delete chartRef.options.plugins.legend.onClick;
+      delete chartRef.options.plugins.tooltip.callbacks.title;
+    }
     if(compareUX){
       chartRef.options.animation=false;
       if(goldChartMode==='return')chartRef.options.layout.padding={right:62,left:62,top:3,bottom:3};
@@ -6445,7 +6553,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
     var nextSignature=JSON.stringify([
       chartRef.config.type, chartRef.data.labels,
       chartRef.data.datasets.map(function(ds){return [ds.label,ds.data,ds.backgroundColor,ds.borderColor];}),
-      goldRange,currencyUS(),compareUX,unifiedCompareV932850()
+      range,currencyUS(),compareUX,unifiedCompareV932850(),compact
     ]);
     if(nextSignature!==lastGoldChartSignature){
       lastGoldChartSignature=nextSignature;
@@ -6489,7 +6597,9 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
   function displayMode(){
     var sec=el('monthlyComparisonChartV580'),panel=el('goldComparisonPanelV865'),toggle=el('goldComparisonToggleV865');
     if(!sec || !panel || !toggle)return;
-    var monthSelected=sec.classList.contains('is-month-selected-v816');
+    var compact=compactCompareV932851();
+    if(!compact)el('monthlyIndicatorsV445')?.removeAttribute('data-compare-ready-v932851');
+    var monthSelected=sec.classList.contains('is-month-selected-v816')&&!compact;
     var show=(chartEnabled||unifiedCompareV932850()) && !monthSelected;
     sec.classList.toggle('gold-comparison-active-v865',show);
     panel.hidden=!show;
@@ -6554,6 +6664,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
       displayMode();
       if(next)requestAnimationFrame(function(){if(chart&&unifiedCompareV932850()){chart.resize();renderComparison();}});
     }).observe(routeRoot,{attributes:true,attributeFilter:['data-v875-view','data-v875-market']});
+    window.matchMedia('(min-width:1180px)').addEventListener?.('change',function(){displayMode();});
     var section=el('monthlyComparisonChartV580');if(section){var stateObs=new MutationObserver(queueUpdate);stateObs.observe(section,{attributes:true,attributeFilter:['class']});}
     // Grid responsivo controlado pela largura real do painel, não só viewport.
     var summary=el('monthlyIndicatorsSummaryV445');
@@ -10144,11 +10255,54 @@ html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-
  observer.observe(r,{attributes:true,attributeFilter:['data-v875-view','data-v875-market']});
  if(head)observer.observe(head,{childList:true,characterData:true,subtree:true});
  observer.observe(panel,{attributes:true,attributeFilter:['hidden']});
+ if(scope)observer.observe(scope,{childList:true,subtree:false,attributes:true,attributeFilter:['data-compare-ready-v932851']});
  if(window.ResizeObserver){var ro=new ResizeObserver(queue);[head,scope?.querySelector('.monthly-indicators-head-v445'),document.getElementById('monthlyIndicatorsSummaryV445'),panel.querySelector('.gold-chart-toolbar-v865')].filter(Boolean).forEach(e=>ro.observe(e))}
  window.addEventListener('resize',queue,{passive:true});
  mq.addEventListener?.('change',queue);
  queue();
 })();
 </script>
+
+<style id="v932851-compare-consolidated">
+#compareCardsV932851,#compareRangesV932851,#compareCaptionV932851{display:none}
+@media(min-width:1180px){
+html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] #monthlyIndicatorsSummaryV445#monthlyIndicatorsSummaryV445,html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] .monthly-indicators-tabs-v445,html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] #monthlyPeriodCaptionV932842,html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] #monthlyComparisonChartV580#monthlyComparisonChartV580 #monthlyComparisonChipsV580,html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] #monthlyComparisonChartV580#monthlyComparisonChartV580 .gold-chart-ranges-v865{display:none!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] #compareCaptionV932851{display:block!important;margin:3px 0 0!important;font:400 11px/1.4 Inter,system-ui,sans-serif;color:#a3afc2}
+html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] #compareRangesV932851{display:flex!important;align-items:center;flex-wrap:wrap;gap:4px;padding:3px 5px;border:1px solid #263249;border-radius:10px;background:#0b101b}
+html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] #compareRangesV932851>span{font:650 10px/1.3 Inter,system-ui,sans-serif;text-transform:uppercase;color:#a2afc3;padding:0 4px}
+html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] #compareRangesV932851>button{font:600 12px/1.2 Inter,system-ui,sans-serif;padding:6px 10px;min-height:28px;white-space:nowrap;border:1px solid transparent;border-radius:7px;color:#aebbd0;background:transparent;cursor:pointer}
+html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] #compareRangesV932851>button[aria-pressed="true"]{color:#f1ca79;background:#332a1e;border-color:#806237}
+html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] #compareCardsV932851{display:block!important;margin:0 0 10px}
+html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] .compare-pick-head-v932851{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;margin:0 0 6px;font:400 11px/1.4 Inter,system-ui,sans-serif;color:#aebbd0}
+html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] .compare-pick-head-v932851>div{display:flex;gap:6px;align-items:center}
+html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] .compare-pick-head-v932851 button{border:1px solid #344155;background:#131b2b;color:#d2dbea;border-radius:6px;padding:4px 8px;cursor:pointer;font:550 11px/1.3 Inter,system-ui,sans-serif}
+html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] .compare-card-grid-v932851{display:grid;grid-template-columns:3fr 2fr 3fr;gap:9px}
+html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] .compare-group-v932851{min-width:0;display:flex;flex-direction:column;gap:4px}
+html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] .compare-group-label-v932851{display:flex;align-items:center;gap:7px;color:#a2afc3;text-transform:uppercase;font:650 10px/1.3 Inter,system-ui,sans-serif}
+html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] .compare-group-label-v932851::after{content:"";height:1px;background:#29364a;flex:1}
+html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] .compare-group-cards-v932851{display:grid;grid-template-columns:repeat(var(--group-count),minmax(0,1fr));gap:6px;flex:1}
+html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] .compare-group-cards-v932851>button{min-width:0;min-height:56px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;text-align:left;padding:7px 9px;border:1px solid #263249;border-radius:9px;background:#0c111d;cursor:pointer;box-sizing:border-box;box-shadow:none}
+html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] .compare-group-cards-v932851>button[aria-pressed="true"]{border-color:var(--series);background:color-mix(in srgb,var(--series) 8%,#0c111d)}
+html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] .compare-group-cards-v932851>button:hover{border-color:var(--series)}
+html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] .compare-group-cards-v932851>button:focus-visible,html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] #compareRangesV932851>button:focus-visible,html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] .compare-pick-head-v932851 button:focus-visible{outline:2px solid #e5a93c;outline-offset:2px}
+html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] .compare-card-label-v932851{display:flex;align-items:center;justify-content:space-between;gap:3px;width:100%;color:#aebbd0;font:650 10px/1.3 Inter,system-ui,sans-serif;text-transform:uppercase}
+html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] .compare-card-label-v932851>span{min-width:0;overflow-wrap:anywhere}
+html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] .compare-card-label-v932851>i{width:9px;height:9px;flex:0 0 9px;border:1px solid #596579;border-radius:50%}
+html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] button[aria-pressed="true"]>.compare-card-label-v932851{color:var(--series)}
+html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] button[aria-pressed="true"]>.compare-card-label-v932851>i{background:var(--series);border-color:var(--series)}
+html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] .compare-group-cards-v932851 strong{font:750 clamp(16px,1.4vw,22px)/1.15 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#aebbd0}
+html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] .compare-group-cards-v932851 strong[data-sign="pos"]{color:#34d399}
+html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] .compare-group-cards-v932851 strong[data-sign="neg"]{color:#fb7185}
+html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] .compare-group-cards-v932851 small{font:400 10px/1.3 Inter,system-ui,sans-serif;color:#aebbd0}
+html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] .compare-group-cards-v932851 small[hidden]{display:none!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] #monthlyComparisonChartV580#monthlyComparisonChartV580 #goldComparisonPanelV865 .gold-chart-toolbar-v865{border-top:1px solid #263249;padding-top:7px!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] #monthlyComparisonChartV580#monthlyComparisonChartV580 #monthlySelectedChartV816{display:none!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] #monthlyComparisonChartV580#monthlyComparisonChartV580 .monthly-comparison-canvas-wrap-v580{display:none!important}
+}
+@media(min-width:1180px) and (max-width:1380px){
+html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] .compare-card-grid-v932851{grid-template-columns:3fr 2fr}
+html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445[data-compare-ready-v932851="true"] .compare-group-v932851:last-child{grid-column:1/-1}
+}
+</style>
 </body>
 </html>
