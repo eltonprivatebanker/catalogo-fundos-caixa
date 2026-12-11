@@ -4272,8 +4272,7 @@ function setCdiSort(dir){
       return blob.includes(company);
     });
   }
-  function categoryOkV685(r){
-    const filtros = rankCategoryKeysV932816();
+  function categoryOkV685(r, filtros = rankCategoryKeysV932816()){
     if(!filtros.length) return true;
     const mapa = (typeof RANK_CATEGORY_BY_FILTER_V197 !== 'undefined') ? RANK_CATEGORY_BY_FILTER_V197 : {
       'renda-fixa-simples':'RENDA FIXA SIMPLES','renda-fixa':'RENDA FIXA',
@@ -4298,8 +4297,7 @@ function setCdiSort(dir){
       return /^(ABERT[OA](?:\s+PARA\s+CAPTACAO)?|SIM|TRUE)$/.test(status);
     }catch(e){return false;}
   }
-  function universeOkV685(r){
-    const universe = rankingUniverseValueV685();
+  function universeOkV685(r, universe = rankingUniverseValueV685()){
     if(universe === 'abertos') return rankingExplicitlyOpenV932814(r);
     if(universe === 'sem-fmp') return !rankingIsFmpV790(r);
     if(universe === 'diversificados') return !rankingIsMonoacaoV790(r);
@@ -5032,6 +5030,24 @@ function setCdiSort(dir){
     syncActiveSectionV683();
   }
 
+  // V932.8.87: read-only mobile adapter. Desktop render and default predicates remain unchanged.
+  window.__rankingMobileSnapshotV932887 = function(state){
+    if(!window.matchMedia('(max-width:820px)').matches) return null;
+    const source=typeof allRows!=='undefined'&&Array.isArray(allRows)?allRows:[];
+    const period=['mes','ano','12m'].includes(state.period)?state.period:'12m';
+    const campo=campoPorPeriodo(period);
+    const limit=rankAmountV932815(state.amount),feeLimit=rankFeeV932815(state.fee);
+    const f={strategies:new Set(state.strategies||[]),limit,feeLimit,days:state.liquidity?Number(state.liquidity):null,invalid:!!(String(state.amount||'').trim()&&limit===null||String(state.fee||'').trim()&&feeLimit===null)};
+    const filtered=source.filter(r=>typeof temDados==='function'?temDados(r):true)
+      .filter(r=>universeOkV685(r,state.universe||'todos')).filter(r=>categoryOkV685(r,state.categories||[]))
+      .filter(r=>!state.risk||perfilRiscoCorrespondeV198(r['Perfil de Risco'],state.risk))
+      .filter(r=>!state.audience||catalogAudienceMatchesV553(r,state.audience)).filter(r=>rankExtraMatchesV932815(r,f));
+    const eligible=filtered.filter(r=>rankingPeriodEligibleV685(r,period));
+    const sorted=sortedRows(eligible,campo);
+    const selected=state.view==='lideres'?categoryWinners(eligible,campo,sorted).map(x=>x.row):state.view==='negativos'?sortedRows(eligible,campo,true).filter(r=>finite(r[campo])<0):sorted;
+    const wrap=r=>({row:r,value:finite(r[campo])});
+    return {loaded:source.length>0,period,campo,view:state.view,invalid:f.invalid,excluded:filtered.length-eligible.length,total:selected.length,rows:selected.slice(0,10).map(wrap),best:sorted.length?wrap(sorted[0]):null,worst:sorted.length?wrap(sorted[sorted.length-1]):null,strategies:[...new Set(source.map(rankStrategyV932815).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'))};
+  };
   window.__renderRankingsV562 = renderRankingsV562;
   /* v726: uma única instalação; sem load + cascata de timers. */
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install, {once:true});

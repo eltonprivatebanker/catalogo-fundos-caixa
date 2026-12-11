@@ -340,7 +340,7 @@ html.desktop-ranking-stable-v566 body #rankingsSection .ranking-toolbar-v136{wid
   else cleanupLegacyUi();
 })();
 </script>
-<script defer="" src="app-v932-8-31-executive.js?v=932868"></script>
+<script defer="" src="app-v932-8-31-executive.js?v=932887"></script>
 
 <style id="desktop-detail-cleanup-v505-critical-inline">
 @media (min-width:769px){
@@ -11672,6 +11672,169 @@ function sync(){
 }
 function schedule(){if(!frame)frame=requestAnimationFrame(sync);}
 function init(){grid=document.getElementById('rankingGrid');if(!grid)return;new MutationObserver(schedule).observe(grid,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class']});new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['data-v875-view']});mq.addEventListener('change',schedule);window.addEventListener('pageshow',schedule);schedule();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+<!-- V932.8.87 — interface própria do Ranking Mobile, motor financeiro compartilhado. -->
+<style id="mobile-ranking-v932887">
+
+#mr887{display:none}
+@media(max-width:820px){
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-mr887]>:is(.ranking-head,.ranking-mobile-toolbar-v617,#r932815Quick,#r932815Advanced,#rankingGrid,#rankingAttentionV136,.ranking-layout-v136,.ranking-toolbar-v136){display:none!important}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-mr887] #rankingGrid{display:none!important}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-mr887] #mr887{display:flex!important;flex-direction:column;gap:12px;color:#e6edf7;font:500 13px/1.4 Inter,system-ui,sans-serif;min-width:0;width:100%;box-sizing:border-box;padding-bottom:12px}
+ #mr887 *{box-sizing:border-box}
+ #mr887 .mr-head{display:flex;align-items:center;gap:9px;margin:0;padding:0 0 2px}
+ #mr887 .mr-icon{display:grid;place-items:center;width:32px;height:32px;border:1px solid #5c4a2e;border-radius:8px;color:#e5a93c;background:#1b2230;flex:none}
+ #mr887 h2{margin:0;font:650 19px/1.25 Inter,system-ui,sans-serif;color:#f1f5f9}
+ #mr887 h3{margin:0;font:650 15px/1.3 Inter,system-ui,sans-serif;color:#f1f5f9}
+ #mr887 .mr-box{border:1px solid #273447;border-radius:12px;padding:10px;background:#111827;min-width:0;display:flex;flex-direction:column;gap:8px}
+ #mr887 .mr-label{font:550 11px/1.35 Inter,system-ui,sans-serif;color:#aebbd0;margin:0}
+ #mr887 .mr-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ #mr887 button,#mr887 summary,#mr887 input{font:550 12px/1.35 Inter,system-ui,sans-serif}
+ #mr887 button{min-height:44px;min-width:0;border:1px solid #344155;border-radius:8px;color:#dce5f5;background:#151e2e;padding:5px 7px;white-space:normal;cursor:pointer;touch-action:manipulation}
+ #mr887 button[aria-pressed=true]{border-color:#bd9146;background:#2a261e;color:#f1ca7d}
+ #mr887 button:focus-visible,#mr887 summary:focus-visible,#mr887 input:focus-visible{outline:2px solid #e5a93c;outline-offset:2px}
+ #mr887 .mr-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-items:start}
+ #mr887 .mr-field{display:flex;flex-direction:column;gap:4px;min-width:0}
+ #mr887 details{min-width:0;margin:0}
+ #mr887 summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:44px;border:1px solid #344155;border-radius:8px;padding:6px 9px;background:#0d1420;color:#dce5f5;cursor:pointer}
+ #mr887 summary::-webkit-details-marker{display:none}
+ #mr887 summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);flex:none;margin-right:2px}
+ #mr887 details[open]>summary::after{transform:rotate(225deg)}
+ #mr887 .mr-choices{display:grid;gap:4px;margin-top:5px;max-height:280px;overflow:auto;overscroll-behavior:auto;touch-action:pan-y}
+ #mr887 .mr-choices button{text-align:left}
+ #mr887 .mr-advanced>summary,#mr887 .mr-highlights>summary{color:#eac47e;background:none;border:0;padding:0 2px;font-weight:650}
+ #mr887 .mr-advanced-body{display:flex;flex-direction:column;gap:8px;padding-top:5px}
+ #mr887 input{width:100%;min-height:44px;min-width:0;padding:8px;border:1px solid #344155;border-radius:8px;background:#0d1420;color:#e2e8f0;font-size:16px}
+ #mr887 .mr-help,#mr887 .mr-note,#mr887 .mr-meta{color:#aebbd0;font:400 11px/1.4 Inter,system-ui,sans-serif;margin:0}
+ #mr887 .mr-active{color:#eac47e;font-size:11px}
+ #mr887 .mr-board{padding:0;gap:0;overflow:hidden}
+ #mr887 .mr-board-head{padding:10px;display:flex;flex-direction:column;gap:3px}
+ #mr887 .mr-columns,#mr887 .mr-row{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(70px,max-content);gap:8px;align-items:center;padding:8px 10px}
+ #mr887 .mr-columns{font-size:10px;color:#aebbd0;border-bottom:1px solid #273447}
+ #mr887 .mr-columns>span:first-child{grid-column:1/3}
+ #mr887 .mr-columns>span:last-child{text-align:right}
+ #mr887 .mr-row{border-bottom:1px solid #273447;min-height:60px}
+ #mr887 .mr-pos{text-align:center;color:#aebbd0;font-size:12px}
+ #mr887 .mr-name{display:flex;flex-direction:column;gap:3px;min-width:0}
+ #mr887 .mr-name button{border:0;background:none;color:#edf1f7;min-height:44px;padding:0;text-align:left;font-weight:650;overflow-wrap:anywhere}
+ #mr887 .mr-name strong{overflow-wrap:anywhere}
+ #mr887 .mr-val{text-align:right;font-variant-numeric:tabular-nums;font-weight:650;white-space:nowrap;font-size:13px}
+ #mr887 .mr-positive{color:#49bf9c} #mr887 .mr-negative{color:#f87171}
+ #mr887 .mr-footer{padding:9px 10px;display:flex;flex-direction:column;gap:7px}
+ #mr887 .mr-footer button{color:#eac47e}
+ #mr887 .mr-summary-row{display:flex;justify-content:space-between;gap:8px;padding:7px 2px;border-top:1px solid #273447;align-items:center}
+ #mr887 .mr-summary-row>div{min-width:0;overflow-wrap:anywhere}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-mr887]{height:auto!important;max-height:none!important;overflow:visible!important}
+}
+
+</style>
+<script id="mobile-ranking-ui-v932887">
+(function mobileRanking887(){
+'use strict';
+const mq=matchMedia('(max-width:820px)'),root=document.documentElement;
+let section,legacy,host,results,high,summary,filterStatus,strategiesBox,frame=0,lastKey='',expanded=false;
+const defaults=()=>({period:'12m',view:'geral',universe:'todos',categories:[],risk:'',audience:'',strategies:[],amount:'',fee:'',liquidity:''});
+let state=defaults(),fields={};
+const labels={geral:'Ranking geral',lideres:'Líder por categoria',negativos:'Retornos negativos',mes:'Mês',ano:'Ano','12m':'12 meses'};
+const cats=[['renda-fixa-simples','RF Simples'],['renda-fixa','Renda fixa'],['renda-fixa-referenciado','RF Referenciado'],['renda-fixa-curto-prazo','RF Curto Prazo'],['multimercado','Multimercado'],['cambial','Cambial'],['acoes','Ações'],['fundo-de-indice','Fundo de índice'],['fmp','FMP · Privatização']];
+const categoryNames={'ACOES':'Ações','FUNDOS MUTUOS DE PRIVATIZACAO':'FMP · Privatização','MULTIMERCADO':'Multimercado','CAMBIAL':'Cambial','RENDA FIXA':'Renda fixa','RENDA FIXA SIMPLES':'RF Simples','RENDA FIXA REFERENCIADO':'RF Referenciado','RENDA FIXA CURTO PRAZO':'RF Curto Prazo','FUNDO DE INDICE':'Fundo de índice'};
+const format=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n;}
+function button(txt,cb){const b=el('button','',txt);b.type='button';b.addEventListener('click',cb);return b;}
+function name(r){let n=typeof catalogShortFundNameV594==='function'?catalogShortFundNameV594(r.Fundo):String(r.Fundo||'—');return n.replace(/\bACOES\b/gi,'Ações').replace(/\bNIVEL\b/gi,'Nível').replace(/\bDOLAR\b/gi,'Dólar').replace(/\bPETROBRAS\b/gi,'Petrobrás').replace(/\bIe\b/g,'IE').replace(/\s+[-–—]\s*$/,'');}
+function cat(r){const raw=String(r.Categoria||'—');return categoryNames[raw.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase()]||raw;}
+function pct(n){return Number.isFinite(n)?(n>0?'+':'')+format.format(n===0?0:n)+'%':'—';}
+function val(n){return el('span','mr-val '+(n>0?'mr-positive':n<0?'mr-negative':''),pct(n));}
+function change(){expanded=false;lastKey='';syncControls();schedule();}
+function segment(key,options){const wrap=el('div','mr-seg');fields[key]={options,buttons:[]};for(const [v,label] of options){const b=button(label,()=>{state[key]=v;change();});fields[key].buttons.push([v,b]);wrap.append(b);}return wrap;}
+function choices(key,title,options,multi=false,searchable=false){
+ const wrap=el('div','mr-field');wrap.append(el('span','mr-label',title));
+ const d=el('details'),sum=el('summary'),list=el('div','mr-choices');
+ d.append(sum);let search=null;
+ if(searchable){search=el('input');search.type='search';search.placeholder='Buscar estratégia';search.setAttribute('aria-label','Buscar estratégia');d.append(search);}
+ d.append(list);wrap.append(d);
+ fields[key]={options,multi,sum,list,detail:d,search};
+ if(search)search.addEventListener('input',()=>paint(key));
+ paint(key);return wrap;
+}
+function paint(key){
+ const f=fields[key];if(!f?.list)return;
+ const selected=f.multi?state[key]:[state[key]];
+ const query=String(f.search?.value||'').toLowerCase();
+ const options=f.multi?[['','Todas'],...f.options]:f.options;
+ f.list.replaceChildren();
+ for(const [v,label] of options){if(query&&v&&!label.toLowerCase().includes(query))continue;
+ const b=button(label,()=>{if(f.multi){state[key]=!v?[]:state[key].includes(v)?state[key].filter(x=>x!==v):[...state[key],v];}else{state[key]=v;f.detail.open=false;}change();});
+ b.setAttribute('aria-pressed',String(f.multi?!v?!selected.length:selected.includes(v):selected.includes(v)));f.list.append(b);}
+ f.sum.textContent=f.multi?selected.length?selected.length===1?(f.options.find(x=>x[0]===selected[0])?.[1]||'1 selecionado'):selected.length+' selecionados':'Todas':f.options.find(x=>x[0]===state[key])?.[1]||'Todos';
+}
+function syncControls(){
+ for(const [key,f] of Object.entries(fields)){
+ if(f.buttons)f.buttons.forEach(([v,b])=>b.setAttribute('aria-pressed',String(state[key]===v)));
+ else if(f.list)paint(key);
+ else if(f.input&&f.input.value!==state[key])f.input.value=state[key];
+ }
+ const count=Number(!!state.risk)+Number(!!state.audience)+Number(!!state.strategies.length)+Number(!!state.amount)+Number(!!state.fee)+Number(!!state.liquidity);
+ summary.textContent='Filtros adicionais'+(count?' ('+count+')':'');
+ const active=[];if(state.universe!=='todos')active.push(fields.universe.options.find(x=>x[0]===state.universe)?.[1]);if(state.categories.length)active.push(state.categories.length+' categoria(s)');if(count)active.push(count+' filtro(s) adicional(is)');
+ filterStatus.textContent=active.filter(Boolean).join(' · ');
+ filterStatus.hidden=!active.length;
+}
+function field(key,title,placeholder){const w=el('label','mr-field');w.append(el('span','mr-label',title));const input=el('input');input.type='text';input.inputMode='decimal';input.placeholder=placeholder;input.autocomplete='off';input.addEventListener('change',()=>{state[key]=input.value.trim();change();});w.append(input);fields[key]={input};return w;}
+function build(){
+ host=el('section');host.id='mr887';host.setAttribute('aria-label','Rankings mobile');
+ const head=el('div','mr-head');head.append(el('span','mr-icon','🏆'),el('h2','','Rankings de fundos'));host.append(head);
+ const filters=el('div','mr-box');filters.append(el('span','mr-label','Período'),segment('period',[['mes','Mês'],['ano','Ano'],['12m','12 meses']]),el('span','mr-label','Visão'),segment('view',[['geral','Ranking geral'],['lideres','Líder por categoria'],['negativos','Retornos negativos']]));
+ const pair=el('div','mr-pair');pair.append(choices('universe','Universo',[['todos','Todos'],['abertos','Apenas abertos'],['sem-fmp','Sem FMP'],['diversificados','Diversificados']]),choices('categories','Categoria',cats,true));filters.append(pair);
+ const advanced=el('details','mr-advanced');summary=el('summary','','Filtros adicionais');advanced.append(summary);
+ const body=el('div','mr-advanced-body');const riskPair=el('div','mr-pair');
+ riskPair.append(choices('risk','Perfil de risco',[['','Todos'],...['Conservador','Moderado','Arrojado','Agressivo','Sem classificação'].map(x=>[x,x])]),choices('audience','Público-alvo',[['','Todos'],...['PF','PJ','Private','Qualificado','Institucional'].map(x=>[x,x])]));
+ body.append(riskPair,choices('strategies','Estratégia',[],true,true));
+ const values=el('div','mr-pair');values.append(field('amount','Valor disponível (R$)','10.000,00'),field('fee','Taxa adm. máxima (% a.a.)','1,00'));
+ body.append(values,choices('liquidity','Pagamento do resgate (até)',[['','Qualquer prazo'],...['0','1','5','30'].map(x=>[x,'D+'+x+' (du)'])]),el('p','mr-note','Filtros cadastrais históricos. Campos ausentes são excluídos quando o critério correspondente é aplicado.'));
+ advanced.append(body);filters.append(advanced);
+ filterStatus=el('p','mr-active');filters.append(filterStatus,button('Limpar filtros',()=>{const view=state.view,period=state.period;state=defaults();state.view=view;state.period=period;for(const f of Object.values(fields))if(f.detail)f.detail.open=false;change();}));
+ host.append(filters);
+ const hd=el('details','mr-box mr-highlights');hd.append(el('summary','','Destaques do período'));high=el('div');hd.append(high);host.append(hd);
+ results=el('section','mr-box mr-board');results.setAttribute('aria-label','Resultado do ranking');host.append(results);
+ legacy.before(host);syncControls();
+}
+function render(snapshot){
+ const s=snapshot;const list=expanded?s.rows:s.rows.slice(0,5);
+ results.replaceChildren();const header=el('div','mr-board-head');header.append(el('h3','',labels[state.view]),el('p','mr-meta',labels[state.period]+' · '+s.total+(state.view==='lideres'?' categorias com líder':' fundos')+(s.total?' · exibindo '+list.length:'')));results.append(header);
+ if(!s.loaded||s.invalid||!list.length){results.append(el('p','mr-footer',!s.loaded?'Carregando base de fundos…':s.invalid?'Revise o valor disponível ou a taxa de administração.':'Nenhum fundo elegível para os filtros selecionados.'));}
+ else{
+ const columns=el('div','mr-columns');columns.append(el('span','','Posição · Fundo'),el('span','','Retorno'));results.append(columns);
+ list.forEach((entry,i)=>{
+ const row=el('div','mr-row'),r=entry.row;row.append(el('span','mr-pos',state.view!=='negativos'&&i<3?['🥇','🥈','🥉'][i]:(i+1)+'º'));
+ const identity=el('div','mr-name');
+ if(typeof window.__openFundSpotlightRowV793==='function'){
+ const b=button(name(r),()=>window.__openFundSpotlightRowV793(r,{source:'ranking',position:i+1,period:s.period,periodLabel:labels[s.period],field:s.campo,isLeaderView:state.view==='lideres',view:state.view}));b.setAttribute('aria-label','Ver detalhes de '+r.Fundo);identity.append(b);
+ }else identity.append(el('strong','',name(r)));
+ identity.append(el('span','mr-meta',cat(r)));row.append(identity,val(entry.value));results.append(row);
+ });
+ }
+ const foot=el('div','mr-footer');if(s.rows.length>5)foot.append(button(expanded?'Ver menos':'Ver Top '+s.rows.length,()=>{expanded=!expanded;lastKey='';schedule();}));
+ if(s.excluded)foot.append(el('p','mr-note',s.excluded+' sem histórico completo no período.'));
+ if(state.universe==='abertos')foot.append(el('p','mr-note','Captação: cadastro histórico; confirme vigência na fonte oficial.'));
+ foot.append(el('p','mr-note','Rentabilidade histórica não garante resultados futuros.'));results.append(foot);
+ high.replaceChildren();for(const [label,entry] of [['Maior retorno',s.best],['Menor retorno',s.worst]]){const line=el('div','mr-summary-row'),left=el('div');left.append(el('p','mr-label',label+' · '+labels[state.period]),el('strong','',entry?name(entry.row):'—'));line.append(left,val(entry?.value));high.append(line);}
+}
+function run(){
+ frame=0;const active=mq.matches&&root.dataset.v875View==='rankings';
+ if(!active){section.removeAttribute('data-mr887');return;}
+ if(typeof window.__rankingMobileSnapshotV932887!=='function')return;
+ if(!host)build();section.setAttribute('data-mr887','');
+ const s=window.__rankingMobileSnapshotV932887(state);if(!s)return;
+ const options=s.strategies.map(x=>[x,x]);
+ if(JSON.stringify(fields.strategies.options)!==JSON.stringify(options)){fields.strategies.options=options;paint('strategies');}
+ const key=JSON.stringify([state,expanded,s.loaded,s.invalid,s.total,s.excluded,s.rows.map(x=>[x.row.Fundo,x.row.Categoria,x.value]),s.best?.row.Fundo,s.best?.value,s.worst?.row.Fundo,s.worst?.value]);
+ if(key!==lastKey){lastKey=key;render(s);}
+}
+function schedule(){if(!frame)frame=requestAnimationFrame(run);}
+function init(){section=document.getElementById('rankingsSection');legacy=document.getElementById('rankingGrid');if(!section||!legacy)return;new MutationObserver(schedule).observe(legacy,{childList:true,subtree:true,characterData:true});new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['data-v875-view']});mq.addEventListener('change',schedule);window.addEventListener('pageshow',schedule);window.addEventListener('load',schedule,{once:true});schedule();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
