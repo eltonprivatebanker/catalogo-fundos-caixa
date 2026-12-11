@@ -89,11 +89,52 @@ function mc876Restore(){
  for(const [el,old] of mc876Copy){if(el.isConnected&&el.textContent===old.applied)el.textContent=old.original;}
  mc876Copy.clear();
 }
+// V932.8.78 — reversible presentation only; never change the financial model.
+const mc878Originals=new Map(),mc878Risks=new Set();
+function mc878Format(raw){
+ return raw.replace(/(\d)\s+%/g,'$1%').replace(/\bD\+\s*0+(\d+)\b/gi,'D+$1');
+}
+function mc878Apply(el){
+ if(!el||el.children.length)return;
+ const raw=el.textContent,formatted=mc878Format(raw);
+ if(raw!==formatted){mc878Originals.set(el,{raw,formatted});el.textContent=formatted;}
+}
+function mc878Risk(el){
+ if(!el)return;
+ const risk=el.textContent.trim().toLowerCase();
+ if(!['conservador','moderado','arrojado','agressivo'].includes(risk))return;
+ if(el.dataset.mc878Risk!==risk)el.dataset.mc878Risk=risk;
+ mc878Risks.add(el);
+}
+function mc878Clean(scope){
+ for(const [el,v] of mc878Originals){
+  if(!el.isConnected){mc878Originals.delete(el);continue;}
+  if(scope?.contains(el)){if(el.textContent===v.formatted)el.textContent=v.raw;mc878Originals.delete(el);}
+ }
+ for(const el of mc878Risks){
+  if(!el.isConnected){mc878Risks.delete(el);continue;}
+  if(scope?.contains(el)){el.removeAttribute('data-mc878-risk');mc878Risks.delete(el);}
+ }
+}
+function mc878Workspace(workspace){
+ workspace.querySelectorAll('.compar-workspace-meta-v758>span').forEach(mc878Risk);
+ workspace.querySelectorAll('.compar-workspace-return-v723>strong').forEach(mc878Apply);
+}
+function mc878Result(overlay,table){
+ table.querySelectorAll('.ct-cell-text-v728').forEach(mc878Apply);
+ table.querySelectorAll('tbody tr').forEach(tr=>{
+  const label=tr.querySelector('.ct-indicator-label-v757');
+  if(label&&/^perfil de risco\b/i.test(label.textContent.trim()))tr.querySelectorAll('.ct-cell-text-v728').forEach(mc878Risk);
+ });
+ overlay.querySelectorAll('#comparInsightsV728 :is(.compar-kpi-v731,.comp-ux-card)>:is(strong,em)').forEach(mc878Apply);
+ // Prune only disconnected nodes, so the original strings can be restored on desktop.
+ mc878Clean(null);
+}
 function setupWorkspace(){
  const workspace=$('comparWorkspaceV723'),strip=$('comparWorkspaceSelectionStripV765'),list=$('comparWorkspaceListV723');
  if(!workspace||!strip||!list)return;
  if(!active()){
-  mc876Restore();workspace.removeAttribute('data-mc876-idle');
+  mc876Restore();mc878Clean(workspace);workspace.removeAttribute('data-mc876-idle');
   if(cta&&originalParent&&cta.parentNode&&cta!==originalNext){
    originalParent.insertBefore(cta,originalNext?.parentNode===originalParent?originalNext:null);
   }
@@ -117,13 +158,14 @@ function setupWorkspace(){
   strip.querySelector('.compar-workspace-selection-summary-v765')?.append(notice);
  }
  text(notice,n===0?'Selecione pelo menos 2 fundos.':n===1?'Selecione mais 1 fundo.':n===6?'Limite de 6 fundos atingido.':'Seleção pronta para comparar.');
- mc876Sync(workspace,list);
+ mc876Sync(workspace,list);mc878Workspace(workspace);
 }
 function setupOverlay(){
  const overlay=$('comparOverlay'),insights=$('comparInsightsV728'),table=$('comparTable');
  if(!overlay||!insights||!table)return;
  const open=overlay.classList.contains('open');
  if(!resultMq.matches||!open){
+  mc878Clean(overlay);
   if(resultHistory){resultHistory=false;if(!resultBack&&!open)window.__mobileHistoryV932875?.close('compare-result');}
   resultBack=false;
   insights.querySelector('#mc866InsightsToggle')?.remove();
@@ -162,6 +204,7 @@ function setupOverlay(){
   toggle.setAttribute('aria-controls',grid.id);toggle.setAttribute('aria-expanded',String(insightsOpen));
   insights.setAttribute('data-mc866-ready','');insights.toggleAttribute('data-mc866-expanded',insightsOpen);
  }
+ mc878Result(overlay,table);
  const scroller=overlay.querySelector('.compar-scroll');
  if(scroller){
   let hint=overlay.querySelector('#mc866ScrollHint');
