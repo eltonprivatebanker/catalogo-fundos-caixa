@@ -1,5 +1,5 @@
 {
-    "atualizado_em": "12/12/2026 00:03:40",
+    "atualizado_em": "12/12/2026 03:34:41",
     "cards": {
         "selic_meta": {
             "valor": 13.75,
@@ -5211,14 +5211,14 @@
             "nota": "TR + 0,50% a.m. — independente da Selic"
         },
         "ouro": {
-            "valor": 692.7567,
+            "valor": 690.9664,
             "unidade": "R$/g",
-            "cotacao_usd_onca": 3753.4,
-            "variacao_mensal": 5.91,
-            "acum_ano": -9.79,
-            "acum_12m": -9.79,
-            "acum_24m": 31.76,
-            "acum_36m": 114.82,
+            "cotacao_usd_onca": 3743.7,
+            "variacao_mensal": 5.63,
+            "acum_ano": -10.03,
+            "acum_12m": -10.03,
+            "acum_24m": 31.42,
+            "acum_36m": 114.27,
             "data_ref_ouro": "2026-12-11",
             "data_ref_ptax": "2026-12-11",
             "fonte": "Yahoo Finance GC=F (futuro COMEX) + BCB PTAX venda",
@@ -6114,8 +6114,8 @@
             "ipca": null,
             "ibov": -7.39,
             "dolar": 3.43,
-            "ouro": 5.91,
-            "ouro_usd": 2.39
+            "ouro": 5.63,
+            "ouro_usd": 2.13
         }
     ],
     "indices_mercado": {
@@ -6413,12 +6413,12 @@
             "fonte": "Yahoo Finance GC=F (futuro COMEX) + BCB PTAX venda",
             "nota": "Conversão indicativa; não representa ouro spot, preço de negociação ou rendimento líquido.",
             "gramas_por_onca_troy": 31.1034768,
-            "fechamento_atual": 692.7567,
+            "fechamento_atual": 690.9664,
             "data_atual": "2026-12-11",
             "competencia_atual": "2026-12",
             "data_ref_ouro": "2026-12-11",
             "data_ref_ptax": "2026-12-11",
-            "cotacao_usd_onca": 3753.4,
+            "cotacao_usd_onca": 3743.7,
             "ptax_brl_usd": 5.7407,
             "fechamento_mes_anterior": 654.1248,
             "data_mes_anterior": "2026-11-30",
@@ -6427,11 +6427,11 @@
             "mes_anterior_label": "nov/2026",
             "mes_base_label": "out/2026",
             "variacao_mes_fechado": -3.74,
-            "variacao_mes_atual": 5.91,
-            "acum_ano": -9.79,
-            "acum_12m": -9.79,
-            "acum_24m": 31.76,
-            "acum_36m": 114.82,
+            "variacao_mes_atual": 5.63,
+            "acum_ano": -10.03,
+            "acum_12m": -10.03,
+            "acum_24m": 31.42,
+            "acum_36m": 114.27,
             "base_ano": 767.9678,
             "base_12m": 767.9678,
             "base_24m": 525.7889,
@@ -6766,9 +6766,9 @@
                 {
                     "key": "2026-12",
                     "label": "dez/2026",
-                    "valor": 5.91,
-                    "fechamento": 692.7567,
-                    "cotacao_usd_onca": 3753.4,
+                    "valor": 5.63,
+                    "fechamento": 690.9664,
+                    "cotacao_usd_onca": 3743.7,
                     "ptax_brl_usd": 5.7407,
                     "data_ref_ptax": "2026-12-11"
                 }
@@ -6786,13 +6786,13 @@
             "fechamento_mes_base": 3898.9,
             "data_mes_base": "2026-10-30",
             "variacao_mes_fechado": -5.98,
-            "fechamento_atual": 3753.4,
+            "fechamento_atual": 3743.7,
             "data_atual": "2026-12-11",
-            "variacao_mes_atual": 2.39,
-            "acum_ano": -13.54,
-            "acum_12m": -13.28,
-            "acum_24m": 38.53,
-            "acum_36m": 88.31,
+            "variacao_mes_atual": 2.13,
+            "acum_ano": -13.76,
+            "acum_12m": -13.51,
+            "acum_24m": 38.17,
+            "acum_36m": 87.82,
             "base_ano": 4341.1,
             "base_12m": 4328.3,
             "base_24m": 2709.4,
@@ -7019,8 +7019,8 @@
                 {
                     "key": "2026-12",
                     "label": "dez/2026",
-                    "valor": 2.39,
-                    "fechamento": 3753.4
+                    "valor": 2.13,
+                    "fechamento": 3743.7
                 }
             ],
             "unidade": "USD/onça-troy",
@@ -9162,7 +9162,7 @@
         }
     ],
     "focus": {
-        "data_coleta": "12/12/2026 00:03",
+        "data_coleta": "12/12/2026 03:34",
         "fonte": "odata",
         "IPCA": {
             "2026": {
