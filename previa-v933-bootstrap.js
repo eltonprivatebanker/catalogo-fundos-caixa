@@ -22,7 +22,7 @@ async function load(p){
 }
 async function resolve(){
  let p,err;
- try{const res=await fetcher(new URL("atual.json",root));if(!res.ok)throw Error("Ponteiro indisponível");p=await res.json();const data=await load(p);return {data,p,mode:"atual",error:""};}catch(e){err=e.message;}
+ try{const res=await fetcher(new URL("atual.json",root));if(!res.ok)throw Error("Ponteiro indisponível");p=await res.json();let last=0;try{last=Number(sessionStorage.getItem("v933-last-run")||0)}catch(e){}if(last>p.run_id)throw Error("Ponteiro anterior à última versão exibida");const data=await load(p);return {data,p,mode:"atual",error:""};}catch(e){err=e.message;}
  // Não utilizar uma base mais antiga quando uma referência mais nova já foi observada.
  if(p&&valid(p)&&(p.run_id>known.run_id||p.tentativa>known.tentativa))return {data:null,p:null,mode:"bloqueada",error:err};
  try{
