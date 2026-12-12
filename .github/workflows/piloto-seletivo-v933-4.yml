@@ -1,0 +1,70 @@
+name: V933.4 - Piloto financeiro seletivo
+on:
+  push:
+    branches: ['Testes-da-versão-01']
+    paths:
+      - '.github/workflows/piloto-seletivo-v933-4.yml'
+      - 'laboratorio-integracao/motor-seletivo-v933-4.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: piloto-seletivo-v933-4
+  cancel-in-progress: false
+jobs:
+  piloto:
+    if: github.ref == 'refs/heads/Testes-da-versão-01'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compor base seletiva e testar modelo financeiro
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/piloto
+          python laboratorio-integracao/motor-seletivo-v933-4.py /tmp/piloto
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs';
+          import {validatePreview} from './laboratorio-integracao/carregador-dinamico-v932-9-5.mjs';
+          import {testFinancialView} from './laboratorio-integracao/modelo-interface-financeira-v932-9-5.mjs';
+          const root='/tmp/piloto/laboratorio-integracao/previa-seletiva-v933-4/';
+          const read=p=>JSON.parse(readFileSync(p,'utf8'));
+          const ptr=read(root+'atual.json'),m=read(root+ptr.pasta+'/manifesto-dinamico-v932-9-5.json'),p=read(root+ptr.pasta+'/previa-dinamica-v932-9-5.json');
+          const trust={referenceDate:ptr.referencia_publica,publicHash:ptr.sha256_referencia_publica,assetHash:ptr.sha256_asset,total:210};
+          validatePreview(m,p,trust);testFinancialView(m,p,trust);
+          JS
+      - uses: actions/upload-artifact@v6
+        with:
+          name: piloto-seletivo-v933-4
+          path: /tmp/piloto/
+          if-no-files-found: error
+      - name: Registrar previa isolada com protecao contra concorrencia
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_sha=$(git rev-parse HEAD)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch origin refs/heads/Testes-da-versão-01
+            git reset --hard FETCH_HEAD
+            # Reject if any audited input or interface template changed during build.
+            git diff --quiet "$source_sha" HEAD -- laboratorio-integracao/motor-seletivo-v933-4.py laboratorio-integracao/auditoria-p3-v933-3-4.json laboratorio-integracao/pre-homologacao-v933-3-3.json laboratorio-integracao/snapshots/financeiro-conferencia-20261208.json laboratorio-integracao/previa-dinamica/run-48952947120-1 previa-financeira-v932-9-5.html app-previa-financeira-v932-9-5.js laboratorio-integracao/carregador-dinamico-v932-9-5.mjs laboratorio-integracao/modelo-interface-financeira-v932-9-5.mjs
+            cp -a /tmp/piloto/. .
+            git add -- previa-financeira-v933-4.html laboratorio-integracao/previa-seletiva-v933-4/
+            if git diff --cached --quiet; then exit 0; fi
+            git diff --cached --name-only | while IFS= read -r f; do
+              case "$f" in previa-financeira-v933-4.html|laboratorio-integracao/previa-seletiva-v933-4/*) ;; *) exit 1;; esac
+            done
+            git commit -m 'V933.4: registrar piloto financeiro seletivo isolado'
+            if git push origin HEAD:refs/heads/Testes-da-versão-01; then exit 0; fi
+          done
+          exit 1
