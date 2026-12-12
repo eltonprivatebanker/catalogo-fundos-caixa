@@ -94,6 +94,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta name="x-build" content="V869-OURO-TESTE-GC-F"/>
 <meta name="robots" content="noindex,nofollow"/>
 <meta charset="utf-8"/>
+<meta name="mobile-ui-revision" content="R129-D1"/>
 <script>
 document.documentElement.classList.add(
   'desktop-dolar-month-cards-v656',
@@ -14067,7 +14068,7 @@ html[data-mobile-foundation-v932860][data-pwa124-installed].v875-real[data-v875-
    box.append(btn,help);home.appendChild(box);
   }
   if(source&&!document.getElementById('pwa124Tech')){
-   var tech=document.createElement('details');tech.id='pwa124Tech';var title=document.createElement('summary');title.textContent='Informações técnicas';var p=document.createElement('p');p.textContent='Mobile instalado · V932.8.124. Revisão da interface; não representa a data das cotações. O catálogo consulta as fontes on-line, sem cache offline próprio.';tech.append(title,p);source.appendChild(tech);
+   var tech=document.createElement('details');tech.id='pwa124Tech';var title=document.createElement('summary');title.textContent='Informações técnicas';var p=document.createElement('p');var revision=document.querySelector('meta[name="mobile-ui-revision"]')?.content||'não identificada';p.textContent='Revisão mobile carregada: '+revision+'. Não representa a data das cotações.';var result=document.createElement('p');result.setAttribute('role','status');var check=document.createElement('button');check.type='button';check.textContent='Verificar atualização';var reload=document.createElement('button');reload.type='button';reload.textContent='Recarregar aplicativo';check.addEventListener('click',async function(){check.disabled=true;result.textContent='Consultando publicação…';try{var url=new URL('./index.html',location.href);url.searchParams.set('verificar',String(Date.now()));var response=await fetch(url,{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);var doc=new DOMParser().parseFromString(await response.text(),'text/html');var latest=doc.querySelector('meta[name="mobile-ui-revision"]')?.content;result.textContent=!latest?'Publicação sem identificador de revisão.':latest===revision?'A revisão carregada coincide com a publicação: '+latest+'.':'Revisão publicada: '+latest+'. Revisão carregada: '+revision+'.';}catch(_){result.textContent='Não foi possível consultar a publicação. Tente novamente.';}finally{check.disabled=false;}});reload.addEventListener('click',function(){var url=new URL(location.href);url.searchParams.set('atualizar',String(Date.now()));location.replace(url.href);});tech.append(title,p,check,reload,result);source.appendChild(tech);
   }
   sync();return !!(home&&source);
  }
@@ -15228,6 +15229,15 @@ html.v875-real[data-v875-view="rankings"][data-mobile-foundation-v932860] body #
 html.v875-real[data-v875-view="rankings"][data-mobile-foundation-v932860] body #rankingsSection[data-mr887] #mr887#mr887#mr887#mr887#mr887#mr887#mr887#mr887#mr887#mr887#mr887#mr887#mr887#mr887#mr887#mr887#mr887#mr887#mr887#mr887#mr887#mr887#mr887#mr887 .mr893-filters>#v934Notice[data-mn142-placed]>label>select:disabled,
 html.v875-real[data-v875-view="rankings"][data-mobile-foundation-v932860] body #rankingsSection[data-mr887] #mr887#mr887#mr887#mr887#mr887#mr887#mr887#mr887#mr887#mr887#mr887#mr887#mr887#mr887#mr887#mr887#mr887#mr887#mr887#mr887#mr887#mr887#mr887#mr887 .mr893-filters>#mr141RankRef>select:disabled{opacity:.6!important;cursor:default!important}
 @media(max-width:340px){html.v875-real[data-v875-view="rankings"][data-mobile-foundation-v932860] body #mf860Header#mf860Header#mf860Header .mf860-state,html.v875-real[data-v875-view="rankings"][data-mobile-foundation-v932860] body #mf860Header#mf860Header#mf860Header .mf860-ref{font-size:10px!important}}
+}
+</style>
+
+<style id="mobile-revision-diagnostic-r129d1">
+@media(max-width:820px){
+html[data-mobile-foundation-v932860].v875-real[data-v875-view="rankings"] body #mf860Header#mf860Header#mf860Header::after{content:"Interface R129-D1";display:block!important;align-self:flex-end!important;color:#8795a8!important;font:500 10px/1.2 Inter,system-ui,sans-serif!important;margin:0 0 2px!important}
+html[data-mobile-foundation-v932860] #pwa124Tech{display:block!important;color:#c1cbda;font:400 12px/1.5 Inter,system-ui,sans-serif;margin:0;padding:10px;border:1px solid #273447;border-radius:9px}
+html[data-mobile-foundation-v932860] #pwa124Tech summary{min-height:44px;align-content:center;cursor:pointer}
+html[data-mobile-foundation-v932860] #pwa124Tech button{display:block;width:100%;min-height:44px;margin:5px 0;padding:6px 8px;background:#151e2e;color:#dce5f5;border:1px solid #344155;border-radius:7px}
 }
 </style>
 </body>
