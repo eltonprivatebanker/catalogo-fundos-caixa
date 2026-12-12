@@ -615,7 +615,7 @@ function mc120Mount(){
   b.addEventListener('click',()=>{if(!active()||mc120Mode===key)return;mc120Mode=key;mc120Expanded=null;try{localStorage.setItem(mc120Storage,key);}catch(e){}sync();});
   mc120Control.append(b);
  }
- status.after(mc120Control);
+ status.append(mc120Control);
 }
 function mc120Metrics(card){
  const read=(label,selector)=>{const el=card.querySelector(selector);return {label,value:el?.textContent.trim()||'—',sign:el?.dataset.mc862Sign||'neutral'};};
@@ -662,7 +662,7 @@ function mc120Sync(){
  if(!mc120Control||!cards)return;
  for(const b of mc120Control.querySelectorAll('button'))mc120SetAttr(b,'aria-pressed',String(b.dataset.mode===mc120Mode));
  cards.toggleAttribute('data-mc120-list',mc120Mode==='lista');
- if(mc120Mode==='lista'){for(const card of cards.querySelectorAll('.fund-card-mobile-v26'))mc120Row(card);}
+ if(mc120Mode==='lista'){for(const card of cards.querySelectorAll('.fund-card-mobile-v26'))mc120Row(card);}else{cards.querySelectorAll('.mc120Row').forEach(n=>n.remove());cards.querySelectorAll('[data-mc120-expanded]').forEach(n=>n.removeAttribute('data-mc120-expanded'));}
 }
 function mc120Disable(){
  mc120Control?.remove();mc120Control=null;mc120Expanded=null;cards?.removeAttribute('data-mc120-list');
@@ -751,8 +751,8 @@ function sync(){
  const search=$('searchInput'),searchClear=$('catalogSearchClearV761');
  if(search&&searchClear){const empty=!search.value.trim();if(searchClear.hidden!==empty)searchClear.hidden=empty;}
  const total=typeof filtered!=='undefined'&&Array.isArray(filtered)?filtered.length:null;
- const count=total===null?'Carregando fundos…':total.toLocaleString('pt-BR')+(total===1?' fundo encontrado':' fundos encontrados');
- const out=status.querySelector('span');if(out.textContent!==count)out.textContent=count;
+ const count=total===null?'Carregando…':total.toLocaleString('pt-BR')+(total===1?' fundo':' fundos');
+ const out=status.querySelector('span');if(out.textContent!==count)out.textContent=count;mc120SetAttr(out,'aria-label',total===null?'Carregando fundos':count+' encontrados');
  if(filterApply){
   const label=total===null?'Exibir fundos':'Exibir '+total.toLocaleString('pt-BR')+(total===1?' fundo':' fundos');
   if(filterApply.textContent!==label)filterApply.textContent=label;
