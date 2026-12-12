@@ -1,0 +1,50 @@
+name: V933.1.2 - Conferencia oficial CVM
+on:
+  push:
+    branches: ['Testes-da-versão-01']
+    paths:
+      - '.github/workflows/conferencia-cvm-v933-1-2.yml'
+      - 'laboratorio-integracao/conferir-cvm-v933-1-2.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  conferencia:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validar auditorias anteriores
+        run: |
+          set -euo pipefail
+          node laboratorio-integracao/teste-saneamento-v933-1.mjs
+          node laboratorio-integracao/teste-reconciliacao-v933-1-1.mjs
+          node laboratorio-integracao/reconciliar-v933-1-1.mjs > /tmp/reconciliacao.json
+      - name: Testar comparador e consultar arquivos oficiais
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import runpy
+          from decimal import Decimal
+          c=runpy.run_path('laboratorio-integracao/conferir-cvm-v933-1-2.py')['compare']
+          assert c('1','2',{Decimal('1')})=='cvm_atual_coincide_asset'
+          assert c('1','2',{Decimal('2')})=='divergencia_reproduzida'
+          assert c('1','2',{Decimal('3')})=='cvm_atual_diferente_de_ambas'
+          assert c('1','2',set())=='ausente'
+          assert c('1','2',{Decimal('1'),Decimal('2')})=='ambiguo'
+          PY
+          python laboratorio-integracao/conferir-cvm-v933-1-2.py /tmp/reconciliacao.json > /tmp/conferencia-cvm.json
+          python - <<'PY'
+          import json
+          r=json.load(open('/tmp/conferencia-cvm.json'))
+          assert r['resumo']['total']==210
+          assert all(r[k] is False for k in ('homologado','publicar','aplicar'))
+          print(json.dumps(r['resumo'],ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: conferencia-cvm-v933-1-2
+          path: /tmp/conferencia-cvm.json
