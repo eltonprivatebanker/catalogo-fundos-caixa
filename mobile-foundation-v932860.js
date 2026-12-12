@@ -69,7 +69,7 @@ function enable(){
  nav=document.createElement('nav');nav.id='mf860Nav';nav.setAttribute('aria-label','Navegação principal no celular');
  nav.innerHTML=items.map(([page,hash,label,paths])=>'<a href="#'+hash+'" data-v875-go="'+page+'">'+icon(paths)+'<span>'+label+'</span></a>').join('');
  header=document.createElement('div');header.id='mf860Header';
- header.innerHTML='<div class="mf860-brand"><span class="mf860-logo" aria-hidden="true">E</span><span class="mf860-title">Catálogo de Fundos CAIXA</span></div><div class="mf860-status"><span class="mf860-state"><i class="mf860-dot" aria-hidden="true"></i>Cotas em conferência</span><span class="mf860-ref">CVM · <strong data-mf860-date>—</strong></span><a href="#fontes" aria-label="Fontes e metodologia" title="Fontes e metodologia">'+icon('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>')+'</a></div>';
+ header.innerHTML='<div class="mf860-brand"><span class="mf860-logo" aria-hidden="true"><img src="./pwa/fundos-v129.svg" width="32" height="32" alt=""></span><span class="mf860-title">Catálogo de Fundos CAIXA</span></div><div class="mf860-status"><span class="mf134-copy"><span class="mf134-independent">Ferramenta independente</span><span class="mf860-state"><i class="mf860-dot" aria-hidden="true"></i>Cotas em conferência</span></span><span class="mf860-ref">CVM · <strong data-mf860-date>—</strong></span><a href="#fontes" aria-label="Fontes e metodologia" title="Fontes e metodologia">'+icon('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>')+'</a></div>';
  stage.prepend(header);document.body.appendChild(nav);
  root.setAttribute('data-mobile-foundation-v932860','');
  observer=new MutationObserver(schedule);
