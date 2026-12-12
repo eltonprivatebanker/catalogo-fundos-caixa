@@ -1,0 +1,39 @@
+{
+  "versao": "933.4",
+  "modo": "piloto_financeiro_seletivo",
+  "referencia": "2026-12-10",
+  "resumo": {
+    "total": 210,
+    "estados": {
+      "referencia_publica_preservada": 74,
+      "avanco_simulado": 136
+    },
+    "motivos": {
+      "fora_do_lote_financeiro_p3": 74
+    },
+    "datas_financeiras": {
+      "2026-12-08": 68,
+      "2026-12-10": 136,
+      "sem_cota": 6
+    },
+    "cotas_publicas_reproduzidas": 136,
+    "grupos_comparaveis": 8
+  },
+  "auditoria_financeira": 48985455284,
+  "sha256_auditoria": "922e4c98f46563ed632c933f926304fc27f334396bf7338606152b9aae64619d",
+  "politica": {
+    "ausencias_aceitas": "manter nulo se historico insuficiente; sem cotas artificiais",
+    "documentos": "fora da rotina diaria; revisar eventos e identidade quando necessario",
+    "ranking": "somente intervalos comparaveis",
+    "publicacao_oficial": false
+  },
+  "gate": {
+    "liberar": false,
+    "motivos": [
+      "Piloto de consulta; falta validar ciclo recorrente, rollback e aprovar publicacao oficial"
+    ]
+  },
+  "homologado": false,
+  "publicar": false,
+  "aplicar": false
+}
