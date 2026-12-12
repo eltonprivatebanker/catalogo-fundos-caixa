@@ -557,4 +557,6 @@ def main():
     test_reconciliation_v932_9_2()
     run_reconciliation_v932_9_2(root, prior, audit, changes, candidate, result, review)
     validate_financial_v932_9_3(root)
+    from simulacao_seletiva_v932_9_4 import run as simulate_selective
+    simulate_selective(root)
 if __name__=="__main__": main()
