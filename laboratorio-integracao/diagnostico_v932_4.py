@@ -559,4 +559,8 @@ def main():
     validate_financial_v932_9_3(root)
     from simulacao_seletiva_v932_9_4 import run as simulate_selective
     simulate_selective(root)
+    from integracao_dinamica_v932_9_5 import run as prepare_dynamic_preview
+    prepare_dynamic_preview(root)
+    import subprocess
+    subprocess.run(['node', str(Path(__file__).resolve().parent / 'teste-carregador-dinamico-v932-9-5.mjs'), str(root)], check=True)
 if __name__=="__main__": main()
