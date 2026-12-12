@@ -46,6 +46,21 @@ function open(value){shell?.toggleAttribute('data-mc862-open',value);toggle?.set
 let exclusionBox=null,quickExclusion=null;
 const exclusionState=window.__mobileExclusionsV9328117.catalog; // V932.8.117.1: limpar categoria isoladamente preserva exclusões.
 function publishExclusions(){window.dispatchEvent(new Event('mobile-exclusions-v9328119'));}
+function syncComparatorExclusions(){
+ if(!mq.matches)return;
+ for(const [id,key] of [['comparWorkspaceSearchV723','workspace'],['comparPickerSearch','picker'],['comparQuickAddSearchV724','quick']]){
+  const input=$(id),parent=input?.closest('label')||input?.parentElement;if(!parent||!parent.parentElement)continue;
+  let button=$('mc119-comparator-'+key);
+  if(!button){button=document.createElement('button');button.type='button';button.id='mc119-comparator-'+key;button.className='mobile119-exclude mc119-comparator';button.textContent='Excluir monoação e FMP';button.addEventListener('click',()=>{if(!mq.matches)return;const next=!(exclusionState.mono&&exclusionState.fmp);exclusionState.mono=exclusionState.fmp=next;publishExclusions();});parent.after(button);}
+  const both=exclusionState.mono&&exclusionState.fmp;button.setAttribute('aria-pressed',String(both));button.dataset.partial=String(!both&&(exclusionState.mono||exclusionState.fmp));
+ }
+}
+function refreshComparatorExclusions(){
+ syncComparatorExclusions();
+ if(typeof comparWorkspaceRenderV723==='function'&&root.dataset.v875View==='comparador')comparWorkspaceRenderV723({preserveScroll:true});
+ if(typeof comparPickerRenderV721==='function'&&$('comparPickerOverlay')?.classList.contains('open'))comparPickerRenderV721();
+ if(typeof comparQuickAddRenderV724==='function'&&$('comparQuickAddV724')&&!$('comparQuickAddV724').hidden)comparQuickAddRenderV724();
+}
 function syncExclusions(){
  if(quickExclusion){const both=exclusionState.mono&&exclusionState.fmp;quickExclusion.setAttribute('aria-pressed',String(both));quickExclusion.dataset.partial=String(!both&&(exclusionState.mono||exclusionState.fmp));}
  const rules=window.__mobileExclusionsV9328117;
@@ -725,11 +740,12 @@ function enable(){
  sync();
 }
 function init(){
- window.addEventListener('mobile-exclusions-v9328119',()=>{if(mq.matches){window.applyFilter?.();schedule();}});
- routeObserver=new MutationObserver(()=>{enable();syncCompareCount();syncSearchJump();});routeObserver.observe(root,{attributes:true,attributeFilter:['data-v875-view','data-mobile-foundation-v932860','data-mf860-keyboard']});
+ window.addEventListener('mobile-exclusions-v9328119',()=>{if(mq.matches){window.applyFilter?.();refreshComparatorExclusions();schedule();}});
+ syncComparatorExclusions();
+ routeObserver=new MutationObserver(()=>{enable();syncCompareCount();syncSearchJump();syncComparatorExclusions();});routeObserver.observe(root,{attributes:true,attributeFilter:['data-v875-view','data-mobile-foundation-v932860','data-mf860-keyboard']});
  const count=$('comparNavCountV723');if(count){countObserver=new MutationObserver(syncCompareCount);countObserver.observe(count,{subtree:true,childList:true,characterData:true});}
  window.addEventListener('scroll',syncSearchJump,{passive:true,capture:true});
- mq.addEventListener('change',()=>{enable();if(exclusionState.mono||exclusionState.fmp)window.applyFilter?.();});
+ mq.addEventListener('change',()=>{enable();syncComparatorExclusions();if(exclusionState.mono||exclusionState.fmp){window.applyFilter?.();if(root.dataset.v875View==='comparador'&&typeof comparWorkspaceRenderV723==='function')comparWorkspaceRenderV723({preserveScroll:true});}});
  document.addEventListener('click',e=>{if(e.target.closest?.('#clearFiltersTop,#clearAllV903')){const had=exclusionState.mono||exclusionState.fmp;resetExclusions();if(had&&mq.matches)setTimeout(()=>{window.applyFilter?.();schedule();},0);}},true);
  document.addEventListener('click',captureDetailIntent,true);
  document.addEventListener('input',schedule);document.addEventListener('change',schedule);document.addEventListener('click',schedule);
