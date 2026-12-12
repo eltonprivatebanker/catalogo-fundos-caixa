@@ -27,6 +27,17 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
    const expectedAuto=official.map(r=>String(r.co_siico)+"|"+r.nu_cnpj).sort();
    const auto=p.locator("#desktopAutoFilterV9343");
    await auto.waitFor({state:"visible"});
+   await p.waitForFunction(()=>document.querySelector('#tableBody tr[data-idx] td.col-fundo')&&getComputedStyle(document.querySelector('#tableBody tr[data-idx] td.col-fundo')).paddingTop==="5px");
+   const firstRow=p.locator('#tableBody tr[data-idx]').first();
+   assert.ok(await firstRow.locator('.fundo-cell-name').isVisible());
+   assert.ok(await firstRow.locator('.v923-fund-source').isVisible());
+   const advanced=p.locator('#filtersAdvancedV9278');
+   await advanced.click();
+   const geometry=await p.evaluate(()=>['.catalog-risk-trigger-v813','#strategyToggleV901','.application-input-v902'].map(s=>{const e=document.querySelector('#fundFilterShell '+s),r=e.getBoundingClientRect();return {top:r.top,height:r.height};}));
+   assert.ok(geometry.every(g=>Math.abs(g.height-34)<1));
+   assert.ok(Math.max(...geometry.map(g=>g.top))-Math.min(...geometry.map(g=>g.top))<=4);
+   await advanced.click();
+
    await p.waitForFunction(()=>document.getElementById("desktopAutoCountV93431")?.textContent==="13");
    assert.equal(await p.locator("#filtersAdvancedV9278").getAttribute("aria-expanded"),"false");
    await auto.click();
@@ -44,6 +55,8 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
    assert.equal(await auto.getAttribute("aria-pressed"),"false");
   }else{
    assert.equal(await p.locator("#desktopAutoFilterV9343").count(),0);
+   assert.equal(await p.evaluate(()=>matchMedia('(min-width:821px)').matches),false);
+
    assert.equal(await p.locator(".desktop-auto-mark-v9343").count(),0);
   }
   await p.evaluate(()=>location.hash="#rankings");
