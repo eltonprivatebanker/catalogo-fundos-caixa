@@ -86,6 +86,20 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
    comparSet.clear();comparToggle(a,allRows[a]);comparToggle(b,allRows[b]);const valid=comparSet.size;if(c>=0)comparToggle(c,allRows[c]);const blocked=comparSet.size;comparSet.clear();comparUpdateBar();return {valid,blocked};
   });assert.equal(compare.valid,2);assert.equal(compare.blocked,2);
   await p.evaluate(()=>location.hash="#indicadores");await p.locator("#v934Notice").waitFor({state:"hidden",timeout:30000});
+  const marketBar=p.locator("#v875-market-menu .v875-market-bar");
+  await marketBar.waitFor({state:"visible"});
+  const expectedMarket=width===1440?["indicadores","comparar","selic","juros","dolar","focus"]:["indicadores","comparar","selic","dolar","juros","focus"];
+  assert.deepEqual(await marketBar.locator(":scope > button[data-v875-market]").evaluateAll(bs=>bs.map(b=>b.dataset.v875Market)),expectedMarket);
+  assert.equal(await marketBar.locator(":scope > :last-child").getAttribute("id"),"v932836DataNote");
+  if(width===1440){
+   await marketBar.locator('button[data-v875-market="juros"]').click();
+   await p.waitForFunction(()=>document.documentElement.dataset.v875Market==="juros");
+   await marketBar.locator('button[data-v875-market="dolar"]').click();
+   await p.waitForFunction(()=>document.documentElement.dataset.v875Market==="dolar");
+   await marketBar.locator('button[data-v875-market="indicadores"]').click();
+   await p.waitForFunction(()=>document.documentElement.dataset.v875Market==="indicadores");
+  }
+
   await p.route("**/publicacao-v934/atual.json",r=>r.fulfill({status:503,body:"teste"}));
   await p.goto(root+"?teste=reserva#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
   assert.equal(await p.evaluate(()=>window.__v934Reserva),true);assert.equal(await p.evaluate(()=>window.__V932_AUDIT__.snapshotHash),reserve.sha256_payload);

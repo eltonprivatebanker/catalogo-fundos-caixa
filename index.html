@@ -7864,6 +7864,20 @@ html body #sec-fundos #mainTable#mainTable td.col-fundo a.fundo-cell-name .deskt
     '<button type="button" data-v875-market="juros">Inflação</button>'+
     '<button type="button" data-v875-market="focus">Boletim Focus</button>'+
     '<details id="v932836DataNote"><summary>ⓘ Datas dos dados</summary><p class="v875-market-caption">Dados de mercado com datas de referência próprias. A sincronização do painel não significa que todas as fontes foram divulgadas hoje.</p></details></div>';
+   // V934.4: ordem macroeconômica no desktop; manter a ordem mobile original.
+   var desktopMarketOrderV9344=window.matchMedia('(min-width:821px)');
+   var marketBarV9344=menu.querySelector('.v875-market-bar');
+   var inflationV9344=marketBarV9344.querySelector('button[data-v875-market="juros"]');
+   var exchangeV9344=marketBarV9344.querySelector('button[data-v875-market="dolar"]');
+   function syncMarketOrderV9344(){
+    if(desktopMarketOrderV9344.matches){
+     if(inflationV9344.nextElementSibling!==exchangeV9344)marketBarV9344.insertBefore(inflationV9344,exchangeV9344);
+    }else if(exchangeV9344.nextElementSibling!==inflationV9344){
+     marketBarV9344.insertBefore(exchangeV9344,inflationV9344);
+    }
+   }
+   syncMarketOrderV9344();
+   desktopMarketOrderV9344.addEventListener('change',syncMarketOrderV9344);
    menu.insertAdjacentHTML('beforeend','<div id="v932812RateNav" role="group" aria-label="Visões de juros e poupança"><div><strong>Juros e Poupança</strong><small>Taxas, remuneração e curva de mercado.</small></div><div class="v932812-subtabs"><button type="button" data-v875-market="selic">Selic e CDI</button><button type="button" data-v875-market="poupanca">Poupança</button><button type="button" data-v875-market="curva">Curva de juros</button></div><a class="v932836-curve-link" href="https://eltonprivatebanker.github.io/curva-juros-brasil/v3" target="_blank" rel="noopener noreferrer">Juros Brasil ↗</a></div>');
    var moduleHeading=document.createElement('div');moduleHeading.id='v932848MarketHeading';
    moduleHeading.innerHTML='<h2><span class="shell-icon-v932848"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M6 15l5-5 4 3 6-7"/></svg></span>Indicadores de mercado</h2>';
