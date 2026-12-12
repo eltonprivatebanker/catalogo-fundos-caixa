@@ -4,6 +4,23 @@
   "execucoes": [
     {
       "versao": "932.5",
+      "run_id": 48990520056,
+      "numero": 21,
+      "tentativa": 1,
+      "origem": "schedule",
+      "rotina": "cvm",
+      "registrado_em": "2026-12-12T15:18:13.066629+00:00",
+      "workflow_sha": "bd92565d490a4819c646c1276a1bf0fa525530fc",
+      "resultado_tecnico": "skipped",
+      "publicou": false,
+      "decisao": "falha_coleta_ou_validacao",
+      "motivos": [
+        "Coleta, auditoria ou validação não concluída; base anterior preservada. Consulte os logs."
+      ],
+      "data_base_publicada": "2026-12-07"
+    },
+    {
+      "versao": "932.5",
       "run_id": 48952947120,
       "numero": 20,
       "tentativa": 1,
