@@ -43,8 +43,12 @@ async function main(){
  const manifest=await checked(dir+"manifesto-dinamico-v932-9-5.json",pointer.sha256_manifesto);
  if(manifest.sha256!==pointer.sha256_payload)throw Error("Payload divergente do ponteiro");
  const payload=await checked(dir+"previa-dinamica-v932-9-5.json",pointer.sha256_payload);
- validatePreview(manifest,payload,{referenceDate:pointer.referencia_publica,publicHash:pointer.sha256_referencia_publica,assetHash:pointer.sha256_asset,total:210});
+ // Mesma âncora independente do bootstrap V933; o ponteiro não define sua própria base de confiança.
+ const trust={referenceDate:"2026-12-08",publicHash:"e53bd45e643ccc934b3393753a67f4fe78ff9739e6612fa0640a26ececb99267",assetHash:"62b374977d3899ef64726eaefebb28cded24d244631ab880b623cfc9ad871bd9",total:210};
+ if(pointer.referencia_publica!==trust.referenceDate||pointer.sha256_referencia_publica!==trust.publicHash||pointer.sha256_asset!==trust.assetHash)throw Error("Base de confiança divergente");
+ validatePreview(manifest,payload,trust);
+ if(pointer.resumo&&JSON.stringify(pointer.resumo)!==JSON.stringify(payload.resumo))throw Error("Resumo do ponteiro divergente");
  const report=sanear(payload,pointer,policy);
- const out=process.argv[2];if(out)await writeFile(resolve(out),JSON.stringify(report,null,2)+"\\n".replace("\\n","\n"),{flag:"wx"});else console.log(JSON.stringify(report,null,2));
+ const out=process.argv[2];if(out)await writeFile(resolve(out),JSON.stringify(report,null,2)+"\n",{flag:"wx"});else console.log(JSON.stringify(report,null,2));
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))main().catch(e=>{console.error(e);process.exitCode=1});
