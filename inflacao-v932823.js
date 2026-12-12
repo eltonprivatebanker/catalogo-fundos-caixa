@@ -28,7 +28,7 @@ function chartWidth(el){
 function chartGeometry(el,id,rows,range,render){
   W=chartWidth(el);L=mobileInflationV9328136()?76:50;PW=W-L-R;
   chartInputs.set(id,{rows,range,render});
-  chartWidths.set(id,W);
+  chartWidths.set(id,W+'|'+L);
 }
 function niceStep(span){let raw=span/5,mag=Math.pow(10,Math.floor(Math.log10(raw||1)));return [1,2,2.5,5,10].map(x=>x*mag).find(x=>x>=raw)||10*mag;}
 function chartBounds(values,meta){let lo=Math.min(...values,meta?1.5:0),hi=Math.max(...values,meta?4.5:0);if(lo===hi){lo-=.2;hi+=.2;}const step=niceStep(hi-lo);lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;if(meta){lo=Math.min(lo,1.5);hi=Math.max(hi,4.5);if(hi===4.5)hi+=step;}return {lo,hi,step};}
@@ -84,7 +84,7 @@ function refreshGeometry(){
   if(!document.documentElement.matches('[data-v875-view="mercado"][data-v875-market="juros"]'))return;
   for(const [id,input] of chartInputs){
     const el=by(id);if(!el||!el.clientWidth||!el.querySelector('.iv-chart'))continue;
-    if(chartWidth(el)!==chartWidths.get(id))input.render(id,input.rows,input.range);
+    if((chartWidth(el)+'|'+(mobileInflationV9328136()?76:50))!==chartWidths.get(id))input.render(id,input.rows,input.range);
   }
 }
 function scheduleGeometry(){if(!resizeQueued){resizeQueued=true;requestAnimationFrame(refreshGeometry);}}
@@ -93,4 +93,5 @@ if(typeof ResizeObserver==='function'){
   ['econSparkIpcaV367','econSparkMetaV367'].forEach(id=>{const el=by(id);if(el)observer.observe(el);});
 }
 window.addEventListener('resize',scheduleGeometry,{passive:true});
+if(typeof MutationObserver==='function')new MutationObserver(scheduleGeometry).observe(document.documentElement,{attributes:true,attributeFilter:['data-v875-view','data-v875-market']});
 })();
