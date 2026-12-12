@@ -12214,6 +12214,7 @@ function comparQuickAddRenderV724(){
   const rows = Array.isArray(allRows) ? allRows : [];
   const matches = rows.map((row,idx)=>({row,idx})).filter(({row,idx})=>{
     if(comparSet.has(idx)) return false;
+    if(!(window.__mobileExclusionsV9328117?.catalogAllows(row)??true)&&!comparSet.has(idx))return false;
     return comparSearchMatchV725(row,q);
   }).slice(0,8);
   if(!matches.length){
@@ -12658,7 +12659,8 @@ function comparPickerRenderV721(){
   const search = comparNormV721(document.getElementById('comparPickerSearch')?.value);
   const category = String(document.getElementById('comparPickerCategory')?.value||'');
 
-  let matches = rows.map((row,idx)=>({row,idx})).filter(({row})=>{
+  let matches = rows.map((row,idx)=>({row,idx})).filter(({row,idx})=>{
+    if(!(window.__mobileExclusionsV9328117?.catalogAllows(row)??true)&&!comparSet.has(idx))return false;
     if(category && String(row['Categoria']||'')!==category) return false;
     if(!search) return true;
     const hay = comparNormV721([
@@ -12825,7 +12827,8 @@ function comparWorkspaceRenderV723(options={}){
   const waitingForSecondChar=rawSearch.length===1 && !hasFilters;
 
   let matches=discoveryActive
-    ? rows.map((row,idx)=>({row,idx})).filter(({row})=>{
+    ? rows.map((row,idx)=>({row,idx})).filter(({row,idx})=>{
+        if(!(window.__mobileExclusionsV9328117?.catalogAllows(row)??true)&&!comparSet.has(idx))return false;
         if(category && String(row['Categoria']||'')!==category) return false;
         const rowRisk=String(row['Perfil de Risco']||row['Perfil']||'Sem classificação');
         if(risk && rowRisk!==risk) return false;
