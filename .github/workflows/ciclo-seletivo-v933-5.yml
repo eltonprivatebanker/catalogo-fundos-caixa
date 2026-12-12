@@ -1,0 +1,152 @@
+name: V933.5 - Ciclo financeiro seletivo
+on:
+  push:
+    branches: ['Testes-da-versão-01']
+    paths:
+      - '.github/workflows/ciclo-seletivo-v933-5.yml'
+      - 'laboratorio-integracao/ciclo-seletivo-v933-5.py'
+      - 'laboratorio-integracao/montar-previa-v933-5.py'
+      - 'laboratorio-integracao/teste-navegador-v933-5.cjs'
+  workflow_run:
+    workflows: ['V932.5 - Atualizacao automatica CVM e indicadores']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Execucao CVM de origem
+        default: '48952947120'
+        required: true
+permissions:
+  contents: write
+  actions: read
+  pages: write
+concurrency:
+  group: ciclo-seletivo-v933-5
+  cancel-in-progress: false
+jobs:
+  ciclo:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: Testes-da-versão-01
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verificar origem e recuperar artefato financeiro
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_RUN: ${{ github.event.workflow_run.id }}
+          MANUAL_RUN: ${{ inputs.run_id }}
+        run: |
+          set -euo pipefail
+          run="${EVENT_RUN:-${MANUAL_RUN:-48952947120}}"
+          [[ "$run" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > /tmp/run.json
+          jq -e --arg repo "$GITHUB_REPOSITORY" '.conclusion=="success" and .head_branch=="main" and .head_repository.full_name==$repo and .path==".github/workflows/atualizacao-v932-2.yml"' /tmp/run.json >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" > /tmp/artifacts.json
+          n=$(jq '[.artifacts[]|select(.name=="auditoria-financeira-v932-5" and .expired==false)]|length' /tmp/artifacts.json)
+          if [ "$n" = 0 ]; then echo "ready=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          test "$n" = 1
+          id=$(jq -r '.artifacts[]|select(.name=="auditoria-financeira-v932-5" and .expired==false)|.id' /tmp/artifacts.json)
+          digest=$(jq -r '.artifacts[]|select(.name=="auditoria-financeira-v932-5" and .expired==false)|.digest' /tmp/artifacts.json)
+          [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > /tmp/source.zip
+          echo "${digest#sha256:}  /tmp/source.zip" | sha256sum -c -
+          mkdir -p /tmp/source /tmp/piloto
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          with ZipFile('/tmp/source.zip') as z:
+              for n in ('manifesto-dinamico-v932-9-5.json','previa-dinamica-v932-9-5.json','registro-v932-5.json'):
+                  assert z.namelist().count(n)==1 and z.getinfo(n).file_size<=20*1024*1024
+                  (Path('/tmp/source')/n).write_bytes(z.read(n))
+          PY
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "attempt=$(jq -r .run_attempt /tmp/run.json)" >> "$GITHUB_OUTPUT"
+      - name: Compor ciclo seletivo e validar modelos
+        if: steps.source.outputs.ready == 'true'
+        env:
+          RUN_ID: ${{ steps.source.outputs.run }}
+          ATTEMPT: ${{ steps.source.outputs.attempt }}
+        run: |
+          set -euo pipefail
+          python -m py_compile laboratorio-integracao/ciclo-seletivo-v933-5.py laboratorio-integracao/montar-previa-v933-5.py
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs';
+          import {validatePreview} from './laboratorio-integracao/carregador-dinamico-v932-9-5.mjs';
+          const r=p=>JSON.parse(readFileSync(p,'utf8'));
+          const m=r('/tmp/source/manifesto-dinamico-v932-9-5.json'),p=r('/tmp/source/previa-dinamica-v932-9-5.json');
+          validatePreview(m,p,{referenceDate:'2026-12-08',publicHash:'e53bd45e643ccc934b3393753a67f4fe78ff9739e6612fa0640a26ececb99267',assetHash:'62b374977d3899ef64726eaefebb28cded24d244631ab880b623cfc9ad871bd9',total:210});
+          JS
+          python laboratorio-integracao/ciclo-seletivo-v933-5.py /tmp/source /tmp/piloto "$RUN_ID" "$ATTEMPT"
+          python laboratorio-integracao/montar-previa-v933-5.py /tmp/piloto
+          cp -a /tmp/piloto/. .
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          import {validatePreview} from './laboratorio-integracao/carregador-dinamico-v932-9-5.mjs';
+          import {testFinancialView} from './laboratorio-integracao/modelo-interface-financeira-v932-9-5.mjs';
+          const base='laboratorio-integracao/previa-seletiva-v933-4/';
+          for(const name of ['atual.json','reserva.json']){
+           const t=JSON.parse(readFileSync(base+name)),mb=readFileSync(base+t.pasta+'/manifesto-dinamico-v932-9-5.json'),pb=readFileSync(base+t.pasta+'/previa-dinamica-v932-9-5.json');
+           const hash=b=>createHash('sha256').update(b).digest('hex');
+           if(hash(mb)!==t.sha256_manifesto||hash(pb)!==t.sha256_payload)throw Error('Hash divergente');
+           const m=JSON.parse(mb),p=JSON.parse(pb),trust={referenceDate:t.referencia_publica,publicHash:t.sha256_referencia_publica,assetHash:t.sha256_asset,total:210};
+           validatePreview(m,p,trust);testFinancialView(m,p,trust);
+          }
+          JS
+      - name: Testar navegador desktop, comparacao, rankings e reserva
+        if: steps.source.outputs.ready == 'true'
+        env:
+          NODE_PATH: /tmp/v9335-browser/node_modules
+        run: |
+          set -euo pipefail
+          npm install --prefix /tmp/v9335-browser playwright@1.58.2
+          /tmp/v9335-browser/node_modules/.bin/playwright install --with-deps chromium
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/v9335-http.log 2>&1 &
+          trap 'kill $! || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/previa-financeira-v933-5.html -o /dev/null && break; sleep 1; done
+          node laboratorio-integracao/teste-navegador-v933-5.cjs
+      - uses: actions/upload-artifact@v6
+        if: steps.source.outputs.ready == 'true'
+        with:
+          name: ciclo-seletivo-v933-5
+          path: /tmp/piloto/
+          if-no-files-found: error
+      - name: Registrar somente previa apos testes, sem sobrescrever alteracoes paralelas
+        if: steps.source.outputs.ready == 'true'
+        id: stage
+        run: |
+          set -euo pipefail
+          source_sha=$(git rev-parse HEAD)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch origin refs/heads/Testes-da-versão-01
+            git reset --hard FETCH_HEAD
+            git diff --quiet "$source_sha" HEAD -- laboratorio-integracao/previa-seletiva-v933-4/ laboratorio-integracao/ciclo-seletivo-v933-5.py laboratorio-integracao/montar-previa-v933-5.py laboratorio-integracao/teste-navegador-v933-5.cjs laboratorio-integracao/motor-seletivo-v933-4.py laboratorio-integracao/auditoria-p3-v933-3-4.json previa-financeira-v933-4.html previa-financeira-v933-5.html app-previa-financeira-v932-9-5.js laboratorio-integracao/carregador-dinamico-v932-9-5.mjs laboratorio-integracao/modelo-interface-financeira-v932-9-5.mjs
+            cp -a /tmp/piloto/. .
+            git add -- previa-financeira-v933-5.html laboratorio-integracao/previa-seletiva-v933-4/
+            if git diff --cached --quiet; then exit 0; fi
+            git diff --cached --name-only | while IFS= read -r f; do
+              case "$f" in previa-financeira-v933-5.html|laboratorio-integracao/previa-seletiva-v933-4/*) ;; *) exit 1;; esac
+            done
+            git commit -m 'V933.5: registrar ciclo seletivo experimental validado'
+            if git push origin HEAD:refs/heads/Testes-da-versão-01; then echo "changed=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          done
+          exit 1
+      - name: Solicitar atualizacao da previa no Pages
+        if: steps.stage.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "::warning::Verificar deployment do Pages."
