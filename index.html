@@ -96,7 +96,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta name="x-build" content="V869-OURO-TESTE-GC-F"/>
 <meta name="robots" content="noindex,nofollow"/>
 <meta charset="utf-8"/>
-<meta name="mobile-ui-revision" content="R135"/>
+<meta name="mobile-ui-revision" content="R136"/>
 <script>
 document.documentElement.classList.add(
   'desktop-dolar-month-cards-v656',
@@ -11637,7 +11637,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(loaded||!mq.matches)return;
   loaded=true;
   const script=document.createElement('script');
-  script.src='mobile-catalog-v932862.js?v=R135';
+  script.src='mobile-catalog-v932862.js?v=R136';
   script.onerror=function(){loaded=false;script.remove();};
   document.head.appendChild(script);
  }
@@ -15440,6 +15440,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  html[data-mobile-catalog-v932862] #mobileFundCards .mc120Identity .mc135AutoMark{border:0;padding:0;background:none;font-size:10px;align-self:flex-start}
 }
 @media(min-width:821px){#mc135Auto,.mc135AutoMark{display:none!important}}
+</style>
+<!-- R136: código cadastral junto à categoria na lista mobile. -->
+<style id="mobile-product-code-r136">
+@media(max-width:820px){
+ html[data-mobile-catalog-v932862][data-v875-view="catalogo"] #mobileFundCards[data-mc120-list] .mc136Meta{display:flex!important;flex-wrap:wrap;align-items:baseline;column-gap:6px;row-gap:2px;min-width:0;max-width:100%;font:500 10px/1.25 Inter,system-ui,sans-serif;color:#aebbd0}
+ html[data-mobile-catalog-v932862] #mobileFundCards .mc136Meta .mc120Category{overflow:visible!important;text-overflow:clip!important;white-space:normal!important;min-width:0}
+ html[data-mobile-catalog-v932862] #mobileFundCards .mc136Code{display:inline-block;white-space:nowrap;font:650 10px/1.25 Inter,system-ui,sans-serif;color:#dce5f5;font-variant-numeric:tabular-nums}
+ html[data-mobile-catalog-v932862] #mobileFundCards .mc136Code::before{content:"·";margin-right:5px;color:#718097}
+}
 </style>
 </body>
 </html>
