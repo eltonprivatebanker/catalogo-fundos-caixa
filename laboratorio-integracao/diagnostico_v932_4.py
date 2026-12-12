@@ -419,6 +419,130 @@ def test_reconciliation_v932_9_2():
     assert inspect_nearby_v932_9_2([dict(e)], data)[0]["investigacao"] == "cvm_revisada_ou_coleta_divergente"
     print("Autotestes investigacao V932.9.2 OK", flush=True)
 
+
+def validate_financial_v932_9_3(root):
+    """Recolhe séries CVM/BCB com as identidades propostas; não publica."""
+    import csv, hashlib
+    from datetime import date, datetime
+    from decimal import Decimal
+    from collections import defaultdict
+    from zoneinfo import ZoneInfo
+    from motor_financeiro_cvm_v932_3 import exact_points, calculate, PERIODS
+    from diagnostico_cotas_cvm_v931_3 import inspect
+    from coletor_cvm_v926 import download_month
+    from historico_cvm_v926_1 import load_cdi
+    prior, candidate, reconciliation = (load(root/n) for n in
+        ("anterior.json", "candidato.json", "reconciliacao-cadastral-v932-9-2.json"))
+    for n, digest in reconciliation["sha256_entradas"].items():
+        if hashlib.sha256((root/n).read_bytes()).hexdigest() != digest:
+            raise ValueError("Entrada alterada: " + n)
+    if any(reconciliation.get(k) is not False for k in ("homologado","publicar","aplicar")):
+        raise ValueError("Reconciliação não experimental")
+    before = {r["codigo_siico"]:r for r in prior["registros"]}
+    current = {r["codigo_siico"]:r for r in candidate["registros"]}
+    rec = {r["siico"]:r for r in reconciliation["registros"]}
+    if not before.keys() == current.keys() == rec.keys() or len(rec)!=reconciliation["total"]:
+        raise ValueError("Inventário financeiro incompatível")
+    if reconciliation["data_referencia"] != candidate["data_referencia"]:
+        raise ValueError("Data de reconciliação incompatível")
+    asof = candidate["data_referencia"]
+    allowed = {"candidato_reconciliacao_ids","candidato_reconciliacao_alias"}
+    proposed = [r for r in rec.values() if r["status"] in allowed]
+    ids = {r["identidade_proposta"]["cnpj_financeiro"] for r in proposed}
+    months = candidate["meses"]
+    today = datetime.now(ZoneInfo("America/Sao_Paulo")).date()
+    rates = load_cdi(date(int(months[0][:4]),int(months[0][4:]),1),today)
+    series = defaultdict(lambda: defaultdict(set))
+    for month in months:
+        for c, ds in download_month(month,ids).items():
+            for d, vs in ds.items():
+                series[c][d].update(vs)
+    rows = []
+    for sid, r in rec.items():
+        old, fixed = before[sid], current[sid]
+        q = {"siico":sid,"nome":r["nome"],"fila_cadastral":r["status"],
+             "grupo_ancoras":r["ancoras_exatas_distintas"],"data_referencia":asof,
+             "identidade_proposta":r["identidade_proposta"],
+             "estado":"fora_da_fila_prioritaria","motivos":[],"cota_recalculada":None,
+             "rentabilidades":None,"homologado":False,"publicar":False,"aplicar":False}
+        if r["status"] in allowed:
+            c = r["identidade_proposta"]
+            previous = old["candidato"]
+            if (not c or not previous or previous!=fixed["candidato"]
+                or previous!=r["identidade_anterior"] or not r["evidencia_revalidada"]
+                or any(c.get(k)!=previous.get(k) for k in
+                    ("cnpj_financeiro","id_subclasse","tipo_fundo","tipo_classe"))
+                or c["cnpj_financeiro"]!=old["cnpj_caixa"]
+                or r["ancoras_exatas_distintas"]<2 or r["ancoras_divergentes"]):
+                raise ValueError("Proposta incompatível: "+sid)
+            row = {**fixed,"candidato":c}
+            s = series.get(c["cnpj_financeiro"],{})
+            f = inspect(row,s,today.isoformat())
+            pts = exact_points(row,s,today.isoformat())
+            points = {p["data"]:Decimal(p["cota"]) for p in pts}
+            errors = q["motivos"]
+            if f["status"]!="cotas_localizadas_experimental":
+                errors.append("serie_nao_validada")
+            v = points.get(asof)
+            q["cota_recalculada"] = str(v) if v is not None else None
+            if v is None or fixed["cota_data_comum"] is None or v!=Decimal(fixed["cota_data_comum"]):
+                errors.append("cota_candidata_nao_reproduzida")
+            prev = points.get(prior["data_referencia"])
+            if old["cota_data_comum"] is not None and (prev is None or prev!=Decimal(old["cota_data_comum"])):
+                errors.append("cota_anterior_nao_reproduzida")
+            exact = set()
+            for anchor in fixed["asset"]["ancoras"]:
+                if anchor["status"]=="exata":
+                    d=anchor["data"]
+                    if points.get(d)!=Decimal(anchor["asset"]):
+                        errors.append("ancora_nao_reproduzida:"+d)
+                    else:
+                        exact.add(d)
+            if len(exact)!=r["ancoras_exatas_distintas"]:
+                errors.append("quantidade_ancoras_divergente")
+            if asof<prior["data_referencia"] or date.fromisoformat(asof) not in rates:
+                errors.append("data_ou_cdi_invalido")
+            rr = calculate(row,f,pts,rates,asof)
+            q["rentabilidades"]=rr
+            for p in PERIODS:
+                x,y=rr[p],fixed["rentabilidades"][p]
+                if x!=y:
+                    errors.append("periodo_nao_reproduzido:"+p)
+                if old["rentabilidades"][p]["status"]=="calculado_preliminar" and x["status"]!="calculado_preliminar":
+                    errors.append("regressao_periodo:"+p)
+            if any(rr[p]["status"]!="calculado_preliminar" for p in ("dia","mes")):
+                errors.append("dia_mes_indisponiveis")
+            q["estado"]="revisao_financeira" if errors else "reproduzido_experimental"
+        rows.append(q)
+    # Distância percentual da Asset às cotas CVM próximas; não altera âncora.
+    from statistics import median
+    proximity=[]
+    for e in reconciliation["divergencias"]:
+        if e["data"]!="2026-11-17" or not e["asset"]: continue
+        value=Decimal(e["asset"])
+        if value<=0: continue
+        distances=sorted((abs(Decimal(p["cota"])/value-1)*100,p["data"])
+                         for p in e["cvm_datas_proximas"])
+        if not distances: continue
+        best=distances[0][0]
+        proximity.append({"siico":e["siico"],"datas_mais_proximas":[d for v,d in distances if v==best],
+            "distancia_pct":str(best),"divergencia_preservada":True})
+    report={"versao":"932.9.3","homologado":False,"publicar":False,"aplicar":False,
+            "data_referencia":asof,"total":len(rows),"candidatos":len(proposed),
+            "sha256_reconciliacao":hashlib.sha256((root/"reconciliacao-cadastral-v932-9-2.json").read_bytes()).hexdigest(),
+            "sha256_candidato":hashlib.sha256((root/"candidato.json").read_bytes()).hexdigest(),
+            "estados":dict(Counter(x["estado"] for x in rows)),
+            "motivos":dict(Counter(m for x in rows for m in x["motivos"])),
+            "grupos_reproduzidos":dict(Counter(x["grupo_ancoras"] for x in rows if x["estado"]=="reproduzido_experimental")),
+            "investigacao_17_11":{"causa_confirmada":False,"registros":proximity},
+            "registros":rows}
+    path=root/"validacao-financeira-v932-9-3.json"
+    path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    with path.with_suffix(".csv").open("w",encoding="utf-8-sig",newline="") as out:
+        w=csv.DictWriter(out,fieldnames=list(rows[0]),delimiter=";");w.writeheader()
+        for x in rows:w.writerow({k:json.dumps(v,ensure_ascii=False) if isinstance(v,(list,dict)) else v for k,v in x.items()})
+    print("V932.9.3 "+json.dumps({k:v for k,v in report.items() if k not in ("registros","investigacao_17_11")},ensure_ascii=False),flush=True)
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("directory",type=Path)
@@ -432,4 +556,5 @@ def main():
     write_revisao_v932_9(root, review)
     test_reconciliation_v932_9_2()
     run_reconciliation_v932_9_2(root, prior, audit, changes, candidate, result, review)
+    validate_financial_v932_9_3(root)
 if __name__=="__main__": main()
