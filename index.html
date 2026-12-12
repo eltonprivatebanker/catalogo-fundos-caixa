@@ -14024,5 +14024,61 @@ new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-
 mq.addEventListener('change',sync);sync();
 })();
 </script>
+<!-- V932.8.137 — shared mobile design tokens and component contracts.
+     Important declarations in this dedicated layer intentionally take precedence over legacy unlayered !important rules.
+     Scope is mobile only; do not apply the compact selector contract to data cells, fund cards, navigation cards or bottom navigation. -->
+<style id="mobile-design-system-v9328137">
+@layer mobile-design-v9328137 {
+@media(max-width:820px){
+html.v875-real{
+ --mds-touch:44px;--mds-nav-visual:38px;--mds-filter-visual:32px;--mds-period-visual:30px;
+ --mds-action-visual:44px;--mds-icon-visual:30px;
+ --mds-radius:7px;--mds-card-radius:10px;--mds-gap:4px;
+ --mds-font:Inter,system-ui,sans-serif;--mds-control-text:#dce5f5;--mds-muted:#aebbd0;
+ --mds-bg:#111827;--mds-border:#344155;--mds-selected:#f1ca7d;
+ --mds-selected-bg:#27231e;--mds-selected-border:#8d713c;--mds-focus:#e5a93c;
+}
+html.v875-real :is(#v875-market-menu .v875-market-bar>button,#v932812RateNav .v932812-subtabs>button){--mds-visual:var(--mds-nav-visual);--mds-weight:600}
+html.v875-real :is(#monthlyIndicatorsV445 .monthly-indicators-picker-v446>button,#mr887 .mr-seg>button,#mc120View>button,#mobileCompareChoicesV9328105>button[data-mc105-key]){--mds-visual:var(--mds-filter-visual);--mds-weight:600}
+html.v875-real :is(#monthlyIndicatorsV445 .monthly-indicators-tabs-v445>button[data-monthly-indicators-range-v445],#monthlyIndicatorsV445 .monthly-us-currency-toggle-v578>button[data-monthly-us-currency-v578],#v932812InflationRange>button[data-inflation-range],#fxDeskV932853 .fx-controls>button[data-fx-range],#mobileSelicV400 .econ-dash-range-v378>button[data-dash-range],#monthlyComparisonChartV580 .gold-chart-ranges-v865>button){--mds-visual:var(--mds-period-visual);--mds-weight:650;--mds-label-color:var(--mds-muted)}
+html.v875-real :is(#v875-market-menu .v875-market-bar>button,#v932812RateNav .v932812-subtabs>button,#monthlyIndicatorsV445 .monthly-indicators-picker-v446>button,#mr887 .mr-seg>button,#mc120View>button,#mobileCompareChoicesV9328105>button[data-mc105-key],#monthlyIndicatorsV445 .monthly-indicators-tabs-v445>button[data-monthly-indicators-range-v445],#monthlyIndicatorsV445 .monthly-us-currency-toggle-v578>button[data-monthly-us-currency-v578],#v932812InflationRange>button[data-inflation-range],#fxDeskV932853 .fx-controls>button[data-fx-range],#mobileSelicV400 .econ-dash-range-v378>button[data-dash-range],#monthlyComparisonChartV580 .gold-chart-ranges-v865>button){
+ position:relative!important;isolation:isolate!important;box-sizing:border-box!important;
+ min-height:var(--mds-touch)!important;height:auto!important;max-height:none!important;
+ margin:0!important;padding:4px 3px!important;
+ border:0!important;border-radius:var(--mds-radius)!important;background:transparent!important;
+ background-image:none!important;box-shadow:none!important;text-shadow:none!important;
+ color:var(--mds-label-color,var(--mds-control-text))!important;
+ font:var(--mds-weight,600) 11px/1.25 var(--mds-font)!important;
+ text-align:center!important;transition:none!important;animation:none!important;transform:none!important;
+ touch-action:manipulation!important;
+}
+html.v875-real :is(#v875-market-menu .v875-market-bar>button,#v932812RateNav .v932812-subtabs>button,#monthlyIndicatorsV445 .monthly-indicators-picker-v446>button,#mr887 .mr-seg>button,#mc120View>button,#mobileCompareChoicesV9328105>button[data-mc105-key],#monthlyIndicatorsV445 .monthly-indicators-tabs-v445>button[data-monthly-indicators-range-v445],#monthlyIndicatorsV445 .monthly-us-currency-toggle-v578>button[data-monthly-us-currency-v578],#v932812InflationRange>button[data-inflation-range],#fxDeskV932853 .fx-controls>button[data-fx-range],#mobileSelicV400 .econ-dash-range-v378>button[data-dash-range],#monthlyComparisonChartV580 .gold-chart-ranges-v865>button)::before{
+ content:""!important;display:block!important;position:absolute!important;
+ inset:calc((var(--mds-touch) - var(--mds-visual))/2) 0!important;
+ border:1px solid var(--mds-border)!important;border-radius:var(--mds-radius)!important;
+ background:var(--mds-bg)!important;box-shadow:none!important;pointer-events:none!important;z-index:-1!important;
+}
+html.v875-real :is(#v875-market-menu .v875-market-bar>button,#v932812RateNav .v932812-subtabs>button,#monthlyIndicatorsV445 .monthly-indicators-picker-v446>button,#mr887 .mr-seg>button,#mc120View>button,#mobileCompareChoicesV9328105>button[data-mc105-key],#monthlyIndicatorsV445 .monthly-indicators-tabs-v445>button[data-monthly-indicators-range-v445],#monthlyIndicatorsV445 .monthly-us-currency-toggle-v578>button[data-monthly-us-currency-v578],#v932812InflationRange>button[data-inflation-range],#fxDeskV932853 .fx-controls>button[data-fx-range],#mobileSelicV400 .econ-dash-range-v378>button[data-dash-range],#monthlyComparisonChartV580 .gold-chart-ranges-v865>button)[aria-pressed="true"]:not(:disabled):not([aria-disabled="true"]){color:var(--mds-selected)!important}
+html.v875-real :is(#v875-market-menu .v875-market-bar>button,#v932812RateNav .v932812-subtabs>button,#monthlyIndicatorsV445 .monthly-indicators-picker-v446>button,#mr887 .mr-seg>button,#mc120View>button,#mobileCompareChoicesV9328105>button[data-mc105-key],#monthlyIndicatorsV445 .monthly-indicators-tabs-v445>button[data-monthly-indicators-range-v445],#monthlyIndicatorsV445 .monthly-us-currency-toggle-v578>button[data-monthly-us-currency-v578],#v932812InflationRange>button[data-inflation-range],#fxDeskV932853 .fx-controls>button[data-fx-range],#mobileSelicV400 .econ-dash-range-v378>button[data-dash-range],#monthlyComparisonChartV580 .gold-chart-ranges-v865>button)[aria-pressed="true"]:not(:disabled):not([aria-disabled="true"])::before{border-color:var(--mds-selected-border)!important;background:var(--mds-selected-bg)!important}
+html.v875-real :is(#v875-market-menu .v875-market-bar>button,#v932812RateNav .v932812-subtabs>button,#monthlyIndicatorsV445 .monthly-indicators-picker-v446>button,#mr887 .mr-seg>button,#mc120View>button,#mobileCompareChoicesV9328105>button[data-mc105-key],#monthlyIndicatorsV445 .monthly-indicators-tabs-v445>button[data-monthly-indicators-range-v445],#monthlyIndicatorsV445 .monthly-us-currency-toggle-v578>button[data-monthly-us-currency-v578],#v932812InflationRange>button[data-inflation-range],#fxDeskV932853 .fx-controls>button[data-fx-range],#mobileSelicV400 .econ-dash-range-v378>button[data-dash-range],#monthlyComparisonChartV580 .gold-chart-ranges-v865>button):is(:disabled,[aria-disabled="true"]){opacity:.45!important;cursor:default!important}
+html.v875-real :is(#v875-market-menu .v875-market-bar>button,#v932812RateNav .v932812-subtabs>button,#monthlyIndicatorsV445 .monthly-indicators-picker-v446>button,#mr887 .mr-seg>button,#mc120View>button,#mobileCompareChoicesV9328105>button[data-mc105-key],#monthlyIndicatorsV445 .monthly-indicators-tabs-v445>button[data-monthly-indicators-range-v445],#monthlyIndicatorsV445 .monthly-us-currency-toggle-v578>button[data-monthly-us-currency-v578],#v932812InflationRange>button[data-inflation-range],#fxDeskV932853 .fx-controls>button[data-fx-range],#mobileSelicV400 .econ-dash-range-v378>button[data-dash-range],#monthlyComparisonChartV580 .gold-chart-ranges-v865>button):focus-visible,html.v875-real :is(#comparOverlay .compar-header-actions-v724>button:not(#comparClose),#mr887 .mr895-page-actions>button,#mobileCompareChoicesV9328105>.mc105-actions>button):focus-visible,html.v875-real :is(#comparClose,#comparQuickAddCloseV724,#mc882Pager button,#mr887 .mr889-sheet-head button,#focus115Panel .f134-close,#fx112Read>button,#selic109Chart .r109-selic-nav button):focus-visible{outline:2px solid var(--mds-focus)!important;outline-offset:-2px!important}
+/* Gold-only history has its own native selection state; never show Todos as selected simultaneously. */
+html.v875-real #monthlyIndicatorsV445[data-mm898-gold] .monthly-indicators-picker-v446>button[data-monthly-indicators-view-v446="all"]{color:var(--mds-control-text)!important}
+html.v875-real #monthlyIndicatorsV445[data-mm898-gold] .monthly-indicators-picker-v446>button[data-monthly-indicators-view-v446="all"]::before{border-color:var(--mds-border)!important;background:var(--mds-bg)!important}
+html.v875-real #monthlyIndicatorsV445[data-mm898-gold] .monthly-indicators-picker-v446>#mm898GoldFilter{color:var(--mds-selected)!important}
+html.v875-real #monthlyIndicatorsV445[data-mm898-gold] .monthly-indicators-picker-v446>#mm898GoldFilter::before{border-color:var(--mds-selected-border)!important;background:var(--mds-selected-bg)!important}
+/* Comparison indicators keep series-specific colors; the semantic selection is unchanged. */
+html.v875-real #mobileCompareChoicesV9328105>button[data-mc105-key][aria-pressed="true"]:not(:disabled){color:var(--mds-control-text)!important}
+html.v875-real #mobileCompareChoicesV9328105>button[data-mc105-key][aria-pressed="true"]:not(:disabled)::before{border-color:var(--mc105-series,var(--mds-selected-border))!important;background:color-mix(in srgb,var(--mc105-series,#d6ab62) 10%,var(--mds-bg))!important}
+html.v875-real #monthlyIndicatorsV445 .monthly-indicators-picker-v446{gap:0 var(--mds-gap)!important;margin:4px 0 7px!important}
+html.v875-real :is(#v932812InflationRange,#mc120View,.mr-seg){gap:var(--mds-gap)!important}
+html.v875-real :is(#comparOverlay .compar-header-actions-v724>button:not(#comparClose),#mr887 .mr895-page-actions>button,#mobileCompareChoicesV9328105>.mc105-actions>button){box-sizing:border-box!important;min-height:var(--mds-touch)!important;border-radius:var(--mds-radius)!important;font-size:11px!important;touch-action:manipulation!important}
+html.v875-real :is(#comparClose,#comparQuickAddCloseV724,#mc882Pager button,#mr887 .mr889-sheet-head button,#focus115Panel .f134-close,#fx112Read>button,#selic109Chart .r109-selic-nav button){box-sizing:border-box!important;min-height:var(--mds-touch)!important;min-width:var(--mds-touch)!important;border-radius:var(--mds-radius)!important;touch-action:manipulation!important}
+html.v875-real #v875-home .v875-workcard{border-radius:var(--mds-card-radius)!important;border-color:var(--mds-border)!important}
+/* Keep content cards distinct from compact controls. */
+html.v875-real :is(#mobileIpcaMensalV400,#mobileIpcaMetaV400,#inflationOverviewV932856,#ipca15PreviewV712,#diFuturoV719,#focus115Panel){border-radius:var(--mds-card-radius)!important}
+}
+}
+</style>
 </body>
 </html>
