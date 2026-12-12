@@ -12320,37 +12320,70 @@ html.v875-real[data-v875-view="mercado"][data-v875-market="indicadores"] body #t
 html.v875-real[data-v875-view="mercado"][data-v875-market="indicadores"] #v877-stage#v877-stage#v877-stage#v877-stage>#sec-mercado#sec-mercado{padding-bottom:0!important;margin-bottom:0!important}
 }
 </style>
-<script id="mobile-market-behavior-v9328100">
+<script id="mobile-market-behavior-v9328101">
 (function(){
-  'use strict';
-  var root=document.getElementById('monthlyIndicatorsV445'),html=document.documentElement;
-  if(!root)return;
-  var mq=matchMedia('(max-width:820px)'),picker=root.querySelector('.monthly-indicators-picker-v446'),currency=root.querySelector('.monthly-us-currency-toggle-v578'),group=root.querySelector('.market-kpi-group-v932843[data-group="us"]'),heading=document.getElementById('mm898HistoryHeading'),shell=root.querySelector('.monthly-indicators-table-shell-v445');
-  if(!picker||!currency||!group||!heading||!shell)return;
-  var pickerAnchor=document.createComment('mm100 original picker'),currencyAnchor=document.createComment('mm100 original currency');
-  picker.before(pickerAnchor);currency.before(currencyAnchor);
-  var missing=document.createElement('p');missing.id='mm100MissingNote';missing.hidden=true;missing.textContent='—: dado indisponível na base para o mês.';
-  shell.after(missing);
-  var previous=null,aria=group.getAttribute('aria-hidden');
-  function sync(){
-    var on=mq.matches&&html.dataset.v875View==='mercado'&&html.dataset.v875Market==='indicadores';
-    if(on===previous)return;previous=on;
-    if(on){
-      root.setAttribute('data-mm100-layout','');
-      heading.after(picker);
-      group.removeAttribute('aria-hidden');group.appendChild(currency);
-      missing.hidden=false;
-    }else{
-      root.removeAttribute('data-mm100-layout');
-      if(pickerAnchor.parentNode)pickerAnchor.after(picker);
-      if(currencyAnchor.parentNode)currencyAnchor.after(currency);
-      if(aria===null)group.removeAttribute('aria-hidden');else group.setAttribute('aria-hidden',aria);
-      missing.hidden=true;
-    }
-  }
-  new MutationObserver(sync).observe(html,{attributes:true,attributeFilter:['data-v875-view','data-v875-market']});
-  mq.addEventListener('change',sync);sync();
+ 'use strict';
+ var html=document.documentElement,mq=matchMedia('(max-width:820px)');
+ var root=document.getElementById('monthlyIndicatorsV445');if(!root)return;
+ var picker=root.querySelector('.monthly-indicators-picker-v446'),currency=root.querySelector('.monthly-us-currency-toggle-v578'),heading=document.getElementById('mm898HistoryHeading'),shell=root.querySelector('.monthly-indicators-table-shell-v445'),controls=root.querySelector('.monthly-indicators-controls-v578');
+ if(!picker||!currency||!heading||!shell||!controls)return;
+ var pickerAnchor=document.createComment('mm101 original picker'),currencyAnchor=document.createComment('mm101 original currency');
+ picker.before(pickerAnchor);currency.before(currencyAnchor);
+ var missing=document.createElement('p');missing.id='mm100MissingNote';missing.hidden=true;missing.textContent='—: dado indisponível na base para o mês.';shell.after(missing);
+ var oldGroup=null,oldAria=null,frame=0;
+ function restoreGroup(){if(oldGroup){if(oldAria===null)oldGroup.removeAttribute('aria-hidden');else oldGroup.setAttribute('aria-hidden',oldAria);oldGroup=null;}}
+ function sync(){
+   var on=mq.matches&&html.dataset.v875View==='mercado'&&html.dataset.v875Market==='indicadores';
+   var group=root.querySelector('#monthlyIndicatorsSummaryV445 > .market-kpi-group-v932843[data-group="us"]');
+   if(on&&group&&heading.parentNode){
+     if(oldGroup!==group){restoreGroup();oldGroup=group;oldAria=group.getAttribute('aria-hidden');}
+     if(group.hasAttribute('aria-hidden'))group.removeAttribute('aria-hidden');
+     if(currency.parentNode!==group)group.appendChild(currency);
+     if(heading.nextElementSibling!==picker)heading.after(picker);
+     if(!root.hasAttribute('data-mm100-layout'))root.setAttribute('data-mm100-layout','');
+     if(!root.hasAttribute('data-mm101-layout'))root.setAttribute('data-mm101-layout','');
+     if(missing.hidden)missing.hidden=false;
+   }else{
+     if(root.hasAttribute('data-mm100-layout'))root.removeAttribute('data-mm100-layout');
+     if(root.hasAttribute('data-mm101-layout'))root.removeAttribute('data-mm101-layout');
+     if(pickerAnchor.parentNode&&pickerAnchor.nextSibling!==picker)pickerAnchor.after(picker);
+     if(currencyAnchor.parentNode&&currencyAnchor.nextSibling!==currency)currencyAnchor.after(currency);
+     else if(!currencyAnchor.parentNode&&currency.parentNode!==controls)controls.appendChild(currency);
+     restoreGroup();if(!missing.hidden)missing.hidden=true;
+   }
+ }
+ function queue(){if(frame)return;frame=requestAnimationFrame(function(){frame=0;sync();});}
+ new MutationObserver(queue).observe(html,{attributes:true,attributeFilter:['data-v875-view','data-v875-market','class']});
+ new MutationObserver(function(){if(mq.matches&&html.dataset.v875View==='mercado'&&html.dataset.v875Market==='indicadores')queue();}).observe(root,{childList:true,subtree:true});
+ if(mq.addEventListener)mq.addEventListener('change',queue);else mq.addListener(queue);
+ document.addEventListener('DOMContentLoaded',queue,{once:true});window.addEventListener('load',queue,{once:true});
+ document.addEventListener('elton:market-data-refresh',queue);document.addEventListener('elton:monthly-market-ready',queue);
+ sync();
+ window.__mm101Diagnostico=function(){return {version:'V932.8.101',mobile:mq.matches,route:html.dataset.v875Market,layout:root.hasAttribute('data-mm101-layout'),currencyInUS:currency.parentNode?.dataset.group==='us',pickerAfterHistory:heading.nextElementSibling===picker,currency:root.querySelector('[data-monthly-us-currency-v578][aria-pressed="true"]')?.dataset.monthlyUsCurrencyV578};};
 })();
 </script>
+
+<!-- V932.8.101 — seletor compacto de moeda junto às bolsas dos EUA. -->
+<style id="mobile-market-v9328101">
+@media(max-width:820px){
+html.v875-real[data-v875-view="mercado"][data-v875-market="indicadores"] #sec-mercado#sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445#monthlyIndicatorsV445#monthlyIndicatorsV445 .monthly-indicators-controls-v578{gap:3px!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="indicadores"] #sec-mercado#sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445#monthlyIndicatorsV445#monthlyIndicatorsV445 .monthly-indicators-controls-v578>.monthly-us-currency-toggle-v578{grid-template-columns:minmax(0,1fr) auto auto!important;align-items:center!important;gap:3px!important;min-height:0!important;margin:3px 0!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="indicadores"] #sec-mercado#sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445#monthlyIndicatorsV445#monthlyIndicatorsV445 .monthly-indicators-controls-v578>.monthly-us-currency-toggle-v578>span{grid-column:auto!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="indicadores"] #sec-mercado#sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445#monthlyIndicatorsV445#monthlyIndicatorsV445 .monthly-indicators-controls-v578>.monthly-us-currency-toggle-v578>span::after{content:"Bolsas EUA em:"!important;text-transform:none!important;font-size:11px!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="indicadores"] #sec-mercado#sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445#monthlyIndicatorsV445#monthlyIndicatorsV445 .monthly-indicators-controls-v578>.monthly-us-currency-toggle-v578>button{width:48px!important;min-height:44px!important;font-size:11px!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="indicadores"] #sec-mercado#sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445#monthlyIndicatorsV445#monthlyIndicatorsV445 #monthlyIndicatorsSummaryV445#monthlyIndicatorsSummaryV445>.market-kpi-group-v932843[data-group="us"]{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:6px!important;min-height:44px!important;flex-wrap:nowrap!important;white-space:normal!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="indicadores"] #sec-mercado#sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445#monthlyIndicatorsV445#monthlyIndicatorsV445 #monthlyIndicatorsSummaryV445#monthlyIndicatorsSummaryV445>.market-kpi-group-v932843[data-group="us"]::after{content:none!important;display:none!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="indicadores"] #sec-mercado#sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445#monthlyIndicatorsV445#monthlyIndicatorsV445 #monthlyIndicatorsSummaryV445#monthlyIndicatorsSummaryV445>.market-kpi-group-v932843[data-group="us"]>.monthly-us-currency-toggle-v578{display:inline-grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:center!important;flex:0 0 100px!important;width:100px!important;max-width:46%!important;min-width:0!important;min-height:0!important;height:auto!important;gap:2px!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:none!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="indicadores"] #sec-mercado#sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445#monthlyIndicatorsV445#monthlyIndicatorsV445 #monthlyIndicatorsSummaryV445#monthlyIndicatorsSummaryV445>.market-kpi-group-v932843[data-group="us"]>.monthly-us-currency-toggle-v578>span{display:none!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="indicadores"] #sec-mercado#sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445#monthlyIndicatorsV445#monthlyIndicatorsV445 #monthlyIndicatorsSummaryV445#monthlyIndicatorsSummaryV445>.market-kpi-group-v932843[data-group="us"]>.monthly-us-currency-toggle-v578>button{position:relative!important;box-sizing:border-box!important;min-width:0!important;width:100%!important;min-height:44px!important;height:auto!important;max-height:none!important;margin:0!important;padding:2px!important;border:0!important;border-radius:7px!important;background:transparent!important;box-shadow:none!important;color:#aebbd0!important;font:650 11px/1.2 Inter,system-ui,sans-serif!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="indicadores"] #sec-mercado#sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445#monthlyIndicatorsV445#monthlyIndicatorsV445 #monthlyIndicatorsSummaryV445#monthlyIndicatorsSummaryV445>.market-kpi-group-v932843[data-group="us"]>.monthly-us-currency-toggle-v578>button::before{content:""!important;display:block!important;position:absolute!important;inset:7px 0!important;border:1px solid #344155!important;border-radius:7px!important;pointer-events:none!important;background:transparent!important;z-index:0!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="indicadores"] #sec-mercado#sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445#monthlyIndicatorsV445#monthlyIndicatorsV445 #monthlyIndicatorsSummaryV445#monthlyIndicatorsSummaryV445>.market-kpi-group-v932843[data-group="us"]>.monthly-us-currency-toggle-v578>button[aria-pressed="true"]{background:transparent!important;color:#f1ca7d!important;border:0!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="indicadores"] #sec-mercado#sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445#monthlyIndicatorsV445#monthlyIndicatorsV445 #monthlyIndicatorsSummaryV445#monthlyIndicatorsSummaryV445>.market-kpi-group-v932843[data-group="us"]>.monthly-us-currency-toggle-v578>button[aria-pressed="true"]::before{border-color:#8d713c!important;background:rgba(170,125,45,.12)!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="indicadores"] #sec-mercado#sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445#monthlyIndicatorsV445#monthlyIndicatorsV445 #monthlyIndicatorsSummaryV445#monthlyIndicatorsSummaryV445>.market-kpi-group-v932843[data-group="us"]>.monthly-us-currency-toggle-v578>button:focus-visible{outline:2px solid #e5a93c!important;outline-offset:-2px!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="indicadores"] #sec-mercado#sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445#monthlyIndicatorsV445#monthlyIndicatorsV445 .monthly-indicators-picker-v446>button{border-radius:8px!important;min-height:44px!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="indicadores"] #sec-mercado#sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445#monthlyIndicatorsV445#monthlyIndicatorsV445 #mm898HistoryHeading#mm898HistoryHeading{margin:10px 0 5px!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="indicadores"] #sec-mercado#sec-mercado#sec-mercado #monthlyIndicatorsV445#monthlyIndicatorsV445#monthlyIndicatorsV445#monthlyIndicatorsV445[data-mm101-layout] .monthly-indicators-controls-v578>.monthly-us-currency-toggle-v578{display:none!important}
+}
+</style>
 </body>
 </html>
