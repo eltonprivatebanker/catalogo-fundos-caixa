@@ -5,6 +5,9 @@ from collections import defaultdict, Counter
 from pathlib import Path
 from datetime import datetime, timezone
 BASE="https://dados.cvm.gov.br/dados/FI/"
+from rede_financeira_resiliente import retry_source
+
+@retry_source("CVM/auditoria")
 def download(url):
     with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Catalogo-auditoria/933.1.2"}),timeout=120) as r:
         if not r.geturl().startswith(BASE): raise ValueError("Origem inesperada")

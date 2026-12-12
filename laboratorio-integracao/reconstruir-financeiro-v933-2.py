@@ -15,6 +15,9 @@ def check(condition,msg):
     if not condition: raise ValueError(msg)
 def iso(s): return date.fromisoformat(s)
 def s(d): return d.isoformat()
+from rede_financeira_resiliente import retry_source
+
+@retry_source("BCB/SGS12/auditoria")
 def official_cdi(start,end):
     url="https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?"+urllib.parse.urlencode({"formato":"json","dataInicial":start.strftime("%d/%m/%Y"),"dataFinal":end.strftime("%d/%m/%Y")})
     with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Catalogo-auditoria/933.2"}),timeout=120) as r:

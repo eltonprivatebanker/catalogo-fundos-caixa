@@ -16,14 +16,17 @@ jobs:
   verificar:
     if: github.ref == 'refs/heads/Testes-da-versão-01'
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Testar calendario e consultar somente nova janela
+        env:
+          FINANCIAL_SOURCE_LOG: /tmp/fontes-v934.jsonl
         run: |
+          python laboratorio-integracao/rede_financeira_resiliente.py
           python -m py_compile laboratorio-integracao/ciclo-seletivo-v933-5.py laboratorio-integracao/verificar-referencia-v934.py
           python - <<'PY'
           import runpy
@@ -33,7 +36,9 @@ jobs:
       - uses: actions/upload-artifact@v6
         with:
           name: disponibilidade-v934
-          path: /tmp/disponibilidade-v934.json
+          path: |
+            /tmp/disponibilidade-v934.json
+            /tmp/fontes-v934.jsonl
       - name: Solicitar coleta CVM existente apenas se houver nova referencia
         env:
           GH_TOKEN: ${{ github.token }}

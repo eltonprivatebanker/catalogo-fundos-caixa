@@ -88,6 +88,9 @@ def read_zip(z, ids, month, source):
                 rows[c][d.isoformat()].add((sub, q))
     return rows
 
+from rede_financeira_resiliente import retry_source
+
+@retry_source("CVM/INF_DIARIO")
 def download_month(month, ids):
     url = URL.format(month)
     req = urllib.request.Request(url, headers={"User-Agent": "catalogo-fundos-caixa-lab/926"})

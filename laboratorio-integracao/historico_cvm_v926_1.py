@@ -20,6 +20,9 @@ def year_before(d):
     except ValueError:
         return d.replace(year=d.year-1, day=28)
 
+from rede_financeira_resiliente import retry_source
+
+@retry_source("BCB/SGS12")
 def load_cdi(start, end):
     params = urllib.parse.urlencode({"formato":"json","dataInicial":start.strftime("%d/%m/%Y"),"dataFinal":end.strftime("%d/%m/%Y")})
     with urllib.request.urlopen(BCB+"?"+params, timeout=90) as response:
