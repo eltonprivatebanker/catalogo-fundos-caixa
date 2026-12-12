@@ -1,0 +1,31 @@
+name: ETTJ V7 - diagnostico sem publicacao
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - 'Testes-da-versão-01'
+    paths:
+      - 'laboratorio-ettj-v7/pipeline.mjs'
+      - '.github/workflows/ettj-v7-diagnostico.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ettj-v7-diagnostico
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Autotestes sem dados reais
+        run: node laboratorio-ettj-v7/pipeline.mjs --self-test
+      - name: Diagnostico de conectividade publica
+        run: node laboratorio-ettj-v7/pipeline.mjs --probe
+# Sem agendamento, sem segredos, sem upload de artefatos, sem escrita ou deploy.
+# A coleta contratada e a redistribuicao ficam bloqueadas neste repositorio publico.
