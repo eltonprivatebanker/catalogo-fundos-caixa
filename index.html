@@ -96,7 +96,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta name="x-build" content="V869-OURO-TESTE-GC-F"/>
 <meta name="robots" content="noindex,nofollow"/>
 <meta charset="utf-8"/>
-<meta name="mobile-ui-revision" content="R134"/>
+<meta name="mobile-ui-revision" content="R135"/>
 <script>
 document.documentElement.classList.add(
   'desktop-dolar-month-cards-v656',
@@ -8473,6 +8473,25 @@ function autoEligible(r){
  return norm(r?.['Movimentação Automática']??r?.['Movimentacao Automatica'])==='sim';
 }
 function autoActive(){return autoDesktopMq.matches&&$('desktopAutoFilterV9343')?.getAttribute('aria-pressed')==='true'}
+// R135: compartilha a regra de elegibilidade, mas mantém estado mobile independente.
+const autoMobileMq=matchMedia('(max-width:820px)');
+let autoMobileSelected=false,autoMobileLastCount=null;
+function autoMobileActive(){return autoMobileMq.matches&&autoMobileSelected;}
+function autoMobileCount(){return rows().length?previewBase.filter(r=>autoEligible(r)&&matchesExtra(r,selected,true)).length:null;}
+function syncAutoMobile(){
+ if(!autoMobileMq.matches)return;
+ const count=autoMobileCount();
+ if(count!==autoMobileLastCount){autoMobileLastCount=count;window.dispatchEvent(new Event('mobile-auto-r135'));}
+}
+window.__mobileAutoR135=Object.freeze({
+ eligible:autoEligible,source:autoSource,active:autoMobileActive,count:autoMobileCount,
+ set(value){
+  if(!autoMobileMq.matches)return;
+  const next=!!value;if(next===autoMobileSelected)return;
+  autoMobileSelected=next;refresh();window.dispatchEvent(new Event('mobile-auto-r135'));
+ }
+});
+autoMobileMq.addEventListener('change',()=>{if(autoMobileSelected)refresh();});
 const autoIcon='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"/></svg>';
 function mountAutoDesktop(){
  const footer=$('catalogResultV915'),old=$('desktopAutoFilterV9343');
@@ -8503,7 +8522,7 @@ function decorateAutoDesktop(r,fund){
 }
 /* V908 — a seleção provisória não altera os filtros em vigor. */
 function matchesExtra(r, strategies, ignoreAuto=false){
- return (limit===null||(min(r)!==null&&min(r)<=limit))&&(!strategies.size||strategies.has(strategy(r)))&&(ignoreAuto||!autoActive()||autoEligible(r))&&(window.__mobileExclusionsV9328117?.catalogAllows(r)??true);
+ return (limit===null||(min(r)!==null&&min(r)<=limit))&&(!strategies.size||strategies.has(strategy(r)))&&(ignoreAuto||!(autoActive()||autoMobileActive())||autoEligible(r))&&(window.__mobileExclusionsV9328117?.catalogAllows(r)??true);
 }
 function panelOpen(){const host=$('strategyDockV912');return !!host&&!host.hidden}
 function preview(){
@@ -8692,7 +8711,7 @@ function build(){
  }
  order='';refresh();
  });
- document.addEventListener('click',e=>{if(e.target.closest('#clearFiltersTop,#mobileCategoryClearV74')){cancelMoneyRefresh();if(autoDesktopMq.matches&&$('desktopAutoFilterV9343'))$('desktopAutoFilterV9343').setAttribute('aria-pressed','false');limit=null;selected.clear();draft.clear();close(false);input.value='';input.setAttribute('aria-invalid','false');options();setTimeout(refresh,0)}else if(e.target.closest('#tableHead th:not([data-application-v907]),[data-cdi-sort],#mobileSortToolbar button,[data-mobile-sort-field],[data-mobile-sort-dir]')){if(order){order='';$('applicationOrderV902').value='';setTimeout(refresh,0)}}},true);
+ document.addEventListener('click',e=>{if(e.target.closest('#clearFiltersTop,#mobileCategoryClearV74')||(autoMobileMq.matches&&e.target.closest('#clearAllV903'))){if(autoMobileMq.matches&&e.target.closest('#clearFiltersTop,#clearAllV903'))autoMobileSelected=false;cancelMoneyRefresh();if(autoDesktopMq.matches&&$('desktopAutoFilterV9343'))$('desktopAutoFilterV9343').setAttribute('aria-pressed','false');limit=null;selected.clear();draft.clear();close(false);input.value='';input.setAttribute('aria-invalid','false');options();setTimeout(refresh,0)}else if(e.target.closest('#tableHead th:not([data-application-v907]),[data-cdi-sort],#mobileSortToolbar button,[data-mobile-sort-field],[data-mobile-sort-dir]')){if(order){order='';$('applicationOrderV902').value='';setTimeout(refresh,0)}}},true);
 }
 function positionSort(){const select=$('applicationOrderV902'),toolbar=document.querySelector('#fundFilterShell .desktop-cdi-sort-control'),controls=document.querySelector('#applicationFilterV902 .application-controls-v902');if(!select||!toolbar||!controls)return;const target=matchMedia('(min-width: 821px)').matches?toolbar:controls;if(select.parentElement!==target)target.append(select)}
 function syncFundReferencesV918(){
@@ -8704,6 +8723,7 @@ function syncFundReferencesV918(){
 }
 function summary(){
  syncAutoDesktop();
+ syncAutoMobile();
  positionSort();
  syncFundReferencesV918();
  const sort=$('applicationOrderV902');
@@ -8804,7 +8824,7 @@ function start(){
  try{
  const result=original.apply(this,arguments);
  previewBase=Array.isArray(filtered)?filtered.slice():[];
- if(Array.isArray(filtered)&&(limit!==null||selected.size||order||autoActive()||window.__mobileExclusionsV9328117?.enabled())){
+ if(Array.isArray(filtered)&&(limit!==null||selected.size||order||autoActive()||autoMobileActive()||window.__mobileExclusionsV9328117?.enabled())){
  filtered=filtered.filter(r=>matchesExtra(r,selected));
  if(order)filtered.sort((a,b)=>{const x=min(a),y=min(b);return x===null?(y===null?0:1):y===null?-1:order==='asc'?x-y:y-x});
  currentPage=1;expandedRows.clear();if(typeof fundDetailFocusIdxV700!=='undefined')fundDetailFocusIdxV700=null;
@@ -11617,7 +11637,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(loaded||!mq.matches)return;
   loaded=true;
   const script=document.createElement('script');
-  script.src='mobile-catalog-v932862.js?v=9328123';
+  script.src='mobile-catalog-v932862.js?v=R135';
   script.onerror=function(){loaded=false;script.remove();};
   document.head.appendChild(script);
  }
@@ -15404,6 +15424,22 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  html[data-mobile-foundation-v932860] #mf860Header .mf860-logo img{display:block;width:100%;height:100%;object-fit:contain}
  @media(max-width:340px){html[data-mobile-foundation-v932860] #mf860Header .mf134-independent{font-size:9px}}
 }
+</style>
+<!-- R135: filtro operacional rápido e identificação exclusiva do catálogo mobile. -->
+<style id="mobile-auto-r135">
+@media(max-width:820px){
+ html[data-mobile-catalog-v932862][data-v875-view="catalogo"] #fundFilterShell #mc135Auto{display:flex!important;align-items:center!important;gap:8px!important;box-sizing:border-box!important;width:100%!important;min-height:44px!important;padding:7px 9px!important;margin:0!important;background:#101724!important;border:1px solid #344155!important;border-radius:8px!important;color:#c1cbda!important;text-align:left!important;font:550 12px/1.3 Inter,system-ui,sans-serif!important;cursor:pointer;touch-action:manipulation}
+ html[data-mobile-catalog-v932862] #mc135Auto svg{width:17px;height:17px;flex:0 0 17px}
+ html[data-mobile-catalog-v932862] #mc135Auto .mc135-label{flex:1;min-width:0}
+ html[data-mobile-catalog-v932862] #mc135AutoCount{font:650 12px/1.3 Inter,system-ui,sans-serif;color:#e5b44f;font-variant-numeric:tabular-nums}
+ html[data-mobile-catalog-v932862][data-v875-view="catalogo"] #fundFilterShell #mc135Auto[aria-pressed="true"]{color:#efcf86!important;background:#292318!important;border-color:#a18145!important}
+ html[data-mobile-catalog-v932862] #mc135Auto:focus-visible{outline:2px solid #e5a93c!important;outline-offset:-2px}
+ html[data-mobile-catalog-v932862] #mc135Auto:disabled{opacity:.55;cursor:default}
+ html[data-mobile-catalog-v932862] #mobileFundCards .mc135AutoMark{display:inline-flex!important;align-items:center;gap:3px;padding:2px 5px;border:1px solid #695632;border-radius:5px;color:#eac47e;background:#262218;font:550 10px/1.25 Inter,system-ui,sans-serif;white-space:normal}
+ html[data-mobile-catalog-v932862] #mobileFundCards .mc135AutoMark svg{width:12px;height:12px;flex:0 0 12px}
+ html[data-mobile-catalog-v932862] #mobileFundCards .mc120Identity .mc135AutoMark{border:0;padding:0;background:none;font-size:10px;align-self:flex-start}
+}
+@media(min-width:821px){#mc135Auto,.mc135AutoMark{display:none!important}}
 </style>
 </body>
 </html>
