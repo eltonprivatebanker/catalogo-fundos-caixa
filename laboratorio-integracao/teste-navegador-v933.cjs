@@ -4,7 +4,7 @@ const base=process.env.TEST_URL||"http://127.0.0.1:8765/";
 (async()=>{
  const browser=await chromium.launch({headless:true});
  async function run(viewport,mobile){
-  const context=await browser.newContext({viewport,isMobile:mobile,hasTouch:mobile});
+  const context=await browser.newContext({viewport,isMobile:mobile,hasTouch:mobile,serviceWorkers:"block"});
   const page=await context.newPage();
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
   const ready=()=>page.waitForFunction(()=>window.__V932_AUDIT__?.total===210&&typeof allRows!=="undefined"&&allRows.length===210,{},{timeout:90000});
@@ -37,10 +37,14 @@ const base=process.env.TEST_URL||"http://127.0.0.1:8765/";
    assert.ok(r.total>0&&r.correct);if(mobile)assert.equal(r.mobile,true);
   }
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);assert.ok(overflow<=4,"Overflow horizontal: "+overflow);
-  await page.route("**/previa-dinamica/atual.json",r=>r.fulfill({status:503,body:"indisponível"}));
-  await page.goto(base+"index.html?financeiro=previa#catalogo",{waitUntil:"domcontentloaded"});await ready();
+  let intercepted=0;
+  const pointerURL=u=>u.pathname.endsWith("/previa-dinamica/atual.json");
+  await page.route(pointerURL,async r=>{intercepted++;await r.fulfill({status:503,body:"indisponível"});});
+  // Alterar apenas o hash não recarrega o documento nem executa o bootstrap.
+  await page.goto(base+"index.html?financeiro=previa&teste=recuperacao#catalogo",{waitUntil:"domcontentloaded"});await ready();
+  assert.ok(intercepted>0,"A simulação HTTP 503 precisa interceptar o ponteiro");
   assert.equal(await page.evaluate(()=>window.__v933Load.mode),"reserva");
-  await page.unroute("**/previa-dinamica/atual.json");
+  await page.unroute(pointerURL);
   assert.ok(!errors.some(x=>/v93295|v933|v927Cdi|comparSet/.test(x)),errors.join("\n"));
   console.log("V933 navegador",mobile?"mobile":"desktop","OK",JSON.stringify(result),"erros não classificados",errors);
   await context.close();
