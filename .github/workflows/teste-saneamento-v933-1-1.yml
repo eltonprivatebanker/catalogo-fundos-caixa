@@ -1,0 +1,29 @@
+name: V933.1.1 - Auditoria isolada
+on:
+  push:
+    branches: ['Testes-da-versão-01']
+    paths:
+      - '.github/workflows/teste-saneamento-v933-1-1.yml'
+      - 'laboratorio-integracao/*v933-1*.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  auditoria:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Testes de saneamento e reconciliacao
+        run: |
+          set -euo pipefail
+          node laboratorio-integracao/teste-saneamento-v933-1.mjs
+          node laboratorio-integracao/teste-reconciliacao-v933-1-1.mjs
+          node laboratorio-integracao/reconciliar-v933-1-1.mjs > /tmp/reconciliacao-v933-1-1.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reconciliacao-v933-1-1
+          path: /tmp/reconciliacao-v933-1-1.json
