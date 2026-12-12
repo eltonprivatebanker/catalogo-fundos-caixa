@@ -1,0 +1,65 @@
+name: V933.3 - Pre-homologacao financeira
+on:
+  push:
+    branches: ['Testes-da-versão-01']
+    paths:
+      - '.github/workflows/homologacao-v933-3.yml'
+      - 'laboratorio-integracao/homologar-v933-3.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  homologacao:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with:
+          name: reconstrucao-financeira-v933-2
+          run-id: '48935412122'
+          github-token: ${{ github.token }}
+          path: /tmp/original
+      - uses: actions/download-artifact@v4
+        with:
+          name: reauditoria-financeira-v933-2-1
+          run-id: '48936224528'
+          github-token: ${{ github.token }}
+          path: /tmp/reauditoria
+      - name: Validar origens e criterios de bloqueio
+        run: |
+          set -euo pipefail
+          echo 'ec6054b6b4524b3bc121cba468acc6e395a038239868945b459c6ca7e69300fc  /tmp/original/reconstrucao.json' | sha256sum -c -
+          echo '257d6f324be69e9c0c6a802ebe8c44c346167c84a0020b718edb0aff73d03c29  /tmp/original/conferencia.json' | sha256sum -c -
+          python laboratorio-integracao/reauditar-v933-2-1.py /tmp/original/reconstrucao.json > /tmp/reauditoria-recalculada.json
+          cmp /tmp/reauditoria/reauditoria.json /tmp/reauditoria-recalculada.json
+          python - <<'PY'
+          import runpy
+          m=runpy.run_path('laboratorio-integracao/homologar-v933-3.py')
+          r={'inicio_janela':'2026-11-19','referencia_comum':'2026-11-23','cdi_diario':[['2026-11-19','.05'],['2026-11-23','.05']]}
+          assert m['calendar_check'](r)['status']=='concordante_b3'
+          r['cdi_diario'].pop()
+          assert m['calendar_check'](r)['ausentes']==['2026-11-23']
+          assert not m['gate']([{'id':'x','status':'aprovado'}])['liberar']
+          assert m['gate']([{'id':'x','status':'pendente'}])['impedimentos']==['x']
+          print('Testes de calendario e gate OK')
+          PY
+      - name: Auditar calendario cadastro e documentos oficiais
+        run: |
+          set -euo pipefail
+          python laboratorio-integracao/homologar-v933-3.py /tmp/original/reconstrucao.json /tmp/reauditoria/reauditoria.json /tmp/original/conferencia.json > /tmp/homologacao.json
+          python - <<'PY'
+          import json
+          r=json.load(open('/tmp/homologacao.json'))
+          assert r['resumo']['total']==210
+          assert all(x[k] is False for x in [r,*r['registros']] for k in ('homologado','publicar','aplicar'))
+          assert not r['gate']['liberar']
+          for key in ('resumo','calendario','fontes_eventos','criterios','gate'):
+              print(key,json.dumps(r[key],ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pre-homologacao-v933-3
+          path: /tmp/homologacao.json
+          if-no-files-found: error
