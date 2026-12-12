@@ -7086,7 +7086,7 @@ html body #sec-fundos #mainTable#mainTable td.col-fundo a.fundo-cell-name .deskt
       b.setAttribute('aria-pressed',String(spec.key===fxAssetV932853));
       b.querySelector('strong').textContent=fxMoneyV932853(series,series.last?.value);
       var refEl=b.querySelector('.fx-ref');refEl.hidden=!!shared&&!series.idx.fallback;refEl.textContent=(shared?'':('Ref. '+(series.ref?isoDate(series.ref):series.last?fxMonthV932853(series.last.key):'—')))+(series.idx.fallback?(shared?'Cache':' · cache'):'');
-      var change=b.querySelector('.fx-change');change.className='fx-change '+fxSignV932853(monthly);change.textContent=(series.partial?'Mês parcial: ':'Último mês: ')+pct(monthly);
+      var change=b.querySelector('.fx-change');change.className='fx-change '+fxSignV932853(monthly);change.textContent=(series.partial?(fx112Mq.matches?'Mês parcial: ':'No mês: '):'Último mês: ')+pct(monthly);
       var tr=fxNodeV932853('tr'),th=fxNodeV932853('th',spec.name);th.scope='row';th.style.setProperty('--fx-series',spec.color);tr.append(th,fxReturnCellV932854(series,'month',monthly,series.points.get(fxShiftV932853(series.last?.key,-1))));
       ['year','12m','24m','36m'].forEach(function(range){
         var w=fxWindowV932853(series,range),field=range==='year'?'acum_ano':'acum_'+range,td=fxReturnCellV932854(series,range,w.ret,w.base);
@@ -7103,6 +7103,19 @@ html body #sec-fundos #mainTable#mainTable td.col-fundo a.fundo-cell-name .deskt
       ['month','year','12m','24m','36m'].forEach(function(range,i){var row=body.insertRow(),th=fxNodeV932853('th',i===0?'Mês':i===1?(years.length===1?years[0]:'Ano'):range.toUpperCase());th.scope='row';row.append(th);fxModelV932853.forEach(function(series){var w=fxWindowV932853(series,range);row.append(fxReturnCellV932854(series,range,w.ret,w.base));});});
     }else mt?.remove();
     originalScroll.hidden=mobile&&!!mt;originalScroll.scrollLeft=0;
+    // V934.45 — refinamento de Câmbio e Ouro somente desktop; reversível ao redimensionar.
+    var returnsBlock=originalScroll.closest('.fx-block'),returnsHead=returnsBlock.querySelector('.fx-head'),returnsTitle=returnsHead.querySelector('h4'),returnsHint=returnsHead.querySelector('small');
+    returnsTitle.textContent=mobile?'Variação acumulada':'Desempenho por período';
+    returnsHint.textContent=mobile?'Até a última referência · pode incluir mês parcial':('Até a última referência'+(fxModelV932853.some(x=>x.partial)?' · mês atual parcial em uma ou mais séries':''));
+    var auditNotice=el('fxDesktopAuditV93445');
+    if(!mobile&&audit.length){
+      if(!auditNotice){auditNotice=fxNodeV932853('p',null,'fx-audit-notice-v93445');auditNotice.id='fxDesktopAuditV93445';returnsBlock.append(auditNotice);}
+      auditNotice.textContent='Em conferência: há divergências entre acumulados da base e da janela exibida. Consulte Fontes e metodologia.';
+    }else auditNotice?.remove();
+    el('fxMonthlyDetailsV932854').querySelector('summary > span').textContent=mobile?'Fechamentos mensais':'Histórico mensal';
+    var fxStatsLayout=el('fxStatsV932853'),fxWrapLayout=el('fxWrapV932853'),fxMsgLayout=el('fxChartMsgV932853');
+    if(mobile){if(fxStatsLayout.previousElementSibling!==fxMsgLayout)fxMsgLayout.after(fxStatsLayout);}
+    else if(fxStatsLayout.nextElementSibling!==fxWrapLayout)fxWrapLayout.before(fxStatsLayout);
     if(focusAsset&&focusRange){var target=mobile?mt:returns;var next=target?.querySelector('[data-fx-asset="'+focusAsset+'"][data-fx-range="'+focusRange+'"]');if(next&&!next.disabled)next.focus({preventScroll:true});}
     var series=fxModelV932853.find(function(x){return x.spec.key===fxAssetV932853;})||fxModelV932853[0],w=fxWindowV932853(series,fxRangeV932853);
     el('fxDeskV932853').querySelectorAll('.fx-controls [data-fx-range]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.fxRange===fxRangeV932853));if(b.dataset.fxRange==='year')b.textContent=series.last?.key?.slice(0,4)||'Ano';});
@@ -7114,7 +7127,7 @@ html body #sec-fundos #mainTable#mainTable td.col-fundo a.fundo-cell-name .deskt
     var chosen=history.filter(function(p){return !series.partial||p.key!==series.last?.key;}).slice(0,6);if(series.partial&&series.last)chosen.unshift(series.last);
     chosen.forEach(function(p){var partial=series.partial&&p.key===series.last?.key,tr=fxNodeV932853('tr'),th=fxNodeV932853('th',fxMonthV932853(p.key)+(partial?(mobile?'*':' · parcial'):''),partial?'fx-partial':'');th.scope='row';if(partial&&mobile)th.setAttribute('aria-label',fxMonthV932853(p.key)+' · mês parcial');var ret=fxMonthlyReturnV932853(series,p);var quote=mobile?Number(p.value).toLocaleString('pt-BR',{minimumFractionDigits:series.spec.digits,maximumFractionDigits:series.spec.digits}):fxMoneyV932853(series,p.value);tr.append(th,fxNodeV932853('td',quote),fxNodeV932853('td',pct(ret),fxSignV932853(ret)));rows.appendChild(tr);});
     if(!chosen.length){var tr=fxNodeV932853('tr'),td=fxNodeV932853('td','Histórico indisponível.');td.colSpan=3;tr.appendChild(td);rows.appendChild(tr);}
-    setText('fxMonthlyLabelV932853',mobile?series.spec.name+' · '+series.spec.unit+(series.partial?' · * mês parcial':''):series.spec.name+' · até 6 competências fechadas'+(series.partial?' + mês parcial':''));
+    setText('fxMonthlyLabelV932853',mobile?series.spec.name+' · '+series.spec.unit+(series.partial?' · * mês parcial':''):series.spec.name+' · '+series.spec.unit+(series.partial?' · inclui mês parcial':''));
     var monthlyScroll=rows.closest('.fx-scroll');if(monthlyScroll&&mobile)monthlyScroll.scrollLeft=0;
     setText('fxAuditV932853',audit.length?'Conferência dos acumulados: '+audit.join(' ')+' Os campos originais não foram alterados.':'Os acumulados usam a mesma cotação-base do gráfico.');
     setText('fxSourceV932853','Base: mercado_atual.json · processamento: '+String(jsonData?.atualizado_em||'não informado')+'.'+(fxModelV932853.some(function(x){return !!x.idx.fallback;})?' Há referência em cache; confira as datas.':''));
@@ -14964,7 +14977,7 @@ html.v875-real[data-v875-view="mercado"][data-v875-market="curva"] #diFuturoV719
   const source=fx.querySelector('#fxSourceV932853');
   if(!fx.querySelector('.fx-brief-v93444')){
    const brief=document.createElement('div');brief.className='fx-brief-v93444';
-   brief.innerHTML='<strong>Fontes:</strong> dólar PTAX de venda (BCB) e ouro futuro COMEX, não ouro à vista. <a href="https://www.bcb.gov.br/estabilidadefinanceira/historicocotacoes" target="_blank" rel="noopener noreferrer">Histórico oficial PTAX ↗</a>.<br><strong>Critérios:</strong> variação entre cotações de referência; os períodos podem incluir mês parcial. Valores indicativos, sem custos, taxas ou tributos. <small></small>';
+   brief.innerHTML='Dólar: PTAX de venda (BCB). Ouro: contratos futuros COMEX, não ouro à vista. Variações entre referências, sem custos ou tributos. <a href="https://www.bcb.gov.br/estabilidadefinanceira/historicocotacoes" target="_blank" rel="noopener noreferrer">Histórico oficial PTAX ↗</a><small></small>';
    const btn=document.createElement('button');btn.type='button';btn.className='fx-tech-toggle-v93444';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','fxAuditV932853 fxSourceV932853');btn.textContent='▸ Metodologia detalhada e conferência dos dados';
    btn.addEventListener('click',()=>{const on=fx.toggleAttribute('data-fx-tech-v93444');btn.setAttribute('aria-expanded',String(on));btn.textContent=(on?'▾':'▸')+' Metodologia detalhada e conferência dos dados'});
    fx.querySelector('summary').after(brief,btn);fx.setAttribute('data-fx-brief-v93444','');
@@ -15020,6 +15033,22 @@ html.v875-real[data-v875-view="mercado"][data-v875-market="curva"] body #sec-gra
 html.v875-real[data-v875-view="mercado"][data-v875-market="curva"] body #sec-graficos#sec-graficos #diFuturoV719#diFuturoV719#diFuturoV719#diFuturoV719 .di-native-footer-v719{margin:2px 0 0!important;padding:4px 0 0!important}
 html.v875-real[data-v875-view="mercado"][data-v875-market="curva"] body #sec-graficos#sec-graficos #diFuturoV719#diFuturoV719#diFuturoV719#diFuturoV719{margin-bottom:0!important}
 html[data-mobile-foundation-v932860].v875-real[data-v875-view="mercado"][data-v875-market="curva"] body #topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo.page{padding-bottom:calc(var(--mf860-nav-height,56px) + env(safe-area-inset-bottom,0px) + 8px)!important;margin-bottom:0!important}
+}
+</style>
+
+<style id="desktop-fx-hierarchy-v93445">
+@media(min-width:821px){
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853#fxDeskV932853 .fx-quotes{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853#fxDeskV932853 .fx-quotes>button{padding:10px 12px!important;gap:4px 8px!important;align-content:start!important;grid-template-columns:minmax(0,1fr) auto!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853#fxDeskV932853 .fx-quotes>button strong{grid-column:1/-1!important;font-size:clamp(20px,2vw,28px)!important;line-height:1.2!important;white-space:normal!important;overflow-wrap:anywhere}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853#fxDeskV932853 .fx-quotes>button .fx-unit{grid-column:1/-1!important;text-align:left!important;color:#a2afc3!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853#fxDeskV932853 .fx-quotes>button .fx-change{font-weight:650!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853#fxDeskV932853 .fx-stats{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;margin:5px 0 9px!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853#fxDeskV932853 .fx-stats>div{align-items:flex-start!important;text-align:left!important;padding:8px 10px!important;gap:3px!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853#fxDeskV932853 .fx-stats strong{font-size:clamp(14px,1.5vw,19px)!important;overflow-wrap:anywhere}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853#fxDeskV932853 .fx-audit-notice-v93445{font:400 11px/1.45 Inter,system-ui,sans-serif!important;color:#d9b779!important;margin:6px 0 0!important;padding:5px 0 0!important;border-top:1px solid #273447}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853#fxDeskV932853 .fx-controls button{min-width:42px!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #sec-dolar#sec-dolar>#fxDeskV932853#fxDeskV932853 .fx-monthly summary{gap:8px!important}
 }
 </style>
 </body>
