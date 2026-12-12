@@ -1,0 +1,45 @@
+const {chromium}=require("playwright"),assert=require("node:assert/strict"),fs=require("node:fs");
+const ptr=JSON.parse(fs.readFileSync("laboratorio-integracao/publicacao-v934/atual.json"));
+const reserve=JSON.parse(fs.readFileSync("laboratorio-integracao/publicacao-v934/reserva.json"));
+const expected=Object.fromEntries(Object.entries(ptr.resumo.datas_financeiras).map(([d,n])=>[d==="sem_cota"?d:d.split("-").reverse().join("/"),n]));
+const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").sort().reverse();
+(async()=>{
+ const browser=await chromium.launch({headless:true});const root="http://127.0.0.1:8765/index.html";
+ const ready=p=>p.waitForFunction(()=>window.__V932_AUDIT__?.total===210&&typeof allRows!=="undefined"&&allRows.length===210,{},{timeout:90000});
+ try{
+ for(const width of [1440,390]){
+  const c=await browser.newContext({viewport:{width,height:900},isMobile:width===390,hasTouch:width===390,serviceWorkers:"block"});
+  const p=await c.newPage();await p.goto(root+"#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
+  const s=await p.evaluate(()=>{
+   const counts={};for(const r of allRows){const k=r["Data Rentabilidade Ref"]||"sem_cota";counts[k]=(counts[k]||0)+1;}
+   return {counts,ref:window.__V932_AUDIT__.asof,hash:window.__V932_AUDIT__.snapshotHash,mode:window.__v934PublicacaoSeletiva};
+  });
+  assert.deepEqual(s.counts,expected);assert.equal(s.hash,ptr.sha256_payload);assert.equal(s.ref,dates[0]);assert.equal(s.mode,true);
+  assert.equal(await p.locator("#v934Notice select").isVisible(),false);
+  const notice=await p.locator("#v934Notice span").textContent();
+  assert.ok(notice.indexOf(dates[0].split("-").reverse().join("/"))>=0);
+  assert.ok(!notice.includes("sem cota")||notice.indexOf("sem cota")>notice.indexOf(dates[0].split("-").reverse().join("/")));
+  await p.evaluate(()=>location.hash="#rankings");
+  await p.locator("#v934Notice select").waitFor({state:"visible",timeout:30000});
+  for(const d of dates){
+   await p.locator("#v934Notice select").selectOption(d);
+   assert.ok(await p.evaluate(d=>{const r=v93295RankRows(allRows);return r.length>0&&r.every(x=>x["Data Rentabilidade Ref"]===d.split("-").reverse().join("/"));},d));
+   if(width===390)assert.ok(await p.evaluate(d=>{const s=window.__rankingMobileSnapshotV932887({period:"12m",mobilePresentationV894:true});return s.loaded&&s.rows.every(x=>x.row["Data Rentabilidade Ref"]===d.split("-").reverse().join("/"));},d));
+  }
+  const compare=await p.evaluate(()=>{
+   const gs=v93295Preview.grupos_comparaveis.filter(g=>g.periodo==="dia");
+   const group=gs.find(g=>g.total>=2),other=gs.find(g=>g.fim!==group.fim);
+   const find=id=>allRows.findIndex(r=>v921Code(r.codfundo)===id);
+   const a=find(group.siicos[0]),b=find(group.siicos[1]),c=other?find(other.siicos[0]):-1;
+   comparSet.clear();comparToggle(a,allRows[a]);comparToggle(b,allRows[b]);const valid=comparSet.size;if(c>=0)comparToggle(c,allRows[c]);const blocked=comparSet.size;comparSet.clear();comparUpdateBar();return {valid,blocked};
+  });assert.equal(compare.valid,2);assert.equal(compare.blocked,2);
+  await p.evaluate(()=>location.hash="#indicadores");await p.locator("#v934Notice select").waitFor({state:"hidden",timeout:30000});
+  await p.route("**/publicacao-v934/atual.json",r=>r.fulfill({status:503,body:"teste"}));
+  await p.goto(root+"?teste=reserva#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
+  assert.equal(await p.evaluate(()=>window.__v934Reserva),true);assert.equal(await p.evaluate(()=>window.__V932_AUDIT__.snapshotHash),reserve.sha256_payload);
+  assert.ok((await p.locator("#v934Notice span").textContent()).includes("Base de reserva"));
+  await p.goto(root+"?financeiro=anterior#catalogo",{waitUntil:"domcontentloaded"});await ready(p);assert.equal(await p.evaluate(()=>window.__V932_AUDIT__.asof),"2026-12-08");
+  console.log("V934.1 OK",width,JSON.stringify(s));await c.close();
+ }
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exit(1)});
