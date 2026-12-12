@@ -42,8 +42,24 @@ function restoreCopy(){
 function active(){return mq.matches&&root.dataset.v875View==='catalogo';}
 function change(el,value){if(!el)return;el.value=value;el.dispatchEvent(new Event('change',{bubbles:true}));}
 function open(value){shell?.toggleAttribute('data-mc862-open',value);toggle?.setAttribute('aria-expanded',String(value));}
+// V932.8.117 — exclusões independentes da análise, somente mobile.
+let exclusionBox=null;
+const exclusionState=window.__mobileExclusionsV9328117.catalog;
+function syncExclusions(){for(const key of ['mono','fmp']){const c=$('mc117-'+key);if(c)c.checked=exclusionState[key];}}
+function mountExclusions(){
+ exclusionBox=document.createElement('fieldset');exclusionBox.id='mc117Exclusions';
+ const legend=document.createElement('legend');legend.textContent='Exclusões da análise';exclusionBox.append(legend);
+ for(const [key,label] of [['mono','Excluir fundos monoação'],['fmp','Excluir FMP / FGTS']]){
+  const row=document.createElement('label'),c=document.createElement('input'),t=document.createElement('span');
+  c.type='checkbox';c.id='mc117-'+key;c.checked=exclusionState[key];t.textContent=label;
+  c.addEventListener('change',()=>{if(!active())return;exclusionState[key]=c.checked;window.applyFilter?.();schedule();});
+  row.append(c,t);exclusionBox.append(row);
+ }
+ shell.append(exclusionBox);
+}
+function resetExclusions(){if(!mq.matches)return;exclusionState.mono=exclusionState.fmp=false;syncExclusions();}
 function filterCount(){
- return [!!$('mobileAudienceSelectV609')?.value,!!$('mobileCategorySelectV74')?.value,!!$('mobileRiskSelectV198')?.value,!!$('applicationLimitV902')?.value.trim(),!!$('toggleSemDados')?.checked,!!$('strategyToggleV901')?.classList.contains('v915-selected')].filter(Boolean).length;
+ return [!!$('mobileAudienceSelectV609')?.value,!!$('mobileCategorySelectV74')?.value,!!$('mobileRiskSelectV198')?.value,!!$('applicationLimitV902')?.value.trim(),!!$('toggleSemDados')?.checked,!!$('strategyToggleV901')?.classList.contains('v915-selected'),exclusionState.mono,exclusionState.fmp].filter(Boolean).length;
 }
 // V932.8.67: a aplicação continua instantânea pelo motor nativo.
 // O botão apenas conclui a edição e recolhe o painel.
@@ -563,6 +579,8 @@ function present(card){
 function mc870SyncChips(){
  if(!mc870Chips)return;
  const entries=[];
+ if(exclusionState.mono)entries.push({id:'mc117-mono',label:'Sem monoação'});
+ if(exclusionState.fmp)entries.push({id:'mc117-fmp',label:'Sem FMP / FGTS'});
  for(const id of ['mobileAudienceSelectV609','mobileCategorySelectV74','mobileRiskSelectV198']){
   const el=$(id);if(el?.value)entries.push({id,label:el.selectedOptions[0]?.textContent.trim()||el.value});
  }
@@ -583,7 +601,7 @@ function mc870SyncChips(){
    if(!active())return;
    const el=$(entry.id);if(!el)return;
    if(entry.id==='strategyToggleV901')el.dispatchEvent(new CustomEvent('ux928-remove-strategy',{detail:entry.value}));
-   else if(entry.id==='toggleSemDados'||entry.id==='applicationClearV902')el.click();
+   else if(entry.id==='toggleSemDados'||entry.id==='applicationClearV902'||entry.id.startsWith('mc117-'))el.click();
    else change(el,'');
    schedule();
   });
@@ -652,7 +670,7 @@ function schedule(){if(!queued){queued=true;requestAnimationFrame(sync);}}
 function disable(){
  mc868RestoreMenus();
  mc870PaginationObserver?.disconnect();mc870PaginationObserver=null;mc870Chips?.remove();mc870Chips=null;mc870Pager?.remove();mc870Pager=null;
- observer?.disconnect();observer=null;searchObserver?.disconnect();searchObserver=null;searchJump?.remove();searchJump=null;restoreCardHierarchy();restoreCopy();clearDetailPresentation();open(false);toolbar?.remove();status?.remove();filterFooter?.remove();filterFooter=filterApply=null;
+ observer?.disconnect();observer=null;searchObserver?.disconnect();searchObserver=null;searchJump?.remove();searchJump=null;restoreCardHierarchy();restoreCopy();clearDetailPresentation();open(false);toolbar?.remove();status?.remove();filterFooter?.remove();filterFooter=filterApply=null;exclusionBox?.remove();exclusionBox=null;
  for(const [el,old] of originals){if(el.isConnected&&el.textContent===old.formatted)el.textContent=old.text;el.removeAttribute('data-mc862-sign');}
  originals.clear();cards?.querySelectorAll('.mc862Compare').forEach(b=>b.remove());
  cards?.querySelectorAll('[data-mc871-risk]').forEach(b=>b.removeAttribute('data-mc871-risk'));
@@ -684,7 +702,7 @@ function enable(){
   schedule();
  });
  root.setAttribute('data-mobile-catalog-v932862','');
- mountFilterFooter();
+ mountExclusions();mountFilterFooter();
  addSearchJump();
  observer=new MutationObserver(schedule);
  observer.observe(shell,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','aria-pressed','data-ux928-strategies']});
@@ -696,7 +714,8 @@ function init(){
  routeObserver=new MutationObserver(()=>{enable();syncCompareCount();syncSearchJump();});routeObserver.observe(root,{attributes:true,attributeFilter:['data-v875-view','data-mobile-foundation-v932860','data-mf860-keyboard']});
  const count=$('comparNavCountV723');if(count){countObserver=new MutationObserver(syncCompareCount);countObserver.observe(count,{subtree:true,childList:true,characterData:true});}
  window.addEventListener('scroll',syncSearchJump,{passive:true,capture:true});
- mq.addEventListener('change',enable);
+ mq.addEventListener('change',()=>{enable();if(exclusionState.mono||exclusionState.fmp)window.applyFilter?.();});
+ document.addEventListener('click',e=>{if(e.target.closest?.('#clearFiltersTop,#mobileCategoryClearV74,#clearAllV903')){const had=exclusionState.mono||exclusionState.fmp;resetExclusions();if(had&&mq.matches)setTimeout(()=>{window.applyFilter?.();schedule();},0);}},true);
  document.addEventListener('click',captureDetailIntent,true);
  document.addEventListener('input',schedule);document.addEventListener('change',schedule);document.addEventListener('click',schedule);
  document.addEventListener('elton:fund-cards-rendered',enable);
