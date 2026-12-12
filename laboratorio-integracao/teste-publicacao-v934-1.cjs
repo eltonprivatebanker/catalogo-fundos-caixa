@@ -22,12 +22,21 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
   assert.ok(notice.indexOf(dates[0].split("-").reverse().join("/"))>=0);
   assert.ok(!notice.includes("sem cota")||notice.indexOf("sem cota")>notice.indexOf(dates[0].split("-").reverse().join("/")));
   await p.evaluate(()=>location.hash="#rankings");
-  await p.locator("#v934Notice select").waitFor({state:"visible",timeout:30000});
-  assert.equal(await p.locator("#v934Notice span").isVisible(),false);
-  for(const d of dates){
-   await p.locator("#v934Notice select").selectOption(d);
-   assert.ok(await p.evaluate(d=>{const r=v93295RankRows(allRows);return r.length>0&&r.every(x=>x["Data Rentabilidade Ref"]===d.split("-").reverse().join("/"));},d));
-   if(width===390)assert.ok(await p.evaluate(d=>{const s=window.__rankingMobileSnapshotV932887({period:"12m",mobilePresentationV894:true});return s.loaded&&s.rows.every(x=>x.row["Data Rentabilidade Ref"]===d.split("-").reverse().join("/"));},d));
+  await p.waitForFunction(()=>document.documentElement.dataset.v875View==="rankings"&&document.getElementById("v934Notice")?.dataset.ready==="true",{},{timeout:30000});
+  if(width===1440){
+   assert.equal(await p.locator("#v934Notice select").isVisible(),false);
+   assert.equal(await p.locator("#v934Notice label").isVisible(),false);
+   assert.equal(await p.locator("#v934Notice").isVisible(),false);
+   assert.equal(await p.evaluate(()=>window.__v93295RankDate),dates[0]);
+   assert.ok(await p.evaluate(d=>{const r=v93295RankRows(allRows);return r.length>0&&r.every(x=>x["Data Rentabilidade Ref"]===d.split("-").reverse().join("/"));},dates[0]));
+  }else{
+   await p.locator("#v934Notice select").waitFor({state:"visible",timeout:30000});
+   assert.equal(await p.locator("#v934Notice span").isVisible(),false);
+   for(const d of dates){
+    await p.locator("#v934Notice select").selectOption(d);
+    assert.ok(await p.evaluate(d=>{const r=v93295RankRows(allRows);return r.length>0&&r.every(x=>x["Data Rentabilidade Ref"]===d.split("-").reverse().join("/"));},d));
+    if(width===390)assert.ok(await p.evaluate(d=>{const s=window.__rankingMobileSnapshotV932887({period:"12m",mobilePresentationV894:true});return s.loaded&&s.rows.every(x=>x.row["Data Rentabilidade Ref"]===d.split("-").reverse().join("/"));},d));
+   }
   }
   const compare=await p.evaluate(()=>{
    const gs=v93295Preview.grupos_comparaveis.filter(g=>g.periodo==="dia");
