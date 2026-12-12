@@ -108,6 +108,21 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
    await p.waitForFunction(()=>document.documentElement.dataset.v875Market==="juros");
    await marketBar.locator('button[data-v875-market="dolar"]').click();
    await p.waitForFunction(()=>document.documentElement.dataset.v875Market==="dolar");
+   const fxMethod=p.locator("#fxDeskV932853 > .fx-method");
+   await fxMethod.waitFor({state:"visible",timeout:30000});
+   await fxMethod.evaluate(el=>{el.open=true});
+   await p.waitForFunction(()=>document.getElementById("fxAuditV932853")?.textContent.trim()&&document.getElementById("fxSourceV932853")?.textContent.trim());
+   const fxGeometry=await fxMethod.evaluate(el=>{
+    const paragraphs=Array.from(el.querySelectorAll(":scope > p"));
+    return {count:paragraphs.length, max:paragraphs.map(p=>getComputedStyle(p).maxWidth),widths:paragraphs.map(p=>p.getBoundingClientRect().width),parent:el.clientWidth-parseFloat(getComputedStyle(el).paddingLeft)-parseFloat(getComputedStyle(el).paddingRight),link:paragraphs[0]?.querySelector("a")?.href};
+   });
+   assert.equal(fxGeometry.count,4);
+   assert.ok(fxGeometry.max.every(v=>v==="none"));
+   assert.ok(fxGeometry.widths.every(v=>v>=fxGeometry.parent*.95));
+   assert.equal(fxGeometry.link,"https://www.bcb.gov.br/estabilidadefinanceira/historicocotacoes");
+   await fxMethod.evaluate(el=>{el.open=false});
+   assert.equal(await fxMethod.locator("#fxAuditV932853").isVisible(),false);
+
    await marketBar.locator('button[data-v875-market="indicadores"]').click();
    await p.waitForFunction(()=>document.documentElement.dataset.v875Market==="indicadores");
   }
