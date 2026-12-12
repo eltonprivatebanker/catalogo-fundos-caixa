@@ -2475,7 +2475,7 @@ function syncDesktopNavUpdateV730(data,opcoes={}){
     const parts=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(audit.generated));
     const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));
     const stamp=formatarAtualizacaoHeader(p.day+'/'+p.month+'/'+p.year+' '+p.hour+':'+p.minute);
-    box.dataset.state='ok';main.textContent=stamp.compacto;main.title='Snapshot financeiro gerado em '+stamp.completo+' (Brasília)';sub.textContent='Snapshot CVM/BCB experimental';return;
+    box.dataset.state='ok';main.textContent=stamp.compacto;main.title='Snapshot financeiro gerado em '+stamp.completo+' (Brasília)';sub.textContent=audit.experimental?'Referências individuais · CVM/BCB':'Snapshot CVM/BCB experimental';return;
   }
 
   if(opcoes.cache){
@@ -7692,7 +7692,7 @@ function v93295Apply(rows,asset,assetHash,preview){
  for(const p of ['dia','mes','ano','12m']){const dates=new Set();for(const g of preview.grupos_comparaveis.filter(g=>g.periodo===p)){if(dates.has(g.fim))throw Error('Mais de um intervalo na mesma referência: '+p);dates.add(g.fim);}}
  v927CdiMap.clear();for(const x of plans){Object.assign(x.row,x.values);if(x.has)v927CdiMap.set(v927CdiKey(x.row),x.data);}
  const dates=Object.keys(preview.resumo.datas_financeiras).filter(d=>d!=='sem_cota').sort().reverse();
- return {counts,asof:dates[0],generated:preview.referencia_publica+'T00:00:00Z',financial:plans.filter(x=>x.has).length,byCode,dates};
+ return {counts,asof:dates[0],generated:window.__v93295ValidatedAt,financial:plans.filter(x=>x.has).length,byCode,dates};
 }
 
 async function carregarDados(){
