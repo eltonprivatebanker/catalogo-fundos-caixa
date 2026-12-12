@@ -1,0 +1,33 @@
+/* V933.3.2 — estilos exclusivamente da aba de homologação */
+#area-homologacao{min-width:0}
+#area-homologacao .h33-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+#area-homologacao .h33-kpi{text-align:left;background:var(--panel);padding:12px 14px;border-radius:10px;min-width:0;white-space:normal}
+#area-homologacao .h33-kpi[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+#area-homologacao .h33-kpi strong{display:block;font-size:25px;line-height:1.3}
+#area-homologacao .h33-kpi span{display:block;color:var(--muted);font-size:12px}
+#area-homologacao .h33-filters{display:grid;grid-template-columns:minmax(180px,2fr) repeat(4,minmax(110px,1fr)) auto;gap:8px;align-items:end}
+#area-homologacao .h33-filters label{display:grid;gap:4px;font-size:12px;color:var(--muted);min-width:0}
+#area-homologacao .h33-filters input,#area-homologacao .h33-filters select{min-width:0;width:100%}
+#area-homologacao .h33-work{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;align-items:start}
+#area-homologacao .h33-work>.panel{margin:0;min-width:0}
+#area-homologacao .h33-list{display:grid;gap:6px;margin:10px 0}
+#area-homologacao .h33-row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;text-align:left;min-width:0;white-space:normal;background:transparent;padding:10px 12px}
+#area-homologacao .h33-row[aria-pressed=true]{border-color:var(--accent);background:#302718}
+#area-homologacao .h33-row strong{font-size:13px;overflow-wrap:anywhere}
+#area-homologacao .h33-row small{font-size:11px;color:var(--muted)}
+#area-homologacao .h33-row .h33-state{grid-column:1/-1}
+#area-homologacao .h33-chip{font-size:11px;font-weight:650;white-space:nowrap;align-self:start;border:1px solid var(--line);padding:2px 7px;border-radius:5px}
+#area-homologacao .h33-p0{color:var(--bad)}#area-homologacao .h33-p1{color:var(--warn)}
+#area-homologacao .h33-detail{overflow-wrap:anywhere}
+#area-homologacao .h33-detail h3{font-size:15px;margin:8px 0}
+#area-homologacao .h33-detail h4{font-size:13px;margin:15px 0 6px}
+#area-homologacao .h33-detail details{border-top:1px solid var(--line);padding:10px 0}
+#area-homologacao .h33-detail summary{cursor:pointer;font-weight:600}
+#area-homologacao .h33-detail ul{padding-left:18px;margin:6px 0}
+#area-homologacao .h33-detail li{margin:5px 0}
+#area-homologacao .h33-detail textarea{display:block;width:100%;min-height:80px;resize:vertical;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--fg);padding:9px;font:inherit}
+#area-homologacao .h33-review{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+#area-homologacao .h33-review label{display:grid;gap:4px;margin:8px 0}
+#area-homologacao .h33-links{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:1100px){#area-homologacao .h33-filters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){#area-homologacao .h33-work{grid-template-columns:1fr}#area-homologacao .h33-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#area-homologacao .h33-filters{grid-template-columns:repeat(2,minmax(0,1fr))}#area-homologacao .h33-filters label:first-child{grid-column:1/-1}}
