@@ -1,0 +1,31 @@
+name: V932.8.117.1 - Exclusoes mobile
+on:
+  push:
+    branches: ['Testes-da-versão-01']
+    paths:
+      - '.github/workflows/exclusoes-mobile-v93281171.yml'
+      - 'laboratorio-integracao/teste-exclusoes-mobile-v93281171.cjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar Chromium
+        run: |
+          npm install --prefix /tmp/mobile-browser playwright@1.58.2
+          /tmp/mobile-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Conferir filtros mobile e isolamento desktop
+        run: |
+          set -euo pipefail
+          node --check mobile-catalog-v932862.js
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/mobile-server.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/index.html >/dev/null && break; sleep 1; done
+          NODE_PATH=/tmp/mobile-browser/node_modules node laboratorio-integracao/teste-exclusoes-mobile-v93281171.cjs
