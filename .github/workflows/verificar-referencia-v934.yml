@@ -25,6 +25,7 @@ jobs:
       - name: Testar calendario e consultar somente nova janela
         env:
           FINANCIAL_SOURCE_LOG: /tmp/fontes-v934.jsonl
+          PYTHONPATH: laboratorio-integracao
         run: |
           python laboratorio-integracao/rede_financeira_resiliente.py
           python -m py_compile laboratorio-integracao/ciclo-seletivo-v933-5.py laboratorio-integracao/verificar-referencia-v934.py
