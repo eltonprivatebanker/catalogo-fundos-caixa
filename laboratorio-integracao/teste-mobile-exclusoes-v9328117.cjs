@@ -1,0 +1,46 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const url='http://127.0.0.1:8765/index.html';
+(async()=>{const browser=await chromium.launch({headless:true});try{
+ for(const preview of [false,true]){
+ const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'});
+ const p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
+ await p.goto(url+(preview?'?financeiro=previa':'')+'#catalogo',{waitUntil:'domcontentloaded'});
+ const ready=()=>p.waitForFunction(()=>window.__V932_AUDIT__?.total===210&&typeof allRows!=='undefined'&&allRows.length===210&&typeof filtered!=='undefined'&&!!document.getElementById('mc117Exclusions'),{},{timeout:90000});
+ await ready();
+ const counts=await p.evaluate(()=>{const h=window.__mobileExclusionsV9328117;return {mono:allRows.filter(h.isMono).length,fmp:allRows.filter(h.isFmp).length,base:allRows.length,filtered:filtered.length}});
+ assert.deepEqual(counts,{mono:8,fmp:9,base:210,filtered:210});
+ const waitCount=n=>p.waitForFunction(n=>filtered.length===n,n);
+ await p.locator('#mc862Toggle').click();
+ await p.locator('#mc117-mono').check();await waitCount(202);
+ await p.locator('#mc117-fmp').check();await waitCount(193);
+ await p.locator('#mc117-mono').uncheck();await waitCount(201);
+ await p.locator('#mc117-mono').check();await waitCount(193);
+ await p.locator('#mc867FilterApply').click();assert.equal(await p.locator('#mc117Exclusions').isVisible(),false);
+ assert.match(await p.locator('#mc862Status').textContent(),/193 fundos encontrados/);
+ await p.getByRole('button',{name:'Remover filtro: Sem monoação',exact:true}).click();await waitCount(201);
+ await p.locator('#mc862Toggle').click();await p.locator('#mc867FilterClear').click();await waitCount(210);
+ assert.equal(await p.locator('#mc117-fmp').isChecked(),false);
+ await p.locator('#mc117-mono').check();await waitCount(202);
+ await p.setViewportSize({width:1440,height:900});await p.waitForFunction(()=>!matchMedia('(max-width:820px)').matches&&filtered.length===210);
+ assert.equal(await p.locator('#mc117Exclusions').count(),0);
+ await p.setViewportSize({width:390,height:844});await ready();await waitCount(202);
+ await p.locator('#mc862Toggle').click();await p.locator('#mc867FilterClear').click();await waitCount(210);
+ await p.evaluate(()=>location.hash='rankings');await p.waitForSelector('#mr887',{timeout:30000});
+ const snaps=await p.evaluate(()=>{const h=window.__mobileExclusionsV9328117,f=window.__rankingMobileSnapshotV932887,b={period:'12m',view:'geral',universe:'todos',mobilePresentationV894:true};const all=f(b),m=f({...b,mono:true}),n=f({...b,fmp:true}),both=f({...b,mono:true,fmp:true});return{all:all.total,mono:m.total,fmp:n.total,both:both.total,expected:all.rows.filter(x=>h.allow(x.row,{mono:true,fmp:true})).length,clean:both.rows.every(x=>h.allow(x.row,{mono:true,fmp:true}))}});
+ assert.equal(snaps.both,snaps.expected);assert.equal(snaps.clean,true);assert.ok(snaps.both<snaps.all);
+ await p.locator('#mr887 .mr893-extra').click();
+ await p.locator('#mr117-mono').check();await p.locator('#mr117-fmp').check();
+ assert.equal(await p.locator('#mr887 .mr895-chips button').count(),2);
+ await p.getByRole('button',{name:'Remover filtro: Sem monoação',exact:true}).click();assert.equal(await p.locator('#mr117-mono').isChecked(),false);
+ await p.locator('#mr887 .mr895-clear').click();assert.equal(await p.locator('#mr117-fmp').isChecked(),false);
+ assert.ok(!errors.some(x=>/mobileExclusions|mc117|mr117/.test(x)),errors.join('\n'));
+ console.log('V932.8.117 mobile OK',JSON.stringify({preview,counts,snaps}));
+ await ctx.close();
+ }
+ const ctx=await browser.newContext({viewport:{width:1440,height:900}}),p=await ctx.newPage();
+ await p.goto(url+'#catalogo',{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.__V932_AUDIT__?.total===210&&typeof filtered!=='undefined'&&filtered.length===210,{},{timeout:90000});
+ assert.equal(await p.locator('#mc117Exclusions').count(),0);
+ const v=await p.evaluate(()=>{const h=window.__mobileExclusionsV9328117;h.catalog.mono=h.catalog.fmp=true;applyFilter();return filtered.length});
+ assert.equal(v,210);console.log('V932.8.117 desktop intacto: '+v);await ctx.close();
+ }finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});
