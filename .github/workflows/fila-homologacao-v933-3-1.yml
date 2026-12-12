@@ -1,0 +1,61 @@
+name: V933.3.1 - Fila de homologacao
+on:
+  push:
+    branches: ['Testes-da-versão-01']
+    paths:
+      - '.github/workflows/fila-homologacao-v933-3-1.yml'
+      - 'laboratorio-integracao/fila-homologacao-v933-3-1.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fila:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with:
+          name: pre-homologacao-v933-3
+          run-id: '48937062378'
+          github-token: ${{ github.token }}
+          path: /tmp/homologacao
+      - uses: actions/download-artifact@v4
+        with:
+          name: reconstrucao-financeira-v933-2
+          run-id: '48935412122'
+          github-token: ${{ github.token }}
+          path: /tmp/reconstrucao
+      - name: Testar escopo e construir fila
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import runpy
+          m=runpy.run_path('laboratorio-integracao/fila-homologacao-v933-3-1.py')
+          x={'cnpj':'123','identidade':['123','S']}
+          assert m['doc_scope'](x,{'cnpj_fundo_classe':'123','id_subclasse':'G'})=='outra_subclasse'
+          assert m['doc_scope'](x,{'cnpj_fundo_classe':'123','id_subclasse':'S'})=='subclasse_exata'
+          assert m['doc_scope'](x,{'cnpj_fundo_classe':'456','id_subclasse':'S'})=='cnpj_relacionado_revisar'
+          PY
+          python laboratorio-integracao/fila-homologacao-v933-3-1.py /tmp/homologacao/homologacao.json /tmp/reconstrucao/reconstrucao.json > /tmp/fila.json
+          python - <<'PY'
+          import json
+          r=json.load(open('/tmp/fila.json'))
+          assert len(r['fila'])==len({x['siico'] for x in r['fila']})==210
+          assert r['calendario']['status']=='conciliado_na_janela'
+          assert r['calendario']['observadas']==r['calendario']['esperadas_ajustadas']==274
+          assert r['resumo']['documentos_associados']==1525
+          assert r['resumo']['fila']['P0_sem_serie']==6
+          assert r['resumo']['fila']['P1_excecao_financeira']==56
+          assert all(x[k] is False for x in [r,*r['fila']] for k in ('homologado','publicar','aplicar'))
+          assert all(d['conteudo_revisado'] is False for x in r['fila'] for d in x['documentos'])
+          assert not r['gate']['liberar']
+          print('calendario',json.dumps(r['calendario'],ensure_ascii=False))
+          print('resumo',json.dumps(r['resumo'],ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fila-homologacao-v933-3-1
+          path: /tmp/fila.json
+          if-no-files-found: error
