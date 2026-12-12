@@ -201,6 +201,224 @@ def write_revisao_v932_9(root, report):
     print("V932.9.1 " + json.dumps({k: v for k, v in report.items() if k != "registros"},
                                   ensure_ascii=False), flush=True)
 
+
+# V932.9.2 — reconciliação proposta e investigação da fonte.
+# Nenhuma alteração no snapshot, no mapa ativo, na política ou nos cálculos.
+def reconcile_v932_9_2(prior, audit, changes, candidate, result, review):
+    from decimal import Decimal
+    from diagnostico_cotas_cvm_v931_3 import ALIASES, fingerprint
+    from mapa_cadastral_cvm_v931_2 import evaluate, projection, active
+    def index(rows, key):
+        out = {r[key]: r for r in rows}
+        if len(out) != len(rows):
+            raise ValueError("SIICO duplicado na reconciliação")
+        return out
+    old = index(prior["registros"], "codigo_siico")
+    source = index(audit["registros"], "codigo_siico")
+    fin = index(candidate["registros"], "codigo_siico")
+    diag = index(result["registros"], "siico")
+    queues = index(review["registros"], "siico")
+    diffs = index(changes["registros"], "siico")
+    if not old.keys() == source.keys() == fin.keys() == diag.keys() == queues.keys():
+        raise ValueError("Inventário incompatível na reconciliação")
+    if not prior["sha256_asset"] == audit["sha256_asset"] == candidate["sha256_asset"]:
+        raise ValueError("Base comercial divergente")
+    items, events = [], []
+    fields = ("cnpj_financeiro", "id_subclasse", "tipo_fundo", "tipo_classe")
+    for sid, d in diag.items():
+        p, src, f, q = old[sid], source[sid], fin[sid], queues[sid]
+        before, proposed = d["anterior"], d["proposta_apenas_revisao"]
+        current = d["candidato_atual"]
+        if p.get("candidato") != before or f.get("candidato") != before:
+            raise ValueError("Motor financeiro mudou identidade: " + sid)
+        alias = False
+        strict = False
+        recovered = None
+        if before and proposed and d["evidencia_cadastral_consistente"]:
+            if (before.get("cnpj_financeiro") == src["cnpj_caixa"]
+                    and all(before.get(k) == proposed.get(k) for k in fields)
+                    and not q["identidade_proposta_duplicada"]):
+                classes = projection(src["classes_cvm"], (
+                    "ID_Registro_Fundo", "ID_Registro_Classe", "CNPJ_Classe",
+                    "Denominacao_Social", "Situacao", "Tipo_Classe"))
+                active_classes = [cl for cl in classes if active(cl)
+                                  and cl["CNPJ_Classe"] == src["cnpj_caixa"]]
+                if len(active_classes) == 1:
+                    cl = active_classes[0]
+                    if (current == proposed and current is not None
+                            and cl["ID_Registro_Classe"] == proposed["id_registro_classe"]
+                            and cl["ID_Registro_Fundo"] == proposed["id_registro_fundo"]):
+                        strict = True
+                        recovered = proposed
+                    elif (current is None and sid in ALIASES
+                          and diffs.get(sid, {}).get("status_atual") == "alias_evidencia_alterada"
+                          and before["id_registro_classe"] != cl["ID_Registro_Classe"]
+                          and cl["Denominacao_Social"] == p["evidencias"].get("nome_cvm")
+                          and p["evidencias"].get("alias_sha256") == ALIASES[sid][0]):
+                        alias = fingerprint(src, {**cl, "ID_Registro_Classe":
+                                                  before["id_registro_classe"]}) == ALIASES[sid][0]
+                        # Reaplicar todas as regras do mapeador, sem alterar o alias ativo.
+                        if alias:
+                            checked = evaluate({**src, "razao_social_caixa": cl["Denominacao_Social"]})
+                            if checked.get("candidato") == proposed:
+                                strict = True
+                                recovered = proposed
+        anchors = f.get("asset", {}).get("ancoras", [])
+        exact = {x["data"] for x in anchors if x["status"] == "exata"
+                 and x.get("asset") and x.get("cvm")
+                 and Decimal(x["asset"]) == Decimal(x["cvm"]) > 0}
+        divergent = [x for x in anchors if x["status"] == "divergente"]
+        available = f.get("cota_data_comum") is not None
+        if before is None:
+            status = "identidade_pendente"
+        elif not strict:
+            status = "revisao_cadastral"
+        elif not available:
+            status = "fonte_especifica_fii" if before.get("tipo_fundo") == "FII" else "sem_cota"
+        elif divergent or len(exact) < 2:
+            status = "revisao_financeira"
+        else:
+            status = "candidato_reconciliacao_alias" if alias else "candidato_reconciliacao_ids"
+        items.append({"siico": sid, "nome": d["nome"], "cnpj": d["cnpj"],
+                      "status": status, "categoria_anterior": d["categoria"],
+                      "alias_original_reproduzido": alias, "evidencia_revalidada": strict,
+                      "identidade_anterior": before, "identidade_proposta": recovered,
+                      "ancoras_exatas_distintas": len(exact), "ancoras_divergentes": len(divergent),
+                      "data_cota": candidate["data_referencia"] if available else None,
+                      "homologado": False, "publicar": False, "aplicar": False})
+        for x in divergent:
+            events.append({"siico": sid, "cnpj": (before or {}).get("cnpj_financeiro"),
+                           "subclasse": (before or {}).get("id_subclasse"),
+                           "data": x["data"], "asset": x.get("asset"), "cvm": x.get("cvm"),
+                           "outras_ancoras_exatas": len(exact),
+                           "cvm_datas_proximas": [], "datas_alternativas_exatas": [],
+                           "investigacao": "pendente", "divergencia_preservada": True})
+    # CNPJ + subclasse é a chave efetivamente usada na série diária CVM.
+    # Colisões impedem a promoção, inclusive entre propostas de filas diferentes.
+    keys = Counter((x["identidade_proposta"]["cnpj_financeiro"],
+                    x["identidade_proposta"].get("id_subclasse") or "")
+                   for x in items if x["identidade_proposta"])
+    for x in items:
+        c = x["identidade_proposta"]
+        if c and keys[(c["cnpj_financeiro"], c.get("id_subclasse") or "")] != 1:
+            x["status"] = "revisao_duplicidade"
+            x["identidade_proposta"] = None
+    return items, events
+
+def inspect_nearby_v932_9_2(events, series, window=3):
+    from datetime import date
+    from decimal import Decimal
+    for e in events:
+        target = date.fromisoformat(e["data"])
+        points, matches = [], []
+        for day, rows in sorted(series.get(e["cnpj"], {}).items()):
+            if abs((date.fromisoformat(day) - target).days) > window:
+                continue
+            same = [q for sub, q in rows if sub == (e["subclasse"] or "")]
+            if len(same) != 1 or same[0] is None or same[0] <= 0:
+                continue
+            q = same[0]
+            points.append({"data": day, "cota": str(q)})
+            if day != e["data"] and e["asset"] and q == Decimal(e["asset"]):
+                matches.append(day)
+        e["cvm_datas_proximas"] = points
+        e["datas_alternativas_exatas"] = matches
+        same_day = next((p["cota"] for p in points if p["data"] == e["data"]), None)
+        if same_day is None:
+            e["investigacao"] = "sem_cota_exata_na_data"
+        elif e["cvm"] is None or Decimal(same_day) != Decimal(e["cvm"]):
+            e["investigacao"] = "cvm_revisada_ou_coleta_divergente"
+        elif matches:
+            e["investigacao"] = "coincidencia_outra_data_revisar"
+        else:
+            e["investigacao"] = "sem_correspondencia_exata_na_janela"
+    return events
+
+def run_reconciliation_v932_9_2(root, prior, audit, changes, candidate, result, review):
+    from datetime import date, timedelta
+    from collections import defaultdict
+    from coletor_cvm_v926 import download_month, URL
+    import hashlib
+    import csv
+    items, events = reconcile_v932_9_2(prior, audit, changes, candidate, result, review)
+    focus = [e for e in events if e["data"] == "2026-11-17"]
+    months = sorted({(date.fromisoformat(e["data"]) + timedelta(days=i)).strftime("%Y%m")
+                     for e in focus for i in range(-3, 4)})
+    collection = "sem_eventos"
+    error = None
+    if focus:
+        try:
+            series = defaultdict(lambda: defaultdict(set))
+            ids = {e["cnpj"] for e in focus if e["cnpj"]}
+            for month in months:
+                for c, days in download_month(month, ids).items():
+                    for day, values in days.items():
+                        series[c][day].update(values)
+            inspect_nearby_v932_9_2(focus, series)
+            collection = "concluida"
+        except Exception as exc:
+            collection = "falha_coleta_auxiliar"
+            error = str(exc)[:500]
+            for e in focus:
+                e["investigacao"] = "coleta_auxiliar_indisponivel"
+    for e in events:
+        if e["data"] != "2026-11-17":
+            e["investigacao"] = "outra_data_revisao_independente"
+    dates = Counter(r.get("asset", {}).get("data") for r in candidate["registros"]
+                    if r.get("asset", {}).get("data"))
+    source_status = {"referencias_asset_snapshot": dict(dates),
+                     "referencia_financeira_cvm": candidate["data_referencia"],
+                     "fonte_asset": "snapshot comercial auditado; não é consulta ao portal ao vivo",
+                     "fonte_cvm": candidate.get("fonte_cvm"),
+                     "fonte_cdi": candidate.get("fonte_cdi"),
+                     "ultima_data_cdi": load(root / "diagnostico-datas-v932-4.json").get("ultima_data_cdi"),
+                     "causa_defasagem_confirmada": False}
+    report = {"versao": "932.9.2", "modo": "reconciliacao_experimental",
+              "homologado": False, "publicar": False, "aplicar": False,
+              "data_referencia": candidate["data_referencia"],
+              "sha256_asset": audit["sha256_asset"],
+              "sha256_cadastro_cvm": audit["sha256_cadastro_cvm"],
+              "sha256_entradas": {n: hashlib.sha256((root/n).read_bytes()).hexdigest() for n in
+                                  ("anterior.json", "auditoria.json", "candidato.json",
+                                   "divergencias-cadastrais.json", "diagnostico-v932-4.json",
+                                   "diagnostico-cadastral-v932-9-1.json")},
+              "total": len(items), "filas": dict(Counter(x["status"] for x in items)),
+              "aliases_originais_reproduzidos": sum(x["alias_original_reproduzido"] for x in items),
+              "fontes": source_status,
+              "divergencias_por_data": dict(Counter(e["data"] for e in events)),
+              "investigacao_17_11": {"estado": collection, "erro": error, "total": len(focus),
+                                    "janela_dias_corridos": 3, "fontes": [URL.format(m) for m in months],
+                                    "resultados": dict(Counter(e["investigacao"] for e in focus)),
+                                    "causa_confirmada": False},
+              "registros": items, "divergencias": events}
+    path = root / "reconciliacao-cadastral-v932-9-2.json"
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(path)
+    with path.with_suffix(".csv").open("w", encoding="utf-8-sig", newline="") as out:
+        writer = csv.DictWriter(out, fieldnames=list(items[0]), delimiter=";")
+        writer.writeheader()
+        for item in items:
+            writer.writerow({k: json.dumps(v, ensure_ascii=False) if isinstance(v, dict) else v
+                             for k, v in item.items()})
+    print("V932.9.2 " + json.dumps({k:v for k,v in report.items()
+          if k not in ("registros", "divergencias")}, ensure_ascii=False), flush=True)
+
+def test_reconciliation_v932_9_2():
+    from decimal import Decimal
+    e = {"cnpj": "1", "subclasse": "A", "data": "2026-11-17",
+         "asset": "1", "cvm": "2", "divergencia_preservada": True}
+    data = {"1": {"2026-11-16": {("A", Decimal("1")), ("B", Decimal("9"))},
+                  "2026-11-17": {("A", Decimal("2"))},
+                  "2026-11-18": {("B", Decimal("1"))}}}
+    out = inspect_nearby_v932_9_2([dict(e)], data)[0]
+    assert out["datas_alternativas_exatas"] == ["2026-11-16"]
+    assert out["investigacao"] == "coincidencia_outra_data_revisar" and out["divergencia_preservada"]
+    assert inspect_nearby_v932_9_2([dict(e)], {})[0]["investigacao"] == "sem_cota_exata_na_data"
+    data["1"]["2026-11-17"] = {("A", Decimal("3"))}
+    assert inspect_nearby_v932_9_2([dict(e)], data)[0]["investigacao"] == "cvm_revisada_ou_coleta_divergente"
+    print("Autotestes investigacao V932.9.2 OK", flush=True)
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("directory",type=Path)
@@ -210,5 +428,8 @@ def main():
     (root/"diagnostico-v932-4.json").write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding="utf-8")
     print(json.dumps({k:v for k,v in result.items() if k!="registros"},ensure_ascii=False))
     test_revisao_v932_9()
-    write_revisao_v932_9(root, revisao_v932_9(result, audit, changes))
+    review = revisao_v932_9(result, audit, changes)
+    write_revisao_v932_9(root, review)
+    test_reconciliation_v932_9_2()
+    run_reconciliation_v932_9_2(root, prior, audit, changes, candidate, result, review)
 if __name__=="__main__": main()
