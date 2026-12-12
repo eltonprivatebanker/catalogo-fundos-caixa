@@ -14,8 +14,9 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'
 const by=id=>document.getElementById(id);
 const state=()=>window.__ECON_DASH_STATE_V378__;
 function sharedEnd(monthly,meta){const keys=[...monthlyMap(monthly).keys()];for(const r of meta||[]){const i=monthIndex(r.DataReferencia);if(i!==null&&valueOf(r.Inflacao12Meses)!==null)keys.push(i);}return keys.length?Math.max(...keys):null;}
-const H=240,L=50,R=25,T=24,B=28,PH=H-T-B;
-let W=640,PW=W-L-R;
+const H=240,R=25,T=24,B=28,PH=H-T-B;
+let L=50,W=640,PW=W-L-R;
+const mobileInflationV9328136=()=>window.matchMedia('(max-width:820px)').matches&&document.documentElement.matches('[data-v875-view="mercado"][data-v875-market="juros"]');
 const chartInputs=new Map(),chartWidths=new Map();
 function chartWidth(el){
   if(!window.matchMedia('(min-width:1250px)').matches||!document.documentElement.matches('[data-v875-view="mercado"][data-v875-market="juros"]'))return 640;
@@ -25,7 +26,7 @@ function chartWidth(el){
   return Math.max(420,Math.min(1200,Math.round(width*H/height)));
 }
 function chartGeometry(el,id,rows,range,render){
-  W=chartWidth(el);PW=W-L-R;
+  W=chartWidth(el);L=mobileInflationV9328136()?76:50;PW=W-L-R;
   chartInputs.set(id,{rows,range,render});
   chartWidths.set(id,W);
 }
@@ -35,7 +36,7 @@ function grid(bounds,y){let out='';for(let v=Math.ceil((bounds.lo-1e-8)/bounds.s
 function labelIndexes(n){const step=Math.max(1,Math.ceil(n/6));const result=[];for(let i=n-1;i>=0;i-=step)result.unshift(i);return result;}
 function labels(data,x){const indexes=new Set(labelIndexes(data.length));return data.map((d,i)=>indexes.has(i)?'<text class="iv-axis" x="'+x(i)+'" y="'+(H-8)+'" text-anchor="middle">'+esc(label(d.i))+'</text>':'').join('');}
 function directLabel(v,upper,data,x,y){
-  const name=(upper?'Teto ':'Meta ')+pct(v), width=86, lineY=y(v);
+  const name=(upper==='lower'?'Piso ':upper?'Teto ':'Meta ')+pct(v), width=mobileInflationV9328136()?104:86, lineY=y(v);
   const candidates=[.78,.62,.90,.46,.30].map(f=>Math.max(L+width/2,Math.min(W-R-width/2,L+PW*f)));
   let best=null;
   for(const cx of candidates){
@@ -55,8 +56,9 @@ function directLabel(v,upper,data,x,y){
       if(clear){const score=Math.abs(offset)+Math.abs(cx-(L+PW*.78))*.06;if(!best||score<best.score)best={cx,yy,score};}
     }
   }
+  if(upper==='lower'&&!best)return '';
   const pos=best||{cx:candidates[0],yy:Math.max(T+9,lineY-8)};
-  return '<text class="iv-direct-label '+(upper?'iv-upper-label':'iv-target-label')+'" x="'+pos.cx+'" y="'+pos.yy+'" text-anchor="middle">'+esc(name)+'</text>';
+  return '<text class="iv-direct-label '+(upper==='lower'?'iv-lower-label':upper?'iv-upper-label':'iv-target-label')+'" x="'+pos.cx+'" y="'+pos.yy+'" text-anchor="middle">'+esc(name)+'</text>';
 }
 function svg(content,title){return '<svg class="iv-chart" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="'+esc(title)+'">'+content+'</svg>';}
 function chartNote(data,extra,kind){
@@ -69,7 +71,7 @@ function renderMonthly(id,rows,range){const el=by(id);if(!el)return;chartGeometr
 function parameters(){const b=by('mobileIpcaMetaV400')?.querySelectorAll('.econ-meta-band-v378 .econ-meta-item-v680 b');const p=Array.from(b||[]).map(x=>valueOf(x.textContent.replace('%','')));return p.length===3&&p.every(x=>x!==null)?p:[1.5,3,4.5];}
 function gauge(latest,p){const el=by('ivMetaGaugeV932811');if(!el)return;if(!latest||latest.v===null){el.innerHTML='<span class="iv-caption">Situação: aguardando série acumulada.</span>';return;}const [lower,target,upper]=p,v=latest.v,lo=Math.min(0,Math.floor(v-0.5)),hi=Math.max(6,Math.ceil(v+.5),upper+1),pos=x=>Math.max(0,Math.min(100,(x-lo)/(hi-lo)*100));const status=v>upper+.0001?'above':v<lower-.0001?'below':'within';const diff=status==='above'?v-upper:status==='below'?lower-v:Math.abs(v-target);const delta=diff.toFixed(2).replace('.',',')+' p.p.';const message=status==='above'?'Acima do teto da meta (+'+delta+')':status==='below'?'Abaixo do piso da meta (−'+delta+')':diff<.005?'Na meta central':'Dentro da faixa de tolerância';const card=by('mobileIpcaMetaV400');card.dataset.ivStatus=status;const current=card.querySelector('[data-v860-meta-current]'),goal=card.querySelector('[data-v860-meta-target]');if(current)current.textContent=pct(v,true);if(goal)goal.textContent=pct(target);el.innerHTML='<div class="iv-gauge-track"><span class="iv-gauge-band" style="left:'+pos(lower)+'%;width:'+(pos(upper)-pos(lower))+'%"></span><i class="iv-gauge-target" style="left:'+pos(target)+'%"></i><i class="iv-gauge-marker" style="left:'+pos(v)+'%" title="'+pct(v)+'"></i></div><div class="iv-gauge-labels"><span style="left:'+pos(lower)+'%">'+pct(lower)+'</span><span style="left:'+pos(target)+'%">Meta '+pct(target)+'</span><span style="left:'+pos(upper)+'%">'+pct(upper)+'</span></div><div class="iv-gauge-message">'+esc(message)+'</div>';const upperEl=by('ivMetaUpperV932811');if(upperEl)upperEl.textContent=pct(upper);}
 function renderMeta(id,rows,range){const el=by(id);if(!el)return;chartGeometry(el,id,rows,range,renderMeta);const st=state();const monthly=[...(st?.ipcaNorm||[]),...(st?.mercado?.cards?.ipca?.historico||[])];const data=seriesMeta(rows,monthly,range,sharedEnd(monthly,rows));const valid=data.filter(d=>d.v!==null);if(valid.length<2){gauge(valid.at(-1),parameters());return window.__ivOldMeta(id,rows,range);}
-const p=parameters(),[lower,target,upper]=p,bounds=chartBounds(valid.map(d=>d.v).concat(p),true),y=v=>T+(bounds.hi-v)/(bounds.hi-bounds.lo)*PH,x=i=>L+(i+.5)*PW/data.length;let marks='<rect class="iv-band" x="'+L+'" y="'+y(upper)+'" width="'+PW+'" height="'+(y(lower)-y(upper))+'"/>'+grid(bounds,y);for(const v of p){const kind=v===target?'iv-target':v===upper?'iv-limit iv-upper-line':'iv-limit iv-lower-line';marks+='<line class="'+kind+'" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'"/>';}let run=[];const flush=()=>{if(run.length>1)marks+='<polyline class="iv-series" points="'+run.join(' ')+'"/>';run=[];};data.forEach((d,i)=>{if(d.v===null)flush();else run.push(x(i)+','+y(d.v));});flush();data.forEach((d,i)=>{if(d.v===null)return;let last=d===valid.at(-1),cls=last?'iv-dot iv-end '+(d.v>upper?'iv-above':d.v<lower?'iv-below':'iv-within'):'iv-dot'+(d.source==='calculado'?' iv-derived':'');marks+='<circle class="'+cls+'" cx="'+x(i)+'" cy="'+y(d.v)+'" r="'+(last?4.5:2.8)+'"><title>'+esc(label(d.i)+' · '+pct(d.v)+(d.source==='calculado'?' · calculado com 12 IPCA mensais':' · série publicada'))+'</title></circle>';});marks+=directLabel(upper,true,data,x,y)+directLabel(target,false,data,x,y);const last=valid.at(-1),count=data.filter(d=>d.source==='calculado').length;el.innerHTML=svg(marks+labels(data,x),'IPCA acumulado em 12 meses e faixa de tolerância')+'<strong class="econ-meta-legend-current-v680" hidden>Atual · '+pct(last.v,true)+'</strong>'+chartNote(data,count?count+' meses calculados por composição do IPCA mensal':'Série publicada','meta');gauge(last,p);if(data[0].i<2025*12)el.insertAdjacentHTML('beforeend','<div class="iv-caption">Meta e faixa vigentes como referência visual; antes de jan/2025 o regime era anual.</div>');}
+const p=parameters(),[lower,target,upper]=p,bounds=chartBounds(valid.map(d=>d.v).concat(p),true),y=v=>T+(bounds.hi-v)/(bounds.hi-bounds.lo)*PH,x=i=>L+(i+.5)*PW/data.length;let marks='<rect class="iv-band" x="'+L+'" y="'+y(upper)+'" width="'+PW+'" height="'+(y(lower)-y(upper))+'"/>'+grid(bounds,y);for(const v of p){const kind=v===target?'iv-target':v===upper?'iv-limit iv-upper-line':'iv-limit iv-lower-line';marks+='<line class="'+kind+'" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'"/>';}let run=[];const flush=()=>{if(run.length>1)marks+='<polyline class="iv-series" points="'+run.join(' ')+'"/>';run=[];};data.forEach((d,i)=>{if(d.v===null)flush();else run.push(x(i)+','+y(d.v));});flush();data.forEach((d,i)=>{if(d.v===null)return;let last=d===valid.at(-1),cls=last?'iv-dot iv-end '+(d.v>upper?'iv-above':d.v<lower?'iv-below':'iv-within'):'iv-dot'+(d.source==='calculado'?' iv-derived':'');marks+='<circle class="'+cls+'" cx="'+x(i)+'" cy="'+y(d.v)+'" r="'+(last?4.5:2.8)+'"><title>'+esc(label(d.i)+' · '+pct(d.v)+(d.source==='calculado'?' · calculado com 12 IPCA mensais':' · série publicada'))+'</title></circle>';});marks+=directLabel(upper,true,data,x,y)+directLabel(target,false,data,x,y);if(mobileInflationV9328136())marks+=directLabel(lower,'lower',data,x,y);const last=valid.at(-1),count=data.filter(d=>d.source==='calculado').length;el.innerHTML=svg(marks+labels(data,x),'IPCA acumulado em 12 meses e faixa de tolerância')+'<strong class="econ-meta-legend-current-v680" hidden>Atual · '+pct(last.v,true)+'</strong>'+chartNote(data,count?count+' meses calculados por composição do IPCA mensal':'Série publicada','meta');gauge(last,p);if(data[0].i<2025*12)el.insertAdjacentHTML('beforeend','<div class="iv-caption">Meta e faixa vigentes como referência visual; antes de jan/2025 o regime era anual.</div>');}
 if(typeof window.econRenderIpcaBarsV378!=='function'||typeof window.econRenderMetaVersusMetaV379!=='function')return;
 window.__ivOldBars=window.econRenderIpcaBarsV378;window.__ivOldMeta=window.econRenderMetaVersusMetaV379;
 window.econRenderIpcaBarsV378=renderMonthly;window.econRenderMetaVersusMetaV379=renderMeta;
