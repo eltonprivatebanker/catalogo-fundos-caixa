@@ -21,6 +21,24 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
   const notice=await p.locator("#v932828Coverage").textContent();
   assert.ok(notice.indexOf(dates[0].split("-").reverse().join("/"))>=0);
   assert.ok(!notice.includes("sem cota")||notice.indexOf("sem cota")>notice.indexOf(dates[0].split("-").reverse().join("/")));
+  if(width===1440){
+   const official=JSON.parse(fs.readFileSync("laboratorio-integracao/base-comercial-v932-2/fundos.json")).filter(r=>r.ic_mov_automatica===true);
+   assert.equal(official.length,13);
+   const ids=r=>String(r.codfundo).replace(/^0+/,"")+"|"+String(r.CNPJ).replace(/\\D/g,"");
+   const expectedAuto=official.map(r=>String(r.co_siico)+"|"+r.nu_cnpj).sort();
+   await p.locator("#filtersAdvancedV9278").click();
+   await p.locator("#desktopAutoFilterV9343").check();
+   await p.waitForFunction(()=>filtered.length===13);
+   assert.deepEqual(await p.evaluate(()=>filtered.map(r=>String(r.codfundo).replace(/^0+/,"")+"|"+String(r.CNPJ).replace(/\\D/g,"")).sort()),expectedAuto);
+   await p.locator("#tableBody .desktop-auto-mark-v9343").first().waitFor({state:"visible"});
+   assert.match(await p.locator("#filtersAdvancedV9278").textContent(),/\(1\)/);
+   await p.locator("#clearAllV903").click();
+   await p.waitForFunction(()=>filtered.length===210);
+   assert.equal(await p.locator("#desktopAutoFilterV9343").isChecked(),false);
+  }else{
+   assert.equal(await p.locator("#desktopAutoFilterV9343").count(),0);
+   assert.equal(await p.locator(".desktop-auto-mark-v9343").count(),0);
+  }
   await p.evaluate(()=>location.hash="#rankings");
   await p.waitForFunction(()=>document.documentElement.dataset.v875View==="rankings"&&document.getElementById("v934Notice")?.dataset.ready==="true",{},{timeout:30000});
   if(width===1440){
