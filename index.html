@@ -340,7 +340,13 @@ html.desktop-ranking-stable-v566 body #rankingsSection .ranking-toolbar-v136{wid
   else cleanupLegacyUi();
 })();
 </script>
-<script defer="" src="app-v932-8-31-executive.js?v=932894"></script>
+<script id="v933-release-selector">
+if(new URLSearchParams(location.search).get('financeiro')==='previa'){
+ document.write('<script src="previa-v933-bootstrap.js?v=1"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v=4"><\/script>');
+}else{
+ document.write('<script defer src="app-v932-8-31-executive.js?v=932894"><\/script>');
+}
+</script>
 
 <style id="desktop-detail-cleanup-v505-critical-inline">
 @media (min-width:769px){
@@ -10049,7 +10055,7 @@ html.v875-real[data-v875-view=fontes] body #comparBar#comparBar#comparBar{displa
 </style>
 <script id="v932827-public-conference-ui">
 (()=>{'use strict';const root=document.documentElement;
-function update(){const stage=document.getElementById('v877-stage'),audit=window.__V932_AUDIT__,state=window.__CVM_CONFERENCIA__;if(!stage||!audit||!state)return;const active=state.ativa===true&&audit.asof==='2026-12-08';root.dataset.v932827Conference=active?'active':'fallback';
+function update(){if(window.__v933Enabled)return;const stage=document.getElementById('v877-stage'),audit=window.__V932_AUDIT__,state=window.__CVM_CONFERENCIA__;if(!stage||!audit||!state)return;const active=state.ativa===true&&audit.asof==='2026-12-08';root.dataset.v932827Conference=active?'active':'fallback';
 const sidebar=document.querySelector('#desktopNavUpdateBoxV730 .v9328a-base-notice');const label=active?'Em conferência':'Base anterior em conferência';if(sidebar&&sidebar.textContent!==label)sidebar.textContent=label;
 const coverage=document.getElementById('v932828Coverage');const t='Referência exibida: '+audit.asof.split('-').reverse().join('/')+' · '+audit.financial+' cotas diárias de '+audit.total+' produtos.'+(active?' Prévia de 08/12: 25 fundos com ressalvas históricas; 2 candidatos com referência anterior não incorporados nesta fotografia.':' Prévia de 08/12 indisponível; base anterior preservada.');if(coverage&&coverage.textContent!==t)coverage.textContent=t;
 let n=document.getElementById('v932827Conference');if(active){if(n)n.remove();return;}
