@@ -25,6 +25,8 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
   await p.waitForFunction(()=>document.documentElement.dataset.v875View==="rankings"&&document.getElementById("v934Notice")?.dataset.ready==="true",{},{timeout:30000});
   if(width===1440){
    assert.equal(await p.locator("#v934Notice select").isVisible(),false);
+   assert.equal(await p.locator('select[aria-label="Referência dos rankings"]').isVisible(),false);
+   assert.equal(await p.locator("#desktop-public-notice-v93421").count(),1);
    assert.equal(await p.locator("#v934Notice label").isVisible(),false);
    assert.equal(await p.locator("#v934Notice").isVisible(),false);
    assert.equal(await p.evaluate(()=>window.__v93295RankDate),dates[0]);

@@ -345,12 +345,23 @@ html.desktop-ranking-stable-v566 body #rankingsSection .ranking-toolbar-v136{wid
   else cleanupLegacyUi();
 })();
 </script>
+<!-- V934.2.1 — barreira desktop antes da inicialização financeira; mobile preservado. -->
+<style id="desktop-public-notice-v93421">
+@media (width > 820px){
+ html body #v934Notice label,
+ html body select[aria-label="Referência dos rankings"],
+ html body label:has(>select[aria-label="Referência dos rankings"]),
+ html body #v934Notice:has(>span[hidden]){
+  display:none!important;
+ }
+}
+</style>
 <script id="v933-release-selector">
 const modoFinanceiroV934=new URLSearchParams(location.search).get('financeiro');
 if(modoFinanceiroV934==='previa'){
  document.write('<script src="previa-v933-bootstrap.js?v=1"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v=9328132"><\/script>');
 }else if(modoFinanceiroV934!=='anterior'){
- document.write('<script src="publicacao-seletiva-v934-1.js?v=2"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v=9328132"><\/script>');
+ document.write('<script src="publicacao-seletiva-v934-1.js?v=3"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v=9328132"><\/script>');
 }else{
  document.write('<script defer src="app-v932-8-31-executive.js?v=9328132"><\/script>');
 }

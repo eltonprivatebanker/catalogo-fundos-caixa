@@ -55,7 +55,7 @@ if old_condition in h:
     h=h.replace(old_condition,"modoFinanceiroV934!=='anterior'").replace('publicacao-seletiva-v934.js?v=1','publicacao-seletiva-v934-1.js?v=2')
     p.write_text(h,encoding="utf-8")
 else:
-    need("modoFinanceiroV934!=='anterior'" in h and ("publicacao-seletiva-v934-1.js?v=1" in h or "publicacao-seletiva-v934-1.js?v=2" in h),"Seletor alterado")
+    need("modoFinanceiroV934!=='anterior'" in h and any(f"publicacao-seletiva-v934-1.js?v={v}" in h for v in (1,2,3)),"Seletor alterado")
     if "publicacao-seletiva-v934-1.js?v=1" in h:
         need(h.count("publicacao-seletiva-v934-1.js?v=1")==1,"Seletor duplicado")
         p.write_text(h.replace("publicacao-seletiva-v934-1.js?v=1","publicacao-seletiva-v934-1.js?v=2"),encoding="utf-8")
