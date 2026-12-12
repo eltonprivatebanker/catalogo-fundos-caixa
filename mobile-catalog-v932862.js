@@ -44,7 +44,7 @@ function change(el,value){if(!el)return;el.value=value;el.dispatchEvent(new Even
 function open(value){shell?.toggleAttribute('data-mc862-open',value);toggle?.setAttribute('aria-expanded',String(value));}
 // V932.8.117 — exclusões independentes da análise, somente mobile.
 let exclusionBox=null;
-const exclusionState=window.__mobileExclusionsV9328117.catalog;
+const exclusionState=window.__mobileExclusionsV9328117.catalog; // V932.8.117.1: limpar categoria isoladamente preserva exclusões.
 function syncExclusions(){for(const key of ['mono','fmp']){const c=$('mc117-'+key);if(c)c.checked=exclusionState[key];}}
 function mountExclusions(){
  exclusionBox=document.createElement('fieldset');exclusionBox.id='mc117Exclusions';
@@ -715,7 +715,7 @@ function init(){
  const count=$('comparNavCountV723');if(count){countObserver=new MutationObserver(syncCompareCount);countObserver.observe(count,{subtree:true,childList:true,characterData:true});}
  window.addEventListener('scroll',syncSearchJump,{passive:true,capture:true});
  mq.addEventListener('change',()=>{enable();if(exclusionState.mono||exclusionState.fmp)window.applyFilter?.();});
- document.addEventListener('click',e=>{if(e.target.closest?.('#clearFiltersTop,#mobileCategoryClearV74,#clearAllV903')){const had=exclusionState.mono||exclusionState.fmp;resetExclusions();if(had&&mq.matches)setTimeout(()=>{window.applyFilter?.();schedule();},0);}},true);
+ document.addEventListener('click',e=>{if(e.target.closest?.('#clearFiltersTop,#clearAllV903')){const had=exclusionState.mono||exclusionState.fmp;resetExclusions();if(had&&mq.matches)setTimeout(()=>{window.applyFilter?.();schedule();},0);}},true);
  document.addEventListener('click',captureDetailIntent,true);
  document.addEventListener('input',schedule);document.addEventListener('change',schedule);document.addEventListener('click',schedule);
  document.addEventListener('elton:fund-cards-rendered',enable);
