@@ -1,17 +1,17 @@
 {
   "versao": 1,
-  "inicio": "2026-12-12T00:18:33.437207-03:00",
-  "fim": "2026-12-12T00:18:47.267153-03:00",
-  "estado": "ok",
+  "inicio": "2026-12-12T13:05:06.834213-03:00",
+  "fim": "2026-12-12T13:05:18.861015-03:00",
+  "estado": "falha",
   "homologado": false,
   "publicar": false,
   "etapas": [
     {
       "nome": "Coleta CVM",
-      "inicio": "2026-12-12T00:18:33.470836-03:00",
+      "inicio": "2026-12-12T13:05:06.840993-03:00",
       "estado": "ok",
       "resumo": {
-        "gerado_em": "2026-12-12T00:18:41.845809-03:00",
+        "gerado_em": "2026-12-12T13:05:15.177287-03:00",
         "homologado": false,
         "cnpjs_lista": 166,
         "situacoes": {
@@ -65,11 +65,11 @@
         "falhas": {},
         "metodologia": "Variação de cota. Mês e ano: encerramento anterior; 12m: aniversário de 12 meses. Datas efetivas explícitas. Sem %CDI; sem publicação."
       },
-      "fim": "2026-12-12T00:18:41.846909-03:00"
+      "fim": "2026-12-12T13:05:15.178927-03:00"
     },
     {
       "nome": "Auditoria mesma data",
-      "inicio": "2026-12-12T00:18:41.846918-03:00",
+      "inicio": "2026-12-12T13:05:15.178936-03:00",
       "estado": "ok",
       "resumo": {
         "registros": 184,
@@ -84,11 +84,11 @@
         "tolerancia_pct": "0.01",
         "homologado": false
       },
-      "fim": "2026-12-12T00:18:43.231388-03:00"
+      "fim": "2026-12-12T13:05:16.374417-03:00"
     },
     {
       "nome": "Investigacao de divergencias",
-      "inicio": "2026-12-12T00:18:43.231400-03:00",
+      "inicio": "2026-12-12T13:05:16.374433-03:00",
       "estado": "ok",
       "resumo": {
         "registros": 22,
@@ -101,17 +101,17 @@
         "falhas": {},
         "homologado": false
       },
-      "fim": "2026-12-12T00:18:45.090674-03:00"
+      "fim": "2026-12-12T13:05:18.049902-03:00"
     },
     {
       "nome": "Consolidacao",
-      "inicio": "2026-12-12T00:18:45.090684-03:00",
+      "inicio": "2026-12-12T13:05:18.049915-03:00",
       "estado": "ok",
       "resumo": {
         "versao": 1,
         "homologado": false,
         "publicacao_habilitada": false,
-        "coleta_cvm_em": "2026-12-12T00:18:41.845809-03:00",
+        "coleta_cvm_em": "2026-12-12T13:05:15.177287-03:00",
         "registros_caixa": 184,
         "grupos": {
           "prioridade_exata": 122,
@@ -125,7 +125,7 @@
         "prioridade_exata": {
           "registros": 122,
           "datas_cvm": {
-            "2026-12-09": 122
+            "2026-12-10": 122
           },
           "retornos_disponiveis": {
             "dia": 122,
@@ -135,72 +135,29 @@
           }
         },
         "fontes_sha256": {
-          "cvm_candidatos.csv": "c23078b34a730a6e5eb8997dc5a77174f2dd1ddac5fb7f226a6e5130c6146512",
-          "auditoria_mesma_data.csv": "c279d2d69eaed396eaa7b23e50c79fdcac78e4652b7b1ed5c424a36453c9ee52",
-          "investigacao_divergencias.csv": "d9a6dafecaec92c059fadb904f710a5f831fda8bd5c2c8a50786f18b2dec3bf4",
-          "diagnostico_cvm.json": "d65c65e46384a9eb576e4014968a859fea80ac2003cb7e04a12134088c5d3ef4",
+          "cvm_candidatos.csv": "72bbe9fd7290748ceb559f47c421da9142179864a270633d132c4c389eea188f",
+          "auditoria_mesma_data.csv": "4c88a465214ee5bf645edc49c7d6d969900f640d899ea81d37f8592d8e197797",
+          "investigacao_divergencias.csv": "fee71dd2b3ba5e1c87df877950edee4808ccbba6db9165c9cf960e8b0689aa25",
+          "diagnostico_cvm.json": "fae26f26a6aef2af709c5f95ea3616cbfb081e0934fb96b675ade98a7dbcfea1",
           "diagnostico_mesma_data.json": "0b7e2f32ab43125f2b50be05bca825ea084afee1251051365ce402102cccf111",
           "diagnostico_divergencias.json": "2c61dd2a8f299a32c81e80cc2378c82dc0f550eb8041c6ab3ff63d41253be5dc"
         },
         "observacao": "Triagem de laboratorio. Correspondencia de cota nao confirma identidade nem homologa rentabilidades. Percentuais do CDI nao calculados. Nenhum registro autorizado para publicacao."
       },
-      "fim": "2026-12-12T00:18:45.094905-03:00"
+      "fim": "2026-12-12T13:05:18.053608-03:00"
     },
     {
       "nome": "Calculo CDI",
-      "inicio": "2026-12-12T00:18:45.094914-03:00",
-      "estado": "ok",
-      "resumo": {
-        "gerado_em": "2026-12-12T00:18:47.261987-03:00",
-        "fonte": "BCB SGS 12 (% ao dia); SGS 11 apenas para conferencia de datas",
-        "inicio_consulta": "2025-12-09",
-        "fim_consulta": "2026-12-09",
-        "observacoes_cdi": 250,
-        "sha256_triagem": "5c948fa3f6b38ea35608ee12de8c2f5f5f0486b91c69faa28eab0dbb653237a5",
-        "total": 184,
-        "prioritarios": 122,
-        "situacoes": {
-          "dia": {
-            "calculado_preliminar": 122
-          },
-          "mes": {
-            "calculado_preliminar": 122
-          },
-          "ano": {
-            "calculado_preliminar": 121,
-            "sem_historico_fundo": 1
-          },
-          "12m": {
-            "calculado_preliminar": 121,
-            "sem_historico_fundo": 1
-          }
-        },
-        "homologado": false,
-        "publicar": false,
-        "convencao": "base exclusiva, data final inclusiva; capitalizacao composta; percentual CDI = retorno fundo / retorno CDI x 100. Calendario conferido com SGS 11, nao substitui calendario oficial B3 nem homologacao da convencao."
-      },
-      "fim": "2026-12-12T00:18:47.264689-03:00"
+      "inicio": "2026-12-12T13:05:18.053614-03:00",
+      "estado": "falha",
+      "erro": "503 Server Error: Service Unavailable for url: https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?formato=json&dataInicial=10%2F12%2F2025&dataFinal=10%2F12%2F2026",
+      "fim": "2026-12-12T13:05:18.858581-03:00"
     }
   ],
-  "run_id": "48924296726",
-  "commit_origem": "794036441e12c5de8e9fb06f3fd288f99d4574d8",
+  "run_id": "48995300042",
+  "commit_origem": "78f6cd442f5f055b480f35abda87500f14c54d99",
   "sha256_caixa": "66d789ce812ebbbf33930cdde637527410f9430aae69abea16c86d7d19e0181f",
   "registros_caixa": 184,
-  "grupos": {
-    "prioridade_exata": 122,
-    "cnpj_compartilhado_caixa": 22,
-    "cnpj_invalido": 6,
-    "sem_cota_caixa_para_comparar": 10,
-    "revisar_possivel_defasagem": 19,
-    "revisar_divergencia_sem_correspondencia": 3,
-    "revisar_tolerancia_ou_identidade": 2
-  },
-  "prioritarios": 122,
-  "datas_cvm_prioritarias": {
-    "2026-12-09": 122
-  },
-  "calculos_cdi": 486,
-  "downloads_cvm_distintos": 6,
-  "sha256_triagem": "558726df024a9c0e4c21677bd57dafcecf1d0678aadb37b968d08c7fc9958ddd",
-  "duracao_segundos": 13.83
+  "erro": "503 Server Error: Service Unavailable for url: https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?formato=json&dataInicial=10%2F12%2F2025&dataFinal=10%2F12%2F2026",
+  "duracao_segundos": 12.03
 }
