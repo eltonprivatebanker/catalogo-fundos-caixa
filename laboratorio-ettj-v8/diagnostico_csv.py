@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+"""Diagnóstico V8 de cinco referências públicas ANBIMA. Somente metadados e conciliação em logs.
+Não contorna limites de acesso, não publica no GitHub e não é agendado.
+Formato de chamada baseado no formulário público, ainda não testado em rede nesta implantação.
+"""
+import argparse, time, http.cookiejar, html, csv, datetime as dt, hashlib, io, json, math, os, pathlib, re, tempfile, unicodedata, urllib.request, urllib.parse, urllib.error
+from zoneinfo import ZoneInfo
+URL = "https://www.anbima.com.br/informacoes/est-termo/CZ-down.asp"
+SOURCE = "https://www.anbima.com.br/informacoes/est-termo/"
+FIELDS = ("taxa_ipca", "taxa_prefixadas", "taxa_implicita")
+def norm(s):
+    return " ".join("".join(c for c in unicodedata.normalize("NFD", s) if not unicodedata.combining(c)).lower().split())
+def rate(s):
+    s = s.strip()
+    if not s or s == "—":
+        return None
+    if not re.fullmatch(r"[+-]?\d+(?:[,.]\d+)?", s):
+        raise ValueError("Taxa não reconhecida")
+    v = float(s.replace(",", "."))
+    if not math.isfinite(v) or not -100 < v <= 1000:
+        raise ValueError("Taxa inválida")
+    return v
+def parse_csv(raw, requested):
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = raw.decode("cp1252")
+    lines = list(csv.reader(io.StringIO(text), delimiter=";"))
+    dates = set()
+    index = None
+    for i, line in enumerate(lines):
+        if not line:
+            continue
+        if re.fullmatch(r"\d{2}/\d{2}/\d{4}", line[0].strip()):
+            dates.add(dt.datetime.strptime(line[0].strip(), "%d/%m/%Y").date().isoformat())
+        h = [norm(v) for v in line]
+        if len(h) == 4 and h[0] in ("vertices","vertice") and h[1] == "ettj ipca" and h[2] in ("ettj pre","ettj pref") and h[3] == "inflacao implicita":
+            index = i+1
+            break
+    if index is None or dates != {requested}:
+        raise ValueError("Tabela principal ou data solicitada não confirmada")
+    rows = []
+    seen = set()
+    for line in lines[index:]:
+        if not line or not any(v.strip() for v in line):
+            if rows:
+                break
+            continue
+        if not re.fullmatch(r"\d+(?:\.\d{3})*", line[0].strip()):
+            break
+        if len(line) != 4:
+            raise ValueError("Colunas incompletas")
+        du = int(line[0].replace(".", ""))
+        if du in seen or not 1 <= du <= 30000:
+            raise ValueError("Vértice inválido ou duplicado")
+        seen.add(du)
+        r,n,i = map(rate,line[1:])
+        if all(v is None for v in (r,n,i)):
+            raise ValueError("Vértice sem taxas")
+        if None not in (r,n,i) and abs(((1+n/100)/(1+r/100)-1)*100-i) > .02:
+            raise ValueError("Divergência Fisher")
+        rows.append(dict(vertice_du=du,taxa_ipca=r,taxa_prefixadas=n,taxa_implicita=i))
+    if len(rows) < 2 or not any(r["taxa_implicita"] is not None for r in rows):
+        raise ValueError("Tabela insuficiente")
+    return dict(data_referencia=requested,source="anbima-public",source_url=SOURCE,sha256_original=hashlib.sha256(raw).hexdigest(),ettj=sorted(rows,key=lambda r:r["vertice_du"]))
+def save(path,item):
+    path=pathlib.Path(path)
+    prior=json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+    if not isinstance(prior,list) or any(not isinstance(x,dict) or "data_referencia" not in x or "ettj" not in x for x in prior):
+        raise ValueError("Histórico existente inválido")
+    by_date={x["data_referencia"]:x for x in prior}
+    if len(by_date)!=len(prior):
+        raise ValueError("Datas duplicadas no histórico existente")
+    d=item["data_referencia"]
+    if d in by_date:
+        if by_date[d]["ettj"]!=item["ettj"]:
+            raise ValueError("Retificação ou conflito; nenhuma alteração gravada")
+        return False
+    by_date[d]=item
+    path.parent.mkdir(parents=True,exist_ok=True)
+    fd,tmp=tempfile.mkstemp(prefix=".ettj-",dir=path.parent)
+    try:
+        with os.fdopen(fd,"w",encoding="utf-8") as out:
+            json.dump([by_date[d] for d in sorted(by_date)],out,ensure_ascii=False,indent=2,allow_nan=False)
+        os.replace(tmp,path)
+    finally:
+        if os.path.exists(tmp): os.unlink(tmp)
+    return True
+def self_test():
+    raw=("11/12/2026;Beta 1;Beta 2\nPREFIXADOS;0;0\nVertices;ETTJ IPCA;ETTJ PREF;Inflação Implícita\n126;3,8245;13,6065;9,4216\n2.520;7,4026;;\n").encode("cp1252")
+    x=parse_csv(raw,"2026-12-11")
+    assert x["ettj"][1]["taxa_prefixadas"] is None
+    try:
+        parse_csv(raw,"2026-12-10")
+    except ValueError: pass
+    else: raise AssertionError("Data incorreta aceita")
+    with tempfile.TemporaryDirectory() as d:
+        path=pathlib.Path(d)/"history.json"
+        assert save(path,x)
+        assert not save(path,x)
+        before=path.read_bytes()
+        try: save(path,{**x,"ettj":x["ettj"][:1]})
+        except ValueError: pass
+        else: raise AssertionError("Conflito aceito")
+        assert before==path.read_bytes()
+    print("Testes OK")
+
+DATES = ("2026-12-11","2026-12-10","2026-12-09","2026-12-08","2026-12-07")
+BASE = "https://www.anbima.com.br/informacoes/est-termo/"
+def read_response(opener, request):
+    with opener.open(request, timeout=18) as response:
+        if urllib.parse.urlparse(response.geturl()).hostname != "www.anbima.com.br":
+            raise ValueError("Redirecionamento externo")
+        raw=response.read(2_000_001)
+        if len(raw)>2_000_000: raise ValueError("Resposta excedeu limite")
+        return raw, response.headers.get_content_type()
+def hidden_field(raw):
+    try: text=raw.decode("utf-8")
+    except UnicodeDecodeError: text=raw.decode("cp1252")
+    for tag in re.findall(r"<input\b[^>]*>",text,re.I):
+        attrs={k.lower():html.unescape(a or b or c) for k,a,b,c in re.findall(r'([a-zA-Z_][\w-]*)\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s>]+))',tag)}
+        if attrs.get("name","").lower()=="dt_ref_ver":
+            val=attrs.get("value","")
+            if re.fullmatch(r"\d{8}",val):return val
+    return None
+def coverage(item):
+    rows=item["ettj"]
+    triples=[r for r in rows if all(r[k] is not None for k in FIELDS)]
+    if len(rows)<19 or len(triples)<10 or not {126,252,504,1260}.issubset({r["vertice_du"] for r in triples}):
+        raise ValueError("Cobertura mínima não atendida")
+    if any(b["vertice_du"]-a["vertice_du"]!=126 for a,b in zip(rows,rows[1:])) or rows[0]["vertice_du"]!=126:
+        raise ValueError("Grade de vértices não contígua")
+    return len(rows),len(triples)
+def reference_rows():
+    root=pathlib.Path(__file__).resolve().parent.parent
+    text=(root/"laboratorio-ettj-v7"/"index.html").read_text(encoding="utf-8")
+    m=re.search(r"const sample=\{data_referencia:'2026-12-11',kind:'amostra',ettj:(\[\[.*?\]\])\.map",text)
+    if not m: raise ValueError("Base V7 não encontrada")
+    return {a[0]:dict(vertice_du=a[0],taxa_prefixadas=a[1],taxa_ipca=a[2],taxa_implicita=a[3]) for a in json.loads(m[1])}
+def reconcile(item,base):
+    actual={r["vertice_du"]:r for r in item["ettj"]}
+    diffs=0
+    for k in base.keys() & actual.keys():
+        for f in FIELDS:
+            a,b=base[k][f],actual[k][f]
+            if a is None or b is None: diffs+=int(a!=b)
+            else: diffs+=int(abs(a-b)>0.000051)
+    return {"vertices_comuns":len(base.keys() & actual.keys()),"vertices_ausentes":len(base.keys()-actual.keys()),"vertices_adicionais":len(actual.keys()-base.keys()),"campos_divergentes":diffs,"conforme":base.keys()==actual.keys() and diffs==0}
+def diagnostic():
+    self_test()
+    base=reference_rows()
+    today=dt.datetime.now(ZoneInfo("America/Sao_Paulo")).date()
+    dates=[d for d in DATES if 0<=(today-dt.date.fromisoformat(d)).days<=10]
+    if not dates:
+        raise ValueError("Janela de teste de dezembro encerrada; não serão consultadas datas antigas")
+    opener=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    headers={"User-Agent":"ETTJ-Laboratorio-Diagnostico/1.0","Accept":"text/html, text/csv","Referer":BASE}
+    raw,kind=read_response(opener,urllib.request.Request(BASE,headers=headers))
+    hidden=hidden_field(raw)
+    print(json.dumps({"etapa":"formulario","tipo":kind,"campo_data_limite_presente":bool(hidden)}),flush=True)
+    results=[]
+    for date in dates:
+        try:
+            data=dict(escolha="2",Idioma="PT",saida="csv",Dt_Ref=dt.date.fromisoformat(date).strftime("%d/%m/%Y"))
+            if hidden:data["Dt_Ref_Ver"]=hidden
+            request=urllib.request.Request(URL,data=urllib.parse.urlencode(data).encode(),headers={**headers,"Content-Type":"application/x-www-form-urlencoded","Accept":"text/csv"})
+            raw,kind=read_response(opener,request)
+            item=parse_csv(raw,date)
+            n,t=coverage(item)
+            result={"data":date,"status":"validado","vertices":n,"triplas_validas":t,"sha256":item["sha256_original"]}
+            if date=="2026-12-11":result["conciliacao_v7"]=reconcile(item,base)
+            results.append(result)
+        except urllib.error.HTTPError as e:
+            results.append({"data":date,"status":"falha_http","http":e.code})
+            if e.code in (401,403,429):
+                print(json.dumps(results[-1]),flush=True)
+                break
+        except (OSError,ValueError) as e:
+            results.append({"data":date,"status":"falha_validacao_ou_rede","tipo":type(e).__name__,"motivo":str(e) if isinstance(e,ValueError) else "rede"})
+        print(json.dumps(results[-1],ensure_ascii=False),flush=True)
+        time.sleep(1.5)
+    valid=sum(x["status"]=="validado" for x in results)
+    rec=next((x.get("conciliacao_v7") for x in results if x["data"]=="2026-12-11"),None)
+    print(json.dumps({"etapa":"resumo","solicitadas":len(dates),"tentadas":len(results),"validadas":valid,"conciliacao_v7":rec,"publicacao":False}),flush=True)
+    return valid==len(dates) and bool(rec and rec["conforme"])
+if __name__=="__main__":
+    try:
+        raise SystemExit(0 if diagnostic() else 1)
+    except (ValueError,OSError,urllib.error.URLError) as e:
+        raise SystemExit("Diagnostico interrompido: "+type(e).__name__)
