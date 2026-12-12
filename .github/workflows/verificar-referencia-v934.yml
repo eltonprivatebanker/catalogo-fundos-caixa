@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/verificar-referencia-v934.yml'
       - 'laboratorio-integracao/verificar-referencia-v934.py'
+      - 'laboratorio-integracao/rede_financeira_resiliente.py'
   workflow_dispatch:
 permissions:
   contents: read

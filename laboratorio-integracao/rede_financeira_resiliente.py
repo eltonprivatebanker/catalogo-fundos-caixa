@@ -23,8 +23,9 @@ def execute(fn,source,sleep=time.sleep,logger=log):
     for attempt in range(1,4):
         try:
             value=fn();logger(source,attempt,"sucesso");return value
-        except (HTTPError,URLError,TimeoutError,ConnectionError,http.client.IncompleteRead) as e:
-            retry=attempt<3 and transient(e)
+        except (HTTPError,URLError,TimeoutError,ConnectionError,http.client.IncompleteRead,json.JSONDecodeError) as e:
+            # Malformed response from SGS is retryable; semantic validation errors are not.
+            retry=attempt<3 and (transient(e) or (isinstance(e,json.JSONDecodeError) and source.startswith('BCB/')))
             logger(source,attempt,"nova_tentativa" if retry else "falha",e)
             if not retry:raise
             sleep((3,10)[attempt-1])
@@ -52,5 +53,20 @@ def test():
         except Exception as e:assert e is err
         else:raise AssertionError("falha absorvida")
         assert len(calls)==total
-    print("Autotestes de resiliencia: OK",flush=True)
+    for source,total in [("BCB/SGS12",3),("BCB/SGS12/auditoria",3),("CVM/auditoria",1)]:
+        calls.clear();waits.clear();events.clear()
+        def invalid_json():
+            calls.append(1)
+            return json.loads("<html>Service Unavailable</html>")
+        try:execute(invalid_json,source,waits.append,logger)
+        except json.JSONDecodeError:pass
+        else:raise AssertionError("JSON invalido aceito")
+        assert len(calls)==total and len(waits)==total-1 and events[-1][2]=="falha"
+    calls.clear();waits.clear();events.clear()
+    def recover_json():
+        calls.append(1)
+        return json.loads("<html>indisponivel</html>" if len(calls)==1 else '[{"data":"10/12/2026","valor":"0.05"}]')
+    assert execute(recover_json,"BCB/SGS12",waits.append,logger)==[{"data":"10/12/2026","valor":"0.05"}]
+    assert len(calls)==2 and waits==[3]
+    print("Autotestes de resiliencia: OK (inclui JSON invalido e recuperacao)",flush=True)
 if __name__=="__main__":test()
