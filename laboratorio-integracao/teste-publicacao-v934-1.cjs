@@ -112,6 +112,11 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
    await fxMethod.waitFor({state:"visible",timeout:30000});
    await fxMethod.evaluate(el=>{el.open=true});
    await p.waitForFunction(()=>document.getElementById("fxAuditV932853")?.textContent.trim()&&document.getElementById("fxSourceV932853")?.textContent.trim());
+   const technical=fxMethod.locator(".fx-tech-toggle-v93444");
+   await technical.waitFor({state:"visible"});
+   assert.equal(await fxMethod.locator("#fxAuditV932853").isVisible(),false);
+   await technical.click();
+   assert.equal(await technical.getAttribute("aria-expanded"),"true");
    const fxGeometry=await fxMethod.evaluate(el=>{
     const paragraphs=Array.from(el.querySelectorAll(":scope > p"));
     return {count:paragraphs.length, max:paragraphs.map(p=>getComputedStyle(p).maxWidth),widths:paragraphs.map(p=>p.getBoundingClientRect().width),parent:el.clientWidth-parseFloat(getComputedStyle(el).paddingLeft)-parseFloat(getComputedStyle(el).paddingRight),link:paragraphs[0]?.querySelector("a")?.href};
@@ -120,9 +125,22 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
    assert.ok(fxGeometry.max.every(v=>v==="none"));
    assert.ok(fxGeometry.widths.every(v=>v>=fxGeometry.parent*.95));
    assert.equal(fxGeometry.link,"https://www.bcb.gov.br/estabilidadefinanceira/historicocotacoes");
+   await technical.click();
+   assert.equal(await fxMethod.locator("#fxAuditV932853").isVisible(),false);
    await fxMethod.evaluate(el=>{el.open=false});
    assert.equal(await fxMethod.locator("#fxAuditV932853").isVisible(),false);
 
+   await marketBar.locator('button[data-v875-market="focus"]').click();
+   await p.waitForFunction(()=>document.documentElement.dataset.v875Market==="focus");
+   const focusToggle=p.locator("#focusGrid .focus-toggle-v93444");
+   await focusToggle.waitFor({state:"visible",timeout:30000});
+   assert.equal(await p.locator("#focusGrid .focus-card-v802").count(),5);
+   assert.equal(await p.locator("#focusGrid .focus-card-v802 .fcad-row").count(),20);
+   assert.equal(await p.locator("#focusDesktopSummaryV93444").isVisible(),false);
+   await focusToggle.click();
+   assert.equal(await p.locator("#focusDesktopSummaryV93444").isVisible(),true);
+   await focusToggle.click();
+   assert.equal(await p.locator("#focusDesktopSummaryV93444").isVisible(),false);
    await marketBar.locator('button[data-v875-market="indicadores"]').click();
    await p.waitForFunction(()=>document.documentElement.dataset.v875Market==="indicadores");
   }
