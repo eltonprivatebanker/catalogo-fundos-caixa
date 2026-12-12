@@ -24,17 +24,24 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
   if(width===1440){
    const official=JSON.parse(fs.readFileSync("laboratorio-integracao/base-comercial-v932-2/fundos.json")).filter(r=>r.ic_mov_automatica===true);
    assert.equal(official.length,13);
-   const ids=r=>String(r.codfundo).replace(/^0+/,"")+"|"+String(r.CNPJ).replace(/\\D/g,"");
    const expectedAuto=official.map(r=>String(r.co_siico)+"|"+r.nu_cnpj).sort();
-   await p.locator("#filtersAdvancedV9278").click();
-   await p.locator("#desktopAutoFilterV9343").check();
+   const auto=p.locator("#desktopAutoFilterV9343");
+   await auto.waitFor({state:"visible"});
+   await p.waitForFunction(()=>document.getElementById("desktopAutoCountV93431")?.textContent==="13");
+   assert.equal(await p.locator("#filtersAdvancedV9278").getAttribute("aria-expanded"),"false");
+   await auto.click();
    await p.waitForFunction(()=>filtered.length===13);
-   assert.deepEqual(await p.evaluate(()=>filtered.map(r=>String(r.codfundo).replace(/^0+/,"")+"|"+String(r.CNPJ).replace(/\\D/g,"")).sort()),expectedAuto);
-   await p.locator("#tableBody .desktop-auto-mark-v9343").first().waitFor({state:"visible"});
-   assert.match(await p.locator("#filtersAdvancedV9278").textContent(),/\(1\)/);
+   assert.equal(await auto.getAttribute("aria-pressed"),"true");
+   assert.deepEqual(await p.evaluate(()=>filtered.map(r=>String(r.codfundo).replace(/^0+/,"")+"|"+String(r.CNPJ).replace(/\D/g,"")).sort()),expectedAuto);
+   await p.locator("#tableBody .fundo-cell-name .desktop-auto-mark-v9343").first().waitFor({state:"visible"});
+   assert.equal(await p.locator("#filtersAdvancedV9278").textContent(),"Filtros avançados");
+   await auto.click();
+   await p.waitForFunction(()=>filtered.length===210);
+   await auto.click();
+   await p.waitForFunction(()=>filtered.length===13);
    await p.locator("#clearAllV903").click();
    await p.waitForFunction(()=>filtered.length===210);
-   assert.equal(await p.locator("#desktopAutoFilterV9343").isChecked(),false);
+   assert.equal(await auto.getAttribute("aria-pressed"),"false");
   }else{
    assert.equal(await p.locator("#desktopAutoFilterV9343").count(),0);
    assert.equal(await p.locator(".desktop-auto-mark-v9343").count(),0);

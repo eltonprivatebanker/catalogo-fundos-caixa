@@ -4653,13 +4653,16 @@ html.v93286-boot #v93286Loading .pwa129-brand{display:flex;flex-direction:column
 </style>
 <style id="desktop-automatic-v9343">
 @media (width > 820px){
-html body #sec-fundos #fundFilterShell #applicationFilterV902 #desktopAutoWrapV9343{display:inline-flex!important;align-items:center!important;gap:7px!important;grid-column:1/-1!important;justify-self:start!important;width:auto!important;min-height:30px!important;margin:0!important;padding:4px 9px!important;border:1px solid #303c50!important;border-radius:7px!important;background:#111827!important;color:#dce4ef!important;font:600 11px/1.3 Inter,system-ui,sans-serif!important;cursor:pointer!important;text-transform:none!important;letter-spacing:0!important}
-html body #sec-fundos #fundFilterShell #desktopAutoWrapV9343:has(input:checked){border-color:#a7803d!important;color:#e5b36c!important;background:#292217!important}
-html body #sec-fundos #fundFilterShell #desktopAutoFilterV9343{appearance:auto!important;width:14px!important;height:14px!important;margin:0!important;accent-color:#d4a64e!important;cursor:pointer}
-html body #sec-fundos #mainTable .desktop-auto-mark-v9343{display:inline-flex!important;align-items:center!important;gap:3px!important;color:#e5b36c!important;font:600 10px/1.3 Inter,system-ui,sans-serif!important;white-space:nowrap!important}
-html body #sec-fundos #mainTable .desktop-auto-mark-v9343 svg{flex:none}
+html body #sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell #catalogResultV915 #desktopAutoFilterV9343{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;gap:7px!important;height:32px!important;min-height:32px!important;padding:0 10px!important;margin:0!important;border:1px solid #39465b!important;border-radius:7px!important;background:#141b29!important;color:#dce4ef!important;font:600 11px/1.3 Inter,system-ui,sans-serif!important;cursor:pointer!important;white-space:nowrap!important;text-transform:none!important}
+html body #sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell #catalogResultV915 #desktopAutoFilterV9343:hover{border-color:#a7803d!important;color:#efc675!important}
+html body #sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell #catalogResultV915 #desktopAutoFilterV9343[aria-pressed=true]{border-color:#c99c4b!important;color:#efc675!important;background:#33291a!important}
+html body #sec-fundos #desktopAutoFilterV9343:focus-visible{outline:2px solid #e5a93c!important;outline-offset:2px}
+html body #sec-fundos #desktopAutoCountV93431{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:21px!important;padding:2px 5px!important;border-radius:4px!important;background:#263247!important;color:#bac6da!important;font:600 10px/1.2 Inter,system-ui,sans-serif!important;font-variant-numeric:tabular-nums}
+html body #sec-fundos #desktopAutoFilterV9343[aria-pressed=true] #desktopAutoCountV93431{background:#514024!important;color:#f1c775!important}
+html body #sec-fundos #mainTable#mainTable td.col-fundo a.fundo-cell-name .desktop-auto-mark-v9343{display:inline-flex!important;vertical-align:middle!important;align-items:center!important;justify-content:center!important;margin:0 0 0 6px!important;padding:0!important;color:#e5b36c!important;background:transparent!important;border:0!important;line-height:1!important;flex:none!important}
+html body #sec-fundos #mainTable#mainTable td.col-fundo a.fundo-cell-name .desktop-auto-mark-v9343 svg{display:inline-block!important;width:14px!important;height:14px!important;color:inherit!important;stroke:currentColor!important;flex:none!important}
 }
-@media (max-width:820px){#desktopAutoWrapV9343,.desktop-auto-mark-v9343{display:none!important}}
+@media (max-width:820px){#desktopAutoFilterV9343,.desktop-auto-mark-v9343{display:none!important}}
 </style>
 </head>
 <body><div id="v93286Loading" role="status" aria-live="polite"><span class="pwa129-legacy">Preparando catálogo…</span><small class="pwa129-legacy">Organizando a área de trabalho</small><div class="pwa129-brand"><img src="./pwa/fundos-v129.svg" alt="" width="76" height="76"><strong>Catálogo de Fundos</strong><span class="pwa129-tag">INVESTIMENTOS · ANÁLISE · MERCADO</span><small>Preparando sua consulta…</small></div></div><div id="v921Status" role="status" style="position:sticky;top:0;z-index:1000;background:#382713;color:#ffe3ac;padding:10px 18px;font:600 12px/1.5 system-ui;text-align:center">LABORATÓRIO V932.8 · verificando snapshot CVM/BCB · não utilizar para contratação</div><style>#auditV922 td{padding:7px;border-bottom:1px solid rgba(128,128,128,.35);vertical-align:top}#auditV922 th{position:sticky;top:0;background:#222;color:#fff}</style>
@@ -8391,28 +8394,38 @@ function autoEligible(r){
  if(typeof flag==='boolean')return flag;
  return norm(r?.['Movimentação Automática']??r?.['Movimentacao Automatica'])==='sim';
 }
-function autoActive(){return autoDesktopMq.matches&&!!$('desktopAutoFilterV9343')?.checked}
+function autoActive(){return autoDesktopMq.matches&&$('desktopAutoFilterV9343')?.getAttribute('aria-pressed')==='true'}
+const autoIcon='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"/></svg>';
 function mountAutoDesktop(){
- const block=$('applicationFilterV902'),old=$('desktopAutoWrapV9343');
- if(!autoDesktopMq.matches){const was=!!$('desktopAutoFilterV9343')?.checked;old?.remove();if(was)refresh();return;}
- if(!block||old)return;
- const label=document.createElement('label');label.id='desktopAutoWrapV9343';label.title=autoSource;
- label.innerHTML='<input id="desktopAutoFilterV9343" type="checkbox"><span>Movimentação automática</span><span class="auto-info-v9343" aria-hidden="true">ⓘ</span>';
- block.append(label);
- label.querySelector('input').addEventListener('change',refresh);
+ const footer=$('catalogResultV915'),old=$('desktopAutoFilterV9343');
+ if(!autoDesktopMq.matches){const was=old?.getAttribute('aria-pressed')==='true';old?.remove();if(was)refresh();return;}
+ if(!footer||old)return;
+ const btn=document.createElement('button');btn.id='desktopAutoFilterV9343';btn.type='button';btn.title='Exibir somente fundos com movimentação automática. Clique novamente para desativar. '+autoSource;
+ btn.setAttribute('aria-pressed','false');
+ btn.innerHTML=autoIcon+'<span>Movimentação automática</span><span id="desktopAutoCountV93431" aria-hidden="true">—</span>';
+ const clear=$('clearAllV903');if(clear?.parentNode===footer)footer.insertBefore(btn,clear);else footer.append(btn);
+ btn.addEventListener('click',()=>{btn.setAttribute('aria-pressed',String(!autoActive()));refresh();});
+}
+function syncAutoDesktop(){
+ if(!autoDesktopMq.matches)return;
+ const btn=$('desktopAutoFilterV9343'),count=$('desktopAutoCountV93431');if(!btn||!count)return;
+ const n=previewBase.filter(r=>autoEligible(r)&&matchesExtra(r,selected,true)).length;
+ const value=String(n);if(count.textContent!==value)count.textContent=value;
+ const label='Movimentação automática · '+n+' '+(n===1?'fundo elegível':'fundos elegíveis');
+ if(btn.getAttribute('aria-label')!==label)btn.setAttribute('aria-label',label);
 }
 function decorateAutoDesktop(r,fund){
  const prior=fund.querySelector('.desktop-auto-mark-v9343');
  if(!autoDesktopMq.matches||!autoEligible(r)){prior?.remove();return;}
- if(prior)return;
- const meta=fund.querySelector('.fundo-cell-meta');if(!meta)return;
- const mark=document.createElement('span');mark.className='desktop-auto-mark-v9343';mark.title=autoSource;mark.setAttribute('aria-label','Movimentação automática');
- mark.innerHTML='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"/></svg><span>Auto.</span>';
- meta.append(mark);
+ const name=fund.querySelector('.fundo-cell-name');if(!name)return;
+ if(prior&&prior.parentNode===name)return;
+ prior?.remove();
+ const mark=document.createElement('span');mark.className='desktop-auto-mark-v9343';mark.title=autoSource;mark.setAttribute('role','img');mark.setAttribute('aria-label','Movimentação automática');
+ mark.innerHTML=autoIcon;name.append(mark);
 }
 /* V908 — a seleção provisória não altera os filtros em vigor. */
-function matchesExtra(r, strategies){
- return (limit===null||(min(r)!==null&&min(r)<=limit))&&(!strategies.size||strategies.has(strategy(r)))&&(!autoActive()||autoEligible(r))&&(window.__mobileExclusionsV9328117?.catalogAllows(r)??true);
+function matchesExtra(r, strategies, ignoreAuto=false){
+ return (limit===null||(min(r)!==null&&min(r)<=limit))&&(!strategies.size||strategies.has(strategy(r)))&&(ignoreAuto||!autoActive()||autoEligible(r))&&(window.__mobileExclusionsV9328117?.catalogAllows(r)??true);
 }
 function panelOpen(){const host=$('strategyDockV912');return !!host&&!host.hidden}
 function preview(){
@@ -8515,12 +8528,12 @@ function build(){
  const block=document.createElement('div');block.id='applicationFilterV902';
  block.innerHTML='<label for="applicationLimitV902">Valor para investir</label><div class="application-controls-v902"><div class="application-input-v902"><span>R$</span><input id="applicationLimitV902" inputmode="decimal" type="text" placeholder="Sem limite" autocomplete="off" aria-describedby="applicationHelpV902"></div><button type="button" id="applicationClearV902">Limpar</button><label for="applicationOrderV902">Ordenação</label><select id="applicationOrderV902"><option value="">Padrão do catálogo</option><option value="asc">Menor aplicação inicial</option><option value="desc">Maior aplicação inicial</option></select></div><small id="applicationHelpV902">Exibe fundos com aplicação inicial até o valor informado. Valores não informados ficam de fora quando há limite.</small><span id="applicationStatusV902" role="status" aria-live="polite"></span>';
  st.after(block);
- mountAutoDesktop();
  const sort=$('applicationOrderV902');const sortLabel=block.querySelector('label[for="applicationOrderV902"]');const toolbar=host.querySelector('.desktop-cdi-sort-control');if(toolbar){sortLabel.remove();sort.setAttribute('aria-label','Ordenar por aplicação inicial');sort.options[0].textContent='Ordenação da tabela';sort.setAttribute('aria-label','Ordenar fundos');sort.add(new Option('Maior % do CDI em 12 meses','cdi_desc'));sort.add(new Option('Menor % do CDI em 12 meses','cdi_asc'));toolbar.append(sort);toolbar.classList.add('sort-combined-v904','sort-unified-v917');toolbar.title='Ordenar fundos';}
 
  const clear=document.createElement('button');clear.type='button';clear.id='clearAllV903';clear.textContent='Limpar filtros';block.append(clear);
  const footer=document.createElement('div');footer.id='catalogResultV915';footer.setAttribute('role','group');footer.setAttribute('aria-label','Resultado da pesquisa');block.after(footer);
  footer.append($('strategyCountV901'),clear);
+ mountAutoDesktop();
  clear.addEventListener('click',()=>{const native=$('clearFiltersTop');if(native)native.click();else $('mobileCategoryClearV74')?.click()});
  $('strategyToggleV901').addEventListener('click',()=>panelOpen()?close():open());
  $('strategySearchV901').addEventListener('input',options);
@@ -8601,7 +8614,7 @@ function build(){
  }
  order='';refresh();
  });
- document.addEventListener('click',e=>{if(e.target.closest('#clearFiltersTop,#mobileCategoryClearV74')){cancelMoneyRefresh();if(autoDesktopMq.matches&&$('desktopAutoFilterV9343'))$('desktopAutoFilterV9343').checked=false;limit=null;selected.clear();draft.clear();close(false);input.value='';input.setAttribute('aria-invalid','false');options();setTimeout(refresh,0)}else if(e.target.closest('#tableHead th:not([data-application-v907]),[data-cdi-sort],#mobileSortToolbar button,[data-mobile-sort-field],[data-mobile-sort-dir]')){if(order){order='';$('applicationOrderV902').value='';setTimeout(refresh,0)}}},true);
+ document.addEventListener('click',e=>{if(e.target.closest('#clearFiltersTop,#mobileCategoryClearV74')){cancelMoneyRefresh();if(autoDesktopMq.matches&&$('desktopAutoFilterV9343'))$('desktopAutoFilterV9343').setAttribute('aria-pressed','false');limit=null;selected.clear();draft.clear();close(false);input.value='';input.setAttribute('aria-invalid','false');options();setTimeout(refresh,0)}else if(e.target.closest('#tableHead th:not([data-application-v907]),[data-cdi-sort],#mobileSortToolbar button,[data-mobile-sort-field],[data-mobile-sort-dir]')){if(order){order='';$('applicationOrderV902').value='';setTimeout(refresh,0)}}},true);
 }
 function positionSort(){const select=$('applicationOrderV902'),toolbar=document.querySelector('#fundFilterShell .desktop-cdi-sort-control'),controls=document.querySelector('#applicationFilterV902 .application-controls-v902');if(!select||!toolbar||!controls)return;const target=matchMedia('(min-width: 821px)').matches?toolbar:controls;if(select.parentElement!==target)target.append(select)}
 function syncFundReferencesV918(){
@@ -8612,6 +8625,7 @@ function syncFundReferencesV918(){
  if(node.textContent!==text)node.textContent=text;
 }
 function summary(){
+ syncAutoDesktop();
  positionSort();
  syncFundReferencesV918();
  const sort=$('applicationOrderV902');
@@ -8890,13 +8904,14 @@ function init(){
    if(view.parentElement!==bar)bar.insertBefore(view,b);
   }
   const risk=!!$('catalogRiskSelectV198')?.value, strategy=$('strategyToggleV901')?.classList.contains('v915-selected'), amount=!!$('applicationLimitV902')?.value.trim(), noData=!!$('toggleSemDados')?.checked;
-  const n=[risk,strategy,amount,noData,mq.matches&&!!$('desktopAutoFilterV9343')?.checked].filter(Boolean).length;
+  const n=[risk,strategy,amount,noData].filter(Boolean).length;
+  const auto=mq.matches&&$('desktopAutoFilterV9343')?.getAttribute('aria-pressed')==='true';
   const label='Filtros avançados'+(n?' ('+n+')':'');
   if(b.firstElementChild.textContent!==label)b.firstElementChild.textContent=label;
   b.classList.toggle('has-active',n>0);
   const audience=!!host.querySelector('.desktop-audience-chip-v488[aria-pressed=true]:not([data-audience-v488=""])');
   const category=!!host.querySelector('.category-grid-v69 [aria-pressed=true]:not([data-preset=all])');
-  const active=!!($('searchInput')?.value.trim()||n||audience||category||$('activeFilterStrip')?.children.length);
+  const active=!!($('searchInput')?.value.trim()||n||auto||audience||category||$('activeFilterStrip')?.children.length);
   const clear=$('clearAllV903');if(clear&&clear.hidden===active)clear.hidden=!active;
  }
  function schedule(){if(!pending){pending=true;requestAnimationFrame(sync)}}
