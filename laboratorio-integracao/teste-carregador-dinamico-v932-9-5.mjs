@@ -1,0 +1,43 @@
+// Teste do carregador usando os arquivos reais gerados no workflow; sem rede.
+import {readFile} from "node:fs/promises";
+import {createHash,webcrypto} from "node:crypto";
+import {resolve,dirname} from "node:path";
+import {fileURLToPath} from "node:url";
+import assert from "node:assert/strict";
+import {loadExperimentalPreview,validatePreview} from "./carregador-dinamico-v932-9-5.mjs";
+const root=resolve(process.argv[2]||".");
+const repo=resolve(dirname(fileURLToPath(import.meta.url)),"..");
+const sha=b=>createHash("sha256").update(b).digest("hex");
+const config=JSON.parse(await readFile(resolve(repo,"laboratorio-integracao/referencia-publica-v932-9-5.json"),"utf8"));
+const baselineBytes=await readFile(resolve(repo,config.arquivo));
+assert.equal(sha(baselineBytes),config.sha256);
+const baseline=JSON.parse(baselineBytes);
+const name="manifesto-dinamico-v932-9-5.json",bytes=await readFile(resolve(root,name));
+const manifest=JSON.parse(bytes);
+const trust={manifestHash:sha(bytes),referenceDate:baseline.data_referencia,publicHash:config.sha256,assetHash:baseline.sha256_asset,total:baseline.resumo.total};
+const fetcher=async url=>{
+  const u=new URL(url);
+  assert.equal(u.origin,"https://preview.invalid");
+  const file=u.pathname.slice(1);
+  assert.ok([name,"previa-dinamica-v932-9-5.json"].includes(file));
+  const content=await readFile(resolve(root,file));
+  return new Response(content,{status:200});
+};
+const url="https://preview.invalid/"+name;
+const options={fetcher,cryptoProvider:webcrypto};
+const payload=await loadExperimentalPreview(url,trust,options);
+assert.equal(payload.registros.length,trust.total);
+await assert.rejects(()=>loadExperimentalPreview(url,{...trust,manifestHash:"0".repeat(64)},options),/Integridade/);
+await assert.rejects(()=>loadExperimentalPreview(url,{...trust,referenceDate:"2099-01-01"},options),/Referência pública/);
+const bad=structuredClone(payload);bad.registros[0].data_snapshot_origem="1900-01-01";
+assert.throws(()=>validatePreview(manifest,bad,trust),/Retrocesso/);
+const duplicate=structuredClone(payload);duplicate.registros[1]=duplicate.registros[0];
+assert.throws(()=>validatePreview(manifest,duplicate,trust),/SIICO/);
+const groups=structuredClone(payload);groups.grupos_comparaveis.pop();
+assert.throws(()=>validatePreview(manifest,groups,trust),/Grupos/);
+const tamperFetcher=async url=>{
+  const response=await fetcher(url);
+  return String(url).endsWith(name)?response:new Response("{}");
+};
+await assert.rejects(()=>loadExperimentalPreview(url,trust,{fetcher:tamperFetcher,cryptoProvider:webcrypto}),/Integridade/);
+console.log("Autotestes carregador dinamico V932.9.5.2 OK: arquivos reais, hash, data, duplicidade, grupos, adulteracao");
