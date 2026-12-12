@@ -4,6 +4,35 @@
   "execucoes": [
     {
       "versao": "932.5",
+      "run_id": 48929195672,
+      "numero": 19,
+      "tentativa": 1,
+      "origem": "workflow_dispatch",
+      "rotina": "cvm",
+      "registrado_em": "2026-12-12T04:11:05.744493+00:00",
+      "workflow_sha": "3d30b7100a50a8f68a465a956ab4344f15cff3b6",
+      "resultado_tecnico": "success",
+      "publicou": false,
+      "decisao": "bloqueada_revisao",
+      "motivos": [
+        "Política CVM desativada: revisão pendente",
+        "207 vínculos cadastrais requerem revisão",
+        "25 fundos com âncoras históricas divergentes ou sem âncora exata"
+      ],
+      "data_base_anterior": "2026-12-07",
+      "data_base_candidata": "2026-12-09",
+      "ultima_cota_identificada": "2026-12-09",
+      "ultima_data_cdi": "2026-12-10",
+      "cotas": 204,
+      "total": 210,
+      "pendencias_cadastrais": 207,
+      "pendencias_ancoras": 25,
+      "publicacao_autorizada": false,
+      "homologado": false,
+      "data_base_publicada": "2026-12-07"
+    },
+    {
+      "versao": "932.5",
       "run_id": 48928387446,
       "numero": 18,
       "tentativa": 1,
