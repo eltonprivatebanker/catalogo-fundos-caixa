@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Catálogo de Fundos CAIXA",
-  "short_name": "Fundos CAIXA",
+  "name": "Catálogo de Fundos",
+  "short_name": "Fundos",
   "description": "Catálogo independente para consulta e análise de fundos de investimento.",
   "lang": "pt-BR",
   "start_url": "./",
@@ -11,13 +11,13 @@
   "theme_color": "#07080f",
   "icons": [
     {
-      "src": "pwa/icon-192.png",
+      "src": "pwa/fundos-v129-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "pwa/icon-512.png",
+      "src": "pwa/fundos-v129-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
