@@ -1,0 +1,66 @@
+name: V933.2.1 - Reauditoria independente
+on:
+  push:
+    branches: ['Testes-da-versão-01']
+    paths:
+      - '.github/workflows/reauditoria-v933-2-1.yml'
+      - 'laboratorio-integracao/reauditar-v933-2-1.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reauditoria:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with:
+          name: reconstrucao-financeira-v933-2
+          run-id: '48935412122'
+          github-token: ${{ github.token }}
+          path: /tmp/original-v933-2
+      - name: Verificar artefato e testar criterios
+        run: |
+          set -euo pipefail
+          echo 'ec6054b6b4524b3bc121cba468acc6e395a038239868945b459c6ca7e69300fc  /tmp/original-v933-2/reconstrucao.json' | sha256sum -c -
+          echo '257d6f324be69e9c0c6a802ebe8c44c346167c84a0020b718edb0aff73d03c29  /tmp/original-v933-2/conferencia.json' | sha256sum -c -
+          python - <<'PY'
+          import runpy
+          from fractions import Fraction as F
+          from datetime import date
+          m=runpy.run_path('laboratorio-integracao/reauditar-v933-2-1.py')
+          a,b,c=map(date.fromisoformat,['2026-11-30','2026-12-01','2026-12-02'])
+          f=m['auditor']({a:F('.05'),b:F('.05'),c:F('.05')})
+          q={a:F(100),b:F(101),c:F(102)}
+          v=f(q,c,'mes')
+          assert F(v['retorno_pct'])==2
+          assert F(v['cdi_pct'])==F('.100025')
+          assert f({b:F(101),c:F(102)},c,'mes')['status']=='historico_insuficiente'
+          assert f({a:F(100),c:F(102)},c,'mes')['status']=='lacuna_na_serie'
+          assert f({a:F(100),c:F(102)},c,'dia')['status']=='cota_base_exata_ausente'
+          print('Testes de base exata e aritmetica racional OK')
+          PY
+      - name: Reauditar todos os periodos
+        run: |
+          set -euo pipefail
+          python laboratorio-integracao/reauditar-v933-2-1.py /tmp/original-v933-2/reconstrucao.json > /tmp/reauditoria.json
+          python - <<'PY'
+          import json
+          r=json.load(open('/tmp/reauditoria.json'))
+          assert r['resumo']['total']==210
+          assert r['gate']['liberar'] is False
+          assert all(x[k] is False for x in [r,*r['registros']] for k in ('homologado','publicar','aplicar'))
+          assert r['resumo']['reauditoria']=={'mesma_referencia':{'reproduzido':774,'ambos_indisponiveis':66},'referencia_comum_calculos':{'reproduzido':774,'ambos_indisponiveis':66}}
+          assert {x['siico'] for x in r['divergencias']}=={'7990','7991','7992'}
+          assert all(x['causa']=='cota_base_divergente_compativel_com_evidencia' and x['reapresentacao_comprovada'] is False for x in r['divergencias'])
+          assert r['resumo']['cadastro']['pre_operacional']==1
+          print(json.dumps(r['resumo'],ensure_ascii=False))
+          for x in r['divergencias']:print(json.dumps(x,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reauditoria-financeira-v933-2-1
+          path: /tmp/reauditoria.json
+          if-no-files-found: error
