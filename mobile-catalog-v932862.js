@@ -43,9 +43,11 @@ function active(){return mq.matches&&root.dataset.v875View==='catalogo';}
 function change(el,value){if(!el)return;el.value=value;el.dispatchEvent(new Event('change',{bubbles:true}));}
 function open(value){shell?.toggleAttribute('data-mc862-open',value);toggle?.setAttribute('aria-expanded',String(value));}
 // V932.8.117 — exclusões independentes da análise, somente mobile.
-let exclusionBox=null;
+let exclusionBox=null,quickExclusion=null;
 const exclusionState=window.__mobileExclusionsV9328117.catalog; // V932.8.117.1: limpar categoria isoladamente preserva exclusões.
+function publishExclusions(){window.dispatchEvent(new Event('mobile-exclusions-v9328119'));}
 function syncExclusions(){
+ if(quickExclusion){const both=exclusionState.mono&&exclusionState.fmp;quickExclusion.setAttribute('aria-pressed',String(both));quickExclusion.dataset.partial=String(!both&&(exclusionState.mono||exclusionState.fmp));}
  const rules=window.__mobileExclusionsV9328117;
  const rows=typeof allRows!=='undefined'&&Array.isArray(allRows)?allRows:null;
  for(const key of ['mono','fmp']){
@@ -62,12 +64,12 @@ function mountExclusions(){
  for(const [key,label] of [['mono','Excluir fundos monoação'],['fmp','Excluir FMP / FGTS']]){
   const row=document.createElement('label'),c=document.createElement('input'),t=document.createElement('span');
   c.type='checkbox';c.id='mc117-'+key;c.checked=exclusionState[key];t.textContent=label;
-  c.addEventListener('change',()=>{if(!active())return;exclusionState[key]=c.checked;window.applyFilter?.();schedule();});
+  c.addEventListener('change',()=>{if(!active())return;exclusionState[key]=c.checked;publishExclusions();});
   const count=document.createElement('small');count.id='mc118-count-'+key;count.style.cssText='margin-left:auto;color:#aebbd0;font:500 12px/1.3 Inter,system-ui,sans-serif;flex:none';count.setAttribute('aria-hidden','true');row.append(c,t,count);exclusionBox.append(row);
  }
  shell.append(exclusionBox);syncExclusions();
 }
-function resetExclusions(){if(!mq.matches)return;exclusionState.mono=exclusionState.fmp=false;syncExclusions();}
+function resetExclusions(){if(!mq.matches)return;exclusionState.mono=exclusionState.fmp=false;syncExclusions();publishExclusions();}
 function filterCount(){
  return [!!$('mobileAudienceSelectV609')?.value,!!$('mobileCategorySelectV74')?.value,!!$('mobileRiskSelectV198')?.value,!!$('applicationLimitV902')?.value.trim(),!!$('toggleSemDados')?.checked,!!$('strategyToggleV901')?.classList.contains('v915-selected'),exclusionState.mono,exclusionState.fmp].filter(Boolean).length;
 }
@@ -681,7 +683,7 @@ function schedule(){if(!queued){queued=true;requestAnimationFrame(sync);}}
 function disable(){
  mc868RestoreMenus();
  mc870PaginationObserver?.disconnect();mc870PaginationObserver=null;mc870Chips?.remove();mc870Chips=null;mc870Pager?.remove();mc870Pager=null;
- observer?.disconnect();observer=null;searchObserver?.disconnect();searchObserver=null;searchJump?.remove();searchJump=null;restoreCardHierarchy();restoreCopy();clearDetailPresentation();open(false);toolbar?.remove();status?.remove();filterFooter?.remove();filterFooter=filterApply=null;exclusionBox?.remove();exclusionBox=null;
+ observer?.disconnect();observer=null;searchObserver?.disconnect();searchObserver=null;searchJump?.remove();searchJump=null;restoreCardHierarchy();restoreCopy();clearDetailPresentation();open(false);toolbar?.remove();quickExclusion?.remove();quickExclusion=null;status?.remove();filterFooter?.remove();filterFooter=filterApply=null;exclusionBox?.remove();exclusionBox=null;
  for(const [el,old] of originals){if(el.isConnected&&el.textContent===old.formatted)el.textContent=old.text;el.removeAttribute('data-mc862-sign');}
  originals.clear();cards?.querySelectorAll('.mc862Compare').forEach(b=>b.remove());
  cards?.querySelectorAll('[data-mc871-risk]').forEach(b=>b.removeAttribute('data-mc871-risk'));
@@ -698,7 +700,8 @@ function enable(){
  toolbar.innerHTML='<button id="mc862Toggle" type="button" aria-expanded="false" aria-controls="mobileCategorySelectShellV74 strategyFilterV901 applicationFilterV902 mc117Exclusions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filtros</span></button><select id="mc862Sort" aria-label="Ordenar fundos"></select>';
  status=document.createElement('div');status.id='mc862Status';status.innerHTML='<span aria-live="polite">Carregando fundos…</span><button id="mc862Clear" type="button" hidden>Limpar filtros</button>';
  mc870Chips=document.createElement('div');mc870Chips.id='mc870Chips';mc870Chips.hidden=true;mc870Chips.setAttribute('aria-label','Filtros ativos');
- bar.append(toolbar,mc870Chips,status);toggle=$('mc862Toggle');sort=$('mc862Sort');clear=$('mc862Clear');
+ quickExclusion=document.createElement('button');quickExclusion.id='mc119QuickExclusion';quickExclusion.className='mobile119-exclude';quickExclusion.type='button';quickExclusion.textContent='Excluir monoação e FMP';quickExclusion.setAttribute('aria-pressed','false');quickExclusion.addEventListener('click',()=>{if(!active())return;const next=!(exclusionState.mono&&exclusionState.fmp);exclusionState.mono=exclusionState.fmp=next;publishExclusions();});
+ bar.append(toolbar,quickExclusion,mc870Chips,status);toggle=$('mc862Toggle');sort=$('mc862Sort');clear=$('mc862Clear');
  open(false);
  toggle.addEventListener('click',()=>open(!shell.hasAttribute('data-mc862-open')));
  clear.addEventListener('click',()=>{$('clearFiltersTop')?.click();schedule();});
@@ -722,6 +725,7 @@ function enable(){
  sync();
 }
 function init(){
+ window.addEventListener('mobile-exclusions-v9328119',()=>{if(mq.matches){window.applyFilter?.();schedule();}});
  routeObserver=new MutationObserver(()=>{enable();syncCompareCount();syncSearchJump();});routeObserver.observe(root,{attributes:true,attributeFilter:['data-v875-view','data-mobile-foundation-v932860','data-mf860-keyboard']});
  const count=$('comparNavCountV723');if(count){countObserver=new MutationObserver(syncCompareCount);countObserver.observe(count,{subtree:true,childList:true,characterData:true});}
  window.addEventListener('scroll',syncSearchJump,{passive:true,capture:true});
