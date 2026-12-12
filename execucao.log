@@ -42463,3 +42463,71 @@ Stacktrace:
 [04:01:24] =================================================================
 [04:01:24] [FIM] 184 fundos consolidados. Pipeline v18.9/v678 completo.
 [04:01:24] =================================================================
+[23:37:51] =================================================================
+[23:37:51] ⚡ ROBÔ SIPII v18.9 / v678 — modo indicadores
+[23:37:51] =================================================================
+[23:37:51] [MODO indicadores] Atualizando mercado_atual.json...
+[23:37:51] [MERCADO] Coletando indicadores macro (v17 — índices mercado ampliados)...
+[23:37:51] [SELIC] SGS 432 por período OK — 731 registros | último=13.75% em 2026-12-11
+[23:37:51] [Poupança] Buscando série 196 (nova) para acum. ano...
+[23:37:51]   [Poupança] nova: mensal=0.6714% | acum. ano=8.242% (12 meses)
+[23:37:51]   [Poupança] antiga = nova (Selic 13.75% > 8,5% → TR+0,50% para ambas)
+[23:37:52] [CDI 4389] Oficial: 13.65% a.a. em 2026-12-10
+[23:37:52] [CDI] Calculando CDI mensal/ano/12M/24M/36M...
+[23:37:53]   [CDI] Série 4391 BCB carregada: 44 competências
+[23:37:53]   [CDI] Série diária SGS 12: 0.407% no mês até 10/12/2026 (8 observações)
+[23:37:53]   [CDI] mês fechado=0.97% (nov/2026) | parcial=0.407% (dez/2026 até 10/12/2026; origem=bcb_sgs_12_diario) | ano fechado=12.7653% | ano c/ parcial=13.2243% | 12M=14.141% | 24M=30.1267% | 36M=44.2379%
+[23:37:53] [IPCA] Base local: 562 meses.
+[23:37:53] [IPCA] Base salva: 563 meses.
+[23:37:53]   [IPCA] 12M=4.8164% | 24M=9.4931% | 36M=14.8287%
+[23:37:53]   [META INFLAÇÃO] gráfico sincronizado: nov/2026 = 4.8164% em 12 meses.
+[23:37:53] [PTAX] Buscando histórico 37M via CotacaoDolarPeriodo mês a mês...
+[23:38:20]   [PTAX] CotacaoDolarPeriodo OK — 37 meses
+[23:38:20]   [PTAX] Cache salvo: ptax_historico_cache.json (37 meses)
+[23:38:20] [PTAX] Dólar PTAX: último=5.7407 (2026-12-11) | mês fechado=2.38% | mês atual=3.43% | ano=4.33% | 12M=4.33% | 24M=-7.29% | 36M=18.58%
+[23:38:20] [Índices] Calculando Ibovespa (^BVSP)...
+[23:38:20] [Yahoo Histórico] Buscando ^BVSP...
+[23:38:20] [Yahoo Histórico] ^BVSP OK — 854 registros
+[23:38:20] [Índices] Ibovespa: mês fechado=6.21% | mês atual=-7.39% | ano=2.51% | 12M=3.76% | 24M=27.46% | 36M=30.14%
+[23:38:20] [Índices] Calculando IFIX (^IFIX)...
+[23:38:20] [Yahoo Histórico] Buscando ^IFIX...
+[23:38:20] [Yahoo Histórico] ^IFIX HTTP 404
+[23:38:20]   [IFIX] Indisponível no Yahoo — campo virá vazio no JSON
+[23:38:20] [Índices] Calculando S&P 500 (^GSPC)...
+[23:38:20] [Yahoo Histórico] Buscando ^GSPC...
+[23:38:20] [Yahoo Histórico] ^GSPC OK — 860 registros
+[23:38:20] [Índices] S&P 500: mês fechado=-3.1% | mês atual=-3.79% | ano=3.22% | 12M=2.39% | 24M=16.14% | 36M=52.87%
+[23:38:20] [Índices] Calculando Dow Jones (^DJI)...
+[23:38:20] [Yahoo Histórico] Buscando ^DJI...
+[23:38:20] [Yahoo Histórico] ^DJI OK — 860 registros
+[23:38:20] [Índices] Dow Jones: mês fechado=-1.83% | mês atual=-3.6% | ano=1.94% | 12M=0.6% | 24M=10.98% | 36M=34.58%
+[23:38:20] [Índices] Calculando Nasdaq (^IXIC)...
+[23:38:20] [Yahoo Histórico] Buscando ^IXIC...
+[23:38:20] [Yahoo Histórico] ^IXIC OK — 860 registros
+[23:38:20] [Índices] Nasdaq: mês fechado=-3.77% | mês atual=-3.64% | ano=1.49% | 12M=-0.02% | 24M=17.73% | 36M=63.44%
+[23:38:20] [Índices] Calculando Ouro futuro COMEX (USD/onça-troy) (GC=F)...
+[23:38:20] [Yahoo Histórico] Buscando GC=F...
+[23:38:20] [Yahoo Histórico] GC=F OK — 863 registros
+[23:38:20] [Índices] Ouro futuro COMEX (USD/onça-troy): mês fechado=-5.98% | mês atual=2.39% | ano=-13.54% | 12M=-12.97% | 24M=36.16% | 36M=88.26%
+[23:38:20] [OURO] GC=F + PTAX: 692.76 R$/g (2026-12) | mês=5.91% | ano=-9.79% | 12M=-9.79% | 36M=114.82%
+[23:38:20] [Indicadores mensais] Série consolidada: 37 competências
+[23:38:20] [Focus] Coletando expectativas do Banco Central...
+[23:38:20] [Focus PDF] Procurando PDF oficial mais recente disponível...
+[23:38:21] [Focus PDF] R20261211.pdf indisponível — HTTP 401 | 16 bytes
+[23:38:21] [Focus PDF] PDF disponível encontrado: R20261204.pdf (04/12/2026)
+[23:38:21]   [Focus] -> IPCA
+[23:38:24]   [Focus] -> Selic
+[23:38:25]   [Focus] -> PIB Total
+[23:38:27]   [Focus] -> Câmbio
+[23:38:28]   [Focus] -> IGP-M
+[23:38:30] [SUCESSO] mercado_atual.json exportado
+[23:38:30]   Selic: valor=13.75% | vigente_desde=17/09/2026 | data_ref=2026-09-17 | fonte=BCB SGS 432 | fallback=False
+[23:38:30]   CDI: mensal=0.97% | 12M=14.141% | 24M=30.1267% | 36M=44.2379%
+[23:38:30]   IPCA: 12M=4.8164% | 24M=9.4931% | 36M=14.8287%
+[23:38:30]   PTAX: 37 fechamentos mensais pré-salvos
+[23:38:30]   Ouro GC=F: USD/oz=3753.4 | BRL/g=692.7567 | data_ouro=2026-12-11 | data_ptax=2026-12-11 | cache=False
+[23:38:30]   Poupança nova:  mensal=0.6714% | acum. ano=8.242%
+[23:38:30]   Poupança antiga: mensal=0.6714% | acum. ano=8.242%
+[23:38:30] =================================================================
+[23:38:30] [FIM] Modo indicadores concluído.
+[23:38:30] =================================================================
