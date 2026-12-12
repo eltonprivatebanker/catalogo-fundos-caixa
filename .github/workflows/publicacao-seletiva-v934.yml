@@ -1,0 +1,62 @@
+name: V934 - Publicacao financeira seletiva desktop
+on:
+  push:
+    branches: ['Testes-da-versão-01']
+    paths:
+      - '.github/workflows/publicacao-seletiva-v934.yml'
+      - 'laboratorio-integracao/preparar-publicacao-v934.py'
+      - 'laboratorio-integracao/teste-publicacao-v934.cjs'
+      - 'publicacao-seletiva-v934.js'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: publicacao-seletiva-v934
+  cancel-in-progress: false
+jobs:
+  publicar:
+    if: github.ref == 'refs/heads/Testes-da-versão-01'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Preparar integracao e testar navegador sem alterar site publicado
+        env:
+          NODE_PATH: /tmp/v934-browser/node_modules
+        run: |
+          set -euo pipefail
+          node --check publicacao-seletiva-v934.js
+          python laboratorio-integracao/preparar-publicacao-v934.py
+          npm install --prefix /tmp/v934-browser playwright@1.58.2
+          /tmp/v934-browser/node_modules/.bin/playwright install --with-deps chromium
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/v934-http.log 2>&1 &
+          trap 'kill $! || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
+          node laboratorio-integracao/teste-publicacao-v934.cjs
+          cp index.html /tmp/index-v934-tested.html
+      - name: Promover apenas seletor testado
+        run: |
+          set -euo pipefail
+          source_sha=$(git rev-parse HEAD)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch origin refs/heads/Testes-da-versão-01
+            git reset --hard FETCH_HEAD
+            git diff --quiet "$source_sha" HEAD -- index.html app-v932-8-31-executive.js app-previa-financeira-v932-9-5.js publicacao-seletiva-v934.js laboratorio-integracao/carregador-dinamico-v932-9-5.mjs laboratorio-integracao/previa-seletiva-v933-4/run-48952947120-1/ laboratorio-integracao/base-comercial-v932-2/
+            cp /tmp/index-v934-tested.html index.html
+            git add -- index.html
+            test "$(git diff --cached --name-only)" = "index.html"
+            git commit -m 'V934: disponibilizar no desktop oficial cotas seletivas de 10/12 em conferencia'
+            if git push origin HEAD:refs/heads/Testes-da-versão-01; then exit 0; fi
+          done
+          exit 1
+      - name: Solicitar publicacao pelo Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "::warning::Verificar deploy do Pages."
