@@ -28,6 +28,7 @@ jobs:
     env:
       TZ: America/Sao_Paulo
       BASE_COMERCIAL: 3fe27e4347161b1c489333b540b1596834f27405
+      FINANCIAL_SOURCE_LOG: /tmp/v932-2/fontes-rede.jsonl
     steps:
       - uses: actions/checkout@v6
         id: checkout
@@ -44,6 +45,8 @@ jobs:
           git worktree add --detach /tmp/caixa-auditada "$BASE_COMERCIAL"
           mkdir -p /tmp/v932-2
           cp laboratorio-integracao/motor_financeiro_cvm_v932_3.py /tmp/caixa-auditada/laboratorio-integracao/
+          cp laboratorio-integracao/{rede_financeira_resiliente,historico_cvm_v926_1,coletor_cvm_v926}.py /tmp/caixa-auditada/laboratorio-integracao/
+          python laboratorio-integracao/rede_financeira_resiliente.py
           cp /tmp/caixa-auditada/laboratorio-integracao/snapshots/financeiro-v931-4.json /tmp/v932-2/original.json
           if test -f laboratorio-integracao/snapshots/financeiro-v932-2.json; then
             cp laboratorio-integracao/snapshots/financeiro-v932-2.json /tmp/v932-2/anterior.json
