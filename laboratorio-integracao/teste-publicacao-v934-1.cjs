@@ -92,6 +92,18 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
   assert.deepEqual(await marketBar.locator(":scope > button[data-v875-market]").evaluateAll(bs=>bs.map(b=>b.dataset.v875Market)),expectedMarket);
   assert.equal(await marketBar.locator(":scope > :last-child").getAttribute("id"),"v932836DataNote");
   if(width===1440){
+   await marketBar.locator('button[data-v875-market="comparar"]').click();
+   await p.waitForFunction(()=>document.documentElement.dataset.v875Market==="comparar");
+   const method=p.locator("#goldComparisonPanelV865 .gold-chart-method-v871");
+   await method.waitFor({state:"visible",timeout:30000});
+   await method.evaluate(el=>{el.open=true});
+   const note=method.locator("#goldChartNoteV865");
+   await note.waitFor({state:"visible"});
+   const noteGeometry=await note.evaluate(el=>({width:el.getBoundingClientRect().width,parent:el.parentElement.clientWidth,max:getComputedStyle(el).maxWidth}));
+   assert.equal(noteGeometry.max,"none");
+   assert.ok(noteGeometry.width>=noteGeometry.parent*.95);
+   await method.evaluate(el=>{el.open=false});
+   assert.equal(await note.isVisible(),false);
    await marketBar.locator('button[data-v875-market="juros"]').click();
    await p.waitForFunction(()=>document.documentElement.dataset.v875Market==="juros");
    await marketBar.locator('button[data-v875-market="dolar"]').click();
