@@ -52,7 +52,11 @@ p=ROOT/"index.html";h=p.read_text(encoding="utf-8")
 old_condition="modoFinanceiroV934!=='anterior'&&matchMedia('(min-width:821px)').matches"
 if old_condition in h:
     need(h.count(old_condition)==1 and h.count('publicacao-seletiva-v934.js?v=1')==1,"Seletor inesperado")
-    h=h.replace(old_condition,"modoFinanceiroV934!=='anterior'").replace('publicacao-seletiva-v934.js?v=1','publicacao-seletiva-v934-1.js?v=1')
+    h=h.replace(old_condition,"modoFinanceiroV934!=='anterior'").replace('publicacao-seletiva-v934.js?v=1','publicacao-seletiva-v934-1.js?v=2')
     p.write_text(h,encoding="utf-8")
-else:need("modoFinanceiroV934!=='anterior'" in h and "publicacao-seletiva-v934-1.js?v=1" in h,"Seletor alterado")
+else:
+    need("modoFinanceiroV934!=='anterior'" in h and ("publicacao-seletiva-v934-1.js?v=1" in h or "publicacao-seletiva-v934-1.js?v=2" in h),"Seletor alterado")
+    if "publicacao-seletiva-v934-1.js?v=1" in h:
+        need(h.count("publicacao-seletiva-v934-1.js?v=1")==1,"Seletor duplicado")
+        p.write_text(h.replace("publicacao-seletiva-v934-1.js?v=1","publicacao-seletiva-v934-1.js?v=2"),encoding="utf-8")
 print("V934.1 candidatos",len(changed),"datas",candidate["resumo"]["datas_financeiras"])

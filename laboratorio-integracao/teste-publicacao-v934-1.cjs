@@ -16,11 +16,14 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
   });
   assert.deepEqual(s.counts,expected);assert.equal(s.hash,ptr.sha256_payload);assert.equal(s.ref,dates[0]);assert.equal(s.mode,true);
   assert.equal(await p.locator("#v934Notice select").isVisible(),false);
-  const notice=await p.locator("#v934Notice span").textContent();
+  assert.equal(await p.locator("#v934Notice").isVisible(),false);
+  assert.equal(await p.locator("#v934Notice span").isVisible(),false);
+  const notice=await p.locator("#v932828Coverage").textContent();
   assert.ok(notice.indexOf(dates[0].split("-").reverse().join("/"))>=0);
   assert.ok(!notice.includes("sem cota")||notice.indexOf("sem cota")>notice.indexOf(dates[0].split("-").reverse().join("/")));
   await p.evaluate(()=>location.hash="#rankings");
   await p.locator("#v934Notice select").waitFor({state:"visible",timeout:30000});
+  assert.equal(await p.locator("#v934Notice span").isVisible(),false);
   for(const d of dates){
    await p.locator("#v934Notice select").selectOption(d);
    assert.ok(await p.evaluate(d=>{const r=v93295RankRows(allRows);return r.length>0&&r.every(x=>x["Data Rentabilidade Ref"]===d.split("-").reverse().join("/"));},d));
@@ -33,11 +36,12 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
    const a=find(group.siicos[0]),b=find(group.siicos[1]),c=other?find(other.siicos[0]):-1;
    comparSet.clear();comparToggle(a,allRows[a]);comparToggle(b,allRows[b]);const valid=comparSet.size;if(c>=0)comparToggle(c,allRows[c]);const blocked=comparSet.size;comparSet.clear();comparUpdateBar();return {valid,blocked};
   });assert.equal(compare.valid,2);assert.equal(compare.blocked,2);
-  await p.evaluate(()=>location.hash="#indicadores");await p.locator("#v934Notice select").waitFor({state:"hidden",timeout:30000});
+  await p.evaluate(()=>location.hash="#indicadores");await p.locator("#v934Notice").waitFor({state:"hidden",timeout:30000});
   await p.route("**/publicacao-v934/atual.json",r=>r.fulfill({status:503,body:"teste"}));
   await p.goto(root+"?teste=reserva#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
   assert.equal(await p.evaluate(()=>window.__v934Reserva),true);assert.equal(await p.evaluate(()=>window.__V932_AUDIT__.snapshotHash),reserve.sha256_payload);
   assert.ok((await p.locator("#v934Notice span").textContent()).includes("Base de reserva"));
+  assert.equal(await p.locator("#v934Notice span").isVisible(),true);
   await p.goto(root+"?financeiro=anterior#catalogo",{waitUntil:"domcontentloaded"});await ready(p);assert.equal(await p.evaluate(()=>window.__V932_AUDIT__.asof),"2026-12-08");
   console.log("V934.1 OK",width,JSON.stringify(s));await c.close();
  }
