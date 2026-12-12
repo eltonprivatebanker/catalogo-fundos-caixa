@@ -26467,7 +26467,15 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
 
     // Idempotent desktop render: legacy retries may call this function many times.
     const stableDesktopV932840 = window.matchMedia('(min-width:1180px)').matches;
-    const signatureV932840 = stableDesktopV932840 ? JSON.stringify([
+    const stableMobileV9328131 = window.matchMedia('(max-width:820px)').matches;
+    // V932.8.131: one owner for mobile period labels, without rewriting unchanged DOM.
+    if(stableMobileV9328131){
+      for(const [key,label] of [['year','Ano'],['12m','12 meses']]){
+        const button=root.querySelector('[data-monthly-indicators-range-v445="'+key+'"]');
+        if(button && button.textContent!==label)button.textContent=label;
+      }
+    }
+    const signatureV932840 = (stableDesktopV932840 || stableMobileV9328131) ? JSON.stringify([
       range,activeView,usCurrency,monthlyComparisonViewV797,[...selectedChartIndicatorsV580],marketReferenceV932842(dados).getTime(),
       document.documentElement.dataset.v875View,document.documentElement.dataset.v875Market,!!window.Chart,
       keys,Object.values(maps).map(map=>keys.map(key=>map.get(key) ?? null)),
@@ -26476,7 +26484,9 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
        dolarIdx.acum_12m,dolarCard.acum_12m,dolarIdx.acum_ano,dolarCard.acum_ano],
       ['sp500','nasdaq','dow'].map(k=>directIndexCandidatesV576(dados,k,range==='12m'?'12m':'year',usCurrency))
     ]) : null;
-    if(stableDesktopV932840 && signatureV932840 === monthlyRenderSignatureV932840 && tbody.rows.length) return;
+    const renderKeyV9328131=stableMobileV9328131?'mobile:'+signatureV932840:signatureV932840;
+    const validMobileRowsV9328131=stableMobileV9328131&&tbody.rows.length>0&&root.dataset.monthlyViewV630===activeView&&Array.from(tbody.rows).every(row=>row.classList.contains('monthly-single-indicator-row-v633')||row.querySelector('.monthly-mobile-all-grid-v633,.monthly-mobile-all-grid-v634')||row.classList.contains('monthly-empty-row-v447'));
+    if((stableDesktopV932840||validMobileRowsV9328131) && renderKeyV9328131 === monthlyRenderSignatureV932840 && tbody.rows.length) return;
     root.dataset.monthlyViewV630 = activeView;
     root.dataset.monthlyUsCurrencyV632 = usCurrency;
     root.dataset.monthlyAccumulationV799 = 'compound';
@@ -26660,7 +26670,7 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
     if(desktopV576){
       renderMonthlyComparisonChartV580(root, maps, keys);
     }
-    monthlyRenderSignatureV932840 = signatureV932840;
+    monthlyRenderSignatureV932840 = renderKeyV9328131;
     const shell = root.querySelector('.monthly-indicators-table-shell-v445');
     if(shell && !sameRowsV932840){
       requestAnimationFrame(() => {
@@ -31416,8 +31426,6 @@ function buildDetailPanel(r,colspan){
       var root = document.getElementById('monthlyIndicatorsV445');
       if(root){
         root.dataset.mobileSemanticV633 = '1';
-        setText('#monthlyIndicatorsV445 [data-monthly-indicators-range-v445="year"]', 'Ano atual');
-        setText('#monthlyIndicatorsV445 [data-monthly-indicators-range-v445="12m"]', '12 meses');
         setText('#monthlyIndicatorsV445 [data-monthly-indicators-view-v446="ibov"]', 'Ibovespa');
         var lead = root.querySelector('.monthly-indicators-head-v445 p');
         if(lead) lead.textContent = 'Brasil, dólar e bolsas dos EUA em visão mensal.';
@@ -31533,8 +31541,6 @@ function buildDetailPanel(r,colspan){
         var lead = root.querySelector('.monthly-indicators-head-v445 p');
         if(lead) lead.remove();
 
-        setButtonText('#monthlyIndicatorsV445 [data-monthly-indicators-range-v445="year"]', 'Ano');
-        setButtonText('#monthlyIndicatorsV445 [data-monthly-indicators-range-v445="12m"]', '12 meses');
         setButtonText('#monthlyIndicatorsV445 [data-monthly-indicators-view-v446="ibov"]', 'Ibovespa');
         setButtonText('#monthlyIndicatorsV445 [data-monthly-indicators-view-v446="sp500"]', 'S&P 500');
         setButtonText('#monthlyIndicatorsV445 [data-monthly-indicators-view-v446="dow"]', 'Dow');
@@ -31599,8 +31605,6 @@ function buildDetailPanel(r,colspan){
         if(kicker) kicker.remove();
         var lead = root.querySelector('.monthly-indicators-head-v445 p');
         if(lead) lead.remove();
-        setButtonText('#monthlyIndicatorsV445 [data-monthly-indicators-range-v445="year"]', 'Ano');
-        setButtonText('#monthlyIndicatorsV445 [data-monthly-indicators-range-v445="12m"]', '12 meses');
         setButtonText('#monthlyIndicatorsV445 [data-monthly-indicators-view-v446="ibov"]', 'Ibovespa');
         setButtonText('#monthlyIndicatorsV445 [data-monthly-indicators-view-v446="sp500"]', 'S&P 500');
       }
