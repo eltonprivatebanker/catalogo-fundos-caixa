@@ -7650,7 +7650,7 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
   });
   var label=document.createElement('div');
   label.id='v877-market-caption';label.setAttribute('role','heading');label.setAttribute('aria-level','2');
-  var mm=by('v875-market-menu');if(mm){var stamp=document.createElement('small');stamp.id='mm113Build';stamp.textContent='Mobile · V932.8.114';stamp.title='Revisão do código carregado; não é a data dos dados financeiros.';mm.appendChild(stamp);mm.appendChild(label);var rateNav=by('v932812RateNav');if(rateNav)mm.after(rateNav);var mobileHead=document.createElement('header');mobileHead.id='mm111TabHeading';mobileHead.innerHTML='<h2></h2><p></p>';mm.after(mobileHead);}
+  var mm=by('v875-market-menu');if(mm){var stamp=document.createElement('small');stamp.id='mm113Build';stamp.textContent='Mobile · V932.8.115';stamp.title='Revisão do código carregado; não é a data dos dados financeiros.';mm.appendChild(stamp);mm.appendChild(label);var rateNav=by('v932812RateNav');if(rateNav)mm.after(rateNav);var mobileHead=document.createElement('header');mobileHead.id='mm111TabHeading';mobileHead.innerHTML='<h2></h2><p></p>';mm.after(mobileHead);}
  }
  function updateMarketCaption(){
   var e=by('v877-market-caption');if(!e)return;
@@ -13233,5 +13233,121 @@ html.v875-real[data-v875-view="mercado"][data-v875-market="focus"] body #sec-foc
 html.v875-real[data-v875-view="mercado"][data-v875-market="focus"] body #sec-focus#sec-focus#sec-focus#sec-focus>.focus-section-title .focus-header-actions-v932813{margin:0!important;padding:0!important;gap:4px!important}
 }
 </style>
+<!-- V932.8.115 — Focus mobile: síntese por trajetória e tabela dinâmica; sem alterações na base. -->
+<style id="mobile-focus-v9328115">
+#focus115Panel,.focus115-copy{display:none}
+@media(max-width:820px){
+html.v875-real[data-v875-view="mercado"][data-v875-market="focus"] body #v877-stage #sec-focus#sec-focus#sec-focus #sec-focus-body#sec-focus-body #focusGrid#focusGrid#focusGrid[data-focus115-ready] > .focus-card-v802{display:none!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="focus"] body #v877-stage #sec-focus#sec-focus#sec-focus #sec-focus-body#sec-focus-body #focusGrid#focusGrid#focusGrid[data-focus115-ready] .focus-summary-copy-v802>p:not(.focus115-copy){display:none!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="focus"] body #v877-stage #sec-focus#sec-focus#sec-focus #sec-focus-body#sec-focus-body #focusGrid#focusGrid#focusGrid[data-focus115-ready] .focus-summary-copy-v802>.focus115-copy{display:block!important;margin:0!important;font:400 12px/1.5 Inter,system-ui,sans-serif!important;color:#dce5f5}
+html.v875-real[data-v875-view="mercado"][data-v875-market="focus"] body #v877-stage #sec-focus#sec-focus#sec-focus #sec-focus-body#sec-focus-body #focusGrid#focusGrid#focusGrid > #focus115Panel{display:block!important;grid-column:1/-1!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;width:100%!important;padding:8px!important;background:#101722;border:1px solid #293649;border-radius:9px}
+#focus115Panel h3{margin:0 0 5px!important;font:650 15px/1.3 Inter,system-ui,sans-serif!important;color:#e5edf8}
+#focus115Panel table{display:table!important;table-layout:fixed!important;border-collapse:collapse!important;width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important}
+#focus115Panel thead{display:table-header-group!important}
+#focus115Panel tbody{display:table-row-group!important}
+#focus115Panel tr{display:table-row!important}
+#focus115Panel :is(th,td){display:table-cell!important;box-sizing:border-box!important;padding:0 2px!important;white-space:nowrap!important;min-width:0!important;border-bottom:1px solid #273447!important;font:500 clamp(9px,2.8vw,12px)/1.3 Inter,system-ui,sans-serif!important;font-variant-numeric:tabular-nums;text-align:right!important;color:#dce5f5}
+#focus115Panel thead th{height:29px;color:#aebbd0;font-weight:600!important}
+#focus115Panel tr>*:first-child{width:23%!important;text-align:left!important}
+#focus115Panel tbody td:nth-child(2){color:#e9c36f;font-weight:650!important}
+#focus115Panel tbody tr[data-selected]>*{background:#29251c!important}
+#focus115Panel button{appearance:none!important;-webkit-appearance:none!important;border:0!important;border-radius:6px!important;background:transparent!important;box-shadow:none!important;color:#e5edf8!important;font:650 11px/1.2 Inter,system-ui,sans-serif!important;min-height:44px!important;width:100%!important;padding:0 1px!important;text-align:left!important;cursor:pointer!important}
+#focus115Panel button[aria-pressed="true"]{color:#f1ca7d!important}
+#focus115Panel button:focus-visible{outline:2px solid #e5a93c!important;outline-offset:-2px}
+#focus115Panel .f115-note{font:400 10px/1.4 Inter,system-ui,sans-serif!important;color:#aebbd0;margin:6px 0 0!important}
+#focus115Panel #focus115Detail{border-top:1px solid #344257;margin-top:8px;padding-top:8px}
+#focus115Panel #focus115Detail[hidden]{display:none!important}
+#focus115Panel .f115-head{display:flex;align-items:center;justify-content:space-between;gap:5px}
+#focus115Panel .f115-head button{width:auto!important;text-align:center!important;padding:0 7px!important;color:#aebbd0!important}
+#focus115Panel .f115-chart{width:100%;height:auto;display:block;overflow:visible}
+#focus115Panel .f115-meta{display:flex;flex-wrap:wrap;gap:4px;justify-content:space-between;color:#aebbd0;font:500 11px/1.4 Inter,system-ui,sans-serif}
+#focus115Panel .f115-meta strong{color:#e9c36f;font-variant-numeric:tabular-nums}
+}
+</style>
+<script id="mobile-focus-v9328115-js">
+(function(){
+'use strict';
+var mq=matchMedia('(max-width:820px)'),root=document.documentElement,grid,queued=false,selected=null,signature='';
+var names=['Selic','IPCA','Câmbio','PIB','IGP-M'];
+function active(){return mq.matches&&root.dataset.v875View==='mercado'&&root.dataset.v875Market==='focus';}
+function num(t){var x=String(t??'').trim().replace(/R\$|%|\s/g,'').replace(/−/g,'-');if(!x||x==='—'||x==='-')return null;if(x.includes(','))x=x.replace(/\./g,'').replace(',','.');var n=Number(x);return Number.isFinite(n)?n:null;}
+function format(n){return Number(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function trajectory(points){
+ if(points.length<2||points.some(p=>p.value===null))return {kind:'missing',turn:null};
+ var steps=points.slice(1).map((p,i)=>({sign:Math.abs(p.value-points[i].value)<1e-8?0:Math.sign(p.value-points[i].value),year:p.year})).filter(x=>x.sign);
+ if(!steps.length)return {kind:'flat',turn:null};
+ if(steps.every(x=>x.sign===1))return {kind:'up',turn:null};
+ if(steps.every(x=>x.sign===-1))return {kind:'down',turn:null};
+ var flips=steps.slice(1).filter((x,i)=>x.sign!==steps[i].sign);
+ if(flips.length===1){var first=steps[0].sign,idx=steps.findIndex(x=>x.sign!==first);return {kind:first===1?'upDown':'downUp',turn:steps[idx-1].year};}
+ return {kind:'mixed',turn:null};
+}
+function sentence(name,points){
+ var t=trajectory(points),subject={Selic:'a Selic',IPCA:'a inflação (IPCA)','Câmbio':'o câmbio',PIB:'o crescimento do PIB','IGP-M':'o IGP-M'}[name]||name;
+ if(t.kind==='missing')return subject+' tem horizonte incompleto';
+ var first=points[0].value,last=points.at(-1).value,delta=last-first;
+ if(name==='Câmbio'&&Math.abs(delta)<=.03&&t.kind!=='flat'){
+   return subject+' oscila, mas termina próximo da projeção inicial';
+ }
+ var words={flat:'permanece estável',up:'sobe ao longo do horizonte',down:'recua ao longo do horizonte',upDown:'sobe até '+t.turn+' e depois recua',downUp:'recua até '+t.turn+' e depois se recupera',mixed:'oscila ao longo do horizonte'};
+ return subject+' '+words[t.kind];
+}
+function summary(model){return model.filter(s=>s.name!=='IGP-M').map(s=>sentence(s.name,s.points)).join('; ').replace(/^./,x=>x.toUpperCase())+'.';}
+function node(tag,cls,t){var e=document.createElement(tag);if(cls)e.className=cls;if(t!==undefined)e.textContent=t;return e;}
+function svgNode(tag,attrs,t){var e=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,String(v)));if(t!==undefined)e.textContent=t;return e;}
+function read(){
+ var cards=Array.from(grid.querySelectorAll(':scope > .focus-card-v802'));
+ var model=names.map(name=>{
+  var c=cards.find(x=>x.querySelector('.fcad-label')?.textContent.trim().toLocaleLowerCase('pt-BR').endsWith(name.toLocaleLowerCase('pt-BR')));
+  if(!c)return null;
+  var points=Array.from(c.querySelectorAll('.fcad-row')).map(r=>{var year=r.querySelector('.fcad-year')?.textContent.trim(),raw=r.querySelector('.fcad-val')?.textContent.trim()||'—';return {year,raw,value:num(raw)};}).filter(p=>/^\d{4}$/.test(p.year)).sort((a,b)=>a.year.localeCompare(b.year));
+  return {name,points};
+ });
+ if(model.some(s=>!s||s.points.length!==4))return null;
+ var years=model[0].points.map(p=>p.year);
+ if(model.some(s=>s.points.some((p,i)=>p.year!==years[i])))return null;
+ return model;
+}
+function renderDetail(panel,model){
+ var d=panel.querySelector('#focus115Detail'),item=model.find(x=>x.name===selected);
+ panel.querySelectorAll('button[data-focus115]').forEach(b=>{var on=b.dataset.focus115===selected;b.setAttribute('aria-pressed',String(on));b.closest('tr').toggleAttribute('data-selected',on);});
+ d.hidden=!item;d.replaceChildren();if(!item)return;
+ var heading=node('div','f115-head'),title=node('h3','',item.name+' · trajetória projetada'),close=node('button','','Fechar');close.type='button';close.onclick=function(){var b=panel.querySelector('button[data-focus115][aria-pressed="true"]');selected=null;renderDetail(panel,model);b?.focus({preventScroll:true});};heading.append(title,close);d.append(heading);
+ var points=item.points,valid=points.filter(p=>p.value!==null);
+ if(!valid.length){d.append(node('p','f115-note','Sem projeções disponíveis.'));return;}
+ var min=Math.min(...valid.map(p=>p.value)),max=Math.max(...valid.map(p=>p.value)),span=max-min;
+ var svg=svgNode('svg',{viewBox:'0 0 320 135',class:'f115-chart',role:'img','aria-label':item.name+': '+points.map(p=>p.year+' '+p.raw).join('; ')});
+ var x=i=>34+i*84,y=v=>span?88-(v-min)/span*48:64;
+ [40,64,88].forEach(k=>svg.append(svgNode('line',{x1:20,x2:300,y1:k,y2:k,stroke:'#273447','stroke-width':.7})));
+ var path='',connected=false;
+ points.forEach((p,i)=>{if(p.value===null){connected=false;return;}path+=(connected?' L ':' M ')+x(i)+' '+y(p.value);connected=true;});
+ svg.append(svgNode('path',{d:path,fill:'none',stroke:'#e9c36f','stroke-width':2.3,'stroke-linejoin':'round'}));
+ points.forEach((p,i)=>{if(p.value!==null){svg.append(svgNode('circle',{cx:x(i),cy:y(p.value),r:3.5,fill:'#e9c36f'}));svg.append(svgNode('text',{x:x(i),y:y(p.value)-10,'text-anchor':'middle','font-size':10.5,fill:'#e5edf8','font-weight':600},format(p.value)+(item.name==='Câmbio'?'':'%')));}else svg.append(svgNode('text',{x:x(i),y:64,'text-anchor':'middle','font-size':11,fill:'#aebbd0'},'—'));svg.append(svgNode('text',{x:x(i),y:116,'text-anchor':'middle','font-size':11,fill:'#aebbd0'},p.year));});
+ d.append(svg);
+ var meta=node('div','f115-meta'),first=points[0],last=points.at(-1),delta=first.value!==null&&last.value!==null?last.value-first.value:null;
+ meta.append(node('span','','Variação '+first.year+'–'+last.year),node('strong','',delta===null?'—':(delta>1e-8?'+':delta< -1e-8?'−':'')+(item.name==='Câmbio'?'R$ ':'')+format(Math.abs(delta))+(item.name==='Câmbio'?'':' p.p.')));d.append(meta,node('p','f115-note',sentence(item.name,points).replace(/^./,x=>x.toUpperCase())+'.'));
+}
+function sync(){
+ queued=false;if(!grid)return;
+ if(!active()){grid.removeAttribute('data-focus115-ready');return;}
+ var model=read(),original=grid.querySelector('.focus-summary-copy-v802');
+ if(!model||!original){grid.removeAttribute('data-focus115-ready');grid.querySelector('#focus115Panel')?.remove();signature='';return;}
+ var sig=JSON.stringify(model),panel=grid.querySelector('#focus115Panel'),copy=original.querySelector('.focus115-copy');
+ if(!copy){copy=node('p','focus115-copy',summary(model));original.append(copy);}else if(copy.textContent!==summary(model))copy.textContent=summary(model);
+ if(!panel||sig!==signature){
+  signature=sig;panel?.remove();panel=node('section');panel.id='focus115Panel';panel.setAttribute('aria-label','Expectativas de mercado consolidadas');panel.append(node('h3','','Expectativas de mercado'));
+  var table=node('table'),head=table.createTHead().insertRow();
+  ['Indicador',...model[0].points.map(p=>p.year)].forEach(t=>{var th=node('th','',t);th.scope='col';head.append(th);});
+  var body=table.createTBody();model.forEach(item=>{var row=body.insertRow(),th=node('th'),b=node('button','',item.name+' ›');th.scope='row';b.type='button';b.dataset.focus115=item.name;b.setAttribute('aria-controls','focus115Detail');b.setAttribute('aria-label','Ver trajetória de '+item.name);b.onclick=function(){selected=selected===item.name?null:item.name;renderDetail(panel,model);};th.append(b);row.append(th);item.points.forEach(p=>{var td=row.insertCell();td.textContent=p.value===null?'—':format(p.value)+(item.name==='Câmbio'?'':'%');});});
+  panel.append(table,node('p','f115-note','Câmbio em R$/US$. Toque no indicador para consultar sua trajetória.'));
+  var detail=node('div');detail.id='focus115Detail';detail.hidden=true;panel.append(detail);grid.append(panel);renderDetail(panel,model);
+ }
+ grid.setAttribute('data-focus115-ready','');
+}
+function schedule(){if(!queued){queued=true;requestAnimationFrame(sync);}}
+function init(){grid=document.getElementById('focusGrid');if(!grid)return;new MutationObserver(function(records){if(records.some(r=>!r.target.closest?.('#focus115Panel,.focus115-copy')))schedule();}).observe(grid,{childList:true,subtree:true,characterData:true});new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['data-v875-view','data-v875-market']});mq.addEventListener('change',schedule);schedule();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
 </body>
 </html>
