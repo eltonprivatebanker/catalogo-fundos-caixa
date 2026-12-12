@@ -35,6 +35,15 @@ jobs:
           assert c('1','2',{Decimal('3')})=='cvm_atual_diferente_de_ambas'
           assert c('1','2',set())=='ausente'
           assert c('1','2',{Decimal('1'),Decimal('2')})=='ambiguo'
+          f=runpy.run_path('laboratorio-integracao/conferir-cvm-v933-1-2.py')['conferir_ancora']
+          a={'data':'2026-11-13','asset':'1.00656064','cvm':'1.02525185'}
+          rows=[{'row':{'id_subclasse':'7TMPF1787344237','vl_quota':'1.02525185'}},{'row':{'id_subclasse':'E5NM31787344975','vl_quota':'1.00656064'}},{'row':{'id_subclasse':'IF0TS1785352445','vl_quota':'1.03513658'}}]
+          x=f(a,rows,{'id_subclasse':'7TMPF1787344237'})
+          assert x['status']=='divergencia_reproduzida' and x['asset_coincide_outra_subclasse']
+          assert x['outras_subclasses_com_cota_asset']==['E5NM31787344975']
+          assert f(a,rows+rows[:1],{'id_subclasse':'7TMPF1787344237'})['status']=='ambiguo'
+          assert f(a,rows,{'id_subclasse':'inexistente'})['status']=='ausente'
+          assert f(a,rows,None)['status']=='identidade_pendente'
           PY
           python laboratorio-integracao/conferir-cvm-v933-1-2.py /tmp/reconciliacao.json > /tmp/conferencia-cvm.json
           python - <<'PY'
@@ -42,7 +51,11 @@ jobs:
           r=json.load(open('/tmp/conferencia-cvm.json'))
           assert r['resumo']['total']==210
           assert all(r[k] is False for k in ('homologado','publicar','aplicar'))
+          assert sum(r['resumo']['ancoras'].values())==sum(len(x['ancoras']) for x in r['registros'])
           print(json.dumps(r['resumo'],ensure_ascii=False))
+          for x in r['registros']:
+              if x['siico'] in ('8515','8516','7938','5053','8512'):
+                  print(json.dumps({'siico':x['siico'],'subclasses':[{'id':y['row'].get('id_subclasse'),'nome':y['row'].get('denominacao_social'),'situacao':y['row'].get('situacao')} for y in x['subclasses_atual']],'subclasse_esperada_encontrada':x['subclasse_esperada_encontrada'],'ancoras':[{'data':a['data'],'status':a['status'],'outras':a['outras_subclasses_com_cota_asset']} for a in x['ancoras']]},ensure_ascii=False))
           PY
       - uses: actions/upload-artifact@v4
         with:
