@@ -346,8 +346,11 @@ html.desktop-ranking-stable-v566 body #rankingsSection .ranking-toolbar-v136{wid
 })();
 </script>
 <script id="v933-release-selector">
-if(new URLSearchParams(location.search).get('financeiro')==='previa'){
+const modoFinanceiroV934=new URLSearchParams(location.search).get('financeiro');
+if(modoFinanceiroV934==='previa'){
  document.write('<script src="previa-v933-bootstrap.js?v=1"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v=9328132"><\/script>');
+}else if(modoFinanceiroV934!=='anterior'&&matchMedia('(min-width:821px)').matches){
+ document.write('<script src="publicacao-seletiva-v934.js?v=1"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v=9328132"><\/script>');
 }else{
  document.write('<script defer src="app-v932-8-31-executive.js?v=9328132"><\/script>');
 }
