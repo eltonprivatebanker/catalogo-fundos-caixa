@@ -106,7 +106,44 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git diff --quiet
           git commit -m "V932.5: registrar decisao financeira CVM"
-          git push origin HEAD:Testes-da-versão-01
+          # V932.9.2.1: retry apenas para histórico, nunca para publicar dados.
+          if ! git push origin HEAD:Testes-da-versão-01; then
+            base=$(git rev-parse HEAD^)
+            test "$(git diff --name-only "$base" HEAD)" = "laboratorio-integracao/historico-automacao-v932-5.json"
+            for attempt in 1 2 3; do
+              git fetch origin refs/heads/Testes-da-versão-01
+              remote=$(git rev-parse FETCH_HEAD)
+              git merge-base --is-ancestor "$base" "$remote"
+              # Se a base ou política mudou, preservar o artefato e falhar com segurança.
+              git diff --quiet "$base" "$remote" -- laboratorio-integracao/snapshots/financeiro-v932-2.json laboratorio-integracao/politica-publicacao-v932-5.json
+              git reset --hard "$remote"
+              python - '/tmp/v932-2/registro-v932-5.json' <<'PY'
+          import json, sys
+          from pathlib import Path
+          p=Path("laboratorio-integracao/historico-automacao-v932-5.json")
+          history=json.loads(p.read_text(encoding="utf-8-sig"))
+          entry=json.loads(Path(sys.argv[1]).read_text(encoding="utf-8-sig"))
+          def key(x): return (x["run_id"],x["tentativa"],x["rotina"])
+          items=history["execucoes"]
+          previous=[x for x in items if key(x)==key(entry)]
+          if previous and (len(previous)!=1 or previous[0]!=entry):
+              raise ValueError("Registro concorrente incompatível; preservar evidências")
+          if not previous:
+              items.append(entry)
+          history["execucoes"]=sorted(items,key=lambda x:(x["run_id"],x["tentativa"]),reverse=True)[:100]
+          p.write_text(json.dumps(history,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          PY
+              git add -- laboratorio-integracao/historico-automacao-v932-5.json
+              if git diff --cached --quiet; then exit 0; fi
+              test "$(git diff --cached --name-only)" = "laboratorio-integracao/historico-automacao-v932-5.json"
+              git diff --quiet
+              git commit -m "V932.9.2.1: registrar historico CVM apos concorrencia"
+              if git push origin HEAD:Testes-da-versão-01; then exit 0; fi
+              sleep "$attempt"
+            done
+            echo "::error::Não foi possível registrar o histórico sem conflito. Consulte o artefato."
+            exit 1
+          fi
       - uses: actions/upload-artifact@v6
         if: always()
         with:
@@ -174,7 +211,44 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git diff --quiet
           git commit -m "V932.5: registrar resultado dos indicadores"
-          git push origin HEAD:Testes-da-versão-01
+          # V932.9.2.1: retry apenas para histórico, nunca para publicar dados.
+          if ! git push origin HEAD:Testes-da-versão-01; then
+            base=$(git rev-parse HEAD^)
+            test "$(git diff --name-only "$base" HEAD)" = "laboratorio-integracao/historico-automacao-v932-5.json"
+            for attempt in 1 2 3; do
+              git fetch origin refs/heads/Testes-da-versão-01
+              remote=$(git rev-parse FETCH_HEAD)
+              git merge-base --is-ancestor "$base" "$remote"
+              # Se a base ou política mudou, preservar o artefato e falhar com segurança.
+              git diff --quiet "$base" "$remote" -- mercado_atual.json
+              git reset --hard "$remote"
+              python - '/tmp/v932-3-indicadores/registro-v932-5.json' <<'PY'
+          import json, sys
+          from pathlib import Path
+          p=Path("laboratorio-integracao/historico-automacao-v932-5.json")
+          history=json.loads(p.read_text(encoding="utf-8-sig"))
+          entry=json.loads(Path(sys.argv[1]).read_text(encoding="utf-8-sig"))
+          def key(x): return (x["run_id"],x["tentativa"],x["rotina"])
+          items=history["execucoes"]
+          previous=[x for x in items if key(x)==key(entry)]
+          if previous and (len(previous)!=1 or previous[0]!=entry):
+              raise ValueError("Registro concorrente incompatível; preservar evidências")
+          if not previous:
+              items.append(entry)
+          history["execucoes"]=sorted(items,key=lambda x:(x["run_id"],x["tentativa"]),reverse=True)[:100]
+          p.write_text(json.dumps(history,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          PY
+              git add -- laboratorio-integracao/historico-automacao-v932-5.json
+              if git diff --cached --quiet; then exit 0; fi
+              test "$(git diff --cached --name-only)" = "laboratorio-integracao/historico-automacao-v932-5.json"
+              git diff --quiet
+              git commit -m "V932.9.2.1: registrar historico indicadores apos concorrencia"
+              if git push origin HEAD:Testes-da-versão-01; then exit 0; fi
+              sleep "$attempt"
+            done
+            echo "::error::Não foi possível registrar o histórico sem conflito. Consulte o artefato."
+            exit 1
+          fi
       - uses: actions/upload-artifact@v6
         if: always()
         with:
