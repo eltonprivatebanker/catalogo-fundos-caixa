@@ -1,0 +1,51 @@
+name: V933.2 - Reconstrucao financeira CVM BCB
+on:
+  push:
+    branches: ['Testes-da-versão-01']
+    paths:
+      - '.github/workflows/reconstrucao-v933-2.yml'
+      - 'laboratorio-integracao/*v933-2.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reconstrucao:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validar regras e origem
+        run: |
+          set -euo pipefail
+          python laboratorio-integracao/teste-reconstrucao-v933-2.py
+          node laboratorio-integracao/teste-saneamento-v933-1.mjs
+          node laboratorio-integracao/teste-reconciliacao-v933-1-1.mjs
+          node laboratorio-integracao/reconciliar-v933-1-1.mjs > /tmp/reconciliacao.json
+      - name: Coletar CVM e BCB e reconstruir series
+        run: |
+          set -euo pipefail
+          python laboratorio-integracao/conferir-cvm-v933-1-2.py /tmp/reconciliacao.json > /tmp/conferencia.json
+          python laboratorio-integracao/reconstruir-financeiro-v933-2.py /tmp/conferencia.json > /tmp/reconstrucao.json
+          python - <<'PY'
+          import json
+          r=json.load(open('/tmp/reconstrucao.json'))
+          assert r['resumo']['total']==210
+          assert len({x['siico'] for x in r['registros']})==210
+          assert r['gate']['liberar'] is False
+          assert all(x[k] is False for x in [r,*r['registros']] for k in ('homologado','publicar','aplicar'))
+          assert r['resumo']['cota_referencia_comum']>0
+          print(json.dumps(r['resumo'],ensure_ascii=False))
+          for x in r['registros']:
+              if x['siico'] in ('8515','8516','7938','5053','8512') or any(a['status']=='divergente' for a in x['comparacao_previa'].values()):
+                  print(json.dumps({k:x[k] for k in ('siico','identidade','status_cadastral','comparacao_previa','referencia_comum_calculos')},ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reconstrucao-financeira-v933-2
+          path: |
+            /tmp/conferencia.json
+            /tmp/reconstrucao.json
+          if-no-files-found: error
