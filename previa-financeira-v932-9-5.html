@@ -340,7 +340,7 @@ html.desktop-ranking-stable-v566 body #rankingsSection .ranking-toolbar-v136{wid
   else cleanupLegacyUi();
 })();
 </script>
-<script defer="" src="app-previa-financeira-v932-9-5.js?v=2"></script>
+<script defer="" src="app-previa-financeira-v932-9-5.js?v=3"></script>
 
 <style id="desktop-detail-cleanup-v505-critical-inline">
 @media (min-width:769px){
@@ -4580,13 +4580,34 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 </style>
 <style>#v93295Gate{position:fixed;inset:0;z-index:2147483647;background:#101722;color:#e8eef7;display:grid;place-items:center;padding:20px;font:15px system-ui}#v93295Gate article{width:min(100%,520px);padding:24px;border:1px solid #52617a;border-radius:12px;background:#192333}#v93295Gate input{width:100%;margin:12px 0}#v93295Gate button{padding:10px 16px}#v93295Notice{position:relative;z-index:100;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;background:#292519;color:#f4e0ae;font:13px system-ui}#v93295Notice select{max-width:100%;padding:4px}#v93295Notice label{display:flex;flex-wrap:wrap;align-items:center;gap:6px}#v93295Notice span{flex:1 1 280px}#v93295Notice a{color:#f4e0ae}#v93295Notice[hidden]{display:none!important}</style>
 <script>
-(()=>{let resolveInput;window.__v93295Input=new Promise(r=>resolveInput=r);
-const trust={manifestHash:"85033158979ef2d19962f262b89c129b9e3faa6b460815d1cb65da9171f6ea76",referenceDate:"2026-12-08",publicHash:"e53bd45e643ccc934b3393753a67f4fe78ff9739e6612fa0640a26ececb99267",assetHash:"62b374977d3899ef64726eaefebb28cded24d244631ab880b623cfc9ad871bd9",total:210};
-window.__v93295Ready=(data,dates)=>{const n=document.getElementById('v93295Notice');n.hidden=false;n.querySelector('span').textContent='PRÉVIA NÃO HOMOLOGADA · '+Object.entries(data.resumo.datas_financeiras).map(([d,k])=>k+' '+(d==='sem_cota'?'sem cota':'em '+d.split('-').reverse().join('/'))).join(' · ');const coverage=document.getElementById('v932828Coverage');if(coverage)coverage.textContent='Cobertura: '+(data.resumo.total-(data.resumo.datas_financeiras.sem_cota||0))+' de '+data.resumo.total+' produtos com cotas CVM. '+Object.entries(data.resumo.datas_financeiras).map(([d,k])=>k+' '+(d==='sem_cota'?'sem cota':'na referência '+d.split('-').reverse().join('/'))).join(' · ')+'. Prévia experimental, não homologada.';const select=n.querySelector('select');select.replaceChildren(...dates.map(d=>{const o=document.createElement('option');o.value=d;o.textContent=d.split('-').reverse().join('/');return o;}));select.onchange=()=>{window.__v93295RankDate=select.value;try{renderRankings();window.__renderRankingsV562?.();}catch(e){console.error(e)}window.dispatchEvent(new Event('ranking-mobile-data-v932892'));};};
-function init(){const gate=document.createElement('div');gate.id='v93295Gate';gate.innerHTML='<article><h2>Catálogo CAIXA — prévia integrada</h2><p>Ambiente experimental. Não usar para contratação. Selecione os dois JSON extraídos do ZIP da execução nº 19: manifesto-dinamico-v932-9-5.json e previa-dinamica-v932-9-5.json.</p><input type="file" accept=".json" multiple aria-label="Arquivos da auditoria"><button type="button">Carregar prévia</button><p role="status"></p><a href="index.html" style="color:#e8eef7">Voltar ao catálogo atual</a></article>';document.body.prepend(gate);
-const notice=document.createElement('div');notice.id='v93295Notice';notice.hidden=true;notice.innerHTML='<span></span><label>Referência dos rankings: <select aria-label="Referência dos rankings"></select></label><a href="index.html">Voltar ao catálogo atual</a>';document.body.prepend(notice);
-const button=gate.querySelector('button'),status=gate.querySelector('[role=status]');
-button.onclick=async()=>{button.disabled=true;try{const files=new Map([...gate.querySelector('input').files].map(f=>[f.name,f]));const loader=await import('./laboratorio-integracao/carregador-dinamico-v932-9-5.mjs');const manifestUrl=new URL('./manifesto-dinamico-v932-9-5.json',location.href);const fetcher=async u=>{const f=files.get(new URL(u).pathname.split('/').pop());return f?new Response(await f.arrayBuffer(),{status:200}):new Response('',{status:404});};const data=await loader.loadExperimentalPreview(manifestUrl,trust,{fetcher});window.__v93295PayloadHash=JSON.parse(await files.get('manifesto-dinamico-v932-9-5.json').text()).sha256;window.__v93295ValidatedAt='2026-12-12T04:11:05.316307Z';resolveInput(data);gate.remove();}catch(e){status.textContent='Arquivos não aceitos: '+e.message;button.disabled=false;}};
+(()=>{let resolveInput,rejectInput;window.__v93295Input=new Promise((r,j)=>{resolveInput=r;rejectInput=j});window.__v93295Input.catch(()=>{});
+const trustBase={referenceDate:"2026-12-08",publicHash:"e53bd45e643ccc934b3393753a67f4fe78ff9739e6612fa0640a26ececb99267",assetHash:"62b374977d3899ef64726eaefebb28cded24d244631ab880b623cfc9ad871bd9",total:210};
+window.__v93295Ready=(data,dates)=>{const n=document.getElementById('v93295Notice');n.hidden=false;n.querySelector('span').textContent='PRÉVIA NÃO HOMOLOGADA · '+Object.entries(data.resumo.datas_financeiras).map(([d,k])=>k+' '+(d==='sem_cota'?'sem cota':'em '+d.split('-').reverse().join('/'))).join(' · ');const coverage=document.getElementById('v932828Coverage');if(coverage)coverage.textContent='Cobertura: '+(data.resumo.total-(data.resumo.datas_financeiras.sem_cota||0))+' de '+data.resumo.total+' produtos com cotas CVM. '+Object.entries(data.resumo.datas_financeiras).map(([d,k])=>k+' '+(d==='sem_cota'?'sem cota':'na referência '+d.split('-').reverse().join('/'))).join(' · ')+'. Prévia experimental, não homologada. Execução de auditoria '+window.__v93295Run+'.';const select=n.querySelector('select');select.replaceChildren(...dates.map(d=>{const o=document.createElement('option');o.value=d;o.textContent=d.split('-').reverse().join('/');return o;}));select.onchange=()=>{window.__v93295RankDate=select.value;try{renderRankings();window.__renderRankingsV562?.();}catch(e){console.error(e)}window.dispatchEvent(new Event('ranking-mobile-data-v932892'));};};
+function init(){
+ const gate=document.createElement('div');gate.id='v93295Gate';gate.innerHTML='<article><h2>Catálogo CAIXA — prévia integrada</h2><p role="status">Verificando a última base experimental disponível…</p><button type="button" hidden>Tentar novamente</button><p><a href="index.html" style="color:#e8eef7">Voltar ao catálogo atual</a></p></article>';document.body.prepend(gate);
+ const notice=document.createElement('div');notice.id='v93295Notice';notice.hidden=true;notice.innerHTML='<span></span><label>Referência dos rankings: <select aria-label="Referência dos rankings"></select></label><a href="index.html">Voltar ao catálogo atual</a>';document.body.prepend(notice);
+ const button=gate.querySelector('button'),status=gate.querySelector('[role=status]');
+ button.onclick=()=>location.reload();
+ (async()=>{try{
+  const root=new URL('./laboratorio-integracao/previa-dinamica/',location.href);
+  const response=await fetch(new URL('atual.json',root),{cache:'no-store',signal:AbortSignal.timeout(20000),redirect:'error'});
+  if(!response.ok)throw Error('Base automática ainda não disponível (HTTP '+response.status+')');
+  const p=await response.json();
+  if(p.versao!=='932.9.5'||p.modo!=='previa_experimental'||!['homologado','publicar','aplicar'].every(k=>p[k]===false)||
+   !Number.isSafeInteger(p.run_id)||!Number.isSafeInteger(p.tentativa)||p.pasta!=='run-'+p.run_id+'-'+p.tentativa||
+   p.referencia_publica!==trustBase.referenceDate||p.sha256_referencia_publica!==trustBase.publicHash||p.sha256_asset!==trustBase.assetHash||
+   !Number.isFinite(Date.parse(p.validado_em))||!(/^[a-f0-9]{64}$/.test(p.sha256_payload)))throw Error('Ponteiro de prévia incompatível');
+  const loader=await import('./laboratorio-integracao/carregador-dinamico-v932-9-5.mjs');
+  const manifestUrl=new URL(p.pasta+'/manifesto-dinamico-v932-9-5.json',root);
+  const data=await loader.loadExperimentalPreview(manifestUrl,{...trustBase,manifestHash:p.sha256_manifesto});
+  const mResponse=await fetch(manifestUrl,{cache:'no-store',signal:AbortSignal.timeout(20000),redirect:'error'});
+  if(!mResponse.ok)throw Error('Manifesto indisponível');
+  const mb=await mResponse.arrayBuffer(),mh=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',mb)),n=>n.toString(16).padStart(2,'0')).join('');
+  const m=JSON.parse(new TextDecoder().decode(mb));
+  if(mh!==p.sha256_manifesto||m.sha256!==p.sha256_payload||JSON.stringify(m.resumo)!==JSON.stringify(p.resumo))throw Error('Ponteiro e manifesto divergentes');
+  window.__v93295PayloadHash=p.sha256_payload;window.__v93295ValidatedAt=p.validado_em;window.__v93295Run=p.run_id;
+  resolveInput(data);gate.remove();
+ }catch(e){status.textContent='Prévia não carregada: '+e.message+'. O catálogo principal permanece disponível.';button.hidden=false;rejectInput(e);}})();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
