@@ -26,6 +26,8 @@ const fetcher=async url=>{
 const url="https://preview.invalid/"+name;
 const options={fetcher,cryptoProvider:webcrypto};
 const payload=await loadExperimentalPreview(url,trust,options);
+const {testFinancialView}=await import("./modelo-interface-financeira-v932-9-5.mjs");
+testFinancialView(manifest,payload,trust);
 assert.equal(payload.registros.length,trust.total);
 await assert.rejects(()=>loadExperimentalPreview(url,{...trust,manifestHash:"0".repeat(64)},options),/Integridade/);
 await assert.rejects(()=>loadExperimentalPreview(url,{...trust,referenceDate:"2099-01-01"},options),/Referência pública/);
