@@ -33,6 +33,18 @@ def compare(asset,old,official):
     if c==a:return "cvm_atual_coincide_asset"
     if c==b:return "divergencia_reproduzida"
     return "cvm_atual_diferente_de_ambas"
+def conferir_ancora(a,found,identity):
+    # CNPJ e data não bastam quando existem subclasses. Nunca escolher por valor.
+    sub=(identity or {}).get("id_subclasse") or ""
+    selected=[y for y in found if (value(y["row"],"id_subclasse") or "")==sub] if identity else []
+    other=[y for y in found if (value(y["row"],"id_subclasse") or "")!=sub]
+    vals={decimal(value(y["row"],"vl_quota")) for y in selected}
+    vals.discard(None)
+    status=compare(a["asset"],a["cvm"],vals) if len(selected)==1 else ("ambiguo" if len(selected)>1 else "ausente")
+    if not identity: status="identidade_pendente"
+    asset=decimal(a["asset"])
+    matches=[value(y["row"],"id_subclasse") for y in other if asset is not None and decimal(value(y["row"],"vl_quota"))==asset]
+    return {"data":a["data"],"asset":a["asset"],"cvm_anterior":a["cvm"],"id_subclasse_esperada":sub or None,"status":status,"asset_coincide_outra_subclasse":bool(matches),"outras_subclasses_com_cota_asset":matches,"evidencias_selecionadas":selected,"evidencias":found}
 def main():
     p=json.loads(Path(sys.argv[1]).read_text())
     if p.get("versao")!="933.1.1" or any(p.get(k) is not False for k in ("homologado","publicar","aplicar")): raise ValueError("Origem inválida")
@@ -49,22 +61,30 @@ def main():
                     c=digits(value(row,"cnpj_fundo_classe","cnpj_fundo"));d=value(row,"dt_comptc")
                     if (c,d) in wanted:daily[c,d].append({"member":member,"row":row})
     z,m=download(BASE+"CAD/DADOS/registro_fundo_classe.zip");sources.append(m)
+    subclasses=defaultdict(list)
     with z:
-        for member in z.namelist():
-            if not member.lower().endswith(".csv"):continue
+        members=[m for m in z.namelist() if m.lower().endswith(".csv")]
+        for member in members:
+            if Path(member).name.lower() not in ("registro_classe.csv","registro_fundo.csv"):continue
             for row in rows(z,member):
                 c=digits(value(row,"cnpj_classe","cnpj_fundo","cnpj_fundo_classe","cnpj"))
                 if c in ids:cad[c].append({"member":member,"row":row})
+        classids={value(y["row"],"id_registro_classe") for records in cad.values() for y in records if Path(y["member"]).name.lower()=="registro_classe.csv"}
+        for member in members:
+            if Path(member).name.lower()!="registro_subclasse.csv":continue
+            for row in rows(z,member):
+                k=value(row,"id_registro_classe")
+                if k and k in classids:subclasses[k].append({"member":member,"row":row})
     out=[]
     for x in targets:
         c=digits(x["cnpj"]);checks=[]
+        identity=x["identidade_original"] or x["identidade_proposta"]
         for a in x["ancoras_divergentes"]:
-            found=daily[c,a["data"]]
-            # Não aceitar múltiplas linhas, ainda que tenham a mesma cota.
-            vals={decimal(value(y["row"],"vl_quota")) for y in found}
-            vals.discard(None)
-            status=compare(a["asset"],a["cvm"],vals) if len(found)==1 else ("ambiguo" if found else "ausente")
-            checks.append({"data":a["data"],"asset":a["asset"],"cvm_anterior":a["cvm"],"status":status,"evidencias":found})
-        out.append({"siico":x["siico"],"cnpj":c,"status_preliminar":x["status"],"identidade_original":x["identidade_original"],"identidade_proposta":x["identidade_proposta"],"cadastro_atual":cad[c],"ancoras":checks,"homologado":False})
-    print(json.dumps({"versao":"933.1.2","coletado_em":datetime.now(timezone.utc).isoformat(),"origem":p["origem"],"fontes":sources,"resumo":{"total":len(out),"cnpjs_com_cadastro_atual":sum(bool(x["cadastro_atual"]) for x in out),"ancoras":dict(Counter(a["status"] for x in out for a in x["ancoras"]))},"registros":out,"homologado":False,"publicar":False,"aplicar":False},ensure_ascii=False,indent=2))
+            checks.append(conferir_ancora(a,daily[c,a["data"]],identity))
+        classes=[y for y in cad[c] if Path(y["member"]).name.lower()=="registro_classe.csv"]
+        subs=[y for cl in classes for y in subclasses[value(cl["row"],"id_registro_classe")]]
+        expected=(identity or {}).get("id_subclasse")
+        matching=[y for y in subs if value(y["row"],"id_subclasse")==expected] if expected else []
+        out.append({"siico":x["siico"],"cnpj":c,"status_preliminar":x["status"],"identidade_original":x["identidade_original"],"identidade_proposta":x["identidade_proposta"],"cadastro_atual":cad[c],"subclasses_atual":subs,"subclasse_esperada_encontrada":len(matching)==1 if expected else None,"ancoras":checks,"homologado":False})
+    print(json.dumps({"versao":"933.1.2.1","coletado_em":datetime.now(timezone.utc).isoformat(),"origem":p["origem"],"fontes":sources,"resumo":{"total":len(out),"produtos_com_cadastro_atual":sum(bool(x["cadastro_atual"]) for x in out),"cnpjs_distintos":len(ids),"ancoras_asset_outra_subclasse":sum(a["asset_coincide_outra_subclasse"] for x in out for a in x["ancoras"]),"ancoras":dict(Counter(a["status"] for x in out for a in x["ancoras"]))},"registros":out,"homologado":False,"publicar":False,"aplicar":False},ensure_ascii=False,indent=2))
 if __name__=="__main__":main()
