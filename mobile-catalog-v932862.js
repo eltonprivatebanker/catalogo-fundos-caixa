@@ -62,7 +62,7 @@ function refreshComparatorExclusions(){
  if(typeof comparQuickAddRenderV724==='function'&&$('comparQuickAddV724')&&!$('comparQuickAddV724').hidden)comparQuickAddRenderV724();
 }
 function syncExclusions(){
- if(quickExclusion){const both=exclusionState.mono&&exclusionState.fmp;quickExclusion.setAttribute('aria-pressed',String(both));quickExclusion.dataset.partial=String(!both&&(exclusionState.mono||exclusionState.fmp));}
+ if(quickExclusion){const both=exclusionState.mono&&exclusionState.fmp;mc120SetAttr(quickExclusion,'aria-pressed',String(both));const partial=String(!both&&(exclusionState.mono||exclusionState.fmp));if(quickExclusion.dataset.partial!==partial)quickExclusion.dataset.partial=partial;}
  const rules=window.__mobileExclusionsV9328117;
  const rows=typeof allRows!=='undefined'&&Array.isArray(allRows)?allRows:null;
  for(const key of ['mono','fmp']){
@@ -603,11 +603,79 @@ function present(card){
  b.setAttribute('aria-label',(selected?'Remover da comparação: ':'Selecionar para comparar: ')+item.row.Fundo);
 }
 // V932.8.70: resumo removível dos filtros e paginação mobile sem substituir o motor.
+// V932.8.120 — modo compacto usa os mesmos cards, dados, ações e paginação nativos.
+const mc120Storage='catalogo-caixa-mobile-view-v1';
+let mc120Mode='cards',mc120Control=null,mc120Expanded=null;
+try{if(localStorage.getItem(mc120Storage)==='lista')mc120Mode='lista';}catch(e){}
+function mc120SetAttr(el,name,value){if(el&&el.getAttribute(name)!==value)el.setAttribute(name,value);}
+function mc120Mount(){
+ mc120Control=document.createElement('div');mc120Control.id='mc120View';mc120Control.setAttribute('role','group');mc120Control.setAttribute('aria-label','Visualização dos fundos');
+ for(const [key,label] of [['cards','Cards'],['lista','Lista']]){
+  const b=document.createElement('button');b.type='button';b.dataset.mode=key;b.textContent=label;
+  b.addEventListener('click',()=>{if(!active()||mc120Mode===key)return;mc120Mode=key;mc120Expanded=null;try{localStorage.setItem(mc120Storage,key);}catch(e){}sync();});
+  mc120Control.append(b);
+ }
+ status.after(mc120Control);
+}
+function mc120Metrics(card){
+ const read=(label,selector)=>{const el=card.querySelector(selector);return {label,value:el?.textContent.trim()||'—',sign:el?.dataset.mc862Sign||'neutral'};};
+ const map={
+  dia:read('Dia','.fund-card-perf-short-v68>span:nth-child(1)>strong'),
+  mes:read('Mês','.fund-card-perf-short-v68>span:nth-child(2)>strong'),
+  ano:read('Ano','.fund-card-perf-short-v68>span:nth-child(3)>strong'),
+  m12:read('12M','.fund-card-perf-highlight-v68>span:not(.cdi)>strong'),
+  cdi:read('% CDI 12M','.fund-card-perf-highlight-v68>.cdi>strong'),
+  app:read('Aplic. inicial','.mc864-app-value')
+ };
+ const [metric,dir]=mc868Mode(sort?.value);
+ const keys={dia:['dia','mes'],mes:['mes','ano'],ano:['ano','m12'],m12:['m12','cdi'],cdi:['m12','cdi'],app:['app','m12'],base:['m12','cdi']}[metric]||['m12','cdi'];
+ return keys.map(k=>({...map[k],label:map[k].label+(k===metric&&metric!=='base'?(dir==='asc'?' ↑':' ↓'):'')}));
+}
+function mc120Row(card){
+ const key=detailKey(card);if(!key)return;
+ let b=card.querySelector(':scope > .mc120Row');
+ if(!b){b=document.createElement('button');b.type='button';b.className='mc120Row';card.prepend(b);
+  b.addEventListener('click',()=>{
+   if(!active()||mc120Mode!=='lista')return;
+   mc120Expanded=mc120Expanded===key?null:key;sync();
+  });
+ }
+ const full=card.querySelector('.fund-card-list-name')?.textContent.trim()||'Fundo';
+ const item=rowFor(card);
+ const short=typeof catalogShortFundNameV594==='function'&&item?catalogShortFundNameV594(item.row.Fundo):full;
+ const category=card.querySelector('.fund-card-list-tags .cat-badge')?.textContent.trim()||'';
+ const selected=!!(item&&typeof comparSet!=='undefined'&&comparSet.has(item.stable));
+ const metrics=mc120Metrics(card);
+ if(card.classList.contains('open')&&mc120Expanded!==key){const state=detailState(card);if(state){state.open=false;restoreDetailState(card);}}
+ const expanded=mc120Expanded===key;
+ card.toggleAttribute('data-mc120-expanded',expanded);
+ mc120SetAttr(b,'aria-expanded',String(expanded));mc120SetAttr(b,'aria-label',(expanded?'Recolher ':'Expandir ')+full);
+ const sig=JSON.stringify([short,category,selected,metrics,expanded]);
+ if(b.dataset.signature===sig)return;
+ b.dataset.signature=sig;
+ const node=(tag,cls,text)=>{const n=document.createElement(tag);n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+ const name=node('span','mc120Identity');name.append(node('strong','mc120Name',short),node('small','mc120Category',category+(selected?' · Selecionado':'')));
+ const cells=metrics.map(m=>{const n=node('span','mc120Metric');n.append(node('small','',m.label),node('strong','mc120-'+m.sign,m.value));return n;});
+ b.replaceChildren(name,...cells,node('span','mc120Chevron',expanded?'⌃':'⌄'));
+}
+function mc120Sync(){
+ if(!mc120Control||!cards)return;
+ for(const b of mc120Control.querySelectorAll('button'))mc120SetAttr(b,'aria-pressed',String(b.dataset.mode===mc120Mode));
+ cards.toggleAttribute('data-mc120-list',mc120Mode==='lista');
+ if(mc120Mode==='lista'){for(const card of cards.querySelectorAll('.fund-card-mobile-v26'))mc120Row(card);}
+}
+function mc120Disable(){
+ mc120Control?.remove();mc120Control=null;mc120Expanded=null;cards?.removeAttribute('data-mc120-list');
+ cards?.querySelectorAll('.mc120Row').forEach(n=>n.remove());
+ cards?.querySelectorAll('[data-mc120-expanded]').forEach(n=>n.removeAttribute('data-mc120-expanded'));
+}
 function mc870SyncChips(){
  if(!mc870Chips)return;
  const entries=[];
- if(exclusionState.mono)entries.push({id:'mc117-mono',label:'Sem monoação'});
- if(exclusionState.fmp)entries.push({id:'mc117-fmp',label:'Sem FMP / FGTS'});
+ if(!(exclusionState.mono&&exclusionState.fmp)){
+  if(exclusionState.mono)entries.push({id:'mc117-mono',label:'Sem monoação'});
+  if(exclusionState.fmp)entries.push({id:'mc117-fmp',label:'Sem FMP / FGTS'});
+ }
  for(const id of ['mobileAudienceSelectV609','mobileCategorySelectV74','mobileRiskSelectV198']){
   const el=$(id);if(el?.value)entries.push({id,label:el.selectedOptions[0]?.textContent.trim()||el.value});
  }
@@ -693,9 +761,11 @@ function sync(){
  for(const el of originals.keys())if(!el.isConnected)originals.delete(el);
  for(const el of appOriginals.keys())if(!el.isConnected)appOriginals.delete(el);
  cards.querySelectorAll('.fund-card-mobile-v26').forEach(present);
+ mc120Sync();
 }
 function schedule(){if(!queued){queued=true;requestAnimationFrame(sync);}}
 function disable(){
+ mc120Disable();
  mc868RestoreMenus();
  mc870PaginationObserver?.disconnect();mc870PaginationObserver=null;mc870Chips?.remove();mc870Chips=null;mc870Pager?.remove();mc870Pager=null;
  observer?.disconnect();observer=null;searchObserver?.disconnect();searchObserver=null;searchJump?.remove();searchJump=null;restoreCardHierarchy();restoreCopy();clearDetailPresentation();open(false);toolbar?.remove();quickExclusion?.remove();quickExclusion=null;status?.remove();filterFooter?.remove();filterFooter=filterApply=null;exclusionBox?.remove();exclusionBox=null;
@@ -731,7 +801,7 @@ function enable(){
   schedule();
  });
  root.setAttribute('data-mobile-catalog-v932862','');
- mountExclusions();mountFilterFooter();
+ mountExclusions();mountFilterFooter();mc120Mount();
  addSearchJump();
  observer=new MutationObserver(schedule);
  observer.observe(shell,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','aria-pressed','data-ux928-strategies']});
