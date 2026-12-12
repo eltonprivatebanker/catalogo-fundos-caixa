@@ -1,0 +1,52 @@
+name: V934 - Verificar nova referencia real
+on:
+  push:
+    branches: ['Testes-da-versão-01']
+    paths:
+      - '.github/workflows/verificar-referencia-v934.yml'
+      - 'laboratorio-integracao/verificar-referencia-v934.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: verificar-referencia-v934
+  cancel-in-progress: false
+jobs:
+  verificar:
+    if: github.ref == 'refs/heads/Testes-da-versão-01'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Testar calendario e consultar somente nova janela
+        run: |
+          python -m py_compile laboratorio-integracao/ciclo-seletivo-v933-5.py laboratorio-integracao/verificar-referencia-v934.py
+          python - <<'PY'
+          import runpy
+          runpy.run_path('laboratorio-integracao/ciclo-seletivo-v933-5.py')['test_calendar_2027']()
+          PY
+          python laboratorio-integracao/verificar-referencia-v934.py
+      - uses: actions/upload-artifact@v6
+        with:
+          name: disponibilidade-v934
+          path: /tmp/disponibilidade-v934.json
+      - name: Solicitar coleta CVM existente apenas se houver nova referencia
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if ! jq -e '.solicitar_coleta==true' /tmp/disponibilidade-v934.json >/dev/null; then
+            echo "Sem nova referencia confirmada; nenhuma coleta integral desnecessaria."
+            exit 0
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/atualizacao-v932-2.yml/runs?per_page=20" >/tmp/cvm-runs.json
+          if jq -e '[.workflow_runs[]|select(.status!="completed")]|length>0' /tmp/cvm-runs.json >/dev/null; then
+            echo "Ja existe coleta ativa; nao duplicar."
+            exit 0
+          fi
+          gh workflow run atualizacao-v932-2.yml --ref main -f rotina=cvm
+          echo "Coleta existente solicitada; V933.5 sera acionada por workflow_run apos sucesso."

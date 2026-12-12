@@ -43,8 +43,32 @@ def screen(old,new,allowed):
         if a["status"]=="calculado_preliminar" and b["status"]!="calculado_preliminar":return "regressao_periodo:"+k
         if b["status"]!="calculado_preliminar" and (k in ("dia","mes") or any(b.get(i) is not None for i in ("retorno_pct","cdi_pct","percentual_cdi"))):return "periodo_invalido:"+k
     return None
+# B3 Ofício Circular 057/2026-VNC, 17/11/2026, Anexo 1.
+# Calendar of negotiation, not an independent certification of DI values.
+CLOSED_2027={iso(d) for d in ("2027-01-01","2027-02-08","2027-02-09","2027-03-26","2027-04-21","2027-05-27","2027-09-07","2027-10-12","2027-11-02","2027-11-15","2027-12-24","2027-12-31")}
+CAL_2027_SOURCE="https://www.b3.com.br/data/files/30/44/54/98/ECAE1A108E6A2C1AAC094EA8/OC%20057-2026-VNC%20CALENDARIO%20DE%20FERIADOS%20EM%202027%20E%20FUNCIONAMENTO%20DA%20B3%20EM%2010022027%20QUARTAFEIRA%20DE%20CINZAS_PT.pdf"
+def calendar_reference(rates,start,end):
+    from datetime import timedelta
+    need(start<=end and start.year>=2025 and end.year<=2027,"Calendario fora da cobertura revisada")
+    closed=set(H["CLOSED"])|CLOSED_2027
+    expected={start+timedelta(days=i) for i in range((end-start).days+1) if (start+timedelta(days=i)).weekday()<5 and start+timedelta(days=i) not in closed}
+    actual=set(rates)
+    return {"esperadas":len(expected),"ausentes":sorted(map(str,expected-actual)),"extras":sorted(map(str,actual-expected))}
+def test_calendar_2027():
+    # Carnival closed, Ash Wednesday and local Sao Paulo holiday open.
+    from datetime import timedelta
+    start,end=iso("2027-02-05"),iso("2027-02-11")
+    rates={iso(d):Decimal("0.05") for d in ("2027-02-05","2027-02-10","2027-02-11")}
+    need(calendar_reference(rates,start,end)=={"esperadas":3,"ausentes":[],"extras":[]},"Teste Carnaval 2027")
+    need(calendar_reference({},iso("2027-01-25"),iso("2027-01-25"))["ausentes"]==["2027-01-25"],"Feriado local incorreto")
+    need(calendar_reference({},iso("2027-12-24"),iso("2027-12-24"))["esperadas"]==0,"Vespera Natal")
+    need(calendar_reference({},iso("2027-12-31"),iso("2027-12-31"))["esperadas"]==0,"Vespera Ano Novo")
+    # Preserve previous calendar results exactly.
+    start,end=iso("2025-11-04"),iso("2026-12-10")
+    old=H["calendar_check"]({"inicio_janela":str(start),"referencia_comum":str(end),"cdi_diario":[]})
+    need(calendar_reference({},start,end)["ausentes"]==old["ausentes"],"Regressao calendario 2025/26")
 def cal_check(rates,start,end):
-    c=H["calendar_check"]({"inicio_janela":start.isoformat(),"referencia_comum":end.isoformat(),"cdi_diario":[[d.isoformat(),str(v)] for d,v in sorted(rates.items())]})
+    c=calendar_reference(rates,start,end)
     extras=[]
     for d in c["extras"]:
         e=Q["DI_EVIDENCE"].get(d)
@@ -54,12 +78,12 @@ def cal_check(rates,start,end):
             value=((1+Decimal(e["taxa_aa"])/100)**(Decimal(1)/252)-1)*100
         if abs(value-rates[iso(d)])<=Decimal("0.0000005"):extras.append(d)
     need(not c["ausentes"] and set(c["extras"])==set(extras) and end in rates,"Calendario DI nao conciliado")
-    return {"observadas":len(rates),"esperadas_ajustadas":c["esperadas"]+len(extras),"extras_documentadas":extras,"fonte":"SGS 12 + calendario B3 de referencia"}
+    return {"observadas":len(rates),"esperadas_ajustadas":c["esperadas"]+len(extras),"extras_documentadas":extras,"fonte":"SGS 12 + calendario B3 de referencia","fonte_calendario_2027":CAL_2027_SOURCE}
 def collect(targets):
     # Reuse the daily candidate; only a genuinely newer quote requires independent raw checks.
     end=max(iso(n["data_referencia_financeira"]) for o,n in targets)
     start=min([date(2025,11,4)]+[iso(v["base"]) for o,n in targets for x in (o,n) for v in x["registro_fonte"]["rentabilidades"].values() if v.get("base")])
-    need(start.year>=2025 and end.year<=2026,"Calendario de referencia precisa ser estendido para novo ano")
+    need(start.year>=2025 and end.year<=2027,"Calendario de referencia precisa ser estendido para novo ano")
     rates,bc=R["official_cdi"](start,end); cal=cal_check(rates,start,end)
     keys={(n["registro_fonte"]["candidato"]["cnpj_financeiro"],n["registro_fonte"]["candidato"].get("id_subclasse") or ""):n["siico"] for o,n in targets}
     need(len(keys)==len(targets),"Identidade duplicada")
@@ -119,6 +143,7 @@ def selftest(old):
     need(verify_series(old,n,{first:[Decimal(1),Decimal(2)]},{first:Decimal(".05")})=="duplicidade_ou_cota_invalida","Teste duplicidade")
 def main():
     p=argparse.ArgumentParser();p.add_argument("source",type=Path);p.add_argument("out",type=Path);p.add_argument("run",type=int);p.add_argument("attempt",type=int);a=p.parse_args()
+    test_calendar_2027()
     ptr=read(BASE/"atual.json");prior=checked_pointer(ptr)
     # Immutable initial audit, financial eligibility only; no automatic expansion of the P3 set.
     audit=M["read"](ROOT/"auditoria-p3-v933-3-4.json",blob="6928426780496e7070ce2e3dc74bc5a5f0ff2ea5")
