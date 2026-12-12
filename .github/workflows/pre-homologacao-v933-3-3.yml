@@ -1,0 +1,53 @@
+name: V933.3.3 - Pre-homologacao em lote
+on:
+  push:
+    branches: ['Testes-da-versão-01']
+    paths:
+      - '.github/workflows/pre-homologacao-v933-3-3.yml'
+      - 'laboratorio-integracao/pre-homologacao-v933-3-3.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: pre-homologacao-v933-3-3
+  cancel-in-progress: false
+jobs:
+  auditar:
+    if: github.ref == 'refs/heads/Testes-da-versão-01'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v6
+        with:
+          name: auditoria-financeira-v932-5
+          run-id: '48952947120'
+          github-token: ${{ github.token }}
+          path: /tmp/v933-3-3
+      - name: Cruzar evidencias e executar testes negativos
+        run: |
+          set -euo pipefail
+          test "$(git hash-object laboratorio-integracao/fila-homologacao-v933-3-1.json)" = be11b6924989230ff8005484c08363a53b966d13
+          python -m py_compile laboratorio-integracao/pre-homologacao-v933-3-3.py
+          python laboratorio-integracao/pre-homologacao-v933-3-3.py /tmp/v933-3-3 laboratorio-integracao/fila-homologacao-v933-3-1.json /tmp/resultado-v933-3-3.json
+      - uses: actions/upload-artifact@v6
+        with:
+          name: pre-homologacao-v933-3-3
+          path: /tmp/resultado-v933-3-3.json
+          if-no-files-found: error
+      - name: Persistir apenas relatorio experimental
+        run: |
+          set -euo pipefail
+          dest=laboratorio-integracao/pre-homologacao-v933-3-3.json
+          cp /tmp/resultado-v933-3-3.json "$dest"
+          git add -- "$dest"
+          if git diff --cached --quiet; then exit 0; fi
+          test "$(git diff --cached --name-only)" = "$dest"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'V933.3.3: registrar somente pre-homologacao experimental'
+          git push origin HEAD:Testes-da-versão-01
