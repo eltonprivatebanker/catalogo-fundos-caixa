@@ -5043,6 +5043,7 @@ function setCdiSort(dir){
     const f={strategies:new Set(state.strategies||[]),limit,feeLimit,days:state.liquidity?Number(state.liquidity):null,invalid:!!(String(state.amount||'').trim()&&limit===null||String(state.fee||'').trim()&&feeLimit===null)};
     const filtered=source.filter(r=>typeof temDados==='function'?temDados(r):true)
       .filter(r=>universeOkV685(r,state.universe||'todos')).filter(r=>categoryOkV685(r,state.categories||[]))
+      .filter(r=>window.__mobileExclusionsV9328117?.allow(r,state)??true)
       .filter(r=>!state.risk||perfilRiscoCorrespondeV198(r['Perfil de Risco'],state.risk))
       .filter(r=>!state.audience||catalogAudienceMatchesV553(r,state.audience)).filter(r=>rankExtraMatchesV932815(r,f));
     const eligible=filtered.filter(r=>rankingPeriodEligibleV685(r,period));
