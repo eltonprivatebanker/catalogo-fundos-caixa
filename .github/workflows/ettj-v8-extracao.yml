@@ -1,0 +1,25 @@
+name: ETTJ V8 - extracao e conciliacao CSV
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - 'Testes-da-versão-01'
+    paths:
+      - 'laboratorio-ettj-v8/diagnostico_csv.py'
+      - '.github/workflows/ettj-v8-extracao.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ettj-v8-diagnostico
+  cancel-in-progress: false
+jobs:
+  diagnostico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Extrair e validar cinco referencias publicas
+        run: python3 laboratorio-ettj-v8/diagnostico_csv.py
+# Sem cron, sem credenciais, sem artefatos financeiros, sem deploy.
