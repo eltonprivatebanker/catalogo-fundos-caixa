@@ -45,7 +45,17 @@ function open(value){shell?.toggleAttribute('data-mc862-open',value);toggle?.set
 // V932.8.117 — exclusões independentes da análise, somente mobile.
 let exclusionBox=null;
 const exclusionState=window.__mobileExclusionsV9328117.catalog; // V932.8.117.1: limpar categoria isoladamente preserva exclusões.
-function syncExclusions(){for(const key of ['mono','fmp']){const c=$('mc117-'+key);if(c)c.checked=exclusionState[key];}}
+function syncExclusions(){
+ const rules=window.__mobileExclusionsV9328117;
+ const rows=typeof allRows!=='undefined'&&Array.isArray(allRows)?allRows:null;
+ for(const key of ['mono','fmp']){
+  const c=$('mc117-'+key),n=$('mc118-count-'+key);
+  if(c)c.checked=exclusionState[key];
+  if(n){const count=rows&&rules?rows.filter(key==='mono'?rules.isMono:rules.isFmp).length:null;
+   const text=count===null?'':String(count);if(n.textContent!==text)n.textContent=text;
+   n.title='Quantidade no catálogo completo';}
+ }
+}
 function mountExclusions(){
  exclusionBox=document.createElement('fieldset');exclusionBox.id='mc117Exclusions';
  const legend=document.createElement('legend');legend.textContent='Exclusões da análise';exclusionBox.append(legend);
@@ -53,9 +63,9 @@ function mountExclusions(){
   const row=document.createElement('label'),c=document.createElement('input'),t=document.createElement('span');
   c.type='checkbox';c.id='mc117-'+key;c.checked=exclusionState[key];t.textContent=label;
   c.addEventListener('change',()=>{if(!active())return;exclusionState[key]=c.checked;window.applyFilter?.();schedule();});
-  row.append(c,t);exclusionBox.append(row);
+  const count=document.createElement('small');count.id='mc118-count-'+key;count.style.cssText='margin-left:auto;color:#aebbd0;font:500 12px/1.3 Inter,system-ui,sans-serif;flex:none';count.setAttribute('aria-hidden','true');row.append(c,t,count);exclusionBox.append(row);
  }
- shell.append(exclusionBox);
+ shell.append(exclusionBox);syncExclusions();
 }
 function resetExclusions(){if(!mq.matches)return;exclusionState.mono=exclusionState.fmp=false;syncExclusions();}
 function filterCount(){
@@ -644,6 +654,7 @@ function mc870SyncPagination(){
 function sync(){
  queued=false;syncCompareCount();syncSearchJump();if(!active()||!shell)return;
  refineTitle();
+ syncExclusions();
  syncSort();
  mc868SyncMenus();
  for(const el of copyOriginals.keys())if(!el.isConnected)copyOriginals.delete(el);
@@ -684,7 +695,7 @@ function enable(){
  if(!host||!box||!bar||!$('mobileSortSelectV75')||!$('applicationOrderV902'))return;
  shell=host;cards=box;
  toolbar=document.createElement('div');toolbar.id='mc862Toolbar';
- toolbar.innerHTML='<button id="mc862Toggle" type="button" aria-expanded="false" aria-controls="mobileCategorySelectShellV74 strategyFilterV901 applicationFilterV902"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filtros</span></button><select id="mc862Sort" aria-label="Ordenar fundos"></select>';
+ toolbar.innerHTML='<button id="mc862Toggle" type="button" aria-expanded="false" aria-controls="mobileCategorySelectShellV74 strategyFilterV901 applicationFilterV902 mc117Exclusions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filtros</span></button><select id="mc862Sort" aria-label="Ordenar fundos"></select>';
  status=document.createElement('div');status.id='mc862Status';status.innerHTML='<span aria-live="polite">Carregando fundos…</span><button id="mc862Clear" type="button" hidden>Limpar filtros</button>';
  mc870Chips=document.createElement('div');mc870Chips.id='mc870Chips';mc870Chips.hidden=true;mc870Chips.setAttribute('aria-label','Filtros ativos');
  bar.append(toolbar,mc870Chips,status);toggle=$('mc862Toggle');sort=$('mc862Sort');clear=$('mc862Clear');
