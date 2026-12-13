@@ -96,7 +96,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta name="x-build" content="V869-OURO-TESTE-GC-F"/>
 <meta name="robots" content="noindex,nofollow"/>
 <meta charset="utf-8"/>
-<meta name="mobile-ui-revision" content="R150"/>
+<meta name="mobile-ui-revision" content="R151"/>
 <script>
 document.documentElement.classList.add(
   'desktop-dolar-month-cards-v656',
@@ -4609,8 +4609,10 @@ html body #sec-fundos .table-wrap.table-wrap{overflow-anchor:none!important}
 <!-- V932.8.128 — renderização inicial única do Ranking Mobile; fallback limitado à visita. -->
 <style id="mobile-ranking-boot-v9328128">
 @media(max-width:820px){
-html.v875-real[data-v875-view="rankings"] body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection:not([data-mr887]):not([data-mr128-fallback])>:not(#mr128Loading){display:none!important}
-html.v875-real[data-v875-view="rankings"] body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection:not([data-mr887]):not([data-mr128-fallback])>#mr128Loading{display:flex!important;flex-direction:column;gap:10px;min-height:140px;padding:12px 0;color:#e6edf7}
+html.v875-real[data-v875-view="rankings"] body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection>:not(#mr128Loading):not(#mr887){display:none!important;visibility:hidden!important}
+html.v875-real[data-v875-view="rankings"] body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection:not([data-mr887])>#mr887{display:none!important;visibility:hidden!important}
+html.v875-real[data-v875-view="rankings"] body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-mr887]>#mr128Loading{display:none!important;visibility:hidden!important}
+html.v875-real[data-v875-view="rankings"] body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection:not([data-mr887])>#mr128Loading{display:flex!important;visibility:visible!important;flex-direction:column;gap:8px;min-height:0;padding:0;color:#e6edf7}
 #mr128Loading .mr128-title{display:flex;align-items:center;gap:8px;font:650 19px/1.3 Inter,system-ui,sans-serif;margin:0}
 #mr128Loading .mr128-icon{display:grid;place-items:center;width:30px;height:30px;border:1px solid #5c4a2e;border-radius:8px;background:#1b2230;font-size:17px}
 #mr128Loading .mr128-card{display:flex;align-items:center;gap:9px;min-height:60px;padding:12px;border:1px solid #344155;border-radius:10px;background:#131927;color:#aebbd0;font:500 13px/1.4 Inter,system-ui,sans-serif}
@@ -5053,7 +5055,7 @@ html body #sec-fundos #mainTable#mainTable td.col-fundo a.fundo-cell-name .deskt
 
 <!-- ═══════════════════════════════════════════ RANKINGS ══ -->
 <div class="section-gap section-expanded" id="rankingsSection" data-r9301-refined="true" data-r932814-view="lideres" aria-expanded="true">
-<div id="mr128Loading" hidden><h2 class="mr128-title"><span class="mr128-icon" aria-hidden="true">🏆</span>Rankings de fundos</h2><div class="mr128-card" role="status" aria-live="polite"><span class="spinner-sm" aria-hidden="true"></span>Carregando ranking…</div></div>
+<div id="mr128Loading" hidden><h2 class="mr128-title"><span class="mr128-icon" aria-hidden="true">🏆</span>Rankings de fundos</h2><div class="mr128-card" role="status" aria-live="polite"><span class="spinner-sm" aria-hidden="true"></span><span id="mr151LoadingText">Carregando ranking…</span></div><button id="mr151Retry" type="button" hidden>Tentar novamente</button></div>
 <div class="ranking-head">
 <div class="ranking-title-group">
 <h2 class="section-title-v302 page-section-title-v302 ranking-title-hero-v305 section-hero-premium-v306"><span aria-hidden="true" class="section-title-icon-v302">🏆</span><span class="section-title-text-v302">Rankings de fundos</span><span class="ranking-title-info-v790" tabindex="0" role="img" aria-label="Líder por categoria exibe o fundo de maior rentabilidade em cada categoria no período selecionado. Fundos sem histórico completo para o período selecionado não participam da classificação. Diversificados exclui estratégias concentradas em uma única companhia ou ação." title="Líder por categoria: fundo de maior rentabilidade em cada categoria no período. Diversificados: exclui estratégias concentradas em uma única companhia ou ação.">ⓘ</span></h2>
@@ -12377,7 +12379,9 @@ let section,legacy,host,results,high,summary,filterStatus,filterChips,clearBtn,s
 const hiddenLegacy=new Map();
 let ownsScreen=false, failedVisit=false, activeVisit=false, legacyObserver=null, mr128Timer=0;
 function mr128Clear(){clearTimeout(mr128Timer);mr128Timer=0;}
-function mr128Fallback(){mr128Clear();failedVisit=true;release();lastKey='';section.setAttribute('data-mr128-fallback','');}
+function mr151Status(message){const loader=section.querySelector('#mr128Loading'),txt=loader?.querySelector('#mr151LoadingText'),retry=loader?.querySelector('#mr151Retry');if(txt&&txt.textContent!==message)txt.textContent=message;if(retry)retry.hidden=!section.hasAttribute('data-mr128-fallback');}
+function mr128Fallback(error=false){mr128Clear();failedVisit=error;ownsScreen=false;closeSheet();section.removeAttribute('data-mr887');lastKey='';section.setAttribute('data-mr128-fallback','');hideLegacy();mr151Status(error?'Não foi possível carregar o ranking.':'O ranking está demorando para carregar.');}
+function mr151Start(){section.removeAttribute('data-mr128-fallback');mr151Status('Carregando ranking…');hideLegacy();mr128Clear();mr128Timer=setTimeout(()=>{if(mq.matches&&root.dataset.v875View==='rankings'&&!ownsScreen)mr128Fallback(false);},12000);}
 window.__rankingMobileOwnsV932892=()=>ownsScreen&&mq.matches&&root.dataset.v875View==='rankings'&&section?.hasAttribute('data-mr887');
 const defaults=()=>({period:'12m',view:'geral',universe:'todos',categories:[],risk:'',audience:'',strategies:[],amount:'',fee:'',liquidity:'',mono:false,fmp:false});
 let state=defaults(),fields={};
@@ -12455,7 +12459,7 @@ function buildSheet(){
 }
 function hideLegacy(){
  for(const n of section.querySelectorAll('.ranking-head,.ranking-title-hero-v305,.ranking-mobile-toolbar-v617,#r932815Quick,#r932815Advanced,.ranking-layout-v136')){
-  if(host.contains(n)||n.contains(host))continue;
+  if(host&&(host.contains(n)||n.contains(host)))continue;
   if(!hiddenLegacy.has(n))hiddenLegacy.set(n,[n.style.getPropertyValue('display'),n.style.getPropertyPriority('display')]);
   if(n.style.getPropertyValue('display')!=='none'||n.style.getPropertyPriority('display')!=='important')n.style.setProperty('display','none','important');
  }
@@ -12599,8 +12603,9 @@ function release(){
 }
 function run(){
  frame=0;const active=mq.matches&&root.dataset.v875View==='rankings';
- if(!active){mr128Clear();if(activeVisit||ownsScreen)release();section.removeAttribute('data-mr128-fallback');activeVisit=false;failedVisit=false;return;}
- if(!activeVisit){activeVisit=true;section.removeAttribute('data-mr128-fallback');if(!ownsScreen)mr128Timer=setTimeout(()=>{if(mq.matches&&root.dataset.v875View==='rankings'&&!ownsScreen)mr128Fallback();},8000);}
+ if(!active){mr128Clear();if(activeVisit||ownsScreen)release();section.removeAttribute('data-mr128-fallback');mr151Status('Carregando ranking…');activeVisit=false;failedVisit=false;return;}
+ if(!activeVisit){activeVisit=true;mr151Start();}
+ hideLegacy();
  if(failedVisit)return;
  try{
  const shared=window.__mobileExclusionsV9328117.catalog;if(state.mono!==shared.mono||state.fmp!==shared.fmp){state.mono=shared.mono;state.fmp=shared.fmp;visibleCount=10;lastKey='';if(host)syncControls();}
@@ -12610,12 +12615,13 @@ function run(){
  const key=JSON.stringify([state,visibleCount,s.loaded,s.invalid,s.total,s.eligibleTotal,s.excluded,s.rows.map(x=>[x.row.Fundo,x.row.Categoria,mr150Code(x.row)?.value,x.value]),s.best?.row.Fundo,s.best?.value,s.worst?.row.Fundo,s.worst?.value]);
  if(key!==lastKey){render(s);lastKey=key;}
  if(host.parentNode!==section||!results.childElementCount)throw Error('Ranking mobile não montado');
- if(!ownsScreen){hideLegacy();section.setAttribute('data-mr887','');ownsScreen=true;}
+ if(!ownsScreen){hideLegacy();section.removeAttribute('data-mr128-fallback');mr151Status('Carregando ranking…');section.setAttribute('data-mr887','');ownsScreen=true;}
  mr128Clear();
- }catch(err){mr128Fallback();console.error('[Ranking mobile V932.8.128] Fallback para ranking anterior',err);}
+ }catch(err){mr128Fallback(true);console.error('[Ranking mobile R151] Erro de montagem',err);}
 }
 function schedule(){if(!frame)frame=requestAnimationFrame(run);}
 function init(){section=document.getElementById('rankingsSection');legacy=document.getElementById('rankingGrid');if(!section||!legacy)return;
+ section.querySelector('#mr151Retry')?.addEventListener('click',()=>{if(mq.matches&&root.dataset.v875View==='rankings')location.reload();});
  legacyObserver=new MutationObserver(()=>{if(!ownsScreen)schedule();});legacyObserver.observe(legacy,{childList:true,subtree:true});
  new MutationObserver(records=>{if(records.some(r=>r.oldValue!==root.dataset.v875View))schedule();}).observe(root,{attributes:true,attributeOldValue:true,attributeFilter:['data-v875-view']});
  mq.addEventListener('change',schedule);window.addEventListener('mobile-exclusions-v9328119',schedule);window.addEventListener('ranking-mobile-data-v932892',schedule);window.addEventListener('pageshow',schedule);window.addEventListener('load',schedule,{once:true});schedule();}
@@ -16214,5 +16220,19 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  mq.addEventListener('change',queue);window.addEventListener('pageshow',queue);queue();
 })();
 </script>
+
+<!-- R151: uma única superfície de ranking durante todo o carregamento mobile. -->
+<style id="mobile-ranking-r151">
+#mr151Retry[hidden]{display:none!important}
+@media(max-width:820px){
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection>.ranking-head,html.v875-real[data-v875-view="rankings"] body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection>.ranking-title-group,html.v875-real[data-v875-view="rankings"] body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection>.ranking-layout-v136,html.v875-real[data-v875-view="rankings"] body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection>.ranking-mobile-toolbar-v617{display:none!important;visibility:hidden!important}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection:not([data-mr887])>#mr128Loading{display:flex!important;visibility:visible!important;opacity:1!important;gap:8px!important;min-height:0!important;margin:0!important;padding:0!important}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-mr887]>#mr128Loading{display:none!important;visibility:hidden!important}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection:not([data-mr887])>#mr128Loading .mr128-title{font:650 19px/1.3 Inter,system-ui,sans-serif!important;min-height:32px!important;margin:0!important;padding:0!important}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection:not([data-mr887])>#mr128Loading .mr128-card{min-height:52px!important;padding:9px 10px!important}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-mr128-fallback] #mr128Loading .spinner-sm{display:none!important}
+ html.v875-real[data-v875-view="rankings"] body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-mr128-fallback] #mr151Retry:not([hidden]){display:block!important;min-height:44px!important;align-self:flex-start!important;border:1px solid #94763d!important;border-radius:8px!important;background:#292419!important;color:#e5b44f!important;padding:5px 12px!important;font:600 12px/1.3 Inter,system-ui,sans-serif!important}
+}
+</style>
 </body>
 </html>
