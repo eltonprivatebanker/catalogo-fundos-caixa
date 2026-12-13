@@ -176,7 +176,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/radar-fundos-r168-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R187" data-date="2026-12-13"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R188" data-date="2026-12-13"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -5754,6 +5754,7 @@ html body #sec-fundos #mainTable#mainTable td.col-fundo a.fundo-cell-name .deskt
           <div>
             <h3>Inflação mensal</h3>
             <p>Variação mês a mês (IBGE)</p>
+            <h3 class="r188-mobile-copy">IPCA mensal</h3><p class="r188-mobile-copy">Variação mensal</p>
           </div>
           <div aria-label="Período exibido do IPCA oficial" class="econ-dash-range-v378" role="group">
             <button class="active" data-dash-range-target="ipca" data-dash-range="12" type="button" aria-pressed="true">12M</button>
@@ -5777,11 +5778,11 @@ html body #sec-fundos #mainTable#mainTable td.col-fundo a.fundo-cell-name .deskt
             <h3 id="ipcaMetaTitleV680">
               <span aria-hidden="true">🎯</span>
               <span class="ipca-meta-copy-default-v680">Inflação acumulada e meta</span>
-              <span class="ipca-meta-copy-desktop-v680">Inflação acumulada e meta</span>
+              <span class="ipca-meta-copy-desktop-v680">Inflação acumulada e meta</span><span class="r188-mobile-copy">IPCA em 12 meses × Meta</span>
             </h3>
             <p id="ipcaMetaSubtitleV680">
               <span class="ipca-meta-copy-default-v680">Acumulado em 12 meses frente à meta</span>
-              <span class="ipca-meta-copy-desktop-v680">Acumulado em 12 meses frente à meta</span>
+              <span class="ipca-meta-copy-desktop-v680">Acumulado em 12 meses frente à meta</span><span class="r188-mobile-copy">Evolução e faixa de tolerância</span>
             </p>
           </div>
           <div aria-label="Período histórico exibido no gráfico" class="econ-dash-range-v378 ipca-meta-range-v680" role="group">
@@ -13857,7 +13858,36 @@ html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-gra
 'use strict';var mq=matchMedia('(max-width:820px)'),root=document.documentElement;
 function method(){var host=document.querySelector('#fxDeskV932853 .fx-method');if(!host)return;var groups=Array.from(host.querySelectorAll(':scope > .fx112-method-group'));if(mq.matches&&root.dataset.v875View==='mercado'&&root.dataset.v875Market==='dolar'){if(groups.length)return;if(!host.hasAttribute('data-fx165-mobile-method')){host.dataset.fx165MobileMethod=String(host.open);host.open=false;}var p=Array.from(host.querySelectorAll(':scope > p'));if(p.length<4)return;[['Fontes dos dados',[p[0]]],['Metodologia de cálculo',[p[1]]],['Auditoria dos dados',[p[2],p[3]]]].forEach(function(a){var d=document.createElement('details');d.className='fx112-method-group';var h=document.createElement('summary');h.textContent=a[0];d.append(h,...a[1]);if(a[0]!=='Auditoria dos dados'){const list=document.createElement('ul');list.className='fx171-method-list';const items=a[0]==='Fontes dos dados'?['Dólar: PTAX de venda do Banco Central.','Ouro internacional: futuro COMEX (GC=F), não ouro à vista.','Ouro em reais: COMEX × PTAX ÷ 31,1034768 (R$/g).','Valores indicativos, sem custos ou tributos; datas podem diferir.']:['Retorno = última cotação ÷ cotação-base − 1.','Mês: referência anterior e atual; não é série diária.','Ano: dezembro anterior. 12M, 24M e 36M: mês correspondente anterior.','Máxima, mínima e média dos pontos exibidos, incluindo base e parcial; não são extremos intramês.','Sem interpolação. Os 12M podem incluir mês parcial, ao contrário dos 12M fechados em Comparar índices.'];items.forEach((s,i)=>{const li=document.createElement('li');var colon=s.indexOf(':');if(colon>0){var key=document.createElement('strong');key.textContent=s.slice(0,colon+1);li.append(key,s.slice(colon+1));}else li.textContent=s;if(a[0]==='Fontes dos dados'&&i===0){const link=a[1][0].querySelector('a');if(link){li.append(' ',link.cloneNode(true));}}list.append(li);});d.append(list);}host.append(d);if(a[0]==='Auditoria dos dados'){var t=document.getElementById('fx172AuditTable');if(t)p[2].after(t);}});}else{groups.forEach(function(g){Array.from(g.querySelectorAll(':scope > p')).forEach(p=>host.insertBefore(p,g));g.remove();});if(!mq.matches&&host.hasAttribute('data-fx165-mobile-method')){host.open=host.dataset.fx165MobileMethod==='true';host.removeAttribute('data-fx165-mobile-method');}}}
 var iv135Selected=new Map();
-function inflation(){if(!mq.matches||root.dataset.v875View!=='mercado'||root.dataset.v875Market!=='juros')return;['econSparkIpcaV367','econSparkMetaV367'].forEach(function(id){var host=document.getElementById(id);if(!host)return;var svg=host.querySelector('svg.iv-chart, .iv-chart svg, svg');if(!svg||svg.dataset.iv112Bound)return;var nodes=Array.from(svg.querySelectorAll('.iv-bar,.iv-dot,circle')).filter(n=>n.querySelector('title'));if(!nodes.length)return;svg.dataset.iv112Bound='1';var read=host.querySelector('.iv112-read');if(!read){read=document.createElement('div');read.className='iv112-read';read.setAttribute('aria-live','polite');host.append(read);}function monthKey(n){return n.querySelector('title').textContent.split(' · ')[0].trim();}function select(n,remember){nodes.forEach(x=>{if(x!==n&&x.hasAttribute('data-iv112-selected'))x.removeAttribute('data-iv112-selected');});if(!n.hasAttribute('data-iv112-selected'))n.setAttribute('data-iv112-selected','');var value=n.querySelector('title').textContent;if(read.textContent!==value)read.textContent=value;if(remember)iv135Selected.set(id,monthKey(n));}svg.addEventListener('click',function(e){if(!mq.matches||!svg.getScreenCTM())return;var p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;p=p.matrixTransform(svg.getScreenCTM().inverse());var nearest=nodes.reduce(function(a,b){var x=n=>n.hasAttribute('cx')?+n.getAttribute('cx'):+n.getAttribute('x')+(+n.getAttribute('width')||0)/2;return Math.abs(x(b)-p.x)<Math.abs(x(a)-p.x)?b:a;});select(nearest,true);});select(nodes.find(n=>monthKey(n)===iv135Selected.get(id))||nodes.at(-1),false);});}
+function inflation(){if(!mq.matches||root.dataset.v875View!=='mercado'||root.dataset.v875Market!=='juros')return;['econSparkIpcaV367','econSparkMetaV367'].forEach(function(id){var host=document.getElementById(id);if(!host)return;var svg=host.querySelector('svg.iv-chart, .iv-chart svg, svg');if(!svg||svg.dataset.iv112Bound)return;var nodes=Array.from(svg.querySelectorAll('.iv-bar,.iv-dot,circle')).filter(n=>n.querySelector('title'));if(!nodes.length)return;svg.dataset.iv112Bound='1';var read=host.querySelector('.iv112-read');if(!read){read=document.createElement('div');read.className='iv112-read';read.setAttribute('aria-live','polite');host.append(read);}function monthKey(n){return n.querySelector('title').textContent.split(' · ')[0].trim();}function select(n,remember){nodes.forEach(x=>{if(x!==n&&x.hasAttribute('data-iv112-selected'))x.removeAttribute('data-iv112-selected');});if(!n.hasAttribute('data-iv112-selected'))n.setAttribute('data-iv112-selected','');var raw=n.querySelector('title').textContent,parts=raw.split(' · '),ref=parts[0],rate=parts[1]||'—';
+var key=raw+'|'+String(n===nodes.at(-1));
+if(read.dataset.r188Key!==key){
+ read.dataset.r188Key=key;read.replaceChildren();
+ var line=document.createElement('div');line.className='r188-reading';
+ var heading=document.createElement('span');heading.className='r188-reading-label';
+ heading.textContent=id==='econSparkIpcaV367'?(n===nodes.at(-1)?'Último IPCA':'IPCA mensal')+' · '+ref:'IPCA 12M · '+ref;
+ var value=document.createElement('strong');value.textContent=rate;line.append(heading,value);read.append(line);
+ if(id==='econSparkMetaV367'){
+  var parse=t=>{var match=String(t||'').match(/[-+−]?\d+(?:[,.]\d+)?\s*%/);return match?Number(match[0].replace('−','-').replace('%','').replace(',','.').trim()):NaN;};
+  var params=Array.from(document.querySelectorAll('#mobileIpcaMetaV400 .econ-meta-band-v378 .econ-meta-item-v680 b')).map(b=>parse(b.textContent));
+  var v=parse(rate),lower=params[0],target=params[1],upper=params[2];
+  if([v,lower,target,upper].every(Number.isFinite)&&lower<=target&&target<=upper){
+   var signed=x=>(Math.abs(x)<.005?'0,00':(x>0?'+':'−')+Math.abs(x).toFixed(2).replace('.',','))+' p.p.';
+   var absolute=x=>Math.abs(x).toFixed(2).replace('.',',')+' p.p.';
+   var status=v>upper+.0001?'above':v<lower-.0001?'below':'within';
+   var statusText=status==='above'?'Acima do teto':status==='below'?'Abaixo do piso':Math.abs(v-target)<.005?'Na meta central':'Dentro da faixa';
+   var diag=document.createElement('div');diag.className='r188-meta-diagnosis';diag.dataset.status=status;
+   var st=document.createElement('span');st.className='r188-meta-status';st.textContent=statusText;
+   var dist=document.createElement('span');dist.className='r188-meta-distance';dist.textContent='Distância da meta: '+signed(v-target);
+   diag.append(st,dist);read.append(diag);
+   var desc=document.createElement('small');desc.className='r188-meta-detail';
+   desc.textContent=status==='above'?absolute(v-upper)+' acima do limite superior.':status==='below'?absolute(v-lower)+' abaixo do limite inferior.':'Dentro dos limites de tolerância.';
+   read.append(desc);
+   var year=Number(ref.split('/').at(-1));if(Number.isFinite(year)&&(year<100?year+2000:year)<2025){var historical=document.createElement('small');historical.className='r188-meta-detail';historical.textContent='Comparação com a faixa vigente; antes de jan/25, a meta era anual.';read.append(historical);}
+   if(/calculado/i.test(parts.slice(2).join(' '))){var derived=document.createElement('small');derived.className='r188-meta-detail';derived.textContent='Acumulado calculado com 12 IPCA mensais.';read.append(derived);}
+  }
+ }
+}
+if(remember)iv135Selected.set(id,monthKey(n));}svg.addEventListener('click',function(e){if(!mq.matches||!svg.getScreenCTM())return;var p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;p=p.matrixTransform(svg.getScreenCTM().inverse());var nearest=nodes.reduce(function(a,b){var x=n=>n.hasAttribute('cx')?+n.getAttribute('cx'):+n.getAttribute('x')+(+n.getAttribute('width')||0)/2;return Math.abs(x(b)-p.x)<Math.abs(x(a)-p.x)?b:a;});select(nearest,true);});select(nodes.find(n=>monthKey(n)===iv135Selected.get(id))||nodes.at(-1),false);});}
 var queued=false;function sync(){queued=false;method();inflation();}function schedule(){if(!queued){queued=true;requestAnimationFrame(sync);}}
 function init(){new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['data-v875-view','data-v875-market']});['econSparkIpcaV367','econSparkMetaV367'].forEach(id=>{var e=document.getElementById(id);if(e)new MutationObserver(schedule).observe(e,{childList:true,subtree:true});});mq.addEventListener('change',schedule);schedule();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
@@ -17016,5 +17046,51 @@ html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #topo
 html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo#topo.page #v877-stage{padding-bottom:0!important;margin-bottom:0!important;min-height:0!important}
 }
 </style>
+
+<style id="mobile-inflation-r188">
+.r188-mobile-copy,.r188-date{display:none}
+@media(max-width:820px){
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #mobileIpcaMensalV400 .econ-dash-card-head-v378 h3:not(.r188-mobile-copy),html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #mobileIpcaMensalV400 .econ-dash-card-head-v378 p:not(.r188-mobile-copy),html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #mobileIpcaMetaV400 .ipca-meta-copy-default-v680,html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #mobileIpcaMetaV400 .ipca-meta-copy-desktop-v680{display:none!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos .econ-dash-card-head-v378 .r188-mobile-copy{display:block!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos .econ-dash-card-head-v378 h3 .r188-mobile-copy,html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos .econ-dash-card-head-v378 p .r188-mobile-copy{display:inline!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos [data-r188-date-source]{display:none!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos .r188-date{display:inline-block!important;color:#a3afc2!important;font:400 11px/1.3 Inter,system-ui,sans-serif!important;white-space:nowrap!important;margin:0!important;padding:0!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #mobileIpcaMensalV400 .ipca-kpis-v378 .r188-date{grid-column:2!important;grid-row:2!important;font-size:10px!important;align-self:baseline!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos .iv112-read{color:#e5edf8!important;padding:5px 0!important}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos .r188-reading{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:24px}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos .r188-reading-label{color:#aebbd0;font:500 11px/1.3 Inter,system-ui,sans-serif}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos .r188-reading>strong{color:#efc675;font:650 16px/1.2 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos .r188-meta-diagnosis{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:3px 8px;border-top:1px solid #273447;margin-top:5px;padding-top:6px;font:600 11px/1.4 Inter,system-ui,sans-serif}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos .r188-meta-status{color:#43b99c}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos .r188-meta-diagnosis[data-status="above"] .r188-meta-status{color:#e9c36f}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos .r188-meta-diagnosis[data-status="below"] .r188-meta-status{color:#82b5ee}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos .r188-meta-distance{color:#dce5f5;font-variant-numeric:tabular-nums}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos .r188-meta-detail{display:block;color:#aebbd0;font:400 10.5px/1.4 Inter,system-ui,sans-serif;margin-top:4px}
+html.v875-real[data-v875-view="mercado"][data-v875-market="juros"] body #sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos#sec-graficos #mobileIpcaMensalV400 #ipcaResumoMinV250{color:inherit}
+}
+</style>
+<script id="mobile-inflation-r188-js">(function(){
+'use strict';
+const root=document.documentElement,mq=matchMedia('(max-width:820px)');
+const dates=['ipca15PeriodoV712','ipcaResumoMaxDataV250','ipcaResumoMinDataV250'];
+const pairs=dates.map(id=>({id,node:document.getElementById(id)})).filter(x=>x.node);
+const official=document.querySelector('#inflationOverviewV932856 [data-iv56="date"]');if(official)pairs.push({id:'official',node:official});
+function sync(){
+ const active=mq.matches&&root.dataset.v875View==='mercado'&&root.dataset.v875Market==='juros';
+ for(const {id,node} of pairs){
+  const raw=node.textContent.trim();
+  const match=raw.match(/(?:^|\s)(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\/(\d{4}|\d{2})$/i);
+  let copy=node.parentElement.querySelector('[data-r188-date="'+id+'"]');
+  if(!active||!match){if(copy)copy.remove();node.removeAttribute('data-r188-date-source');continue;}
+  if(!copy){copy=document.createElement('small');copy.className='r188-date';copy.dataset.r188Date=id;node.after(copy);}
+  const next=(id==='ipca15PeriodoV712'?'Ref. ': '')+match[1].toLowerCase()+'/'+match[2].slice(-2);
+  if(copy.textContent!==next)copy.textContent=next;
+  if(!node.hasAttribute('data-r188-date-source'))node.setAttribute('data-r188-date-source','');
+ }
+}
+let queued=false;function schedule(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;sync();});}}
+const obs=new MutationObserver(schedule);pairs.forEach(({node})=>obs.observe(node,{childList:true,subtree:true,characterData:true}));
+new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['data-v875-view','data-v875-market']});mq.addEventListener('change',schedule);schedule();
+})();</script>
 </body>
 </html>
