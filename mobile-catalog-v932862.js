@@ -543,6 +543,12 @@ function syncCompareCount(){
 // V932.8.64 — busca integrada à navegação, nunca sobre os dados.
 function syncSearchJump(){
  if(!searchJump)return;
+ const head=$('mc121ListHead');
+ if(head){
+  const viewportTop=Math.max(0,window.visualViewport?.offsetTop||0);
+  const clipped=active()&&!head.hidden&&head.getBoundingClientRect().top<viewportTop-1;
+  if(head.hasAttribute('data-mc154-clipped')!==clipped)head.toggleAttribute('data-mc154-clipped',clipped);
+ }
  const nav=$('mf860Nav');
  if(nav&&searchJump.parentElement!==nav)nav.append(searchJump);
  const rect=$('searchInput')?.getBoundingClientRect();
@@ -942,7 +948,7 @@ function init(){
  syncComparatorExclusions();
  routeObserver=new MutationObserver(()=>{enable();syncCompareCount();syncSearchJump();syncComparatorExclusions();});routeObserver.observe(root,{attributes:true,attributeFilter:['data-v875-view','data-mobile-foundation-v932860','data-mf860-keyboard']});
  const count=$('comparNavCountV723');if(count){countObserver=new MutationObserver(syncCompareCount);countObserver.observe(count,{subtree:true,childList:true,characterData:true});}
- window.addEventListener('scroll',syncSearchJump,{passive:true,capture:true});
+ window.addEventListener('scroll',syncSearchJump,{passive:true,capture:true});window.visualViewport?.addEventListener('scroll',syncSearchJump,{passive:true});window.visualViewport?.addEventListener('resize',syncSearchJump,{passive:true});
  mq.addEventListener('change',()=>{enable();mc121RestoreDesktop();mc122RestoreSort();syncComparatorExclusions();if(exclusionState.mono||exclusionState.fmp){window.applyFilter?.();if(root.dataset.v875View==='comparador'&&typeof comparWorkspaceRenderV723==='function')comparWorkspaceRenderV723({preserveScroll:true});}});
  document.addEventListener('click',e=>{if(e.target.closest?.('#clearFiltersTop,#clearAllV903')){const had=exclusionState.mono||exclusionState.fmp;resetExclusions();if(had&&mq.matches)setTimeout(()=>{window.applyFilter?.();schedule();},0);}},true);
  document.addEventListener('click',captureDetailIntent,true);
