@@ -649,17 +649,13 @@ const mc122SortKey='catalogo-caixa-mobile-sort-v1';let mc122SortReady=false,mc12
 function mc122ApplySort(v){const app=$('applicationOrderV902'),native=$('mobileSortSelectV75');if(!app||!native)return;if(v.startsWith('app:'))change(app,v.slice(4));else{if(['asc','desc'].includes(app.value))change(app,'');change(native,v);}}
 function mc122InitSort(){if(!active()||!sort||mc122SortReady)return;syncSort();if(!sort.options.length)return;mc122SortReady=true;mc122DesktopSort={native:$('mobileSortSelectV75')?.value,app:$('applicationOrderV902')?.value};let saved;try{saved=localStorage.getItem(mc122SortKey);}catch(e){}if(saved&&Array.from(sort.options).some(o=>o.value===saved)&&saved!==sort.value){sort.value=saved;mc122ApplySort(saved);}}
 function mc122RestoreSort(){if(mq.matches||!mc122SortReady)return;mc122SortReady=false;const prev=mc122DesktopSort;mc122DesktopSort=null;if(!prev)return;const app=$('applicationOrderV902'),native=$('mobileSortSelectV75');if(!app||!native)return;if(['asc','desc','cdi_asc','cdi_desc'].includes(prev.app)){if(app.value!==prev.app)change(app,prev.app);}else if(native.value!==prev.native||app.value!==prev.app){if(app.value!==prev.app)change(app,prev.app||'');if(prev.native!=null)change(native,prev.native);}}
+// R152: cabeçalho permanece no fluxo; nenhuma transformação durante a rolagem.
 function mc122Sticky(){
- mc122Frame=0;if(!active()||!mc121Head||mc121Head.hidden||!cards)return;
- const h=mc121Head.getBoundingClientRect(),end=cards.getBoundingClientRect().bottom,natural=h.top-mc122Shift;
- const shift=Math.round(Math.max(0,Math.min(-natural,end-h.height-natural)));
- if(shift!==mc122Shift){mc122Shift=shift;mc121Head.style.setProperty('--mc122-shift',shift+'px');}
- const first=mc121Head.firstElementChild,expanded=cards.querySelector('.fund-card-mobile-v26[data-mc120-expanded].open');
- const line=expanded?.querySelector('.mc120Row'),panel=expanded?.querySelector('.fund-card-list-expanded');
- const edge=natural+shift+h.height;
- const inDetail=shift>0&&line&&panel&&line.getBoundingClientRect().bottom<=edge&&panel.getBoundingClientRect().bottom>edge;
- const label=inDetail?(line.querySelector('.mc120Name')?.textContent||'Fundo'):'Fundo';
- if(first){if(first.textContent!==label)first.textContent=label;first.classList.toggle('mc123Context',!!inDetail);if(inDetail)mc120SetAttr(first,'title',label);else first.removeAttribute('title');}
+ mc122Frame=0;
+ if(!active()||!mc121Head)return;
+ mc122Shift=0;mc121Head.style.removeProperty('--mc122-shift');
+ const first=mc121Head.firstElementChild;
+ if(first){if(first.textContent!=='Fundo')first.textContent='Fundo';first.classList.remove('mc123Context');first.removeAttribute('title');}
 }
 function mc123ReturnToFund(key){
  if(!key)return;
@@ -935,7 +931,7 @@ function init(){
  syncComparatorExclusions();
  routeObserver=new MutationObserver(()=>{enable();syncCompareCount();syncSearchJump();syncComparatorExclusions();});routeObserver.observe(root,{attributes:true,attributeFilter:['data-v875-view','data-mobile-foundation-v932860','data-mf860-keyboard']});
  const count=$('comparNavCountV723');if(count){countObserver=new MutationObserver(syncCompareCount);countObserver.observe(count,{subtree:true,childList:true,characterData:true});}
- window.addEventListener('scroll',syncSearchJump,{passive:true,capture:true});window.addEventListener('scroll',mc122ScheduleSticky,{passive:true,capture:true});
+ window.addEventListener('scroll',syncSearchJump,{passive:true,capture:true});
  mq.addEventListener('change',()=>{enable();mc121RestoreDesktop();mc122RestoreSort();syncComparatorExclusions();if(exclusionState.mono||exclusionState.fmp){window.applyFilter?.();if(root.dataset.v875View==='comparador'&&typeof comparWorkspaceRenderV723==='function')comparWorkspaceRenderV723({preserveScroll:true});}});
  document.addEventListener('click',e=>{if(e.target.closest?.('#clearFiltersTop,#clearAllV903')){const had=exclusionState.mono||exclusionState.fmp;resetExclusions();if(had&&mq.matches)setTimeout(()=>{window.applyFilter?.();schedule();},0);}},true);
  document.addEventListener('click',captureDetailIntent,true);
