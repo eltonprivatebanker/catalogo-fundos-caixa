@@ -546,7 +546,8 @@ function syncSearchJump(){
  const head=$('mc121ListHead');
  if(head){
   const viewportTop=Math.max(0,window.visualViewport?.offsetTop||0);
-  const clipped=active()&&!head.hidden&&head.getBoundingClientRect().top<viewportTop-1;
+  const hr=head.getBoundingClientRect(),list=$('mobileFundCards')?.getBoundingClientRect();
+  const clipped=active()&&!head.hidden&&(hr.top<viewportTop||(list&&list.bottom<=hr.bottom+1));
   if(head.hasAttribute('data-mc154-clipped')!==clipped)head.toggleAttribute('data-mc154-clipped',clipped);
  }
  const nav=$('mf860Nav');
@@ -555,7 +556,8 @@ function syncSearchJump(){
  const footer=$('mc121PageControl')?.closest('.pagination-row');
  const fr=footer?.getBoundingClientRect(),nr=nav?.getBoundingClientRect();
  // A seta flutuante nunca ocupa o espaço dos controles do rodapé.
- const nearFooter=!!(fr&&nr&&fr.height>0&&fr.top<nr.top+12&&fr.bottom>0);
+ const jumpTop=nr?nr.top-64:Infinity;
+ const nearFooter=!!(fr&&nr&&fr.height>0&&fr.top<nr.top+12&&fr.bottom>jumpTop);
  const visible=!!(nav&&active()&&rect&&rect.bottom<0&&!root.hasAttribute('data-mf860-keyboard')&&!nearFooter);
  if(searchJump.hidden===visible)searchJump.hidden=!visible;
  if(footer&&active()&&!footer.querySelector('#mc154FooterTop')){
@@ -838,8 +840,9 @@ function mc870SyncPagination(){
  if(!mc870Pager||!mc870Pager.isConnected){
   mc870Pager=document.createElement('div');mc870Pager.id='mc870Pager';mc870Pager.setAttribute('role','navigation');mc870Pager.setAttribute('aria-label','Paginação dos fundos');native.after(mc870Pager);
  }
- const sig='r154/'+page+'/'+total;
+ const sig='r154b/'+page+'/'+total;
  if(mc870Pager.dataset.signature!==sig){
+  const focused=mc870Pager.contains(document.activeElement)?document.activeElement.getAttribute('aria-label'):null;
   mc870Pager.dataset.signature=sig;mc870Pager.replaceChildren();mc870Pager.hidden=total<=1;
   if(total>1){
    function btn(label,target,disabled=false,selected=false,aria=''){
@@ -853,9 +856,10 @@ function mc870SyncPagination(){
    btn('‹',page-1,page===1,false,'Página anterior');
    const current=document.createElement('span');current.className='mc154-page-current';
    current.textContent=page+' de '+total;current.setAttribute('aria-current','page');
-   current.setAttribute('aria-label','Página '+page+' de '+total);mc870Pager.append(current);
+   current.setAttribute('aria-label','Página '+page+' de '+total);current.setAttribute('tabindex','-1');mc870Pager.append(current);
    btn('›',page+1,page===total,false,'Próxima página');
    btn('»',total,page===total,false,'Última página');
+   if(focused){const same=Array.from(mc870Pager.querySelectorAll('button:not(:disabled)')).find(b=>b.getAttribute('aria-label')===focused);(same||current).focus({preventScroll:true});}
   }
  }
  const prior=copyOriginals.get(result);const raw=prior&&result.textContent===prior.applied?prior.original:result.textContent;
