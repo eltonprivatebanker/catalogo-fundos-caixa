@@ -543,27 +543,15 @@ function syncCompareCount(){
 // V932.8.64 — busca integrada à navegação, nunca sobre os dados.
 function syncSearchJump(){
  if(!searchJump)return;
- const head=$('mc121ListHead');
- if(head){
-  const viewportTop=Math.max(0,window.visualViewport?.offsetTop||0);
-  const hr=head.getBoundingClientRect(),list=$('mobileFundCards')?.getBoundingClientRect();
-  const clipped=active()&&!head.hidden&&(hr.top<viewportTop||(list&&list.bottom<=hr.bottom+1));
-  if(head.hasAttribute('data-mc154-clipped')!==clipped)head.toggleAttribute('data-mc154-clipped',clipped);
- }
- const nav=$('mf860Nav');
- if(nav&&searchJump.parentElement!==nav)nav.append(searchJump);
- const rect=$('searchInput')?.getBoundingClientRect();
+ // R155: um único retorno no rodapé; nada flutua sobre os resultados.
+ if(!searchJump.hidden)searchJump.hidden=true;
+ if(!active())return;
+ mc122ScheduleSticky();
  const footer=$('mc121PageControl')?.closest('.pagination-row');
- const fr=footer?.getBoundingClientRect(),nr=nav?.getBoundingClientRect();
- // A seta flutuante nunca ocupa o espaço dos controles do rodapé.
- const jumpTop=nr?nr.top-64:Infinity;
- const nearFooter=!!(fr&&nr&&fr.height>0&&fr.top<nr.top+12&&fr.bottom>jumpTop);
- const visible=!!(nav&&active()&&rect&&rect.bottom<0&&!root.hasAttribute('data-mf860-keyboard')&&!nearFooter);
- if(searchJump.hidden===visible)searchJump.hidden=!visible;
- if(footer&&active()&&!footer.querySelector('#mc154FooterTop')){
+ if(footer&&!footer.querySelector('#mc154FooterTop')){
   const b=document.createElement('button');b.id='mc154FooterTop';b.type='button';
-  b.setAttribute('aria-label','Voltar à busca de fundos');b.title='Voltar à busca de fundos';
-  b.innerHTML=searchJump.innerHTML;
+  b.setAttribute('aria-label','Voltar ao topo do catálogo');b.title='Voltar ao topo do catálogo';
+  b.innerHTML=searchJump.innerHTML+'<span>Voltar ao topo</span>';
   b.addEventListener('click',()=>{if(active())$('searchInput')?.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});
   footer.append(b);
  }
@@ -668,11 +656,23 @@ const mc122SortKey='catalogo-caixa-mobile-sort-v1';let mc122SortReady=false,mc12
 function mc122ApplySort(v){const app=$('applicationOrderV902'),native=$('mobileSortSelectV75');if(!app||!native)return;if(v.startsWith('app:'))change(app,v.slice(4));else{if(['asc','desc'].includes(app.value))change(app,'');change(native,v);}}
 function mc122InitSort(){if(!active()||!sort||mc122SortReady)return;syncSort();if(!sort.options.length)return;mc122SortReady=true;mc122DesktopSort={native:$('mobileSortSelectV75')?.value,app:$('applicationOrderV902')?.value};let saved;try{saved=localStorage.getItem(mc122SortKey);}catch(e){}if(saved&&Array.from(sort.options).some(o=>o.value===saved)&&saved!==sort.value){sort.value=saved;mc122ApplySort(saved);}}
 function mc122RestoreSort(){if(mq.matches||!mc122SortReady)return;mc122SortReady=false;const prev=mc122DesktopSort;mc122DesktopSort=null;if(!prev)return;const app=$('applicationOrderV902'),native=$('mobileSortSelectV75');if(!app||!native)return;if(['asc','desc','cdi_asc','cdi_desc'].includes(prev.app)){if(app.value!==prev.app)change(app,prev.app);}else if(native.value!==prev.native||app.value!==prev.app){if(app.value!==prev.app)change(app,prev.app||'');if(prev.native!=null)change(native,prev.native);}}
-// R152: cabeçalho permanece no fluxo; nenhuma transformação durante a rolagem.
+// R155: cabeçalho único, limitado à lista, mesmo se um ancestral impedir sticky nativo.
 function mc122Sticky(){
  mc122Frame=0;
- if(!active()||!mc121Head)return;
- mc122Shift=0;mc121Head.style.removeProperty('--mc122-shift');
+ if(!active()||!mc121Head||mc121Head.hidden||!cards)return;
+ const hr=mc121Head.getBoundingClientRect(),lr=cards.getBoundingClientRect();
+ if(!hr.height||!lr.height)return;
+ const viewportTop=Math.max(0,window.visualViewport?.offsetTop||0);
+ const top=viewportTop+8;
+ const baseTop=hr.top-mc122Shift;
+ const desired=Math.max(0,Math.min(top-baseTop,lr.bottom-hr.height-baseTop));
+ const shift=Math.round(desired*100)/100;
+ if(shift!==mc122Shift){
+  mc122Shift=shift;
+  mc121Head.style.setProperty('transform',shift?'translateY('+shift+'px)':'none','important');
+ }
+ const past=baseTop<top&&lr.bottom<=top+hr.height;
+ if(mc121Head.hasAttribute('data-mc154-clipped')!==past)mc121Head.toggleAttribute('data-mc154-clipped',past);
  const first=mc121Head.firstElementChild;
  if(first){if(first.textContent!=='Fundo')first.textContent='Fundo';first.classList.remove('mc123Context');first.removeAttribute('title');}
 }
@@ -727,7 +727,7 @@ function mc121Header(){
   const end=document.createElement('span');end.setAttribute('aria-hidden','true');mc121Head.append(end);
   if(focused)mc121Head.querySelector('button[data-metric="'+focused+'"]')?.focus({preventScroll:true});
  }
- mc121Head.hidden=mc120Mode!=='lista'||!cards.querySelector('.fund-card-mobile-v26');if(mc121Head.hidden){mc122Shift=0;mc121Head.style.removeProperty('--mc122-shift');}else mc122ScheduleSticky();
+ mc121Head.hidden=mc120Mode!=='lista'||!cards.querySelector('.fund-card-mobile-v26');if(mc121Head.hidden){mc122Shift=0;mc121Head.style.removeProperty('transform');mc121Head.style.removeProperty('--mc122-shift');mc121Head.removeAttribute('data-mc154-clipped');}else mc122ScheduleSticky();
 }
 function mc120Metrics(card){
  const read=(label,selector)=>{const el=card.querySelector(selector);return {label,value:el?.textContent.trim()||'—',sign:el?.dataset.mc862Sign||'neutral'};};
@@ -840,7 +840,7 @@ function mc870SyncPagination(){
  if(!mc870Pager||!mc870Pager.isConnected){
   mc870Pager=document.createElement('div');mc870Pager.id='mc870Pager';mc870Pager.setAttribute('role','navigation');mc870Pager.setAttribute('aria-label','Paginação dos fundos');native.after(mc870Pager);
  }
- const sig='r154b/'+page+'/'+total;
+ const sig='r155/'+page+'/'+total;
  if(mc870Pager.dataset.signature!==sig){
   const focused=mc870Pager.contains(document.activeElement)?document.activeElement.getAttribute('aria-label'):null;
   mc870Pager.dataset.signature=sig;mc870Pager.replaceChildren();mc870Pager.hidden=total<=1;
@@ -848,7 +848,22 @@ function mc870SyncPagination(){
    function btn(label,target,disabled=false,selected=false,aria=''){
     const b=document.createElement('button');b.type='button';b.className='page-btn'+(selected?' active':'');b.textContent=label;b.disabled=disabled;
     if(aria)b.setAttribute('aria-label',aria);if(selected)b.setAttribute('aria-current','page');
-    if(!disabled&&!selected)b.addEventListener('click',()=>{if(active()&&typeof window.changeFundPageV168==='function')window.changeFundPageV168(target);});
+    if(!disabled&&!selected)b.addEventListener('click',()=>{
+     if(!active()||typeof window.changeFundPageV168!=='function')return;
+     window.changeFundPageV168(target);
+     requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      if(!active())return;
+      const footer=$('mc121PageControl')?.closest('.pagination-row');
+      const nav=$('mf860Nav');
+      if(!footer||!nav)return;
+      // Mantém os controles acessíveis e em posição consistente após a troca.
+      footer.scrollIntoView({block:'end',inline:'nearest',behavior:'instant'});
+      const bottom=footer.getBoundingClientRect().bottom;
+      const limit=nav.getBoundingClientRect().top-8;
+      if(bottom>limit+1)window.scrollBy({top:bottom-limit,behavior:'instant'});
+      mc122ScheduleSticky();
+     }));
+    });
     mc870Pager.append(b);
    }
    // R154: geometria constante em qualquer página.
