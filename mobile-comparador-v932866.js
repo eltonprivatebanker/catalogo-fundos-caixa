@@ -77,8 +77,8 @@ function mc876Sync(workspace,list){
  const search=$('comparWorkspaceSearchV723'),idle=!search?.value.trim()&&!$('comparWorkspaceCategoryV723')?.value&&!$('comparWorkspaceRiskV723')?.value&&list.classList.contains('is-discovery-idle-v779');
  workspace.toggleAttribute('data-mc876-idle',idle);
  if(idle&&strong&&desc){
-  mc876Set(strong,'Encontre fundos para comparar');
-  mc876Set(desc,'Digite pelo menos 2 caracteres ou utilize os filtros acima.');
+  mc876Set(strong,'Selecione de 2 a 6 fundos');
+  mc876Set(desc,'Digite 2 caracteres ou use os filtros.');
  }
  for(const el of mc876Copy.keys())if(!el.isConnected)mc876Copy.delete(el);
 }
