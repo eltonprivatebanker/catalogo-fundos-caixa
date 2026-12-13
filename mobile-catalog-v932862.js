@@ -753,12 +753,12 @@ function mc136ProductCode(row,card){
   const value=valid(row?.[key]);if(value)return {value,label:'SIART'};
  }
  const meta=row?.__fundosMeta;
+ // R162: prefer the catalog product code consistently with mobile rankings.
+ const catalogCode=valid(row?.codfundo)||valid(meta?.codfundo);
+ if(catalogCode)return {value:catalogCode,label:'SIART'};
  for(const raw of [meta?.co_siico00,row?.co_siico00,meta?.co_siico,row?.co_siico,row?.['Código SIICO'],row?.['Codigo SIICO'],row?.SIICO]){
   const value=valid(raw);if(value)return {value,label:'SIICO'};
  }
- // R161: SIART is the user-selected operational display name for the catalog's codfundo field.
- const catalogCode=valid(row?.codfundo)||valid(meta?.codfundo);
- if(catalogCode)return {value:catalogCode,label:'SIART'};
  for(const key of ['Código do Produto','Codigo do Produto','Código Produto','Codigo Produto','Código do Fundo','Codigo do Fundo']){
   const value=valid(row?.[key]);if(value)return {value,label:'Código cadastral'};
  }
