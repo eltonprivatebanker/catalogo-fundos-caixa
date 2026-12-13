@@ -238,7 +238,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r189-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R207" data-date="2026-12-13"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R208" data-date="2026-12-13"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -12541,6 +12541,9 @@ function mr150Code(r){
 }
 function pct(n){return Number.isFinite(n)?(n>0?'+':'')+format.format(n===0?0:n)+'%':'—';}
 function val(n){return el('span','mr-val '+(n>0?'mr-positive':n<0?'mr-negative':''),pct(n));}
+// R208: use only the shared, identity/date/period validated CDI ratio.
+function mr208Cdi(row,period){const n=typeof v927CdiRatio==='function'?v927CdiRatio(row,period):null;return Number.isFinite(n)?n:null;}
+function mr208CdiCell(row,period){const n=mr208Cdi(row,period);const cell=el('span','mr208-cdi',n===null?'—':format.format(n===0?0:n)+'%');cell.setAttribute('aria-label',n===null?'Percentual do CDI indisponível no período':cell.textContent+' do CDI no período');if(n===null)cell.title='Sem CDI compatível com o período e a data-base do fundo';return cell;}
 function change(){const shared=window.__mobileExclusionsV9328117.catalog;const changed=shared.mono!==state.mono||shared.fmp!==state.fmp;shared.mono=state.mono;shared.fmp=state.fmp;visibleCount=10;lastKey='';syncControls();schedule();if(changed)window.dispatchEvent(new Event('mobile-exclusions-v9328119'));}
 function segment(key,options){const wrap=el('div','mr-seg');fields[key]={options,buttons:[]};for(const [v,label] of options){const b=button(label,()=>{state[key]=v;change();});fields[key].buttons.push([v,b]);wrap.append(b);}return wrap;}
 function choices(key,title,options,multi=false,searchable=false){
@@ -12739,7 +12742,7 @@ function render(snapshot){
  }results.append(header);
  if(!s.loaded||s.invalid||!list.length){results.append(el('p','mr-footer',!s.loaded?'Carregando base de fundos…':s.invalid?'Revise os filtros selecionados.':negative?'Nenhum fundo com retorno negativo para os filtros selecionados.':'Nenhum fundo elegível para os filtros selecionados.'));}
  else{
- const columns=el('div','mr-columns');columns.append(el('span','',leaders?'Categoria · Fundo líder':'Posição · Fundo'),el('span','','Rentabilidade'));results.append(columns);
+ const columns=el('div','mr-columns');const periodLabel={mes:'Mês',ano:'Ano','12m':'12M'}[s.period]||'Retorno';const returnHead=el('span','mr208-col',periodLabel);returnHead.title='Rentabilidade no período';const cdiHead=el('span','mr208-col','% CDI');cdiHead.title='Percentual do CDI no mesmo período e data-base';columns.append(el('span','',leaders?'Categoria · Fundo líder':'Posição · Fundo'),returnHead,cdiHead);results.append(columns);
  list.forEach((entry,i)=>{
  const row=el('div','mr-row'),r=entry.row;
  if(!leaders){
@@ -12755,7 +12758,7 @@ function render(snapshot){
  if(typeof window.__openFundSpotlightRowV793==='function'){
  const b=button(name(r),()=>window.__openFundSpotlightRowV793(r,{source:'ranking',position:i+1,period:s.period,periodLabel:labels[s.period],field:s.campo,isLeaderView:leaders,view:state.view}));b.setAttribute('aria-label','Ver detalhes de '+r.Fundo);b.className='mr889-fund';b.replaceChildren(...(leaders?[category,linkedName(r)]:[linkedName(r),category]));identity.append(b);
  }else if(leaders)identity.append(category,el('strong','',name(r)));else identity.append(el('strong','',name(r)),category);
- row.append(identity,val(entry.value));results.append(row);
+ row.append(identity,val(entry.value),mr208CdiCell(r,s.period));results.append(row);
  });
  }
  const foot=el('div','mr-footer');
@@ -12768,7 +12771,7 @@ function render(snapshot){
  }
  if(s.excluded)foot.append(el('p','mr-note',s.excluded+(s.excluded===1?' fundo sem histórico completo no período.':' fundos sem histórico completo no período.')));
  if(state.universe==='abertos')foot.append(el('p','mr-note','Captação: cadastro histórico; confirme vigência na fonte oficial.'));
- foot.append(el('p','mr-note','Rentabilidade histórica não garante resultados futuros.'));results.append(foot);
+ foot.append(el('p','mr-note','% CDI: referência comparativa no mesmo período e data-base. — indica dado indisponível.'));foot.append(el('p','mr-note','Rentabilidade histórica não garante resultados futuros.'));results.append(foot);
  high.replaceChildren();
  function metric(label,value){const line=el('div','mr-summary-row'),left=el('div');left.append(el('p','mr-label',label));line.append(left,el('strong','mr-val',value));high.append(line);}
  function highlight(label,entry){const line=el('div','mr-summary-row'),left=el('div');left.append(el('p','mr-label',label+' · '+labels[state.period]),el('strong','',entry?name(entry.row):'—'));line.append(left,val(entry?.value));high.append(line);}
@@ -12805,7 +12808,7 @@ function run(){
  if(typeof window.__rankingMobileSnapshotV932887!=='function')return;
  const s=window.__rankingMobileSnapshotV932887({...state,mobilePresentationV894:true});if(!s||!s.loaded)return;
  if(!host)build();
- const key=JSON.stringify([state,visibleCount,s.loaded,s.invalid,s.total,s.eligibleTotal,s.excluded,s.rows.map(x=>[x.row.Fundo,x.row.Categoria,mr150Code(x.row),x.value]),s.best?.row.Fundo,s.best?.value,s.worst?.row.Fundo,s.worst?.value]);
+ const key=JSON.stringify([state,visibleCount,s.loaded,s.invalid,s.total,s.eligibleTotal,s.excluded,s.rows.map(x=>[x.row.Fundo,x.row.Categoria,mr150Code(x.row),x.value,x.row['Data Rentabilidade Ref'],mr208Cdi(x.row,s.period)]),s.best?.row.Fundo,s.best?.value,s.worst?.row.Fundo,s.worst?.value]);
  if(key!==lastKey){render(s);lastKey=key;}
  if(host.parentNode!==section||!results.childElementCount)throw Error('Ranking mobile não montado');
  if(!ownsScreen){hideLegacy();section.removeAttribute('data-mr128-fallback');mr151Status('Carregando ranking…');section.setAttribute('data-mr887','');ownsScreen=true;}
@@ -17544,6 +17547,14 @@ html.v875-real[data-v875-view="rankings"] body #rankingsSection#rankingsSection[
 html.v875-real[data-v875-view="rankings"] body #rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid .ranking-v682-cdi:is(.is-above,.is-near,.is-below,.is-neutral)>strong{
  color:var(--radar-text,#dce5f5)!important;
 }
+}
+</style>
+<style id="radar-mobile-ranking-cdi-r208">
+@media(max-width:820px){
+html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887#mr887 .mr-board :is(.mr-row,.mr-columns){grid-template-columns:24px minmax(0,1fr) minmax(58px,max-content) minmax(65px,max-content)!important;column-gap:5px!important}
+html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887#mr887 .mr-board[data-mr894-view="lideres"] :is(.mr-row,.mr-columns){grid-template-columns:minmax(0,1fr) minmax(58px,max-content) minmax(65px,max-content)!important}
+html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887 .mr208-col{text-align:right;white-space:nowrap}
+html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887 .mr208-cdi{color:inherit!important;font:600 12px/1.35 Inter,system-ui,sans-serif;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 }
 </style>
 </body>
