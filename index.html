@@ -176,7 +176,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/radar-fundos-r168-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R184" data-date="2026-12-13"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R185" data-date="2026-12-13"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -11754,7 +11754,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   const root=document.documentElement;
   root.setAttribute('data-r152-catalog-loading','');
   const fallback=setTimeout(()=>root.removeAttribute('data-r152-catalog-loading'),8000);
-  script.src='mobile-catalog-v932862.js?v=R179';
+  script.src='mobile-catalog-v932862.js?v=R185';
   script.onerror=function(){loaded=false;clearTimeout(fallback);root.removeAttribute('data-r152-catalog-loading');script.remove();};
   document.head.appendChild(script);
  }
