@@ -609,7 +609,7 @@ function present(card){
  restoreDetailState(card);
  presentAuto(card);
  const code=mc136ProductCode(rowFor(card)?.row,card),chip=card.querySelector('.fund-code-chip');
- if(code&&chip)mobileCopy(chip,'Cód. '+code.value);
+ if(code&&chip)mobileCopy(chip,mc161CodeText(code));
  refineCardHierarchy(card);
  refineDetails(card);
  const risk=card.querySelector('.fund-card-list-tags .perfil-chip');
@@ -756,12 +756,18 @@ function mc136ProductCode(row,card){
  for(const raw of [meta?.co_siico00,row?.co_siico00,meta?.co_siico,row?.co_siico,row?.['Código SIICO'],row?.['Codigo SIICO'],row?.SIICO]){
   const value=valid(raw);if(value)return {value,label:'SIICO'};
  }
- for(const key of ['Código do Produto','Codigo do Produto','Código Produto','Codigo Produto','codfundo','Código do Fundo','Codigo do Fundo']){
+ // R161: SIART is the user-selected operational display name for the catalog's codfundo field.
+ const catalogCode=valid(row?.codfundo)||valid(meta?.codfundo);
+ if(catalogCode)return {value:catalogCode,label:'SIART'};
+ for(const key of ['Código do Produto','Codigo do Produto','Código Produto','Codigo Produto','Código do Fundo','Codigo do Fundo']){
   const value=valid(row?.[key]);if(value)return {value,label:'Código cadastral'};
  }
- const value=valid(card?.querySelector('.fund-code-chip')?.textContent?.trim().replace(/^Cód\.\s*/i,''));
+ const chip=card?.querySelector('.fund-code-chip');
+ const raw=copyOriginals.get(chip)?.original??chip?.textContent??'';
+ const value=valid(raw.trim().replace(/^Cód\.\s*/i,''));
  return value?{value,label:'Código cadastral'}:null;
 }
+function mc161CodeText(code){return (code.label==='SIART'?'SIART':code.label==='SIICO'?'SIICO':'Cód.')+' '+code.value;}
 function mc120Row(card){
  const key=detailKey(card);if(!key)return;
  let b=card.querySelector(':scope > .mc120Row');
@@ -791,7 +797,7 @@ function mc120Row(card){
  const node=(tag,cls,text)=>{const n=document.createElement(tag);n.className=cls;if(text!==undefined)n.textContent=text;return n;};
  const name=node('span','mc120Identity'),meta=node('span','mc136Meta');
  meta.append(node('small','mc120Category',category+(selected?' · Selecionado':'')));
- if(productCode){const code=node('span','mc136Code','Cód. '+productCode.value);code.title=productCode.label;code.setAttribute('aria-label',productCode.label+' '+productCode.value);meta.append(code);}
+ if(productCode){const code=node('span','mc136Code',mc161CodeText(productCode));code.title=productCode.label;code.setAttribute('aria-label',productCode.label+' '+productCode.value);meta.append(code);}
  name.append(node('strong','mc120Name',short),meta);if(eligible)name.append(makeAutoMark(true));
  const cells=metrics.map(m=>{const n=node('span','mc120Metric');n.append(node('strong','mc120-'+m.sign,m.value));n.setAttribute('aria-label',m.label+': '+m.value);return n;});
  b.replaceChildren(name,...cells,node('span','mc120Chevron',expanded?'⌃':'⌄'));
