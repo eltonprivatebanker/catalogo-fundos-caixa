@@ -241,7 +241,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r189-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R197" data-date="2026-12-13"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R198" data-date="2026-12-13"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -11749,7 +11749,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(loaded||!mq.matches)return;
   loaded=true;
   const script=document.createElement('script');
-  script.src='mobile-foundation-r197.js?v=R197';
+  script.src='mobile-foundation-r198.js?v=R198';
   script.onerror=function(){loaded=false;script.remove();};
   document.head.appendChild(script);
  }
@@ -15729,8 +15729,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  html[data-mobile-catalog-v932862] #mc135Auto svg{width:17px;height:17px;flex:0 0 17px}
  html[data-mobile-catalog-v932862] #mc135Auto .mc135-label{flex:1;min-width:0}
  html[data-mobile-catalog-v932862] #mc135AutoCount{font:650 12px/1.3 Inter,system-ui,sans-serif;color:#e5b44f;font-variant-numeric:tabular-nums}
- html[data-mobile-catalog-v932862][data-v875-view="catalogo"] #fundFilterShell #mc135Auto[aria-pressed="true"]{color:#efcf86!important;background:#292318!important;border-color:#a18145!important}
- html[data-mobile-catalog-v932862] #mc135Auto:focus-visible{outline:2px solid #e5a93c!important;outline-offset:-2px}
+ html[data-mobile-catalog-v932862][data-v875-view="catalogo"] #fundFilterShell #mc135Auto[aria-pressed="true"]{color:var(--hub-action,#82b8dc)!important;background:#182d40!important;border-color:#456b86!important}
+ html[data-mobile-catalog-v932862] #mc135Auto:focus-visible{outline:2px solid #82b8dc!important;outline-offset:-2px}
  html[data-mobile-catalog-v932862] #mc135Auto:disabled{opacity:.55;cursor:default}
  html[data-mobile-catalog-v932862] #mobileFundCards .mc135AutoMark{display:inline-flex!important;align-items:center;gap:3px;padding:2px 5px;border:1px solid #695632;border-radius:5px;color:#eac47e;background:#262218;font:550 10px/1.25 Inter,system-ui,sans-serif;white-space:normal}
  html[data-mobile-catalog-v932862] #mobileFundCards .mc135AutoMark svg{width:12px;height:12px;flex:0 0 12px}
@@ -17357,9 +17357,9 @@ html.v875-real[data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready
 html[data-mobile-foundation-v932860] #mf860Header .mf860-dot{background:var(--hub-warning)!important}
 }
 </style>
-<style id="radar-about-r197">
+<style id="radar-about-r198">
 @media(max-width:820px){
-html[data-mobile-foundation-v932860] body #radarAboutR182[open]{gap:10px!important;padding:16px!important}
+html[data-mobile-foundation-v932860] body #radarAboutR182[open]{gap:8px!important;padding:16px!important}
 #radarAboutR182 .ra182-brand img{width:44px!important;height:44px!important}
 #radarAboutR182 .ra182-release{padding:3px 0!important;border-bottom:0!important}
 #radarAboutR182 .ra182-release>div{min-height:30px!important}
@@ -17368,14 +17368,15 @@ html[data-mobile-foundation-v932860] body #radarAboutR182[open]{gap:10px!importa
 #radarAboutR182 .ra182-check{padding:10px 12px!important;gap:8px!important}
 #radarAboutR182 .ra182-state[data-status="current"]::before{content:"✓";margin-right:7px;font-weight:700}
 #radarAboutR182 .ra182-sources{border-bottom:0!important;min-height:44px!important;margin:0!important;padding:0!important}
-#radarAboutR182 .ra196-technical{margin:-10px 0 0!important;padding:0 0 5px!important;border:0!important;border-bottom:1px solid #273447!important;background:transparent!important;box-shadow:none!important}
-#radarAboutR182 .ra196-technical>summary{display:flex!important;align-items:center;justify-content:space-between;min-height:44px;list-style:none;cursor:pointer;margin:0!important;padding:0!important;background:transparent!important;border:0!important}
-#radarAboutR182 :is(.ra182-sources,.ra196-technical>summary){color:#dbe5f5!important;font:400 13px/1.3 Inter,system-ui,sans-serif!important}
-#radarAboutR182 .ra196-technical>summary::-webkit-details-marker{display:none}
-#radarAboutR182 .ra196-technical>summary::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-right:4px}
-#radarAboutR182 .ra196-technical[open]>summary::after{transform:rotate(225deg)}
-#radarAboutR182 .ra196-technical>summary:focus-visible{outline:2px solid var(--hub-info,#82b8dc);outline-offset:2px}
-#radarAboutR182 .ra196-technical:not([open])>.ra196-tech-values{display:none!important}
+#radarAboutR182 .ra196-technical{margin:0!important;padding:0 0 5px!important;border:0!important;border-bottom:1px solid #273447!important;background:transparent!important;box-shadow:none!important}
+#radarAboutR182 .ra196-technical>.ra198-technical-toggle{display:flex!important;align-items:center;justify-content:space-between;min-height:44px!important;width:100%!important;text-align:left!important;touch-action:manipulation;cursor:pointer;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#radarAboutR182 :is(.ra182-sources,.ra196-technical>.ra198-technical-toggle){color:#dbe5f5!important;font:400 13px/1.3 Inter,system-ui,sans-serif!important}
+#radarAboutR182 .ra182-sources span{font-size:0!important;width:7px;height:7px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);margin-right:4px}
+#radarAboutR182 .ra196-technical>.ra198-technical-toggle::before{content:none!important;display:none!important}
+#radarAboutR182 .ra196-technical>.ra198-technical-toggle::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-right:4px}
+#radarAboutR182 .ra196-technical>.ra198-technical-toggle[aria-expanded="true"]::after{transform:rotate(225deg)}
+#radarAboutR182 .ra196-technical>.ra198-technical-toggle:focus-visible{outline:2px solid var(--hub-info,#82b8dc);outline-offset:2px}
+#radarAboutR182 .ra196-tech-values[hidden]{display:none!important}
 #radarAboutR182 .ra196-tech-values{padding:7px 10px;background:#151e2e;border-radius:8px;font-size:12px;color:#aebbd0}
 #radarAboutR182 .ra196-tech-values>div{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:28px}
 #radarAboutR182 .ra196-tech-values strong{color:#e5edf8;font-weight:600}
