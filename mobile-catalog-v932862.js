@@ -546,8 +546,19 @@ function syncSearchJump(){
  const nav=$('mf860Nav');
  if(nav&&searchJump.parentElement!==nav)nav.append(searchJump);
  const rect=$('searchInput')?.getBoundingClientRect();
- const visible=!!(nav&&active()&&rect&&rect.bottom<0&&!root.hasAttribute('data-mf860-keyboard'));
+ const footer=$('mc121PageControl')?.closest('.pagination-row');
+ const fr=footer?.getBoundingClientRect(),nr=nav?.getBoundingClientRect();
+ // A seta flutuante nunca ocupa o espaço dos controles do rodapé.
+ const nearFooter=!!(fr&&nr&&fr.height>0&&fr.top<nr.top+12&&fr.bottom>0);
+ const visible=!!(nav&&active()&&rect&&rect.bottom<0&&!root.hasAttribute('data-mf860-keyboard')&&!nearFooter);
  if(searchJump.hidden===visible)searchJump.hidden=!visible;
+ if(footer&&active()&&!footer.querySelector('#mc154FooterTop')){
+  const b=document.createElement('button');b.id='mc154FooterTop';b.type='button';
+  b.setAttribute('aria-label','Voltar à busca de fundos');b.title='Voltar à busca de fundos';
+  b.innerHTML=searchJump.innerHTML;
+  b.addEventListener('click',()=>{if(active())$('searchInput')?.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});
+  footer.append(b);
+ }
 }
 function addSearchJump(){
  searchJump=document.createElement('button');searchJump.type='button';searchJump.id='mc863SearchJump';searchJump.hidden=true;
@@ -821,7 +832,7 @@ function mc870SyncPagination(){
  if(!mc870Pager||!mc870Pager.isConnected){
   mc870Pager=document.createElement('div');mc870Pager.id='mc870Pager';mc870Pager.setAttribute('role','navigation');mc870Pager.setAttribute('aria-label','Paginação dos fundos');native.after(mc870Pager);
  }
- const sig=page+'/'+total;
+ const sig='r154/'+page+'/'+total;
  if(mc870Pager.dataset.signature!==sig){
   mc870Pager.dataset.signature=sig;mc870Pager.replaceChildren();mc870Pager.hidden=total<=1;
   if(total>1){
@@ -831,14 +842,14 @@ function mc870SyncPagination(){
     if(!disabled&&!selected)b.addEventListener('click',()=>{if(active()&&typeof window.changeFundPageV168==='function')window.changeFundPageV168(target);});
     mc870Pager.append(b);
    }
+   // R154: geometria constante em qualquer página.
+   btn('«',1,page===1,false,'Primeira página');
    btn('‹',page-1,page===1,false,'Página anterior');
-   const nums=total<=5?Array.from({length:total},(_,i)=>i+1):page<=3?[1,2,3,total]:page>=total-2?[1,total-2,total-1,total]:[1,page-1,page,page+1,total];
-   let prev=0;
-   for(const n of nums){
-    if(prev&&n-prev>1){const dots=document.createElement('span');dots.textContent='…';dots.setAttribute('aria-hidden','true');mc870Pager.append(dots);}
-    btn(String(n),n,false,n===page,'Página '+n);prev=n;
-   }
+   const current=document.createElement('span');current.className='mc154-page-current';
+   current.textContent=page+' de '+total;current.setAttribute('aria-current','page');
+   current.setAttribute('aria-label','Página '+page+' de '+total);mc870Pager.append(current);
    btn('›',page+1,page===total,false,'Próxima página');
+   btn('»',total,page===total,false,'Última página');
   }
  }
  const prior=copyOriginals.get(result);const raw=prior&&result.textContent===prior.applied?prior.original:result.textContent;
@@ -861,7 +872,7 @@ function sync(){
  const n=filterCount(),label='Filtros'+(n?' ('+n+')':'');
  const caption=toggle.querySelector('span');if(caption.textContent!==label)caption.textContent=label;
  clear.hidden=!n;
- mc870SyncChips();mc870SyncPagination();
+ mc870SyncChips();mc870SyncPagination();syncSearchJump();
  const search=$('searchInput'),searchClear=$('catalogSearchClearV761');
  if(search&&searchClear){const empty=!search.value.trim();if(searchClear.hidden!==empty)searchClear.hidden=empty;}
  const total=typeof filtered!=='undefined'&&Array.isArray(filtered)?filtered.length:null;
@@ -882,7 +893,7 @@ function disable(){
  mc137SearchRestore();mc120Disable();
  mc868RestoreMenus();
  mc870PaginationObserver?.disconnect();mc870PaginationObserver=null;mc870Chips?.remove();mc870Chips=null;mc870Pager?.remove();mc870Pager=null;
- observer?.disconnect();observer=null;searchObserver?.disconnect();searchObserver=null;searchJump?.remove();searchJump=null;restoreCardHierarchy();restoreCopy();clearDetailPresentation();open(false);toolbar?.remove();quickExclusion?.remove();quickExclusion=null;autoQuick?.remove();autoQuick=null;cards?.querySelectorAll('.mc135AutoMark').forEach(n=>n.remove());status?.remove();filterFooter?.remove();filterFooter=filterApply=null;exclusionBox?.remove();exclusionBox=null;
+ observer?.disconnect();observer=null;searchObserver?.disconnect();searchObserver=null;searchJump?.remove();searchJump=null;$('mc154FooterTop')?.remove();restoreCardHierarchy();restoreCopy();clearDetailPresentation();open(false);toolbar?.remove();quickExclusion?.remove();quickExclusion=null;autoQuick?.remove();autoQuick=null;cards?.querySelectorAll('.mc135AutoMark').forEach(n=>n.remove());status?.remove();filterFooter?.remove();filterFooter=filterApply=null;exclusionBox?.remove();exclusionBox=null;
  for(const [el,old] of originals){if(el.isConnected&&el.textContent===old.formatted)el.textContent=old.text;el.removeAttribute('data-mc862-sign');}
  originals.clear();cards?.querySelectorAll('.mc862Compare').forEach(b=>b.remove());
  cards?.querySelectorAll('[data-mc871-risk]').forEach(b=>b.removeAttribute('data-mc871-risk'));
