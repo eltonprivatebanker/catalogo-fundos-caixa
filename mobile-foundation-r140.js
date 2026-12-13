@@ -3,7 +3,7 @@
 'use strict';
 const mq=window.matchMedia('(max-width:820px)');
 const root=document.documentElement;
-let nav,header,observer,sourceObserver,queued=false;
+let nav,header,observer,sourceObserver,queued=false,aboutDialog=null,aboutRequest=null;
 const icon=p=>'<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
 const items=[
  ['inicio','inicio','Início','<path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/>'],
@@ -56,6 +56,8 @@ function keyboard(){
  root.toggleAttribute('data-mf860-keyboard',!!(typing&&reduced));
 }
 function disable(){
+ aboutRequest?.abort();aboutRequest=null;
+ if(aboutDialog){aboutDialog.close();aboutDialog.remove();aboutDialog=null;}
  restoreHome();
  observer?.disconnect();sourceObserver?.disconnect();observer=sourceObserver=null;
  nav?.remove();header?.remove();nav=header=null;
@@ -70,7 +72,8 @@ function enable(){
  nav.innerHTML=items.map(([page,hash,label,paths])=>'<a href="#'+hash+'" data-v875-go="'+page+'">'+icon(paths)+'<span>'+label+'</span></a>').join('');
  header=document.createElement('div');header.id='mf860Header';
  header.classList.add('mf138-header','mf139-header');
- header.innerHTML='<div class="mf860-brand"><span class="mf860-logo" aria-hidden="true"><img src="./pwa/radar-fundos-r168.svg" width="32" height="32" alt=""></span><span class="mf138-brand-copy"><span class="mf860-title">Radar Fundos</span><span class="mf134-independent">Inteligência financeira independente</span></span></div><a class="mf138-info" href="#fontes" aria-label="Sobre a ferramenta independente, fontes e metodologia" title="Ferramenta independente, sem vínculo institucional">'+icon('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>')+'</a><div class="mf860-status"><div class="mf138-data"><i class="mf860-dot" aria-hidden="true"></i><span class="mf860-ref">CVM · <strong data-mf860-date>—</strong></span><span class="mf138-separator" aria-hidden="true">·</span><span class="mf860-state" title="Cotas em conferência">Em conferência</span></div><div class="mf139-ranking"><i class="mf860-dot" aria-hidden="true"></i><span>CVM · Em conferência</span></div><details class="mf139-market-dates"><summary>Datas dos indicadores</summary><p>Cada indicador tem sua própria data de referência.</p></details></div>';
+ header.innerHTML='<div class="mf860-brand"><span class="mf860-logo" aria-hidden="true"><img src="./pwa/radar-fundos-r168.svg" width="32" height="32" alt=""></span><span class="mf138-brand-copy"><span class="mf860-title">Radar Fundos</span><span class="mf134-independent">Inteligência financeira independente</span></span></div><a class="mf138-info" href="#sobre-app" aria-label="Sobre o aplicativo" title="Sobre o aplicativo" aria-haspopup="dialog">'+icon('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>')+'</a><div class="mf860-status"><div class="mf138-data"><i class="mf860-dot" aria-hidden="true"></i><span class="mf860-ref">CVM · <strong data-mf860-date>—</strong></span><span class="mf138-separator" aria-hidden="true">·</span><span class="mf860-state" title="Cotas em conferência">Em conferência</span></div><div class="mf139-ranking"><i class="mf860-dot" aria-hidden="true"></i><span>CVM · Em conferência</span></div><details class="mf139-market-dates"><summary>Datas dos indicadores</summary><p>Cada indicador tem sua própria data de referência.</p></details></div>';
+ header.querySelector('.mf138-info').addEventListener('click',e=>{e.preventDefault();openAboutR182();});
  stage.prepend(header);document.body.appendChild(nav);
  root.setAttribute('data-mobile-foundation-v932860','');
  observer=new MutationObserver(schedule);
@@ -78,6 +81,64 @@ function enable(){
  sourceObserver=new MutationObserver(schedule);
  ['v93283HomeDate','cvmBaseDateV929'].forEach(id=>{const n=document.getElementById(id);if(n)sourceObserver.observe(n,{childList:true,subtree:true,characterData:true});});
  sync();
+}
+
+
+// R182 — Central de informações mobile. A revisão é diagnóstica, não a versão pública.
+function readReleaseR182(doc){
+ const m=doc.querySelector('meta[name="radar-app-release"]');
+ if(!m)return null;
+ const version=m.getAttribute('content'),revision=m.getAttribute('data-revision'),date=m.getAttribute('data-date');
+ if(!/^\d+\.\d+\.\d+$/.test(version||'')||!/^R\d+$/.test(revision||'')||!/^\d{4}-\d{2}-\d{2}$/.test(date||''))return null;
+ return {version,revision,date};
+}
+function openAboutR182(){
+ if(!mq.matches)return;
+ if(aboutDialog?.open)return;
+ if(!aboutDialog){
+  const d=document.createElement('dialog');d.id='radarAboutR182';d.setAttribute('aria-labelledby','radarAboutTitleR182');d.setAttribute('aria-modal','true');
+  d.innerHTML='<div class="ra182-head"><h2 id="radarAboutTitleR182">Sobre o aplicativo</h2><button type="button" class="ra182-close" aria-label="Fechar informações">×</button></div><div class="ra182-brand"><img src="./pwa/radar-fundos-r168.svg" alt="" width="48" height="48"><div><strong>Radar Fundos</strong><small>Inteligência financeira independente</small></div></div><div class="ra182-release"><div><span>Versão</span><button type="button" class="ra182-version">—</button></div><div><span>Data da versão</span><strong class="ra182-date">—</strong></div><div class="ra182-tech" hidden><span>Revisão técnica</span><strong>—</strong></div><div class="ra182-tech-server" hidden><span>Revisão publicada</span><strong>—</strong></div></div><section class="ra182-check"><strong>Atualizações</strong><p class="ra182-state" role="status" aria-live="polite">Verifique se há uma versão mais recente.</p><button type="button" class="ra182-check-btn">Verificar atualização</button><button type="button" class="ra182-update" hidden>Atualizar aplicativo</button></section><a class="ra182-sources" href="#fontes">Fontes e metodologia <span aria-hidden="true">›</span></a><p class="ra182-disclaimer">Ferramenta independente de caráter informativo e consultivo, sem vínculo institucional com a CAIXA ou a CAIXA Asset. Não constitui recomendação, oferta ou garantia de rentabilidade.</p>';
+  document.body.append(d);aboutDialog=d;
+  const q=selector=>d.querySelector(selector);
+  let taps=0,lastTap=0,technical=false;
+  const loaded=readReleaseR182(document);
+  q('.ra182-version').textContent=loaded?.version||'Não identificada';
+  q('.ra182-date').textContent=loaded?loaded.date.split('-').reverse().join('/'):'—';
+  q('.ra182-tech strong').textContent=loaded?.revision||'—';
+  q('.ra182-version').addEventListener('click',()=>{
+   const now=Date.now();taps=now-lastTap>1800?1:taps+1;lastTap=now;
+   if(taps>=5){technical=!technical;taps=0;q('.ra182-tech').hidden=!technical;q('.ra182-tech-server').hidden=!technical;}
+  });
+  q('.ra182-close').addEventListener('click',()=>d.close());
+  q('.ra182-sources').addEventListener('click',()=>d.close());
+  d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});
+  d.addEventListener('close',()=>{aboutRequest?.abort();aboutRequest=null;taps=0;technical=false;q('.ra182-tech').hidden=true;q('.ra182-tech-server').hidden=true;});
+  async function check(){
+   if(aboutRequest)return;
+   const btn=q('.ra182-check-btn'),state=q('.ra182-state'),update=q('.ra182-update');
+   const controller=new AbortController();aboutRequest=controller;const timer=setTimeout(()=>controller.abort(),12000);
+   btn.disabled=true;update.hidden=true;state.dataset.status='checking';state.textContent='Verificando a versão publicada…';
+   q('.ra182-tech-server strong').textContent='—';
+   try{
+    const url=new URL('index.html',location.href);url.search='';url.hash='';url.searchParams.set('_verificar',String(Date.now()));
+    const response=await fetch(url,{cache:'no-store',signal:controller.signal,credentials:'same-origin'});
+    if(!response.ok)throw Error('http');
+    const html=await response.text();
+    const remote=readReleaseR182(new DOMParser().parseFromString(html,'text/html'));
+    if(aboutRequest!==controller||!d.open)return;
+    if(!remote||!loaded)throw Error('release');
+    q('.ra182-tech-server strong').textContent=remote.revision;
+    if(remote.revision===loaded.revision&&remote.version===loaded.version&&remote.date===loaded.date){state.dataset.status='current';state.textContent='Aplicativo atualizado.';}
+    else if(Number(remote.revision.slice(1))>Number(loaded.revision.slice(1))){state.dataset.status='available';state.textContent='Nova atualização disponível.';update.hidden=false;}
+    else{state.dataset.status='unknown';state.textContent='Não foi possível confirmar a versão mais recente. Tente novamente.';}
+   }catch(e){if(aboutRequest===controller&&d.open){state.dataset.status='unknown';state.textContent='Não foi possível verificar a atualização. Tente novamente.';}}
+   finally{clearTimeout(timer);if(aboutRequest===controller){aboutRequest=null;btn.disabled=false;}}
+  }
+  q('.ra182-check-btn').addEventListener('click',check);
+  q('.ra182-update').addEventListener('click',()=>{const u=new URL(location.href);u.searchParams.delete('v');u.searchParams.set('_atualizacao',String(Date.now()));location.replace(u.href);});
+  d.addEventListener('close',()=>{q('.ra182-check-btn').disabled=false;q('.ra182-state').dataset.status='';q('.ra182-state').textContent='Verifique se há uma versão mais recente.';q('.ra182-update').hidden=true;});
+ }
+ if(typeof aboutDialog.showModal==='function')aboutDialog.showModal();else if(typeof window.__openSourcesV932826==='function')window.__openSourcesV932826();
 }
 
 /* R140: navegação por gesto apenas em superfícies não interativas. */
