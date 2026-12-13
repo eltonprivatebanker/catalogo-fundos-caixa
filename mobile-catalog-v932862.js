@@ -552,7 +552,12 @@ function syncSearchJump(){
   const b=document.createElement('button');b.id='mc154FooterTop';b.type='button';
   b.setAttribute('aria-label','Voltar ao topo do catálogo');b.title='Voltar ao topo do catálogo';
   b.innerHTML=searchJump.innerHTML+'<span>Voltar ao topo</span>';
-  b.addEventListener('click',()=>{if(active())$('searchInput')?.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});
+  b.addEventListener('click',ev=>{
+   if(!active())return;
+   // O listener legado V108 também captura botões do rodapé; não o acionar.
+   ev.stopPropagation();mc156Sequence++;
+   ($('topo')||$('searchInput'))?.scrollIntoView({block:'start',inline:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  });
   footer.append(b);
  }
 }
@@ -663,7 +668,7 @@ function mc122Sticky(){
  const hr=mc121Head.getBoundingClientRect(),lr=cards.getBoundingClientRect();
  if(!hr.height||!lr.height)return;
  const viewportTop=Math.max(0,window.visualViewport?.offsetTop||0);
- const top=viewportTop+8;
+ const top=viewportTop;
  const baseTop=hr.top-mc122Shift;
  const desired=Math.max(0,Math.min(top-baseTop,lr.bottom-hr.height-baseTop));
  const shift=Math.round(desired*100)/100;
@@ -833,6 +838,32 @@ function mc870SyncChips(){
   mc870Chips.append(button);
  }
 }
+// R156: uma única transição, ancorada no cabeçalho natural, não no rodapé.
+let mc156Sequence=0;
+function mc156ChangePage(target,keyboard){
+ const seq=++mc156Sequence;
+ mc120Expanded=null;
+ window.changeFundPageV168(target);
+ schedule();
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(!active()||seq!==mc156Sequence||Number(currentPage)!==target||!cards?.isConnected)return;
+  const head=mc120Mode==='lista'&&mc121Head&&!mc121Head.hidden?mc121Head:null;
+  if(head){
+   mc122Shift=0;
+   head.style.removeProperty('transform');
+   head.removeAttribute('data-mc154-clipped');
+  }
+  const first=cards.querySelector('.fund-card-mobile-v26');
+  if(!first)return;
+  const anchor=head||cards;
+  anchor.scrollIntoView({block:'start',inline:'nearest',behavior:'instant'});
+  if(keyboard){
+   const focusTarget=first.querySelector('.mc120Row,.fund-card-detail-btn');
+   focusTarget?.focus({preventScroll:true});
+  }
+  mc122Sticky();
+ }));
+}
 function mc870SyncPagination(){
  const native=$('pageBtns'),result=$('resultInfo');
  if(!native||!result||typeof filtered==='undefined'||typeof currentPage==='undefined'||typeof perPage==='undefined')return;
@@ -840,7 +871,7 @@ function mc870SyncPagination(){
  if(!mc870Pager||!mc870Pager.isConnected){
   mc870Pager=document.createElement('div');mc870Pager.id='mc870Pager';mc870Pager.setAttribute('role','navigation');mc870Pager.setAttribute('aria-label','Paginação dos fundos');native.after(mc870Pager);
  }
- const sig='r155/'+page+'/'+total;
+ const sig='r156/'+page+'/'+total;
  if(mc870Pager.dataset.signature!==sig){
   const focused=mc870Pager.contains(document.activeElement)?document.activeElement.getAttribute('aria-label'):null;
   mc870Pager.dataset.signature=sig;mc870Pager.replaceChildren();mc870Pager.hidden=total<=1;
@@ -848,21 +879,11 @@ function mc870SyncPagination(){
    function btn(label,target,disabled=false,selected=false,aria=''){
     const b=document.createElement('button');b.type='button';b.className='page-btn'+(selected?' active':'');b.textContent=label;b.disabled=disabled;
     if(aria)b.setAttribute('aria-label',aria);if(selected)b.setAttribute('aria-current','page');
-    if(!disabled&&!selected)b.addEventListener('click',()=>{
+    if(!disabled&&!selected)b.addEventListener('click',ev=>{
      if(!active()||typeof window.changeFundPageV168!=='function')return;
-     window.changeFundPageV168(target);
-     requestAnimationFrame(()=>requestAnimationFrame(()=>{
-      if(!active())return;
-      const footer=$('mc121PageControl')?.closest('.pagination-row');
-      const nav=$('mf860Nav');
-      if(!footer||!nav)return;
-      // Mantém os controles acessíveis e em posição consistente após a troca.
-      footer.scrollIntoView({block:'end',inline:'nearest',behavior:'instant'});
-      const bottom=footer.getBoundingClientRect().bottom;
-      const limit=nav.getBoundingClientRect().top-8;
-      if(bottom>limit+1)window.scrollBy({top:bottom-limit,behavior:'instant'});
-      mc122ScheduleSticky();
-     }));
+     // O paginador mobile é o único dono da rolagem. V108 escuta click no document.
+     ev.stopPropagation();
+     mc156ChangePage(target,ev.detail===0);
     });
     mc870Pager.append(b);
    }
