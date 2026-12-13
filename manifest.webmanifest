@@ -11,16 +11,22 @@
   "theme_color": "#07080f",
   "icons": [
     {
-      "src": "pwa/radar-fundos-r168-192.png",
+      "src": "pwa/hub-e-r189-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "pwa/radar-fundos-r168-512.png",
+      "src": "pwa/hub-e-r189-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "pwa/hub-e-r189-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
