@@ -907,31 +907,53 @@ function mc870SyncChips(){
   mc870Chips.append(button);
  }
 }
-// R156: uma única transição, ancorada no cabeçalho natural, não no rodapé.
+// R185: preserve o rodapé visível na troca de página, mesmo com alturas diferentes.
 let mc156Sequence=0;
 function mc156ChangePage(target,keyboard){
  const seq=++mc156Sequence;
- mc120Expanded=null;
- window.changeFundPageV168(target);
- schedule();
- requestAnimationFrame(()=>requestAnimationFrame(()=>{
-  if(!active()||seq!==mc156Sequence||Number(currentPage)!==target||!cards?.isConnected)return;
-  const head=mc120Mode==='lista'&&mc121Head&&!mc121Head.hidden?mc121Head:null;
-  if(head){
-   mc122Shift=0;
-   head.style.removeProperty('transform');
-   head.removeAttribute('data-mc154-clipped');
-  }
-  const first=cards.querySelector('.fund-card-mobile-v26');
-  if(!first)return;
-  const anchor=head||cards;
-  anchor.scrollIntoView({block:'start',inline:'nearest',behavior:'instant'});
-  if(keyboard){
-   const focusTarget=first.querySelector('.mc120Row,.fund-card-detail-btn');
-   focusTarget?.focus({preventScroll:true});
-  }
+ const pager=mc870Pager;
+ if(!pager?.isConnected||!cards?.isConnected)return;
+ const viewport=window.visualViewport;
+ const nav=$('mf860Nav');
+ const before=pager.getBoundingClientRect();
+ const top=Math.max(0,viewport?.offsetTop||0);
+ const bottom=Math.min(top+(viewport?.height||window.innerHeight),nav?.getBoundingClientRect().top??Infinity);
+ const desired=Math.max(top+4,Math.min(before.top,bottom-before.height-8));
+ const scrollRoot=document.scrollingElement||document.documentElement;
+ const oldAnchor=scrollRoot.style.getPropertyValue('overflow-anchor');
+ const oldPriority=scrollRoot.style.getPropertyPriority('overflow-anchor');
+ scrollRoot.style.setProperty('overflow-anchor','none','important');
+ const restore=()=>{
+  if(oldAnchor)scrollRoot.style.setProperty('overflow-anchor',oldAnchor,oldPriority);
+  else scrollRoot.style.removeProperty('overflow-anchor');
+ };
+ function align(){
+  if(!active()||seq!==mc156Sequence||Number(currentPage)!==target||!mc870Pager?.isConnected||mc870Pager.hidden)return;
+  const rect=mc870Pager.getBoundingClientRect();
+  const vtop=Math.max(0,window.visualViewport?.offsetTop||0);
+  const vbottom=Math.min(vtop+(window.visualViewport?.height||window.innerHeight),$('mf860Nav')?.getBoundingClientRect().top??Infinity);
+  const goal=Math.max(vtop+4,Math.min(desired,vbottom-rect.height-8));
+  const delta=rect.top-goal;
+  if(Math.abs(delta)>1)window.scrollBy({top:delta,left:0,behavior:'instant'});
   mc122Sticky();
- }));
+ }
+ try{
+  mc120Expanded=null;
+  window.changeFundPageV168(target);
+  // A renderização nativa segura a altura antiga por 220 ms; liberar antes
+  // da primeira pintura evita um segundo deslocamento quando a lista encolhe.
+  cards.style.removeProperty('min-height');
+  sync();
+  if(mc121Head){
+   mc122Shift=0;mc121Head.style.removeProperty('transform');
+   mc121Head.removeAttribute('data-mc154-clipped');
+  }
+  align();
+  if(keyboard&&mc870Pager?.isConnected&&!mc870Pager.contains(document.activeElement)){
+   mc870Pager.querySelector('[aria-current="page"]')?.focus({preventScroll:true});
+  }
+ }finally{restore();}
+ schedule();
 }
 function mc870SyncPagination(){
  const native=$('pageBtns'),result=$('resultInfo');
