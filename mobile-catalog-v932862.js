@@ -696,7 +696,7 @@ function present(card){
   }
   const m=old.text.match(/^([+\-−]?\d+(?:[.,]\d+)?)\s*%/);
   const n=m?Number(m[1].replace('−','-').replace(',','.')):NaN;
-  el.dataset.mc862Sign=Number.isFinite(n)&&n<0?'neg':Number.isFinite(n)&&(isCdi?Math.round(n*100)>10000:n>0)?'pos':'neutral';
+  el.dataset.mc862Sign=isCdi?'neutral':Number.isFinite(n)&&n<0?'neg':Number.isFinite(n)&&n>0?'pos':'neutral';
  });
  const actions=card.querySelector('.fund-card-list-actions');if(!actions)return;
  let b=actions.querySelector('.mc862Compare');
