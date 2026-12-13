@@ -334,6 +334,20 @@ function mc869Prazo(raw){
  const unit=/^(du|dias úteis)$/i.test(match[2])?'dias úteis':'dias corridos';
  return 'D+'+Number(match[1])+' ('+unit+')';
 }
+// R178 — apresentação operacional mobile; não altera os dados da carteira.
+function mc178Horario(raw){
+ const v=String(raw??'').trim();
+ if(!v||/^(?:[-—–]+|n\/a|null|undefined|não informad[oa]|não se aplica)$/i.test(v))return 'Não informado';
+ const m=v.match(/^(\d{1,2})(?:(?:\s*[:hH]\s*)(\d{2})|[hH])?$/);
+ if(m&&Number(m[1])<=23&&Number(m[2]||0)<=59)return String(Number(m[1])).padStart(2,'0')+'h'+(m[2]||'00');
+ return v;
+}
+function mc178Prazo(raw){
+ const v=String(raw??'').trim();
+ if(!v||/^(?:[-—–]+|\(\s*(?:du|dc|dias úteis|dias corridos)\s*\)|não informad[oa])$/i.test(v))return 'Não informado';
+ const p=mc869Prazo(v);
+ return p?p.replace(/ \(dias úteis\)$/,''):v;
+}
 function refineDetails(card){
  const panel=card.querySelector('.fund-card-list-expanded');
  const main=card.querySelector('.fund-card-list-actions .fund-card-detail-btn');
@@ -358,8 +372,8 @@ function refineDetails(card){
   'cota':['Valor da cota',21], 'valor da cota':['Valor da cota',21],
   'inicio':['Início do fundo',22], 'inicio do fundo':['Início do fundo',22],
   'patrimonio mi':['Patrimônio líquido (R$ mi)',23], 'patrimonio liquido (r$ mi)':['Patrimônio líquido (R$ mi)',23], 'patrimonio liquido':['Patrimônio líquido (R$ mi)',23],
-  'conversao':['Conversão do resgate',43], 'conversao do resgate':['Conversão do resgate',43],
-  'pagamento':['Pagamento do resgate',44], 'pagamento do resgate':['Pagamento do resgate',44]
+  'conversao':['Cotização do resgate',43], 'conversao do resgate':['Cotização do resgate',43], 'cotizacao do resgate':['Cotização do resgate',43],
+  'pagamento':['Crédito do resgate',44], 'pagamento do resgate':['Crédito do resgate',44], 'credito do resgate':['Crédito do resgate',44]
  };
  let cotaMetric=null;
  metrics.querySelectorAll('.fund-detail-row-v468').forEach(el=>{
@@ -375,8 +389,8 @@ function refineDetails(card){
    }else{
     mobileCopy(label,spec[0]);
     if((spec[1]===43||spec[1]===44)&&value){
-     const formatted=mc869Prazo(value.textContent);
-     if(formatted)mobileCopy(value,formatted);
+     const raw=copyOriginals.get(value)?.original??value.textContent;
+     mobileCopy(value,mc178Prazo(raw));
     }
    }
   }else detailOrder(el,29);
@@ -396,7 +410,7 @@ function refineDetails(card){
  const factLabels={
   'referencia':['Benchmark / referência',24],'benchmark / referencia':['Benchmark / referência',24],'benchmark':['Benchmark / referência',24],
   'estrategia':['Estratégia',25], 'tributacao':['Tributação',26],
-  'novas aplicacoes':['Novas aplicações',45], 'antecipacao de resgate':['Antecipação de resgate',46]
+  'novas aplicacoes':['Aberto para aplicações',45], 'aberto para aplicacoes':['Aberto para aplicações',45], 'antecipacao de resgate':['Antecipação de resgate',46]
  };
  grid.querySelectorAll('.fund-fact-mobile-v235').forEach(el=>{
   const label=el.querySelector(':scope > span'),spec=factLabels[norm(label?.textContent)];
@@ -409,6 +423,10 @@ function refineDetails(card){
     if(formatted)mobileCopy(value,formatted);
    }
    if(spec[1]===46&&value){
+    if(el.classList.contains('status-negative')||/^(?:não disponível|não se aplica|não)$/i.test(value.textContent.replace(/^[●○]\s*/, '').trim())){
+     mobileStyle(value,'color','#aebbd0');
+     value.querySelectorAll('i').forEach(dot=>mobileStyle(dot,'color','#aebbd0'));
+    }
     for(const node of value.childNodes){
      if(node.nodeType!==3)continue;
      const raw=node.textContent;
@@ -419,9 +437,13 @@ function refineDetails(card){
  });
  Array.from(hours.children).forEach((el,i)=>{
   const label=el.querySelector(':scope > span');
-  if(i===0)mobileCopy(label,'Horário de aplicação');
-  if(i===1)mobileCopy(label,'Horário de resgate');
-  const value=el.querySelector(':scope > strong');if(value&&!value.children.length&&/^\d{1,2}h00$/.test(value.textContent.trim()))mobileCopy(value,value.textContent.trim().slice(0,-2));
+  if(i===0)mobileCopy(label,'Aplicações até');
+  if(i===1)mobileCopy(label,'Resgates até');
+  const value=el.querySelector(':scope > strong');
+  if(value&&!value.children.length){
+   const raw=copyOriginals.get(value)?.original??value.textContent;
+   mobileCopy(value,mc178Horario(raw));
+  }
   detailOrder(el,41+i);
  });
  let liquidity=panel.querySelector('.mc8622-liquidity-head');
@@ -432,11 +454,13 @@ function refineDetails(card){
  const autoState=typeof flag==='boolean'?flag:rawAuto==='sim'?true:rawAuto==='nao'?false:null;
  let autoFact=panel.querySelector('.mc137Liquidity');
  if(!autoFact){autoFact=document.createElement('div');autoFact.className='mc137Liquidity';autoFact.innerHTML='<span>Movimentação automática</span><strong></strong>';panel.append(autoFact);}
- const autoText=autoState===true?'Sim':autoState===false?'Não':'Não informada';
+ const autoText=autoState===true?'Disponível':autoState===false?'Não disponível':'Não informada';
  if(autoFact.lastElementChild.textContent!==autoText)autoFact.lastElementChild.textContent=autoText;
  const attr=String(autoState);if(autoFact.dataset.eligible!==attr)autoFact.dataset.eligible=attr;
  detailOrder(autoFact,47,true);
- detailOrder(facts.querySelector('.fund-operation-note-v235'),50,true);
+ const operationNote=facts.querySelector('.fund-operation-note-v235');
+ detailOrder(operationNote,50,true);
+ mobileCopy(operationNote,'Prazos em dias úteis, salvo indicação de dias corridos. Solicitações após o horário limite poderão ser processadas no próximo dia útil.'+(row?.__fundosMeta?' Fonte: cadastro comercial CAIXA Asset.':''));
  for(const el of panel.children){
   if(el===metrics||el===facts||el===head||el===liquidity||el===autoFact||el.classList.contains('mc8622-close')||el.classList.contains('mc863-section')||el.classList.contains('mc123DetailContext'))continue;
   detailOrder(el,el.classList.contains('v9328-detail')?55:el.matches('.fund-card-mobile-docs,.fund-card-docs-empty')?60:el.classList.contains('fund-card-mobile-detail')?70:75,true);
