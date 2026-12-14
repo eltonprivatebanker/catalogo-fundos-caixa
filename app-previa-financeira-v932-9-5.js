@@ -4558,7 +4558,7 @@ function setCdiSort(dir){
     ];
     for(const [raw,label] of candidates){
       const value=String(raw??'').trim();
-      if(/^\d{1,12}$/.test(value))return {value,label};
+      if(/^\d{1,12}$/.test(value))return {value:radarCodeDisplay(value),label};
     }
     return null;
   }
@@ -5436,20 +5436,64 @@ function normalizeCatalogSearch(v){
 function digitsOnlyCatalogSearch(v){
   return String(v??'').replace(/\D/g,'');
 }
-function rowMatchesCatalogSearch(row, query){
-  const raw=String(query??'').trim().toLowerCase();
-  if(!raw) return true;
-  const norm=normalizeCatalogSearch(raw);
-  const digits=digitsOnlyCatalogSearch(raw);
-  return Object.values(row||{}).some(value=>{
-    if(value===null || value===undefined || value==='') return false;
-    const text=String(value);
-    if(text.toLowerCase().includes(raw)) return true;
-    if(norm && normalizeCatalogSearch(text).includes(norm)) return true;
-    if(digits.length>=6 && digitsOnlyCatalogSearch(text).includes(digits)) return true;
-    return false;
-  });
+// R237 — busca cadastral compartilhada: nunca indexar cotas, retornos, datas ou URLs.
+function radarCodeKey(v){
+ const s=String(v??'').trim();return /^\d{1,12}$/.test(s)?s.replace(/^0+(?=\d)/,''):'';
 }
+function radarCodeDisplay(v){const k=radarCodeKey(v);return k?k.padStart(4,'0'):String(v??'');}
+function radarIdentifiers(row){
+ const keys=['codfundo','Código SIART','Codigo SIART','SIART','Código SIICO','Codigo SIICO','SIICO','co_siico00','co_siico','Código do Produto','Codigo do Produto','Código Produto','Codigo Produto','Cod Produto','Cód. Produto','Código do Fundo','Codigo do Fundo','Cod Fundo','Cód. Fundo'];
+ const meta=row?.__fundosMeta;
+ const codes=[...new Set(keys.flatMap(k=>[row?.[k],meta?.[k]]).map(radarCodeKey).filter(Boolean))];
+ const cnpjs=[...new Set([row?.CNPJ,row?.cnpj,row?.nu_cnpj,meta?.nu_cnpj,meta?.cnpj].map(digitsOnlyCatalogSearch).filter(s=>s.length===14))];
+ return {codes,cnpjs};
+}
+function radarSearchQuery(query){
+ const raw=String(query??'').trim(),norm=normalizeCatalogSearch(raw);
+ const code=raw.match(/^(?:(?:siart|siico|c[oó]d(?:igo)?\.?)\s*[:#-]?\s*)?(\d{1,12})$/i);
+ const cnpj=raw.match(/^(?:cnpj\s*[:#-]?\s*)?([\d.\s\/-]+)$/i);
+ const digits=cnpj?digitsOnlyCatalogSearch(cnpj[1]):'';
+ if(cnpj&&digits.length===14)return {type:'cnpj',value:digits,full:true};
+ if(code&&!/^cnpj/i.test(raw))return {type:'code',value:radarCodeKey(code[1]),explicit:/[a-z]/i.test(raw)};
+ if(cnpj&&digits.length>=6)return {type:'cnpj',value:digits,full:false};
+ return {type:'text',value:norm};
+}
+function radarTextWords(value){
+ const n=normalizeCatalogSearch(value);
+ return n.replace(/\b(?:cred|credit)\b/g,'credito').replace(/\bpriv\b/g,'privado').replace(/\bprivada\b/g,'privado').replace(/\b(?:ind|indice)\b/g,'indice').replace(/\b(?:rf|renda fixa)\b/g,'renda fixa').replace(/\b(?:lp|longo prazo)\b/g,'longo prazo').replace(/\b(?:cp|curto prazo)\b/g,'curto prazo').replace(/\b(?:mm|multimercado)\b/g,'multimercado').replace(/\b(?:fi|fic|fif)\b/g,' ').replace(/\s+/g,' ').trim();
+}
+function radarNearWord(a,b){
+ if(a.length<5||b.length<5||Math.abs(a.length-b.length)>1||/\d/.test(a+b))return false;
+ if(a.length===b.length){let d=[];for(let i=0;i<a.length;i++)if(a[i]!==b[i])d.push(i);return d.length===1||(d.length===2&&d[1]===d[0]+1&&a[d[0]]===b[d[1]]&&a[d[1]]===b[d[0]]);}
+ if(a.length>b.length)[a,b]=[b,a];let i=0,j=0,d=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;}else{if(++d>1)return false;j++;}}return true;
+}
+function radarSearchScore(row,query,universe){
+ const q=radarSearchQuery(query);
+ if(!q.value)return String(query??'').trim()?0:1;
+ const ids=radarIdentifiers(row);
+ if(q.type==='cnpj')return ids.cnpjs.some(c=>q.full?c===q.value:c.startsWith(q.value))?100:0;
+ if(q.type==='code'){
+  if(ids.codes.includes(q.value))return 110;
+  if(Array.isArray(universe)&&universe.some(r=>radarIdentifiers(r).codes.includes(q.value)))return 0;
+  if(q.value.length>=2&&ids.codes.some(c=>c.startsWith(q.value)))return 80;
+  if(!q.explicit&&q.value.length>=6&&ids.cnpjs.some(c=>c.startsWith(q.value)))return 70;
+  return 0;
+ }
+ const name=radarTextWords([row?.Fundo,row?.Nome,row?.['Nome do Fundo'],row?.no_fundo,row?.__fundosMeta?.no_fundo].filter(Boolean).join(' '));
+ const aliases=radarTextWords([row?.Categoria,row?.Benchmark,row?.['Benchmark Oficial'],row?.['Perfil de Risco'],row?.Perfil,row?.Perfis,row?.['Público Alvo'],row?.['Publico Alvo'],row?.['Estratégia'],row?.Estrategia,row?.Classe,row?.Subclasse,row?.Administrador,row?.Gestor].filter(Boolean).join(' '));
+ const wanted=radarTextWords(q.value);if(!wanted)return 0;
+ const terms=wanted.split(' '),names=name.split(' '),words=(name+' '+aliases).trim().split(' ');
+ const matches=(token,word)=>token.length<=2||/^\d+$/.test(token)?word===token:word.startsWith(token);
+ if(name===wanted)return 95;
+ if(name.includes(wanted)&&terms.every(t=>names.some(w=>matches(t,w))))return 90;
+ if(terms.every(t=>names.some(w=>matches(t,w))))return 85;
+ if(terms.every(t=>words.some(w=>matches(t,w))))return 70;
+ if(terms.every(t=>words.some(w=>matches(t,w)||radarNearWord(t,w))))return 40;
+ return 0;
+}
+function radarActiveSearchScore(row,query){return radarSearchScore(row,query,typeof allRows==='undefined'?[]:allRows);}
+function rowMatchesCatalogSearch(row, query){return radarActiveSearchScore(row,query)>0;}
+
 
 function catalogAudienceMatchesV553(row, audience){
   const wantedRaw = String(audience || '').trim();
@@ -5554,6 +5598,7 @@ function applyFilter(){
       return compararOrdenacao(av,bv);
     });
   }
+  if(q) filtered.sort((a,b)=>radarActiveSearchScore(b,q)-radarActiveSearchScore(a,q));
   currentPage=1; expandedRows.clear(); render(); renderRankings(); updateCdiSortButtons();
   syncRiskProfileControlsV198();
 }
@@ -6095,7 +6140,7 @@ function buildDetailExecutiveV158(r){
   const adiCls = classeStatusOperacional(d.adiantamento.status,'adiantamento');
   const profile = detailValueV158(r,['Perfil de Risco']);
   const cnpj = detailValueV158(r,['CNPJ']);
-  const code = detailValueV158(r,['codfundo','Código do fundo','Codigo do fundo']);
+  const code = radarCodeDisplay(detailValueV158(r,['codfundo','Código do fundo','Codigo do fundo']));
   const taxAdm = detailPercentV158(detailValueV158(r,['Taxa Adm (%)']));
   const appInitial = detailMoneyV158(detailValueV158(r,['Aplicacao Minima (R$)','Aplicação Mínima','Aplicacao Minima']));
   const appAdditional = detailMoneyV158(detailValueV158(r,['Aplicacao Adicional Minima (R$)','Aplicação Adicional Mínima']));
@@ -6268,7 +6313,7 @@ function buildDocsHtml(cnpjLimpo, urlFundo, row){
 
   return `<aside class="docs-card">
     <div class="docs-head">
-      <div class="docs-title">📁 Documentos${cod ? '<br><span style="color:var(--muted)">Cód. '+htmlAttr(cod)+'</span>' : ''}</div>
+      <div class="docs-title">📁 Documentos${cod ? '<br><span style="color:var(--muted)">Cód. '+htmlAttr(radarCodeDisplay(cod))+'</span>' : ''}</div>
       <div class="docs-actions">
         <button type="button" class="docs-action-btn" onclick="abrirTodosDocs(this)">Abrir todos</button>
       </div>
@@ -10357,11 +10402,11 @@ document.addEventListener('DOMContentLoaded', function(){
     const keys = ['codfundo','Código SIART','Codigo SIART','SIART','Código SIICO','Codigo SIICO','SIICO','Código do Fundo','Codigo do Fundo','Cod Fundo','Cód. Fundo'];
     for(const k of keys){
       const v = String(row?.[k] || '').trim();
-      if(v && v !== '-' && v !== '—') return v;
+      if(radarCodeKey(v)) return radarCodeDisplay(v);
     }
     const cnpjLimpo = String(row?.['CNPJ'] || '').replace(/\D/g,'');
     const vJson = cnpjLimpo ? String(_fundosDocMap?.[cnpjLimpo]?.codfundo || '').trim() : '';
-    return vJson || '';
+    return radarCodeDisplay(vJson);
   }
 
   function buildMobileFundCard(r,idx){
@@ -12035,11 +12080,11 @@ function comparCodeInfoV725(row){
   ];
   for(const [key,label] of candidates){
     const value=String(row?.[key] ?? '').trim();
-    if(value && value!=='-' && value!=='—') return {value,label};
+    if(radarCodeKey(value)) return {value:radarCodeDisplay(value),label};
   }
   const cnpjLimpo=String(row?.['CNPJ']||'').replace(/\D/g,'');
   const docCode=cnpjLimpo ? String(_fundosDocMap?.[cnpjLimpo]?.codfundo || '').trim() : '';
-  return docCode ? {value:docCode,label:'SIART'} : {value:'',label:''};
+  return docCode ? {value:radarCodeDisplay(docCode),label:'SIART'} : {value:'',label:''};
 }
 
 function comparSearchTextV725(row){
@@ -12068,13 +12113,7 @@ function comparSearchTextV725(row){
   return comparNormV721([...preferred,...extra].filter(Boolean).join(' | '));
 }
 
-function comparSearchMatchV725(row,query){
-  const q=comparNormV721(query);
-  if(!q) return true;
-  const hay=comparSearchTextV725(row);
-  const tokens=q.split(' ').filter(Boolean);
-  return tokens.every(token=>hay.includes(token));
-}
+function comparSearchMatchV725(row,query){return rowMatchesCatalogSearch(row,query);}
 
 function comparToastV721(msg){
   let t=document.getElementById('elton-fav-toast') || document.getElementById('kpiOpenToast');
@@ -12216,7 +12255,7 @@ function comparQuickAddRenderV724(){
     if(comparSet.has(idx)) return false;
     if(!(window.__mobileExclusionsV9328117?.catalogAllows(row)??true)&&!comparSet.has(idx))return false;
     return comparSearchMatchV725(row,q);
-  }).slice(0,8);
+  }).sort((a,b)=>radarActiveSearchScore(b.row,q)-radarActiveSearchScore(a.row,q)).slice(0,8);
   if(!matches.length){
     box.innerHTML = '<div class="compar-quick-add-empty-v724">Nenhum outro fundo encontrado.</div>';
     return;
@@ -12663,13 +12702,11 @@ function comparPickerRenderV721(){
     if(!(window.__mobileExclusionsV9328117?.catalogAllows(row)??true)&&!comparSet.has(idx))return false;
     if(category && String(row['Categoria']||'')!==category) return false;
     if(!search) return true;
-    const hay = comparNormV721([
-      row['Fundo'],row['CNPJ'],row['Benchmark'],row['Categoria'],row['Perfil de Risco'],row['Perfis']
-    ].filter(Boolean).join(' | '));
-    return hay.includes(search);
+    return comparSearchMatchV725(row,search);
   });
 
   matches.sort((a,b)=>{
+    if(search){const delta=radarActiveSearchScore(b.row,search)-radarActiveSearchScore(a.row,search);if(delta)return delta;}
     const sa = comparSet.has(a.idx) ? 0 : 1;
     const sb = comparSet.has(b.idx) ? 0 : 1;
     if(sa!==sb) return sa-sb;
@@ -12839,7 +12876,7 @@ function comparWorkspaceRenderV723(options={}){
 
   // V734: a lista permanece estável ao selecionar.
   // A seleção aparece na carteira à direita, sem puxar o item marcado para o topo.
-  matches.sort((a,b)=>String(a.row['Fundo']||'').localeCompare(String(b.row['Fundo']||''),'pt-BR'));
+  matches.sort((a,b)=>(search?radarActiveSearchScore(b.row,search)-radarActiveSearchScore(a.row,search):0)||String(a.row['Fundo']||'').localeCompare(String(b.row['Fundo']||''),'pt-BR'));
 
   const total=matches.length;
   const LIMITE=220;
@@ -14753,10 +14790,8 @@ async function sharePainelMercado(){
   function catLabel(cat){return LABELS[String(cat||'').trim().toUpperCase()] || clean(cat);}
   function shortCode(row){
     const keys=['codfundo','Código SIART','Codigo SIART','SIART','Código SIICO','Codigo SIICO','SIICO','Código do Fundo','Codigo do Fundo','Cod Fundo','Cód. Fundo'];
-    for(const k of keys){ const v=clean(row?.[k]); if(v!=='—') return v; }
-    const url=String(row?.URL||'');
-    const m=url.match(/(?:codfundo|codigo|fundos?)[=_-]?(\d{3,8})/i) || url.match(/(\d{4,6})(?:\.pdf|\/|$)/i);
-    return m ? m[1] : '';
+    for(const k of keys){ const v=clean(row?.[k]); if(radarCodeKey(v)) return radarCodeDisplay(v); }
+    return '';
   }
   function cdiText(row){return v927CdiText(row);}
   function normalizeMode(mode){return mode==='cards' ? 'cards' : 'list';}
@@ -29846,7 +29881,7 @@ function buildDetailPanel(r,colspan){
   const d = obterDadosOperacionaisFundo(r);
   const capCls = classeStatusOperacional(d.captacao.status,'captacao');
   const capLabel = capCls === 'positive' ? 'Aberta' : capCls === 'negative' ? 'Fechada' : (d.captacao.texto || 'Não informada');
-  const code = detailValueV158(r,['codfundo','Código SIART','Codigo SIART','SIART','Código SIICO','Codigo SIICO','SIICO','Código do Fundo','Codigo do Fundo','Cod Fundo','Cód. Fundo']);
+  const code = radarCodeDisplay(detailValueV158(r,['codfundo','Código SIART','Codigo SIART','SIART','Código SIICO','Codigo SIICO','SIICO','Código do Fundo','Codigo do Fundo','Cod Fundo','Cód. Fundo']));
   const taxAdm = detailPercentV158(detailValueV158(r,['Taxa Adm (%)']));
   const profile = detailValueV158(r,['Perfil de Risco']);
   const conversionApp = detailValueV158(r,['Conversao Aplicacao','Conversão Aplicação']);
@@ -35300,15 +35335,15 @@ console.info('[Catálogo CAIXA] Selic oficial v720 ativo');
       row?.['Cod Fundo'] ??
       row?.['Cód. Fundo']
     );
-    if(/^\d{3,8}$/.test(direct)) return direct;
+    if(radarCodeKey(direct)) return radarCodeDisplay(direct);
 
     const cnpj = cleanV752(row?.CNPJ).replace(/\D/g,'');
     const mapped = cnpj ? cleanV752(window._fundosDocMap?.[cnpj]?.codfundo) : '';
-    if(/^\d{3,8}$/.test(mapped)) return mapped;
+    if(radarCodeKey(mapped)) return radarCodeDisplay(mapped);
 
     try{
       const c = comparCodeInfoV725(row);
-      if(/^\d{3,8}$/.test(cleanV752(c?.value))) return cleanV752(c.value);
+      if(radarCodeKey(c?.value)) return radarCodeDisplay(c.value);
     }catch(_){}
 
     return '';

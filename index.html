@@ -356,7 +356,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R236" data-date="2026-12-14"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R237" data-date="2026-12-14"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -543,11 +543,11 @@ html.desktop-ranking-stable-v566 body #rankingsSection .ranking-toolbar-v136{wid
 <script id="v933-release-selector">
 const modoFinanceiroV934=new URLSearchParams(location.search).get('financeiro');
 if(modoFinanceiroV934==='previa'){
- document.write('<script src="previa-v933-bootstrap.js?v=1"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v=9328132"><\/script>');
+ document.write('<script src="previa-v933-bootstrap.js?v=1"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v=R237"><\/script>');
 }else if(modoFinanceiroV934!=='anterior'){
- document.write('<script src="publicacao-seletiva-v934-1.js?v=3"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v=9328132"><\/script>');
+ document.write('<script src="publicacao-seletiva-v934-1.js?v=3"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v=R237"><\/script>');
 }else{
- document.write('<script defer src="app-v932-8-31-executive.js?v=9328132"><\/script>');
+ document.write('<script defer src="app-v932-8-31-executive.js?v=R237"><\/script>');
 }
 </script>
 
@@ -11952,7 +11952,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   const root=document.documentElement;
   root.setAttribute('data-r152-catalog-loading','');
   const fallback=setTimeout(()=>root.removeAttribute('data-r152-catalog-loading'),8000);
-  script.src='mobile-catalog-v932862.js?v=R207';
+  script.src='mobile-catalog-v932862.js?v=R237';
   script.onerror=function(){loaded=false;clearTimeout(fallback);root.removeAttribute('data-r152-catalog-loading');script.remove();};
   document.head.appendChild(script);
  }
@@ -12661,7 +12661,7 @@ function button(txt,cb){const b=el('button','',txt);b.type='button';b.addEventLi
 function name(r){let n=typeof catalogShortFundNameV594==='function'?catalogShortFundNameV594(r.Fundo):String(r.Fundo||'—');return n.replace(/\bPatrimonio\b/gi,'Patrimônio').replace(/\bInd\.\s*de\s*Precos\b/gi,'Índ. de Preços').replace(/\bPrecos\b/gi,'Preços').replace(/\bACOES\b/gi,'Ações').replace(/\bNIVEL\b/gi,'Nível').replace(/\bDOLAR\b/gi,'Dólar').replace(/\bPETROBRAS\b/gi,'Petrobrás').replace(/\bIe\b/g,'IE').replace(/\bInflacao\b/gi,'Inflação').replace(/\bFuncionarios\b/gi,'Funcionários').replace(/\b(Banco|Vale) Do\b/gi,(_,word)=>word+' do').replace(/\bTp\b/g,'TP').replace(/\bAções(?:\s+Ações)+\b/gi,'Ações').replace(/\b(Atena Ações Funcionários)\s+Ações\s+Livre Quant\b/gi,'$1 Livre Quant').replace(/\b(Atena Brasil Ações Livre Quant)\s+Ações\b/gi,'$1').replace(/\s+[-–—]\s*$/,'');}
 function cat(r){const raw=String(r.Categoria||'—');return categoryNames[raw.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase()]||raw;}
 function mr150Code(r){
- const valid=v=>/^\d{1,12}$/.test(String(v??'').trim())?String(v).trim():'';
+ const valid=v=>/^\d{1,12}$/.test(String(v??'').trim())?String(v).trim().replace(/^0+(?=\d)/,'').padStart(4,'0'):'';
  for(const key of ['Código SIART','Codigo SIART','SIART']){const v=valid(r?.[key]);if(v)return {value:v,label:'SIART'};}
  const catalogCode=valid(r?.codfundo)||valid(r?.__fundosMeta?.codfundo);if(catalogCode)return {value:catalogCode,label:'SIART'};
  for(const raw of [r?.__fundosMeta?.co_siico00,r?.co_siico00,r?.__fundosMeta?.co_siico,r?.co_siico,r?.['Código SIICO'],r?.['Codigo SIICO'],r?.SIICO]){const v=valid(raw);if(v)return {value:v,label:'SIICO'};}

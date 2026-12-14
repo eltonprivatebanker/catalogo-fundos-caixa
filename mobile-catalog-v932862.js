@@ -830,7 +830,7 @@ function mc136ProductCode(row,card){
  const value=valid(raw.trim().replace(/^Cód\.\s*/i,''));
  return value?{value,label:'Código cadastral'}:null;
 }
-function mc161CodeText(code){return (code.label==='SIART'?'SIART':code.label==='SIICO'?'SIICO':'Cód.')+' '+code.value;}
+function mc161CodeText(code){return (code.label==='SIART'?'SIART':code.label==='SIICO'?'SIICO':'Cód.')+' '+(typeof radarCodeDisplay==='function'?radarCodeDisplay(code.value):String(code.value).replace(/^0+(?=\d)/,'').padStart(4,'0'));}
 function mc120Row(card){
  const key=detailKey(card);if(!key)return;
  let b=card.querySelector(':scope > .mc120Row');
@@ -996,7 +996,7 @@ function mc870SyncPagination(){
  }
 }
 let mc137SearchOriginal=null;
-function mc137SearchCopy(){const input=$('searchInput');if(!input)return;if(!mc137SearchOriginal)mc137SearchOriginal={input,placeholder:input.getAttribute('placeholder'),aria:input.getAttribute('aria-label')};const label='Buscar fundo, CNPJ ou código';if(input.placeholder!==label)input.placeholder=label;if(input.getAttribute('aria-label')!==label)input.setAttribute('aria-label',label);}
+function mc137SearchCopy(){const input=$('searchInput');if(!input)return;if(!mc137SearchOriginal)mc137SearchOriginal={input,placeholder:input.getAttribute('placeholder'),aria:input.getAttribute('aria-label')};const label='Buscar por nome, SIART ou CNPJ';if(input.placeholder!==label)input.placeholder=label;if(input.getAttribute('aria-label')!==label)input.setAttribute('aria-label',label);}
 function mc137SearchRestore(){if(!mc137SearchOriginal)return;const {input,placeholder,aria}=mc137SearchOriginal;for(const [key,val] of [['placeholder',placeholder],['aria-label',aria]]){if(val===null)input.removeAttribute(key);else input.setAttribute(key,val);}mc137SearchOriginal=null;}
 function sync(){
  queued=false;syncCompareCount();syncSearchJump();if(!active()||!shell)return;
@@ -1070,13 +1070,6 @@ function enable(){
  mc121UseSize();mc122InitSort();sync();
 }
 function init(){
- if(typeof rowMatchesCatalogSearch==='function'){
-  const nativeSearch=rowMatchesCatalogSearch;
-  rowMatchesCatalogSearch=function(row,query){
-   if(mq.matches){const q=String(query??'').trim(),code=mc136ProductCode(row)?.value;if(code&&/^\d{1,12}$/.test(q)&&q===code)return true;}
-   return nativeSearch.apply(this,arguments);
-  };
- }
  window.addEventListener('mobile-auto-r135',schedule);
  window.addEventListener('mobile-exclusions-v9328119',()=>{if(mq.matches){window.applyFilter?.();refreshComparatorExclusions();schedule();}});
  syncComparatorExclusions();
