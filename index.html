@@ -238,7 +238,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R213" data-date="2026-12-13"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R214" data-date="2026-12-13"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -14379,32 +14379,89 @@ html[data-mobile-foundation-v932860][data-pwa124-installed].v875-real[data-v875-
 </style>
 <script id="pwa124-ui">
 (function(){
- 'use strict';
- var root=document.documentElement, mode=matchMedia('(display-mode: standalone)'), mobile=matchMedia('(max-width:820px) and (pointer:coarse)'), promptEvent=null;
- function installed(){return mode.matches||navigator.standalone===true}
- function sync(){root.toggleAttribute('data-pwa124-installed',installed());var el=document.getElementById('pwa124Install');if(el)el.hidden=installed()||!mobile.matches}
- function mount(){
-  var home=document.getElementById('v875-home'), source=document.querySelector('#siteSources .sources-v932825');
-  if(source&&!document.getElementById('pwa124Install')){
-   var box=document.createElement('div');box.id='pwa124Install';box.hidden=true;
-   var btn=document.createElement('button');btn.type='button';btn.textContent='Instalar aplicativo';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','pwa124Help');
-   var help=document.createElement('p');help.id='pwa124Help';help.hidden=true;help.textContent='No Android, abra o menu do navegador e escolha Instalar aplicativo ou Adicionar à tela inicial. No iPhone, abra no Safari, toque em Compartilhar e escolha Adicionar à Tela de Início.';
-   btn.addEventListener('click',async function(){
-    if(promptEvent){var e=promptEvent;promptEvent=null;try{await e.prompt();var choice=await e.userChoice;if(choice&&choice.outcome==='accepted'){box.hidden=true;return}}catch(_){}}
-    help.hidden=!help.hidden;btn.setAttribute('aria-expanded',String(!help.hidden));
-   });
-   box.append(btn,help);source.appendChild(box);
-  }
-  // R183: a central Sobre o aplicativo é o único verificador de versão mobile.
-  document.getElementById('pwa124Tech')?.remove();
-  sync();return !!source;
+'use strict';
+const root=document.documentElement,mode=matchMedia('(display-mode: standalone)'),mobile=matchMedia('(max-width:820px) and (pointer:coarse)');
+const key='radar.install.invite.dismissed.v1';
+let promptEvent=null,banner=null,aboutRow=null,aboutHelp=null,stageObserver=null,observedStage=null,frame=0,busy=false,accepted=false,dismissed=false;
+try{dismissed=localStorage.getItem(key)==='1';}catch(_){}
+function installed(){return mode.matches||navigator.standalone===true||accepted;}
+function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt)n.textContent=txt;return n;}
+function icon(type){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('fill','none');s.setAttribute('stroke','currentColor');s.setAttribute('stroke-width','1.7');s.setAttribute('stroke-linecap','round');s.setAttribute('stroke-linejoin','round');s.setAttribute('aria-hidden','true');const p=document.createElementNS(s.namespaceURI,'path');p.setAttribute('d',type==='phone'?'M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM10 17h4':type==='close'?'m6 6 12 12M18 6 6 18':'M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4');s.append(p);return s;}
+function fallbackText(){
+ const apple=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ if(apple)return 'Abra o Radar Fundos no Safari. Toque em Compartilhar e escolha Adicionar à Tela de Início. Se aparecer a opção Abrir como aplicativo, mantenha-a ativada.';
+ return 'Abra o Radar Fundos no Chrome. No menu de três pontos, escolha Instalar aplicativo ou Adicionar à tela inicial. Se aparecerem duas opções, escolha Instalar, em vez de Criar atalho. Caso a opção não esteja disponível, você pode continuar pelo navegador.';
+}
+function dismiss(){dismissed=true;try{localStorage.setItem(key,'1');}catch(_){}schedule();}
+function showHelp(){
+ if(aboutHelp&&aboutRow?.isConnected&&document.getElementById('radarAboutR182')?.open){
+  aboutHelp.textContent=fallbackText();aboutHelp.hidden=false;aboutRow.setAttribute('aria-expanded','true');
  }
- window.addEventListener('beforeinstallprompt',function(e){if(!mobile.matches||installed())return;e.preventDefault();promptEvent=e;mount()});
- window.addEventListener('appinstalled',function(){promptEvent=null;var e=document.getElementById('pwa124Install');if(e)e.hidden=true});
- [mode,mobile].forEach(function(m){if(m.addEventListener)m.addEventListener('change',sync);else if(m.addListener)m.addListener(sync)});
+}
+async function requestInstall(){
+ if(installed()||busy||!mobile.matches)return;
+ if(!promptEvent){
+  if(document.getElementById('radarAboutR182')?.open){showHelp();return;}
+  document.querySelector('#mf860Header .mf138-info')?.click();schedule();requestAnimationFrame(showHelp);return;
+ }
+ const e=promptEvent;promptEvent=null;busy=true;schedule();
+ try{
+  await e.prompt();const result=await e.userChoice;
+  if(result?.outcome==='accepted'){accepted=true;}
+  else{dismiss();}
+ }catch(_){showHelp();}
+ finally{busy=false;schedule();}
+}
+function makeBanner(){
+ const box=el('section');box.id='radarInstallInviteR214';box.hidden=true;box.setAttribute('aria-label','Instalação do Radar Fundos');box.setAttribute('data-no-swipe','');
+ const top=el('div','ri214-top'),mark=el('span','ri214-mark');mark.append(icon('phone'));
+ const copy=el('div','ri214-copy');copy.append(el('strong','','Instale o Radar Fundos'),el('small','','Acesso rápido pela tela inicial do celular.'));
+ const close=el('button','ri214-dismiss');close.type='button';close.setAttribute('aria-label','Dispensar convite de instalação');close.append(icon('close'));close.addEventListener('click',dismiss);
+ top.append(mark,copy,close);
+ const btn=el('button','ri214-action','Instalar aplicativo');btn.type='button';btn.prepend(icon('download'));btn.addEventListener('click',requestInstall);
+ box.append(top,btn);return box;
+}
+function mountAbout(){
+ const dialog=document.getElementById('radarAboutR182');if(!dialog)return;
+ if(aboutRow?.isConnected&&dialog.contains(aboutRow))return;
+ const anchor=dialog.querySelector('.ra182-sources');if(!anchor)return;
+ const section=el('section','ri214-about');section.id='radarInstallAboutR214';section.hidden=true;
+ const btn=el('button','ri214-about-action');btn.type='button';btn.setAttribute('aria-controls','radarInstallHelpR214');btn.setAttribute('aria-expanded','false');
+ const mark=el('span','ri214-mark');mark.append(icon('phone'));
+ const copy=el('span','ri214-copy');copy.append(el('strong','','Instalar aplicativo'),el('small','','Tenha o Radar Fundos na tela inicial.'));
+ const chev=el('span','ri214-chevron','›');chev.setAttribute('aria-hidden','true');btn.append(mark,copy,chev);
+ const help=el('p','ri214-help');help.id='radarInstallHelpR214';help.hidden=true;
+ btn.addEventListener('click',()=>{if(!promptEvent&&!help.hidden){help.hidden=true;btn.setAttribute('aria-expanded','false');return;}requestInstall();});
+ dialog.addEventListener('close',()=>{help.hidden=true;btn.setAttribute('aria-expanded','false');});
+ section.append(btn,help);anchor.before(section);aboutRow=btn;aboutHelp=help;
+}
+function sync(){
+ frame=0;const on=mobile.matches&&!installed();
+ root.toggleAttribute('data-pwa124-installed',installed());
+ document.getElementById('pwa124Tech')?.remove();
+ const header=document.getElementById('mf860Header'),stage=document.getElementById('v877-stage');
+ if(stage!==observedStage){stageObserver?.disconnect();observedStage=stage;if(stage){stageObserver=new MutationObserver(schedule);stageObserver.observe(stage,{childList:true});}}
+ if(header&&stage&&header.parentElement===stage){
+  if(!banner)banner=makeBanner();
+  if(header.nextElementSibling!==banner)header.after(banner);
+  const main=['catalogo','comparador','rankings','mercado','inicio'].includes(root.dataset.v875View);
+  banner.hidden=!(on&&promptEvent&&!busy&&!dismissed&&main);
+  banner.querySelector('.ri214-action').disabled=busy;
+ }else if(banner)banner.hidden=true;
+ mountAbout();
+ if(aboutRow){aboutRow.closest('section').hidden=!on;aboutRow.disabled=busy;if(!on){aboutHelp.hidden=true;aboutRow.setAttribute('aria-expanded','false');}}
+}
+function schedule(){if(!frame)frame=requestAnimationFrame(sync);}
+window.addEventListener('beforeinstallprompt',e=>{if(!mobile.matches||installed())return;e.preventDefault();promptEvent=e;schedule();});
+window.addEventListener('appinstalled',()=>{accepted=true;promptEvent=null;schedule();});
+[mode,mobile].forEach(m=>m.addEventListener?m.addEventListener('change',schedule):m.addListener(schedule));
+window.addEventListener('pageshow',schedule);
+function start(){
+ new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['data-v875-view','data-mobile-foundation-v932860']});
+ new MutationObserver(schedule).observe(document.body,{childList:true});
  sync();
- function start(){if(mount())return;var observer=new MutationObserver(function(){if(mount())observer.disconnect()});observer.observe(document.body,{childList:true,subtree:true});setTimeout(function(){observer.disconnect()},12000)}
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
 </script>
 <style id="mobile-comparador-v9328125">
@@ -17511,7 +17568,9 @@ function sync(){
  }
  if(!heading){heading=document.createElement('h2');heading.id='radarPageTitleR203';heading.innerHTML='<span class="radar-page-icon" aria-hidden="true"></span><span class="radar-page-label"></span>';}
  if(active!==view){const [label,path]=pages[view];heading.querySelector('.radar-page-icon').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+path+'</svg>';heading.querySelector('.radar-page-label').textContent=label;active=view;}
- if(header.nextElementSibling!==heading)header.after(heading);
+ const invite=header.nextElementSibling?.id==='radarInstallInviteR214'?header.nextElementSibling:null;
+ const titleAnchor=invite||header;
+ if(titleAnchor.nextElementSibling!==heading)titleAnchor.after(heading);
  root.setAttribute('data-radar-shared-title-r203',view);
 }
 function init(){
@@ -17756,5 +17815,26 @@ function init(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
+<style id="radar-install-r214">
+/* R214 — convite não modal e central Sobre; apenas mobile. */
+#radarInstallInviteR214,#radarInstallAboutR214{display:none!important}
+@media (max-width:820px) and (pointer:coarse){
+html[data-mobile-foundation-v932860]:not([data-pwa124-installed]) body #v877-stage>#radarInstallInviteR214:not([hidden]){display:grid!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;margin:0 0 var(--radar-page-content-gap,8px)!important;padding:8px 10px!important;gap:6px!important;border:1px solid var(--radar-accent-border,#456b86)!important;border-radius:var(--radar-radius,12px)!important;background:var(--radar-surface,#131a28)!important;color:var(--radar-text,#e5edf8)!important;box-shadow:none!important}
+html[data-mobile-foundation-v932860] :is(#radarInstallInviteR214,#radarInstallAboutR214) .ri214-mark{display:grid!important;place-items:center!important;width:32px!important;height:32px!important;flex:0 0 32px!important;border-radius:8px!important;background:var(--radar-accent-soft,#192f43)!important;color:var(--radar-accent,#82b8dc)!important}
+html[data-mobile-foundation-v932860] :is(#radarInstallInviteR214,#radarInstallAboutR214) svg{width:18px!important;height:18px!important;flex:none!important;color:inherit!important;stroke:currentColor!important;fill:none!important}
+#radarInstallInviteR214 .ri214-top{display:flex!important;align-items:center!important;gap:8px!important;min-width:0!important}
+:is(#radarInstallInviteR214,#radarInstallAboutR214) .ri214-copy{display:grid!important;gap:2px!important;min-width:0!important;flex:1 1 auto!important;text-align:left!important}
+:is(#radarInstallInviteR214,#radarInstallAboutR214) .ri214-copy strong{font:650 13px/1.3 Inter,system-ui,sans-serif!important;color:var(--radar-text,#e5edf8)!important}
+:is(#radarInstallInviteR214,#radarInstallAboutR214) .ri214-copy small{font:400 11px/1.35 Inter,system-ui,sans-serif!important;color:var(--radar-muted,#aebbd0)!important}
+#radarInstallInviteR214 .ri214-dismiss{display:grid!important;place-items:center!important;width:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;border:0!important;box-shadow:none!important;background:none!important;color:var(--radar-muted,#aebbd0)!important}
+#radarInstallInviteR214 .ri214-action{display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;min-height:44px!important;width:100%!important;box-sizing:border-box!important;margin:0!important;padding:5px 10px!important;border:0!important;border-radius:8px!important;background:var(--radar-accent,#82b8dc)!important;color:var(--radar-accent-ink,#102334)!important;font:650 13px/1.3 Inter,system-ui,sans-serif!important;box-shadow:none!important}
+html[data-mobile-foundation-v932860]:not([data-pwa124-installed]) #radarAboutR182 #radarInstallAboutR214:not([hidden]){display:grid!important;gap:5px!important;margin:0!important;padding:0!important;border-bottom:1px solid var(--radar-border,#344155)!important}
+#radarInstallAboutR214 .ri214-about-action{display:flex!important;align-items:center!important;gap:8px!important;width:100%!important;min-height:44px!important;padding:4px 0!important;margin:0!important;border:0!important;box-shadow:none!important;background:none!important;color:var(--radar-muted,#aebbd0)!important}
+#radarInstallAboutR214 .ri214-chevron{font:400 22px/1 Inter,system-ui,sans-serif!important}
+#radarInstallAboutR214 .ri214-help{margin:0 0 7px!important;padding:8px!important;border-radius:8px!important;background:var(--radar-control,#101724)!important;color:var(--radar-muted,#aebbd0)!important;font:400 12px/1.45 Inter,system-ui,sans-serif!important}
+#radarInstallAboutR214 .ri214-help[hidden]{display:none!important}
+:is(#radarInstallInviteR214,#radarInstallAboutR214) button:focus-visible{outline:2px solid var(--radar-accent,#82b8dc)!important;outline-offset:-2px!important}
+}
+</style>
 </body>
 </html>
