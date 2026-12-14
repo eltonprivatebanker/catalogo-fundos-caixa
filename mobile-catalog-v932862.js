@@ -157,10 +157,10 @@ function syncStrategyMobileStyle(){
  #strategyCloseV908{min-width:44px;min-height:44px;padding:0}
  #strategySearchV901{height:42px}
  #strategyOptionsV901 label{min-height:44px;align-items:center;gap:9px;padding:7px 4px}
- #strategyOptionsV901 input{width:16px;height:16px;margin:0;accent-color:#e5a93c}
+ #strategyOptionsV901 input{width:16px;height:16px;margin:0;accent-color:var(--radar-accent,#82b8dc)}
  .strategy-panel-footer-v908{padding-top:8px;gap:7px;flex-wrap:nowrap}
  .strategy-panel-footer-v908 button{flex:1 1 0;min-width:0;min-height:44px}
- #strategyApplyV908{flex:1.2 1 0;background:#e5a93c;border-color:#e5a93c}
+ #strategyApplyV908{flex:1.2 1 0;background:var(--radar-accent,#82b8dc);background-image:none;color:var(--radar-accent-ink,#102334);border-color:var(--radar-accent,#82b8dc)}
  }`;
  shadow.append(style);
 }
