@@ -356,7 +356,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R238" data-date="2026-12-14"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R239" data-date="2026-12-14"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -12255,7 +12255,7 @@ html.v875-real[data-v875-view="comparador"] body #v877-stage #comparWorkspaceV72
 'use strict';
 const mq=matchMedia('(max-width:820px), (pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)'),wmq=matchMedia('(max-width:820px)');
 let overlay,table,scroll,workspace,pager,left,right,caption,frame=0,timer=0,header=null,layout=null,resize=null;
-const originals=new Map(), headerOriginals=new Map(), shortLabels=[['Perfil de risco','Classificação'],['CNPJ','CNPJ'],['Data de início','Início'],['Taxa','Taxa adm.'],['Aplicação','Aplic. mín.'],['Retorno mês','Mês'],['Retorno no mês','Mês'],['Retorno ano','Ano'],['Retorno no ano','Ano'],['Retorno 12M','12M'],['Retorno em 12 meses','12M'],['% do CDI','% CDI · 12M'],['Conversão','Cotização'],['Pagamento','Pagamento']];
+const originals=new Map(), headerOriginals=new Map(), shortLabels=[['Perfil de risco','Classificação'],['CNPJ','CNPJ'],['Data de início','Início'],['Taxa','Taxa de administração'],['Aplicação','Aplicação mínima'],['Retorno mês','Mês atual'],['Retorno no mês','Mês atual'],['Retorno ano','No ano'],['Retorno no ano','No ano'],['Retorno 12M','12 meses'],['Retorno em 12 meses','12 meses'],['% do CDI','% CDI · 12M'],['Conversão','Cotização'],['Pagamento','Pagamento']];
 function labels(){
  for(const el of table.querySelectorAll('.ct-indicator-label-v757')){
   const name=Array.from(el.childNodes).filter(n=>n.nodeType===3).map(n=>n.nodeValue).join(' ').trim();
@@ -16659,11 +16659,12 @@ window.addEventListener('resize',queue,{passive:true});window.visualViewport?.ad
    const m=String(h.querySelector('.ct-remove')?.getAttribute('onclick')||'').match(/^comparRemover\((\d+)\)$/);
    const row=m&&typeof allRows!=='undefined'?allRows[Number(m[1])]:null;
    const short=row&&typeof catalogShortFundNameV594==='function'?clean(catalogShortFundNameV594(String(row.Fundo||''))):'';
-   return {raw,display:short||clean(n?.textContent)||raw};
+   const native=row&&typeof comparDisplayNameV756==='function'?clean(comparDisplayNameV756(String(row.Fundo||'').replace(/RESP\s+LTDA.*$/i,'').trim(),row.Categoria||'')):'';
+   return {raw,native,display:(short||clean(n?.textContent)||raw).replace(/[\s\-–—]+$/,'').trim()};
   });
   const groups=new Map();
   rows.forEach((r,i)=>{
-   const k=key(r.fund),matches=names.filter(n=>key(n.raw)===k||key(n.display)===k),special=r.neutral||!r.fund||/^(Todos os fundos|Empate entre)/i.test(r.fund);
+   const k=key(r.fund),matches=names.filter(n=>key(n.raw)===k||key(n.display)===k||(n.native&&key(n.native)===k)),special=r.neutral||!r.fund||/^(Todos os fundos|Empate entre)/i.test(r.fund);
    const id=special?'special-'+i:matches.length>1?'ambiguous-'+i:k||'row-'+i;
    if(!groups.has(id))groups.set(id,{name:special?(r.neutral?'Histórico':r.fund||'Outros critérios'):nice(matches.length===1?matches[0].display:r.fund),rows:[]});
    groups.get(id).rows.push(r);
@@ -16675,7 +16676,7 @@ window.addEventListener('resize',queue,{passive:true});window.visualViewport?.ad
   for(const group of data){
    const block=el('section','r150-fund');block.append(el('h4','',group.name));
    for(const r of group.rows){
-    const line=el('div','r150-criterion'),label=r.neutral?r.fund:r.label;
+    const line=el('div','r150-criterion'),label=r.neutral?r.fund:r.label.replace(/Maior retorno\s*·\s*12M/i,'Maior rentabilidade · 12 meses').replace(/Menor taxa adm\./i,'Menor taxa de administração').replace(/12M/g,'12 meses');
     const tone=/retorno/i.test(r.label)?r.value.startsWith('+')?'r150-pos':r.value.startsWith('-')?'r150-neg':'':'';
     line.append(el('span','',label),el('strong',tone,r.value));
     const redundant=/do CDI$/i.test(r.extra)&&group.rows.some(o=>/maior % do CDI/i.test(o.label)&&key(o.value)===key(r.extra.replace(/\s+do CDI$/i,'')));
@@ -17813,15 +17814,15 @@ let list,workspace,frame=0;
 function copy(n,value){if(!n)return;const previous=originals.get(n);if(!previous||n.textContent!==previous.applied)originals.set(n,{raw:n.textContent,applied:value});else previous.applied=value;if(n.textContent!==value)n.textContent=value;}
 function category(value){const k=String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();return categories[k]||value;}
 function code(row){
- const valid=v=>{const s=String(v??'').trim();return /^\d{1,12}$/.test(s)?s:'';};
+ const valid=v=>{const s=String(v??'').trim();return /^\d{1,12}$/.test(s)?s.replace(/^0+(?=\d)/,'').padStart(4,'0'):'';};
  for(const key of ['Código SIART','Codigo SIART','SIART']){const v=valid(row?.[key]);if(v)return 'SIART '+v;}
  const catalog=valid(row?.codfundo)||valid(row?.__fundosMeta?.codfundo);if(catalog)return 'SIART '+catalog;
  for(const raw of [row?.__fundosMeta?.co_siico00,row?.co_siico00,row?.__fundosMeta?.co_siico,row?.co_siico,row?.['Código SIICO'],row?.['Codigo SIICO'],row?.SIICO]){const v=valid(raw);if(v)return 'SIICO '+v;}
- const info=typeof comparCodeInfoV725==='function'?comparCodeInfoV725(row):null;return info?.value&&['SIART','SIICO'].includes(info.label)?info.label+' '+info.value:null;
+ const info=typeof comparCodeInfoV725==='function'?comparCodeInfoV725(row):null;return info?.value&&['SIART','SIICO'].includes(info.label)?info.label+' '+(valid(info.value)||info.value):null;
 }
 function restore(){
  for(const [n,v] of originals){if(n.isConnected&&n.textContent===v.applied)n.textContent=v.raw;}originals.clear();
- workspace?.querySelectorAll('.mc209-cdi').forEach(n=>n.remove());
+ workspace?.querySelectorAll('.mc209-cdi,.r239-selected-code').forEach(n=>n.remove());
  workspace?.querySelectorAll('.mc209-code').forEach(n=>n.classList.remove('mc209-code'));
 }
 function sync(){
@@ -17829,12 +17830,31 @@ function sync(){
  if(!mq.matches||root.dataset.v875View!=='comparador'){restore();return;}
  for(const n of originals.keys())if(!n.isConnected)originals.delete(n);
  const items=list.querySelectorAll('.compar-workspace-item-v723');
+ for(const card of workspace.querySelectorAll('.compar-workspace-selected-card-v723')){
+  const btn=card.querySelector('[data-remove-comp-v723]'),idx=Number(btn?.dataset.removeCompV723),row=Number.isInteger(idx)&&typeof allRows!=='undefined'?allRows[idx]:null;
+  const name=card.querySelector(':scope > strong'),label=code(row);
+  if(!name)continue;
+  if(row&&typeof catalogShortFundNameV594==='function'){
+   const short=String(catalogShortFundNameV594(row.Fundo)||'').replace(/[\s\-–—]+$/,'').trim();
+   if(short)copy(name,short);
+  }
+  let tag=card.querySelector('.r239-selected-code');
+  if(label){if(!tag){tag=document.createElement('small');tag.className='r239-selected-code';name.after(tag);}if(tag.textContent!==label)tag.textContent=label;}
+  else tag?.remove();
+ }
+ const count=document.getElementById('comparWorkspaceAsideCountV758');
+ if(count&&typeof comparSet!=='undefined')copy(count,comparSet.size+' de 6');
  const header=workspace.querySelector('.compar-workspace-return-label-v764');
  if(items.length)copy(header,'12M · % CDI');
  else if(header&&originals.has(header)){const prev=originals.get(header);if(header.textContent===prev.applied)header.textContent=prev.raw;originals.delete(header);}
  for(const item of items){
   const input=item.querySelector('input[data-comp-idx]'),idx=input?Number(input.dataset.compIdx):NaN;
   const row=Number.isInteger(idx)&&idx>=0&&typeof allRows!=='undefined'&&Array.isArray(allRows)?allRows[idx]:null;if(!row)continue;
+  const titleNode=item.querySelector('.compar-workspace-item-main-v723 strong');
+  if(titleNode&&typeof catalogShortFundNameV594==='function'){
+   const short=String(catalogShortFundNameV594(row.Fundo)||'').replace(/[\s\-–—]+$/,'').trim();
+   if(short)copy(titleNode,short);
+  }
   const meta=item.querySelector('.compar-workspace-meta-v758'),cat=meta?.querySelector('span:first-child');
   if(cat)copy(cat,category(String(row.Categoria||cat.textContent)));
   const codeNode=meta?.querySelector('.compar-workspace-code-v758'),label=code(row);
@@ -17850,7 +17870,7 @@ function sync(){
 }
 function schedule(){if(!frame)frame=requestAnimationFrame(sync);}
 function init(){workspace=document.getElementById('comparWorkspaceV723');list=document.getElementById('comparWorkspaceListV723');if(!workspace||!list)return;
- new MutationObserver(schedule).observe(list,{childList:true,subtree:true,characterData:true});
+ new MutationObserver(schedule).observe(workspace,{childList:true,subtree:true,characterData:true});
  new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['data-v875-view']});
  mq.addEventListener('change',schedule);window.addEventListener('pageshow',schedule);window.addEventListener('load',schedule,{once:true});window.addEventListener('ranking-mobile-data-v932892',schedule);schedule();}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
@@ -17924,14 +17944,14 @@ html[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay#comparOve
 'use strict';
 const mq=matchMedia('(max-width:820px), (pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)');
 const original=new Map();let overlay,table,legend,frame=0;
-const valid=v=>{const s=String(v??'').trim();return /^\d{1,12}$/.test(s)?s:'';};
+const valid=v=>{const s=String(v??'').trim();return /^\d{1,12}$/.test(s)?s.replace(/^0+(?=\d)/,'').padStart(4,'0'):'';};
 function code(row){
  if(!row)return null;
  for(const key of ['Código SIART','Codigo SIART','SIART']){const v=valid(row[key]);if(v)return 'SIART '+v;}
  const catalog=valid(row.codfundo)||valid(row.__fundosMeta?.codfundo);if(catalog)return 'SIART '+catalog;
  for(const raw of [row.__fundosMeta?.co_siico00,row.co_siico00,row.__fundosMeta?.co_siico,row.co_siico,row['Código SIICO'],row['Codigo SIICO'],row.SIICO]){const v=valid(raw);if(v)return 'SIICO '+v;}
  const info=typeof comparCodeInfoV725==='function'?comparCodeInfoV725(row):null;
- return info?.value&&['SIART','SIICO'].includes(info.label)?info.label+' '+info.value:null;
+ return info?.value&&['SIART','SIICO'].includes(info.label)?info.label+' '+(valid(info.value)||info.value):null;
 }
 function restore(){
  for(const [n,v] of original){if(n.isConnected&&n.textContent===v.applied)n.textContent=v.raw;if(n.hasAttribute('data-r212-original-name'))n.removeAttribute('data-r212-original-name');}original.clear();
@@ -17946,12 +17966,12 @@ function sync(){
   indicator.textContent='Indicador';
  }
  for(const th of table.querySelectorAll('thead th.ct-fundo')){
-  const n=th.querySelector('.ct-fundo-code-v756'),btn=th.querySelector('.ct-remove');if(!n||!btn)continue;
+  const n=th.querySelector('.ct-fundo-code-v756'),btn=th.querySelector('.ct-remove');if(!btn)continue;
   const m=String(btn.getAttribute('onclick')||'').match(/^comparRemover\((\d+)\)$/);
   const row=m&&typeof allRows!=='undefined'?allRows[Number(m[1])]:null;
   const name=th.querySelector('.ct-fundo-doc-label-v755,.ct-fundo-nome:not(:has(.ct-fundo-doc-label-v755))');
   if(name&&row&&typeof catalogShortFundNameV594==='function'){
-   const short=String(catalogShortFundNameV594(String(row.Fundo||''))||'').trim();
+   const short=String(catalogShortFundNameV594(String(row.Fundo||''))||'').replace(/[\s\-–—]+$/,'').trim();
    if(short&&name.textContent!==short){
     const prev=original.get(name);
     if(!prev||name.textContent!==prev.applied){original.set(name,{raw:name.textContent,applied:short});name.setAttribute('data-r212-original-name',name.textContent);}
@@ -17959,7 +17979,7 @@ function sync(){
     name.textContent=short;
    }
   }
-  const label=code(row);if(!label)continue;
+  const label=code(row);if(!label||!n)continue;
   const old=original.get(n);if(!old||n.textContent!==old.applied)original.set(n,{raw:n.textContent,applied:label});else old.applied=label;
   if(n.textContent!==label)n.textContent=label;
  }
@@ -18321,6 +18341,32 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  html[data-mobile-catalog-v932862].v875-real[data-v875-view="catalogo"] body #sec-fundos#sec-fundos#sec-fundos#sec-fundos#sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell[data-mc862-open] :is(.mobile-category-select-wrap-v74,.mobile-risk-select-v198) .mc868-trigger::after,
  html[data-mobile-catalog-v932862].v875-real[data-v875-view="catalogo"] body #sec-fundos#sec-fundos#sec-fundos#sec-fundos#sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell[data-mc862-open] #strategyToggleV901 > span[aria-hidden=true]{content:""!important;display:block!important;position:static!important;width:16px!important;height:16px!important;flex:0 0 16px!important;margin:0!important;padding:0!important;border:0!important;transform:none!important;font-size:0!important;line-height:0!important;pointer-events:none!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a9b9cf' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat center / 16px 16px!important}
  html[data-mobile-catalog-v932862].v875-real[data-v875-view="catalogo"] body #sec-fundos#sec-fundos#sec-fundos#sec-fundos#sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell[data-mc862-open] #strategyToggleV901[aria-expanded=true] > span[aria-hidden=true]{transform:rotate(180deg)!important}
+}
+</style>
+<style id="radar-comparador-r239">
+@media(max-width:820px){
+html.v875-real[data-v875-view="comparador"][data-mobile-foundation-v932860] body #v877-stage #comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723[data-mc866-active] #comparWorkspaceSearchV723:is(:focus,:focus-visible){outline:2px solid var(--radar-accent,#82b8dc)!important;outline-offset:-2px!important;box-shadow:none!important;border-color:transparent!important}
+html.v875-real[data-v875-view="comparador"][data-mobile-foundation-v932860] body #v877-stage #comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723[data-mc866-active] .compar-workspace-search-v723:focus-within{box-shadow:none!important;outline:none!important}
+html.v875-real[data-v875-view="comparador"][data-mobile-foundation-v932860] body #v877-stage #comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723[data-mc866-active] .compar-workspace-selected-card-v723:has(>.r239-selected-code){grid-template-rows:auto auto!important;row-gap:0!important;padding-block:4px!important}
+html.v875-real[data-v875-view="comparador"][data-mobile-foundation-v932860] body #v877-stage #comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723[data-mc866-active] .compar-workspace-selected-card-v723:has(>.r239-selected-code)>strong{grid-column:2!important;grid-row:1!important;white-space:normal!important;overflow-wrap:anywhere!important;align-self:end!important}
+html.v875-real[data-v875-view="comparador"][data-mobile-foundation-v932860] body #v877-stage #comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723[data-mc866-active] .compar-workspace-selected-card-v723>.r239-selected-code{grid-column:2;grid-row:2;color:var(--radar-info,#82b8dc)!important;font:500 11px/1.25 Inter,system-ui,sans-serif;align-self:start}
+html.v875-real[data-v875-view="comparador"][data-mobile-foundation-v932860] body #v877-stage #comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723[data-mc866-active] .compar-workspace-selected-card-v723:has(>.r239-selected-code)>:is(.compar-workspace-order-v723,button){grid-row:1 / span 2!important;align-self:center!important}
+}
+@media(max-width:820px),(pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px){
+html[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc866-mobile] .compar-title .section-title-icon-v302{background:var(--radar-accent-soft,#192f43)!important;background-image:none!important;border:1px solid var(--radar-accent-border,#456b86)!important;box-shadow:none!important;filter:none!important;color:var(--radar-accent,#82b8dc)!important}
+html[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc866-mobile] .compar-header{z-index:6!important;background:var(--radar-custom-bg,#0d111b)!important}
+html[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc866-mobile] #radarCompareLegendR210{position:relative!important;z-index:5!important;background:var(--radar-surface,#131a28)!important}
+html[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc866-mobile] .compar-scroll{position:relative!important;isolation:isolate!important;overscroll-behavior:contain!important}
+html[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc866-mobile] #comparTable{border-collapse:separate!important;border-spacing:0!important}
+html[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc866-mobile] #comparTable thead th{position:sticky!important;top:0!important;z-index:4!important;background:var(--radar-surface,#131a28)!important;background-image:none!important}
+html[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc866-mobile] #comparTable thead th.ct-campo{left:0!important;z-index:5!important;background:var(--radar-control,#111827)!important}
+html[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc866-mobile] #comparTable tbody td.ct-campo{z-index:2!important}
+html[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc866-mobile] #comparTable .ct-indicator-label-v757[data-mc882-short]::before{white-space:normal!important;overflow-wrap:normal!important;font:500 11px/1.35 Inter,system-ui,sans-serif!important}
+html[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc866-mobile] #comparTable .ct-fundo-doc-open-v755{color:var(--radar-info,#82b8dc)!important}
+html[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc866-mobile] #comparTable .ct-fundo-code-v756{color:var(--radar-info,#82b8dc)!important}
+html[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc866-mobile] #comparQuickAddV724 .compar-quick-add-search-v724:focus-within{border-color:var(--radar-accent,#82b8dc)!important;box-shadow:none!important}
+html[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc866-mobile] #comparQuickAddV724 #comparQuickAddSearchV724:is(:focus,:focus-visible){outline:none!important;box-shadow:none!important}
+html[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc866-mobile] #comparInsightsV728 #r150GroupedInsights .r150-criterion>span{min-width:0!important;white-space:normal!important;overflow-wrap:normal!important}
 }
 </style>
 </body>
