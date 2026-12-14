@@ -115,10 +115,13 @@ function sync(){
  nav.querySelectorAll('[data-v875-go]').forEach(a=>{
    if(a.dataset.v875Go===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
  });
- const source=document.getElementById('v93283HomeDate')||document.getElementById('cvmBaseDateV929');
- const date=source?.textContent.trim()||'—';
+ // R226: mesma referência CVM em todas as rotas, sem data fixa.
+ const dates=['v93283HomeDate','cvmBaseDateV929'].map(id=>document.getElementById(id)?.textContent.trim());
+ const date=dates.find(value=>value&&/\b\d{2}\/\d{2}\/\d{4}\b/.test(value))?.match(/\b\d{2}\/\d{2}\/\d{4}\b/)?.[0]||'—';
  const out=header.querySelector('[data-mf860-date]');
  if(out.textContent!==date)out.textContent=date;
+ const marketDates=header.querySelector('.mf139-market-dates');
+ if(marketDates&&active!=='mercado')marketDates.open=false;
 }
 function schedule(){if(!queued){queued=true;requestAnimationFrame(sync);}}
 function keyboard(){
@@ -147,7 +150,7 @@ function enable(){
  nav.innerHTML=items.map(([page,hash,label,paths])=>'<a href="#'+hash+'" data-v875-go="'+page+'">'+icon(paths)+'<span>'+label+'</span></a>').join('');
  header=document.createElement('div');header.id='mf860Header';
  header.classList.add('mf138-header','mf139-header');
- header.innerHTML='<div class="mf860-brand"><span class="mf860-logo" aria-hidden="true"><img src="./pwa/hub-e-r213.svg" width="32" height="32" alt=""></span><span class="mf138-brand-copy"><span class="mf860-title">Radar <span class="hub-e-word">Fundos</span></span><span class="mf134-independent">Inteligência financeira independente</span></span></div><a class="mf138-info" href="#sobre-app" aria-label="Sobre o aplicativo" title="Sobre o aplicativo" aria-haspopup="dialog">'+icon('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>')+'</a><div class="mf860-status"><div class="mf138-data"><i class="mf860-dot" aria-hidden="true"></i><span class="mf860-ref">CVM · <strong data-mf860-date>—</strong></span><span class="mf138-separator" aria-hidden="true">·</span><span class="mf860-state" title="Cotas em conferência">Em conferência</span></div><div class="mf139-ranking"><i class="mf860-dot" aria-hidden="true"></i><span>CVM · Em conferência</span></div><details class="mf139-market-dates"><summary>Datas dos indicadores</summary><p>Cada indicador tem sua própria data de referência.</p></details></div>';
+ header.innerHTML='<div class="mf860-brand"><span class="mf860-logo" aria-hidden="true"><img src="./pwa/hub-e-r213.svg" width="32" height="32" alt=""></span><span class="mf138-brand-copy"><span class="mf860-title">Radar <span class="hub-e-word">Fundos</span></span><span class="mf134-independent">Inteligência financeira independente</span></span></div><a class="mf138-info" href="#sobre-app" aria-label="Sobre o aplicativo" title="Sobre o aplicativo" aria-haspopup="dialog">'+icon('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>')+'</a><div class="mf860-status"><div class="mf138-data"><i class="mf860-dot" aria-hidden="true"></i><span class="mf860-ref">CVM · <strong data-mf860-date>—</strong></span><span class="mf138-separator" aria-hidden="true">·</span><span class="mf860-state" title="Cotas em conferência">Em conferência</span></div><details class="mf139-market-dates"><summary aria-label="Datas dos indicadores"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>Datas</span></summary><p>Cada indicador tem sua própria data de referência.</p></details></div>';
  header.querySelector('.mf138-info').addEventListener('click',e=>{e.preventDefault();openAboutR182();});
  const settings=document.createElement('button');settings.type='button';settings.className='radar-settings-r199';settings.setAttribute('aria-label','Preferências de aparência');settings.setAttribute('aria-haspopup','dialog');settings.innerHTML=icon('<path d="M12 3a9 9 0 1 0 0 18h1.5a2 2 0 0 0 1.2-3.6 1.5 1.5 0 0 1 1-2.7H18a3 3 0 0 0 3-3C21 7 17 3 12 3Z"/><path d="M7.5 10h.01M11 7h.01M15.5 8h.01M7.5 15h.01" stroke-width="2.6"/>');settings.addEventListener('click',openAppearance);header.insertBefore(settings,header.querySelector('.mf138-info'));
  stage.prepend(header);document.body.appendChild(nav);
