@@ -356,7 +356,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R233" data-date="2026-12-14"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R234" data-date="2026-12-14"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -18283,6 +18283,32 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     html.v875-real[data-mobile-foundation-v932860][data-mobile-catalog-v932862][data-v875-view="catalogo"] #fundFilterShell #radarQuickFiltersR229 #mc135AutoCount{font-size:10px!important}
   }
 }
+}
+</style>
+
+<!-- R234: tokens compartilhados dos modais mobile de filtros e ordenação. -->
+<style id="radar-catalog-drawers-r234">
+@media(max-width:820px){
+ html[data-mobile-catalog-v932862].v875-real[data-v875-view="catalogo"] body #sec-fundos#sec-fundos#sec-fundos#sec-fundos#sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell[data-mc862-open] #mc867FilterFooter #mc867FilterApply,
+ html[data-mobile-foundation-v932860][data-mobile-catalog-v932862][data-v875-view="catalogo"] body #mc868Dialog footer .mc868-primary{background:var(--radar-accent,#82b8dc)!important;background-image:none!important;border-color:var(--radar-accent,#82b8dc)!important;color:var(--radar-accent-ink,#102334)!important;box-shadow:none!important}
+ html[data-mobile-catalog-v932862].v875-real[data-v875-view="catalogo"] body #sec-fundos#sec-fundos#sec-fundos#sec-fundos#sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell[data-mc862-open] .mobile-audience-chip-row-v612 button[aria-pressed=true],
+ html[data-mobile-foundation-v932860][data-mobile-catalog-v932862][data-v875-view="catalogo"] body #mc868Dialog .mc868-option[aria-pressed=true]{background:var(--radar-accent-soft,#192f43)!important;border-color:var(--radar-accent-border,#456b86)!important;color:var(--radar-accent,#82b8dc)!important}
+ html[data-mobile-foundation-v932860][data-mobile-catalog-v932862][data-v875-view="catalogo"] body #mc868Dialog .mc868-option[aria-pressed=true]::after{border-color:var(--radar-accent,#82b8dc)!important;background:var(--radar-control,#101724)!important}
+ html[data-mobile-catalog-v932862].v875-real[data-v875-view="catalogo"] body #sec-fundos#sec-fundos#sec-fundos#sec-fundos#sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell[data-mc862-open] #mc867FilterFooter button:focus-visible,
+ html[data-mobile-catalog-v932862].v875-real[data-v875-view="catalogo"] body #sec-fundos#sec-fundos#sec-fundos#sec-fundos#sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell[data-mc862-open] .mc868-trigger:focus-visible,
+ html[data-mobile-catalog-v932862].v875-real[data-v875-view="catalogo"] body #sec-fundos#sec-fundos#sec-fundos#sec-fundos#sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell[data-mc862-open] #strategyToggleV901:focus-visible,
+ html[data-mobile-foundation-v932860][data-mobile-catalog-v932862][data-v875-view="catalogo"] body #mc868Dialog button:focus-visible{outline:2px solid var(--radar-accent,#82b8dc)!important;outline-offset:2px!important}
+ html[data-mobile-foundation-v932860][data-mobile-catalog-v932862][data-v875-view="catalogo"] body #sec-fundos #fundFilterShell[data-mc862-open] #toggleSemDados:checked + :is(.toggle-slider,.toggle-sem-dados-slider-v127),
+ html[data-mobile-foundation-v932860][data-mobile-catalog-v932862][data-v875-view="catalogo"] body #sec-fundos #fundFilterShell[data-mc862-open] #mobileNoDataRowV442.is-on :is(.toggle-slider,.toggle-sem-dados-slider-v127){background:var(--radar-accent,#82b8dc)!important;background-image:none!important;border-color:var(--radar-accent,#82b8dc)!important}
+ html[data-mobile-foundation-v932860][data-mobile-catalog-v932862][data-v875-view="catalogo"] body #sec-fundos #fundFilterShell[data-mc862-open] #toggleSemDados:checked + :is(.toggle-slider,.toggle-sem-dados-slider-v127)::before,
+ html[data-mobile-foundation-v932860][data-mobile-catalog-v932862][data-v875-view="catalogo"] body #sec-fundos #fundFilterShell[data-mc862-open] #mobileNoDataRowV442.is-on :is(.toggle-slider,.toggle-sem-dados-slider-v127)::before{background:var(--radar-control,#172033)!important}
+ html[data-mobile-foundation-v932860][data-mobile-catalog-v932862][data-v875-view="catalogo"] body #sec-fundos #fundFilterShell[data-mc862-open] #toggleSemDados:focus-visible + :is(.toggle-slider,.toggle-sem-dados-slider-v127){outline:2px solid var(--radar-accent,#82b8dc)!important;outline-offset:2px!important}
+ html[data-mobile-catalog-v932862].v875-real[data-v875-view="catalogo"] body #sec-fundos#sec-fundos#sec-fundos#sec-fundos#sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell[data-mc862-open] :is(#mobileCategorySelectV74,#mobileRiskSelectV198,#strategyToggleV901){appearance:none!important;-webkit-appearance:none!important;background-image:none!important}
+ html[data-mobile-catalog-v932862].v875-real[data-v875-view="catalogo"] body #sec-fundos#sec-fundos#sec-fundos#sec-fundos#sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell[data-mc862-open] #strategyToggleV901{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;text-align:left!important}
+ html[data-mobile-catalog-v932862].v875-real[data-v875-view="catalogo"] body #sec-fundos#sec-fundos#sec-fundos#sec-fundos#sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell[data-mc862-open] #strategyToggleV901 #strategyLabelV901{min-width:0!important;flex:1 1 auto!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+ html[data-mobile-catalog-v932862].v875-real[data-v875-view="catalogo"] body #sec-fundos#sec-fundos#sec-fundos#sec-fundos#sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell[data-mc862-open] :is(.mobile-category-select-wrap-v74,.mobile-risk-select-v198) .mc868-trigger::after,
+ html[data-mobile-catalog-v932862].v875-real[data-v875-view="catalogo"] body #sec-fundos#sec-fundos#sec-fundos#sec-fundos#sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell[data-mc862-open] #strategyToggleV901 > span[aria-hidden=true]{content:""!important;display:block!important;position:static!important;width:16px!important;height:16px!important;flex:0 0 16px!important;margin:0!important;padding:0!important;border:0!important;transform:none!important;font-size:0!important;line-height:0!important;pointer-events:none!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a9b9cf' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat center / 16px 16px!important}
+ html[data-mobile-catalog-v932862].v875-real[data-v875-view="catalogo"] body #sec-fundos#sec-fundos#sec-fundos#sec-fundos#sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell[data-mc862-open] #strategyToggleV901[aria-expanded=true] > span[aria-hidden=true]{transform:rotate(180deg)!important}
 }
 </style>
 </body>
