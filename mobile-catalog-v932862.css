@@ -333,3 +333,35 @@ html[data-mobile-catalog-v932862].v875-real[data-v875-view="catalogo"] body #sec
 #mc868Dialog .mc871-sort-hint{font:400 12px/1.4 Inter,system-ui,sans-serif;color:#aebbd0;margin:0}
 #mc868Dialog[data-mc871-sort] .mc868-directions .mc868-option{min-height:44px}
 }
+
+/* R226 — uma linha de filtros rápidos; mantém os controles existentes. */
+@media (max-width:820px) {
+ html[data-mobile-catalog-v932862] #mc226QuickActions {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:5px; grid-column:1/-1; width:100%; min-width:0;
+ }
+ html[data-mobile-catalog-v932862] #mc226QuickActions>button {
+  box-sizing:border-box; min-width:0; max-width:100%; min-height:44px;
+  white-space:normal; overflow-wrap:normal;
+ }
+ html[data-mobile-catalog-v932862] #mc226QuickActions #mc135Auto {
+  gap:4px!important; padding:4px 6px!important; font-size:11px!important;
+  border-radius:999px!important;
+ }
+ html[data-mobile-catalog-v932862] #mc226QuickActions #mc135Auto .mc135-label {
+  overflow-wrap:normal; white-space:normal; line-height:1.25;
+ }
+ html[data-mobile-catalog-v932862] #mc226QuickActions #mc135AutoCount {
+  flex:0 0 auto; white-space:nowrap;
+ }
+ html[data-mobile-catalog-v932862] #mobileFundCards .mc120Chevron {
+  color:var(--radar-info,#aebbd0); font-size:19px; line-height:1;
+  text-align:center; transition:transform 120ms ease;
+ }
+ html[data-mobile-catalog-v932862] #mobileFundCards[data-mc120-list]>.fund-card-mobile-v26[data-mc120-expanded]>.mc120Row .mc120Chevron {
+  transform:rotate(90deg);
+ }
+}
+@media (prefers-reduced-motion:reduce) {
+ #mc226QuickActions~* .mc120Chevron,#mobileFundCards .mc120Chevron {transition:none}
+}
