@@ -355,6 +355,16 @@ function mc179StatusRow(el,value){
  mobileStyle(value,'flex-shrink','0');
  mobileStyle(value,'max-width','53%');
 }
+// R242 — formatação monetária apenas visual, sem arredondar a precisão da cota.
+function mc242Cota(raw){
+ const text=String(raw??'').trim().replace(/^R\$\s*/,'');
+ const m=text.match(/^(\d+|\d{1,3}(?:\.\d{3})+)(?:,(\d+))?$/);
+ const decimal=m?null:text.match(/^(\d+)\.(\d+)$/);
+ if(!m&&!decimal)return null;
+ const integer=(m?m[1]:decimal[1]).replace(/\./g,'').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+ const fraction=(m?m[2]:decimal[2])||'00';
+ return 'R$ '+integer+','+fraction.padEnd(2,'0');
+}
 function refineDetails(card){
  const panel=card.querySelector('.fund-card-list-expanded');
  const main=card.querySelector('.fund-card-list-actions .fund-card-detail-btn');
@@ -388,7 +398,12 @@ function refineDetails(card){
   if(spec){
    detailOrder(el,spec[1]);if(spec[1]===21)cotaMetric=el;
    const value=el.querySelector('.fund-metric-value');
-   if(spec[1]===23&&value){
+   if(spec[1]===21&&value&&!value.children.length){
+     mobileCopy(label,spec[0]);
+     const raw=copyOriginals.get(value)?.original??value.textContent;
+     const formatted=mc242Cota(raw);
+     if(formatted)mobileCopy(value,formatted);
+    }else if(spec[1]===23&&value){
     const raw=copyOriginals.get(value)?.original??value.textContent;
     const formatted=mc869Patrimonio(raw);
     mobileCopy(label,formatted?'Patrimônio líquido':spec[0]);
