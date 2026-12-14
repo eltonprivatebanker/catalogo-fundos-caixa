@@ -18441,10 +18441,14 @@ html.v875-real[data-mobile-foundation-v932860][data-v875-view="comparador"] body
 
 <!-- D01: busca global e descoberta fora dos filtros, exclusivamente desktop -->
 <style id="desktop-discovery-d01-style">
-#desktopHomeSearchD01,#desktopSearchHelpD01,#desktopOutsideD01{display:none!important}
+#desktopHomeSearchD01,#desktopSearchHelpD01,#desktopOutsideD01,#desktopCatalogTitleD021{display:none!important}
 @media(min-width:821px){
 html.v875-real[data-v875-view="inicio"] #desktopHomeSearchD01,html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){display:block!important;padding:16px 20px;margin:12px 0;border:1px solid var(--shell-border-v932847,#2b374c);background:#111827;border-radius:var(--shell-radius-v932847,12px);color:#eef2fb}
 html.v875-real[data-v875-view="catalogo"] #desktopSearchHelpD01{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:9px 16px;align-items:center;margin:0 0 12px;padding:14px 16px;border:1px solid var(--shell-border-v932847,#2b374c);border-left:3px solid #e5a93c;border-radius:var(--shell-radius-v932847,12px);background:#111827;color:#aebbd0;font-size:13px;line-height:1.45}
+html.v875-real[data-v875-view="catalogo"] #desktopCatalogTitleD021{display:flex!important;align-items:center;gap:10px;margin:0 0 12px;color:#eef2fb}
+#desktopCatalogTitleD021 h1{font:650 22px/1.3 Inter,system-ui,sans-serif;margin:0;color:#eef2fb}
+#desktopCatalogTitleD021>span{display:grid;place-items:center;color:#e5a93c;width:32px;height:32px;border:1px solid #6f5731;border-radius:8px;background:#24221f}
+#desktopCatalogTitleD021 svg{width:19px;height:19px}
 #desktopSearchHelpD01 .d02-search-heading{display:flex;align-items:center;gap:12px;min-width:0}
 #desktopSearchHelpD01 .d02-search-icon{display:grid;place-items:center;flex:0 0 38px;height:38px;border:1px solid #6f5731;border-radius:9px;background:#24221f;color:#e5a93c}
 #desktopSearchHelpD01 .d02-search-icon svg{width:20px;height:20px}
@@ -18533,8 +18537,9 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
   const n=btn('',()=>open(code(r)||(cnpj(r).length===14?cnpj(r):name(r)),true),'d01-row'),d=el('span');
   d.append(el('strong',name(r)),el('small',[code(r)?'SIICO '+code(r):'',audience(r),r.Categoria||''].filter(Boolean).join(' · ')));
   if(outside)d.append(el('small',reason(r)));
-  const cta=el('span',outside?'Localizar · limpa filtros':'Abrir no catálogo','d02-row-cta');
-  const arrow=el('b','→');arrow.setAttribute('aria-hidden','true');cta.append(arrow);
+  n.setAttribute('aria-label',name(r)+(outside?' — localizar e limpar filtros':' — abrir no catálogo'));
+  const cta=el('span',outside?'Localizar · limpa filtros':'','d02-row-cta');
+  const arrow=el('b','›');arrow.setAttribute('aria-hidden','true');cta.append(arrow);
   n.append(d,cta);return n;
  }
  function mountHome(){
@@ -18566,6 +18571,9 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
  function mountCatalog(){
   const shell=by('fundFilterShell'),input=by('searchInput');if(!shell||!input)return;
   if(!by('desktopSearchHelpD01')){
+   const titleBar=el('div','','d021-catalog-title');titleBar.id='desktopCatalogTitleD021';
+   const folder=el('span');folder.setAttribute('aria-hidden','true');folder.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 6h7l2 2h9v12H3z"/></svg>';
+   titleBar.append(folder,el('h1','Catálogo de fundos'));shell.before(titleBar);
    const help=el('section');help.id='desktopSearchHelpD01';help.setAttribute('aria-label','Busca no catálogo');
    const heading=el('div','','d02-search-heading'),icon=el('span','','d02-search-icon');
    icon.setAttribute('aria-hidden','true');icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>';
@@ -18627,7 +18635,7 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
  function disable(){
   observer?.disconnect();observer=null;clearTimeout(timer);
   document.removeEventListener('input',onInput,true);document.removeEventListener('click',onClick,true);document.removeEventListener('keydown',onKey);
-  ['desktopHomeSearchD01','desktopSearchHelpD01','desktopOutsideD01'].forEach(id=>by(id)?.remove());
+  ['desktopHomeSearchD01','desktopSearchHelpD01','desktopOutsideD01','desktopCatalogTitleD021'].forEach(id=>by(id)?.remove());
   const input=by('searchInput');if(input&&original){for(const [attr,value] of [['placeholder',original.placeholder],['aria-describedby',original.description]]){if(value===null)input.removeAttribute(attr);else input.setAttribute(attr,value);}}
   original=null;lastHome='';lastOutside='';
  }
