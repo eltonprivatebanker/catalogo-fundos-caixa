@@ -356,7 +356,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R240" data-date="2026-12-14"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R241" data-date="2026-12-14"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -18142,33 +18142,59 @@ html.v875-real[data-mobile-catalog-v932862][data-v875-view="catalogo"] body #mob
 const root=document.documentElement,mq=matchMedia('(max-width:820px)'),$=id=>document.getElementById(id);
 let frame=0,observer=null;
 function schedule(){if(!frame)frame=requestAnimationFrame(sync);}
+let leadersExpanded=false;
 function suggestions(){
- if(typeof allRows==='undefined'||!Array.isArray(allRows)||typeof comparSet==='undefined'||typeof comparToggle!=='function')return;
  const list=$('comparWorkspaceListV723'),empty=list?.querySelector('.compar-workspace-empty-v779'),idle=list?.classList.contains('is-discovery-idle-v779')&&!$('comparWorkspaceSearchV723')?.value.trim()&&!$('comparWorkspaceCategoryV723')?.value&&!$('comparWorkspaceRiskV723')?.value;
  const prior=$('radarQuickCompareR229');
- if(!idle||!empty||comparSet.size>=2){prior?.remove();return;}
- const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
- const cleanName=name=>String(name||'').trim().replace(/[\s\-–—]+$/,'').trim();
- const candidates=allRows.map((row,idx)=>({row,idx,name:String(row.Fundo||''),cat:norm(row.Categoria)})).filter(x=>x.name&&!comparSet.has(x.idx)&&(window.__mobileExclusionsV9328117?.catalogAllows(x.row)??true)&&!(typeof v9328Info==='function'&&v9328Info(x.row)?.tipo==='fii')&&typeof toNum==='function'&&Number.isFinite(toNum(x.row['Acum. 12M (%)'])));
- // Exemplos diversificados, sem ordenar por rentabilidade nem indicar recomendação.
- candidates.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
- const chosen=[],names=new Set();
- for(const group of [/renda fixa/,/multimercado/]){
-  let n=0;
-  for(const item of candidates){if(n>=2)break;if(!group.test(item.cat)||names.has(item.name))continue;chosen.push(item);names.add(item.name);n++;}
+ if(!idle||!empty){leadersExpanded=false;prior?.remove();return;}
+ if(typeof allRows==='undefined'||!Array.isArray(allRows)||typeof comparSet==='undefined'||typeof comparToggle!=='function'||typeof window.__rankingMobileSnapshotV932887!=='function'){prior?.remove();return;}
+ const exclusions=window.__mobileExclusionsV9328117?.catalog||{};
+ const snapshot=window.__rankingMobileSnapshotV932887({period:'12m',view:'lideres',universe:'todos',categories:[],risk:'',audience:'',strategies:[],amount:'',fee:'',liquidity:'',mono:!!exclusions.mono,fmp:!!exclusions.fmp,mobilePresentationV894:true});
+ if(!snapshot?.loaded||snapshot.invalid){prior?.remove();return;}
+ const clean=s=>String(s||'').trim().replace(/[\s\-–—]+$/,'').trim();
+ const seen=new Set(),items=[];
+ for(const entry of snapshot.rows||[]){
+  const row=entry.row,idx=allRows.indexOf(row),name=clean(row?.Fundo);
+  if(idx<0||seen.has(idx)||!name||!Number.isFinite(entry.value)||!(window.__mobileExclusionsV9328117?.catalogAllows(row)??true)||typeof v9328Info==='function'&&v9328Info(row)?.tipo==='fii')continue;
+  seen.add(idx);
+  const full=clean(typeof catalogShortFundNameV594==='function'?catalogShortFundNameV594(name):name)||name;
+  // Drop only trailing generic type/maturity tokens; preserve series, issuer and strategy.
+  const compact=full.replace(/(?:\s+(?:Longo Prazo|LP|RF|MM))+\s*$/i,'').trim()||full;
+  const selected=comparSet.has(idx),disabled=!selected&&(comparSet.size>=6||(typeof v93295CompareOK==='function'&&!v93295CompareOK(row)));
+  items.push({row,idx,name,full,compact,category:clean(row.Categoria),selected,disabled,value:entry.value});
  }
- if(!chosen.length){prior?.remove();return;}
- const key=JSON.stringify(chosen.map(x=>[x.idx,x.name]));
- if(prior?.parentNode===empty&&prior.dataset.key===key)return;
+ if(!items.length){prior?.remove();return;}
+ const duplicates=new Set(items.filter(item=>items.some(other=>other!==item&&other.compact===item.compact)).map(item=>item.compact));
+ const visible=leadersExpanded?items:items.slice(0,5);
+ const signature=JSON.stringify([leadersExpanded,items.map(x=>[x.idx,x.name,x.full,x.category,x.value,x.selected,x.disabled,x.row['Data Rentabilidade Ref']])]);
+ if(prior?.parentNode===list&&prior.dataset.key===signature)return;
  prior?.remove();
- const box=document.createElement('div');box.id='radarQuickCompareR229';box.dataset.key=key;box.setAttribute('role','group');box.setAttribute('aria-label','Sugestões de fundos para comparação');
- const label=document.createElement('small');label.textContent='Exemplos para começar · sem recomendação';box.append(label);
- for(const item of chosen){
-  const b=document.createElement('button');b.type='button';b.textContent='+ '+(cleanName(typeof catalogShortFundNameV594==='function'?catalogShortFundNameV594(item.name):item.name)||cleanName(item.name));b.title=item.name;b.setAttribute('aria-label','Adicionar '+item.name);
-  b.addEventListener('click',()=>{if(!mq.matches||root.dataset.v875View!=='comparador'||comparSet.size>=2||comparSet.has(item.idx))return;const current=allRows[item.idx];if(current!==item.row){box.remove();schedule();return;}if(!(window.__mobileExclusionsV9328117?.catalogAllows(current)??true))return;comparToggle(item.idx,current);schedule();});
-  box.append(b);
+ const box=document.createElement('section');box.id='radarQuickCompareR229';box.dataset.key=signature;box.setAttribute('aria-label','Líderes por categoria em 12 meses');
+ const header=document.createElement('div');header.className='r241-leader-heading';
+ const heading=document.createElement('strong');heading.textContent='Líderes por categoria';
+ const period=document.createElement('small');period.textContent='12 meses';header.append(heading,period);
+ const chips=document.createElement('div');chips.className='r241-leader-chips';box.append(header,chips);
+ for(const item of visible){
+  const button=document.createElement('button');button.type='button';button.className='r241-leader-chip';button.disabled=item.disabled;
+  const label=duplicates.has(item.compact)?item.full:item.compact;
+  const icon=document.createElement('span');icon.className='r241-leader-symbol';icon.setAttribute('aria-hidden','true');icon.textContent=item.selected?'✓':'+';
+  const title=document.createElement('span');title.textContent=label;button.append(icon,title);
+  button.title=item.full+' · '+item.category+(item.disabled?' · Não disponível para esta seleção':'');
+  button.setAttribute('aria-label',(item.selected?'Remover ':'Adicionar ')+item.full+' · '+item.category);
+  button.setAttribute('aria-pressed',String(item.selected));
+  button.addEventListener('click',()=>{
+   if(!mq.matches||root.dataset.v875View!=='comparador'||allRows[item.idx]!==item.row)return;
+   const current=allRows[item.idx],selected=comparSet.has(item.idx);
+   if(!selected&&(comparSet.size>=6||!(window.__mobileExclusionsV9328117?.catalogAllows(current)??true)||typeof v93295CompareOK==='function'&&!v93295CompareOK(current)))return;
+   comparToggle(item.idx,current);schedule();
+  });
+  chips.append(button);
  }
- empty.append(box);
+ if(items.length>5){
+  const more=document.createElement('button');more.type='button';more.className='r241-leader-more';more.textContent=leadersExpanded?'Ver menos':'Ver mais '+(items.length-5);
+  more.setAttribute('aria-expanded',String(leadersExpanded));more.addEventListener('click',()=>{leadersExpanded=!leadersExpanded;schedule();});chips.append(more);
+ }
+ const note=document.createElement('small');note.className='r241-leader-note';note.textContent='Rentabilidade histórica · Não é recomendação.';box.append(note);list.append(box);
 }
 function sync(){
  frame=0;
@@ -18209,7 +18235,7 @@ function init(){
  mq.addEventListener('change',schedule);
  document.addEventListener('elton:fund-cards-rendered',schedule);
  document.addEventListener('click',e=>{if(!mq.matches||root.dataset.v875View!=='rankings'||e.target.closest('button,a,input,select,textarea'))return;const row=e.target.closest('#mr887 .mr-row');row?.querySelector('button.mr889-fund')?.click();});
- window.addEventListener('pageshow',schedule);window.addEventListener('load',schedule);schedule();
+ window.addEventListener('pageshow',schedule);window.addEventListener('load',schedule);window.addEventListener('mobile-exclusions-v9328119',schedule);window.addEventListener('ranking-mobile-data-v932892',schedule);schedule();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
@@ -18393,6 +18419,23 @@ html[data-mobile-foundation-v932860] body>:is(dialog#mc876Dialog,dialog#mc868Dia
 html[data-mobile-foundation-v932860] body>:is(dialog#mc876Dialog,dialog#mc868Dialog) button:focus-visible{
  outline:2px solid var(--radar-accent,#82b8dc)!important;outline-offset:-2px!important
 }
+}
+</style>
+<style id="radar-comparator-leaders-r241">
+@media(max-width:820px){
+html.v875-real[data-mobile-foundation-v932860][data-v875-view="comparador"] body #v877-stage #comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723[data-mc866-active] #comparWorkspaceListV723:has(>#radarQuickCompareR229)>.compar-workspace-empty-v779{display:none!important}
+html.v875-real[data-mobile-foundation-v932860][data-v875-view="comparador"] body #v877-stage #comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723[data-mc866-active] #radarQuickCompareR229{box-sizing:border-box!important;display:grid!important;gap:7px!important;justify-content:stretch!important;width:100%!important;margin:2px 0 0!important;padding:9px!important;border:1px solid var(--radar-border,#344155)!important;border-radius:var(--radar-radius,12px)!important;background:var(--radar-surface,#131a28)!important;text-align:left!important}
+html.v875-real[data-mobile-foundation-v932860][data-v875-view="comparador"] body #v877-stage #comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723[data-mc866-active] #radarQuickCompareR229 .r241-leader-heading{display:flex;align-items:baseline;justify-content:space-between;gap:6px;min-width:0}
+html.v875-real[data-mobile-foundation-v932860][data-v875-view="comparador"] body #v877-stage #comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723[data-mc866-active] #radarQuickCompareR229 .r241-leader-heading>strong{color:var(--radar-text,#e5edf8);font:650 13px/1.3 Inter,system-ui,sans-serif}
+html.v875-real[data-mobile-foundation-v932860][data-v875-view="comparador"] body #v877-stage #comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723[data-mc866-active] #radarQuickCompareR229 .r241-leader-heading>small{color:var(--radar-accent,#82b8dc);white-space:nowrap;font:550 11px/1.3 Inter,system-ui,sans-serif}
+html.v875-real[data-mobile-foundation-v932860][data-v875-view="comparador"] body #v877-stage #comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723[data-mc866-active] #radarQuickCompareR229 .r241-leader-chips{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:4px 5px;min-width:0}
+html.v875-real[data-mobile-foundation-v932860][data-v875-view="comparador"] body #v877-stage #comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723[data-mc866-active] #radarQuickCompareR229 .r241-leader-chips>button{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;gap:4px!important;width:auto!important;max-width:100%!important;min-width:0!important;min-height:44px!important;height:auto!important;margin:0!important;padding:4px 8px!important;border:1px solid var(--radar-border,#344155)!important;border-radius:8px!important;background:var(--radar-control,#101724)!important;color:var(--radar-text,#e5edf8)!important;box-shadow:none!important;white-space:normal!important;text-align:left!important;font:550 11px/1.25 Inter,system-ui,sans-serif!important;overflow-wrap:anywhere!important}
+html.v875-real[data-mobile-foundation-v932860][data-v875-view="comparador"] body #v877-stage #comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723[data-mc866-active] #radarQuickCompareR229 .r241-leader-chips>button[aria-pressed=true]{background:var(--radar-accent-soft,#192f43)!important;border-color:var(--radar-accent-border,#456b86)!important;color:var(--radar-accent,#82b8dc)!important}
+html.v875-real[data-mobile-foundation-v932860][data-v875-view="comparador"] body #v877-stage #comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723[data-mc866-active] #radarQuickCompareR229 .r241-leader-symbol{color:var(--radar-accent,#82b8dc);font-size:15px;line-height:1;flex:none}
+html.v875-real[data-mobile-foundation-v932860][data-v875-view="comparador"] body #v877-stage #comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723[data-mc866-active] #radarQuickCompareR229 .r241-leader-chips>button:disabled{opacity:.55!important;cursor:default!important}
+html.v875-real[data-mobile-foundation-v932860][data-v875-view="comparador"] body #v877-stage #comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723[data-mc866-active] #radarQuickCompareR229 .r241-leader-chips>button:focus-visible{outline:2px solid var(--radar-accent,#82b8dc)!important;outline-offset:-2px!important}
+html.v875-real[data-mobile-foundation-v932860][data-v875-view="comparador"] body #v877-stage #comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723[data-mc866-active] #radarQuickCompareR229 .r241-leader-chips>.r241-leader-more{color:var(--radar-accent,#82b8dc)!important;background:transparent!important;border-color:transparent!important}
+html.v875-real[data-mobile-foundation-v932860][data-v875-view="comparador"] body #v877-stage #comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723[data-mc866-active] #radarQuickCompareR229 .r241-leader-note{font:400 10px/1.3 Inter,system-ui,sans-serif;color:var(--radar-muted,#aebbd0)}
 }
 </style>
 </body>
