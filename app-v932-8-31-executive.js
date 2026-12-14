@@ -4436,7 +4436,7 @@ function setCdiSort(dir){
     if(typeof allRows === 'undefined' || !Array.isArray(allRows)) return [];
     const f=rankExtraStateV932815();
     return allRows.filter(function(r){ return typeof temDados === 'function' ? temDados(r) : true; })
-      .filter(r=>universeOkV685(r)).filter(r=>categoryOkV685(r)).filter(riskOk)
+      .filter(r=>universeOkV685(r)).filter(r=>categoryOkV685(r)).filter(riskOk).filter(r=>window.__desktopD05?.allows(r,'rankings')??true)
       .filter(r=>!rankAudienceV932815||catalogAudienceMatchesV553(r,rankAudienceV932815))
       .filter(r=>rankExtraMatchesV932815(r,f));
   }
@@ -12213,6 +12213,7 @@ function comparQuickAddRenderV724(){
   const matches = rows.map((row,idx)=>({row,idx})).filter(({row,idx})=>{
     if(comparSet.has(idx)) return false;
     if(!(window.__mobileExclusionsV9328117?.catalogAllows(row)??true)&&!comparSet.has(idx))return false;
+        if(!(window.__desktopD05?.allows(row,'comparador')??true)&&!comparSet.has(idx))return false;
     return comparSearchMatchV725(row,q);
   }).sort((a,b)=>radarActiveSearchScore(b.row,q)-radarActiveSearchScore(a.row,q)).slice(0,8);
   if(!matches.length){
@@ -12657,6 +12658,7 @@ function comparPickerRenderV721(){
 
   let matches = rows.map((row,idx)=>({row,idx})).filter(({row,idx})=>{
     if(!(window.__mobileExclusionsV9328117?.catalogAllows(row)??true)&&!comparSet.has(idx))return false;
+        if(!(window.__desktopD05?.allows(row,'comparador')??true)&&!comparSet.has(idx))return false;
     if(category && String(row['Categoria']||'')!==category) return false;
     if(!search) return true;
     return comparSearchMatchV725(row,search);
@@ -12815,7 +12817,7 @@ function comparWorkspaceRenderV723(options={}){
 
   // V779 — descoberta sob demanda:
   // a lista só abre com 2+ caracteres OU com Categoria/Perfil ativos.
-  const hasFilters=!!(category || risk);
+  const hasFilters=!!(category || risk || window.__desktopD05?.enabled('comparador'));
   const hasQualifiedSearch=rawSearch.length>=2;
   const discoveryActive=hasQualifiedSearch || hasFilters;
   const waitingForSecondChar=rawSearch.length===1 && !hasFilters;
@@ -12823,6 +12825,7 @@ function comparWorkspaceRenderV723(options={}){
   let matches=discoveryActive
     ? rows.map((row,idx)=>({row,idx})).filter(({row,idx})=>{
         if(!(window.__mobileExclusionsV9328117?.catalogAllows(row)??true)&&!comparSet.has(idx))return false;
+        if(!(window.__desktopD05?.allows(row,'comparador')??true)&&!comparSet.has(idx))return false;
         if(category && String(row['Categoria']||'')!==category) return false;
         const rowRisk=String(row['Perfil de Risco']||row['Perfil']||'Sem classificação');
         if(risk && rowRisk!==risk) return false;
