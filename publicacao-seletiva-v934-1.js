@@ -55,7 +55,7 @@ function labels(){
  const version=document.getElementById("platformVersionV917");if(version&&version.textContent!=="v934.1 · seletiva")version.textContent="v934.1 · seletiva";
  const label=document.querySelector("#desktopNavUpdateBoxV730 .desktop-nav-update-label-v730");if(label&&label.textContent!=="COTAS · ÚLTIMA REFERÊNCIA")label.textContent="COTAS · ÚLTIMA REFERÊNCIA";
  const note=document.querySelector("#desktopNavUpdateBoxV730 .v9328a-base-notice");if(note&&note.textContent!=="Em conferência")note.textContent="Em conferência";
- const proc=document.querySelector(".v93283-processing > span");if(proc&&proc.textContent!=="Validado em")proc.textContent="Validado em";
+ const proc=document.querySelector(".v93283-processing > span");const desktop=matchMedia("(min-width:821px)").matches&&!matchMedia("(pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)").matches;const processingLabel=desktop?"Processado em":"Validado em";if(proc&&proc.textContent!==processingLabel)proc.textContent=processingLabel;
 }
 window.__v93295Ready=(data,dates)=>{
  const n=panel(),select=n.querySelector("select");
