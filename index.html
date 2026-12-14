@@ -18478,7 +18478,12 @@ html.v875-real[data-v875-view="catalogo"] #desktopSearchHelpD01{display:flex!imp
  const cnpj=r=>String(r.CNPJ||r.cnpj||r.nu_cnpj||'').replace(/\D/g,'');
  const identity=r=>code(r)+'|'+cnpj(r)+'|'+norm(name(r));
  const audiences=['PF','PJ','Private','Qualificado','Institucional'];
- const audience=r=>audiences.filter(a=>typeof catalogAudienceMatchesV553==='function'&&catalogAudienceMatchesV553(r,a)).join(' · ')||String(r.Perfis||r.Perfil||r['Público Alvo']||'Não informado');
+ function audience(r){
+  const raw=r.__fundosMeta?.lista_publico_alvo||r['Público Alvo']||r['Publico Alvo']||r.lista_publico_alvo||r.Segmentos||'';
+  let parts=Array.isArray(raw)?raw:[];if(!parts.length&&raw){try{const parsed=JSON.parse(raw);parts=Array.isArray(parsed)?parsed:[raw];}catch(_){parts=String(raw).split(/\s*[·;,|]\s*/);}}
+  const exact=[...new Set(parts.map(v=>String(v||'').trim()).filter(Boolean))];
+  return exact.join(' · ')||audiences.filter(a=>typeof catalogAudienceMatchesV553==='function'&&catalogAudienceMatchesV553(r,a)).join(' · ')||String(r.Perfis||r.Perfil||'Não informado');
+ }
  const matches=q=>q&&typeof radarActiveSearchScore==='function'?rows().map(r=>({r,s:radarActiveSearchScore(r,q)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).map(x=>x.r):[];
  let observer=null,timer=0,homeLimit=5,outLimit=5,lastHome='',lastOutside='',original=null;
  function schedule(delay=40){if(!mq.matches)return;clearTimeout(timer);timer=setTimeout(sync,delay);}
@@ -18488,7 +18493,7 @@ html.v875-real[data-v875-view="catalogo"] #desktopSearchHelpD01{display:flex!imp
   input.value=q;input.dispatchEvent(new Event('input',{bubbles:true}));
   schedule(450);
  }
- function reset(){(by('clearFiltersTop')||by('clearAllV903'))?.click();}
+ function reset(){if(window.__favListMode&&typeof window.toggleFavList==='function')window.toggleFavList(false);(by('clearFiltersTop')||by('clearAllV903'))?.click();}
  function open(q,clear){
   if(!mq.matches)return;
   if(view()!=='catalogo')(document.querySelector('#v875-home [data-v875-go="catalogo"]')||document.querySelector('#desktopAnchorNavV131 [data-anchor-target="sec-fundos"]'))?.click();
@@ -18496,7 +18501,7 @@ html.v875-real[data-v875-view="catalogo"] #desktopSearchHelpD01{display:flex!imp
  }
  function reason(r){
   const why=[];
-  if(typeof activePerfil!=='undefined'&&activePerfil&&!catalogAudienceMatchesV553(r,activePerfil))why.push('Público selecionado: '+activePerfil+'; classificação: '+audience(r));
+  if(typeof activePerfil!=='undefined'&&activePerfil&&!catalogAudienceMatchesV553(r,activePerfil))why.push('Público selecionado: '+activePerfil+'; público cadastrado: '+audience(r));
   if(typeof activeCat!=='undefined'&&activeCat&&norm(r.Categoria)!==norm(activeCat))why.push('Categoria selecionada: '+activeCat+'; fundo: '+(r.Categoria||'não informada'));
   if(typeof activeBenchmark!=='undefined'&&activeBenchmark&&typeof detectarBenchmarkFundo==='function'&&detectarBenchmarkFundo(r).label!==activeBenchmark)why.push('Benchmark diferente de '+activeBenchmark);
   if(typeof activeRisco!=='undefined'&&activeRisco&&typeof perfilRiscoCorrespondeV198==='function'&&!perfilRiscoCorrespondeV198(r['Perfil de Risco'],activeRisco))why.push('Perfil de risco diferente de '+activeRisco);
