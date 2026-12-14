@@ -18487,6 +18487,8 @@ html.v875-real[data-v875-view="catalogo"] body #sec-fundos #fundFilterShell #sea
 #desktopHomeSearchD01 .d01-actions,#desktopOutsideD01 .d01-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;color:#aebbd0;font-size:12px}
 #desktopHomeSearchD01 kbd{font:500 11px/1.5 Inter,system-ui,sans-serif;color:#aebbd0;border:1px solid #43516a;border-radius:5px;padding:3px 6px;white-space:nowrap}
 #desktopSearchHelpD01 strong{font-weight:650;color:#eef2fb}
+#tableBody .fundo-cell-meta .d04-fund-code{display:inline-flex;align-items:center;white-space:nowrap;border:1px solid #43516a;border-radius:5px;padding:3px 5px;background:#151e2c;color:#e5b45e;font:500 11px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;vertical-align:middle;flex:none}
+#tableBody .fundo-cell-meta{flex-wrap:wrap}
 #desktopOutsideD01 button.d01-row,#desktopHomeSearchD01 button.d01-row{display:flex!important;align-items:center;justify-content:space-between;gap:8px 16px;padding:12px 14px!important;margin:5px 0;width:100%;min-width:0;box-sizing:border-box;text-align:left!important;border:1px solid #29364a!important;border-radius:9px;background:#151e2c!important;cursor:pointer}
 #desktopOutsideD01 button.d01-row:hover,#desktopHomeSearchD01 button.d01-row:hover{background:#1b2839!important;border-color:#a38249!important}
 #desktopOutsideD01 .d01-row>span:first-child,#desktopHomeSearchD01 .d01-row>span:first-child{min-width:0;overflow-wrap:anywhere}
@@ -18509,7 +18511,17 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
  const query=()=>typeof activeSearch!=='undefined'?String(activeSearch||'').trim():'';
  const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
  const name=r=>String(r.Fundo||r.Nome||r['Nome do Fundo']||r.no_fundo||'Fundo sem nome');
- const code=r=>{const raw=typeof radarIdentifiers==='function'?radarIdentifiers(r).codes[0]:r.codfundo;return raw?(typeof radarCodeDisplay==='function'?radarCodeDisplay(raw):String(raw)):'';};
+ // D04: mesma precedência e formato de mr150Code (mobile), sem alterar o motor mobile.
+ function desktopFundCodeInfo(r){
+ const valid=v=>/^\d{1,12}$/.test(String(v??'').trim())?String(v).trim().replace(/^0+(?=\d)/,'').padStart(4,'0'):'';
+ for(const key of ['Código SIART','Codigo SIART','SIART']){const v=valid(r?.[key]);if(v)return {value:v,label:'SIART'};}
+ const catalogCode=valid(r?.codfundo)||valid(r?.__fundosMeta?.codfundo);if(catalogCode)return {value:catalogCode,label:'SIART'};
+ for(const raw of [r?.__fundosMeta?.co_siico00,r?.co_siico00,r?.__fundosMeta?.co_siico,r?.co_siico,r?.['Código SIICO'],r?.['Codigo SIICO'],r?.SIICO]){const v=valid(raw);if(v)return {value:v,label:'SIICO'};}
+ for(const key of ['Código do Produto','Codigo do Produto','Código Produto','Codigo Produto','Código do Fundo','Codigo do Fundo']){const v=valid(r?.[key]);if(v)return {value:v,label:'Código cadastral'};}
+ return null;
+}
+ const code=r=>{const info=desktopFundCodeInfo(r);if(info)return info.value;const raw=typeof radarIdentifiers==='function'?radarIdentifiers(r).codes[0]:r.codfundo;return raw?(typeof radarCodeDisplay==='function'?radarCodeDisplay(raw):String(raw)):'';};
+ const codeLabel=r=>{const info=desktopFundCodeInfo(r);if(info)return (info.label==='Código cadastral'?'Cód.':info.label)+' '+info.value;const raw=code(r);return raw?'Cód. '+raw:'';};
  const cnpj=r=>String(r.CNPJ||r.cnpj||r.nu_cnpj||'').replace(/\D/g,'');
  const identity=r=>code(r)+'|'+cnpj(r)+'|'+norm(name(r));
  const audiences=['PF','PJ','Private','Qualificado','Institucional'];
@@ -18546,7 +18558,7 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
  }
  function row(r,outside){
   const n=btn('',()=>open(code(r)||(cnpj(r).length===14?cnpj(r):name(r)),true),'d01-row'),d=el('span');
-  d.append(el('strong',name(r)),el('small',[code(r)?'SIICO '+code(r):'',audience(r),r.Categoria||''].filter(Boolean).join(' · ')));
+  d.append(el('strong',name(r)),el('small',[codeLabel(r),audience(r),r.Categoria||''].filter(Boolean).join(' · ')));
   if(outside)d.append(el('small',reason(r)));
   n.setAttribute('aria-label',name(r)+(outside?' — localizar e limpar filtros':' — abrir no catálogo'));
   const cta=el('span',outside?'Localizar · limpa filtros':'','d02-row-cta');
@@ -18559,7 +18571,7 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
   const label=el('label','Buscar fundos do portfólio CAIXA');label.htmlFor='desktopHomeQueryD01';
   const help=el('p','Consulta exclusiva aos fundos deste catálogo.');help.id='desktopHomeHelpD01';
   const form=el('form');form.setAttribute('role','search');
-  const input=el('input');input.id='desktopHomeQueryD01';input.type='search';input.placeholder='Nome, código SIICO/SIART ou CNPJ';input.autocomplete='off';input.setAttribute('aria-describedby',help.id);
+  const input=el('input');input.id='desktopHomeQueryD01';input.type='search';input.placeholder='Nome, código ou CNPJ';input.autocomplete='off';input.setAttribute('aria-describedby',help.id);
   const submit=el('button','Buscar');submit.type='submit';
   form.append(input,submit);form.addEventListener('submit',e=>{e.preventDefault();if(input.value.trim())open(input.value.trim(),true);else input.focus();});
   const examples=el('div','','d01-actions');examples.append(el('span','Exemplos:'));
@@ -18598,7 +18610,7 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
   }
   if(!by('desktopOutsideD01')){const p=el('section');p.id='desktopOutsideD01';p.hidden=true;p.setAttribute('aria-label','Resultados fora dos filtros');shell.after(p);}
   if(!original)original={placeholder:input.getAttribute('placeholder'),description:input.getAttribute('aria-describedby')};
-  const ph='Buscar por nome, código SIICO/SIART ou CNPJ...';if(input.placeholder!==ph)input.placeholder=ph;
+  const ph='Buscar por nome, código ou CNPJ...';if(input.placeholder!==ph)input.placeholder=ph;
   const desc=[original.description,'desktopSearchDescriptionD02'].filter(Boolean).join(' ');if(input.getAttribute('aria-describedby')!==desc)input.setAttribute('aria-describedby',desc);
  }
  function labels(){
@@ -18613,8 +18625,12 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
   if(by('applicationLimitV902')?.value.trim())a.push('Valor para investir');
   return a;
  }
+ function syncDesktopCodes(){
+  const byCnpj=new Map();for(const r of rows()){const key=cnpj(r),label=codeLabel(r);if(key.length!==14||!label)continue;if(!byCnpj.has(key))byCnpj.set(key,label);else if(byCnpj.get(key)!==label)byCnpj.set(key,null);}
+  document.querySelectorAll('#tableBody .fundo-cell-meta').forEach(meta=>{const c=meta.querySelector('.fundo-cnpj-sub'),key=c?.textContent.replace(/\D/g,'')||'',label=byCnpj.get(key),old=meta.querySelector('.d04-fund-code');if(!label){old?.remove();return;}if(old){if(old.textContent!==label)old.textContent=label;return;}const badge=el('span',label,'d04-fund-code');badge.title=label;c.before(badge);});
+ }
  function syncCatalog(){
-  mountCatalog();const panel=by('desktopOutsideD01');if(!panel)return;
+  mountCatalog();syncDesktopCodes();const panel=by('desktopOutsideD01');if(!panel)return;
   const input=by('searchInput'),q=query();if(input&&input.value.trim()!==q)return;
   const a=labels(),state=by('desktopSearchFilterStateD01'),txt=a.length?'Filtros ativos: '+a.join(' · '):'';
   if(state&&state.textContent!==txt)state.textContent=txt;
@@ -18654,6 +18670,7 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
   ['desktopHomeSearchD01','desktopSearchHelpD01','desktopOutsideD01','desktopCatalogTitleD021'].forEach(id=>by(id)?.remove());
   const input=by('searchInput');if(input&&original){for(const [attr,value] of [['placeholder',original.placeholder],['aria-describedby',original.description]]){if(value===null)input.removeAttribute(attr);else input.setAttribute(attr,value);}}
   for(const [node,value] of scopeText)node.textContent=value;scopeText.clear();
+  document.querySelectorAll('#tableBody .d04-fund-code').forEach(n=>n.remove());
   original=null;lastHome='';lastOutside='';
  }
  mq.addEventListener('change',()=>mq.matches?enable():disable());
