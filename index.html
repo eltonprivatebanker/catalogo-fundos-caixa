@@ -238,7 +238,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R219" data-date="2026-12-13"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R220" data-date="2026-12-13"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -8103,6 +8103,7 @@ html body #sec-fundos #mainTable#mainTable td.col-fundo a.fundo-cell-name .deskt
   unifyWorkspace();
   window.addEventListener('click',clickCapture,true);
   window.__openSourcesV932826=function(){navigate('fontes',null,true);};
+  window.__radarNavigateR220=function(page){if(mobileHistoryMq.matches&&['catalogo','comparador','rankings','mercado'].includes(page))navigate(page,page==='mercado'?'indicadores':null,true);};
    window.addEventListener('resize',function(){v884NormalizeCatalog();v885NormalizeComparator();normalizeMarketShellV932855();},{passive:true});
   var initial=window.__routesV932825.resolve(location.hash)||[mobileHistoryMq.matches?'catalogo':'inicio'];
   navigate(initial[0],initial[1]||null,mobileHistoryMq.matches?'initial':true);
@@ -11752,7 +11753,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(loaded||!mq.matches)return;
   loaded=true;
   const script=document.createElement('script');
-  script.src='mobile-foundation-r219.js?v=R219';
+  script.src='mobile-foundation-r220.js?v=R220';
   script.onerror=function(){loaded=false;script.remove();};
   document.head.appendChild(script);
  }
@@ -17909,9 +17910,9 @@ html[data-mobile-foundation-v932860]:not([data-pwa124-installed]) body #v877-sta
 #radarInstallInviteR214 .ri216-info{font:500 13px/1 system-ui,sans-serif!important}
 }
 </style>
-<style id="radarSwipeR219">
+<style id="radarSwipeR220">
 @media (max-width:820px) and (pointer:coarse){
- html[data-mobile-foundation-v932860] #v877-stage{touch-action:pan-y pinch-zoom;}
+ html[data-mobile-foundation-v932860] #v877-stage{touch-action:pan-y pinch-zoom!important;}
 }
 </style>
 </body>
