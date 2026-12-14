@@ -238,7 +238,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R216" data-date="2026-12-13"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R217" data-date="2026-12-13"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -14384,13 +14384,13 @@ const root=document.documentElement,mode=matchMedia('(display-mode: standalone)'
 const key='radar.install.invite.dismissed.v1';
 let promptEvent=null,banner=null,aboutRow=null,aboutHelp=null,privacy=null,stageObserver=null,observedStage=null,frame=0,busy=false,accepted=false,dismissed=false;
 try{dismissed=localStorage.getItem(key)==='1';}catch(_){}
-function installed(){return mode.matches||navigator.standalone===true||accepted;}
+function installed(){return mode.matches||navigator.standalone===true;}
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt)n.textContent=txt;return n;}
 function icon(type){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('fill','none');s.setAttribute('stroke','currentColor');s.setAttribute('stroke-width','1.7');s.setAttribute('stroke-linecap','round');s.setAttribute('stroke-linejoin','round');s.setAttribute('aria-hidden','true');const p=document.createElementNS(s.namespaceURI,'path');p.setAttribute('d',type==='phone'?'M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM10 17h4':type==='close'?'m6 6 12 12M18 6 6 18':'M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4');s.append(p);return s;}
 function fallbackText(){
  const apple=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  if(apple)return 'Abra o Radar Fundos no Safari. Toque em Compartilhar e escolha Adicionar à Tela de Início. Se aparecer a opção Abrir como aplicativo, mantenha-a ativada.';
- return 'Abra o Radar Fundos no Chrome. No menu de três pontos, escolha Instalar aplicativo ou Adicionar à tela inicial. Se aparecerem duas opções, escolha Instalar, em vez de Criar atalho. Caso a opção não esteja disponível, você pode continuar pelo navegador.';
+ return 'Abra o Radar Fundos diretamente no Chrome. No menu de três pontos, escolha Adicionar à tela inicial e, se disponível, Instalar aplicativo (não Criar atalho). Depois, procure Radar Fundos na lista de aplicativos do celular. Se o navegador oferecer apenas um atalho, você pode continuar pelo site e tentar instalar novamente mais tarde.';
 }
 function dismiss(){dismissed=true;try{localStorage.setItem(key,'1');}catch(_){}schedule();}
 function showHelp(){
@@ -14476,7 +14476,7 @@ function sync(){
   if(!banner)banner=makeBanner();
   if(header.nextElementSibling!==banner)header.after(banner);
   const main=['catalogo','comparador','rankings','mercado','inicio'].includes(root.dataset.v875View);
-  banner.hidden=!(on&&promptEvent&&!busy&&!dismissed&&main);
+  banner.hidden=!(on&&promptEvent&&!busy&&!accepted&&!dismissed&&main);
   banner.querySelector('.ri214-action').disabled=busy;
  }else if(banner)banner.hidden=true;
  mountAbout();mountPrivacy();
@@ -14485,6 +14485,14 @@ function sync(){
 function schedule(){if(!frame)frame=requestAnimationFrame(sync);}
 window.addEventListener('beforeinstallprompt',e=>{if(!mobile.matches||installed())return;e.preventDefault();promptEvent=e;schedule();});
 window.addEventListener('appinstalled',()=>{accepted=true;promptEvent=null;schedule();});
+// R217: suporte PWA mobile; não armazenar cotações, rentabilidades ou páginas em cache próprio.
+function registerRadarWorker(){
+ if(!mobile.matches||!window.isSecureContext||!('serviceWorker' in navigator))return;
+ const url=new URL('./radar-sw.js',document.baseURI);
+ navigator.serviceWorker.register(url,{scope:'./',updateViaCache:'none'}).catch(()=>{});
+}
+if(document.readyState==='complete')registerRadarWorker();else window.addEventListener('load',registerRadarWorker,{once:true});
+mobile.addEventListener?.('change',registerRadarWorker);
 [mode,mobile].forEach(m=>m.addEventListener?m.addEventListener('change',schedule):m.addListener(schedule));
 window.addEventListener('pageshow',schedule);
 function start(){
