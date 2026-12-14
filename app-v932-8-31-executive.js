@@ -4445,6 +4445,8 @@ function setCdiSort(dir){
       .filter(function(r){ return finite(r[campo]) !== null; })
       .sort(function(a,b){ return asc ? finite(a[campo]) - finite(b[campo]) : finite(b[campo]) - finite(a[campo]); });
   }
+  function desktopGovernanceD06(){return matchMedia('(min-width:821px)').matches&&!matchMedia('(pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)').matches;}
+  const desktopMinimumWarningsD06=new Set();
   function categoryWinners(rows, campo, geral){
     const map = new Map();
     geral.forEach(function(r){
@@ -4452,6 +4454,7 @@ function setCdiSort(dir){
       if(!map.has(cat)) map.set(cat, {cat:cat, row:r});
     });
     return Array.from(map.values()).sort(function(a,b){
+      if(desktopGovernanceD06()){const order=Object.values(RANK_CATEGORY_BY_FILTER_V197);const ai=order.indexOf(rankCategoriaCanonicaV197(a.cat)),bi=order.indexOf(rankCategoriaCanonicaV197(b.cat));return (ai<0?99:ai)-(bi<0?99:bi)||String(a.cat).localeCompare(String(b.cat),'pt-BR');}
       return finite(b.row[campo]) - finite(a.row[campo]);
     });
   }
@@ -4471,7 +4474,7 @@ function setCdiSort(dir){
     }
     if(universeSelect && !universeSelect.dataset.v685Initialized){
       const legacyUniverse = String(typeof activeRankFilter !== 'undefined' ? (activeRankFilter || 'todos') : 'todos');
-      universeSelect.value = ['sem-fmp','diversificados'].includes(legacyUniverse) ? legacyUniverse : 'todos';
+      universeSelect.value = ['sem-fmp','diversificados','abertos'].includes(legacyUniverse) ? legacyUniverse : desktopGovernanceD06()?'abertos':'todos';
       universeSelect.dataset.v685Initialized = '1';
     }
     const viewSelect = q('#rankingViewSelectV790');
@@ -4538,6 +4541,7 @@ function setCdiSort(dir){
   function rankingDisplayNameV683(rawName){
     let name = String(rawName || '').trim();
     if(!name) return 'Fundo sem nome';
+    if(desktopGovernanceD06()&&typeof catalogShortFundNameV594==='function')return catalogShortFundNameV594(name);
     name = name
       .replace(/^CAIXA\s+/i,'')
       .replace(/^(?:(?:FIC|FIF)\s+){1,3}/i,'')
@@ -4568,8 +4572,9 @@ function setCdiSort(dir){
   function categoryRow(item, i, campo, periodo, showCategory, leaderView){
     const r = item.row;
     const ratio = cdiRatioNumber(r, periodo);
-    const ratioClass = ratio === null ? 'is-neutral' : ratio >= 100 ? 'is-above' : ratio >= 80 ? 'is-near' : 'is-below';
-    const medalClass = i === 0 ? 'gold' : i === 1 ? 'silver' : i === 2 ? 'bronze' : 'standard';
+    const d06=desktopGovernanceD06(),general=rankingViewValueV790()==='geral';
+    const ratioClass = d06||ratio===null ? 'is-neutral' : ratio >= 100 ? 'is-above' : ratio >= 80 ? 'is-near' : 'is-below';
+    const medalClass = d06&&!general?'standard':i === 0 ? 'gold' : i === 1 ? 'silver' : i === 2 ? 'bronze' : 'standard';
     const fullName = cleanFund(r.Fundo);
     const name = rankingDisplayNameV683(fullName);
     const closedBadge = rankingClosedBadgeV646(r);
@@ -4598,14 +4603,19 @@ function setCdiSort(dir){
     const idx = allRows.indexOf(r);
     const code=rankCodeV932817(r),minimum=rankMinimumV932817(r);
     const codeHtml=code?'<button type="button" class="r932817-copy" data-r932817-copy="'+esc(code.value)+'" title="Copiar '+esc(code.label)+'" aria-label="Copiar '+esc(code.label)+' '+esc(code.value)+'"><span>'+esc(code.value)+'</span><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button>':'—';
-    const minimumText=minimum===null?'—':minimum.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+    const minimumPending=d06&&minimum!==null&&minimum<=1;
+    const minimumText=minimum===null?'—':minimumPending?'A confirmar':minimum.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+    if(minimumPending){const key=code?.value||rankingCnpjV791(r)||r.Fundo;if(!desktopMinimumWarningsD06.has(key)){desktopMinimumWarningsD06.add(key);console.warn('[D06] Aplicação inicial a confirmar na fonte',key,minimum);}}
     const taxRaw = String(r['Taxa Adm (%)'] ?? '').trim();
     const tax = taxRaw && taxRaw !== '—' && taxRaw !== '-' ? (typeof detailPercentV158 === 'function' ? detailPercentV158(taxRaw) : pct(taxRaw)) : '—';
-    const resgate = String(r['Pagamento Resgate'] ?? '').trim() || '—';
+    const payment=String(r['Pagamento Resgate']??'').trim(),conversion=String(r['Conversao Resgate']??'').trim();
+    const normalizeTerm=v=>v.replace(/^D\s*\+\s*(\d+)/i,(_,n)=>'D+'+Number(n));
+    const du=/^D\s*\+\s*\d+\s*\(?\s*du\s*\)?$/i;
+    const resgate=d06?(conversion||payment?(du.test(conversion)&&du.test(payment)?normalizeTerm(conversion).replace(/\s*\(?du\)?$/i,'')+' / '+normalizeTerm(payment).replace(/\s*\(?du\)?$/i,'')+' (du)':normalizeTerm(conversion||'—')+' / '+normalizeTerm(payment||'—')):'—'):(payment||'—');
     const url = getFundUrl(r);
     const selected = idx >= 0 && comparSet.has(idx);
     return '<tr class="ranking-v682-row ranking-v793-detail-row ' + medalClass + closedClass + (leaderView ? ' ranking-v792-leader-row' : '') + '" data-ranking-row-v793="' + esc(i) + '" data-ranking-detail-v793="1">' +
-      '<td class="ranking-v682-position"><span aria-label="Posição ' + esc(i + 1) + '">' + esc(i + 1) + '</span></td>' +
+      '<td class="ranking-v682-position">'+(d06&&!general?'': '<span aria-label="Posição ' + esc(i+1) + '">' + (d06&&i<3?['🥇','🥈','🥉'][i]:esc(i+1)) + '</span>')+'</td>' +
       (showCategory ? '<td class="r932814-category"><span>' + esc(categoryTextV792) + '</span></td>' : '') +
       '<th scope="row" class="ranking-v682-fund-cell">' +
         '<button type="button" class="ranking-v682-fund-wrap ranking-v793-fund-button" data-ranking-open-v793="' + esc(i) + '" aria-label="Abrir detalhes de ' + esc(name) + '" title="Abrir detalhes do fundo">' +
@@ -4618,11 +4628,11 @@ function setCdiSort(dir){
         '</button>' +
       '</th>' +
       '<td class="r932817-code">'+codeHtml+'</td>' +
-      '<td class="r932817-minimum">'+esc(minimumText)+'</td>' +
+      '<td class="r932817-minimum"'+(minimumPending?' title="Valor cadastral de '+esc(minimum.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}))+'; confirmação na fonte pendente. Não alterado na base."':'')+'>'+esc(minimumText)+'</td>' +
       '<td class="r930-admin">' + esc(tax) + '</td>' +
       '<td class="r930-resgate">' + esc(resgate) + '</td>' +
       '<td class="ranking-v682-return ' + cls(r[campo]) + '"><span>' + esc(retornoLabel(periodo)) + '</span><strong>' + esc(pct(r[campo])) + '</strong></td>' +
-      '<td class="ranking-v682-cdi ' + ratioClass + '"><span>' + esc(cdiLabel(periodo)) + '</span><strong>' + esc(cdiRatioTxt(r, periodo)) + '</strong></td>' +
+      '<td class="ranking-v682-cdi ' + ratioClass + '"'+(d06?' title="Comparação referencial com o CDI; não é avaliação da qualidade ou adequação do fundo."':'')+'><span>' + esc(cdiLabel(periodo)) + '</span><strong>' + esc(cdiRatioTxt(r, periodo)) + '</strong></td>' +
       '<td class="r930-actions"><a class="r930-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" title="' + (isFallbackUrl(r) ? 'Buscar fundo no site CAIXA' : 'Abrir página do fundo') + '" aria-label="Abrir página externa de ' + esc(name) + '">↗</a>' +
       (idx >= 0 ? '<label class="r930-compare" title="Selecionar para comparar"><input type="checkbox" class="comp-check r930-compare-check" data-comp-idx="' + idx + '" aria-label="Comparar ' + esc(name) + '"' + (selected ? ' checked' : '') + '></label>' : '') +
       '</td>' +
@@ -4769,8 +4779,9 @@ function setCdiSort(dir){
       categoryLabel:currentCategoryLabel
     };
 
-    const best = isNegativeView ? boardSource[boardSource.length-1] : boardSource[0];
-    const lowest = isNegativeView ? boardSource[0] : boardSource[boardSource.length-1];
+    const extrema=desktopGovernanceD06()&&isLeaderView?sortedRows(boardSource,campo):boardSource;
+    const best = isNegativeView ? extrema[extrema.length-1] : extrema[0];
+    const lowest = isNegativeView ? extrema[0] : extrema[extrema.length-1];
     const alertBody = alertRows(negatives.slice(0,8), campo);
     const boardAria = isNegativeView ? 'Fundos com retorno negativo, do menor retorno ao maior' : isLeaderView
       ? (isSingleCategory
