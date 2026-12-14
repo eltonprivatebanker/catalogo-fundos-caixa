@@ -18444,7 +18444,22 @@ html.v875-real[data-mobile-foundation-v932860][data-v875-view="comparador"] body
 #desktopHomeSearchD01,#desktopSearchHelpD01,#desktopOutsideD01{display:none!important}
 @media(min-width:821px){
 html.v875-real[data-v875-view="inicio"] #desktopHomeSearchD01,html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){display:block!important;padding:16px 20px;margin:12px 0;border:1px solid var(--shell-border-v932847,#2b374c);background:#111827;border-radius:var(--shell-radius-v932847,12px);color:#eef2fb}
-html.v875-real[data-v875-view="catalogo"] #desktopSearchHelpD01{display:flex!important;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin:0 0 10px;font-size:12px;line-height:1.5;color:#aebbd0}
+html.v875-real[data-v875-view="catalogo"] #desktopSearchHelpD01{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:9px 16px;align-items:center;margin:0 0 12px;padding:14px 16px;border:1px solid var(--shell-border-v932847,#2b374c);border-left:3px solid #e5a93c;border-radius:var(--shell-radius-v932847,12px);background:#111827;color:#aebbd0;font-size:13px;line-height:1.45}
+#desktopSearchHelpD01 .d02-search-heading{display:flex;align-items:center;gap:12px;min-width:0}
+#desktopSearchHelpD01 .d02-search-icon{display:grid;place-items:center;flex:0 0 38px;height:38px;border:1px solid #6f5731;border-radius:9px;background:#24221f;color:#e5a93c}
+#desktopSearchHelpD01 .d02-search-icon svg{width:20px;height:20px}
+#desktopSearchHelpD01 h2{font:650 18px/1.3 Inter,system-ui,sans-serif;color:#eef2fb;margin:0 0 3px}
+#desktopSearchHelpD01 .d02-search-description{display:block;color:#b6c3d6;font:400 13px/1.45 Inter,system-ui,sans-serif}
+#desktopSearchHelpD01 .d02-examples{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+#desktopSearchHelpD01 .d02-examples button{min-height:30px;padding:5px 9px;border:1px solid #43516a;border-radius:7px;background:#182234;color:#e5eaf3;font:550 12px/1.4 Inter,system-ui,sans-serif;cursor:pointer}
+#desktopSearchHelpD01 .d02-examples button:hover{border-color:#a38249;color:#f0bd65}
+#desktopSearchHelpD01 kbd{font:500 11px/1.4 Inter,system-ui,sans-serif;color:#aebbd0;border:1px solid #43516a;border-radius:5px;padding:4px 6px;white-space:nowrap}
+#desktopSearchFilterStateD01{grid-column:1/-1;color:#f0c579;font-size:12px}
+#desktopSearchFilterStateD01:empty{display:none}
+html.v875-real[data-v875-view="catalogo"] body #sec-fundos #fundFilterShell .fund-search-main{border-color:#75603b!important}
+html.v875-real[data-v875-view="catalogo"] body #sec-fundos #fundFilterShell #searchInput::placeholder{color:#aebbd0!important}
+#desktopSearchHelpD01 button:focus-visible{outline:2px solid #e8b95f;outline-offset:2px}
+@media(max-width:1200px){html.v875-real[data-v875-view="catalogo"] #desktopSearchHelpD01{grid-template-columns:minmax(0,1fr)}#desktopSearchHelpD01 .d02-examples{justify-content:flex-start}}
 #desktopHomeSearchD01 label,#desktopOutsideD01 h3{display:block;font:650 16px/1.4 Inter,system-ui,sans-serif;color:#eef2fb;margin:0 0 4px}
 #desktopHomeSearchD01 p,#desktopOutsideD01 p{font:400 12px/1.5 Inter,system-ui,sans-serif;color:#aebbd0;margin:4px 0 10px;overflow-wrap:anywhere}
 #desktopHomeSearchD01 form{display:flex;align-items:center;gap:8px;margin:10px 0}
@@ -18457,8 +18472,13 @@ html.v875-real[data-v875-view="catalogo"] #desktopSearchHelpD01{display:flex!imp
 #desktopHomeSearchD01 .d01-actions,#desktopOutsideD01 .d01-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;color:#aebbd0;font-size:12px}
 #desktopHomeSearchD01 kbd{font:500 11px/1.5 Inter,system-ui,sans-serif;color:#aebbd0;border:1px solid #43516a;border-radius:5px;padding:3px 6px;white-space:nowrap}
 #desktopSearchHelpD01 strong{font-weight:650;color:#eef2fb}
-#desktopOutsideD01 .d01-row,#desktopHomeSearchD01 .d01-row{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;padding:9px 0;border-top:1px solid #29364a;min-width:0}
-#desktopOutsideD01 .d01-row>div,#desktopHomeSearchD01 .d01-row>div{min-width:0;overflow-wrap:anywhere}
+#desktopOutsideD01 button.d01-row,#desktopHomeSearchD01 button.d01-row{display:flex!important;align-items:center;justify-content:space-between;gap:8px 16px;padding:12px 14px!important;margin:5px 0;width:100%;min-width:0;box-sizing:border-box;text-align:left!important;border:1px solid #29364a!important;border-radius:9px;background:#151e2c!important;cursor:pointer}
+#desktopOutsideD01 button.d01-row:hover,#desktopHomeSearchD01 button.d01-row:hover{background:#1b2839!important;border-color:#a38249!important}
+#desktopOutsideD01 .d01-row>span:first-child,#desktopHomeSearchD01 .d01-row>span:first-child{min-width:0;overflow-wrap:anywhere}
+#desktopOutsideD01 .d02-row-cta,#desktopHomeSearchD01 .d02-row-cta{display:inline-flex;align-items:center;gap:8px;flex:none;color:#eab85f;font:550 12px/1.4 Inter,system-ui,sans-serif}
+#desktopOutsideD01 .d02-row-cta b,#desktopHomeSearchD01 .d02-row-cta b{font-size:17px;font-weight:500}
+#desktopOutsideD01 h3{color:#f0c579!important}
+html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){border-left:3px solid #e5a93c!important}
 #desktopOutsideD01 .d01-row strong,#desktopHomeSearchD01 .d01-row strong{font:600 13px/1.4 Inter,system-ui,sans-serif;color:#e9eff9}
 #desktopOutsideD01 .d01-row small,#desktopHomeSearchD01 .d01-row small{display:block;font:400 12px/1.45 Inter,system-ui,sans-serif;color:#aebbd0;margin-top:3px}
 #desktopOutsideD01 .d01-row button,#desktopHomeSearchD01 .d01-row button{flex:none}
@@ -18510,10 +18530,12 @@ html.v875-real[data-v875-view="catalogo"] #desktopSearchHelpD01{display:flex!imp
   return why.join(' · ')||'Não atende a um ou mais filtros ativos (estratégia, valor para investir ou movimentação automática, por exemplo).';
  }
  function row(r,outside){
-  const n=el('div','','d01-row'),d=el('div');
+  const n=btn('',()=>open(code(r)||(cnpj(r).length===14?cnpj(r):name(r)),true),'d01-row'),d=el('span');
   d.append(el('strong',name(r)),el('small',[code(r)?'SIICO '+code(r):'',audience(r),r.Categoria||''].filter(Boolean).join(' · ')));
   if(outside)d.append(el('small',reason(r)));
-  n.append(d,btn(outside?'Limpar filtros e localizar':'Abrir no catálogo',()=>open(code(r)||(cnpj(r).length===14?cnpj(r):name(r)),true)));return n;
+  const cta=el('span',outside?'Localizar · limpa filtros':'Abrir no catálogo','d02-row-cta');
+  const arrow=el('b','→');arrow.setAttribute('aria-hidden','true');cta.append(arrow);
+  n.append(d,cta);return n;
  }
  function mountHome(){
   const home=by('v875-home');if(!home||by('desktopHomeSearchD01'))return;
@@ -18544,13 +18566,20 @@ html.v875-real[data-v875-view="catalogo"] #desktopSearchHelpD01{display:flex!imp
  function mountCatalog(){
   const shell=by('fundFilterShell'),input=by('searchInput');if(!shell||!input)return;
   if(!by('desktopSearchHelpD01')){
-   const help=el('div');help.id='desktopSearchHelpD01';help.append(el('strong','Buscar fundos'),el('span','Nome, código SIICO/SIART ou CNPJ. A busca também encontra fundos fora dos filtros ativos.'));
-   const state=el('span');state.id='desktopSearchFilterStateD01';help.append(state);shell.before(help);
+   const help=el('section');help.id='desktopSearchHelpD01';help.setAttribute('aria-label','Busca no catálogo');
+   const heading=el('div','','d02-search-heading'),icon=el('span','','d02-search-icon');
+   icon.setAttribute('aria-hidden','true');icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>';
+   const copy=el('div'),title=el('h2','Encontre qualquer fundo'),desc=el('span','Busque por nome, código SIICO/SIART ou CNPJ, inclusive fora dos filtros selecionados.','d02-search-description');
+   desc.id='desktopSearchDescriptionD02';copy.append(title,desc);heading.append(icon,copy);
+   const examples=el('div','','d02-examples');examples.append(el('span','Experimente:'));
+   ['Diamante','Unique','0088'].forEach(q=>examples.append(btn(q,()=>{setQuery(q);by('searchInput')?.focus({preventScroll:true});})));
+   examples.append(el('kbd','Ctrl + K'));
+   const state=el('span');state.id='desktopSearchFilterStateD01';help.append(heading,examples,state);shell.before(help);
   }
   if(!by('desktopOutsideD01')){const p=el('section');p.id='desktopOutsideD01';p.hidden=true;p.setAttribute('aria-label','Resultados fora dos filtros');shell.after(p);}
   if(!original)original={placeholder:input.getAttribute('placeholder'),description:input.getAttribute('aria-describedby')};
   const ph='Buscar por nome, código SIICO/SIART ou CNPJ...';if(input.placeholder!==ph)input.placeholder=ph;
-  const desc=[original.description,'desktopSearchHelpD01'].filter(Boolean).join(' ');if(input.getAttribute('aria-describedby')!==desc)input.setAttribute('aria-describedby',desc);
+  const desc=[original.description,'desktopSearchDescriptionD02'].filter(Boolean).join(' ');if(input.getAttribute('aria-describedby')!==desc)input.setAttribute('aria-describedby',desc);
  }
  function labels(){
   const a=[];
