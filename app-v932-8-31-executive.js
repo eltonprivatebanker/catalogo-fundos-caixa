@@ -4301,6 +4301,7 @@ function setCdiSort(dir){
   }
   function universeOkV685(r, universe = rankingUniverseValueV685()){
     if(universe === 'abertos') return rankingExplicitlyOpenV932814(r);
+    if(desktopGovernanceD06()&&universe!=='todos'&&!rankingExplicitlyOpenV932814(r))return false;
     if(universe === 'sem-fmp') return !rankingIsFmpV790(r);
     if(universe === 'diversificados') return !rankingIsMonoacaoV790(r);
     return true;
@@ -4580,7 +4581,7 @@ function setCdiSort(dir){
     const closedBadge = rankingClosedBadgeV646(r);
     const closedClass = closedBadge ? ' is-closed-captacao-v646' : '';
     const riskText = String(r['Perfil de Risco'] || 'Risco não informado').trim();
-    const categoryTextV792 = shortCat(item.cat || r.Categoria || 'Sem categoria');
+    const categoryTextV792 = d06?(window.__desktopD06CategoryLabel?.(item.cat||r.Categoria)||shortCat(item.cat||r.Categoria||'Sem categoria')):shortCat(item.cat || r.Categoria || 'Sem categoria');
     const fundMetaV792 = true
       ? (
           '<small class="ranking-v683-fund-meta ranking-v792-leader-meta">' +
@@ -4603,7 +4604,7 @@ function setCdiSort(dir){
     const idx = allRows.indexOf(r);
     const code=rankCodeV932817(r),minimum=rankMinimumV932817(r);
     const codeHtml=code?'<button type="button" class="r932817-copy" data-r932817-copy="'+esc(code.value)+'" title="Copiar '+esc(code.label)+'" aria-label="Copiar '+esc(code.label)+' '+esc(code.value)+'"><span>'+esc(code.value)+'</span><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button>':'—';
-    const minimumPending=d06&&minimum!==null&&minimum<=1;
+    const minimumPending=d06&&minimum!==null&&minimum<=1&&!(window.__desktopD06MinimumConfirmed?.(r,minimum));
     const minimumText=minimum===null?'—':minimumPending?'A confirmar':minimum.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
     if(minimumPending){const key=code?.value||rankingCnpjV791(r)||r.Fundo;if(!desktopMinimumWarningsD06.has(key)){desktopMinimumWarningsD06.add(key);console.warn('[D06] Aplicação inicial a confirmar na fonte',key,minimum);}}
     const taxRaw = String(r['Taxa Adm (%)'] ?? '').trim();
@@ -4628,7 +4629,7 @@ function setCdiSort(dir){
         '</button>' +
       '</th>' +
       '<td class="r932817-code">'+codeHtml+'</td>' +
-      '<td class="r932817-minimum"'+(minimumPending?' title="Valor cadastral de '+esc(minimum.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}))+'; confirmação na fonte pendente. Não alterado na base."':'')+'>'+esc(minimumText)+'</td>' +
+      '<td class="r932817-minimum"'+(minimumPending?' title="Valor cadastral de '+esc(minimum.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}))+'; confirmação na fonte pendente. Não alterado na base."':d06&&minimum!==null&&minimum<=1?' title="Valor compatível com o cadastro histórico. Confirme as condições vigentes na fonte oficial."':'')+'>'+esc(minimumText)+'</td>' +
       '<td class="r930-admin">' + esc(tax) + '</td>' +
       '<td class="r930-resgate">' + esc(resgate) + '</td>' +
       '<td class="ranking-v682-return ' + cls(r[campo]) + '"><span>' + esc(retornoLabel(periodo)) + '</span><strong>' + esc(pct(r[campo])) + '</strong></td>' +
@@ -4828,7 +4829,7 @@ function setCdiSort(dir){
           '<table class="ranking-v682-table ranking-v685-table ' + (isLeaderView ? 'ranking-v792-leader-table' : 'ranking-v792-general-table') + '">' +
             '<caption>' + esc(boardCaption) + '</caption>' +
             '<colgroup><col class="col-position">' + (showCategoryColumn ? '<col class="r932814-col-category">' : '') + '<col class="col-fund"><col class="r932817-col-code"><col class="r932817-col-minimum"><col class="r930-col-admin"><col class="r930-col-resgate"><col class="col-return"><col class="col-cdi"><col class="r930-col-actions"></colgroup>' +
-            '<thead><tr><th scope="col">Pos.</th>' + (showCategoryColumn ? '<th scope="col">Categoria</th>' : '') + '<th scope="col">Fundo</th><th scope="col" title="Código cadastral do fundo; clique para copiar">Cód. fundo</th><th scope="col" title="Aplicação inicial mínima (cadastro histórico)">Aplic. inicial</th><th scope="col" title="Taxa de administração">Adm.</th><th scope="col" title="Pagamento do resgate">Resgate</th><th scope="col">' + esc(retornoLabel(periodo)) + '</th><th scope="col">' + esc(cdiLabel(periodo)) + '</th><th scope="col">Ações</th></tr></thead>' +
+            '<thead><tr><th scope="col">'+(desktopGovernanceD06()&&view!=='geral'?'':'Pos.')+'</th>' + (showCategoryColumn ? '<th scope="col">Categoria</th>' : '') + '<th scope="col">Fundo</th><th scope="col" title="Código cadastral do fundo; clique para copiar">Cód. fundo</th><th scope="col" title="Aplicação inicial mínima (cadastro histórico)">Aplic. inicial</th><th scope="col" title="Taxa de administração">Adm.</th><th scope="col" title="Cotização / liquidação do resgate">Resgate</th><th scope="col">' + esc(retornoLabel(periodo)) + '</th><th scope="col">' + esc(cdiLabel(periodo)) + '</th><th scope="col">Ações</th></tr></thead>' +
             '<tbody>' + (boardRows || '<tr><td colspan="' + (showCategoryColumn ? 10 : 9) + '" class="ranking-empty-v50">' + (isNegativeView ? 'Nenhum fundo com retorno negativo no recorte atual.' : 'Nenhum fundo possui histórico completo para este filtro.') + '</td></tr>') + '</tbody>' +
           '</table>' +
         '</div>' +
@@ -7098,7 +7099,7 @@ function buildRowHTML(r,idx){
       const cat=String(r['Categoria']||'');
       const catCls=CAT_CLS[cat]||'RF';
       const catAbrev={'RENDA FIXA SIMPLES':'RF Simples','RENDA FIXA':'RF','RENDA FIXA REFERENCIADO':'RF Ref.','RENDA FIXA CURTO PRAZO':'RF CP','MULTIMERCADO':'MM','CAMBIAL':'CAM','ACOES':'Ações','FUNDO DE INDICE':'ETF','FUNDOS MUTUOS DE PRIVATIZACAO':'FMP'};
-      const catLabel=catAbrev[cat]||cat.slice(0,8);
+      const catLabel=(window.__desktopD06Active?.()&&window.__desktopD06CategoryLabel?.(cat))||catAbrev[cat]||cat.slice(0,8);
       // PL compacto
       const plVal=toNum(r['PL (milhoes R$)']);
       const plStr=plVal?'PL R$ '+( plVal>=1000?(plVal/1000).toFixed(1)+'bi' : plVal.toLocaleString('pt-BR',{maximumFractionDigits:0})+'mi' ):'';
