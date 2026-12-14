@@ -357,7 +357,7 @@ document.documentElement.classList.add(
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
 <meta name="radar-app-release" content="1.0.0" data-revision="R242" data-date="2026-12-14"/>
-<meta name="radar-desktop-release" content="1.0.0" data-revision="D05" data-date="2026-12-14"/>
+<meta name="radar-desktop-release" content="1.0.0" data-revision="D06" data-date="2026-12-14"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -543,7 +543,7 @@ html.desktop-ranking-stable-v566 body #rankingsSection .ranking-toolbar-v136{wid
 </style>
 <script id="v933-release-selector">
 const modoFinanceiroV934=new URLSearchParams(location.search).get('financeiro');
-const desktopCoreRevisionD05=matchMedia('(min-width:821px)').matches&&!matchMedia('(pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)').matches?'D05':'R237';
+const desktopCoreRevisionD05=matchMedia('(min-width:821px)').matches&&!matchMedia('(pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)').matches?'D06':'R237';
 if(modoFinanceiroV934==='previa'){
  document.write('<script src="previa-v933-bootstrap.js?v=1"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v='+desktopCoreRevisionD05+'"><\/script>');
 }else if(modoFinanceiroV934!=='anterior'){
@@ -9026,6 +9026,7 @@ function summary(){
   const native=typeof activeCdiSort!=='undefined'?activeCdiSort:null;
   const value=order||(native?'cdi_'+native:'');
   if(sort.value!==value)sort.value=value;
+  if(matchMedia('(min-width:821px)').matches){const h=document.querySelector('#tableHead th.sa,#tableHead th.sd,#tableHead th[aria-sort="ascending"],#tableHead th[aria-sort="descending"]');const direction=h&&(h.classList.contains('sd')||h.getAttribute('aria-sort')==='descending')?' ↓':' ↑';const label=h?(h.dataset.column||h.textContent.trim()).replace(/\s*\(%\)\s*$/,'')+direction:'Ordenar fundos';if(sort.options[0].textContent!==label)sort.options[0].textContent=label;}
  }
  if(panelOpen())preview();
  if(!$('strategyLabelV901'))return;
@@ -18607,7 +18608,7 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
    const popup=el('div','A pesquisa é restrita aos fundos contemplados no catálogo CAIXA e não abrange o mercado financeiro em geral.','d03-scope-popup');info.append(summary,popup);
    info.addEventListener('keydown',e=>{if(e.key==='Escape'&&info.open){info.open=false;summary.focus();}});
    heading.append(title,info);
-   const desc=el('span','Todas as categorias, inclusive fora dos filtros ativos.','d02-search-description');desc.id='desktopSearchDescriptionD02';
+   const desc=el('span','Busca em todo o portfólio de fundos CAIXA, independentemente dos filtros ativos.','d02-search-description');desc.id='desktopSearchDescriptionD02';
    const shortcut=el('span','','d03-search-shortcut');shortcut.append(el('kbd','Ctrl + K'));
    help.append(heading,desc,shortcut);shell.before(help);
   }
@@ -18799,5 +18800,26 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 
+
+<!-- D06 — confiabilidade e consistência desktop; nenhuma mudança na base financeira. -->
+<style id="desktop-d06-governance">
+@media(min-width:821px){
+html[data-d06-desktop] body #desktopNavUpdateBoxV730#desktopNavUpdateBoxV730 .base-status-dot-v929{background:#e5a93c!important}
+html[data-d06-desktop] body #desktopNavUpdateBoxV730#desktopNavUpdateBoxV730[data-state=error] .base-status-dot-v929{background:#f87171!important}
+html[data-d06-desktop] body #desktopNavUpdateBoxV730#desktopNavUpdateBoxV730 .v93283-processing>span{font-size:0!important}
+html[data-d06-desktop] body #desktopNavUpdateBoxV730#desktopNavUpdateBoxV730 .v93283-processing>span:after{content:"Processado em ";font-size:11px}
+html[data-d06-desktop] body #siteSources .src-methods details>summary{display:flex!important;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none}
+html[data-d06-desktop] body #siteSources .src-methods details>summary::-webkit-details-marker{display:none}
+html[data-d06-desktop] body #siteSources .src-methods details>summary:after{content:"";display:block;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 4px 3px;flex:none}
+html[data-d06-desktop] body #siteSources .src-methods details[open]>summary:after{transform:rotate(225deg);margin-top:4px}
+html[data-d06-desktop] body #rankingsSection .ranking-v682-cdi strong{color:var(--muted,#aebbd0)!important}
+}
+</style>
+<script id="desktop-d06-governance-script">
+(()=>{'use strict';const mq=matchMedia('(min-width:821px)'),coarse=matchMedia('(pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)'),root=document.documentElement,meta=document.querySelector('meta[name="radar-desktop-release"]'),originalTitle=document.title;
+function sync(){const active=mq.matches&&!coarse.matches;root.toggleAttribute('data-d06-desktop',active);if(active&&meta){document.title='Catálogo de Fundos CAIXA · '+meta.content;}else document.title=originalTitle;}
+sync();mq.addEventListener('change',sync);coarse.addEventListener('change',sync);
+})();
+</script>
 </body>
 </html>
