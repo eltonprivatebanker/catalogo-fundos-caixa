@@ -57,7 +57,7 @@ window.__v93295Ready=(data,dates)=>{
  const version=document.getElementById("platformVersionV917");if(version)version.textContent="v933.0 · experimental";
  const label=document.querySelector(".desktop-nav-update-label-v730");if(label)label.textContent="COTAS · ÚLTIMA REFERÊNCIA";
  const note=document.querySelector(".v9328a-base-notice");if(note)note.textContent="Prévia não homologada";
- const proc=document.querySelector(".v93283-processing > span");if(proc)proc.textContent="Validado em";
+ const proc=document.querySelector(".v93283-processing > span");const desktop=matchMedia("(min-width:821px)").matches&&!matchMedia("(pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)").matches;const processingLabel=desktop?"Processado em":"Validado em";if(proc&&proc.textContent!==processingLabel)proc.textContent=processingLabel;
 };
 function init(){const n=panel();window.__v93295Input.then(data=>{if(!data)n.querySelector("span").textContent="V933 · Prévia bloqueada: "+window.__v933Load.error+". Use o catálogo atual; nenhuma base inferior foi aplicada.";});}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
