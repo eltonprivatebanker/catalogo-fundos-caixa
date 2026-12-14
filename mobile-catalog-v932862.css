@@ -258,7 +258,7 @@ html body>dialog#mc868Dialog{position:fixed!important;inset:auto 0 0!important;w
 #mc868Dialog .mc868-directions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 #mc868Dialog footer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px;border-top:1px solid #273447;padding-top:9px;flex:none}
 #mc868Dialog footer button{min-height:44px;width:100%;border:1px solid #344155;border-radius:8px;background:#161e2e;color:#dce5f5;font:600 13px/1.35 Inter,system-ui,sans-serif;padding:6px;box-sizing:border-box}
-#mc868Dialog footer .mc868-primary{background:#e5a93c;color:#111827;border-color:#e5a93c;font-weight:700}
+html body > dialog#mc868Dialog footer.mc868-footer > button.mc868-primary{background:var(--radar-accent,#82b8dc)!important;background-image:none!important;color:var(--radar-accent-ink,#102334)!important;border-color:var(--radar-accent,#82b8dc)!important;font-weight:700;box-shadow:none!important}
 #mc868Dialog button:focus-visible{outline:2px solid #e5a93c;outline-offset:2px}
 }
 @media(min-width:821px){#mc868DocNote,#mc868Dialog,.mc868-trigger{display:none!important}}
