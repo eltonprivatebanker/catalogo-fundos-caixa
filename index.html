@@ -18544,12 +18544,12 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
  }
  function mountHome(){
   const home=by('v875-home');if(!home||by('desktopHomeSearchD01'))return;
-  const block=el('section');block.id='desktopHomeSearchD01';block.setAttribute('aria-label','Busca global de fundos');
-  const label=el('label','Encontre um fundo de investimento');label.htmlFor='desktopHomeQueryD01';
-  const help=el('p','Pesquise por nome, código SIICO/SIART ou CNPJ em todo o catálogo, independentemente dos filtros.');help.id='desktopHomeHelpD01';
+  const block=el('section');block.id='desktopHomeSearchD01';block.setAttribute('aria-label','Busca no portfólio CAIXA');
+  const label=el('label','Busca no portfólio CAIXA');label.htmlFor='desktopHomeQueryD01';
+  const help=el('p','Pesquise por nome, código SIICO/SIART ou CNPJ em todas as categorias do portfólio CAIXA contemplado no catálogo. A busca não abrange fundos de outras instituições fora dessa base.');help.id='desktopHomeHelpD01';
   const form=el('form');form.setAttribute('role','search');
   const input=el('input');input.id='desktopHomeQueryD01';input.type='search';input.placeholder='Ex.: Diamante, Unique, 0088 ou CNPJ';input.autocomplete='off';input.setAttribute('aria-describedby',help.id);
-  const submit=el('button','Buscar fundos');submit.type='submit';
+  const submit=el('button','Buscar no portfólio');submit.type='submit';
   form.append(input,el('kbd','Ctrl + K'),submit);form.addEventListener('submit',e=>{e.preventDefault();if(input.value.trim())open(input.value.trim(),true);else input.focus();});
   const examples=el('div','','d01-actions');examples.append(el('span','Exemplos:'));
   ['Diamante','Unique','0088'].forEach(q=>examples.append(btn(q,()=>{input.value=q;input.focus();homeLimit=5;lastHome='';syncHome();})));
@@ -18564,7 +18564,7 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
   const q=input.value.trim(),found=matches(q),sig=JSON.stringify([q,homeLimit,rows().length,found.map(identity)]);
   if(sig===lastHome)return;lastHome=sig;list.replaceChildren();status.hidden=!q;
   if(!q)return;
-  status.textContent=!rows().length?'Carregando catálogo…':found.length?found.length+(found.length===1?' fundo encontrado em todo o catálogo.':' fundos encontrados em todo o catálogo.'):'Nenhum fundo localizado. Confira o nome, código ou CNPJ.';
+  status.textContent=!rows().length?'Carregando catálogo…':found.length?found.length+(found.length===1?' fundo encontrado no portfólio CAIXA.':' fundos encontrados no portfólio CAIXA.'):'Fundo não localizado no portfólio CAIXA contemplado nesta ferramenta. Confira o nome, código ou CNPJ informado.';
   found.slice(0,homeLimit).forEach(r=>list.append(row(r,false)));
   if(found.length>homeLimit)list.append(btn('Mostrar mais ('+(found.length-homeLimit)+')',()=>{homeLimit+=10;lastHome='';syncHome();}));
  }
@@ -18573,11 +18573,11 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
   if(!by('desktopSearchHelpD01')){
    const titleBar=el('div','','d021-catalog-title');titleBar.id='desktopCatalogTitleD021';
    const folder=el('span');folder.setAttribute('aria-hidden','true');folder.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 6h7l2 2h9v12H3z"/></svg>';
-   titleBar.append(folder,el('h1','Catálogo de fundos'));shell.before(titleBar);
-   const help=el('section');help.id='desktopSearchHelpD01';help.setAttribute('aria-label','Busca no catálogo');
+   titleBar.append(folder,el('h1','Catálogo de fundos CAIXA'));shell.before(titleBar);
+   const help=el('section');help.id='desktopSearchHelpD01';help.setAttribute('aria-label','Busca no portfólio CAIXA');
    const heading=el('div','','d02-search-heading'),icon=el('span','','d02-search-icon');
    icon.setAttribute('aria-hidden','true');icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>';
-   const copy=el('div'),title=el('h2','Encontre qualquer fundo'),desc=el('span','Busque por nome, código SIICO/SIART ou CNPJ, inclusive fora dos filtros selecionados.','d02-search-description');
+   const copy=el('div'),title=el('h2','Busca no portfólio CAIXA'),desc=el('span','Busque por nome, código SIICO/SIART ou CNPJ em todas as categorias do portfólio CAIXA, inclusive fora dos filtros selecionados. A busca não abrange o mercado em geral.','d02-search-description');
    desc.id='desktopSearchDescriptionD02';copy.append(title,desc);heading.append(icon,copy);
    const examples=el('div','','d02-examples');examples.append(el('span','Experimente:'));
    ['Diamante','Unique','0088'].forEach(q=>examples.append(btn(q,()=>{setQuery(q);by('searchInput')?.focus({preventScroll:true});})));
@@ -18586,7 +18586,7 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
   }
   if(!by('desktopOutsideD01')){const p=el('section');p.id='desktopOutsideD01';p.hidden=true;p.setAttribute('aria-label','Resultados fora dos filtros');shell.after(p);}
   if(!original)original={placeholder:input.getAttribute('placeholder'),description:input.getAttribute('aria-describedby')};
-  const ph='Buscar por nome, código SIICO/SIART ou CNPJ...';if(input.placeholder!==ph)input.placeholder=ph;
+  const ph='Buscar no portfólio CAIXA por nome, código SIICO/SIART ou CNPJ...';if(input.placeholder!==ph)input.placeholder=ph;
   const desc=[original.description,'desktopSearchDescriptionD02'].filter(Boolean).join(' ');if(input.getAttribute('aria-describedby')!==desc)input.setAttribute('aria-describedby',desc);
  }
  function labels(){
@@ -18607,9 +18607,10 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
   const a=labels(),state=by('desktopSearchFilterStateD01'),txt=a.length?'Filtros ativos: '+a.join(' · '):'';
   if(state&&state.textContent!==txt)state.textContent=txt;
   const present=new Set(results().map(identity)),found=q?matches(q):[],outside=found.filter(r=>!present.has(identity(r)));
-  const sig=JSON.stringify([q,outLimit,a,results().length,outside.map(r=>[identity(r),reason(r)])]);
-  if(sig===lastOutside)return;lastOutside=sig;panel.hidden=!q||!outside.length;panel.replaceChildren();if(panel.hidden)return;
-  const h=el('h3',outside.length+(outside.length===1?' fundo encontrado fora dos filtros':' fundos encontrados fora dos filtros'));h.setAttribute('role','status');
+  const sig=JSON.stringify([q,outLimit,a,rows().length,found.length,results().length,outside.map(r=>[identity(r),reason(r)])]);
+  if(sig===lastOutside)return;lastOutside=sig;panel.hidden=!q||(!outside.length&&(!rows().length||found.length>0));panel.replaceChildren();if(panel.hidden)return;
+  if(!found.length){const h=el('h3','Fundo não localizado no catálogo CAIXA');h.setAttribute('role','status');panel.append(h,el('p','Não encontramos correspondências no portfólio CAIXA contemplado nesta ferramenta, mesmo considerando todas as categorias. Confira o nome, código ou CNPJ informado. A ausência de resultado não comprova que o fundo não exista ou não seja oferecido pela CAIXA.'));return;}
+  const h=el('h3',outside.length+(outside.length===1?' fundo do portfólio CAIXA encontrado fora dos filtros':' fundos do portfólio CAIXA encontrados fora dos filtros'));h.setAttribute('role','status');
   const inside=found.length-outside.length;
   const p=el('p',(inside?inside+' dentro da seleção atual. ':'Nenhum resultado dentro dos filtros atuais. ')+'Os filtros permanecem ativos. A classificação do catálogo não confirma elegibilidade; consulte as condições oficiais.');
   const actions=el('div','','d01-actions');actions.append(btn('Limpar filtros e manter busca',()=>{reset();setQuery(q);},'d01-primary'));
@@ -18621,7 +18622,10 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
   if(outside.length>outLimit)list.append(btn('Mostrar mais ('+(outside.length-outLimit)+')',()=>{outLimit+=10;lastOutside='';syncCatalog();}));
   panel.append(h,p,actions,list);
  }
- function sync(){if(!mq.matches)return;if(view()==='inicio')syncHome();else if(view()==='catalogo')syncCatalog();}
+ const scopeText=new Map();
+ function setScope(selector,from,to){const node=document.querySelector(selector);if(!node)return;const t=[...node.childNodes].find(n=>n.nodeType===3&&n.textContent.trim()===from);if(t){scopeText.set(t,t.textContent);t.textContent=t.textContent.replace(from,to);}}
+ function syncScope(){setScope('#rankingsSection .ranking-head .section-title-text-v302','Rankings de fundos','Rankings do portfólio CAIXA');setScope('#rankingsSection .ranking-section-subtitle-v136','Compare os fundos por desempenho dentro de cada categoria.','Compare o desempenho dos fundos do portfólio CAIXA em cada categoria.');setScope('#comparWorkspaceTitleV723','Comparar fundos','Comparador de fundos CAIXA');setScope('#comparWorkspaceV723 .compar-workspace-head-v723 p','Selecione de 2 a 6 fundos para comparar lado a lado.','Selecione de 2 a 6 fundos do portfólio CAIXA para comparar lado a lado.');setScope('#comparOverlay .section-title-text-v302','Comparador de fundos','Comparador de fundos CAIXA');}
+ function sync(){if(!mq.matches)return;syncScope();if(view()==='inicio')syncHome();else if(view()==='catalogo')syncCatalog();}
  function onInput(e){if(!mq.matches)return;if(e.target.id==='searchInput'){outLimit=5;lastOutside='';schedule(450);}else if(e.target.closest?.('#fundFilterShell'))schedule(450);}
  function onClick(e){if(mq.matches&&e.target.closest?.('#fundFilterShell,#desktopAnchorNavV131,#v875-home'))schedule(450);}
  function onKey(e){if(!mq.matches||e.defaultPrevented||!(e.ctrlKey||e.metaKey)||e.altKey||e.key.toLowerCase()!=='k')return;if(view()==='inicio'&&by('desktopHomeQueryD01')){e.preventDefault();by('desktopHomeQueryD01').focus();}else if(by('searchInput')){e.preventDefault();if(view()!=='catalogo')open(query(),false);else by('searchInput').focus();}}
@@ -18637,6 +18641,7 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
   document.removeEventListener('input',onInput,true);document.removeEventListener('click',onClick,true);document.removeEventListener('keydown',onKey);
   ['desktopHomeSearchD01','desktopSearchHelpD01','desktopOutsideD01','desktopCatalogTitleD021'].forEach(id=>by(id)?.remove());
   const input=by('searchInput');if(input&&original){for(const [attr,value] of [['placeholder',original.placeholder],['aria-describedby',original.description]]){if(value===null)input.removeAttribute(attr);else input.setAttribute(attr,value);}}
+  for(const [node,value] of scopeText)node.textContent=value;scopeText.clear();
   original=null;lastHome='';lastOutside='';
  }
  mq.addEventListener('change',()=>mq.matches?enable():disable());
