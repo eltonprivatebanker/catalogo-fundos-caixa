@@ -18438,5 +18438,169 @@ html.v875-real[data-mobile-foundation-v932860][data-v875-view="comparador"] body
 html.v875-real[data-mobile-foundation-v932860][data-v875-view="comparador"] body #v877-stage #comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723[data-mc866-active] #radarQuickCompareR229 .r241-leader-note{font:400 10px/1.3 Inter,system-ui,sans-serif;color:var(--radar-muted,#aebbd0)}
 }
 </style>
+
+<!-- D01: busca global e descoberta fora dos filtros, exclusivamente desktop -->
+<style id="desktop-discovery-d01-style">
+#desktopHomeSearchD01,#desktopSearchHelpD01,#desktopOutsideD01{display:none!important}
+@media(min-width:821px){
+html.v875-real[data-v875-view="inicio"] #desktopHomeSearchD01,html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){display:block!important;padding:16px 20px;margin:12px 0;border:1px solid var(--shell-border-v932847,#2b374c);background:#111827;border-radius:var(--shell-radius-v932847,12px);color:#eef2fb}
+html.v875-real[data-v875-view="catalogo"] #desktopSearchHelpD01{display:flex!important;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin:0 0 10px;font-size:12px;line-height:1.5;color:#aebbd0}
+#desktopHomeSearchD01 label,#desktopOutsideD01 h3{display:block;font:650 16px/1.4 Inter,system-ui,sans-serif;color:#eef2fb;margin:0 0 4px}
+#desktopHomeSearchD01 p,#desktopOutsideD01 p{font:400 12px/1.5 Inter,system-ui,sans-serif;color:#aebbd0;margin:4px 0 10px;overflow-wrap:anywhere}
+#desktopHomeSearchD01 form{display:flex;align-items:center;gap:8px;margin:10px 0}
+#desktopHomeSearchD01 input{flex:1;min-width:0;min-height:44px;border:1px solid #8b754d;border-radius:9px;background:#080d17;color:#eef2fb;padding:10px 14px;font:400 14px/1.4 Inter,system-ui,sans-serif;box-sizing:border-box}
+#desktopHomeSearchD01 input::placeholder{color:#aebbd0}
+#desktopHomeSearchD01 button,#desktopOutsideD01 button{border:1px solid #43516a;border-radius:8px;background:#182234;color:#e5eaf3;padding:7px 11px;font:550 12px/1.4 Inter,system-ui,sans-serif;cursor:pointer;min-height:32px}
+#desktopHomeSearchD01 button[type="submit"],#desktopOutsideD01 .d01-primary{border-color:#8e7240;color:#f0bd65;background:#27231e}
+#desktopHomeSearchD01 button[type="submit"]{min-height:44px;padding:8px 17px}
+#desktopHomeSearchD01 :is(button,input):focus-visible,#desktopOutsideD01 button:focus-visible{outline:2px solid #e8b95f;outline-offset:3px}
+#desktopHomeSearchD01 .d01-actions,#desktopOutsideD01 .d01-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;color:#aebbd0;font-size:12px}
+#desktopHomeSearchD01 kbd{font:500 11px/1.5 Inter,system-ui,sans-serif;color:#aebbd0;border:1px solid #43516a;border-radius:5px;padding:3px 6px;white-space:nowrap}
+#desktopSearchHelpD01 strong{font-weight:650;color:#eef2fb}
+#desktopOutsideD01 .d01-row,#desktopHomeSearchD01 .d01-row{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;padding:9px 0;border-top:1px solid #29364a;min-width:0}
+#desktopOutsideD01 .d01-row>div,#desktopHomeSearchD01 .d01-row>div{min-width:0;overflow-wrap:anywhere}
+#desktopOutsideD01 .d01-row strong,#desktopHomeSearchD01 .d01-row strong{font:600 13px/1.4 Inter,system-ui,sans-serif;color:#e9eff9}
+#desktopOutsideD01 .d01-row small,#desktopHomeSearchD01 .d01-row small{display:block;font:400 12px/1.45 Inter,system-ui,sans-serif;color:#aebbd0;margin-top:3px}
+#desktopOutsideD01 .d01-row button,#desktopHomeSearchD01 .d01-row button{flex:none}
+}
+</style>
+<script id="desktop-discovery-d01">
+(function(){
+ 'use strict';
+ const mq=matchMedia('(min-width:821px)'),by=id=>document.getElementById(id),view=()=>document.documentElement.dataset.v875View;
+ const el=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt)n.textContent=txt;if(cls)n.className=cls;return n;};
+ const rows=()=>typeof allRows!=='undefined'&&Array.isArray(allRows)?allRows:[];
+ const results=()=>typeof filtered!=='undefined'&&Array.isArray(filtered)?filtered:[];
+ const query=()=>typeof activeSearch!=='undefined'?String(activeSearch||'').trim():'';
+ const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+ const name=r=>String(r.Fundo||r.Nome||r['Nome do Fundo']||r.no_fundo||'Fundo sem nome');
+ const code=r=>{const raw=typeof radarIdentifiers==='function'?radarIdentifiers(r).codes[0]:r.codfundo;return raw?(typeof radarCodeDisplay==='function'?radarCodeDisplay(raw):String(raw)):'';};
+ const cnpj=r=>String(r.CNPJ||r.cnpj||r.nu_cnpj||'').replace(/\D/g,'');
+ const identity=r=>code(r)+'|'+cnpj(r)+'|'+norm(name(r));
+ const audiences=['PF','PJ','Private','Qualificado','Institucional'];
+ const audience=r=>audiences.filter(a=>typeof catalogAudienceMatchesV553==='function'&&catalogAudienceMatchesV553(r,a)).join(' · ')||String(r.Perfis||r.Perfil||r['Público Alvo']||'Não informado');
+ const matches=q=>q&&typeof radarActiveSearchScore==='function'?rows().map(r=>({r,s:radarActiveSearchScore(r,q)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).map(x=>x.r):[];
+ let observer=null,timer=0,homeLimit=5,outLimit=5,lastHome='',lastOutside='',original=null;
+ function schedule(delay=40){if(!mq.matches)return;clearTimeout(timer);timer=setTimeout(sync,delay);}
+ function btn(text,fn,cls){const b=el('button',text,cls);b.type='button';b.addEventListener('click',()=>{if(mq.matches)fn();});return b;}
+ function setQuery(q){
+  const input=by('searchInput');if(!mq.matches||!input)return;
+  input.value=q;input.dispatchEvent(new Event('input',{bubbles:true}));
+  schedule(450);
+ }
+ function reset(){(by('clearFiltersTop')||by('clearAllV903'))?.click();}
+ function open(q,clear){
+  if(!mq.matches)return;
+  if(view()!=='catalogo')(document.querySelector('#v875-home [data-v875-go="catalogo"]')||document.querySelector('#desktopAnchorNavV131 [data-anchor-target="sec-fundos"]'))?.click();
+  if(clear)reset();setQuery(q);by('searchInput')?.focus({preventScroll:true});
+ }
+ function reason(r){
+  const why=[];
+  if(typeof activePerfil!=='undefined'&&activePerfil&&!catalogAudienceMatchesV553(r,activePerfil))why.push('Público selecionado: '+activePerfil+'; classificação: '+audience(r));
+  if(typeof activeCat!=='undefined'&&activeCat&&norm(r.Categoria)!==norm(activeCat))why.push('Categoria selecionada: '+activeCat+'; fundo: '+(r.Categoria||'não informada'));
+  if(typeof activeBenchmark!=='undefined'&&activeBenchmark&&typeof detectarBenchmarkFundo==='function'&&detectarBenchmarkFundo(r).label!==activeBenchmark)why.push('Benchmark diferente de '+activeBenchmark);
+  if(typeof activeRisco!=='undefined'&&activeRisco&&typeof perfilRiscoCorrespondeV198==='function'&&!perfilRiscoCorrespondeV198(r['Perfil de Risco'],activeRisco))why.push('Perfil de risco diferente de '+activeRisco);
+  if(typeof hideSemDados!=='undefined'&&hideSemDados&&typeof temDados==='function'&&!temDados(r))why.push('Sem dados de rentabilidade');
+  if(window.__favListMode&&typeof rowIsFavoritedForFilter==='function'&&!rowIsFavoritedForFilter(r))why.push('Não está nos favoritos');
+  return why.join(' · ')||'Não atende a um ou mais filtros ativos (estratégia, valor para investir ou movimentação automática, por exemplo).';
+ }
+ function row(r,outside){
+  const n=el('div','','d01-row'),d=el('div');
+  d.append(el('strong',name(r)),el('small',[code(r)?'SIICO '+code(r):'',audience(r),r.Categoria||''].filter(Boolean).join(' · ')));
+  if(outside)d.append(el('small',reason(r)));
+  n.append(d,btn(outside?'Limpar filtros e localizar':'Abrir no catálogo',()=>open(code(r)||(cnpj(r).length===14?cnpj(r):name(r)),true)));return n;
+ }
+ function mountHome(){
+  const home=by('v875-home');if(!home||by('desktopHomeSearchD01'))return;
+  const block=el('section');block.id='desktopHomeSearchD01';block.setAttribute('aria-label','Busca global de fundos');
+  const label=el('label','Encontre um fundo de investimento');label.htmlFor='desktopHomeQueryD01';
+  const help=el('p','Pesquise por nome, código SIICO/SIART ou CNPJ em todo o catálogo, independentemente dos filtros.');help.id='desktopHomeHelpD01';
+  const form=el('form');form.setAttribute('role','search');
+  const input=el('input');input.id='desktopHomeQueryD01';input.type='search';input.placeholder='Ex.: Diamante, Unique, 0088 ou CNPJ';input.autocomplete='off';input.setAttribute('aria-describedby',help.id);
+  const submit=el('button','Buscar fundos');submit.type='submit';
+  form.append(input,el('kbd','Ctrl + K'),submit);form.addEventListener('submit',e=>{e.preventDefault();if(input.value.trim())open(input.value.trim(),true);else input.focus();});
+  const examples=el('div','','d01-actions');examples.append(el('span','Exemplos:'));
+  ['Diamante','Unique','0088'].forEach(q=>examples.append(btn(q,()=>{input.value=q;input.focus();homeLimit=5;lastHome='';syncHome();})));
+  const status=el('p');status.id='desktopHomeStatusD01';status.setAttribute('role','status');
+  const list=el('div');list.id='desktopHomeResultsD01';
+  input.addEventListener('input',()=>{homeLimit=5;lastHome='';schedule(100);});
+  block.append(label,help,form,examples,status,list);home.prepend(block);
+ }
+ function syncHome(){
+  mountHome();
+  const input=by('desktopHomeQueryD01'),status=by('desktopHomeStatusD01'),list=by('desktopHomeResultsD01');if(!input||!status||!list)return;
+  const q=input.value.trim(),found=matches(q),sig=JSON.stringify([q,homeLimit,rows().length,found.map(identity)]);
+  if(sig===lastHome)return;lastHome=sig;list.replaceChildren();status.hidden=!q;
+  if(!q)return;
+  status.textContent=!rows().length?'Carregando catálogo…':found.length?found.length+(found.length===1?' fundo encontrado em todo o catálogo.':' fundos encontrados em todo o catálogo.'):'Nenhum fundo localizado. Confira o nome, código ou CNPJ.';
+  found.slice(0,homeLimit).forEach(r=>list.append(row(r,false)));
+  if(found.length>homeLimit)list.append(btn('Mostrar mais ('+(found.length-homeLimit)+')',()=>{homeLimit+=10;lastHome='';syncHome();}));
+ }
+ function mountCatalog(){
+  const shell=by('fundFilterShell'),input=by('searchInput');if(!shell||!input)return;
+  if(!by('desktopSearchHelpD01')){
+   const help=el('div');help.id='desktopSearchHelpD01';help.append(el('strong','Buscar fundos'),el('span','Nome, código SIICO/SIART ou CNPJ. A busca também encontra fundos fora dos filtros ativos.'));
+   const state=el('span');state.id='desktopSearchFilterStateD01';help.append(state);shell.before(help);
+  }
+  if(!by('desktopOutsideD01')){const p=el('section');p.id='desktopOutsideD01';p.hidden=true;p.setAttribute('aria-label','Resultados fora dos filtros');shell.after(p);}
+  if(!original)original={placeholder:input.getAttribute('placeholder'),description:input.getAttribute('aria-describedby')};
+  const ph='Buscar por nome, código SIICO/SIART ou CNPJ...';if(input.placeholder!==ph)input.placeholder=ph;
+  const desc=[original.description,'desktopSearchHelpD01'].filter(Boolean).join(' ');if(input.getAttribute('aria-describedby')!==desc)input.setAttribute('aria-describedby',desc);
+ }
+ function labels(){
+  const a=[];
+  if(typeof activePerfil!=='undefined'&&activePerfil)a.push('Público: '+activePerfil);
+  if(typeof activeCat!=='undefined'&&activeCat)a.push('Categoria: '+activeCat);
+  if(typeof activeBenchmark!=='undefined'&&activeBenchmark)a.push('Benchmark: '+activeBenchmark);
+  if(typeof activeRisco!=='undefined'&&activeRisco)a.push('Risco: '+activeRisco);
+  if(typeof hideSemDados!=='undefined'&&hideSemDados)a.push('Com dados');
+  if(window.__favListMode)a.push('Favoritos');
+  if(by('desktopAutoFilterV9343')?.getAttribute('aria-pressed')==='true')a.push('Movimentação automática');
+  if(by('applicationLimitV902')?.value.trim())a.push('Valor para investir');
+  return a;
+ }
+ function syncCatalog(){
+  mountCatalog();const panel=by('desktopOutsideD01');if(!panel)return;
+  const input=by('searchInput'),q=query();if(input&&input.value.trim()!==q)return;
+  const a=labels(),state=by('desktopSearchFilterStateD01'),txt=a.length?'Filtros ativos: '+a.join(' · '):'';
+  if(state&&state.textContent!==txt)state.textContent=txt;
+  const present=new Set(results().map(identity)),found=q?matches(q):[],outside=found.filter(r=>!present.has(identity(r)));
+  const sig=JSON.stringify([q,outLimit,a,results().length,outside.map(r=>[identity(r),reason(r)])]);
+  if(sig===lastOutside)return;lastOutside=sig;panel.hidden=!q||!outside.length;panel.replaceChildren();if(panel.hidden)return;
+  const h=el('h3',outside.length+(outside.length===1?' fundo encontrado fora dos filtros':' fundos encontrados fora dos filtros'));h.setAttribute('role','status');
+  const inside=found.length-outside.length;
+  const p=el('p',(inside?inside+' dentro da seleção atual. ':'Nenhum resultado dentro dos filtros atuais. ')+'Os filtros permanecem ativos. A classificação do catálogo não confirma elegibilidade; consulte as condições oficiais.');
+  const actions=el('div','','d01-actions');actions.append(btn('Limpar filtros e manter busca',()=>{reset();setQuery(q);},'d01-primary'));
+  if(typeof activePerfil!=='undefined'&&activePerfil){
+   const other=audiences.filter(a=>a!==activePerfil&&outside.some(r=>catalogAudienceMatchesV553(r,a)));
+   if(other.length===1)actions.append(btn('Alterar público para '+other[0],()=>{const chip=[...document.querySelectorAll('[data-audience-v488]')].find(b=>b.dataset.audienceV488===other[0]);if(chip){chip.click();setQuery(q);}}));
+  }
+  const list=el('div');outside.slice(0,outLimit).forEach(r=>list.append(row(r,true)));
+  if(outside.length>outLimit)list.append(btn('Mostrar mais ('+(outside.length-outLimit)+')',()=>{outLimit+=10;lastOutside='';syncCatalog();}));
+  panel.append(h,p,actions,list);
+ }
+ function sync(){if(!mq.matches)return;if(view()==='inicio')syncHome();else if(view()==='catalogo')syncCatalog();}
+ function onInput(e){if(!mq.matches)return;if(e.target.id==='searchInput'){outLimit=5;lastOutside='';schedule(450);}else if(e.target.closest?.('#fundFilterShell'))schedule(450);}
+ function onClick(e){if(mq.matches&&e.target.closest?.('#fundFilterShell,#desktopAnchorNavV131,#v875-home'))schedule(450);}
+ function onKey(e){if(!mq.matches||e.defaultPrevented||!(e.ctrlKey||e.metaKey)||e.altKey||e.key.toLowerCase()!=='k')return;if(view()==='inicio'&&by('desktopHomeQueryD01')){e.preventDefault();by('desktopHomeQueryD01').focus();}else if(by('searchInput')){e.preventDefault();if(view()!=='catalogo')open(query(),false);else by('searchInput').focus();}}
+ function enable(){
+  if(!mq.matches||observer)return;
+  observer=new MutationObserver(()=>schedule(40));observer.observe(document.documentElement,{attributes:true,attributeFilter:['data-v875-view']});
+  const t=by('tableBody');if(t)observer.observe(t,{childList:true});
+  document.addEventListener('input',onInput,true);document.addEventListener('click',onClick,true);document.addEventListener('keydown',onKey);
+  sync();[200,800,2000,5000,10000].forEach(ms=>setTimeout(()=>{if(mq.matches)sync();},ms));
+ }
+ function disable(){
+  observer?.disconnect();observer=null;clearTimeout(timer);
+  document.removeEventListener('input',onInput,true);document.removeEventListener('click',onClick,true);document.removeEventListener('keydown',onKey);
+  ['desktopHomeSearchD01','desktopSearchHelpD01','desktopOutsideD01'].forEach(id=>by(id)?.remove());
+  const input=by('searchInput');if(input&&original){for(const [attr,value] of [['placeholder',original.placeholder],['aria-describedby',original.description]]){if(value===null)input.removeAttribute(attr);else input.setAttribute(attr,value);}}
+  original=null;lastHome='';lastOutside='';
+ }
+ mq.addEventListener('change',()=>mq.matches?enable():disable());
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',enable,{once:true});else enable();
+ window.addEventListener('load',()=>{if(mq.matches){enable();schedule();}},{once:true});
+})();
+</script>
 </body>
 </html>
