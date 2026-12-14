@@ -357,7 +357,7 @@ document.documentElement.classList.add(
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
 <meta name="radar-app-release" content="1.0.0" data-revision="R242" data-date="2026-12-14"/>
-<meta name="radar-desktop-release" content="1.0.0" data-revision="D09" data-date="2026-12-14"/>
+<meta name="radar-desktop-release" content="1.0.0" data-revision="D10" data-date="2026-12-14"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -6660,7 +6660,21 @@ html body #sec-fundos #mainTable#mainTable td.col-fundo a.fundo-cell-name .deskt
  }
  if(values.ipca===null)ipNote='Sem divulgação para o período';
  const note=period==='current'?short(base)+' · parcial':period==='previous'?short(end)+' · fechado':period==='year'?short(keys[0])+' a '+short(end)+' · inclui mês parcial':short(keys[0])+' a '+short(end)+' · meses fechados';
- return {values,ipNote,note,keys};
+ // D10: metadados de referência do acumulado anual, sem mudar os valores.
+ const annualRefs={};
+ if(period==='year'){
+  const row=by.get(base)||{};
+  const isoDay=v=>/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(String(v||''))&&String(v).slice(0,7)===base?String(v):'';
+  const equal=(a,b)=>valid(a)&&valid(b)&&Math.abs(Number(a)-Number(b))<0.000001;
+  const cdi=cards.cdi||{};
+  const cdiDate=isoDay(cdi.parcial_data_iso);
+  if(cdiDate&&equal(row.cdi,cdi.parcial_mes_atual))annualRefs.cdi={date:cdiDate,partial:true};
+  for(const [key,series] of [['ibov',idx.ibovespa],['dolar',idx.dolar]]){
+   const day=isoDay(series?.data_atual);
+   if(day&&series?.status_mes_atual==='parcial'&&equal(row[key],series.variacao_mes_atual))annualRefs[key]={date:day,partial:true};
+  }
+ }
+ return {values,ipNote,note,keys,annualRefs};
 }
   window.__marketSummaryR144=function(period,currency){return jsonData?r144Model(jsonData,monthsForRange('36m'),period,currency):null;};
   function activeViewMode(){
@@ -11284,10 +11298,10 @@ html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-
    put(heading,on?'Retorno dos indicadores':original.heading);
    put(period,on?'Período de referência':original.period);
    put(method,mobile?'Fontes e metodologia':on?'Cálculos e fontes':original.method);
-   var y=mainYear?.textContent?.trim();
-   put(year,mobile?'No ano':on&&/^\d{4}$/.test(y||'')?y:original.year);
+   var y=mainYear?.textContent?.match(/\b\d{4}\b/)?.[0];
+   put(year,mobile?'No ano':on?(y?'No ano · '+y:'No ano'):original.year);
    var closed=range&&range.querySelector('[data-gold-range-v865="12m"]');
-   put(closed,mobile?'12M':'12M fechados');
+   put(closed,mobile?'12M':on?'12 meses fechados':'12M fechados');
    if(closed){if(mobile&&closed.getAttribute('aria-label')!=='12 meses fechados')closed.setAttribute('aria-label','12 meses fechados');else if(!mobile&&closed.hasAttribute('aria-label'))closed.removeAttribute('aria-label');}
  }
  var obs=new MutationObserver(sync);
@@ -18883,10 +18897,16 @@ function pct(v){return v===null||v===undefined||!Number.isFinite(Number(v))?'—
 function home(){
  const host=by('v875-home');if(!host||root.dataset.v875View!=='inicio')return;
  let panel=by('d08HomeMarket');
- if(!panel){panel=document.createElement('section');panel.id='d08HomeMarket';panel.setAttribute('aria-labelledby','d08HomeTitle');panel.innerHTML='<header><h2 id="d08HomeTitle">Resumo do mercado</h2><small id="d08HomePeriod">Acumulado no ano</small></header><div class="d08-home-grid"></div><footer><small>Referências próprias de cada indicador</small><button type="button">Consultar indicadores →</button></footer>';for(const [key,label] of [['cdi','CDI'],['ipca','IPCA'],['ibov','Ibovespa'],['dolar','Dólar PTAX']]){const article=document.createElement('article');article.dataset.series=key;article.innerHTML='<small>'+label+'</small><strong>—</strong><small class="d08-ref"></small>';panel.querySelector('.d08-home-grid').append(article);}panel.querySelector('button').onclick=()=>document.querySelector('#desktopAnchorNavV131 [data-anchor-target="sec-mercado"]')?.click();const footer=host.querySelector('.v875-bottom-note');if(footer)footer.before(panel);else host.append(panel);}
+ if(!panel){panel=document.createElement('section');panel.id='d08HomeMarket';panel.setAttribute('aria-labelledby','d08HomeTitle');panel.innerHTML='<header><h2 id="d08HomeTitle">Resumo do mercado</h2><small id="d08HomePeriod">Acumulado no ano-calendário</small></header><div class="d08-home-grid"></div><footer><small>Acumulado desde janeiro, até a última referência disponível de cada indicador. Não corresponde aos últimos 12 meses.</small><button type="button">Consultar indicadores →</button></footer>';for(const [key,label] of [['cdi','CDI'],['ipca','IPCA'],['ibov','Ibovespa'],['dolar','Dólar PTAX']]){const article=document.createElement('article');article.dataset.series=key;article.innerHTML='<small>'+label+'</small><strong>—</strong><small class="d08-ref"></small>';panel.querySelector('.d08-home-grid').append(article);}panel.querySelector('button').onclick=()=>document.querySelector('#desktopAnchorNavV131 [data-anchor-target="sec-mercado"]')?.click();const footer=host.querySelector('.v875-bottom-note');if(footer)footer.before(panel);else host.append(panel);}
  const model=window.__marketSummaryR144?.('year','usd');const values=model?.values||{};const year=model?.keys?.[0]?.slice(0,4);
- put(by('d08HomePeriod'),year?'Acumulado em '+year:'Acumulado no ano');
- for(const article of panel.querySelectorAll('article')){const key=article.dataset.series,v=values[key],strong=article.querySelector('strong');put(strong,pct(v));strong.dataset.sign=key==='ipca'||v==null?'neutral':v>0?'positive':v<0?'negative':'neutral';const end=model?.keys?.at(-1),ipRef=model?.ipNote||'';const month=k=>/^[0-9]{4}-[0-9]{2}$/.test(k||'')?['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'][Number(k.slice(5))-1]+'/'+k.slice(0,4):'';const ipMatch=/^Até (\d{2})\/(\d{4})$/.exec(ipRef);const ref=v==null?'Dados indisponíveis':key==='ipca'?(ipMatch?month(ipMatch[2]+'-'+ipMatch[1])+' · Consolidado':ipRef||'Referência indisponível'):(end&&month(end)?month(end)+(model.note?.includes('parcial')?' · Parcial':''):'Referência indisponível');put(article.querySelector('.d08-ref'),ref);}
+ put(by('d08HomePeriod'),year?'Acumulado no ano · '+year:'Acumulado no ano-calendário');
+ for(const article of panel.querySelectorAll('article')){const key=article.dataset.series,v=values[key],strong=article.querySelector('strong');put(strong,pct(v));strong.dataset.sign=key==='ipca'||v==null?'neutral':v>0?'positive':v<0?'negative':'neutral';const end=model?.keys?.at(-1),ipRef=model?.ipNote||'';
+ const month=k=>/^\d{4}-(0[1-9]|1[0-2])$/.test(k||'')?['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][Number(k.slice(5))-1]+'/'+k.slice(0,4):'';
+ const annualPeriod=k=>month(k)?(k.slice(5)==='01'?'Jan/'+k.slice(0,4):'Jan a '+month(k)):'';
+ const ipMatch=/^Até (\d{2})\/(\d{4})$/.exec(ipRef),ipEnd=ipMatch?ipMatch[2]+'-'+ipMatch[1]:'';
+ const daily=model?.annualRefs?.[key],day=daily?.date;
+ const ref=v==null?'Dados indisponíveis':key==='ipca'?(annualPeriod(ipEnd)?annualPeriod(ipEnd)+' · Meses fechados':ipRef||'Referência indisponível'):(day&&daily.partial?'Jan a '+day.split('-').reverse().join('/')+' · Parcial':annualPeriod(end)?annualPeriod(end)+(model.note?.includes('parcial')?' · Parcial':''):'Referência indisponível');
+ put(article.querySelector('.d08-ref'),ref);}
 }
 function copom(){const grid=by('ratesV745Copom');if(!grid||!grid.children.length)return;let panel=by('d08CopomSummary');if(!panel){panel=document.createElement('div');panel.id='d08CopomSummary';grid.before(panel);}const decisions=[...grid.querySelectorAll('.rates-clean-meeting-v745')].filter(n=>n.classList.contains('is-hold')||n.classList.contains('is-cut')||n.classList.contains('is-hike')||n.classList.contains('is-up')||n.classList.contains('is-down'));let cuts=0,holds=0,raises=0,net=0,known=true;for(const n of decisions){const t=n.querySelector('.jp-meeting-copy b')?.textContent.trim()||'';if(n.classList.contains('is-hold')||/mantida/i.test(t)){holds++;continue;}const m=t.match(/([+−-])\s*(\d+(?:[,.]\d+)?)/);if(!m){known=false;continue;}const v=Number(m[2].replace(',','.'))*(m[1]==='+'?1:-1);if(v<0)cuts++;else if(v>0)raises++;net+=v;}if(!decisions.length){put(panel,'Sem decisões oficiais disponíveis');return;}const signature=[cuts,holds,raises,known,net.toFixed(4)].join('|');if(panel.dataset.signature===signature)return;panel.dataset.signature=signature;panel.innerHTML='<span>Cortes <b>'+cuts+'</b></span><span>Manutenções <b>'+holds+'</b></span><span>Altas <b>'+raises+'</b></span><span>Variação acumulada <b>'+(known?(net<0?'−':net>0?'+':'')+fmt.format(Math.abs(net))+' p.p.':'—')+'</b></span>';}
 function focus(){const ref=by('focusRef'),label=ref?.querySelector('.focus-ref-v802'),date=label?.querySelector('strong')?.textContent.trim();if(!date)return;const m=date.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(!m)return;const key=m[3]+m[2]+m[1];let warning=by('d08FocusWarning');if(key>='20261211'){warning?.remove();return;}if(!warning){warning=document.createElement('p');warning.id='d08FocusWarning';warning.innerHTML='<span>Há uma edição oficial mais recente que a base exibida.</span> <a href="https://www.bcb.gov.br/publicacoes/focus" target="_blank" rel="noopener noreferrer">Consultar edição mais recente no BCB ↗</a>';ref.after(warning);}}
@@ -18943,6 +18963,58 @@ function init(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 mq.addEventListener('change',schedule);addEventListener('resize',schedule,{passive:true});
+})();
+</script>
+
+<!-- D10 — períodos inequívocos no desktop; preserva seletores, cálculos e estado do mobile. -->
+<style id="desktop-d10-period-style">
+@media(min-width:821px){
+html[data-d06-desktop] #d08HomePeriod{color:var(--d08-accent,#e5a93c)!important;font-weight:650!important}
+html[data-d06-desktop] #d08HomeMarket .d08-ref{font-variant-numeric:tabular-nums;overflow-wrap:normal}
+html[data-d06-desktop] #d08HomeMarket footer>small{flex:1 1 340px;max-width:100%;white-space:normal!important}
+html[data-d06-desktop] #monthlyIndicatorsV445 .monthly-indicators-tabs-v445>button,html[data-d06-desktop] #monthlyComparisonChartV580 .gold-chart-ranges-v865>button{white-space:normal!important;height:auto!important;min-height:34px;line-height:1.25!important;padding-inline:10px!important}
+html[data-d06-desktop] #monthlyIndicatorsV445 .monthly-indicators-tabs-v445{flex-wrap:wrap}
+}
+</style>
+<script id="desktop-d10-period-script">
+(()=>{
+'use strict';
+const root=document.documentElement,by=id=>document.getElementById(id),mq=matchMedia('(min-width:821px)'),active=()=>window.__desktopD06Active?.()===true;
+const set=(n,v)=>{if(n&&n.textContent!==v)n.textContent=v;};
+let frame=0,wasDesktop=false;
+function sync(){
+ frame=0;
+ const panel=by('monthlyIndicatorsV445'),caption=by('monthlyPeriodCaptionV932842');
+ if(!panel)return;
+ const yearBtn=panel.querySelector('[data-monthly-indicators-range-v445="year"]'),closedBtn=panel.querySelector('[data-monthly-indicators-range-v445="12m"]');
+ if(!active()){
+  if(wasDesktop){set(yearBtn,'Ano');set(closedBtn,'12 meses');yearBtn?.removeAttribute('title');closedBtn?.removeAttribute('title');yearBtn?.removeAttribute('aria-label');closedBtn?.removeAttribute('aria-label');if(caption)set(caption,caption.textContent.replace(/Acumulado no ano · (\d{4}) \(desde janeiro\)/,'Acumulado em $1'));wasDesktop=false;}
+  return;
+ }
+ if(root.dataset.v875View!=='mercado'||root.dataset.v875Market!=='indicadores')return;
+ wasDesktop=true;
+ const model=window.__marketSummaryR144?.('year','usd');
+ const year=model?.keys?.[0]?.slice(0,4)||yearBtn?.textContent?.match(/\b\d{4}\b/)?.[0];
+ const yearlyLabel=year?'No ano · '+year:'No ano';
+ set(yearBtn,yearlyLabel);set(closedBtn,'12 meses fechados');
+ if(yearBtn){yearBtn.title='Acumulado desde janeiro do ano-calendário, até a referência disponível';yearBtn.setAttribute('aria-label',yearlyLabel);}
+ if(closedBtn){closedBtn.title='Últimos 12 meses encerrados, sem o mês parcial';closedBtn.setAttribute('aria-label','Últimos 12 meses fechados');}
+ if(caption&&year&&yearBtn?.getAttribute('aria-pressed')==='true'){
+  const currency=panel.querySelector('[data-monthly-us-currency-v578][aria-pressed="true"]')?.dataset.monthlyUsCurrencyV578?.toUpperCase();
+  set(caption,'Acumulado no ano · '+year+' (desde janeiro)'+(currency?' · Bolsas EUA em '+currency:''));
+ }
+}
+function schedule(){if(!frame)frame=requestAnimationFrame(sync);}
+function init(){
+ const panel=by('monthlyIndicatorsV445'),caption=by('monthlyPeriodCaptionV932842'),tabs=panel?.querySelector('.monthly-indicators-tabs-v445');
+ new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['data-v875-view','data-v875-market','data-d06-desktop']});
+ if(tabs)new MutationObserver(schedule).observe(tabs,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-pressed']});
+ if(caption)new MutationObserver(schedule).observe(caption,{childList:true,characterData:true,subtree:true});
+ const currency=panel?.querySelector('.monthly-us-currency-toggle-v578');if(currency)new MutationObserver(schedule).observe(currency,{subtree:true,attributes:true,attributeFilter:['aria-pressed']});
+ window.addEventListener('market-summary-r144-ready',schedule);document.addEventListener('elton:market-data-refresh',schedule);
+ mq.addEventListener('change',schedule);addEventListener('resize',schedule,{passive:true});schedule();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
 </body>
