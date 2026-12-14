@@ -117,7 +117,13 @@ function sync(){
  });
  // R226: mesma referência CVM em todas as rotas, sem data fixa.
  const dates=['v93283HomeDate','cvmBaseDateV929'].map(id=>document.getElementById(id)?.textContent.trim());
- const date=dates.find(value=>value&&/\b\d{2}\/\d{2}\/\d{4}\b/.test(value))?.match(/\b\d{2}\/\d{2}\/\d{4}\b/)?.[0]||'—';
+ function dateLabel(value){
+  const br=String(value||'').match(/\b(\d{2})\/(\d{2})\/(\d{4})\b/);
+  if(br)return br[0];
+  const iso=String(value||'').match(/\b(\d{4})-(\d{2})-(\d{2})\b/);
+  return iso?iso[3]+'/'+iso[2]+'/'+iso[1]:'';
+ }
+ const date=dates.map(dateLabel).find(Boolean)||'—';
  const out=header.querySelector('[data-mf860-date]');
  if(out.textContent!==date)out.textContent=date;
  const marketDates=header.querySelector('.mf139-market-dates');
