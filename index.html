@@ -357,7 +357,7 @@ document.documentElement.classList.add(
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
 <meta name="radar-app-release" content="1.0.0" data-revision="R242" data-date="2026-12-14"/>
-<meta name="radar-desktop-release" content="1.0.0" data-revision="D06" data-date="2026-12-14"/>
+<meta name="radar-desktop-release" content="1.0.0" data-revision="D07" data-date="2026-12-14"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -543,11 +543,11 @@ html.desktop-ranking-stable-v566 body #rankingsSection .ranking-toolbar-v136{wid
 </style>
 <script id="v933-release-selector">
 const modoFinanceiroV934=new URLSearchParams(location.search).get('financeiro');
-const desktopCoreRevisionD05=matchMedia('(min-width:821px)').matches&&!matchMedia('(pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)').matches?'D06':'R237';
+const desktopCoreRevisionD05=matchMedia('(min-width:821px)').matches&&!matchMedia('(pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)').matches?'D07':'R237';
 if(modoFinanceiroV934==='previa'){
- document.write('<script src="previa-v933-bootstrap.js?v=1"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v='+desktopCoreRevisionD05+'"><\/script>');
+ document.write('<script src="previa-v933-bootstrap.js?v='+ (desktopCoreRevisionD05==='D07'?'D07':'1') +'"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v='+desktopCoreRevisionD05+'"><\/script>');
 }else if(modoFinanceiroV934!=='anterior'){
- document.write('<script src="publicacao-seletiva-v934-1.js?v=3"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v='+desktopCoreRevisionD05+'"><\/script>');
+ document.write('<script src="publicacao-seletiva-v934-1.js?v='+ (desktopCoreRevisionD05==='D07'?'D07':'3') +'"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v='+desktopCoreRevisionD05+'"><\/script>');
 }else{
  document.write('<script defer src="app-v932-8-31-executive.js?v='+desktopCoreRevisionD05+'"><\/script>');
 }
@@ -6141,7 +6141,7 @@ html body #sec-fundos #mainTable#mainTable td.col-fundo a.fundo-cell-name .deskt
 <article><div><h3>Banco Central do Brasil</h3><p>Selic, CDI, PTAX, poupança e Focus.</p></div><a href="https://www.bcb.gov.br/" target="_blank" rel="noopener noreferrer">Consultar ↗</a></article>
 <article><div><h3>IBGE</h3><p>IPCA e IPCA-15.</p></div><a href="https://www.ibge.gov.br/" target="_blank" rel="noopener noreferrer">Consultar ↗</a></article>
 <article><div><h3>B3</h3><p>Referências de índices e juros futuros.</p></div><a href="https://www.b3.com.br/" target="_blank" rel="noopener noreferrer">Consultar ↗</a></article>
-<article><div><h3>CAIXA Asset / SIPII</h3><p>Cadastro, condições comerciais e documentos históricos.</p></div></article>
+<article><div><h3>CAIXA Asset / SIPII</h3><p>Cadastro, condições comerciais e documentos históricos.</p></div><a class="d07-asset-source" href="https://www.caixa.gov.br/caixa-asset/portfolio-fundos/Paginas/default.aspx" target="_blank" rel="noopener noreferrer" title="Consultar o portfólio oficial da CAIXA Asset">Consultar ↗</a></article>
 </div></section>
 <section class="src-card src-compact-v932828" aria-labelledby="srcMethodV932825"><h2 id="srcMethodV932825">Metodologia</h2>
 <div class="src-methods">
@@ -9088,12 +9088,14 @@ function decorate(){
  const cells=[...tr.cells].filter(c=>c.hasAttribute('data-application-v907')||c.classList.contains('application-column-v903'));
  let cell=cells[0];
  cells.slice(1).forEach(c=>c.remove());
- const n=min(r),label=n===null?'Não informada':money.format(n);
+ const n=min(r),d07=window.__desktopD06Active?.(),pending=d07&&n!==null&&n<=1&&!window.__desktopD06MinimumConfirmed?.(r,n),label=n===null?'Não informada':pending?'A confirmar':money.format(n);
+ if(pending)window.__desktopD06WarnMinimum?.(r,n);
  if(applicationHead){
  if(!cell)cell=document.createElement('td');
  cell.setAttribute('data-application-v907','value');cell.classList.add('application-column-v903');
  if(fund.nextElementSibling!==cell)fund.after(cell);
  if(cell.textContent!==label)cell.textContent=label;
+ const tip=pending?'Valor cadastral: '+money.format(n)+'; confirmação na fonte pendente. Não alterado na base.':d07&&n!==null&&n<=1?'Valor compatível com o cadastro histórico; confirme vigência na fonte oficial.':'';if(tip){if(cell.title!==tip)cell.title=tip;}else if(cell.title)cell.removeAttribute('title');
  fund.querySelector('.application-min-v902')?.remove();
  }else{
  cell?.remove();const meta=fund.querySelector('.fundo-cell-meta');if(meta&&!meta.querySelector('.application-min-v902')){const el=document.createElement('span');el.className='application-min-v902';el.textContent='Aplicação inicial: '+label;meta.append(el)}
@@ -9540,7 +9542,7 @@ function table(base){
   const d=String(r['Data Rentabilidade Ref']||'').trim(),source=String(r['Fonte Financeira']||'').trim(),n=fund.querySelector('.v923-fund-source');
   if(n){const available=!!dateKey(d)&&(typeof temDados!=='function'||!!temDados(r));const state=!available?'missing':source.toUpperCase()==='CVM'&&dateKey(d)===dateKey(base)?'aligned':'divergent';attr(n,'data-v929-exception',String(state!=='aligned'));attr(n,'data-v9321-cota',state);const extra=typeof v9328Line==='function'?v9328Line(r):'';const description=extra||(available?'Cota: '+d+' · '+(source||'Fonte não informada'):'Sem cota confirmada');if(extra)attr(n,'data-v9321-cota','divergent');text(n,description);const meta=fund.querySelector('.fundo-cell-meta');const explanation=state==='aligned'?'Alinhada à data-base comum':state==='divergent'?'Data ou fonte divergente da referência comum':'Cota indisponível';if(meta)attr(meta,'title','Data individual da cota: '+(d||'indisponível')+' · Fonte: '+(source||'não informada'));attr(n,'title',explanation+' · '+description+(r['Alerta Rentabilidade Defasada']?' · '+r['Alerta Rentabilidade Defasada']:''));attr(n,'aria-label',description+' · '+explanation)}
   const liq=tr.querySelector('.liq-unified-cell'),c=String(r['Conversao Resgate']||'').trim(),p=String(r['Pagamento Resgate']||'').trim();
-  if(liq&&(c||p)){let n=liq.querySelector('.liq-v929-compact');if(!n){n=document.createElement('span');n.className='liq-v929-compact';liq.append(n)}text(n,term(c)+' / '+term(p));attr(n,'title','Conversão: '+(c||'Não informada')+' · Pagamento: '+(p||'Não informado'))}
+  if(liq&&(c||p)){let n=liq.querySelector('.liq-v929-compact');if(!n){n=document.createElement('span');n.className='liq-v929-compact';liq.append(n)}const d07=window.__desktopD06Active?.(),du=/^D\s*\+\s*\d+\s*\(?\s*du\s*\)?$/i; text(n,d07&&du.test(c)&&du.test(p)?term(c)+' / '+term(p)+' (du)':term(c)+' / '+term(p));attr(n,'title','Conversão: '+(c||'Não informada')+' · Pagamento: '+(p||'Não informado'))}
   for(const b of tr.querySelectorAll('.doc-mini-primary-v768'))if(/Lâmina\s*\*/i.test(b.textContent)&&!/ainda não conferido automaticamente/i.test(b.title))b.title=(b.title?b.title+' · ':'')+'Link direto ainda não conferido automaticamente.';
   if(tr.cells.length===head.cells.length)for(let i=0;i<head.cells.length;i++){const th=head.cells[i],td=tr.cells[i],k=th.dataset.returnV929;if(k)attr(td,'data-return-v929',k);else if(td.hasAttribute('data-return-v929'))td.removeAttribute('data-return-v929');const cdi=typeof activeCdiSort!=='undefined'&&['asc','desc'].includes(activeCdiSort);const active=cdi?k==='12m':th.classList.contains('sa')||th.classList.contains('sd')||['ascending','descending'].includes(th.getAttribute('aria-sort'));attr(th,'data-sort-active-v929',String(active));attr(td,'data-sort-active-v929',String(active))}
  }
@@ -18803,11 +18805,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <!-- D06 — confiabilidade e consistência desktop; nenhuma mudança na base financeira. -->
 <style id="desktop-d06-governance">
+.d07-asset-source{display:none!important}
 @media(min-width:821px){
 html[data-d06-desktop] body #desktopNavUpdateBoxV730#desktopNavUpdateBoxV730 .base-status-dot-v929{background:#e5a93c!important}
 html[data-d06-desktop] body #desktopNavUpdateBoxV730#desktopNavUpdateBoxV730[data-state=error] .base-status-dot-v929{background:#f87171!important}
-html[data-d06-desktop] body #desktopNavUpdateBoxV730#desktopNavUpdateBoxV730 .v93283-processing>span{font-size:0!important}
-html[data-d06-desktop] body #desktopNavUpdateBoxV730#desktopNavUpdateBoxV730 .v93283-processing>span:after{content:"Processado em ";font-size:11px}
+html[data-d06-desktop] body #rankingGrid[data-active-rank-view]:not([data-active-rank-view="geral"]) col.col-position{visibility:collapse}
+html[data-d06-desktop] body #rankingGrid[data-active-rank-view]:not([data-active-rank-view="geral"]) .ranking-v682-position{visibility:hidden}
+html[data-d06-desktop] body #siteSources .d07-asset-source{display:inline-flex!important}
 html[data-d06-desktop] body #siteSources .src-methods details>summary{display:flex!important;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none}
 html[data-d06-desktop] body #siteSources .src-methods details>summary::-webkit-details-marker{display:none}
 html[data-d06-desktop] body #siteSources .src-methods details>summary:after{content:"";display:block;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 4px 3px;flex:none}
@@ -18817,8 +18821,16 @@ html[data-d06-desktop] body #rankingsSection .ranking-v682-cdi strong{color:var(
 </style>
 <script id="desktop-d06-governance-script">
 (()=>{'use strict';const mq=matchMedia('(min-width:821px)'),coarse=matchMedia('(pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)'),root=document.documentElement,meta=document.querySelector('meta[name="radar-desktop-release"]'),originalTitle=document.title;
-function sync(){const active=mq.matches&&!coarse.matches;root.toggleAttribute('data-d06-desktop',active);if(active&&meta){document.title='Catálogo de Fundos CAIXA · '+meta.content;}else document.title=originalTitle;}
-sync();mq.addEventListener('change',sync);coarse.addEventListener('change',sync);
+const active=()=>mq.matches&&!coarse.matches;window.__desktopD06Active=active;
+const labels=Object.freeze({'RENDA FIXA SIMPLES':'RF Simples','RENDA FIXA':'Renda Fixa','RENDA FIXA REFERENCIADO':'RF Ref.','RENDA FIXA CURTO PRAZO':'RF Curto Prazo','MULTIMERCADO':'Multimercado','CAMBIAL':'Cambial','ACOES':'Ações','FUNDO DE INDICE':'Índice','FUNDOS MUTUOS DE PRIVATIZACAO':'FMP'});
+const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim().toUpperCase();
+window.__desktopD06CategoryLabel=v=>labels[norm(v)]||null;
+function amount(v){if(v==null||String(v).trim()==='')return null;if(typeof v==='number')return Number.isFinite(v)?v:null;const x=String(v).trim().replace(/^R\$\s*/i,'').replace(/\s/g,'');if(!/^\d+(?:[.,]\d{1,2})?$/.test(x))return null;return Number(x.replace(',','.'));}
+window.__desktopD06MinimumConfirmed=(r,n)=>{const m=typeof obterMetaFundo==='function'?obterMetaFundo(r):null;return !!m&&amount(m.vr_aplicacao_inicial)===n;};
+const warned=new Set();window.__desktopD06WarnMinimum=(r,n)=>{const k=String(r.codfundo||r.CNPJ||r.Fundo||'sem código');if(!warned.has(k)){warned.add(k);console.warn('[D07] Aplicação inicial a confirmar na fonte',k,n);}};
+const originals=new Map();function labelsSync(){for(const el of document.querySelectorAll('[data-preset="renda-fixa-curto-prazo"],[data-r932815-category="renda-fixa-curto-prazo"]')){if(!originals.has(el))originals.set(el,el.textContent);const label=active()?labels['RENDA FIXA CURTO PRAZO']:originals.get(el);if(el.textContent!==label)el.textContent=label;}}
+function sync(){const desktop=active();root.toggleAttribute('data-d06-desktop',desktop);if(desktop&&meta){document.title='Catálogo de Fundos CAIXA · '+meta.content;}else document.title=originalTitle;labelsSync();}
+sync();document.addEventListener('DOMContentLoaded',sync,{once:true});mq.addEventListener('change',sync);coarse.addEventListener('change',sync);
 })();
 </script>
 </body>
