@@ -863,7 +863,8 @@ function mc120Row(card){
  if(productCode){const code=node('span','mc136Code',mc161CodeText(productCode));code.title=productCode.label;code.setAttribute('aria-label',productCode.label+' '+productCode.value);meta.append(code);}
  name.append(node('strong','mc120Name',short),meta);if(eligible)name.append(makeAutoMark(true));
  const cells=metrics.map(m=>{const n=node('span','mc120Metric');n.append(node('strong','mc120-'+m.sign,m.value));n.setAttribute('aria-label',m.label+': '+m.value);return n;});
- b.replaceChildren(name,...cells,node('span','mc120Chevron',expanded?'⌃':'⌄'));
+ const chevron=node('span','mc120Chevron','›');chevron.setAttribute('aria-hidden','true');
+ b.replaceChildren(name,...cells,chevron);
 }
 function mc120Sync(){
  if(!mc120Control||!cards)return;
@@ -1033,7 +1034,7 @@ function disable(){
  mc137SearchRestore();mc120Disable();
  mc868RestoreMenus();
  mc870PaginationObserver?.disconnect();mc870PaginationObserver=null;mc870Chips?.remove();mc870Chips=null;mc870Pager?.remove();mc870Pager=null;
- observer?.disconnect();observer=null;searchObserver?.disconnect();searchObserver=null;searchJump?.remove();searchJump=null;$('mc154FooterTop')?.remove();restoreCardHierarchy();restoreCopy();clearDetailPresentation();open(false);toolbar?.remove();quickExclusion?.remove();quickExclusion=null;autoQuick?.remove();autoQuick=null;cards?.querySelectorAll('.mc135AutoMark').forEach(n=>n.remove());status?.remove();filterFooter?.remove();filterFooter=filterApply=null;exclusionBox?.remove();exclusionBox=null;
+ observer?.disconnect();observer=null;searchObserver?.disconnect();searchObserver=null;searchJump?.remove();searchJump=null;$('mc154FooterTop')?.remove();restoreCardHierarchy();restoreCopy();clearDetailPresentation();open(false);toolbar?.remove();$('mc226QuickActions')?.remove();quickExclusion?.remove();quickExclusion=null;autoQuick?.remove();autoQuick=null;cards?.querySelectorAll('.mc135AutoMark').forEach(n=>n.remove());status?.remove();filterFooter?.remove();filterFooter=filterApply=null;exclusionBox?.remove();exclusionBox=null;
  for(const [el,old] of originals){if(el.isConnected&&el.textContent===old.formatted)el.textContent=old.text;el.removeAttribute('data-mc862-sign');}
  originals.clear();cards?.querySelectorAll('.mc862Compare').forEach(b=>b.remove());
  cards?.querySelectorAll('[data-mc871-risk]').forEach(b=>b.removeAttribute('data-mc871-risk'));
@@ -1051,7 +1052,9 @@ function enable(){
  status=document.createElement('div');status.id='mc862Status';status.innerHTML='<span aria-live="polite">Carregando fundos…</span><button id="mc862Clear" type="button" aria-label="Limpar filtros" hidden>Limpar</button>';
  mc870Chips=document.createElement('div');mc870Chips.id='mc870Chips';mc870Chips.hidden=true;mc870Chips.setAttribute('aria-label','Filtros ativos');
  quickExclusion=document.createElement('button');quickExclusion.id='mc119QuickExclusion';quickExclusion.className='mobile119-exclude';quickExclusion.type='button';quickExclusion.textContent='Excluir monoação e FMP';quickExclusion.setAttribute('aria-pressed','false');quickExclusion.addEventListener('click',()=>{if(!active())return;const next=!(exclusionState.mono&&exclusionState.fmp);exclusionState.mono=exclusionState.fmp=next;publishExclusions();});
- bar.append(toolbar,quickExclusion,mountAutoQuick(),mc870Chips,status);toggle=$('mc862Toggle');sort=$('mc862Sort');clear=$('mc862Clear');
+ const quickActions=document.createElement('div');quickActions.id='mc226QuickActions';
+ quickActions.append(quickExclusion,mountAutoQuick());
+ bar.append(toolbar,quickActions,mc870Chips,status);toggle=$('mc862Toggle');sort=$('mc862Sort');clear=$('mc862Clear');
  open(false);
  toggle.addEventListener('click',()=>open(!shell.hasAttribute('data-mc862-open')));
  clear.addEventListener('click',()=>{$('clearFiltersTop')?.click();schedule();});
