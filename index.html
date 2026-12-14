@@ -357,7 +357,7 @@ document.documentElement.classList.add(
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
 <meta name="radar-app-release" content="1.0.0" data-revision="R242" data-date="2026-12-14"/>
-<meta name="radar-desktop-release" content="1.0.0" data-revision="D08" data-date="2026-12-14"/>
+<meta name="radar-desktop-release" content="1.0.0" data-revision="D09" data-date="2026-12-14"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -18575,7 +18575,7 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
   const home=by('v875-home');if(!home||by('desktopHomeSearchD01'))return;
   const block=el('section');block.id='desktopHomeSearchD01';block.setAttribute('aria-label','Busca no portfólio CAIXA');
   const label=el('label','Buscar fundos do portfólio CAIXA');label.htmlFor='desktopHomeQueryD01';
-  const help=el('p','Consulta exclusiva aos fundos deste catálogo.');help.id='desktopHomeHelpD01';
+  const help=el('p','Pesquise em todo o catálogo, independentemente dos filtros selecionados.');help.id='desktopHomeHelpD01';
   const form=el('form');form.setAttribute('role','search');
   const input=el('input');input.id='desktopHomeQueryD01';input.type='search';input.placeholder='Nome, código ou CNPJ';input.autocomplete='off';input.setAttribute('aria-describedby',help.id);
   const submit=el('button','Buscar');submit.type='submit';
@@ -18883,10 +18883,10 @@ function pct(v){return v===null||v===undefined||!Number.isFinite(Number(v))?'—
 function home(){
  const host=by('v875-home');if(!host||root.dataset.v875View!=='inicio')return;
  let panel=by('d08HomeMarket');
- if(!panel){panel=document.createElement('section');panel.id='d08HomeMarket';panel.setAttribute('aria-labelledby','d08HomeTitle');panel.innerHTML='<header><h2 id="d08HomeTitle">Resumo do mercado</h2><small id="d08HomePeriod">Acumulado no ano</small></header><div class="d08-home-grid"></div><footer><small>Mesmas séries da aba Indicadores · referências próprias</small><button type="button">Consultar indicadores →</button></footer>';for(const [key,label] of [['cdi','CDI'],['ipca','IPCA'],['ibov','Ibovespa'],['dolar','Dólar PTAX']]){const article=document.createElement('article');article.dataset.series=key;article.innerHTML='<small>'+label+'</small><strong>—</strong><small class="d08-ref"></small>';panel.querySelector('.d08-home-grid').append(article);}panel.querySelector('button').onclick=()=>document.querySelector('#desktopAnchorNavV131 [data-anchor-target="sec-mercado"]')?.click();const footer=host.querySelector('.v875-bottom-note');if(footer)footer.before(panel);else host.append(panel);}
+ if(!panel){panel=document.createElement('section');panel.id='d08HomeMarket';panel.setAttribute('aria-labelledby','d08HomeTitle');panel.innerHTML='<header><h2 id="d08HomeTitle">Resumo do mercado</h2><small id="d08HomePeriod">Acumulado no ano</small></header><div class="d08-home-grid"></div><footer><small>Referências próprias de cada indicador</small><button type="button">Consultar indicadores →</button></footer>';for(const [key,label] of [['cdi','CDI'],['ipca','IPCA'],['ibov','Ibovespa'],['dolar','Dólar PTAX']]){const article=document.createElement('article');article.dataset.series=key;article.innerHTML='<small>'+label+'</small><strong>—</strong><small class="d08-ref"></small>';panel.querySelector('.d08-home-grid').append(article);}panel.querySelector('button').onclick=()=>document.querySelector('#desktopAnchorNavV131 [data-anchor-target="sec-mercado"]')?.click();const footer=host.querySelector('.v875-bottom-note');if(footer)footer.before(panel);else host.append(panel);}
  const model=window.__marketSummaryR144?.('year','usd');const values=model?.values||{};const year=model?.keys?.[0]?.slice(0,4);
  put(by('d08HomePeriod'),year?'Acumulado em '+year:'Acumulado no ano');
- for(const article of panel.querySelectorAll('article')){const key=article.dataset.series,v=values[key],strong=article.querySelector('strong');put(strong,pct(v));strong.dataset.sign=key==='ipca'||v==null?'neutral':v>0?'positive':v<0?'negative':'neutral';put(article.querySelector('.d08-ref'),key==='ipca'?(model?.ipNote||'Referência indisponível'):(model?.keys?.at(-1)?'Até '+model.keys.at(-1).slice(5)+'/'+model.keys.at(-1).slice(0,4)+(model.note?.includes('parcial')?' · parcial':''):'Aguardando dados'));}
+ for(const article of panel.querySelectorAll('article')){const key=article.dataset.series,v=values[key],strong=article.querySelector('strong');put(strong,pct(v));strong.dataset.sign=key==='ipca'||v==null?'neutral':v>0?'positive':v<0?'negative':'neutral';const end=model?.keys?.at(-1),ipRef=model?.ipNote||'';const month=k=>/^[0-9]{4}-[0-9]{2}$/.test(k||'')?['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'][Number(k.slice(5))-1]+'/'+k.slice(0,4):'';const ipMatch=/^Até (\d{2})\/(\d{4})$/.exec(ipRef);const ref=v==null?'Dados indisponíveis':key==='ipca'?(ipMatch?month(ipMatch[2]+'-'+ipMatch[1])+' · Consolidado':ipRef||'Referência indisponível'):(end&&month(end)?month(end)+(model.note?.includes('parcial')?' · Parcial':''):'Referência indisponível');put(article.querySelector('.d08-ref'),ref);}
 }
 function copom(){const grid=by('ratesV745Copom');if(!grid||!grid.children.length)return;let panel=by('d08CopomSummary');if(!panel){panel=document.createElement('div');panel.id='d08CopomSummary';grid.before(panel);}const decisions=[...grid.querySelectorAll('.rates-clean-meeting-v745')].filter(n=>n.classList.contains('is-hold')||n.classList.contains('is-cut')||n.classList.contains('is-hike')||n.classList.contains('is-up')||n.classList.contains('is-down'));let cuts=0,holds=0,raises=0,net=0,known=true;for(const n of decisions){const t=n.querySelector('.jp-meeting-copy b')?.textContent.trim()||'';if(n.classList.contains('is-hold')||/mantida/i.test(t)){holds++;continue;}const m=t.match(/([+−-])\s*(\d+(?:[,.]\d+)?)/);if(!m){known=false;continue;}const v=Number(m[2].replace(',','.'))*(m[1]==='+'?1:-1);if(v<0)cuts++;else if(v>0)raises++;net+=v;}if(!decisions.length){put(panel,'Sem decisões oficiais disponíveis');return;}const signature=[cuts,holds,raises,known,net.toFixed(4)].join('|');if(panel.dataset.signature===signature)return;panel.dataset.signature=signature;panel.innerHTML='<span>Cortes <b>'+cuts+'</b></span><span>Manutenções <b>'+holds+'</b></span><span>Altas <b>'+raises+'</b></span><span>Variação acumulada <b>'+(known?(net<0?'−':net>0?'+':'')+fmt.format(Math.abs(net))+' p.p.':'—')+'</b></span>';}
 function focus(){const ref=by('focusRef'),label=ref?.querySelector('.focus-ref-v802'),date=label?.querySelector('strong')?.textContent.trim();if(!date)return;const m=date.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(!m)return;const key=m[3]+m[2]+m[1];let warning=by('d08FocusWarning');if(key>='20261211'){warning?.remove();return;}if(!warning){warning=document.createElement('p');warning.id='d08FocusWarning';warning.innerHTML='<span>Há uma edição oficial mais recente que a base exibida.</span> <a href="https://www.bcb.gov.br/publicacoes/focus" target="_blank" rel="noopener noreferrer">Consultar edição mais recente no BCB ↗</a>';ref.after(warning);}}
@@ -18895,6 +18895,54 @@ let frame=0;function run(){frame=0;if(!active()){inflation();return;}home();if(r
 function schedule(){if(!frame)frame=requestAnimationFrame(run);}
 function init(){new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['data-v875-view','data-v875-market','data-d06-desktop']});for(const id of ['v877-stage','focusRef','ratesV745Copom','monthlySummaryCdiV445']){const n=by(id);if(n)new MutationObserver(schedule).observe(n,{childList:true,subtree:id!=='v877-stage',characterData:id!=='v877-stage'});}schedule();[300,1000,3000,8000,15000].forEach(ms=>setTimeout(schedule,ms));}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();addEventListener('load',schedule,{once:true});mq.addEventListener('change',schedule);
+})();
+</script>
+
+<!-- D09 — página inicial desktop: refinamento sem alterar o modelo financeiro ou o mobile. -->
+<style id="desktop-d09-home-style">
+@media(min-width:821px){
+html[data-d06-desktop] #desktopHomeSearchD01 #desktopHomeQueryD01{padding-inline-start:43px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%238c9bb3' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m16 16 4.5 4.5'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:14px center!important}
+html[data-d06-desktop] #desktopHomeSearchD01 #desktopHomeHelpD01{font-size:12px;line-height:1.5;color:var(--d08-muted,#aebbd0)}
+html[data-d06-desktop] #v875-home .v875-workcard:focus-visible{outline:2px solid var(--d08-accent,#e5a93c)!important;outline-offset:3px!important}
+html[data-d06-desktop] #d08HomeMarket header{background:transparent!important;padding:0!important;min-height:0!important;align-items:center}
+html[data-d06-desktop] #d08HomeMarket .d08-ref{white-space:normal;line-height:1.45}
+html[data-d06-desktop] #d08HomeMarket footer{flex-wrap:wrap}
+html[data-d06-desktop]:not(.v932838-sidebar-collapsed) #desktopNavUpdateBoxV730 .v93283-processing{order:5}
+html[data-d06-desktop]:not(.v932838-sidebar-collapsed) #desktopNavUpdateBoxV730 .v932829-status-row{order:4}
+html[data-d06-desktop]:not(.v932838-sidebar-collapsed) #desktopNavUpdateBoxV730 .v9328a-base-notice{border-top:0!important;padding-top:0!important;margin-top:0!important}
+html[data-d06-desktop] #desktopNavUpdateBoxV730 .d09-cvm-source{color:var(--d08-muted,#aebbd0);font-size:11px;line-height:1.35}
+html[data-d06-desktop].v932838-sidebar-collapsed #desktopNavUpdateBoxV730 .d09-cvm-source{display:none!important}
+html[data-d06-desktop] #v875-home .v875-bottom-note.d09-redundant-reference .v93283-source-row>span{display:none!important}
+html[data-d06-desktop] #v875-home .v875-bottom-note.d09-redundant-reference{border-top:0!important;padding-top:0!important;margin-top:8px!important}
+html[data-d06-desktop] #comparBar[data-d09-empty="true"]{display:none!important}
+}
+@media(max-width:820px){.d09-cvm-source{display:none!important}}
+</style>
+<script id="desktop-d09-home-script">
+(()=>{
+'use strict';
+const root=document.documentElement,by=id=>document.getElementById(id),mq=matchMedia('(min-width:821px)'),collapsed=()=>root.classList.contains('v932838-sidebar-collapsed'),active=()=>window.__desktopD06Active?.()===true;
+let frame=0;
+function run(){
+ frame=0;
+ const bar=by('comparBar'),box=by('desktopNavUpdateBoxV730'),home=by('v875-home');
+ const source=box?.querySelector('.d09-cvm-source');
+ const note=home?.querySelector('.v875-bottom-note');
+ if(!active()){source?.remove();note?.classList.remove('d09-redundant-reference');bar?.removeAttribute('data-d09-empty');return;}
+ if(box&&!source){const label=document.createElement('small');label.className='d09-cvm-source';label.textContent='Fonte: CVM';const date=by('cvmBaseDateV929');if(date)date.after(label);}
+ const visible=box&&box.getClientRects().length>0&&!collapsed()&&getComputedStyle(box).visibility!=='hidden';
+ note?.classList.toggle('d09-redundant-reference',!!visible);
+ const count=by('comparCount')?.textContent.trim();
+ if(bar){if(count==='0')bar.setAttribute('data-d09-empty','true');else bar.removeAttribute('data-d09-empty');}
+}
+function schedule(){if(!frame)frame=requestAnimationFrame(run);}
+function init(){
+ new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['class','data-d06-desktop','data-v875-view']});
+ const count=by('comparCount');if(count)new MutationObserver(schedule).observe(count,{childList:true,characterData:true,subtree:true});
+ schedule();[300,1000,3000].forEach(ms=>setTimeout(schedule,ms));
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+mq.addEventListener('change',schedule);addEventListener('resize',schedule,{passive:true});
 })();
 </script>
 </body>
