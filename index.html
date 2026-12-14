@@ -238,7 +238,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R214" data-date="2026-12-13"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R215" data-date="2026-12-13"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -14382,7 +14382,7 @@ html[data-mobile-foundation-v932860][data-pwa124-installed].v875-real[data-v875-
 'use strict';
 const root=document.documentElement,mode=matchMedia('(display-mode: standalone)'),mobile=matchMedia('(max-width:820px) and (pointer:coarse)');
 const key='radar.install.invite.dismissed.v1';
-let promptEvent=null,banner=null,aboutRow=null,aboutHelp=null,stageObserver=null,observedStage=null,frame=0,busy=false,accepted=false,dismissed=false;
+let promptEvent=null,banner=null,aboutRow=null,aboutHelp=null,privacy=null,stageObserver=null,observedStage=null,frame=0,busy=false,accepted=false,dismissed=false;
 try{dismissed=localStorage.getItem(key)==='1';}catch(_){}
 function installed(){return mode.matches||navigator.standalone===true||accepted;}
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt)n.textContent=txt;return n;}
@@ -14419,7 +14419,16 @@ function makeBanner(){
  const close=el('button','ri214-dismiss');close.type='button';close.setAttribute('aria-label','Dispensar convite de instalação');close.append(icon('close'));close.addEventListener('click',dismiss);
  top.append(mark,copy,close);
  const btn=el('button','ri214-action','Instalar aplicativo');btn.type='button';btn.prepend(icon('download'));btn.addEventListener('click',requestInstall);
- box.append(top,btn);return box;
+ const trust=el('div','ri215-trust');
+ const safe=el('span','ri215-fact',location.protocol==='https:'?'Conexão HTTPS · Instalação pelo navegador':'Instalação pelo navegador');
+ const access=el('span','ri215-fact','Consulta gratuita · Sem login bancário');
+ trust.append(safe,access);
+ const more=el('button','ri215-more','Privacidade e segurança');more.type='button';
+ more.addEventListener('click',()=>{document.querySelector('#mf860Header .mf138-info')?.click();mountAbout();mountPrivacy();if(privacy?.isConnected){privacy.open=true;privacy.querySelector('summary')?.focus();}});
+ const later=el('button','ri215-later','Continuar pelo navegador');later.type='button';later.addEventListener('click',dismiss);
+ const credit=el('small','ri215-credit','Ferramenta independente · Elton Cardoso');
+ const actions=el('div','ri215-secondary');actions.append(more,later);
+ box.append(top,trust,btn,actions,credit);return box;
 }
 function mountAbout(){
  const dialog=document.getElementById('radarAboutR182');if(!dialog)return;
@@ -14428,12 +14437,38 @@ function mountAbout(){
  const section=el('section','ri214-about');section.id='radarInstallAboutR214';section.hidden=true;
  const btn=el('button','ri214-about-action');btn.type='button';btn.setAttribute('aria-controls','radarInstallHelpR214');btn.setAttribute('aria-expanded','false');
  const mark=el('span','ri214-mark');mark.append(icon('phone'));
- const copy=el('span','ri214-copy');copy.append(el('strong','','Instalar aplicativo'),el('small','','Tenha o Radar Fundos na tela inicial.'));
+ const copy=el('span','ri214-copy');copy.append(el('strong','','Instalar aplicativo'),el('small','','Instalação opcional pelo navegador.'));
  const chev=el('span','ri214-chevron','›');chev.setAttribute('aria-hidden','true');btn.append(mark,copy,chev);
  const help=el('p','ri214-help');help.id='radarInstallHelpR214';help.hidden=true;
  btn.addEventListener('click',()=>{if(!promptEvent&&!help.hidden){help.hidden=true;btn.setAttribute('aria-expanded','false');return;}requestInstall();});
  dialog.addEventListener('close',()=>{help.hidden=true;btn.setAttribute('aria-expanded','false');});
  section.append(btn,help);anchor.before(section);aboutRow=btn;aboutHelp=help;
+}
+function mountPrivacy(){
+ const dialog=document.getElementById('radarAboutR182');if(!dialog)return;
+ if(privacy?.isConnected&&dialog.contains(privacy))return;
+ const anchor=dialog.querySelector('.ra182-sources');if(!anchor)return;
+ const panel=el('details','ri215-privacy');panel.id='radarPrivacyR215';
+ const summary=el('summary','ri215-privacy-title');
+ const mark=el('span','ri214-mark ri215-info-mark','i');mark.setAttribute('aria-hidden','true');
+ const copy=el('span','ri214-copy');copy.append(el('strong','','Privacidade e segurança'),el('small','','Entenda a instalação e o uso do aplicativo.'));
+ summary.append(mark,copy);
+ const content=el('div','ri215-privacy-content');
+ const intro=el('p','','O Radar Fundos é uma ferramenta independente para consulta de fundos e indicadores de mercado. Não é um aplicativo bancário nem um canal de movimentação financeira.');
+ const items=el('ul');
+ const facts=[
+ 'A instalação é opcional, feita pelo navegador, sem baixar arquivos APK. Você também pode consultar pelo site.',
+ 'O endereço do projeto utiliza HTTPS. Isso protege a comunicação em trânsito, mas não representa certificação ou garantia absoluta de segurança.',
+ 'Não informe senhas bancárias, tokens, códigos de autorização ou dados de cartão. A consulta não exige login bancário.',
+ 'Preferências de aparência, favoritos e filtros podem ser salvos no próprio navegador.',
+ 'A ferramenta é hospedada no GitHub Pages e utiliza serviços externos para conteúdo e bibliotecas. Esses serviços podem receber dados técnicos de acesso conforme suas próprias políticas.'
+ ];
+ for(const fact of facts)items.append(el('li','',fact));
+ const siteLabel=el('p','ri215-site-label','Endereço do projeto');
+ const link=el('a','ri215-site','eltonprivatebanker.github.io/catalogo-fundos-caixa/');link.href='https://eltonprivatebanker.github.io/catalogo-fundos-caixa/';link.target='_blank';link.rel='noopener noreferrer';
+ const dev=el('p','ri215-developer','Idealização e desenvolvimento: Elton Cardoso. Ferramenta independente, sem vínculo institucional com a CAIXA ou a CAIXA Asset.');
+ content.append(intro,items,siteLabel,link,dev);panel.append(summary,content);anchor.before(panel);privacy=panel;
+ dialog.addEventListener('close',()=>{panel.open=false;});
 }
 function sync(){
  frame=0;const on=mobile.matches&&!installed();
@@ -14448,7 +14483,7 @@ function sync(){
   banner.hidden=!(on&&promptEvent&&!busy&&!dismissed&&main);
   banner.querySelector('.ri214-action').disabled=busy;
  }else if(banner)banner.hidden=true;
- mountAbout();
+ mountAbout();mountPrivacy();
  if(aboutRow){aboutRow.closest('section').hidden=!on;aboutRow.disabled=busy;if(!on){aboutHelp.hidden=true;aboutRow.setAttribute('aria-expanded','false');}}
 }
 function schedule(){if(!frame)frame=requestAnimationFrame(sync);}
@@ -17834,6 +17869,31 @@ html[data-mobile-foundation-v932860]:not([data-pwa124-installed]) #radarAboutR18
 #radarInstallAboutR214 .ri214-help{margin:0 0 7px!important;padding:8px!important;border-radius:8px!important;background:var(--radar-control,#101724)!important;color:var(--radar-muted,#aebbd0)!important;font:400 12px/1.45 Inter,system-ui,sans-serif!important}
 #radarInstallAboutR214 .ri214-help[hidden]{display:none!important}
 :is(#radarInstallInviteR214,#radarInstallAboutR214) button:focus-visible{outline:2px solid var(--radar-accent,#82b8dc)!important;outline-offset:-2px!important}
+
+/* R215 — confiança por informação verificável, não por selos de certificação. */
+#radarInstallInviteR214 .ri215-trust{display:grid!important;gap:2px!important;margin:0!important;padding:1px 0!important}
+#radarInstallInviteR214 .ri215-fact{font:400 11px/1.35 Inter,system-ui,sans-serif!important;color:var(--radar-muted,#aebbd0)!important;overflow-wrap:anywhere!important}
+#radarInstallInviteR214 .ri215-secondary{display:flex!important;align-items:stretch!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:0 6px!important}
+#radarInstallInviteR214 :is(.ri215-more,.ri215-later){display:flex!important;align-items:center!important;justify-content:center!important;flex:1 1 auto!important;min-height:44px!important;padding:2px 4px!important;margin:0!important;border:0!important;box-shadow:none!important;background:none!important;font:550 11px/1.35 Inter,system-ui,sans-serif!important;color:var(--radar-muted,#aebbd0)!important;text-align:center!important}
+#radarInstallInviteR214 .ri215-more{color:var(--radar-accent,#82b8dc)!important}
+#radarInstallInviteR214 .ri215-credit{display:block!important;font:400 10px/1.35 Inter,system-ui,sans-serif!important;color:var(--radar-muted,#aebbd0)!important;text-align:center!important}
+#radarAboutR182 #radarPrivacyR215{display:block!important;margin:0!important;padding:0 0 4px!important;border:0!important;border-bottom:1px solid var(--radar-border,#344155)!important;background:none!important;box-shadow:none!important}
+#radarAboutR182 #radarPrivacyR215>summary{display:flex!important;align-items:center!important;gap:8px!important;min-height:44px!important;padding:4px 0!important;margin:0!important;list-style:none!important;cursor:pointer!important;color:var(--radar-text,#e5edf8)!important}
+#radarPrivacyR215>summary::-webkit-details-marker{display:none!important}
+#radarPrivacyR215>summary::before{content:none!important;display:none!important}
+#radarPrivacyR215>summary::after{content:""!important;width:7px!important;height:7px!important;flex:0 0 7px!important;border-right:1.5px solid currentColor!important;border-bottom:1.5px solid currentColor!important;transform:rotate(45deg);margin-right:5px!important}
+#radarPrivacyR215[open]>summary::after{transform:rotate(225deg)}
+#radarPrivacyR215 .ri215-info-mark{display:grid!important;place-items:center!important;width:32px!important;height:32px!important;flex:0 0 32px!important;border-radius:8px!important;background:var(--radar-accent-soft,#192f43)!important;color:var(--radar-accent,#82b8dc)!important;font:650 18px/1 Inter,system-ui,sans-serif!important}
+#radarPrivacyR215 .ri214-copy{display:grid!important;gap:2px!important;min-width:0!important;flex:1 1 auto!important}
+#radarPrivacyR215 .ri214-copy strong{color:var(--radar-text,#e5edf8)!important;font:650 13px/1.3 Inter,system-ui,sans-serif!important}
+#radarPrivacyR215 .ri214-copy small{color:var(--radar-muted,#aebbd0)!important;font:400 11px/1.35 Inter,system-ui,sans-serif!important}
+#radarPrivacyR215 .ri215-privacy-content{padding:8px!important;margin:3px 0 4px!important;border-radius:8px!important;background:var(--radar-control,#101724)!important;color:var(--radar-muted,#aebbd0)!important;font:400 12px/1.5 Inter,system-ui,sans-serif!important;overflow-wrap:anywhere!important}
+#radarPrivacyR215 .ri215-privacy-content p{margin:0 0 6px!important;font:inherit!important;color:inherit!important}
+#radarPrivacyR215 .ri215-privacy-content ul{list-style:disc!important;padding:0 0 0 17px!important;margin:0 0 8px!important}
+#radarPrivacyR215 .ri215-privacy-content li{margin:0 0 5px!important;line-height:1.45!important}
+#radarPrivacyR215 .ri215-site{display:block!important;margin:0 0 8px!important;color:var(--radar-accent,#82b8dc)!important;text-decoration:underline!important;overflow-wrap:anywhere!important}
+#radarPrivacyR215 .ri215-site-label{font-weight:600!important;color:var(--radar-text,#e5edf8)!important}
+#radarPrivacyR215>summary:focus-visible,#radarPrivacyR215 a:focus-visible{outline:2px solid var(--radar-accent,#82b8dc)!important;outline-offset:-2px!important}
 }
 </style>
 </body>
