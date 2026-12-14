@@ -19269,9 +19269,10 @@ function rankings(){
   native.value='abertos';native.dispatchEvent(new Event('change',{bubbles:true}));
  }
  const universeOptions=()=>source(u,'[data-r932814-universe]').filter(b=>['todos','abertos'].includes(b.dataset.r932814Universe));
- picker(bar,'d12RankUniverse','Universo',()=>universeOptions().map(b=>({key:b.dataset.r932814Universe,label:b.dataset.r932814Universe==='todos'?'Todos os fundos':'Abertos (cadastro)',default:b.dataset.r932814Universe==='todos',selected:native?.value===b.dataset.r932814Universe})),key=>universeOptions().find(x=>x.dataset.r932814Universe===key)?.click());
+ picker(bar,'d12RankUniverse','Disponibilidade',()=>universeOptions().map(b=>({key:b.dataset.r932814Universe,label:b.dataset.r932814Universe==='todos'?'Todos os fundos':'Captação aberta (cadastro)',default:b.dataset.r932814Universe==='todos',selected:native?.value===b.dataset.r932814Universe})),key=>universeOptions().find(x=>x.dataset.r932814Universe===key)?.click());
 
- field(bar,'d12RankAudience','Público-alvo',a,'[data-r932815-audience]','Todos');
+ field(bar,'d12RankAudience','Público-alvo',a,'[data-r932815-audience]','Todos os públicos');
+ bar.querySelector('#d12RankAudience')?.setAttribute('title','Classificação cadastral do público; não confirma elegibilidade individual.');
  field(bar,'d12RankCategory','Categoria',c,'[data-r932815-category]','Todas',true);
  const st=api?.get?.('rankings')||{mono:false,fmp:false};
  // D15: atalhos independentes na barra principal, com a mesma fonte de estado dos avançados.
@@ -19284,7 +19285,7 @@ function rankings(){
    b.addEventListener('click',()=>{const now=api.get('rankings');api.set('rankings',key==='mono'?!now.mono:now.mono,key==='fmp'?!now.fmp:now.fmp);schedule();});
   }
   const pressed=String(!!st[key]);if(b.getAttribute('aria-pressed')!==pressed)b.setAttribute('aria-pressed',pressed);
-  setText(b.querySelector('.d15-quick-mark'),st[key]?'✓':'＋');
+  setText(b.querySelector('.d15-quick-mark'),st[key]?'✓':'□');
  }
  let panel=by('d12RankExclusion');
  if(!panel){panel=el('fieldset');panel.id='d12RankExclusion';panel.append(el('legend','','Exclusão de estratégias'));
