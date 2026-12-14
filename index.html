@@ -356,7 +356,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R231" data-date="2026-12-14"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R232" data-date="2026-12-14"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -18155,6 +18155,10 @@ function sync(){
  if(page==='catalogo'){
   const a=$('mc119QuickExclusion'),b=$('mc135Auto');
   if(a&&b&&a.parentNode===b.parentNode&&a.parentNode!==q){const wrap=document.createElement('div');wrap.id='radarQuickFiltersR229';a.before(wrap);wrap.append(a,b);}
+  /* R232: rótulo compacto, sem recriar o botão nem seus eventos. */
+  if(a&&a.textContent!=='Sem monoação/FMP')a.textContent='Sem monoação/FMP';
+  if(a&&a.getAttribute('aria-label')!=='Excluir fundos monoação e FMP')a.setAttribute('aria-label','Excluir fundos monoação e FMP');
+  if(a&&a.title!=='Excluir fundos monoação e FMP')a.title='Excluir fundos monoação e FMP';
   const label=b?.querySelector('.mc135-label');if(label&&label.textContent!=='Mov. automática')label.textContent='Mov. automática';
  }else if(q&&!q.childElementCount)q.remove();
  if(page==='rankings'){
@@ -18236,6 +18240,47 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }
   html[data-mobile-foundation-v932860][data-v875-view="mercado"] #v877-stage #v875-market-menu {
     top:calc(var(--radar-safe-top) + var(--radar-scroll-gap))!important;
+  }
+}
+}
+</style>
+<style id="radar-catalog-filters-r232">
+/* R232 — mesma geometria e semântica para as duas linhas do catálogo mobile. */
+@layer hub-e-semantic-r193 {
+@media(max-width:820px){
+  html.v875-real[data-mobile-foundation-v932860][data-mobile-catalog-v932862][data-v875-view="catalogo"] #fundFilterShell{
+    --catalog-filter-height:44px;--catalog-filter-radius:8px;--catalog-filter-gap:5px;
+  }
+  html.v875-real[data-mobile-foundation-v932860][data-mobile-catalog-v932862][data-v875-view="catalogo"] #fundFilterShell :is(#mc862Toolbar,#radarQuickFiltersR229){
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:var(--catalog-filter-gap)!important;width:100%!important;min-width:0!important;
+  }
+  html.v875-real[data-mobile-foundation-v932860][data-mobile-catalog-v932862][data-v875-view="catalogo"] #fundFilterShell #radarQuickFiltersR229:empty{display:none!important}
+  html.v875-real[data-mobile-foundation-v932860][data-mobile-catalog-v932862][data-v875-view="catalogo"] #fundFilterShell :is(#mc862Toolbar > #mc862Toggle,#mc862Toolbar > .mc868-trigger,#mc862Toolbar > select:not([data-mc868-native]),#radarQuickFiltersR229 > #mc119QuickExclusion,#radarQuickFiltersR229 > #mc135Auto){
+    box-sizing:border-box!important;width:100%!important;min-width:0!important;height:var(--catalog-filter-height)!important;min-height:var(--catalog-filter-height)!important;max-height:var(--catalog-filter-height)!important;margin:0!important;padding:0 6px!important;gap:5px!important;border-radius:var(--catalog-filter-radius)!important;border:1px solid var(--radar-border,#344155)!important;background:var(--radar-control,#101724)!important;color:var(--radar-text,#dce5f5)!important;font:600 12px/1.2 Inter,system-ui,sans-serif!important;text-align:center!important;white-space:nowrap!important;box-shadow:none!important;
+  }
+  html.v875-real[data-mobile-foundation-v932860][data-mobile-catalog-v932862][data-v875-view="catalogo"] #fundFilterShell :is(#mc862Toolbar > #mc862Toggle,#mc862Toolbar > .mc868-trigger,#radarQuickFiltersR229 > #mc119QuickExclusion,#radarQuickFiltersR229 > #mc135Auto){
+    display:flex!important;align-items:center!important;justify-content:center!important;
+  }
+  html.v875-real[data-mobile-foundation-v932860][data-mobile-catalog-v932862][data-v875-view="catalogo"] #fundFilterShell #radarQuickFiltersR229 > :is(#mc119QuickExclusion,#mc135Auto){font-size:11px!important;gap:4px!important}
+  html.v875-real[data-mobile-foundation-v932860][data-mobile-catalog-v932862][data-v875-view="catalogo"] #fundFilterShell #radarQuickFiltersR229 #mc119QuickExclusion::before{
+    width:26px!important;height:16px!important;flex:0 0 26px!important;border-color:var(--radar-border,#667589)!important;background:radial-gradient(circle at 7px 7px,#c3cede 0 4px,transparent 4.5px) var(--radar-control,#263244)!important;
+  }
+  html.v875-real[data-mobile-foundation-v932860][data-mobile-catalog-v932862][data-v875-view="catalogo"] #fundFilterShell #radarQuickFiltersR229 #mc119QuickExclusion[aria-pressed="true"]::before{
+    border-color:var(--radar-accent,#82b8dc)!important;background:radial-gradient(circle at 17px 7px,var(--radar-control,#172033) 0 4px,transparent 4.5px) var(--radar-accent,#82b8dc)!important;
+  }
+  html.v875-real[data-mobile-foundation-v932860][data-mobile-catalog-v932862][data-v875-view="catalogo"] #fundFilterShell #radarQuickFiltersR229 #mc119QuickExclusion[data-partial="true"]::before{
+    border-color:var(--radar-accent,#82b8dc)!important;background:radial-gradient(circle at 12px 7px,var(--radar-accent,#82b8dc) 0 4px,transparent 4.5px) var(--radar-control,#263244)!important;
+  }
+  html.v875-real[data-mobile-foundation-v932860][data-mobile-catalog-v932862][data-v875-view="catalogo"] #fundFilterShell #radarQuickFiltersR229 #mc135Auto > svg{width:14px!important;height:14px!important;flex:0 0 14px!important}
+  html.v875-real[data-mobile-foundation-v932860][data-mobile-catalog-v932862][data-v875-view="catalogo"] #fundFilterShell #radarQuickFiltersR229 .mc135-label{flex:0 1 auto!important;min-width:0!important;white-space:nowrap!important}
+  html.v875-real[data-mobile-foundation-v932860][data-mobile-catalog-v932862][data-v875-view="catalogo"] #fundFilterShell #radarQuickFiltersR229 #mc135AutoCount{flex:0 0 auto!important;font-size:11px!important;font-weight:650!important;font-variant-numeric:tabular-nums;color:inherit!important}
+  html.v875-real[data-mobile-foundation-v932860][data-mobile-catalog-v932862][data-v875-view="catalogo"] #fundFilterShell :is(#mc862Toolbar > #mc862Toggle:has(.mc167-filter-count:not([hidden])),#radarQuickFiltersR229 > :is(#mc119QuickExclusion,#mc135Auto)[aria-pressed="true"]){
+    background:var(--radar-accent-soft,#192f43)!important;border-color:var(--radar-accent-border,#456b86)!important;color:var(--radar-accent,#82b8dc)!important;
+  }
+  html.v875-real[data-mobile-foundation-v932860][data-mobile-catalog-v932862][data-v875-view="catalogo"] #fundFilterShell #radarQuickFiltersR229 > button:focus-visible{outline:2px solid var(--radar-accent,#82b8dc)!important;outline-offset:-2px!important}
+  @media(max-width:360px){
+    html.v875-real[data-mobile-foundation-v932860][data-mobile-catalog-v932862][data-v875-view="catalogo"] #fundFilterShell #radarQuickFiltersR229 > :is(#mc119QuickExclusion,#mc135Auto){font-size:10px!important;padding-inline:3px!important;gap:3px!important}
+    html.v875-real[data-mobile-foundation-v932860][data-mobile-catalog-v932862][data-v875-view="catalogo"] #fundFilterShell #radarQuickFiltersR229 #mc135AutoCount{font-size:10px!important}
   }
 }
 }
