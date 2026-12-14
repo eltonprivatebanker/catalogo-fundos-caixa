@@ -4575,7 +4575,8 @@ function setCdiSort(dir){
     const ratio = cdiRatioNumber(r, periodo);
     const d06=desktopGovernanceD06(),general=rankingViewValueV790()==='geral';
     const ratioClass = d06||ratio===null ? 'is-neutral' : ratio >= 100 ? 'is-above' : ratio >= 80 ? 'is-near' : 'is-below';
-    const medalClass = d06&&!general?'standard':i === 0 ? 'gold' : i === 1 ? 'silver' : i === 2 ? 'bronze' : 'standard';
+    const rankPositionD16=d06&&general?(rankPositionMapD16.get(r)??i):i;
+    const medalClass = d06&&!general?'standard':rankPositionD16 === 0 ? 'gold' : rankPositionD16 === 1 ? 'silver' : rankPositionD16 === 2 ? 'bronze' : 'standard';
     const fullName = cleanFund(r.Fundo);
     const name = rankingDisplayNameV683(fullName);
     const closedBadge = rankingClosedBadgeV646(r);
@@ -4616,7 +4617,7 @@ function setCdiSort(dir){
     const url = getFundUrl(r);
     const selected = idx >= 0 && comparSet.has(idx);
     return '<tr class="ranking-v682-row ranking-v793-detail-row ' + medalClass + closedClass + (leaderView ? ' ranking-v792-leader-row' : '') + '" data-ranking-row-v793="' + esc(i) + '" data-ranking-detail-v793="1">' +
-      '<td class="ranking-v682-position">'+(d06&&!general?'': '<span aria-label="Posição ' + esc(i+1) + '">' + (d06&&i<3?['🥇','🥈','🥉'][i]:esc(i+1)) + '</span>')+'</td>' +
+      '<td class="ranking-v682-position">'+(d06&&!general?'': '<span aria-label="Posição ' + esc(rankPositionD16+1) + '">' + (d06&&rankPositionD16<3?['🥇','🥈','🥉'][rankPositionD16]:esc(rankPositionD16+1)) + '</span>')+'</td>' +
       (showCategory ? '<td class="r932814-category"><span>' + esc(categoryTextV792) + '</span></td>' : '') +
       '<th scope="row" class="ranking-v682-fund-cell">' +
         '<button type="button" class="ranking-v682-fund-wrap ranking-v793-fund-button" data-ranking-open-v793="' + esc(i) + '" aria-label="Abrir detalhes de ' + esc(name) + '" title="Abrir detalhes do fundo">' +
@@ -4728,6 +4729,33 @@ function setCdiSort(dir){
     '</div>';
   }
 
+  let rankSortD16={view:'',key:'',asc:false};
+  let rankPositionMapD16=new Map();
+  function rankSortValueD16(r,key,campo,periodo){
+    switch(key){
+      case 'category':return String(r.Categoria||'');
+      case 'fund':return rankingDisplayNameV683(cleanFund(r.Fundo));
+      case 'minimum':return rankMinimumV932817(r);
+      case 'fee':return rankFeeV932815(r['Taxa Adm (%)']);
+      case 'payment':return rankPaymentV932815(r['Pagamento Resgate']);
+      case 'return':return finite(r[campo]);
+      case 'cdi':return cdiRatioNumber(r,periodo);
+      default:return null;
+    }
+  }
+  function rankOrderD16(rows,view,campo,periodo){
+    if(!desktopGovernanceD06()||rankSortD16.view!==view||!rankSortD16.key)return rows;
+    return rows.slice().sort((a,b)=>{
+      const x=rankSortValueD16(a,rankSortD16.key,campo,periodo),y=rankSortValueD16(b,rankSortD16.key,campo,periodo);
+      const missing=v=>v==null||v===''||(typeof v==='number'&&!Number.isFinite(v));
+      if(missing(x)||missing(y))return Number(missing(x))-Number(missing(y));
+      return (typeof x==='string'?x.localeCompare(String(y),'pt-BR'):x-y)*(rankSortD16.asc?1:-1);
+    });
+  }
+  function rankHeaderD16(key,label,view,title=''){
+    const on=rankSortD16.view===view&&rankSortD16.key===key;
+    return '<th scope="col" aria-sort="'+(on?(rankSortD16.asc?'ascending':'descending'):'none')+'" title="'+esc(title)+'"><button type="button" class="d16-sort" data-d16-sort="'+key+'">'+esc(label)+' <span aria-hidden="true">'+(on?(rankSortD16.asc?'↑':'↓'):'↕')+'</span></button></th>';
+  }
   function renderRankingsV562(){
     if(window.__rankingMobileOwnsV932892?.()){window.dispatchEvent(new Event('ranking-mobile-data-v932892'));return;}
     const grid = q('#rankingGrid');
@@ -4767,11 +4795,13 @@ function setCdiSort(dir){
        - geral: todos os fundos elegíveis, ordenados por rentabilidade;
        - líderes: apenas o primeiro colocado de cada categoria elegível. */
     const boardSource = isLeaderView ? winners.map(function(item){ return item.row; }) : isNegativeView ? negatives : sorted;
-    const boardRows = rankingBoardRowsV790(boardSource, campo, periodo, showCategoryColumn, isLeaderView);
+    rankPositionMapD16=new Map(sorted.map((r,i)=>[r,i]));
+    const orderedBoardD16=rankOrderD16(boardSource,view,campo,periodo);
+    const boardRows = rankingBoardRowsV790(orderedBoardD16, campo, periodo, showCategoryColumn, isLeaderView);
 
     // V793 — estado mínimo para abrir a ficha do fundo sem duplicar a base.
     window.__RANKING_DETAIL_STATE_V793 = {
-      rows:(boardSource || []).slice(0,10),
+      rows:(orderedBoardD16 || []).slice(0,10),
       periodo,
       campo,
       periodoLabel:labelPeriodo(periodo),
@@ -4804,10 +4834,10 @@ function setCdiSort(dir){
     const resultsEl = q('#rankingResultsV682');
     if(resultsEl) resultsEl.textContent = resultText;
 
-    const summaryBestLabelV796 = isNegativeView ? 'Retorno mais próximo de zero' : isLeaderView
+    const summaryBestLabelV796 = isNegativeView ? (desktopGovernanceD06()?'Menor perda':'Retorno mais próximo de zero') : isLeaderView
       ? 'Maior retorno entre os líderes'
       : 'Maior retorno';
-    const summaryWorstLabelV796 = isNegativeView ? 'Maior perda no período' : isLeaderView
+    const summaryWorstLabelV796 = isNegativeView ? (desktopGovernanceD06()?'Maior perda':'Maior perda no período') : isLeaderView
       ? 'Menor retorno entre os líderes'
       : 'Menor retorno';
     const summaryAriaV796 = isLeaderView
@@ -4829,7 +4859,7 @@ function setCdiSort(dir){
           '<table class="ranking-v682-table ranking-v685-table ' + (isLeaderView ? 'ranking-v792-leader-table' : 'ranking-v792-general-table') + '">' +
             '<caption>' + esc(boardCaption) + '</caption>' +
             '<colgroup><col class="col-position">' + (showCategoryColumn ? '<col class="r932814-col-category">' : '') + '<col class="col-fund"><col class="r932817-col-code"><col class="r932817-col-minimum"><col class="r930-col-admin"><col class="r930-col-resgate"><col class="col-return"><col class="col-cdi"><col class="r930-col-actions"></colgroup>' +
-            '<thead><tr><th scope="col">'+(desktopGovernanceD06()&&view!=='geral'?'':'Pos.')+'</th>' + (showCategoryColumn ? '<th scope="col">Categoria</th>' : '') + '<th scope="col">Fundo</th><th scope="col" title="Código cadastral do fundo; clique para copiar">Cód. fundo</th><th scope="col" title="Aplicação inicial mínima (cadastro histórico)">Aplic. inicial</th><th scope="col" title="Taxa de administração">Adm.</th><th scope="col" title="Cotização / liquidação do resgate">Resgate</th><th scope="col">' + esc(retornoLabel(periodo)) + '</th><th scope="col">' + esc(cdiLabel(periodo)) + '</th><th scope="col">Ações</th></tr></thead>' +
+            (desktopGovernanceD06()?'<thead><tr><th scope="col">'+(view==='geral'?'Pos.':'')+'</th>'+(showCategoryColumn?rankHeaderD16('category','Categoria',view):'')+rankHeaderD16('fund','Fundo',view)+'<th scope="col" title="Código cadastral do fundo">Cód. fundo</th>'+rankHeaderD16('minimum','Aplic. mínima',view,'Aplicação mínima cadastral')+rankHeaderD16('fee','Taxa adm.',view)+rankHeaderD16('payment','Resgate (du)',view,'Ordena pelo prazo de pagamento em dias úteis; prazos não comparáveis ao final')+rankHeaderD16('return','Rentab. · '+(periodo==='mes'?'mês':periodo==='ano'?'ano':'12M'),view)+rankHeaderD16('cdi','% do CDI · '+(periodo==='mes'?'mês':periodo==='ano'?'ano':'12M'),view,'Rentabilidade dividida pelo CDI do mesmo período; referência comparativa, não avaliação de qualidade')+'<th scope="col">Ações</th></tr></thead>':'<thead><tr><th scope="col">'+(desktopGovernanceD06()&&view!=='geral'?'':'Pos.')+'</th>' + (showCategoryColumn ? '<th scope="col">Categoria</th>' : '') + '<th scope="col">Fundo</th><th scope="col" title="Código cadastral do fundo; clique para copiar">Cód. fundo</th><th scope="col" title="Aplicação inicial mínima (cadastro histórico)">Aplic. inicial</th><th scope="col" title="Taxa de administração">Adm.</th><th scope="col" title="Cotização / liquidação do resgate">Resgate</th><th scope="col">' + esc(retornoLabel(periodo)) + '</th><th scope="col">' + esc(cdiLabel(periodo)) + '</th><th scope="col">Ações</th></tr></thead>' )+
             '<tbody>' + (boardRows || '<tr><td colspan="' + (showCategoryColumn ? 10 : 9) + '" class="ranking-empty-v50">' + (isNegativeView ? 'Nenhum fundo com retorno negativo no recorte atual.' : 'Nenhum fundo possui histórico completo para este filtro.') + '</td></tr>') + '</tbody>' +
           '</table>' +
         '</div>' +
@@ -4928,6 +4958,8 @@ function setCdiSort(dir){
     if(root && !root.dataset.r930Bound){
       root.dataset.r930Bound = '1';
       root.addEventListener('click', function(ev){
+        const sortBtn=ev.target.closest('[data-d16-sort]');
+        if(sortBtn&&desktopGovernanceD06()){const key=sortBtn.dataset.d16Sort,view=rankingViewValueV790();rankSortD16={view,key,asc:rankSortD16.view===view&&rankSortD16.key===key?!rankSortD16.asc:!['return','cdi'].includes(key)};renderRankingsV562();q('[data-d16-sort="'+key+'"]')?.focus();return;}
         const viewBtn = ev.target.closest('[data-r930-view]');
         const periodBtn = ev.target.closest('[data-r930-period]');
         const audienceBtn=ev.target.closest('[data-r932815-audience]'),categoryBtn=ev.target.closest('[data-r932815-category]');
@@ -4935,7 +4967,7 @@ function setCdiSort(dir){
         if(categoryBtn){if(clsSelect){const key=categoryBtn.dataset.r932815Category;const previous=rankCategoryKeysV932816();rankCategoryMultiV932816.clear();if(key!=='todos'){previous.forEach(k=>rankCategoryMultiV932816.add(k));if(rankCategoryMultiV932816.has(key))rankCategoryMultiV932816.delete(key);else rankCategoryMultiV932816.add(key);}clsSelect.value=rankCategoryMultiV932816.size===1?Array.from(rankCategoryMultiV932816)[0]:'todos';activeRankFilter=clsSelect.value;renderRankingsV562();}return;}
         if(ev.target.closest('#r932815AdvancedToggle')){const toggle=q('#r932815AdvancedToggle');const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));root.classList.toggle('r932815-open',open);return;}
         if(ev.target.closest('#r932815Clear')){
-          rankAudienceV932815=''; rankCategoryMultiV932816.clear();if(q('#r932816StrategyPicker'))q('#r932816StrategyPicker').open=false; if(clsSelect)clsSelect.value='todos';if(universeSelect)universeSelect.value='todos';if(risk)risk.value='';
+          rankSortD16={view:'',key:'',asc:false}; rankAudienceV932815=''; rankCategoryMultiV932816.clear();if(q('#r932816StrategyPicker'))q('#r932816StrategyPicker').open=false; if(clsSelect)clsSelect.value='todos';if(universeSelect)universeSelect.value='todos';if(risk)risk.value='';
           activeRankFilter='todos';activeRankRisk='';activeRankPeriods.topFundos='12m';activeRankPeriods.destaques='12m';if(period)period.value='12m';
           for(const id of ['r932815Amount','r932815Fee','r932815Liquidity']){const e=q('#'+id);if(e)e.value='';}
           const strategy=q('#r932815Strategy');if(strategy)Array.from(strategy.options).forEach(o=>o.selected=o.value==='');
