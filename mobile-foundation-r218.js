@@ -189,7 +189,13 @@ const swipeOrder=['catalogo','comparador','rankings','mercado'];
 let gesture=null,swipeClickGuard=null,swipeAnimations=[];
 const swipeExcluded='input,select,textarea,label,summary,details,canvas,[contenteditable],[role="slider"],[role="switch"],[role="checkbox"],[role="combobox"],[role="listbox"],[role="dialog"],[aria-modal="true"],[draggable="true"],#mf860Nav,#mf860Header,[data-no-swipe],[class*="carousel" i],[class*="popover" i]';
 function swipeModalOpen(){
- return !!document.querySelector('.modal-overlay.open,.modal-overlay.active,.compar-overlay.open,.fspot-overlay.open,dialog[open],[role="dialog"][open],[aria-modal="true"]:not([hidden]):not(dialog)');
+ if(document.querySelector('.modal-overlay.open,.modal-overlay.active,.compar-overlay.open,.fspot-overlay.open,dialog[open],[role="dialog"][open]'))return true;
+ return Array.from(document.querySelectorAll('[aria-modal="true"]:not([hidden]):not(dialog)')).some(el=>{
+  // Overlays legados mantêm aria-modal mesmo fechados.
+  if(el.matches('.fspot-overlay,.compar-overlay,.compar-picker-overlay-v721'))return el.classList.contains('open')||el.classList.contains('active');
+  const style=getComputedStyle(el);
+  return el.getClientRects().length>0&&style.visibility!=='hidden'&&style.display!=='none'&&style.opacity!=='0'&&el.getAttribute('aria-hidden')!=='true';
+ });
 }
 function swipeBlocked(target,stage){
  if(!(target instanceof Element)||target.closest(swipeExcluded)||swipeModalOpen()||window.getSelection()?.toString())return true;
