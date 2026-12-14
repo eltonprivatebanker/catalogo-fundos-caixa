@@ -52,7 +52,8 @@
       var date = dateStrong ? dateStrong.textContent.trim() : '';
       if(date){
         rememberHTML(label);
-        var desired = 'Atualização <strong>' + date + '</strong>';
+        var desktop=window.__desktopD06Active?.()===true;
+        var desired = (desktop?'Data-base do Focus ':'Atualização ') + '<strong>' + date + '</strong>';
         if(label.innerHTML !== desired) label.innerHTML = desired;
       }
     }
