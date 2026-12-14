@@ -1,0 +1,333 @@
+/* R223 — temas oficiais e personalizados. R198 — painel técnico com acionamento explícito; acesso também por cinco toques. Somente mobile. */
+(function(){
+'use strict';
+const mq=window.matchMedia('(max-width:820px)');
+const root=document.documentElement;
+let nav,header,observer,sourceObserver,queued=false,aboutDialog=null,aboutRequest=null;
+
+/* R199: preferences stored locally; no data or financial calculation changes. */
+const appearanceKey='radar-mobile-appearance-v1',catalogViewKey='catalogo-caixa-mobile-view-v1';
+const palettes={radar:['Azul Gelo','#82b8dc'],sapphire:['Azul Safira','#739aff'],gold:['Dourado','#d5ae62'],petrol:['Turquesa','#48b8c5'],titanium:['Titânio','#b8c7d9'],violet:['Violeta','#b5a9ee'],copper:['Cobre','#d69a77'],royal:['Azul Royal','#8caaf8'],emerald:['Jade','#68cbb8']};
+const backgrounds={original:['Marinho','#0a0e17'],sapphire:['Safira','#0a1224'],night:['Noturno','#0b0f1a'],graphite:['Grafite','#101216'],petrol:['Petróleo','#09191f'],black:['Preto','#08090c']};
+const surfaces={original:['Azulado','#131a28'],sapphire:['Safira','#142441'],navy:['Marinho','#1a2235'],graphite:['Grafite','#24252a'],petrol:['Petróleo','#142d36'],slate:['Ardósia','#303b4b']};
+const presets={original:{base:'original',surface:'original',accent:'radar'},modern:{base:'sapphire',surface:'sapphire',accent:'sapphire'},private:{base:'graphite',surface:'graphite',accent:'gold'}};
+const densities=['compact','balanced','wide'];
+let appearance={...presets.original,density:'balanced'},appearanceDialog=null;
+const owns=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+try{const p=JSON.parse(localStorage.getItem(appearanceKey)||'null');if(p){for(const [key,options] of [['base',backgrounds],['surface',surfaces],['accent',palettes]])if(owns(options,p[key]))appearance[key]=p[key];if(densities.includes(p.density))appearance.density=p.density;if(p.base==='night'&&p.surface==='navy'&&p.accent==='gold')Object.assign(appearance,presets.private);}}catch(e){}
+function rgb(hex){return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));}
+function mix(a,b,t){const x=rgb(a),y=rgb(b);return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('');}
+function luminance(hex){return rgb(hex).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;}).reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);}
+function contrast(a,b){const x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
+const themeVars=['--radar-custom-bg','--radar-custom-surface','--radar-custom-control','--radar-custom-border','--radar-accent','--radar-accent-ink','--radar-accent-soft','--radar-accent-border','--radar-surface','--radar-control','--radar-border'];
+function clearAppearanceVars(){themeVars.forEach(k=>root.style.removeProperty(k));delete root.dataset.radarCustomTheme;}
+function activePreset(){return Object.keys(presets).find(k=>['base','surface','accent'].every(x=>presets[k][x]===appearance[x]))||'custom';}
+function applyAppearance(){
+ if(!mq.matches)return;
+ clearAppearanceVars();
+ root.dataset.radarAccent=appearance.accent;root.dataset.radarDensity=appearance.density;
+ const base=backgrounds[appearance.base][1],surface=surfaces[appearance.surface][1],control=mix(base,surface,.64);
+ let accent=palettes[appearance.accent][1];
+ while(Math.min(contrast(accent,base),contrast(accent,surface))<4.5)accent=mix(accent,'#ffffff',.18);
+ const ink=contrast(accent,'#101216')>=contrast(accent,'#ffffff')?'#101216':'#ffffff';
+ const soft=mix(surface,accent,.18),border=mix(surface,'#aebbd0',.27);
+ const values={'--radar-accent':accent,'--radar-accent-ink':ink,'--radar-accent-soft':soft,'--radar-accent-border':mix(surface,accent,.58)};
+ if(appearance.base!=='original'||appearance.surface!=='original'){
+  Object.assign(values,{'--radar-custom-bg':base,'--radar-custom-surface':surface,'--radar-custom-control':control,'--radar-custom-border':border,'--radar-surface':surface,'--radar-control':control,'--radar-border':border});
+  root.dataset.radarCustomTheme='true';
+ }
+ if(activePreset()!=='original')for(const [k,v] of Object.entries(values))root.style.setProperty(k,v,'important');
+}
+function saveAppearance(){try{localStorage.setItem(appearanceKey,JSON.stringify(appearance));}catch(e){}applyAppearance();}
+function catalogPreference(){try{return localStorage.getItem(catalogViewKey)==='lista'?'lista':'cards';}catch(e){return 'cards';}}
+function setCatalogPreference(v){
+ if(!['lista','cards'].includes(v))return;
+ try{localStorage.setItem(catalogViewKey,v);}catch(e){}
+ const b=document.querySelector('#mc120View button[data-mode="'+v+'"]');if(b&&b.getAttribute('aria-pressed')!=='true')b.click();
+}
+function openAppearance(){
+ if(!mq.matches||appearanceDialog?.open)return;
+ const d=document.createElement('dialog');d.id='radarAppearanceR199';d.setAttribute('aria-labelledby','radarAppearanceTitle');d.setAttribute('aria-modal','true');
+ const opts=o=>Object.entries(o).map(([k,v])=>'<option value="'+k+'">'+v[0]+'</option>').join('');
+ const labels={original:'Original · Azul Gelo',modern:'Modern · Azul Safira',private:'Private · Dourado'};
+ const cards=Object.entries(presets).map(([k,v])=>'<button type="button" data-theme-preset="'+k+'" aria-pressed="false"><span class="radar-theme-swatches" aria-hidden="true"><i style="background:'+backgrounds[v.base][1]+'"></i><i style="background:'+surfaces[v.surface][1]+'"></i><i style="background:'+palettes[v.accent][1]+'"></i></span>'+labels[k].split(' · ')[0]+'<small>'+labels[k].split(' · ')[1]+'</small></button>').join('');
+ d.innerHTML='<header><h2 id="radarAppearanceTitle">Aparência</h2><button type="button" data-close aria-label="Fechar preferências">×</button></header><p>Personalize sua experiência. Suas escolhas ficam salvas neste aparelho.</p><strong>Temas disponíveis</strong><div class="radar-theme-presets">'+cards+'</div><details class="radar-theme-custom"><summary>Personalizar cores</summary><label>Fundo principal<select data-pref="base">'+opts(backgrounds)+'</select></label><label>Superfícies e cartões<select data-pref="surface">'+opts(surfaces)+'</select></label><label>Cor de destaque<select data-pref="accent">'+opts(palettes)+'</select></label></details><div class="radar-appearance-preview"><small>Prévia do aplicativo · <span data-theme-name></span></small><div class="radar-preview-card"><small>Rentabilidade mensal</small><div class="radar-preview-numbers"><strong>+1,25%</strong><span class="radar-preview-negative">−0,30%</span></div><div class="radar-preview-cdi"><span>% do CDI</span><b>95,00%</b></div></div><button type="button" data-preview disabled>Comparar fundos</button></div><section class="radar-pref-section"><strong>Preferências de visualização</strong><span id="radarDensityLabel">Densidade</span><div class="radar-pref-segment" role="group" aria-labelledby="radarDensityLabel"><button type="button" data-density="compact">Compacta</button><button type="button" data-density="balanced">Equilibrada</button><button type="button" data-density="wide">Ampla</button></div><span id="radarCatalogLabel">Visualização do catálogo</span><div class="radar-pref-segment" role="group" aria-labelledby="radarCatalogLabel"><button type="button" data-catalog="lista">Lista</button><button type="button" data-catalog="cards">Cards</button></div></section><button type="button" data-reset>Restaurar padrão</button><small>Rentabilidade, risco, alertas e logotipo mantêm suas cores próprias.</small>';
+ const skin=document.createElement('style');skin.textContent=`@media(max-width:820px){html[data-mobile-foundation-v932860] #radarAppearanceR199{padding:0 14px 14px!important;gap:10px!important;max-height:calc(100dvh - 32px);overscroll-behavior:contain;scroll-padding-top:55px}#radarAppearanceR199>header{position:sticky!important;top:0;z-index:2;background:var(--radar-surface)!important;margin:0 -14px!important;padding:4px 14px!important;min-height:52px!important;border-bottom:1px solid var(--radar-border)!important}#radarAppearanceR199>p{font-size:12px!important;line-height:1.4!important}#radarAppearanceR199 .radar-theme-presets button{gap:3px!important;padding:6px 4px!important;line-height:1.25!important;min-height:72px!important;font-size:12px!important}#radarAppearanceR199 .radar-theme-presets small{font:400 10px/1.25 Inter,system-ui,sans-serif!important}#radarAppearanceR199 .radar-theme-presets button[aria-pressed=true] small{color:var(--radar-accent)!important}#radarAppearanceR199 .radar-theme-custom summary{display:flex!important;justify-content:space-between;align-items:center;list-style:none;font-size:13px!important}#radarAppearanceR199 .radar-theme-custom summary::-webkit-details-marker{display:none}#radarAppearanceR199 .radar-theme-custom summary::after{content:'⌄';font-size:17px}#radarAppearanceR199 .radar-theme-custom[open] summary::after{transform:rotate(180deg)}#radarAppearanceR199 .radar-theme-custom select{font:550 13px/1.3 Inter,system-ui,sans-serif!important}#radarAppearanceR199 .radar-appearance-preview{gap:7px!important;padding:9px!important;background:var(--radar-custom-bg,#0a0e17)!important}#radarAppearanceR199 .radar-preview-card{display:grid;gap:6px;border:1px solid var(--radar-border);border-radius:8px;background:var(--radar-surface);padding:8px}#radarAppearanceR199 :is(.radar-preview-numbers,.radar-preview-cdi){display:flex;justify-content:space-between;align-items:center;font-variant-numeric:tabular-nums}#radarAppearanceR199 .radar-preview-numbers strong{font-size:19px;color:var(--radar-positive)!important}#radarAppearanceR199 .radar-preview-negative{color:var(--radar-negative)!important}#radarAppearanceR199 .radar-preview-cdi{border-top:1px solid var(--radar-border);padding-top:5px;font-size:12px;color:var(--radar-text)!important}#radarAppearanceR199 .radar-pref-section{display:grid;gap:6px}#radarAppearanceR199 .radar-pref-section>span{font-size:12px;color:var(--radar-muted)}#radarAppearanceR199 .radar-pref-segment{display:flex;gap:4px}#radarAppearanceR199 .radar-pref-segment button{flex:1;min-width:0;padding:5px 2px!important;font:600 11px/1.3 Inter,system-ui,sans-serif!important}#radarAppearanceR199 .radar-pref-segment button[aria-pressed=true]{background:var(--radar-accent-soft)!important;color:var(--radar-accent)!important;border-color:var(--radar-accent)!important}#radarAppearanceR199 button[data-reset]{background:transparent!important;font-size:12px!important}}`;d.append(skin);
+ document.body.append(d);appearanceDialog=d;
+ const q=k=>d.querySelector('[data-pref="'+k+'"]');
+ function syncPrefs(){
+  for(const k of ['base','surface','accent'])q(k).value=appearance[k];
+  d.querySelectorAll('[data-density]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.density===appearance.density)));
+  d.querySelectorAll('[data-catalog]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.catalog===catalogPreference())));
+  const active=activePreset();d.querySelectorAll('[data-theme-preset]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.themePreset===active)));
+  d.querySelector('[data-theme-name]').textContent=labels[active]||'Personalizado';
+ }
+ syncPrefs();
+ for(const k of ['base','surface','accent'])q(k).addEventListener('change',()=>{appearance[k]=q(k).value;saveAppearance();syncPrefs();});
+ d.querySelectorAll('[data-density]').forEach(b=>b.addEventListener('click',()=>{appearance.density=b.dataset.density;saveAppearance();syncPrefs();}));
+ d.querySelectorAll('[data-theme-preset]').forEach(btn=>btn.addEventListener('click',()=>{Object.assign(appearance,presets[btn.dataset.themePreset]);saveAppearance();syncPrefs();}));
+ d.querySelectorAll('[data-catalog]').forEach(b=>b.addEventListener('click',()=>{setCatalogPreference(b.dataset.catalog);syncPrefs();}));
+ d.querySelector('[data-reset]').addEventListener('click',()=>{Object.assign(appearance,presets.original,{density:'balanced'});setCatalogPreference('cards');saveAppearance();syncPrefs();});
+ d.querySelector('[data-close]').addEventListener('click',()=>d.close());
+ d.addEventListener('close',()=>{d.remove();if(appearanceDialog===d)appearanceDialog=null;});
+ d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});
+ if(typeof d.showModal==='function')d.showModal();else{d.remove();appearanceDialog=null;}
+}
+
+const icon=p=>'<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
+const items=[
+ ['inicio','inicio','Início','<path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/>'],
+ ['catalogo','catalogo','Catálogo','<path d="M3 6h7l2 2h9v12H3z"/>'],
+ ['comparador','comparador','Comparar','<path d="M12 3v17M5 21h14M4 6h16M6 6l-4 8h8zM18 6l-4 8h8z"/>'],
+ ['rankings','rankings','Rankings','<path d="M8 3h8v7a4 4 0 0 1-8 0zM8 5H4v3a4 4 0 0 0 4 4M16 5h4v3a4 4 0 0 1-4 4M12 14v5M7 21h10"/>'],
+ ['mercado','indicadores','Mercado','<path d="M3 3v18h18M6 15l5-5 4 3 6-7"/>']
+];
+// V932.8.61: textos compactos apenas no celular; restauração integral ao sair do breakpoint.
+const homeOriginal=new Map();
+const homeCopy={
+ catalogo:['Explorar fundos','Rentabilidade, risco e liquidez'],
+ comparador:['Comparar fundos','Compare de 2 a 6 fundos'],
+ rankings:['Rankings','Destaques de rentabilidade'],
+ mercado:['Indicadores','Juros, inflação e mercado']
+};
+function compactHome(){
+ if(!mq.matches)return;
+ document.querySelectorAll('#v875-home .v875-workcard[data-v875-go]').forEach(card=>{
+  const copy=homeCopy[card.dataset.v875Go];if(!copy)return;
+  [card.querySelector('strong'),card.querySelector('.v93283-card-desc')].forEach((el,i)=>{
+   if(!el)return;
+   if(!homeOriginal.has(el))homeOriginal.set(el,el.textContent);
+   if(el.textContent!==copy[i])el.textContent=copy[i];
+  });
+ });
+}
+function restoreHome(){
+ for(const [el,value] of homeOriginal)el.textContent=value;
+ homeOriginal.clear();
+}
+function sync(){
+ queued=false;if(!mq.matches||!nav||!header)return;
+ compactHome();
+ const active=root.dataset.v875View||'inicio';
+ nav.querySelectorAll('[data-v875-go]').forEach(a=>{
+   if(a.dataset.v875Go===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ });
+ const source=document.getElementById('v93283HomeDate')||document.getElementById('cvmBaseDateV929');
+ const date=source?.textContent.trim()||'—';
+ const out=header.querySelector('[data-mf860-date]');
+ if(out.textContent!==date)out.textContent=date;
+}
+function schedule(){if(!queued){queued=true;requestAnimationFrame(sync);}}
+function keyboard(){
+ if(!mq.matches||!nav)return;
+ const focus=document.activeElement;
+ const typing=!!focus?.matches('input:not([type=button]):not([type=checkbox]):not([type=radio]),textarea,[contenteditable=true]');
+ const reduced=window.visualViewport&&window.innerHeight-window.visualViewport.height>140;
+ root.toggleAttribute('data-mf860-keyboard',!!(typing&&reduced));
+}
+function disable(){
+ if(appearanceDialog){appearanceDialog.close();appearanceDialog.remove();appearanceDialog=null;}
+ clearAppearanceVars();delete root.dataset.radarAccent;delete root.dataset.radarDensity;
+ aboutRequest?.abort();aboutRequest=null;
+ if(aboutDialog){aboutDialog.close();aboutDialog.remove();aboutDialog=null;}
+ restoreHome();
+ observer?.disconnect();sourceObserver?.disconnect();observer=sourceObserver=null;
+ nav?.remove();header?.remove();nav=header=null;
+ root.removeAttribute('data-mobile-foundation-v932860');root.removeAttribute('data-mf860-keyboard');
+}
+function enable(){
+ if(!mq.matches){disable();return;}
+ if(nav){sync();return;}
+ const stage=document.getElementById('v877-stage');
+ if(!stage||!document.body)return;
+ nav=document.createElement('nav');nav.id='mf860Nav';nav.setAttribute('aria-label','Navegação principal no celular');
+ nav.innerHTML=items.map(([page,hash,label,paths])=>'<a href="#'+hash+'" data-v875-go="'+page+'">'+icon(paths)+'<span>'+label+'</span></a>').join('');
+ header=document.createElement('div');header.id='mf860Header';
+ header.classList.add('mf138-header','mf139-header');
+ header.innerHTML='<div class="mf860-brand"><span class="mf860-logo" aria-hidden="true"><img src="./pwa/hub-e-r213.svg" width="32" height="32" alt=""></span><span class="mf138-brand-copy"><span class="mf860-title">Radar <span class="hub-e-word">Fundos</span></span><span class="mf134-independent">Inteligência financeira independente</span></span></div><a class="mf138-info" href="#sobre-app" aria-label="Sobre o aplicativo" title="Sobre o aplicativo" aria-haspopup="dialog">'+icon('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>')+'</a><div class="mf860-status"><div class="mf138-data"><i class="mf860-dot" aria-hidden="true"></i><span class="mf860-ref">CVM · <strong data-mf860-date>—</strong></span><span class="mf138-separator" aria-hidden="true">·</span><span class="mf860-state" title="Cotas em conferência">Em conferência</span></div><div class="mf139-ranking"><i class="mf860-dot" aria-hidden="true"></i><span>CVM · Em conferência</span></div><details class="mf139-market-dates"><summary>Datas dos indicadores</summary><p>Cada indicador tem sua própria data de referência.</p></details></div>';
+ header.querySelector('.mf138-info').addEventListener('click',e=>{e.preventDefault();openAboutR182();});
+ const settings=document.createElement('button');settings.type='button';settings.className='radar-settings-r199';settings.setAttribute('aria-label','Preferências de aparência');settings.setAttribute('aria-haspopup','dialog');settings.innerHTML=icon('<circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3"/>');settings.addEventListener('click',openAppearance);header.insertBefore(settings,header.querySelector('.mf138-info'));
+ stage.prepend(header);document.body.appendChild(nav);
+ root.setAttribute('data-mobile-foundation-v932860','');applyAppearance();
+ observer=new MutationObserver(schedule);
+ observer.observe(root,{attributes:true,attributeFilter:['data-v875-view']});
+ sourceObserver=new MutationObserver(schedule);
+ ['v93283HomeDate','cvmBaseDateV929'].forEach(id=>{const n=document.getElementById(id);if(n)sourceObserver.observe(n,{childList:true,subtree:true,characterData:true});});
+ sync();
+}
+
+
+// R182 — Central de informações mobile. A revisão é diagnóstica, não a versão pública.
+function readReleaseR182(doc){
+ const m=doc.querySelector('meta[name="radar-app-release"]');
+ if(!m)return null;
+ const version=m.getAttribute('content'),revision=m.getAttribute('data-revision'),date=m.getAttribute('data-date');
+ if(!/^\d+\.\d+\.\d+$/.test(version||'')||!/^R\d+$/.test(revision||'')||!/^\d{4}-\d{2}-\d{2}$/.test(date||''))return null;
+ return {version,revision,date};
+}
+function openAboutR182(){
+ if(!mq.matches)return;
+ if(aboutDialog?.open)return;
+ if(!aboutDialog){
+  const d=document.createElement('dialog');d.id='radarAboutR182';d.setAttribute('aria-labelledby','radarAboutTitleR182');d.setAttribute('aria-modal','true');
+  d.innerHTML='<div class="ra182-head"><h2 id="radarAboutTitleR182">Sobre o aplicativo</h2><button type="button" class="ra182-close" aria-label="Fechar informações">×</button></div><div class="ra182-brand"><img src="./pwa/hub-e-r213.svg" alt="" width="48" height="48"><div><strong>Radar <span class="hub-e-word">Fundos</span></strong><small>Inteligência financeira independente</small></div></div><div class="ra182-release"><div><span>Versão</span><button type="button" class="ra182-version" aria-controls="radarTechnicalValuesR198">—</button></div><div><span>Publicação</span><strong class="ra182-date">—</strong></div></div><section class="ra182-check" aria-label="Atualizações do aplicativo"><p class="ra182-state" role="status" aria-live="polite">Verifique se há uma versão mais recente.</p><button type="button" class="ra182-check-btn">Verificar atualizações</button><button type="button" class="ra182-update" hidden>Atualizar aplicativo</button></section><a class="ra182-sources" href="#sobre-fontes">Fontes e metodologia <span aria-hidden="true">›</span></a><section class="ra196-technical" id="radarTechnicalR198"><button type="button" class="ra198-technical-toggle" aria-expanded="false" aria-controls="radarTechnicalValuesR198">Informações técnicas</button><div class="ra196-tech-values" id="radarTechnicalValuesR198" hidden><div class="ra182-tech"><span>Revisão instalada</span><strong>—</strong></div><div class="ra182-tech-server"><span>Revisão publicada</span><strong>—</strong></div></div></section><p class="ra182-disclaimer">Ferramenta independente de caráter informativo, sem vínculo institucional com a CAIXA ou a CAIXA Asset. Não constitui recomendação, oferta ou garantia de rentabilidade.</p><p class="ra196-credit">Idealização e desenvolvimento · Elton Cardoso</p>';
+  document.body.append(d);aboutDialog=d;
+  const q=selector=>d.querySelector(selector);
+  const loaded=readReleaseR182(document);
+  const diag=document.createElement('div');diag.className='ra182-tech';diag.innerHTML='<span>Último gesto</span><strong id="radarSwipeDiagnosticR220" style="text-align:right;max-width:60%;overflow-wrap:anywhere"></strong>';q('.ra196-tech-values').append(diag);diag.querySelector('strong').textContent=swipeStatus;
+  q('.ra182-version').textContent=loaded?.version||'Não identificada';
+  q('.ra182-date').textContent=loaded?loaded.date.split('-').reverse().join('/'):'—';
+  q('.ra182-tech strong').textContent=loaded?.revision||'—';
+  let taps=0,lastTap=0;
+  const technical=q('.ra198-technical-toggle'),techValues=q('.ra196-tech-values');
+  function setTechnical(open){
+   technical.setAttribute('aria-expanded',String(open));techValues.hidden=!open;taps=0;lastTap=0;
+  }
+  technical.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();setTechnical(technical.getAttribute('aria-expanded')!=='true');});
+  q('.ra182-version').addEventListener('click',()=>{
+   const now=Date.now();taps=now-lastTap>1800?1:taps+1;lastTap=now;
+   if(taps>=5){setTechnical(true);}
+  });
+  q('.ra182-close').addEventListener('click',()=>d.close());
+  q('.ra182-sources').addEventListener('click',e=>{e.preventDefault();d.close();if(typeof window.__openSourcesV932826==='function')window.__openSourcesV932826();else location.hash='fontes';});
+  d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});
+  d.addEventListener('close',()=>{aboutRequest?.abort();aboutRequest=null;setTechnical(false);});
+  async function check(){
+   if(aboutRequest)return;
+   const btn=q('.ra182-check-btn'),state=q('.ra182-state'),update=q('.ra182-update');
+   const controller=new AbortController();aboutRequest=controller;const timer=setTimeout(()=>controller.abort(),12000);
+   btn.disabled=true;update.hidden=true;state.dataset.status='checking';state.textContent='Verificando a versão publicada…';
+   q('.ra182-tech-server strong').textContent='—';
+   try{
+    const url=new URL('index.html',location.href);url.search='';url.hash='';url.searchParams.set('_verificar',String(Date.now()));
+    const response=await fetch(url,{cache:'no-store',signal:controller.signal,credentials:'same-origin'});
+    if(!response.ok)throw Error('http');
+    const html=await response.text();
+    const remote=readReleaseR182(new DOMParser().parseFromString(html,'text/html'));
+    if(aboutRequest!==controller||!d.open)return;
+    if(!remote||!loaded)throw Error('release');
+    q('.ra182-tech-server strong').textContent=remote.revision;
+    if(remote.revision===loaded.revision&&remote.version===loaded.version&&remote.date===loaded.date){state.dataset.status='current';state.textContent='Aplicativo atualizado';}
+    else if(Number(remote.revision.slice(1))>Number(loaded.revision.slice(1))){state.dataset.status='available';state.textContent='Nova atualização disponível.';update.hidden=false;}
+    else{state.dataset.status='unknown';state.textContent='Não foi possível confirmar a versão mais recente. Tente novamente.';}
+   }catch(e){if(aboutRequest===controller&&d.open){state.dataset.status='unknown';state.textContent='Não foi possível verificar a atualização. Tente novamente.';}}
+   finally{clearTimeout(timer);if(aboutRequest===controller){aboutRequest=null;btn.disabled=false;}}
+  }
+  q('.ra182-check-btn').addEventListener('click',check);
+  d.addEventListener('ra196-open',check);
+  q('.ra182-update').addEventListener('click',()=>{const u=new URL(location.href);u.searchParams.delete('v');u.searchParams.set('_atualizacao',String(Date.now()));location.replace(u.href);});
+  d.addEventListener('close',()=>{q('.ra182-check-btn').disabled=false;q('.ra182-tech-server strong').textContent='—';q('.ra182-state').dataset.status='';q('.ra182-state').textContent='Verifique se há uma versão mais recente.';q('.ra182-update').hidden=true;});
+ }
+ const gestureInfo=document.getElementById('radarSwipeDiagnosticR220');if(gestureInfo)gestureInfo.textContent=swipeStatus;
+ if(typeof aboutDialog.showModal==='function'){aboutDialog.showModal();aboutDialog.dispatchEvent(new Event('ra196-open'));}else if(typeof window.__openSourcesV932826==='function')window.__openSourcesV932826();
+}
+
+/* R221 — classifica o movimento antes de registrar diagnóstico; controles reais protegidos. */
+const swipeOrder=['catalogo','comparador','rankings','mercado'];
+let gesture=null,swipeClickGuard=0,swipeAnimations=[];
+let swipeStatus='Nenhum deslize registrado';
+function swipeReport(message){
+ swipeStatus=message;
+ const el=document.getElementById('radarSwipeDiagnosticR220');
+ if(el)el.textContent=message;
+}
+function swipeTargetName(el){
+ if(!(el instanceof Element))return 'elemento desconhecido';
+ return el.tagName.toLowerCase()+(el.id?'#'+el.id:'');
+}
+function swipeBlockReason(target,stage){
+ const control=target.closest('input,select,textarea,[contenteditable="true"],[role="slider"],[role="switch"],[role="checkbox"],[role="combobox"],[role="listbox"],[draggable="true"],[data-no-swipe]');
+ if(control)return 'Controle protegido: '+swipeTargetName(control);
+ // Ícones decorativos e rótulos comuns não são gráficos nem controles de arraste.
+ const graphic=target.closest('canvas,svg');
+ if(graphic&&!graphic.closest('button,a,[role="button"]')&&!graphic.matches('[aria-hidden="true"]')&&!graphic.closest('svg[aria-hidden="true"]'))return 'Gráfico protegido: '+swipeTargetName(graphic);
+ for(let el=target;el&&el!==stage&&el!==document.body;el=el.parentElement){
+  const style=getComputedStyle(el);
+  if(/^(auto|scroll|overlay)$/.test(style.overflowX)&&el.scrollWidth>el.clientWidth+16)return 'Rolagem horizontal: '+swipeTargetName(el);
+  if(style.touchAction==='none'||(/\bpan-x\b/.test(style.touchAction)&&!/\bpan-y\b/.test(style.touchAction)))return 'Gesto próprio: '+swipeTargetName(el);
+ }
+ return '';
+}
+function swipeDestination(g,end,now,scrollY){
+ const dx=end.clientX-g.x,dy=end.clientY-g.y;
+ if(now-g.time>2000||Math.abs(dx)<Math.max(44,g.width*.12)||Math.abs(dx)<Math.abs(dy)*1.3||Math.abs(scrollY-g.scrollY)>15)return null;
+ const index=swipeOrder.indexOf(g.page);
+ return index<0?null:swipeOrder[index+(dx<0?1:-1)]||null;
+}
+function swipeStart(e){
+ gesture=null;swipeClickGuard=0;
+ if(!mq.matches||!nav||e.touches.length!==1||root.hasAttribute('data-mf860-keyboard'))return;
+ const stage=document.getElementById('v877-stage'),page=root.dataset.v875View,t=e.touches[0],width=window.innerWidth,target=e.target;
+ if(!stage||!swipeOrder.includes(page)||!(target instanceof Element))return;
+ // Ignora toda a interface de preferências e informações, sem apagar o diagnóstico anterior.
+ if(document.querySelector('dialog[open]')||target.closest('dialog,[role="dialog"],#mf860Nav,#mf860Header'))return;
+ if(t.clientX<18||t.clientX>width-18||t.clientY>=nav.getBoundingClientRect().top)return;
+ // Inclui área vazia e conteúdo normal, sem depender da geometria de um card.
+ const reason=swipeBlockReason(target,stage);
+ gesture={id:t.identifier,x:t.clientX,y:t.clientY,time:performance.now(),page,width,scrollY:window.scrollY,axis:null,reason,target:swipeTargetName(target)};
+}
+function swipeMove(e){
+ const g=gesture;if(!g)return;
+ if(e.touches.length!==1||root.dataset.v875View!==g.page){gesture=null;return;}
+ const t=e.touches[0];if(t.identifier!==g.id)return;
+ const dx=Math.abs(t.clientX-g.x),dy=Math.abs(t.clientY-g.y);
+ if(!g.axis){
+  if(dy>=16&&dy>dx*1.1){gesture=null;return;}
+  if(dx>=12&&dx>dy*1.3)g.axis='x';
+ }
+ if(g.axis==='x'){
+  if(g.reason){if(dx>=40)swipeReport(g.reason);return;}
+  if(e.cancelable)e.preventDefault();
+ }
+}
+function swipeEnd(e){
+ const g=gesture;if(!g)return;gesture=null;
+ if(e.touches.length||!mq.matches||root.dataset.v875View!==g.page)return;
+ const t=Array.from(e.changedTouches).find(t=>t.identifier===g.id);if(!t)return;
+ const dx=t.clientX-g.x,dy=t.clientY-g.y;
+ if(Math.abs(dx)<30||Math.abs(dx)<Math.abs(dy)*1.3)return;
+ if(g.reason)return swipeReport(g.reason);
+ const next=swipeDestination(g,t,performance.now(),window.scrollY);
+ if(!next){
+  if(g.axis==='x'){if(e.cancelable)e.preventDefault();swipeClickGuard=performance.now()+450;}
+  return swipeReport('Deslize '+Math.round(Math.abs(dx))+' px · sem troca');
+ }
+ if(e.cancelable)e.preventDefault();
+ swipeClickGuard=performance.now()+450;
+ const link=nav.querySelector('[data-v875-go="'+next+'"]');
+ if(typeof window.__radarNavigateR220==='function')window.__radarNavigateR220(next);
+ else if(link)link.click();
+ else return swipeReport('Roteador indisponível');
+ schedule();swipeReport(root.dataset.v875View===next?'Navegação concluída · '+next:'Destino não confirmado · '+next);
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const dir=dx<0?1:-1;
+  requestAnimationFrame(()=>{
+   if(!mq.matches||root.dataset.v875View!==next)return;
+   swipeAnimations.forEach(a=>a.cancel());swipeAnimations=[];
+   const stage=document.getElementById('v877-stage');if(!stage)return;
+   for(const panel of stage.children){
+    if(panel.id==='mf860Header'||panel.id==='radarInstallInviteR214'||panel.hidden||panel.inert||!panel.getClientRects().length||getComputedStyle(panel).visibility==='hidden')continue;
+    const animation=panel.animate?.([{translate:(dir*16)+'px 0',opacity:.84},{translate:'0px 0',opacity:1}],{duration:180,easing:'ease-out'});
+    if(animation)swipeAnimations.push(animation);
+   }
+  });
+ }
+}
+function swipeSuppressClick(e){
+ if(!mq.matches||!e.isTrusted||e.detail===0||performance.now()>swipeClickGuard)return;
+ swipeClickGuard=0;e.preventDefault();e.stopImmediatePropagation();
+}
+
+function init(){
+ enable();mq.addEventListener('change',enable);
+ window.addEventListener('touchstart',swipeStart,{capture:true,passive:true});
+ window.addEventListener('touchmove',swipeMove,{capture:true,passive:false});
+ window.addEventListener('touchend',swipeEnd,{capture:true,passive:false});
+ window.addEventListener('touchcancel',()=>{if(gesture?.axis==='x')swipeReport(gesture.reason||'Deslize cancelado pelo sistema');gesture=null;},{capture:true,passive:true});
+ window.addEventListener('click',swipeSuppressClick,true);
+ window.visualViewport?.addEventListener('resize',keyboard,{passive:true});
+ document.addEventListener('focusin',keyboard);document.addEventListener('focusout',()=>requestAnimationFrame(keyboard));
+ window.addEventListener('pageshow',enable);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
