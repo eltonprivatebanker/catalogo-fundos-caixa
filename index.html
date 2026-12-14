@@ -19105,7 +19105,7 @@ function table(grid){
    const idx=row.querySelector('[data-comp-idx]')?.getAttribute('data-comp-idx');
    const record=idx!=null&&typeof allRows!=='undefined'?allRows[Number(idx)]:null;
    const info=record?window.__desktopFundCodeInfoD12?.(record):null;
-   if(info){const kind=info.label==='Código cadastral'?'Cód.':info.label;button.dataset.r932817Copy=info.value;button.title='Copiar '+kind;button.setAttribute('aria-label','Copiar '+kind+' '+info.value);set(button.querySelector('span'),info.value);}
+   if(info){button.dataset.d12OriginalCode=button.dataset.r932817Copy;button.dataset.d12OriginalTitle=button.title;button.dataset.d12OriginalAria=button.getAttribute('aria-label')||'';button.dataset.d12OriginalText=button.querySelector('span')?.textContent||'';const kind=info.label==='Código cadastral'?'Cód.':info.label;button.dataset.r932817Copy=info.value;button.title='Copiar '+kind;button.setAttribute('aria-label','Copiar '+kind+' '+info.value);set(button.querySelector('span'),info.value);}
    const label=String(button.title||'').replace(/^Copiar\s+/i,'');
    const span=document.createElement('span');span.className='d11-code-label';span.textContent=/^(SIART|SIICO)$/i.test(label)?label:'Cód.';
    button.prepend(span);meta.append(button);
@@ -19135,7 +19135,7 @@ function restore(){
  for(const [n,v] of original){if(!n.isConnected)continue;set(n,v.text);if(v.title==null)n.removeAttribute('title');else n.title=v.title;}
  original.clear();
  const clear=by('r932815Clear');if(clear)clear.disabled=false;
- document.querySelectorAll('#rankingGrid .d11-inline-meta').forEach(meta=>{const row=meta.closest('tr'),cell=row?.querySelector('.r932817-code'),b=meta.querySelector('[data-r932817-copy]');if(cell&&b){b.querySelector('.d11-code-label')?.remove();cell.append(b);}meta.remove();});
+ document.querySelectorAll('#rankingGrid .d11-inline-meta').forEach(meta=>{const row=meta.closest('tr'),cell=row?.querySelector('.r932817-code'),b=meta.querySelector('[data-r932817-copy]');if(cell&&b){b.querySelector('.d11-code-label')?.remove();if(b.hasAttribute('data-d12-original-code')){b.dataset.r932817Copy=b.dataset.d12OriginalCode;b.title=b.dataset.d12OriginalTitle;b.setAttribute('aria-label',b.dataset.d12OriginalAria);set(b.querySelector('span'),b.dataset.d12OriginalText);for(const k of ['d12OriginalCode','d12OriginalTitle','d12OriginalAria','d12OriginalText'])delete b.dataset[k];}cell.append(b);}meta.remove();});
 }
 let frame=0;function sync(){frame=0;if(!active()){if(original.size)restore();return;}if(root.dataset.v875View!=='rankings')return;const q=by('r932815Quick'),grid=by('rankingGrid');if(q)controls(q);if(grid)table(grid);}
 function schedule(){if(!frame)frame=requestAnimationFrame(sync);}
@@ -19274,7 +19274,7 @@ function schedule(){if(!frame)frame=requestAnimationFrame(sync);}
 function init(){
  new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['data-v875-view','data-d06-desktop','data-mobile-foundation-v932860']});
  for(const id of ['fundFilterShell','r932815Quick','r932815Advanced']){const n=by(id);if(n)new MutationObserver(schedule).observe(n,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-pressed','aria-expanded','hidden']});}
- document.addEventListener('click',e=>{if(!active())return;for(const f of fields.values())if(f.control.tagName==='DETAILS'&&f.control.open&&!f.control.contains(e.target))f.control.open=false;if(e.target.closest?.('#fundFilterShell,#rankingsSection'))schedule();});
+ document.addEventListener('click',e=>{if(!active())return;if(e.isTrusted)for(const f of fields.values())if(f.control.tagName==='DETAILS'&&f.control.open&&!f.control.contains(e.target))f.control.open=false;if(e.target.closest?.('#fundFilterShell,#rankingsSection'))schedule();});
  document.addEventListener('change',e=>{if(e.target.closest?.('#fundFilterShell,#rankingsSection'))schedule();});
  schedule();
 }
