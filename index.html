@@ -6283,7 +6283,7 @@ html body #sec-fundos #mainTable#mainTable td.col-fundo a.fundo-cell-name .deskt
 <script src="ipca15-v932810.js?v=1"></script>
 <script defer src="juros-futuros-v93287-history.js?v=1"></script>
 <script src="focus-v806.js?v=focus-v806" defer></script>
-<script src="focus-v932813-executive.js?v=1" defer></script>
+<script src="focus-v932813-executive.js?v=D08" defer></script>
 <script src="catalog-risk-v813.js?v=catalog-risk-v813" defer></script>
 <script src="market-table-v814.js?v=932843" defer></script>
 <script src="market-month-focus-v816.js?v=932843" defer></script>
@@ -18869,6 +18869,9 @@ html[data-d06-desktop] #fxDeskV932853 .fx-method[open]>summary:before,html[data-
 html[data-d06-desktop] #sec-fundos .table-wrap:has(#tableBody>tr[data-idx]:only-child){min-height:0!important;height:auto!important}
 html[data-d06-desktop] #mainTable:has(#tableBody>tr[data-idx]:only-child){min-height:0!important;height:auto!important}
 html[data-d06-desktop] #sec-fundos #tableBody .fundo-cnpj-sub{white-space:nowrap}
+html[data-d06-desktop] #mobileIpcaMensalV400 .r188-mobile-copy{display:none!important}
+html[data-d06-desktop] #sec-focus .focus-title-line .section-title-icon-v302{font-size:0!important;position:relative}
+html[data-d06-desktop] #sec-focus .focus-title-line .section-title-icon-v302:after{content:'';display:block;width:13px;height:16px;border:1.5px solid #e5a93c;border-radius:2px;background:linear-gradient(#e5a93c,#e5a93c) center 5px/7px 1px no-repeat,linear-gradient(#e5a93c,#e5a93c) center 9px/7px 1px no-repeat;margin:auto}
 }
 </style>
 <script id="desktop-d08-script">
@@ -18887,8 +18890,8 @@ function home(){
 }
 function copom(){const grid=by('ratesV745Copom');if(!grid||!grid.children.length)return;let panel=by('d08CopomSummary');if(!panel){panel=document.createElement('div');panel.id='d08CopomSummary';grid.before(panel);}const decisions=[...grid.querySelectorAll('.rates-clean-meeting-v745')].filter(n=>n.classList.contains('is-hold')||n.classList.contains('is-cut')||n.classList.contains('is-hike')||n.classList.contains('is-up')||n.classList.contains('is-down'));let cuts=0,holds=0,raises=0,net=0,known=true;for(const n of decisions){const t=n.querySelector('.jp-meeting-copy b')?.textContent.trim()||'';if(n.classList.contains('is-hold')||/mantida/i.test(t)){holds++;continue;}const m=t.match(/([+−-])\s*(\d+(?:[,.]\d+)?)/);if(!m){known=false;continue;}const v=Number(m[2].replace(',','.'))*(m[1]==='+'?1:-1);if(v<0)cuts++;else if(v>0)raises++;net+=v;}if(!decisions.length){put(panel,'Sem decisões oficiais disponíveis');return;}const signature=[cuts,holds,raises,known,net.toFixed(4)].join('|');if(panel.dataset.signature===signature)return;panel.dataset.signature=signature;panel.innerHTML='<span>Cortes <b>'+cuts+'</b></span><span>Manutenções <b>'+holds+'</b></span><span>Altas <b>'+raises+'</b></span><span>Variação acumulada <b>'+(known?(net<0?'−':net>0?'+':'')+fmt.format(Math.abs(net))+' p.p.':'—')+'</b></span>';}
 function focus(){const ref=by('focusRef'),label=ref?.querySelector('.focus-ref-v802'),date=label?.querySelector('strong')?.textContent.trim();if(!date)return;const m=date.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(!m)return;const key=m[3]+m[2]+m[1];let warning=by('d08FocusWarning');if(key>='20261211'){warning?.remove();return;}if(!warning){warning=document.createElement('p');warning.id='d08FocusWarning';warning.innerHTML='<span>Há uma edição oficial mais recente que a base exibida.</span> <a href="https://www.bcb.gov.br/publicacoes/focus" target="_blank" rel="noopener noreferrer">Consultar edição mais recente no BCB ↗</a>';ref.after(warning);}}
-function inflation(){const header=by('mobileIpcaMensalV400')?.querySelector('.econ-dash-card-head-v378>div:first-child');if(!header)return;const title=header.querySelector('h3:not(.r188-mobile-copy)'),sub=header.querySelector('p:not(.r188-mobile-copy)');put(title,'IPCA mensal');put(sub,'Variação mensal da inflação oficial · IBGE');}
-let frame=0;function run(){frame=0;if(!active())return;home();if(root.dataset.v875View==='mercado'){copom();focus();inflation();}}
+function inflation(){const header=by('mobileIpcaMensalV400')?.querySelector('.econ-dash-card-head-v378>div:first-child');if(!header)return;const title=header.querySelector('h3:not(.r188-mobile-copy)'),sub=header.querySelector('p:not(.r188-mobile-copy)');if(!title||!sub)return;put(title,active()?'IPCA mensal':'Inflação mensal');put(sub,active()?'Variação mensal da inflação oficial · IBGE':'Variação mês a mês (IBGE)');}
+let frame=0;function run(){frame=0;if(!active()){inflation();return;}home();if(root.dataset.v875View==='mercado'){copom();focus();inflation();}}
 function schedule(){if(!frame)frame=requestAnimationFrame(run);}
 function init(){new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['data-v875-view','data-v875-market','data-d06-desktop']});for(const id of ['v877-stage','focusRef','ratesV745Copom','monthlySummaryCdiV445']){const n=by(id);if(n)new MutationObserver(schedule).observe(n,{childList:true,subtree:id!=='v877-stage',characterData:id!=='v877-stage'});}schedule();[300,1000,3000,8000,15000].forEach(ms=>setTimeout(schedule,ms));}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();addEventListener('load',schedule,{once:true});mq.addEventListener('change',schedule);
