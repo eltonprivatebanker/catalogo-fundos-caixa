@@ -82,7 +82,49 @@ function mc876Sync(workspace,list){
  }
  for(const el of mc876Copy.keys())if(!el.isConnected)mc876Copy.delete(el);
 }
+// R226: descoberta inicial por retorno 12M já existente, sem recomendação ou nova fórmula.
+function mc226Suggestions(workspace,list){
+ const old=$('mc226Suggestions');
+ const empty=list.querySelector('.compar-workspace-empty-v723');
+ if(!workspace.hasAttribute('data-mc876-idle')||selectionCount()>=2||!empty||
+    typeof allRows==='undefined'||!Array.isArray(allRows)||
+    typeof comparSet==='undefined'||typeof comparToggle!=='function'||typeof toNum!=='function'){
+  old?.remove();return;
+ }
+ const eligible=allRows.map((row,idx)=>{
+  const cat=String(row['Categoria']||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+  const group=/^renda fixa\b|^rf\b/.test(cat)?'RF':/^multimercado\b/.test(cat)?'MM':'';
+  const raw=row['Acum. 12M (%)'],ret=raw==null||String(raw).trim()===''?null:toNum(raw);
+  return {row,idx,group,ret};
+ }).filter(({row,idx,group,ret})=>group&&row['Fundo']&&Number.isFinite(ret)&&
+    !comparSet.has(idx)&&(window.__mobileExclusionsV9328117?.catalogAllows(row)??true)&&
+    !(typeof v9328Info==='function'&&v9328Info(row)?.tipo==='fii'));
+ eligible.sort((a,b)=>b.ret-a.ret||a.idx-b.idx);
+ const entries=['RF','MM'].flatMap(group=>eligible.filter(item=>item.group===group).slice(0,2));
+ if(!entries.length){old?.remove();return;}
+ const signature=JSON.stringify(entries.map(({idx,row,ret})=>[idx,row['Fundo'],ret]));
+ if(old&&old.dataset.signature===signature&&old.parentNode===list)return;
+ const box=document.createElement('div');box.id='mc226Suggestions';box.dataset.signature=signature;
+ const label=document.createElement('p');label.textContent='Atalhos por retorno 12M';box.append(label);
+ const group=document.createElement('div');group.className='mc226-suggestion-chips';group.setAttribute('role','group');group.setAttribute('aria-label','Fundos para iniciar a comparação');
+ entries.forEach(({row,idx,group:category})=>{
+  const name=String(row['Fundo']);
+  const short=typeof catalogShortFundNameV594==='function'?catalogShortFundNameV594(name):name;
+  const chip=document.createElement('button');chip.type='button';
+  chip.textContent='+ '+category+' · '+short;chip.title=name;
+  chip.setAttribute('aria-label','Adicionar à comparação: '+name);
+  chip.addEventListener('click',()=>{
+   if(!active()||selectionCount()>=6||comparSet.has(idx)||allRows[idx]!==row)return;
+   comparToggle(idx,row);schedule();
+  });
+  group.append(chip);
+ });
+ box.append(group);
+ const note=document.createElement('small');note.textContent='Retorno passado não garante resultado futuro.';box.append(note);
+ old?.remove();empty.after(box);
+}
 function mc876Restore(){
+ $('mc226Suggestions')?.remove();
  mc876Close(false,false);
  for(const [select,b] of mc876Controls){select.removeAttribute('data-mc876-native');b.remove();}
  mc876Controls.clear();
@@ -158,7 +200,7 @@ function setupWorkspace(){
   strip.querySelector('.compar-workspace-selection-summary-v765')?.append(notice);
  }
  text(notice,n===0?'Selecione pelo menos 2 fundos.':n===1?'Selecione mais 1 fundo.':n===6?'Limite de 6 fundos atingido.':'Seleção pronta para comparar.');
- mc876Sync(workspace,list);mc878Workspace(workspace);
+ mc876Sync(workspace,list);mc226Suggestions(workspace,list);mc878Workspace(workspace);
 }
 // V932.8.79 — shorten only visible indicator text; retain original help and events.
 const mc879Labels=new Map();
