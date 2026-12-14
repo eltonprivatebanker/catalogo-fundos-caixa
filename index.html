@@ -356,7 +356,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R230" data-date="2026-12-14"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R231" data-date="2026-12-14"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -18114,9 +18114,10 @@ function suggestions(){
  if(typeof allRows==='undefined'||!Array.isArray(allRows)||typeof comparSet==='undefined'||typeof comparToggle!=='function')return;
  const list=$('comparWorkspaceListV723'),empty=list?.querySelector('.compar-workspace-empty-v779'),idle=list?.classList.contains('is-discovery-idle-v779')&&!$('comparWorkspaceSearchV723')?.value.trim()&&!$('comparWorkspaceCategoryV723')?.value&&!$('comparWorkspaceRiskV723')?.value;
  const prior=$('radarQuickCompareR229');
- if(!idle||!empty||comparSet.size!==0){prior?.remove();return;}
+ if(!idle||!empty||comparSet.size>=2){prior?.remove();return;}
  const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
- const candidates=allRows.map((row,idx)=>({row,idx,name:String(row.Fundo||''),cat:norm(row.Categoria)})).filter(x=>x.name&&(window.__mobileExclusionsV9328117?.catalogAllows(x.row)??true)&&!(typeof v9328Info==='function'&&v9328Info(x.row)?.tipo==='fii')&&typeof toNum==='function'&&Number.isFinite(toNum(x.row['Acum. 12M (%)'])));
+ const cleanName=name=>String(name||'').trim().replace(/[\s\-–—]+$/,'').trim();
+ const candidates=allRows.map((row,idx)=>({row,idx,name:String(row.Fundo||''),cat:norm(row.Categoria)})).filter(x=>x.name&&!comparSet.has(x.idx)&&(window.__mobileExclusionsV9328117?.catalogAllows(x.row)??true)&&!(typeof v9328Info==='function'&&v9328Info(x.row)?.tipo==='fii')&&typeof toNum==='function'&&Number.isFinite(toNum(x.row['Acum. 12M (%)'])));
  // Exemplos diversificados, sem ordenar por rentabilidade nem indicar recomendação.
  candidates.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
  const chosen=[],names=new Set();
@@ -18131,8 +18132,8 @@ function suggestions(){
  const box=document.createElement('div');box.id='radarQuickCompareR229';box.dataset.key=key;box.setAttribute('role','group');box.setAttribute('aria-label','Sugestões de fundos para comparação');
  const label=document.createElement('small');label.textContent='Exemplos para começar · sem recomendação';box.append(label);
  for(const item of chosen){
-  const b=document.createElement('button');b.type='button';b.textContent='+ '+(typeof catalogShortFundNameV594==='function'?catalogShortFundNameV594(item.name):item.name);b.title=item.name;b.setAttribute('aria-label','Adicionar '+item.name);
-  b.addEventListener('click',()=>{if(!mq.matches||root.dataset.v875View!=='comparador'||comparSet.size!==0)return;const current=allRows[item.idx];if(current!==item.row){box.remove();schedule();return;}if(!(window.__mobileExclusionsV9328117?.catalogAllows(current)??true))return;comparToggle(item.idx,current);schedule();});
+  const b=document.createElement('button');b.type='button';b.textContent='+ '+(cleanName(typeof catalogShortFundNameV594==='function'?catalogShortFundNameV594(item.name):item.name)||cleanName(item.name));b.title=item.name;b.setAttribute('aria-label','Adicionar '+item.name);
+  b.addEventListener('click',()=>{if(!mq.matches||root.dataset.v875View!=='comparador'||comparSet.size>=2||comparSet.has(item.idx))return;const current=allRows[item.idx];if(current!==item.row){box.remove();schedule();return;}if(!(window.__mobileExclusionsV9328117?.catalogAllows(current)??true))return;comparToggle(item.idx,current);schedule();});
   box.append(b);
  }
  empty.append(box);
