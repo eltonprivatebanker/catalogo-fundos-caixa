@@ -27,11 +27,31 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
   const notice=await p.locator("#v932828Coverage").textContent();
   assert.ok(notice.indexOf(dates[0].split("-").reverse().join("/"))>=0);
   assert.ok(!notice.includes("sem cota")||notice.indexOf("sem cota")>notice.indexOf(dates[0].split("-").reverse().join("/")));
+  // The financial modes must run independently of layout regression checks.
+  if(process.argv.includes("--finance-only")){
+   scripts.length=0;
+   await p.goto(root+"?financeiro=previa#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
+   assert.equal(scripts.filter(s=>s==="previa-v933-bootstrap.js").length,1);
+   assert.ok(!scripts.includes("publicacao-seletiva-v934-1.js"));
+   assert.equal(await p.evaluate(()=>window.__v933Load?.mode),"atual");
+   assert.equal(await p.evaluate(()=>window.__V932_AUDIT__.snapshotHash),preview.sha256_payload);
+   await p.route("**/publicacao-v934/atual.json",r=>r.fulfill({status:503,body:"teste"}));
+   await p.goto(root+"?teste=reserva#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
+   assert.equal(await p.evaluate(()=>window.__v934Reserva),true);
+   assert.equal(await p.evaluate(()=>window.__V932_AUDIT__.snapshotHash),reserve.sha256_payload);
+   scripts.length=0;
+   await p.goto(root+"?financeiro=anterior#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
+   assert.equal(await p.evaluate(()=>window.__V932_AUDIT__.asof),"2026-12-08");
+   assert.ok(scripts.includes("app-v932-8-31-executive.js"));
+   assert.ok(!scripts.includes("publicacao-seletiva-v934-1.js")&&!scripts.includes("previa-v933-bootstrap.js"));
+   console.log("V934.2 modos financeiros OK",width,JSON.stringify(s));
+   await c.close();continue;
+  }
   if(width===1440){
    const official=JSON.parse(fs.readFileSync("laboratorio-integracao/base-comercial-v932-2/fundos.json")).filter(r=>r.ic_mov_automatica===true);
    assert.equal(official.length,13);
    const expectedAuto=official.map(r=>String(r.co_siico)+"|"+r.nu_cnpj).sort();
-   const auto=p.locator("#desktopAutoFilterV9343");
+   const auto=p.locator('#d17CatalogQuick button[data-d17-key="auto"]');
    await auto.waitFor({state:"visible"});
    await p.waitForFunction(()=>document.querySelector('#tableBody tr[data-idx] td.col-fundo')&&getComputedStyle(document.querySelector('#tableBody tr[data-idx] td.col-fundo')).paddingTop==="5px");
    const firstRow=p.locator('#tableBody tr[data-idx]').first();
