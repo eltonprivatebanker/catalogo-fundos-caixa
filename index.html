@@ -357,7 +357,7 @@ document.documentElement.classList.add(
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
 <meta name="radar-app-release" content="1.0.0" data-revision="R261" data-date="2026-12-14"/>
-<meta name="radar-desktop-release" content="1.0.0" data-revision="D18" data-date="2026-12-15"/>
+<meta name="radar-desktop-release" content="1.0.0" data-revision="D19" data-date="2026-12-15"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -9541,7 +9541,7 @@ const icons={
  'sec-graficos':'<path d="M3 3v18h18M6 15l5-5 4 3 6-7"/>',
  'sec-focus':'<path d="M5 3h10l4 4v14H5zM15 3v5h4M8 12h8M8 16h8"/>',
  'sec-dolar':'<path d="M12 2v20M17 6H9a4 4 0 0 0 0 8h6a3 3 0 0 1 0 6H6"/>',
- 'siteSources':'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>'};
+ 'siteSources':'<path d="M5 3h10l4 4v14H5zM15 3v5h4M8 12h8M8 16h8"/>'};
 function text(n,v){if(n&&n.textContent!==v)n.textContent=v}
 function attr(n,k,v){if(n.getAttribute(k)!==v)n.setAttribute(k,v)}
 function rows(){return typeof allRows!=='undefined'&&Array.isArray(allRows)?allRows:[]}
@@ -18800,8 +18800,17 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
 #d05AboutLink,#d05About,#d05CatalogQuick,#d05CatalogAdvanced,#d05RankQuick,#d05ComparQuick{display:none!important}
 @media(min-width:821px){
 html.v929-ui.v918-layout.v917-layout.v875-real body #desktopAnchorNavV131#desktopAnchorNavV131 #platformVersionV917{display:none!important}
-html.v875-real #desktopAnchorNavV131 #d05AboutLink{display:flex!important;width:100%;text-align:left;cursor:pointer;font-family:inherit}
-html.v875-real #desktopAnchorNavV131 #d05AboutLink>span{color:#e5a93c}
+/* D19 — acesso utilitário, independente das classes de roteamento e do V932838. */
+html.v875-real:not([data-mobile-foundation-v932860]) #desktopAnchorNavV131 #d05AboutLink{appearance:none;display:flex!important;align-items:center;justify-content:space-between;flex:0 0 auto;flex-shrink:0;gap:6px;box-sizing:border-box;width:auto;min-height:34px;padding:6px 8px;margin:0;color:#aebbd0!important;background:transparent!important;border:0!important;border-radius:6px;cursor:pointer;text-align:left;font:500 10px/1.35 Inter,system-ui,sans-serif;white-space:nowrap}
+html.v875-real:not([data-mobile-foundation-v932860]) #desktopAnchorNavV131 #d05AboutLink:hover{color:#e5a93c!important;background:rgba(229,169,60,.07)!important}
+html.v875-real:not([data-mobile-foundation-v932860]) #desktopAnchorNavV131 #d05AboutLink:focus-visible{outline:2px solid #e5a93c;outline-offset:-2px}
+#d05AboutLink .d19-about-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 16px;color:#e5a93c}
+#d05AboutLink .d19-about-icon svg{width:16px;height:16px}
+@media(min-width:1180px){
+ html.v875-real:not([data-mobile-foundation-v932860]) #desktopAnchorNavV131 #d05AboutLink{width:100%;min-width:0;min-height:34px;border-top:1px solid rgba(148,163,184,.18)!important;border-radius:0 0 6px 6px;padding:7px 2px}
+ html.v875-real.v932838-sidebar-collapsed:not([data-mobile-foundation-v932860]) #desktopAnchorNavV131 #d05AboutLink{justify-content:center;gap:0;padding-inline:0}
+ html.v875-real.v932838-sidebar-collapsed:not([data-mobile-foundation-v932860]) #desktopAnchorNavV131 #d05AboutLink .d19-about-label{display:none!important}
+}
 html.v875-real #catalogResultV915 #d05CatalogQuick,html.v875-real #r932815Quick #d05RankQuick,html.v875-real #comparWorkspaceV723 #d05ComparQuick{display:inline-flex!important;align-items:center;justify-content:center;gap:7px;min-height:var(--d11-filter-height,34px);padding:0 10px;border:1px solid var(--d11-filter-border,#39465a);border-radius:var(--d11-filter-radius,8px);background:var(--d11-action-bg,#182234);color:var(--d11-filter-ink,#e5eaf3);font:600 12px/1.3 Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap;flex:none}
 html.v875-real :is(#d05CatalogQuick,#d05RankQuick,#d05ComparQuick)[aria-pressed="true"],html.v875-real :is(#d05CatalogQuick,#d05RankQuick,#d05ComparQuick)[aria-pressed="mixed"]{border-color:#a78342!important;color:#f0bd65!important;background:#29231b!important}
 html.v875-real :is(#d05CatalogQuick,#d05RankQuick,#d05ComparQuick):hover{border-color:#a78342!important}
@@ -18810,26 +18819,39 @@ html.v875-real #fundFilterShell.v9278-open>#d05CatalogAdvanced{display:flex!impo
 #d05CatalogAdvanced label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 #d05CatalogAdvanced input{accent-color:#dca84d}
 #d05ComparQuick{margin:4px 0 8px}
-html.v875-real #d05About[open]{display:block!important;box-sizing:border-box;width:min(480px,calc(100vw - 40px));max-height:calc(100vh - 40px);overflow:auto;border:1px solid #39465a;border-radius:14px;background:#111827;color:#eef2fb;padding:22px;font:400 13px/1.5 Inter,system-ui,sans-serif;box-shadow:0 20px 70px #0009}
-#d05About::backdrop{background:#050913bb}
-#d05About h2{font-size:19px;margin:0}
-#d05About header,#d05About .d05-line{display:flex;align-items:center;justify-content:space-between;gap:14px}
-#d05About .d05-brand{display:flex;align-items:center;gap:12px;margin:18px 0}
-#d05About .d05-logo{display:grid;place-items:center;width:48px;height:48px;border-radius:10px;background:#c49b60;color:#15120e;font:700 24px Georgia,serif}
-#d05About .d05-brand strong{display:block;font-size:20px}
+html.v875-real:not([data-mobile-foundation-v932860]) body > #d05About[open]{display:block!important;position:fixed!important;inset:0!important;margin:auto!important;box-sizing:border-box;width:min(440px,calc(100vw - 32px));max-width:calc(100vw - 32px);height:fit-content;max-height:calc(100dvh - 32px);min-height:0;padding:0!important;overflow:hidden;border:1px solid #39465a;border-radius:14px;background:#111827;color:#eef2fb;font:400 13px/1.5 Inter,system-ui,sans-serif;box-shadow:0 20px 70px #0009;color-scheme:dark}
+#d05About::backdrop{background:rgba(5,9,19,.73);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#d05About .d19-about-body{box-sizing:border-box;max-height:calc(100dvh - 34px);overflow-y:auto;overscroll-behavior:contain;padding:18px 20px;min-width:0}
+#d05About h2{font:650 18px/1.35 Inter,system-ui,sans-serif;margin:0}
+#d05About .d19-about-head,#d05About .d05-line{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#d05About .d05-brand{display:flex;align-items:center;gap:11px;margin:14px 0 16px}
+#d05About .d05-logo{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:10px;background:#c49b60;color:#15120e;font:700 24px Georgia,serif}
+#d05About .d05-brand strong{display:block;font:650 20px/1.3 Inter,system-ui,sans-serif}
 #d05About .d05-muted,#d05About small{color:#aebbd0}
 #d05About .d05-line{padding:6px 0;border-bottom:1px solid #29364a}
 #d05About .d05-line strong{text-align:right;overflow-wrap:anywhere}
-#d05About button{border:1px solid #43516a;border-radius:8px;background:#182234;color:#e5eaf3;padding:8px 12px;font:550 12px Inter,system-ui,sans-serif;cursor:pointer}
+#d05About button{border:1px solid #43516a;border-radius:8px;background:#182234;color:#e5eaf3;padding:8px 10px;font:550 12px/1.35 Inter,system-ui,sans-serif;cursor:pointer}
+#d05About #d05Close{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;padding:0;border:0;background:transparent;color:#aebbd0;font:400 25px/1 Inter,system-ui,sans-serif}
+#d05About #d05Close:hover{background:#202b3e;color:#eef2fb}
 #d05About button:disabled{opacity:.55;cursor:wait}
 #d05About button:focus-visible,#d05About summary:focus-visible{outline:2px solid #e8b95f;outline-offset:2px}
-#d05About .d05-check{margin:14px 0;padding:12px;border:1px solid #344155;border-radius:9px}
-#d05About .d05-check p{margin:0 0 10px}
-#d05About #d05Reload{margin-left:6px;color:#f0bd65}
+#d05About .d19-release{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #29364a;padding-top:12px}
+#d05About .d19-release-label{display:flex;align-items:baseline;gap:4px;min-width:0;white-space:nowrap;font:500 11.5px/1.4 Inter,system-ui,sans-serif;color:#aebbd0}
+#d05About #d05Version{color:#e8b95f;font-weight:650}
+#d05About #d05Check{flex:0 0 auto;white-space:nowrap}
+#d05About .d05-check{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-height:20px;margin:6px 0 10px}
+#d05About #d05CheckStatus{flex:1 1 100%;margin:0;color:#aebbd0;font-size:11px;line-height:1.45}
+#d05About #d05Reload{color:#f0bd65}
 #d05About [hidden]{display:none!important}
-#d05About details{margin:14px 0}
-#d05About summary{cursor:pointer;color:#e5eaf3;font-weight:600}
-#d05About .d05-credit{text-align:center;border-top:1px solid #29364a;padding-top:10px;margin-top:12px}
+#d05About details{margin:0;border-block:1px solid #29364a;padding:9px 0}
+#d05About summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;color:#e5eaf3;font-weight:600;list-style:none;min-height:24px}
+#d05About summary::-webkit-details-marker{display:none}
+#d05About summary::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-right:4px;flex:none}
+#d05About details[open] summary::after{transform:rotate(225deg)}
+#d05About .d19-technical-values{margin-top:6px}
+#d05About .d19-technical-values .d05-line:last-child{border:0;padding-bottom:0}
+#d05About .d19-disclaimer{margin:12px 0 0;font-size:11px;line-height:1.5;color:#aebbd0}
+#d05About .d05-credit{text-align:center;border-top:1px solid #29364a;padding-top:10px;margin-top:12px;font-size:11px}
 }
 </style>
 <script id="desktop-d05">
@@ -18867,7 +18889,7 @@ function button(id,k){
  b.addEventListener('click',()=>{const s=state[k],next=!(s.mono&&s.fmp);set(k,next,next)});return b;
 }
 function mount(){
- if(!active()){for(const id of ['d05AboutLink','d05CatalogQuick','d05CatalogAdvanced','d05RankQuick','d05ComparQuick'])by(id)?.remove();return;}
+ if(!active()){const about=by('d05About');if(about?.open)about.close();for(const id of ['d05AboutLink','d05CatalogQuick','d05CatalogAdvanced','d05RankQuick','d05ComparQuick'])by(id)?.remove();return;}
  const footer=by('catalogResultV915'),shell=by('fundFilterShell'),rank=by('r932815Quick')?.querySelector('.r932815-bottom'),compar=by('comparWorkspaceV723')?.querySelector('.compar-workspace-status-v723');
  const d17=window.__desktopD06Active?.()===true;
  if(d17){by('d05CatalogQuick')?.remove();by('d05CatalogAdvanced')?.remove();}
@@ -18878,25 +18900,46 @@ function mount(){
  }
  if(rank&&!by('d05RankQuick'))rank.insertBefore(button('d05RankQuick','rankings'),by('r932815AdvancedToggle')||null);
  if(compar&&!by('d05ComparQuick'))compar.before(button('d05ComparQuick','comparador'));
- const nav=by('desktopAnchorNavV131')?.querySelector('.desktop-nav-group-v730[aria-label="Informações"]');
- if(nav&&!by('d05AboutLink')){const b=document.createElement('button');b.type='button';b.id='d05AboutLink';b.className='desktop-anchor-link-v131';b.setAttribute('aria-haspopup','dialog');b.innerHTML='<span aria-hidden="true">ⓘ</span><strong>Sobre a plataforma</strong>';b.addEventListener('click',openAbout);nav.append(b);}
+ const nav=by('desktopAnchorNavV131'),baseBox=by('desktopNavUpdateBoxV730');
+ if(nav&&baseBox&&nav.contains(baseBox)){
+  let b=by('d05AboutLink');
+  if(!b){
+   const version=readRelease(document)?.version,label=version?'Radar Fundos · v'+version:'Radar Fundos';
+   b=document.createElement('button');b.type='button';b.id='d05AboutLink';b.setAttribute('aria-haspopup','dialog');
+   b.setAttribute('aria-label',version?'Sobre a plataforma · Radar Fundos v'+version:'Sobre a plataforma · Radar Fundos');b.title=b.getAttribute('aria-label');
+   b.innerHTML='<span class="d19-about-label"></span><span class="d19-about-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg></span>';
+   b.querySelector('.d19-about-label').textContent=label;b.addEventListener('click',openAbout);
+  }
+  if(baseBox.nextElementSibling!==b)baseBox.after(b);
+ }
  syncButtons();
 }
 function readRelease(doc){const m=doc.querySelector('meta[name="radar-desktop-release"]');if(!m)return null;const version=m.content,revision=m.dataset.revision,date=m.dataset.date;return /^\d+\.\d+\.\d+$/.test(version)&&/^D\d+$/.test(revision)&&/^\d{4}-\d{2}-\d{2}$/.test(date)?{version,revision,date}:null;}
-let request=null;
-function openAbout(){
+let request=null,aboutTrigger=null;
+function openAbout(event){
  if(!active())return;
  let d=by('d05About');
+ if(d?.open)return;
+ aboutTrigger=event?.currentTarget||by('d05AboutLink');
  if(!d){
-  d=document.createElement('dialog');d.id='d05About';d.setAttribute('aria-labelledby','d05Title');d.innerHTML='<header><h2 id="d05Title">Sobre a plataforma</h2><button type="button" id="d05Close" aria-label="Fechar">×</button></header><div class="d05-brand"><span class="d05-logo" aria-hidden="true">E</span><div><strong>Radar Fundos</strong><small>Inteligência financeira independente · Desktop</small></div></div><div class="d05-line"><span class="d05-muted">Versão</span><strong id="d05Version">—</strong></div><div class="d05-line"><span class="d05-muted">Data da revisão</span><strong id="d05Date">—</strong></div><div class="d05-check"><p id="d05CheckStatus" role="status">Verifique se há uma versão mais recente.</p><button type="button" id="d05Check">Verificar atualizações</button><button type="button" id="d05Reload" hidden>Atualizar página</button></div><details><summary>Informações técnicas</summary><div class="d05-line"><span class="d05-muted">Revisão carregada</span><strong id="d05Loaded">—</strong></div><div class="d05-line"><span class="d05-muted">Revisão publicada</span><strong id="d05Remote">—</strong></div><div class="d05-line"><span class="d05-muted">Base financeira / canal</span><strong id="d05Base">—</strong></div><div class="d05-line"><span class="d05-muted">Referência das cotas</span><strong id="d05Cotas">—</strong></div><div class="d05-line"><span class="d05-muted">Ambiente</span><strong>Desktop · navegador</strong></div></details><p><small>Ferramenta independente de caráter informativo, sem vínculo institucional com a CAIXA ou a CAIXA Asset. Não constitui recomendação, oferta ou garantia de rentabilidade.</small></p><div class="d05-credit"><small>Idealização e desenvolvimento · Elton Cardoso</small></div>';
+  d=document.createElement('dialog');d.id='d05About';d.setAttribute('aria-labelledby','d05Title');d.setAttribute('aria-modal','true');
+  d.innerHTML='<div class="d19-about-body"><header class="d19-about-head"><h2 id="d05Title">Sobre a plataforma</h2><button type="button" id="d05Close" aria-label="Fechar" autofocus>×</button></header><div class="d05-brand"><span class="d05-logo" aria-hidden="true">E</span><div><strong>Radar Fundos</strong><small>Inteligência financeira independente · Desktop</small></div></div><div class="d19-release"><div class="d19-release-label"><span>Versão</span><strong id="d05Version">—</strong><span aria-hidden="true">·</span><time id="d05Date">—</time></div><button type="button" id="d05Check">Verificar atualizações</button></div><div class="d05-check"><p id="d05CheckStatus" role="status">Verifique se há uma versão mais recente.</p><button type="button" id="d05Reload" hidden>Atualizar página</button></div><details><summary>Informações técnicas</summary><div class="d19-technical-values"><div class="d05-line"><span class="d05-muted">Revisão carregada</span><strong id="d05Loaded">—</strong></div><div class="d05-line"><span class="d05-muted">Revisão publicada</span><strong id="d05Remote">—</strong></div><div class="d05-line"><span class="d05-muted">Base financeira / canal</span><strong id="d05Base">—</strong></div><div class="d05-line"><span class="d05-muted">Referência das cotas</span><strong id="d05Cotas">—</strong></div><div class="d05-line"><span class="d05-muted">Ambiente</span><strong>Desktop · navegador</strong></div></div></details><p class="d19-disclaimer">Ferramenta independente de caráter informativo, sem vínculo institucional com a CAIXA ou a CAIXA Asset. Não constitui recomendação, oferta ou garantia de rentabilidade.</p><div class="d05-credit"><small>Idealização e desenvolvimento · Elton Cardoso</small></div></div>';
   document.body.append(d);
   by('d05Close').addEventListener('click',()=>d.close());
   by('d05Check').addEventListener('click',check);
   by('d05Reload').addEventListener('click',()=>{const url=new URL(location.href);url.searchParams.set('_atualizacao',String(Date.now()));location.replace(url.href)});
-  d.addEventListener('close',()=>{request?.abort();request=null;by('d05Check').disabled=false;d.querySelector('details').open=false;});
+  // A origem e o destino do clique devem estar no backdrop, fora do retângulo do dialog.
+  const outside=e=>{const r=d.getBoundingClientRect();return e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom);};
+  let backdropDown=false;
+  d.addEventListener('pointerdown',e=>{backdropDown=outside(e);});
+  d.addEventListener('pointercancel',()=>{backdropDown=false;});
+  d.addEventListener('click',e=>{const close=backdropDown&&outside(e);backdropDown=false;if(close)d.close();});
+  d.addEventListener('close',()=>{request?.abort();request=null;backdropDown=false;by('d05Check').disabled=false;d.querySelector('details').open=false;const trigger=aboutTrigger;aboutTrigger=null;if(active()&&trigger?.isConnected&&trigger.getClientRects().length)trigger.focus({preventScroll:true});});
  }
  const loaded=readRelease(document);by('d05Version').textContent=loaded?.version||'Não identificada';by('d05Date').textContent=loaded?.date.split('-').reverse().join('/')||'—';by('d05Loaded').textContent=loaded?.revision||'—';by('d05Remote').textContent='—';by('d05Base').textContent=by('platformVersionV917')?.textContent.trim()||'—';by('d05Cotas').textContent=by('cvmBaseDateV929')?.textContent.trim()||'—';by('d05CheckStatus').textContent='Verifique se há uma versão mais recente.';by('d05Reload').hidden=true;
- if(!d.open)d.showModal();
+ d.querySelector('details').open=false;d.querySelector('.d19-about-body').scrollTop=0;
+ by('d05Date').dateTime=loaded?.date||'';
+ d.showModal();by('d05Close').focus({preventScroll:true});
 }
 async function check(){
  if(request||!active())return;const controller=new AbortController();request=controller;const timer=setTimeout(()=>controller.abort(),12000),status=by('d05CheckStatus'),b=by('d05Check');b.disabled=true;by('d05Reload').hidden=true;status.textContent='Verificando versão publicada…';
