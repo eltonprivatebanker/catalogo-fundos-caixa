@@ -18881,7 +18881,17 @@ const mq=matchMedia('(min-width:821px)'),by=id=>document.getElementById(id),root
 const active=()=>mq.matches&&!root.hasAttribute('data-mobile-foundation-v932860');
 const keys=['catalogo','rankings','comparador'],storage='radar-desktop-exclusions-d05';
 const state=Object.fromEntries(keys.map(k=>[k,{mono:false,fmp:false}]));
-try{const saved=JSON.parse(localStorage.getItem(storage)||'null');for(const k of keys)if(saved?.[k])state[k]={mono:saved[k].mono===true,fmp:saved[k].fmp===true};}catch(_){}
+// D25: inicialização única, antes dos scripts deferidos e da primeira tabela.
+// A preferência salva prevalece; nenhum clique ou render é disparado aqui.
+const desktopRankingBoot=mq.matches&&!matchMedia('(pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)').matches&&!root.hasAttribute('data-mobile-foundation-v932860');
+let saved=null;try{saved=JSON.parse(localStorage.getItem(storage)||'null');}catch(_){}
+for(const k of keys)if(saved?.[k])state[k]={mono:saved[k].mono===true,fmp:saved[k].fmp===true};
+if(desktopRankingBoot){
+ const prior=saved?.rankings;
+ if(typeof prior?.mono!=='boolean'||typeof prior?.fmp!=='boolean')state.rankings={mono:true,fmp:true};
+ const view=by('rankingViewSelectV790');
+ if(view){view.value='geral';for(const b of document.querySelectorAll('#r932815Quick [data-r930-view]'))b.setAttribute('aria-pressed',String(b.dataset.r930View==='geral'));}
+}
 const classifier=()=>window.__mobileExclusionsV9328117;
 const enabled=k=>active()&&!!(state[k]?.mono||state[k]?.fmp);
 const allows=(r,k)=>!enabled(k)|| (classifier()?.allow(r,state[k])??true);
@@ -19388,7 +19398,7 @@ function restore(){
  const clear=by('r932815Clear');if(clear)clear.disabled=false;
  document.querySelectorAll('#rankingGrid .d11-inline-meta').forEach(meta=>{const row=meta.closest('tr'),cell=row?.querySelector('.r932817-code'),b=meta.querySelector('[data-r932817-copy]');const secondary=meta.querySelector('.d14-secondary'),copy=row?.querySelector('.ranking-v682-fund-copy');if(secondary&&copy){secondary.classList.remove('d14-secondary');copy.append(secondary);}if(cell&&b){b.querySelector('.d11-code-label')?.remove();if(b.hasAttribute('data-d12-original-code')){b.dataset.r932817Copy=b.dataset.d12OriginalCode;b.title=b.dataset.d12OriginalTitle;b.setAttribute('aria-label',b.dataset.d12OriginalAria);set(b.querySelector('span'),b.dataset.d12OriginalText);for(const k of ['d12OriginalCode','d12OriginalTitle','d12OriginalAria','d12OriginalText'])delete b.dataset[k];}cell.append(b);}meta.remove();});
 }
-let frame=0;function sync(){frame=0;if(!active()){if(original.size||document.querySelector('#rankingGrid .d11-inline-meta'))restore();return;}if(root.dataset.v875View!=='rankings')return;const q=by('r932815Quick'),grid=by('rankingGrid');if(q)controls(q);if(grid)table(grid);}
+let frame=0;function sync(){frame=0;if(!active()){if(original.size||document.querySelector('#rankingGrid .d11-inline-meta'))restore();return;}const q=by('r932815Quick'),grid=by('rankingGrid');if(q)controls(q);if(grid)table(grid);}
 function schedule(){if(!frame)frame=requestAnimationFrame(sync);}
 function init(){
  new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['data-v875-view','data-d06-desktop']});
@@ -19605,32 +19615,7 @@ function catalog(){
  catSummary(shell,bar);
  if(!root.hasAttribute('data-d12-catalog'))root.setAttribute('data-d12-catalog','');
 }
-// D21 / Etapa 1 — Ranking desktop. Sem estado de filtragem paralelo.
-let rkDefaultsDone=false;
-const RK_RESPECT_SAVED=true;
-function rkHasSavedChoice(){
- try{
-  const saved=JSON.parse(localStorage.getItem('radar-desktop-exclusions-d05')||'null')?.rankings;
-  return typeof saved?.mono==='boolean'&&typeof saved?.fmp==='boolean';
- }catch(_){return false;}
-}
-function rkDefaults(){
- if(!active()||rkDefaultsDone)return;
- const section=by('rankingsSection'),api=window.__desktopD05;
- if(section?.dataset.r930Bound!=='1'||!api?.get)return;
- const general=section.querySelector('[data-r930-view="geral"]');
- const mono=section.querySelector('#d15RankQuickExclusions [data-d15-key="mono"]');
- const fmp=section.querySelector('#d15RankQuickExclusions [data-d15-key="fmp"]');
- if(!general||!mono||!fmp||general.disabled||mono.disabled||fmp.disabled)return;
- const hasSaved=rkHasSavedChoice();
- rkDefaultsDone=true;
- if(by('rankingViewSelectV790')?.value!=='geral')general.click();
- if(!RK_RESPECT_SAVED||!hasSaved){
-  // Reutiliza os controles D15, inclusive a persistência original do D05.
-  if(!api.get('rankings').mono)mono.click();
-  if(!api.get('rankings').fmp)fmp.click();
- }
-}
+// D25: D05 inicializa a visão e exclusões; D12 apenas espelha o estado.
 function rkSummary(q,bottom){
  const items=[];
  const add=v=>{const t=String(v||'').trim();if(t&&!items.includes(t))items.push(t);};
@@ -19690,7 +19675,6 @@ function rkSync(){
  const riskButtons=riskCard?source(riskCard,'[data-r932814-risk]'):[];
  const native=(key)=>q.querySelector('[data-r932814-universe="'+key+'"]');
  if(!bar||!nativeUniverse||!riskButtons.length||!native('todos')||!native('abertos'))return;
- rkDefaults();
  const universe=node('rkUniverseChips',bar);
  if(!universe.hasAttribute('role')){universe.setAttribute('role','group');universe.setAttribute('aria-label','Disponibilidade');}
  for(const [key,label] of [['todos','Todos os fundos'],['abertos','Abertos para captação']]){
@@ -19779,16 +19763,17 @@ function rankings(){
 }
 let frame=0;
 function sync(){frame=0;if(!active()){root.removeAttribute('data-d12-catalog');root.removeAttribute('data-d12-ranking');root.removeAttribute('data-rk-step1');const info=by('rkCaptureInfoText');if(info&&!info.hidden){info.hidden=true;by('rkCaptureInfoToggle')?.setAttribute('aria-expanded','false');}for(const f of fields.values())if(f.control.tagName==='DETAILS')f.control.open=false;return;}
- if(root.dataset.v875View==='catalogo')catalog();if(root.dataset.v875View==='rankings')rkSync();if(root.dataset.v875View==='comparador'){nativeField(by('comparWorkspaceCategoryV723'),'Categoria');nativeField(by('comparWorkspaceRiskV723'),'Perfil de risco');}}
+ if(root.dataset.v875View==='catalogo')catalog();if(root.dataset.v875View==='rankings'||!root.hasAttribute('data-rk-step1'))rkSync();if(root.dataset.v875View==='comparador'){nativeField(by('comparWorkspaceCategoryV723'),'Categoria');nativeField(by('comparWorkspaceRiskV723'),'Perfil de risco');}}
 function schedule(){if(!frame)frame=requestAnimationFrame(sync);}
 function init(){
  new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['data-v875-view','data-d06-desktop','data-mobile-foundation-v932860']});
  const rkSection=by('rankingsSection');
- if(rkSection)new MutationObserver(schedule).observe(rkSection,{attributes:true,attributeFilter:['data-r930-bound']});
+ if(rkSection)new MutationObserver(()=>{if(active()&&rkSection.dataset.r930Bound==='1')rkSync();schedule();}).observe(rkSection,{attributes:true,attributeFilter:['data-r930-bound']});
  for(const id of ['fundFilterShell','r932815Quick','r932815Advanced','comparWorkspaceCategoryV723','comparWorkspaceRiskV723','comparWorkspaceV723']){const n=by(id);if(n)new MutationObserver(schedule).observe(n,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-pressed','aria-expanded','hidden','data-d18-mono-count','data-d18-fmp-count','data-ux928-strategies','aria-invalid']});}
  document.addEventListener('click',e=>{if(!active())return;if(e.isTrusted)for(const f of fields.values())if(f.control.tagName==='DETAILS'&&f.control.open&&!f.control.contains(e.target))f.control.open=false;if(e.target.closest?.('#fundFilterShell,#rankingsSection,#comparWorkspaceV723'))schedule();});
  document.addEventListener('change',e=>{if(e.target.closest?.('#fundFilterShell,#rankingsSection,#comparWorkspaceV723'))schedule();});
  document.addEventListener('input',e=>{if(active()&&e.target.closest?.('#fundFilterShell,#rankingsSection'))schedule();});
+ if(active()&&rkSection?.dataset.r930Bound==='1')rkSync();
  schedule();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
@@ -19937,6 +19922,15 @@ html[data-d06-desktop]:not([data-mobile-foundation-v932860]) body #rankingsSecti
 html[data-d06-desktop]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #r932815Quick #r932815Clear{margin-left:0!important;white-space:nowrap!important}
 html[data-d06-desktop]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #r932815Quick #r932815AdvancedToggle{border:1px solid var(--d11-filter-border,#303b50)!important;background:var(--d11-filter-bg,#0e1420)!important;color:var(--d11-filter-ink,#e2e8f0)!important}
 html[data-d06-desktop]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #r932815Quick #r932815AdvancedToggle:is([aria-expanded="true"],[data-d12-active],.d11-active){border-color:var(--d11-active-border,#ad843c)!important;background:var(--d11-active-bg,#30271c)!important;color:var(--d11-active-ink,#efc575)!important}
+}
+</style>
+<!-- D25 — estabilização da geometria desktop dos rankings, sem alterar dados. -->
+<style id="desktop-d25-ranking-stability">
+@media(min-width:821px){
+html[data-d06-desktop]:not([data-mobile-foundation-v932860])[data-v875-view="rankings"]{scrollbar-gutter:stable!important}
+html[data-d06-desktop]:not([data-mobile-foundation-v932860]) #rankingsSection #rankingGrid{overflow-anchor:none;min-width:0}
+html[data-d06-desktop]:not([data-mobile-foundation-v932860]) #rankingsSection #r932815Quick{min-width:0}
+html[data-d06-desktop]:not([data-mobile-foundation-v932860]) #rankingsSection #rankingGrid .ranking-v682-table-shell{scrollbar-gutter:stable;overscroll-behavior:contain}
 }
 </style>
 <!-- D24 — rankings desktop: apresentação comum; sem novos predicados ou cálculos. -->
