@@ -590,7 +590,6 @@ function refineDetails(card){
  mobileStyle(close,'height','44px');mobileStyle(close,'min-height','44px');mobileStyle(close,'padding','4px 8px');mobileStyle(close,'border','0');mobileStyle(close,'background','transparent');
  panel.setAttribute('data-mc8622-ready','');
  const docs=panel.querySelector('.fund-card-docs-list'),official=panel.querySelector('.fund-card-docs-page-v235'),quick=card.querySelector('.fund-card-list-actions .fund-card-page-btn');
- if(quick?.href){try{const host=new URL(quick.href).hostname.toLowerCase();if(/(?:^|\.)caixa\.gov\.br$|(?:^|\.)caixaasset\.com\.br$/.test(host)){for(const n of quick.childNodes)if(n.nodeType===3&&n.textContent.trim()==='Página')mobileCopy(n,' Página oficial');}}catch(_){}}
  if(docs&&official&&quick?.href&&official.href===quick.href){if(card.hasAttribute('data-r256-doc'))mobileStyle(official,'display','inline-flex');else mobileStyle(official,'display','none');}
  refineSections(panel,card);
 }
@@ -832,7 +831,7 @@ function present(card){
  const category=card.querySelector('.fund-card-list-tags .cat-badge');
  if(category&&/^ACOES$/i.test(category.textContent.trim()))mobileCopy(category,'AÇÕES');
  const page=card.querySelector('.fund-card-list-actions .fund-card-page-btn');
- if(page&&/^Página\s*[↗↑]$/i.test(page.textContent.trim()))mobileCopy(page,'Página');
+ if(page){let isOfficial=false;try{isOfficial=/(?:^|\.)caixa\.gov\.br$|(?:^|\.)caixaasset\.com\.br$/.test(new URL(page.href).hostname.toLowerCase());}catch(_){}if(/^Página(?:\s+oficial)?\s*[↗↑]?$/i.test(page.textContent.trim())){mobileCopy(page,isOfficial?'Página oficial':'Página');}}
  card.querySelectorAll('.fund-card-performance-v68 strong').forEach(el=>{
   const raw=el.textContent.trim(),isCdi=!!el.closest('.fund-card-perf-main-v68.cdi');
   if(!originals.has(el))originals.set(el,{text:raw,formatted:raw});
