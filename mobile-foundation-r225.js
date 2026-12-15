@@ -113,6 +113,7 @@ function sync(){
  queued=false;if(!mq.matches||!nav||!header)return;
  compactHome();
  const active=root.dataset.v875View||'inicio';
+ const status=header.querySelector('.mf860-status');if(status)status.hidden=active==='mercado';
  if(marketDates){
   const route=active==='mercado'?'mercado/'+(root.dataset.v875Market||'indicadores'):active;
   if(route!==marketDatesRoute){marketDates.open=false;marketDatesRoute=route;}
@@ -163,7 +164,7 @@ function enable(){
  stage.prepend(header);document.body.appendChild(nav);
  // R243: nota metodológica no fim do conteúdo de Mercado, nunca no cabeçalho.
  marketDates=document.createElement('details');marketDates.id='radarMarketDatesR243';marketDates.hidden=true;
- marketDates.innerHTML='<summary>Datas de referência</summary><p>Cada indicador tem sua própria data de referência. A sincronização do painel não significa que todas as fontes foram divulgadas hoje. Consulte as referências e fontes específicas nos respectivos painéis, quando disponíveis.</p>';
+ marketDates.innerHTML='<summary>Datas e fontes</summary><p>Cada indicador possui sua própria data de referência. Consulte a data e a fonte no respectivo painel, quando disponíveis. A atualização do aplicativo não altera essas referências.</p>';
  stage.appendChild(marketDates);
  root.setAttribute('data-mobile-foundation-v932860','');applyAppearance();
  observer=new MutationObserver(schedule);
