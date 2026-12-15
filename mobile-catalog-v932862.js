@@ -369,13 +369,13 @@ function mc242Cota(raw){
 // R246 — índice documental independente do filtro de documentos homologados.
 let mc246Index=null,mc246Audit=null,mc246Loading=false;
 function mc246LoadDocs(){
- if(mc246Loading||mc246Index||!mq.matches||!['catalogo','rankings'].includes(root.dataset.v875View))return;
+ if(mc246Loading||mc246Index||!mq.matches||!['catalogo','rankings','comparador'].includes(root.dataset.v875View)&&!$('comparOverlay')?.classList.contains('open'))return;
  mc246Loading=true;
  const read=async path=>{const r=await fetch(new URL(path,document.baseURI),{cache:'no-store',credentials:'same-origin'});if(!r.ok)throw Error('HTTP '+r.status);return r.json();};
  Promise.all([read('fundos_caixa.json'),read('laboratorio-integracao/auditoria_documentos_v9276.json')]).then(([index,audit])=>{
   if(!index.por_cnpj||audit.version!==1||!audit.entries)throw Error('Índice documental incompatível');
   mc246Index=index.por_cnpj;mc246Audit=audit.entries;
- }).catch(()=>{}).finally(()=>{mc246Loading=false;if(active())schedule();if(r248Dialog?.open)r248RenderDocs();});
+ }).catch(()=>{}).finally(()=>{mc246Loading=false;if(active())schedule();if(r248Dialog?.open)r248RenderDocs();r249CompareDocs();});
 }
 function mc244Boletim(row,card){
  const digits=v=>String(v??'').replace(/\D/g,'');
@@ -414,22 +414,16 @@ function mc244Sync(card){
  if(!panel)return;
  const doc=mc244Boletim(rowFor(card)?.row,card);
  if(!doc){if(card.hasAttribute('data-mc244-boletim'))mc244Clear(card);return;}
- let host=panel.querySelector('.fund-card-mobile-docs');
- if(!host){
-  host=document.createElement('div');host.className='fund-card-mobile-docs fund-card-mobile-docs-v236 mc244-docs-host';
-  panel.append(host);
- }
- let list=host.querySelector('.fund-card-docs-list');
- if(!list){list=document.createElement('div');list.className='fund-card-docs-list secundarios mc245-docs-list';host.prepend(list);}
- let link=host.querySelector('.mc244-boletim');
+ let link=panel.querySelector('.mc244-boletim');
  if(!link){
-  link=document.createElement('a');link.className='fund-card-doc-pill mc244-boletim';
+  link=document.createElement('a');link.className='fund-card-doc-pill mc244-boletim r249-commercial';
   link.target='_blank';link.rel='noopener';
   const title=document.createElement('span');title.textContent='Boletim Comercial ↗';
   const note=document.createElement('small');note.className='mc246-doc-note';link.append(title,note);
   link.addEventListener('click',e=>e.stopPropagation());
  }
- if(list.firstElementChild!==link)list.prepend(link);
+ if(link.parentNode!==panel)panel.append(link);
+ if(card.classList.contains('open'))detailOrder(link,15,true);
  if(link.getAttribute('href')!==doc.url)link.setAttribute('href',doc.url);
  if(link.title!==doc.evidence)link.title=doc.evidence;
  const note=link.querySelector('.mc246-doc-note');
@@ -575,7 +569,7 @@ function refineDetails(card){
  detailOrder(operationNote,50,true);
  mobileCopy(operationNote,'Após o horário-limite, as solicitações poderão ser processadas no próximo dia útil.'+(row?.__fundosMeta?' Fonte: cadastro comercial CAIXA Asset.':''));
  for(const el of panel.children){
-  if(el===metrics||el===facts||el===head||el===liquidity||el===autoFact||el===unitNote||el.classList.contains('mc8622-close')||el.classList.contains('mc863-section')||el.classList.contains('mc123DetailContext'))continue;
+  if(el.classList.contains('mc244-boletim')||el===metrics||el===facts||el===head||el===liquidity||el===autoFact||el===unitNote||el.classList.contains('mc8622-close')||el.classList.contains('mc863-section')||el.classList.contains('mc123DetailContext'))continue;
   detailOrder(el,el.classList.contains('v9328-detail')?55:el.matches('.fund-card-mobile-docs,.fund-card-docs-empty')?60:el.classList.contains('fund-card-mobile-detail')?70:75,true);
  }
  const note=panel.querySelector('.fund-quick-note-title');
@@ -1194,11 +1188,13 @@ function r248Facts(target,selectors){
 }
 function r248RenderDocs(){
  if(!r248Dialog?.open||!r248Row)return;
- const host=r248Dialog.querySelector('.r248-docs');if(!host)return;
+ const host=r248Dialog.querySelector('.r248-docs'),quick=r248Dialog.querySelector('.r249-rank-commercial');if(!host||!quick)return;
  const doc=mc244Boletim(r248Row,null);
  const safe=raw=>{try{const u=new URL(raw);return u.protocol==='https:'&&u.hostname==='www.caixa.gov.br'&&!u.username&&!u.password&&!u.port?u.href:'';}catch(e){return '';}};
  const seen=new Set(),items=[];
- if(doc&&safe(doc.url)){seen.add(safe(doc.url));items.push({url:doc.url,label:'Boletim Comercial ↗',commercial:true,pending:doc.pending,evidence:doc.evidence});}
+ if(doc&&safe(doc.url)){
+  seen.add(safe(doc.url));quick.href=doc.url;quick.title=doc.evidence;quick.dataset.documentAudit=doc.pending?'pending':'confirmed';quick.hidden=false;
+ }else{quick.hidden=true;quick.removeAttribute('href');quick.removeAttribute('data-document-audit');}
  for(const item of r248Docs){
   const url=safe(item.url);if(!url||seen.has(url))continue;
   if(/\bLAC_\d+\.pdf$/i.test(new URL(url).pathname)){if(!doc)continue;else continue;}
@@ -1212,7 +1208,7 @@ function r248RenderDocs(){
   if(item.commercial){a.title=item.evidence;a.dataset.documentAudit=item.pending?'pending':'confirmed';a.append(r248El('small','','PDF · Fonte CAIXA'));}
   host.append(a);
  }
- if(!items.length)host.append(r248El('p','r248-muted','Nenhum documento disponível na base.'));
+ if(!items.length)host.append(r248El('p','r248-muted',doc?'Nenhum outro documento disponível na base.':'Nenhum documento disponível na base.'));
 }
 function r248Close(){
  if(r248Dialog?.open)r248Dialog.close();
@@ -1230,7 +1226,10 @@ function r248Open(row,options,original,context){
  let badge=$('fspotKind')?.textContent||'Ranking';badge=badge.replace(/^#(\d+)/,'$1º lugar');
  if(options.view==='negativos'||options.view==='negative')badge=badge.replace(/Ranking geral/i,'Negativos');
  top.append(r248El('span','r248-context',badge));const close=r248El('button','r248-close','×');close.type='button';close.setAttribute('aria-label','Fechar detalhes');top.append(close);head.append(top);
- const title=r248El('h2','',$('fspotTitle')?.textContent||row?.Fundo||'Detalhes do fundo');title.id='r248FundTitle';head.append(title);
+ const full=$('fspotTitle')?.textContent.trim()||row?.Fundo||'Detalhes do fundo';
+ let short=full;try{if(typeof catalogShortFundNameV594==='function')short=catalogShortFundNameV594(row?.Fundo||full)||full;}catch(e){}
+ const title=r248El('h2','',short);title.id='r248FundTitle';head.append(title);
+ if(short!==full)head.append(r248El('p','r249-legal',full));
  const code=mc136ProductCode(row,null);const meta=[$('fspotMeta')?.textContent.trim(),code?mc161CodeText(code):''].filter(Boolean).join(' · ');head.append(r248El('p','r248-meta',meta));
  const body=r248El('div','r248-scroll');const metrics=r248El('div','r248-metrics');
  for(const item of $('fspotMetrics').querySelectorAll('.fspot-metric-item')){
@@ -1243,10 +1242,15 @@ function r248Open(row,options,original,context){
   if(criterion)box.append(r248El('small','r248-criterion-note','Critério do ranking'));
   const note=item.querySelector('.ranking-v793-metric-note');if(note)box.append(r248El('small','',note.textContent));metrics.append(box);
  }
+ const criterion=metrics.querySelector('.r248-criterion');if(criterion)metrics.prepend(criterion);
+ const cdiMetric=Array.from(metrics.children).find(e=>/CDI/i.test(e.querySelector('span')?.textContent||''));
+ if(cdiMetric&&criterion)criterion.after(cdiMetric);
  body.append(metrics);r248Row=row;
- const facts=r248Details('Características',true);r248Facts(facts,['.ranking-v794-information','.ranking-v794-characteristics']);body.append(facts);
+ const quick=r248El('a','r249-rank-commercial r249-commercial');quick.hidden=true;quick.target='_blank';quick.rel='noopener';
+ quick.append(r248El('span','','Boletim Comercial ↗'),r248El('small','','PDF · Fonte CAIXA'));body.append(quick);
+ const facts=r248Details('Características',false);r248Facts(facts,['.ranking-v794-information','.ranking-v794-characteristics']);body.append(facts);
  const movement=r248Details('Movimentação e liquidez',false);r248Facts(movement,['.ranking-v794-movement']);body.append(movement);
- const docs=r248Details('Documentos oficiais',false);docs.append(r248El('div','r248-docs'));body.append(docs);
+ const docs=r248Details('Outros documentos oficiais',false);docs.append(r248El('div','r248-docs'));body.append(docs);
  const note=$('fspotNote')?.querySelector('.ranking-v794-about-text')?.textContent.trim();if(note){const reading=r248Details('Leitura consultiva',false);reading.append(r248El('p','r248-reading',note));body.append(reading);}
  r248Docs=Array.from($('fspotDocs')?.querySelectorAll('a')||[],a=>({url:a.href,label:a.textContent.trim()}));
  const actions=r248El('footer','r248-actions');const locate=r248El('button','r248-primary','Localizar no catálogo');locate.type='button';actions.append(locate);
@@ -1277,8 +1281,39 @@ function r248Init(){
  if(r248Active())mc246LoadDocs();
 }
 
+/* R249 — acesso ao Boletim Comercial no cabeçalho de cada fundo comparado.
+   A ordem das colunas segue o mesmo comparSet utilizado pelo renderer original. */
+let r249CompareObserver=null;
+function r249CompareDocs(){
+ const overlay=$('comparOverlay'),table=$('comparTable');
+ if(!table)return;
+ const open=mq.matches&&overlay?.classList.contains('open');
+ let selected=[];try{if(open&&typeof comparSet!=='undefined')selected=Array.from(comparSet.values());}catch(e){}
+ const headers=Array.from(table.querySelectorAll('thead th.ct-fundo'));
+ const matched=open&&headers.length===selected.length;
+ headers.forEach((th,i)=>{
+  let a=th.querySelector('.r249-compare-commercial');
+  const doc=matched?mc244Boletim(selected[i],null):null;
+  if(!doc){a?.remove();return;}
+  if(!a){a=r248El('a','r249-compare-commercial r249-commercial','Boletim Comercial ↗');a.target='_blank';a.rel='noopener';a.addEventListener('click',e=>e.stopPropagation());th.append(a);}
+  if(a.getAttribute('href')!==doc.url)a.href=doc.url;
+  if(a.title!==doc.evidence)a.title=doc.evidence;
+  a.dataset.documentAudit=doc.pending?'pending':'confirmed';
+ });
+}
+function r249CompareInit(){
+ const overlay=$('comparOverlay'),table=$('comparTable');
+ if(!overlay||!table||r249CompareObserver)return;
+ let queued=false;
+ const sync=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;if(mq.matches&&overlay.classList.contains('open'))mc246LoadDocs();r249CompareDocs();});};
+ r249CompareObserver=new MutationObserver(sync);
+ r249CompareObserver.observe(overlay,{attributes:true,attributeFilter:['class']});
+ r249CompareObserver.observe(table,{childList:true,subtree:true});
+ mq.addEventListener('change',sync);sync();
+}
+
 function init(){
- r248Init();
+ r248Init();r249CompareInit();
  window.addEventListener('mobile-auto-r135',schedule);
  window.addEventListener('mobile-exclusions-v9328119',()=>{if(mq.matches){window.applyFilter?.();refreshComparatorExclusions();schedule();}});
  syncComparatorExclusions();
