@@ -357,7 +357,7 @@ document.documentElement.classList.add(
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
 <meta name="radar-app-release" content="1.0.0" data-revision="R261" data-date="2026-12-14"/>
-<meta name="radar-desktop-release" content="1.0.0" data-revision="D25" data-date="2026-12-15"/>
+<meta name="radar-desktop-release" content="1.0.0" data-revision="D26" data-date="2026-12-15"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -18915,7 +18915,7 @@ function syncButtons(){
 }
 function set(k,mono,fmp,rerender=true){if(!active())return;state[k]={mono:!!mono,fmp:!!fmp};save();syncButtons();if(rerender)refresh(k);}
 function button(id,k){
- const b=document.createElement('button');b.id=id;b.type='button';b.title='Excluir fundos monoação e FMP / FGTS';b.innerHTML='<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><span>Sem monoação/FMP</span>';
+ const b=document.createElement('button');b.id=id;b.type='button';b.title='Excluir fundos monoação e FMP / FGTS';b.innerHTML=(id==='d05ComparQuick'?'':'<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>')+'<span>Sem monoação/FMP</span>';
  b.addEventListener('click',()=>{const s=state[k],next=!(s.mono&&s.fmp);set(k,next,next)});return b;
 }
 function mount(){
