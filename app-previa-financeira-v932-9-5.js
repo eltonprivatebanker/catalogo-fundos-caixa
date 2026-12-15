@@ -4782,7 +4782,7 @@ function setCdiSort(dir){
     const isLeaderView = view === 'lideres';
     // V792 — em "Líder por categoria", a categoria passa a fazer parte
     // da identidade visual da linha e deixa de ocupar uma coluna distante.
-    const showCategoryColumn = isLeaderView;
+    const showCategoryColumn = desktopGovernanceD06() || isLeaderView; // D23: categoria em coluna comum nas três visões desktop.
     const isNegativeView = view === 'negativos';
     document.body.classList.toggle('ranking-single-category-v684', isSingleCategory);
     document.body.classList.toggle('ranking-single-category-v685', isSingleCategory);
@@ -4828,7 +4828,7 @@ function setCdiSort(dir){
       : ('Fundos elegíveis ordenados pela rentabilidade no período selecionado. Fundos sem histórico completo para o período selecionado não participam da classificação.');
     const displayedCount = Math.min(10, boardSource.length || 0);
     const resultText = isLeaderView
-      ? ((boardSource.length || 0) + (isSingleCategory ? ' líder' : ' categorias com líder'))
+      ? ((boardSource.length || 0) + (isSingleCategory ? ' líder' : ' categorias com líder') + (desktopGovernanceD06()?' · exibindo '+displayedCount:''))
       : ((boardSource.length || 0) + ' fundos · exibindo ' + displayedCount);
 
     const resultsEl = q('#rankingResultsV682');
@@ -4859,7 +4859,7 @@ function setCdiSort(dir){
           '<table class="ranking-v682-table ranking-v685-table ' + (isLeaderView ? 'ranking-v792-leader-table' : 'ranking-v792-general-table') + '">' +
             '<caption>' + esc(boardCaption) + '</caption>' +
             '<colgroup><col class="col-position">' + (showCategoryColumn ? '<col class="r932814-col-category">' : '') + '<col class="col-fund"><col class="r932817-col-code"><col class="r932817-col-minimum"><col class="r930-col-admin"><col class="r930-col-resgate"><col class="col-return"><col class="col-cdi"><col class="r930-col-actions"></colgroup>' +
-            (desktopGovernanceD06()?'<thead><tr><th scope="col">'+(view==='geral'?'Pos.':'')+'</th>'+(showCategoryColumn?rankHeaderD16('category','Categoria',view):'')+rankHeaderD16('fund','Fundo',view)+'<th scope="col" title="Código cadastral do fundo">Cód. fundo</th>'+rankHeaderD16('minimum','Aplic. mínima',view,'Aplicação mínima cadastral')+rankHeaderD16('fee','Taxa adm.',view)+rankHeaderD16('payment','Resgate (du)',view,'Ordena pelo prazo de pagamento em dias úteis; prazos não comparáveis ao final')+rankHeaderD16('return','Rentab. · '+(periodo==='mes'?'mês':periodo==='ano'?'ano':'12M'),view)+rankHeaderD16('cdi','% do CDI · '+(periodo==='mes'?'mês':periodo==='ano'?'ano':'12M'),view,'Rentabilidade dividida pelo CDI do mesmo período; referência comparativa, não avaliação de qualidade')+'<th scope="col">Ações</th></tr></thead>':'<thead><tr><th scope="col">'+(desktopGovernanceD06()&&view!=='geral'?'':'Pos.')+'</th>' + (showCategoryColumn ? '<th scope="col">Categoria</th>' : '') + '<th scope="col">Fundo</th><th scope="col" title="Código cadastral do fundo; clique para copiar">Cód. fundo</th><th scope="col" title="Aplicação inicial mínima (cadastro histórico)">Aplic. inicial</th><th scope="col" title="Taxa de administração">Adm.</th><th scope="col" title="Cotização / liquidação do resgate">Resgate</th><th scope="col">' + esc(retornoLabel(periodo)) + '</th><th scope="col">' + esc(cdiLabel(periodo)) + '</th><th scope="col">Ações</th></tr></thead>' )+
+            (desktopGovernanceD06()?'<thead><tr><th scope="col">'+(view==='geral'?'Pos.':'')+'</th>'+(showCategoryColumn?rankHeaderD16('category','Categoria',view):'')+rankHeaderD16('fund','Fundo',view)+'<th scope="col" title="Código cadastral do fundo">Cód. fundo</th>'+rankHeaderD16('minimum','Aplic. inicial',view,'Aplicação mínima cadastral')+rankHeaderD16('fee','Adm.',view)+rankHeaderD16('payment','Resgate (DU)',view,'Ordena pelo prazo de pagamento em dias úteis; prazos não comparáveis ao final')+rankHeaderD16('return','Rentab. '+(periodo==='mes'?'mês':periodo==='ano'?'ano':'12M'),view)+rankHeaderD16('cdi','% CDI '+(periodo==='mes'?'mês':periodo==='ano'?'ano':'12M'),view,'Rentabilidade dividida pelo CDI do mesmo período; referência comparativa, não avaliação de qualidade')+'<th scope="col">Ações</th></tr></thead>':'<thead><tr><th scope="col">'+(desktopGovernanceD06()&&view!=='geral'?'':'Pos.')+'</th>' + (showCategoryColumn ? '<th scope="col">Categoria</th>' : '') + '<th scope="col">Fundo</th><th scope="col" title="Código cadastral do fundo; clique para copiar">Cód. fundo</th><th scope="col" title="Aplicação inicial mínima (cadastro histórico)">Aplic. inicial</th><th scope="col" title="Taxa de administração">Adm.</th><th scope="col" title="Cotização / liquidação do resgate">Resgate</th><th scope="col">' + esc(retornoLabel(periodo)) + '</th><th scope="col">' + esc(cdiLabel(periodo)) + '</th><th scope="col">Ações</th></tr></thead>' )+
             '<tbody>' + (boardRows || '<tr><td colspan="' + (showCategoryColumn ? 10 : 9) + '" class="ranking-empty-v50">' + (isNegativeView ? 'Nenhum fundo com retorno negativo no recorte atual.' : 'Nenhum fundo possui histórico completo para este filtro.') + '</td></tr>') + '</tbody>' +
           '</table>' +
         '</div>' +

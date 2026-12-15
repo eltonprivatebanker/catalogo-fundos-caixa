@@ -4754,7 +4754,7 @@ function setCdiSort(dir){
     const isLeaderView = view === 'lideres';
     // V792 — em "Líder por categoria", a categoria passa a fazer parte
     // da identidade visual da linha e deixa de ocupar uma coluna distante.
-    const showCategoryColumn = isLeaderView;
+    const showCategoryColumn = desktopGovernanceD06() || isLeaderView; // D23: categoria em coluna comum nas três visões desktop.
     const isNegativeView = view === 'negativos';
     document.body.classList.toggle('ranking-single-category-v684', isSingleCategory);
     document.body.classList.toggle('ranking-single-category-v685', isSingleCategory);
@@ -4798,7 +4798,7 @@ function setCdiSort(dir){
       : ('Fundos elegíveis ordenados pela rentabilidade no período selecionado. Fundos sem histórico completo para o período selecionado não participam da classificação.');
     const displayedCount = Math.min(10, boardSource.length || 0);
     const resultText = isLeaderView
-      ? ((boardSource.length || 0) + (isSingleCategory ? ' líder' : ' categorias com líder'))
+      ? ((boardSource.length || 0) + (isSingleCategory ? ' líder' : ' categorias com líder') + (desktopGovernanceD06()?' · exibindo '+displayedCount:''))
       : ((boardSource.length || 0) + ' fundos · exibindo ' + displayedCount);
 
     const resultsEl = q('#rankingResultsV682');
