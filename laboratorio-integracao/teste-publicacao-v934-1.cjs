@@ -55,8 +55,30 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
    await auto.waitFor({state:"visible"});
    await p.waitForFunction(()=>document.querySelector('#tableBody tr[data-idx] td.col-fundo')&&getComputedStyle(document.querySelector('#tableBody tr[data-idx] td.col-fundo')).paddingTop==="5px");
    const firstRow=p.locator('#tableBody tr[data-idx]').first();
-   assert.ok(await firstRow.locator('.fundo-cell-name').isVisible());
-   assert.ok(await firstRow.locator('.v923-fund-source').isVisible());
+   // V929.3 deliberately hides the initial desktop table until its geometry is stable.
+   // Capture the actual row before waiting, and preserve the visibility assertions.
+   const inspectFirstRow=()=>firstRow.evaluate(row=>{
+    const name=row.querySelector('.fundo-cell-name'),table=row.closest('table');
+    const ancestors=[];
+    for(let n=name||row;n;n=n.parentElement){
+     const style=getComputedStyle(n),rect=n.getBoundingClientRect();
+     ancestors.push({tag:n.tagName,id:n.id,className:n.className,display:style.display,visibility:style.visibility,opacity:style.opacity,width:rect.width,height:rect.height});
+     if(n===table)break;
+    }
+    return {viewport:{width:innerWidth,height:innerHeight},initial:table?.getAttribute('data-v9293-initial'),nameCount:row.querySelectorAll('.fundo-cell-name').length,html:row.outerHTML,ancestors};
+   });
+   console.log("V934.2 firstRow antes",JSON.stringify(await inspectFirstRow()));
+   try{
+    await p.waitForFunction(()=>!document.getElementById('mainTable')?.hasAttribute('data-v9293-initial'),{},{timeout:30000});
+    await firstRow.locator('.fundo-cell-name').waitFor({state:"visible",timeout:30000});
+    await firstRow.locator('.v923-fund-source').waitFor({state:"visible",timeout:30000});
+    assert.ok(await firstRow.locator('.fundo-cell-name').isVisible());
+    assert.ok(await firstRow.locator('.v923-fund-source').isVisible());
+    console.log("V934.2 firstRow depois",JSON.stringify(await inspectFirstRow()));
+   }catch(e){
+    console.error("V934.2 firstRow falha",JSON.stringify(await inspectFirstRow().catch(err=>({error:String(err)}))));
+    throw e;
+   }
    const advanced=p.locator('#filtersAdvancedV9278');
    await advanced.click();
    const geometry=await p.evaluate(()=>['.catalog-risk-trigger-v813','#strategyToggleV901','.application-input-v902'].map(s=>{const e=document.querySelector('#fundFilterShell '+s),r=e.getBoundingClientRect();return {top:r.top,height:r.height};}));
