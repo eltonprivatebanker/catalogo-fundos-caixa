@@ -493,11 +493,9 @@ function refineDetails(card){
   let node=cotaMetric.querySelector('.mc8622-date');
   if(date&&rawCota&&!['—','-'].includes(rawCota)){
    if(!node){node=document.createElement('small');node.className='mc8622-date';cotaMetric.append(node);}
-   const value='Ref.: '+date;if(node.textContent!==value)node.textContent=value;
+   const value='Data da cota: '+date;if(node.textContent!==value)node.textContent=value;
   }else node?.remove();
  }
- // R258: referência explícita da própria cota, sem alterar sua precisão ou fonte.
- if(cotaMetric){const ref=cotaMetric.querySelector('.mc8622-date');if(ref&&date)mobileCopy(ref,'Data da cota: '+date);}
  const factLabels={
   'referencia':['Benchmark / referência',24],'benchmark / referencia':['Benchmark / referência',24],'benchmark':['Benchmark / referência',24],
   'estrategia':['Estratégia',25], 'tributacao':['Tributação',26],
