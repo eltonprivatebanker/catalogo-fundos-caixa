@@ -4,7 +4,7 @@
 const mq=window.matchMedia('(max-width:820px)');
 const root=document.documentElement;
 let nav,header,observer,sourceObserver,queued=false,aboutDialog=null,aboutRequest=null;
-let marketDates=null,marketDatesRoute='';
+let marketDates=null,marketDatesRoute='',originalDocNote=null;
 
 /* R199: preferences stored locally; no data or financial calculation changes. */
 const appearanceKey='radar-mobile-appearance-v1',catalogViewKey='catalogo-caixa-mobile-view-v1';
@@ -135,6 +135,7 @@ function keyboard(){
  root.toggleAttribute('data-mf860-keyboard',!!(typing&&reduced));
 }
 function disable(){
+ if(originalDocNote!==null){const note=document.getElementById('mc871DocNote');if(note)note.textContent=originalDocNote;originalDocNote=null;}
  if(appearanceDialog){appearanceDialog.close();appearanceDialog.remove();appearanceDialog=null;}
  clearAppearanceVars();delete root.dataset.radarAccent;delete root.dataset.radarDensity;
  aboutRequest?.abort();aboutRequest=null;
@@ -150,6 +151,8 @@ function enable(){
  if(nav){sync();return;}
  const stage=document.getElementById('v877-stage');
  if(!stage||!document.body)return;
+ // R251 — comunicação documental simples no mobile; auditoria permanece interna.
+ const docNote=document.getElementById('mc871DocNote');if(docNote){originalDocNote=docNote.textContent;docNote.textContent='Os documentos dos fundos são provenientes de fontes oficiais e estão sujeitos à disponibilidade na instituição de origem.';}
  nav=document.createElement('nav');nav.id='mf860Nav';nav.setAttribute('aria-label','Navegação principal no celular');
  nav.innerHTML=items.map(([page,hash,label,paths])=>'<a href="#'+hash+'" data-v875-go="'+page+'">'+icon(paths)+'<span>'+label+'</span></a>').join('');
  header=document.createElement('div');header.id='mf860Header';
@@ -189,10 +192,6 @@ function openAboutR182(){
   const q=selector=>d.querySelector(selector);
   const loaded=readReleaseR182(document);
   const diag=document.createElement('div');diag.className='ra182-tech';diag.innerHTML='<span>Último gesto</span><strong id="radarSwipeDiagnosticR220" style="text-align:right;max-width:60%;overflow-wrap:anywhere"></strong>';q('.ra196-tech-values').append(diag);diag.querySelector('strong').textContent=swipeStatus;
-  // R247 — transparência da auditoria documental na área técnica mobile.
-  const docAudit=document.createElement('div');docAudit.style.cssText='border-top:1px solid var(--radar-border,#344155);margin-top:8px;padding-top:10px;font-size:12px;line-height:1.5;white-space:normal;overflow-wrap:anywhere;color:var(--radar-muted,#aebbd0)';
-  docAudit.innerHTML='<strong style="display:block;color:var(--radar-text,#e5edf8);margin-bottom:4px">Auditoria dos boletins comerciais</strong><span>Os links são cadastrados na base documental CAIXA. A abertura de alguns PDFs não pôde ser confirmada automaticamente (HTTP 403). Links identificados como incorretos ou inexistentes continuam bloqueados. O status individual está disponível na auditoria.</span><a href="./laboratorio-integracao/auditoria_documentos_v9276.json" target="_blank" rel="noopener" style="display:block;margin-top:8px;color:var(--radar-accent,#82b8dc)">Consultar auditoria documental ↗</a>';
-  q('.ra196-tech-values').append(docAudit);
   q('.ra182-version').textContent=loaded?.version||'Não identificada';
   q('.ra182-date').textContent=loaded?loaded.date.split('-').reverse().join('/'):'—';
   q('.ra182-tech strong').textContent=loaded?.revision||'—';
