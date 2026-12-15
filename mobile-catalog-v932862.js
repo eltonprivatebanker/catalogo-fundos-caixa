@@ -587,7 +587,7 @@ function refineDetails(card){
   panel.append(close);
  }
  detailOrder(close,90,true);
- mobileStyle(close,'height','44px');mobileStyle(close,'min-height','44px');mobileStyle(close,'padding','4px 8px');
+ mobileStyle(close,'height','44px');mobileStyle(close,'min-height','44px');mobileStyle(close,'padding','4px 8px');mobileStyle(close,'border','0');mobileStyle(close,'background','transparent');
  panel.setAttribute('data-mc8622-ready','');
  const docs=panel.querySelector('.fund-card-docs-list'),official=panel.querySelector('.fund-card-docs-page-v235'),quick=card.querySelector('.fund-card-list-actions .fund-card-page-btn');
  if(docs&&official&&quick?.href&&official.href===quick.href){if(card.hasAttribute('data-r256-doc'))mobileStyle(official,'display','inline-flex');else mobileStyle(official,'display','none');}
@@ -766,7 +766,7 @@ function r256Summary(card){
   const field=(label,value,note)=>{const box=document.createElement('div'),l=document.createElement('small'),v=document.createElement('strong');l.textContent=label;v.textContent=value;box.append(l,v);if(note){const n=document.createElement('small');n.textContent=note;box.append(n);}return box;};
   summary.replaceChildren(field('Aplicação mínima inicial',initial),field('Valor da cota',cota||'—',cota?(date?'Ref.: '+date:'Data não informada'):'Cota não disponível'));summary.dataset.signature=sig;
  }
- card.setAttribute('data-r256-summary','');card.toggleAttribute('data-r256-cota',!!(cota&&date));
+ card.setAttribute('data-r256-summary','');if(app)mobileStyle(app,'display','none');card.toggleAttribute('data-r256-cota',!!(cota&&date));
  if(name){
   const full=name.textContent.trim();let short=full;
   try{if(typeof catalogShortFundNameV594==='function')short=mc121Name(catalogShortFundNameV594(row.Fundo)||full);}catch(e){}
@@ -1269,6 +1269,22 @@ function r248RenderDocs(){
 function r248Close(){
  if(r248Dialog?.open)r248Dialog.close();
 }
+function r256RankSummary(row,facts,quick){
+ const raw=String(row?.['Data Rentabilidade Ref']??'').trim();
+ const date=/^\d{2}\/\d{2}\/\d{4}$/.test(raw)?raw:/^\d{4}-\d{2}-\d{2}$/.test(raw)?raw.split('-').reverse().join('/'):'';
+ const cota=mc242Cota(row?.['Cota (R$)']);
+ const box=r248El('div','r256-commercial-summary');
+ const fields=Array.from(facts.querySelectorAll('.r248-fact'));
+ const app=fields.find(n=>/^aplica[cç][aã]o (m[ií]nima|inicial)/i.test(n.querySelector('span')?.textContent||''));
+ if(app){app.querySelector('span').textContent='Aplicação mínima inicial';box.append(app);}
+ else{const field=r248El('div','r248-fact');field.append(r248El('span','','Aplicação mínima inicial'),r248El('strong','','—'));box.append(field);}
+ const existing=fields.find(n=>/^(valor da )?cota$/i.test(n.querySelector('span')?.textContent||''));
+ if(cota){
+  const field=r248El('div','r248-fact');field.append(r248El('span','','Valor da cota'),r248El('strong','',cota),r248El('small','',date?'Ref.: '+date:'Data não informada'));box.append(field);if(date)existing?.remove();
+ }else if(existing){box.append(existing);}
+ else{const field=r248El('div','r248-fact');field.append(r248El('span','','Valor da cota'),r248El('strong','','—'));box.append(field);}
+ quick.before(box);
+}
 function r248Open(row,options,original,context){
  if(!r248Active()||options?.source!=='ranking'||typeof HTMLDialogElement==='undefined')return original.call(context,row,options);
  if(r248Dialog?.open)r248Close();
@@ -1304,7 +1320,7 @@ function r248Open(row,options,original,context){
  body.append(metrics);r248Row=row;
  const quick=r248El('a','r249-rank-commercial r249-commercial');quick.hidden=true;quick.target='_blank';quick.rel='noopener';
  quick.append(r248El('span','','Boletim Comercial ↗'),r248El('small','','PDF · Fonte CAIXA'));body.append(quick);
- const facts=r248Details('Características',false);r248Facts(facts,['.ranking-v794-information','.ranking-v794-characteristics']);body.append(facts);
+ const facts=r248Details('Características',false);r248Facts(facts,['.ranking-v794-information','.ranking-v794-characteristics']);body.append(facts);r256RankSummary(row,facts,quick);
  const movement=r248Details('Movimentação e liquidez',false);r248Facts(movement,['.ranking-v794-movement']);body.append(movement);
  const docs=r248Details('Outros documentos oficiais',false);docs.append(r248El('div','r248-docs'));body.append(docs);
  const note=$('fspotNote')?.querySelector('.ranking-v794-about-text')?.textContent.trim();if(note){const reading=r248Details('Leitura consultiva',false);reading.append(r248El('p','r248-reading',note));body.append(reading);}
