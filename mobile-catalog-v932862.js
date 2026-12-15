@@ -369,13 +369,13 @@ function mc242Cota(raw){
 // R246 — índice documental independente do filtro de documentos homologados.
 let mc246Index=null,mc246Audit=null,mc246Loading=false;
 function mc246LoadDocs(){
- if(mc246Loading||mc246Index||!active())return;
+ if(mc246Loading||mc246Index||!mq.matches||!['catalogo','rankings'].includes(root.dataset.v875View))return;
  mc246Loading=true;
  const read=async path=>{const r=await fetch(new URL(path,document.baseURI),{cache:'no-store',credentials:'same-origin'});if(!r.ok)throw Error('HTTP '+r.status);return r.json();};
  Promise.all([read('fundos_caixa.json'),read('laboratorio-integracao/auditoria_documentos_v9276.json')]).then(([index,audit])=>{
   if(!index.por_cnpj||audit.version!==1||!audit.entries)throw Error('Índice documental incompatível');
   mc246Index=index.por_cnpj;mc246Audit=audit.entries;
- }).catch(()=>{}).finally(()=>{mc246Loading=false;if(active())schedule();});
+ }).catch(()=>{}).finally(()=>{mc246Loading=false;if(active())schedule();if(r248Dialog?.open)r248RenderDocs();});
 }
 function mc244Boletim(row,card){
  const digits=v=>String(v??'').replace(/\D/g,'');
@@ -1160,7 +1160,125 @@ function enable(){
  mc870PaginationObserver=new MutationObserver(schedule);for(const target of [$('pageBtns'),$('resultInfo')])if(target)mc870PaginationObserver.observe(target,{childList:true,subtree:true,characterData:true});
  mc121UseSize();mc122InitSort();sync();
 }
+
+/* R248 — ficha Ranking mobile: renderer isolado, dados do spotlight e resolução documental compartilhada. */
+let r248Dialog=null,r248Row=null,r248Docs=[],r248Focus=null,r248Overflow='',r248Observer=null;
+const r248Active=()=>mq.matches&&root.dataset.v875View==='rankings';
+const r248El=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;};
+function r248Percent(raw){
+ const s=String(raw??'').trim().replace(/\s+/g,'');if(!/^[+-]?\d+(?:[.,]\d+)?%$/.test(s))return s||'—';
+ const n=Number(s.slice(0,-1).replace(',','.'));if(!Number.isFinite(n))return s;
+ return (s.startsWith('+')&&n>0?'+':'')+fmt.format(n)+'%';
+}
+function r248Prazos(raw){return String(raw||'').replace(/\bD\+\s*0*(\d+)\s*(?:\((du|dc)\))?/gi,(_,n,unit)=>'D+'+Number(n)+(unit?' ('+unit.toLowerCase()+')':''));}
+function r248Details(title,open){
+ const d=r248El('details','r248-section');d.open=open;d.append(r248El('summary','',title));return d;
+}
+function r248Facts(target,selectors){
+ const grid=r248El('div','r248-facts-grid');
+ for(const selector of selectors)for(const field of document.querySelectorAll('#fspotFacts '+selector+' .ranking-v794-card')){
+  const label=field.querySelector(':scope > span')?.textContent.trim()||'';
+  const value=field.querySelector(':scope > strong')?.textContent.trim()||'—';
+  const map={'Conversão do resgate':'Cotização do resgate','Pagamento do resgate':'Liquidação do resgate','Adiantamento':'Antecipação de resgate','Referência':'Benchmark','Aplicação mínima':'Aplicação inicial','Horário limite':'Horários-limite','Código do fundo':'Código do fundo','Captação':'Novas aplicações'};
+  const item=r248El('div','r248-fact');
+  const actualCode=label==='Código do fundo'?mc136ProductCode(r248Row,null):null;
+  const displayLabel=actualCode?actualCode.label:map[label]||label;
+  let displayValue=actualCode?mc161CodeText(actualCode).replace(/^(SIART|SIICO|Cód\.)\s+/,''):r248Prazos(value.replace(/^[●○]\s*/,''));
+  if(label==='Taxa de administração'&&/^\d+(?:[.,]\d+)?\s*%$/.test(displayValue))displayValue+=' a.a.';
+  if(['CNPJ','Estratégia','Horário limite','Adiantamento','Captação'].includes(label))item.classList.add('r248-wide');
+  item.append(r248El('span','',displayLabel),r248El('strong','',displayValue));
+  const extra=field.querySelector(':scope > small');if(extra)item.append(r248El('small','',extra.textContent.trim()));
+  grid.append(item);
+ }
+ target.append(grid);
+}
+function r248RenderDocs(){
+ if(!r248Dialog?.open||!r248Row)return;
+ const host=r248Dialog.querySelector('.r248-docs');if(!host)return;
+ const doc=mc244Boletim(r248Row,null);
+ const safe=raw=>{try{const u=new URL(raw);return u.protocol==='https:'&&u.hostname==='www.caixa.gov.br'&&!u.username&&!u.password&&!u.port?u.href:'';}catch(e){return '';}};
+ const seen=new Set(),items=[];
+ if(doc&&safe(doc.url)){seen.add(safe(doc.url));items.push({url:doc.url,label:'Boletim Comercial ↗',commercial:true,pending:doc.pending,evidence:doc.evidence});}
+ for(const item of r248Docs){
+  const url=safe(item.url);if(!url||seen.has(url))continue;
+  if(/\bLAC_\d+\.pdf$/i.test(new URL(url).pathname)){if(!doc)continue;else continue;}
+  seen.add(url);
+  const label=item.label.replace(/^(?:IC|TA|CM|BC|R|L|C)\s+/i,'').trim();
+  items.push({url,label:/^informações complementares$/i.test(label)?'Informe':/^termo de adesão$/i.test(label)?'Termo':/^lâmina de informações essenciais$/i.test(label)?'Lâmina':label});
+ }
+ const signature=JSON.stringify(items);if(host.dataset.signature===signature)return;host.dataset.signature=signature;host.replaceChildren();
+ for(const item of items){
+  const a=r248El('a',item.commercial?'r248-commercial':'',item.label);a.href=item.url;a.target='_blank';a.rel='noopener';
+  if(item.commercial){a.title=item.evidence;a.dataset.documentAudit=item.pending?'pending':'confirmed';a.append(r248El('small','','PDF · Fonte CAIXA'));}
+  host.append(a);
+ }
+ if(!items.length)host.append(r248El('p','r248-muted','Nenhum documento disponível na base.'));
+}
+function r248Close(){
+ if(r248Dialog?.open)r248Dialog.close();
+}
+function r248Open(row,options,original,context){
+ if(!r248Active()||options?.source!=='ranking'||typeof HTMLDialogElement==='undefined')return original.call(context,row,options);
+ if(r248Dialog?.open)r248Close();
+ const oldOverflow=document.body.style.overflow,focus=document.activeElement;
+ // O renderer existente é executado uma vez para aproveitar suas fontes, cálculos e ações.
+ original.call(context,row,options);
+ const legacy=$('fundSpotlightOverlay'),legacyClose=$('fspotClose'),legacyLocate=$('fspotVerTabela');
+ if(!legacy?.classList.contains('open')||!legacyClose||!legacyLocate||!$('fspotMetrics'))return;
+ const d=r248El('dialog','r248-ranking-dialog');d.id='radarRankingDetailsR248';d.setAttribute('aria-labelledby','r248FundTitle');
+ const head=r248El('header','r248-head'),top=r248El('div','r248-top');
+ let badge=$('fspotKind')?.textContent||'Ranking';badge=badge.replace(/^#(\d+)/,'$1º lugar');
+ if(options.view==='negativos'||options.view==='negative')badge=badge.replace(/Ranking geral/i,'Negativos');
+ top.append(r248El('span','r248-context',badge));const close=r248El('button','r248-close','×');close.type='button';close.setAttribute('aria-label','Fechar detalhes');top.append(close);head.append(top);
+ const title=r248El('h2','',$('fspotTitle')?.textContent||row?.Fundo||'Detalhes do fundo');title.id='r248FundTitle';head.append(title);
+ const code=mc136ProductCode(row,null);const meta=[$('fspotMeta')?.textContent.trim(),code?mc161CodeText(code):''].filter(Boolean).join(' · ');head.append(r248El('p','r248-meta',meta));
+ const body=r248El('div','r248-scroll');const metrics=r248El('div','r248-metrics');
+ for(const item of $('fspotMetrics').querySelectorAll('.fspot-metric-item')){
+  const label=item.querySelector('.fspot-metric-label')?.textContent.trim()||'';
+  const val=item.querySelector('.fspot-metric-val');const box=r248El('div','r248-metric');
+  const cdi=/CDI/i.test(label);const criterion=item.classList.contains('ranking-v794-criterion');
+  if(criterion)box.classList.add('r248-criterion');
+  const value=r248El('strong',cdi?'r248-neutral':val?.classList.contains('pos')?'r248-pos':val?.classList.contains('neg')&&/^[-−]/.test(val.textContent.trim())?'r248-neg':'r248-neutral',r248Percent(val?.textContent));
+  box.append(r248El('span','',label==='12M'?'12 meses':label),value);
+  if(criterion)box.append(r248El('small','r248-criterion-note','Critério do ranking'));
+  const note=item.querySelector('.ranking-v793-metric-note');if(note)box.append(r248El('small','',note.textContent));metrics.append(box);
+ }
+ body.append(metrics);r248Row=row;
+ const facts=r248Details('Características',true);r248Facts(facts,['.ranking-v794-information','.ranking-v794-characteristics']);body.append(facts);
+ const movement=r248Details('Movimentação e liquidez',false);r248Facts(movement,['.ranking-v794-movement']);body.append(movement);
+ const docs=r248Details('Documentos oficiais',false);docs.append(r248El('div','r248-docs'));body.append(docs);
+ const note=$('fspotNote')?.querySelector('.ranking-v794-about-text')?.textContent.trim();if(note){const reading=r248Details('Leitura consultiva',false);reading.append(r248El('p','r248-reading',note));body.append(reading);}
+ r248Docs=Array.from($('fspotDocs')?.querySelectorAll('a')||[],a=>({url:a.href,label:a.textContent.trim()}));
+ const actions=r248El('footer','r248-actions');const locate=r248El('button','r248-primary','Localizar no catálogo');locate.type='button';actions.append(locate);
+ const official=$('fspotLinkCaixa');if(official&&official.style.display!=='none'&&official.href){const a=r248El('a','','Página oficial ↗');a.href=official.href;a.target='_blank';a.rel='noopener';actions.append(a);}
+ const locateFn=legacyLocate.onclick;
+ d.append(head,body,actions);document.body.append(d);
+ // Fecha o painel antigo antes da primeira pintura, sem alterar o fluxo desktop.
+ legacyClose.click();
+ if(legacy.classList.contains('open')){d.remove();r248Row=null;return;}
+ r248Dialog=d;r248Focus=focus;r248Overflow=oldOverflow;document.body.style.overflow='hidden';
+ d.addEventListener('close',()=>{if(r248Dialog!==d)return;document.body.style.overflow=r248Overflow;r248Dialog=null;r248Row=null;r248Docs=[];d.remove();if(r248Focus?.isConnected)r248Focus.focus({preventScroll:true});r248Focus=null;});
+ close.addEventListener('click',r248Close);locate.addEventListener('click',()=>{r248Close();if(typeof locateFn==='function')locateFn.call(legacyLocate);});
+ d.addEventListener('click',e=>{if(e.target!==d)return;const b=d.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)r248Close();});
+ try{d.showModal();}catch(e){d.remove();r248Dialog=null;r248Row=null;document.body.style.overflow=oldOverflow;return original.call(context,row,options);}
+ body.scrollTop=0;close.focus({preventScroll:true});r248RenderDocs();mc246LoadDocs();
+}
+function r248Install(){
+ const original=window.__openFundSpotlightRowV793;
+ if(typeof original!=='function'||original.__r248)return;
+ const wrapped=function(row,options){return r248Open(row,options,original,this);};wrapped.__r248=true;window.__openFundSpotlightRowV793=wrapped;
+}
+function r248Init(){
+ r248Install();window.addEventListener('load',r248Install,{once:true});
+ document.addEventListener('click',r248Install,true);
+ mq.addEventListener('change',()=>{if(!r248Active())r248Close();else r248Install();});
+ r248Observer=new MutationObserver(()=>{if(!r248Active())r248Close();else{r248Install();mc246LoadDocs();}});
+ r248Observer.observe(root,{attributes:true,attributeFilter:['data-v875-view']});
+ if(r248Active())mc246LoadDocs();
+}
+
 function init(){
+ r248Init();
  window.addEventListener('mobile-auto-r135',schedule);
  window.addEventListener('mobile-exclusions-v9328119',()=>{if(mq.matches){window.applyFilter?.();refreshComparatorExclusions();schedule();}});
  syncComparatorExclusions();
