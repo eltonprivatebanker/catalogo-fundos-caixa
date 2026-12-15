@@ -1,0 +1,78 @@
+name: Homologacao isolada motor V934.2
+on:
+  push:
+    branches: [homologacao-motor-financeiro-v934-2]
+    paths:
+      - 'laboratorio-integracao/**'
+      - '.github/workflows/homologacao-motor-v934-2.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  validar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recuperar artefato original e verificar hash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49633646401" > /tmp/run.json
+          jq -e --arg repo "$GITHUB_REPOSITORY" '.conclusion=="success" and .head_branch=="main" and .head_repository.full_name==$repo and .path==".github/workflows/atualizacao-v932-2.yml" and .run_attempt==1' /tmp/run.json >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49633646401/artifacts" > /tmp/artifacts.json
+          jq -e '.artifacts[]|select(.id==16923063109 and .name=="auditoria-financeira-v932-5" and .expired==false and .digest=="sha256:676eae887cb5388b552c70861739402da9fadac6ce8c08992233e5c4c792c0a7")' /tmp/artifacts.json >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16923063109/zip" >/tmp/source.zip
+          echo "676eae887cb5388b552c70861739402da9fadac6ce8c08992233e5c4c792c0a7  /tmp/source.zip" | sha256sum -c -
+          mkdir -p /tmp/source /tmp/piloto
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          with ZipFile('/tmp/source.zip') as z:
+              for n in ('manifesto-dinamico-v932-9-5.json','previa-dinamica-v932-9-5.json','registro-v932-5.json'):
+                  assert z.namelist().count(n)==1 and z.getinfo(n).file_size<=20*1024*1024
+                  (Path('/tmp/source')/n).write_bytes(z.read(n))
+          PY
+      - name: Ciclo verify_series sem publicacao
+        run: |
+          set -euo pipefail
+          python -m py_compile laboratorio-integracao/{motor-seletivo-v933-4,ciclo-seletivo-v933-5,preparar-publicacao-v934-1}.py
+          node --check laboratorio-integracao/teste-publicacao-v934-1.cjs
+          python laboratorio-integracao/ciclo-seletivo-v933-5.py /tmp/source /tmp/piloto 49633646401 1
+          report=/tmp/piloto/laboratorio-integracao/previa-seletiva-v933-4/ultimo-ciclo-v933-5.json
+          jq '{verificacao_series,decisoes,erro_fonte,datas_financeiras}' "$report" | tee -a "$GITHUB_STEP_SUMMARY"
+          jq -e '.erro_fonte==null and .verificacao_series.executados==136 and .verificacao_series.aliases_executados==11 and .lote_elegivel==136 and .gate.liberar==false and .publicar==false and .homologado==false' "$report"
+      - name: Simular ponteiro somente no checkout descartavel
+        run: |
+          set -euo pipefail
+          cp -a /tmp/piloto/. .
+          sha256sum index.html >/tmp/index.sha
+          python laboratorio-integracao/preparar-publicacao-v934-1.py
+          sha256sum -c /tmp/index.sha
+          git diff --exit-code -- index.html
+      - name: Testar navegador desktop mobile anterior previa reserva
+        env:
+          NODE_PATH: /tmp/v934-browser/node_modules
+        run: |
+          set -euo pipefail
+          npm install --prefix /tmp/v934-browser playwright@1.58.2
+          /tmp/v934-browser/node_modules/.bin/playwright install --with-deps chromium
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/http.log 2>&1 &
+          trap 'kill $! || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
+          node laboratorio-integracao/teste-publicacao-v934-1.cjs
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: homologacao-v934-2-sem-publicacao
+          path: /tmp/piloto/
+          if-no-files-found: warn

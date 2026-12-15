@@ -2,6 +2,7 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),fs=r
 const ptr=JSON.parse(fs.readFileSync("laboratorio-integracao/publicacao-v934/atual.json"));
 const reserve=JSON.parse(fs.readFileSync("laboratorio-integracao/publicacao-v934/reserva.json"));
 const expected=Object.fromEntries(Object.entries(ptr.resumo.datas_financeiras).map(([d,n])=>[d==="sem_cota"?d:d.split("-").reverse().join("/"),n]));
+const preview=JSON.parse(fs.readFileSync("laboratorio-integracao/previa-dinamica/atual.json"));
 const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").sort().reverse();
 (async()=>{
  const browser=await chromium.launch({headless:true});const root="http://127.0.0.1:8765/index.html";
@@ -9,7 +10,12 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
  try{
  for(const width of [1440,390]){
   const c=await browser.newContext({viewport:{width,height:900},isMobile:width===390,hasTouch:width===390,serviceWorkers:"block"});
-  const p=await c.newPage();await p.goto(root+"#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
+  const p=await c.newPage();
+  const scripts=[];
+  p.on("request",r=>{if(r.resourceType()==="script")scripts.push(new URL(r.url()).pathname.split("/").pop());});
+  await p.goto(root+"#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
+  assert.equal(scripts.filter(s=>s==="publicacao-seletiva-v934-1.js").length,1);
+  assert.ok(!scripts.includes("previa-v933-bootstrap.js"));
   const s=await p.evaluate(()=>{
    const counts={};for(const r of allRows){const k=r["Data Rentabilidade Ref"]||"sem_cota";counts[k]=(counts[k]||0)+1;}
    return {counts,ref:window.__V932_AUDIT__.asof,hash:window.__V932_AUDIT__.snapshotHash,mode:window.__v934PublicacaoSeletiva};
@@ -145,12 +151,22 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
    await p.waitForFunction(()=>document.documentElement.dataset.v875Market==="indicadores");
   }
 
+  scripts.length=0;
+  await p.goto(root+"?financeiro=previa#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
+  assert.equal(scripts.filter(s=>s==="previa-v933-bootstrap.js").length,1);
+  assert.ok(!scripts.includes("publicacao-seletiva-v934-1.js"));
+  assert.equal(await p.evaluate(()=>window.__v933Load?.mode),"atual");
+  assert.equal(await p.evaluate(()=>window.__V932_AUDIT__.snapshotHash),preview.sha256_payload);
   await p.route("**/publicacao-v934/atual.json",r=>r.fulfill({status:503,body:"teste"}));
   await p.goto(root+"?teste=reserva#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
   assert.equal(await p.evaluate(()=>window.__v934Reserva),true);assert.equal(await p.evaluate(()=>window.__V932_AUDIT__.snapshotHash),reserve.sha256_payload);
   assert.ok((await p.locator("#v934Notice span").textContent()).includes("Base de reserva"));
   assert.equal(await p.locator("#v934Notice span").isVisible(),true);
-  await p.goto(root+"?financeiro=anterior#catalogo",{waitUntil:"domcontentloaded"});await ready(p);assert.equal(await p.evaluate(()=>window.__V932_AUDIT__.asof),"2026-12-08");
+  scripts.length=0;
+  await p.goto(root+"?financeiro=anterior#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
+  assert.equal(await p.evaluate(()=>window.__V932_AUDIT__.asof),"2026-12-08");
+  assert.ok(scripts.includes("app-v932-8-31-executive.js"));
+  assert.ok(!scripts.includes("publicacao-seletiva-v934-1.js")&&!scripts.includes("previa-v933-bootstrap.js"));
   console.log("V934.1 OK",width,JSON.stringify(s));await c.close();
  }
  }finally{await browser.close()}
