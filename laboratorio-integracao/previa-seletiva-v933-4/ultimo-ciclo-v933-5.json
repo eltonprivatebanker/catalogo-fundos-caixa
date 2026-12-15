@@ -1,8 +1,8 @@
 {
   "versao": "933.5",
-  "run_origem": 48952947120,
+  "run_origem": 49633646401,
   "tentativa": 1,
-  "verificado_em": "2026-12-12T15:14:43.579337+00:00",
+  "verificado_em": "2026-12-15T19:59:34.496976+00:00",
   "atualizados": 0,
   "preservados": 210,
   "lote_elegivel": 136,
@@ -13,7 +13,7 @@
   },
   "decisoes": {
     "fora_lote_P3": 74,
-    "sem_avanco": 136
+    "identidade_ou_ids_alterados": 136
   },
   "erro_fonte": null,
   "evidencias": {},
@@ -22,199 +22,199 @@
       "siico": "5395",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5461",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5565",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5929",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "85",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5251",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5392",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5492",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "54",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "84",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5184",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5582",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "55",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "89",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5187",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5203",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5420",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5948",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5396",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5462",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5930",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5902",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "59",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5157",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5566",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5908",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5156",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5206",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5390",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5569",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "58",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "88",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5202",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5490",
@@ -224,171 +224,171 @@
     },
     {
       "siico": "6481",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "6601",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "83",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5394",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5563",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "6621",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "53",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "87",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5301",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5975",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5993",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "86",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5148",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5393",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5972",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "57",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5154",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5171",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5189",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5946",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5980",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "48",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "82",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5460",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5576",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5567",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5969",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5168",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5911",
@@ -398,111 +398,111 @@
     },
     {
       "siico": "6445",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "6520",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5205",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "56",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5188",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5204",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5253",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5397",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5445",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5464",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5498",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5978",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "6160",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "6446",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "6530",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "7799",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "7908",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "7924",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "7940",
@@ -512,33 +512,33 @@
     },
     {
       "siico": "8517",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5571",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5940",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "6425",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "6591",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "7877",
@@ -554,87 +554,87 @@
     },
     {
       "siico": "6482",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "6634",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "6999",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "6619",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "7855",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "7925",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5410",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "6353",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5132",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5475",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5568",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5970",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "7910",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "6440",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "6475",
@@ -646,25 +646,25 @@
       "siico": "6608",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "7869",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "7935",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "7971",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "7987",
@@ -674,9 +674,9 @@
     },
     {
       "siico": "8520",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "6421",
@@ -692,27 +692,27 @@
     },
     {
       "siico": "6996",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "7864",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "7934",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "6620",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "7874",
@@ -724,7 +724,7 @@
       "siico": "6602",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "7992",
@@ -734,9 +734,9 @@
     },
     {
       "siico": "8524",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "6994",
@@ -746,15 +746,15 @@
     },
     {
       "siico": "7862",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5570",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5954",
@@ -764,33 +764,33 @@
     },
     {
       "siico": "6623",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5982",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "6533",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "6600",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "7887",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "7938",
@@ -802,19 +802,19 @@
       "siico": "5834",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "6286",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "6420",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "6518",
@@ -830,27 +830,27 @@
     },
     {
       "siico": "5133",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "6478",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5833",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5892",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "7876",
@@ -866,9 +866,9 @@
     },
     {
       "siico": "8528",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5053",
@@ -878,51 +878,51 @@
     },
     {
       "siico": "5403",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "6399",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "6447",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "6499",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "6532",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5408",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "7909",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "7798",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "7875",
@@ -938,21 +938,21 @@
     },
     {
       "siico": "5066",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5402",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "7972",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "7999",
@@ -962,93 +962,93 @@
     },
     {
       "siico": "5823",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "6273",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "6439",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "6593",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "6950",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "6617",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "8503",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "8523",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5080",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "7916",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "7932",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "8500",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "8516",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5901",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "8526",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5859",
@@ -1070,21 +1070,21 @@
     },
     {
       "siico": "5825",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "6606",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "7861",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "8512",
@@ -1094,9 +1094,9 @@
     },
     {
       "siico": "5487",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "6589",
@@ -1106,33 +1106,33 @@
     },
     {
       "siico": "5411",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "8522",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "46",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5832",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5928",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "7880",
@@ -1142,33 +1142,33 @@
     },
     {
       "siico": "7914",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "7989",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "8527",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5404",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5824",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "7978",
@@ -1178,15 +1178,15 @@
     },
     {
       "siico": "6422",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5406",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "6360",
@@ -1198,61 +1198,61 @@
       "siico": "5842",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5826",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5401",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5414",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "7787",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "7936",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "8521",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5398",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5413",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "7928",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "8515",
@@ -1262,21 +1262,21 @@
     },
     {
       "siico": "8530",
-      "resultado": "sem_avanco",
+      "resultado": "identidade_ou_ids_alterados",
       "referencia": "2026-12-10",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5841",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     },
     {
       "siico": "5405",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-10"
+      "candidata": "2026-12-11"
     }
   ],
   "ponteiro_ativo": "run-48952947120-1",
