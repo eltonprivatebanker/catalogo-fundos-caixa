@@ -357,7 +357,7 @@ document.documentElement.classList.add(
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
 <meta name="radar-app-release" content="1.0.0" data-revision="R261" data-date="2026-12-14"/>
-<meta name="radar-desktop-release" content="1.0.0" data-revision="D21" data-date="2026-12-15"/>
+<meta name="radar-desktop-release" content="1.0.0" data-revision="D22" data-date="2026-12-15"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -19303,7 +19303,7 @@ function controls(q){
  rename(q.querySelector('[data-r930-period="ano"]'),year?'No ano · '+year:'No ano','Rentabilidade acumulada desde janeiro do ano de referência');
  rename(q.querySelector('[data-r930-period="12m"]'),'12 meses','Rentabilidade dos últimos 12 meses até a data de referência da cota');
  rename(q.querySelector('.r932816-universe>span'),'Universo','Universo elegível por captação e estratégia');
- rename(q.querySelector('[data-r932814-universe="abertos"]'),'Abertos (cadastro)','Abertos para captação segundo cadastro histórico; não confirma disponibilidade atual.');
+ rename(q.querySelector('[data-r932814-universe="abertos"]'),'Abertos para captação','Abertos para captação segundo cadastro histórico; não confirma disponibilidade atual.');
  rename(q.querySelector('[data-r932814-universe="sem-fmp"]'),'Abertos sem FMP','Cadastro de captação aberta, excluindo FMP.');
  rename(q.querySelector('[data-r932814-universe="diversificados"]'),'Abertos diversificados','Cadastro de captação aberta, excluindo estratégias monoação conforme a regra atual.');
  rename(q.querySelector('[data-r932815-category="todos"]'),'Todas');
@@ -19612,7 +19612,7 @@ function rkDefaults(){
 function rkSummary(q,bottom){
  const items=[];
  const add=v=>{const t=String(v||'').trim();if(t&&!items.includes(t))items.push(t);};
- if(by('rankingUniverseSelectV685')?.value==='abertos')add('Abertos (cadastro)');
+ if(by('rankingUniverseSelectV685')?.value==='abertos')add('Abertos para captação');
  const audience=q.querySelector('[data-r932815-audience]:not([data-r932815-audience=""])[aria-pressed="true"]');
  if(audience)add('Público: '+audience.textContent.trim());
  const categories=source(q,'[data-r932815-category]:not([data-r932815-category="todos"])[aria-pressed="true"]').map(b=>b.textContent.trim());
@@ -19630,6 +19630,26 @@ function rkSummary(q,bottom){
  if(!summary.hasAttribute('aria-live'))summary.setAttribute('aria-live','polite');
  setText(summary,items.length?'Filtros ativos: '+items.join(' · '):'Nenhum filtro ativo');
 }
+// D22 — informação de captação cadastral, sem alterar os filtros.
+function rkCaptureInfo(universe){
+ let wrap=by('rkCaptureInfo');
+ if(!wrap){
+  wrap=el('div');wrap.id='rkCaptureInfo';
+  const button=el('button','','ⓘ');button.type='button';button.id='rkCaptureInfoToggle';
+  const message='Informação baseada no cadastro disponível. Confirme a disponibilidade atual no sistema da CAIXA.';
+  button.setAttribute('aria-label','Sobre a disponibilidade para captação');
+  button.setAttribute('aria-expanded','false');
+  button.setAttribute('aria-controls','rkCaptureInfoText');
+  button.title='Sobre a disponibilidade para captação';
+  const note=el('span','',message);note.id='rkCaptureInfoText';note.hidden=true;note.setAttribute('role','note');
+  const close=()=>{if(!note.hidden){note.hidden=true;button.setAttribute('aria-expanded','false');}};
+  button.addEventListener('click',()=>{if(!active())return;const open=note.hidden;note.hidden=!open;button.setAttribute('aria-expanded',String(open));});
+  wrap.addEventListener('keydown',e=>{if(e.key==='Escape'&&!note.hidden){e.preventDefault();close();button.focus();}});
+  document.addEventListener('click',e=>{if(!wrap.contains(e.target))close();});
+  wrap.append(button,note);
+ }
+ if(wrap.parentElement!==universe)universe.append(wrap);
+}
 function rkSync(){
  if(!active())return;
  const section=by('rankingsSection');
@@ -19646,11 +19666,13 @@ function rkSync(){
  rkDefaults();
  const universe=node('rkUniverseChips',bar);
  if(!universe.hasAttribute('role')){universe.setAttribute('role','group');universe.setAttribute('aria-label','Disponibilidade');}
- for(const [key,label] of [['todos','Todos os fundos'],['abertos','Abertos (cadastro)']]){
+ for(const [key,label] of [['todos','Todos os fundos'],['abertos','Abertos para captação']]){
   const b=d17Button(universe,key,label,()=>by('r932815Quick')?.querySelector('[data-r932814-universe="'+key+'"]')?.click());
   b.disabled=!!native(key).disabled;
   d17Pressed(b,nativeUniverse.value===key);
+  if(key==='abertos')b.title='Abertos segundo o cadastro disponível; confirme a disponibilidade atual no sistema da CAIXA.';
  }
+ rkCaptureInfo(universe);
  const oldUniverse=by('d12RankUniverse')?.closest('.d12-field');
  if(oldUniverse){oldUniverse.classList.add('rkLegacyUniverse');if(by('d12RankUniverse').open)by('d12RankUniverse').open=false;}
  let extra=by('rkAdvancedExtra');
@@ -19693,7 +19715,7 @@ function rankings(){
   native.value='abertos';native.dispatchEvent(new Event('change',{bubbles:true}));
  }
  const universeOptions=()=>source(u,'[data-r932814-universe]').filter(b=>['todos','abertos'].includes(b.dataset.r932814Universe));
- picker(bar,'d12RankUniverse','Disponibilidade',()=>universeOptions().map(b=>({key:b.dataset.r932814Universe,label:b.dataset.r932814Universe==='todos'?'Todos os fundos':'Captação aberta (cadastro)',default:b.dataset.r932814Universe==='todos',selected:native?.value===b.dataset.r932814Universe})),key=>universeOptions().find(x=>x.dataset.r932814Universe===key)?.click());
+ picker(bar,'d12RankUniverse','Disponibilidade',()=>universeOptions().map(b=>({key:b.dataset.r932814Universe,label:b.dataset.r932814Universe==='todos'?'Todos os fundos':'Abertos para captação',default:b.dataset.r932814Universe==='todos',selected:native?.value===b.dataset.r932814Universe})),key=>universeOptions().find(x=>x.dataset.r932814Universe===key)?.click());
 
  field(bar,'d12RankAudience','Público-alvo',a,'[data-r932815-audience]','Todos os públicos');
  bar.querySelector('#d12RankAudience')?.setAttribute('title','Classificação cadastral do público; não confirma elegibilidade individual.');
@@ -19730,7 +19752,7 @@ function rankings(){
  if(!root.hasAttribute('data-d12-ranking'))root.setAttribute('data-d12-ranking','');
 }
 let frame=0;
-function sync(){frame=0;if(!active()){root.removeAttribute('data-d12-catalog');root.removeAttribute('data-d12-ranking');root.removeAttribute('data-rk-step1');for(const f of fields.values())if(f.control.tagName==='DETAILS')f.control.open=false;return;}
+function sync(){frame=0;if(!active()){root.removeAttribute('data-d12-catalog');root.removeAttribute('data-d12-ranking');root.removeAttribute('data-rk-step1');const info=by('rkCaptureInfoText');if(info&&!info.hidden){info.hidden=true;by('rkCaptureInfoToggle')?.setAttribute('aria-expanded','false');}for(const f of fields.values())if(f.control.tagName==='DETAILS')f.control.open=false;return;}
  if(root.dataset.v875View==='catalogo')catalog();if(root.dataset.v875View==='rankings')rkSync();if(root.dataset.v875View==='comparador'){nativeField(by('comparWorkspaceCategoryV723'),'Categoria');nativeField(by('comparWorkspaceRiskV723'),'Perfil de risco');}}
 function schedule(){if(!frame)frame=requestAnimationFrame(sync);}
 function init(){
@@ -19836,6 +19858,23 @@ html[data-d06-desktop][data-rk-step1]:not([data-mobile-foundation-v932860]) #ran
 /* Ocultação somente visual após montagem; fontes continuam no DOM. */
 html[data-d06-desktop][data-rk-step1]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection #r932815Quick :is(.rkLegacyUniverse,#r932815Active,#d12RankTags){display:none!important}
 html[data-d06-desktop][data-rk-step1]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection #r932815Advanced>.ranking-risk-control-v198{display:none!important}
+}
+</style>
+
+<style id="desktop-d22-capture-info">
+#rkCaptureInfo{display:none!important}
+#rkCaptureInfoText[hidden]{display:none!important}
+@media(min-width:821px){
+html[data-d06-desktop][data-rk-step1]:not([data-mobile-foundation-v932860]) body #rankingsSection #rkUniverseChips #rkCaptureInfo{
+ display:inline-flex!important;align-items:center;position:relative;flex:0 0 auto
+}
+html[data-d06-desktop][data-rk-step1] body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection #rkCaptureInfoToggle{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;width:24px!important;min-width:24px!important;height:34px!important;min-height:34px!important;padding:0!important;border:0!important;border-radius:5px!important;background:transparent!important;color:var(--d11-muted,#aebbd0)!important;font:600 15px/1 Inter,system-ui,sans-serif!important;cursor:pointer
+}
+html[data-d06-desktop][data-rk-step1] #rkCaptureInfoToggle:focus-visible{outline:2px solid #e5a93c!important;outline-offset:1px}
+html[data-d06-desktop][data-rk-step1] #rkCaptureInfoText:not([hidden]){
+ display:block!important;position:absolute;top:calc(100% + 6px);left:0;z-index:290;width:260px;max-width:calc(100vw - 40px);box-sizing:border-box;padding:10px 12px;border:1px solid #344257;border-radius:8px;background:#111827;color:#e2e8f0;font:500 12px/1.5 Inter,system-ui,sans-serif;white-space:normal;overflow-wrap:anywhere;box-shadow:0 8px 20px #0007
+}
 }
 </style>
 
