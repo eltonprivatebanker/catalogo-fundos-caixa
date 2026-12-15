@@ -9566,14 +9566,17 @@ function fitTableV9291(){
  const head=$('tableHead')?.querySelector('tr'),body=$('tableBody'),tbl=$('mainTable');
  if(!head||!body||!tbl)return;
  if(!mq.matches){tbl.querySelector(':scope > colgroup[data-v9294-columns]')?.remove();tbl.removeAttribute('data-fit-v9291');return;}
- const weights={'expandir':2.2,'comparar':2.8,'Fundo':29,'Aplicacao Minima (R$)':10,'ADM.':6,'Conv / Pag':10,'Variacao Dia (%)':7,'Acum. Mes (%)':7,'Acum. Ano (%)':7,'Acum. 12M (%)':10,'Documentos':9};
+ const desktopD06=window.__desktopD06Active?.()===true;
+ const weights=desktopD06?{'expandir':2.2,'comparar':2.8,'Fundo':32.5,'Aplicacao Minima (R$)':9.5,'ADM.':5.5,'Conv / Pag':9.5,'Variacao Dia (%)':6.5,'Acum. Mes (%)':6.5,'Acum. Ano (%)':6.5,'Acum. 12M (%)':9.5,'Documentos':9}:{'expandir':2.2,'comparar':2.8,'Fundo':29,'Aplicacao Minima (R$)':10,'ADM.':6,'Conv / Pag':10,'Variacao Dia (%)':7,'Acum. Mes (%)':7,'Acum. Ano (%)':7,'Acum. 12M (%)':10,'Documentos':9};
  const cols=[...head.cells], keys=cols.map(th=>th.hasAttribute('data-adm-v929')?'ADM.':th.dataset.column||'');
  if(!keys.includes('Fundo')||!keys.includes('Documentos')||!keys.includes('ADM.')){tbl.querySelector(':scope > colgroup[data-v9294-columns]')?.remove();tbl.removeAttribute('data-fit-v9291');return;}
  const units=keys.map(k=>weights[k]||9),total=units.reduce((a,b)=>a+b,0);
- let group=tbl.querySelector(':scope > colgroup[data-v9294-columns]');const signature=JSON.stringify(keys);
+ // D16: colgroup, TH e TD usam a mesma largura; arredondamento cumulativo fecha 100%.
+ let cumulative=0,previous=0;const widths=units.map(u=>{if(!desktopD06)return (100*u/total).toFixed(5)+'%';cumulative+=u;const end=Math.round(10000000*cumulative/total),w=((end-previous)/100000).toFixed(5)+'%';previous=end;return w});
+ let group=tbl.querySelector(':scope > colgroup[data-v9294-columns]');const signature=desktopD06?JSON.stringify([keys,widths]):JSON.stringify(keys);
  if(!group){group=document.createElement('colgroup');group.setAttribute('data-v9294-columns','');tbl.insertBefore(group,tbl.tHead||tbl.firstChild)}
- if(group.dataset.signature!==signature){const frag=document.createDocumentFragment();units.forEach(u=>{const col=document.createElement('col');col.style.width=(100*u/total).toFixed(5)+'%';frag.append(col)});group.replaceChildren(frag);group.dataset.signature=signature;}
- function set(cell,i){const w=(100*units[i]/total).toFixed(5)+'%';if(cell.style.getPropertyValue('--v9291-col-width')!==w)cell.style.setProperty('--v9291-col-width',w);attr(cell,'data-fit-col-v9291',keys[i]||'other')}
+ if(group.dataset.signature!==signature){const frag=document.createDocumentFragment();widths.forEach(w=>{const col=document.createElement('col');col.style.width=w;frag.append(col)});group.replaceChildren(frag);group.dataset.signature=signature;}
+ function set(cell,i){const w=widths[i];if(cell.style.getPropertyValue('--v9291-col-width')!==w)cell.style.setProperty('--v9291-col-width',w);attr(cell,'data-fit-col-v9291',keys[i]||'other')}
  cols.forEach(set);
  for(const row of body.rows)if(row.hasAttribute('data-idx')&&row.cells.length===cols.length)[...row.cells].forEach(set);
  attr(tbl,'data-fit-v9291','true');
@@ -9597,7 +9600,8 @@ function initialGateV9293(){
   if(!mq.matches){releaseInitialV9293(tbl);return}
   if(initialStartV9293===null)initialStartV9293=now;
   const h=tbl.tHead?.rows[0],body=tbl.tBodies[0],rows=body?[...body.rows].filter(r=>r.hasAttribute('data-idx')):[];
-  const ready=h&&h.cells.length>0&&tbl.dataset.fitV9291==='true'&&[...h.cells].every(c=>c.hasAttribute('data-fit-col-v9291'))&&rows.every(r=>r.cells.length===h.cells.length&&[...r.cells].every(c=>c.hasAttribute('data-fit-col-v9291')));
+  const identityReady=!window.__desktopD06Active?.()||rows.every(r=>{const meta=r.querySelector('.fundo-cell-meta'),c=meta?.querySelector('.fundo-cnpj-sub');return !c||!!meta.querySelector('.fundo-identificacao-d16 .cnpj-copy-btn-v558')});
+ const ready=identityReady&&h&&h.cells.length>0&&tbl.dataset.fitV9291==='true'&&[...h.cells].every(c=>c.hasAttribute('data-fit-col-v9291'))&&rows.every(r=>r.cells.length===h.cells.length&&[...r.cells].every(c=>c.hasAttribute('data-fit-col-v9291')));
   if(ready&&tbl.getClientRects().length){
    const dimensions=n=>{const r=n.getBoundingClientRect();return [r.x,r.y,r.width,r.height].map(x=>Math.round(x*10)/10).join(',')};
    const geometry=[dimensions(tbl),...Array.from(h.cells,dimensions),rows.length,rows.length?dimensions(rows[0]):'',rows.length?dimensions(rows[rows.length-1]):''].join('|');
@@ -9612,7 +9616,7 @@ function initialGateV9293(){
 }
 let queued=false;
 let geometryBusyV9294=false;
-function commitGeometryV9294(d){if(geometryBusyV9294)return;geometryBusyV9294=true;try{window.__catalogDecorateApplicationV9294?.();window.__catalogPolishMetadataV9294?.();table(typeof d==='string'?d:cvmDate());fitTableV9291();initialGateV9293()}finally{geometryBusyV9294=false}}
+function commitGeometryV9294(d){if(geometryBusyV9294)return;geometryBusyV9294=true;try{window.__catalogDecorateApplicationV9294?.();window.__catalogPolishMetadataV9294?.();table(typeof d==='string'?d:cvmDate());if(window.__desktopD06Active?.()||$('tableBody')?.querySelector('.fundo-identificacao-d16'))window.__catalogSyncDesktopCodesV9294?.();fitTableV9291();initialGateV9293()}finally{geometryBusyV9294=false}}
 window.__catalogCommitGeometryV9294=commitGeometryV9294;
 function update(){queued=false;const d=cvmDate();banner();navigation();kpi();text($('cvmBaseDateV929'),d||'Indisponível');text($('v93283HomeDate'),d||'Indisponível');commitGeometryV9294(d)}
 function schedule(){if(!queued){queued=true;requestAnimationFrame(update)}}
@@ -18552,6 +18556,14 @@ html.v875-real[data-v875-view="catalogo"] body #sec-fundos #fundFilterShell #sea
 #desktopSearchHelpD01 strong{font-weight:650;color:#eef2fb}
 #tableBody .fundo-cell-meta .d04-fund-code{display:inline-flex;align-items:center;white-space:nowrap;border:1px solid #43516a;border-radius:5px;padding:3px 5px;background:#151e2c;color:#e5b45e;font:500 11px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;vertical-align:middle;flex:none}
 #tableBody .fundo-cell-meta{flex-wrap:wrap}
+/* D16: identificação desktop indivisível; avisos financeiros continuam fora do grupo. */
+html[data-d06-desktop] body #sec-fundos #mainTable#mainTable#mainTable#mainTable#mainTable #tableBody .fundo-identificacao-d16{display:flex!important;flex:0 0 100%!important;align-items:center!important;flex-wrap:nowrap!important;gap:2px!important;min-width:0!important;max-width:100%!important;white-space:nowrap!important;box-sizing:border-box!important}
+html[data-d06-desktop] body #sec-fundos #mainTable#mainTable#mainTable#mainTable#mainTable #tableBody .fundo-identificacao-d16>*{flex:none!important;white-space:nowrap!important;box-sizing:border-box!important}
+html[data-d06-desktop] body #sec-fundos #mainTable#mainTable#mainTable#mainTable#mainTable #tableBody .fundo-identificacao-d16 .fundo-cat-badge{padding-inline:4px!important}
+html[data-d06-desktop] body #sec-fundos #mainTable#mainTable#mainTable#mainTable#mainTable #tableBody .fundo-identificacao-d16 .d04-fund-code{padding:2px 3px!important}
+html[data-d06-desktop] body #sec-fundos #mainTable#mainTable#mainTable#mainTable#mainTable #tableBody .fundo-identificacao-d16 .fundo-cnpj-sub{padding-inline:4px!important}
+html[data-d06-desktop] body #sec-fundos #mainTable#mainTable#mainTable#mainTable#mainTable[data-fit-v9291=true] :is(th,td):is([data-fit-col-v9291="Aplicacao Minima (R$)"],[data-fit-col-v9291="Conv / Pag"]){padding-inline:4px!important;white-space:nowrap!important}
+html[data-d06-desktop] body #sec-fundos #mainTable#mainTable#mainTable#mainTable#mainTable[data-fit-v9291=true] th[data-application-v907] button{white-space:nowrap!important}
 #desktopOutsideD01 button.d01-row,#desktopHomeSearchD01 button.d01-row{display:flex!important;align-items:center;justify-content:space-between;gap:8px 16px;padding:12px 14px!important;margin:5px 0;width:100%;min-width:0;box-sizing:border-box;text-align:left!important;border:1px solid #29364a!important;border-radius:9px;background:#151e2c!important;cursor:pointer}
 #desktopOutsideD01 button.d01-row:hover,#desktopHomeSearchD01 button.d01-row:hover{background:#1b2839!important;border-color:#a38249!important}
 #desktopOutsideD01 .d01-row>span:first-child,#desktopHomeSearchD01 .d01-row>span:first-child{min-width:0;overflow-wrap:anywhere}
@@ -18691,10 +18703,23 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
   a.push(...(window.__desktopD05?.labels('catalogo')||[]));
   return a;
  }
+ function unwrapDesktopIdentityD16(){document.querySelectorAll('#tableBody .fundo-identificacao-d16').forEach(group=>group.replaceWith(...group.childNodes));}
  function syncDesktopCodes(){
+  const active=window.__desktopD06Active?.()===true;if(!active)unwrapDesktopIdentityD16();if(!mq.matches)return;
   const byCnpj=new Map();for(const r of rows()){const key=cnpj(r),label=codeLabel(r);if(key.length!==14||!label)continue;if(!byCnpj.has(key))byCnpj.set(key,label);else if(byCnpj.get(key)!==label)byCnpj.set(key,null);}
-  document.querySelectorAll('#tableBody .fundo-cell-meta').forEach(meta=>{const c=meta.querySelector('.fundo-cnpj-sub'),key=c?.textContent.replace(/\D/g,'')||'',label=byCnpj.get(key),old=meta.querySelector('.d04-fund-code');if(!label){old?.remove();return;}if(old){if(old.textContent!==label)old.textContent=label;return;}const badge=el('span',label,'d04-fund-code');badge.title=label;c.before(badge);});
+  document.querySelectorAll('#tableBody .fundo-cell-meta').forEach(meta=>{
+   const c=meta.querySelector('.fundo-cnpj-sub'),key=c?.textContent.replace(/\D/g,'')||'';let label=byCnpj.get(key);
+   // CNPJ compartilhado: a identidade da linha em filtered distingue os produtos.
+   if(active&&key.length===14){const idx=meta.closest('tr[data-idx]')?.dataset.idx,r=idx!=null?results()[Number(idx)]:null;if(r&&cnpj(r)===key)label=codeLabel(r)||label;}
+   let badge=meta.querySelector('.d04-fund-code');if(!label){badge?.remove();badge=null;}else{if(!badge){badge=el('span',label,'d04-fund-code');c.before(badge);}if(badge.textContent!==label)badge.textContent=label;if(badge.title!==label)badge.title=label;}
+   if(!active)return;
+   const cat=meta.querySelector('.fundo-cat-badge'),copy=meta.querySelector('.cnpj-copy-btn-v558');if(!cat||!c)return;
+   let group=meta.querySelector(':scope > .fundo-identificacao-d16');if(!group){group=el('div','','fundo-identificacao-d16');cat.before(group);}
+   // V558 cria o botão e mantém seu evento; insertAdjacentElement após CNPJ cai neste grupo.
+   const ordered=[cat,badge,c,copy].filter(Boolean);if(group.children.length!==ordered.length||ordered.some((n,i)=>group.children[i]!==n))group.append(...ordered);
+  });
  }
+ window.__catalogSyncDesktopCodesV9294=syncDesktopCodes;
  function syncCatalog(){
   mountCatalog();syncDesktopCodes();const panel=by('desktopOutsideD01');if(!panel)return;
   const input=by('searchInput'),q=query();if(input&&input.value.trim()!==q)return;
@@ -18736,7 +18761,7 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
   ['desktopHomeSearchD01','desktopSearchHelpD01','desktopOutsideD01','desktopCatalogTitleD021'].forEach(id=>by(id)?.remove());
   const input=by('searchInput');if(input&&original){for(const [attr,value] of [['placeholder',original.placeholder],['aria-describedby',original.description]]){if(value===null)input.removeAttribute(attr);else input.setAttribute(attr,value);}}
   for(const [node,value] of scopeText)node.textContent=value;scopeText.clear();
-  document.querySelectorAll('#tableBody .d04-fund-code').forEach(n=>n.remove());
+  unwrapDesktopIdentityD16();document.querySelectorAll('#tableBody .d04-fund-code').forEach(n=>n.remove());
   original=null;lastHome='';lastOutside='';
  }
  mq.addEventListener('change',()=>mq.matches?enable():disable());
@@ -18888,7 +18913,7 @@ function amount(v){if(v==null||String(v).trim()==='')return null;if(typeof v==='
 window.__desktopD06MinimumConfirmed=(r,n)=>{const m=typeof obterMetaFundo==='function'?obterMetaFundo(r):null;return !!m&&amount(m.vr_aplicacao_inicial)===n;};
 const warned=new Set();window.__desktopD06WarnMinimum=(r,n)=>{const k=String(r.codfundo||r.CNPJ||r.Fundo||'sem código');if(!warned.has(k)){warned.add(k);console.warn('[D07] Aplicação inicial a confirmar na fonte',k,n);}};
 const originals=new Map();function labelsSync(){for(const el of document.querySelectorAll('[data-preset="renda-fixa-curto-prazo"],[data-r932815-category="renda-fixa-curto-prazo"]')){if(!originals.has(el))originals.set(el,el.textContent);const label=active()?labels['RENDA FIXA CURTO PRAZO']:originals.get(el);if(el.textContent!==label)el.textContent=label;}}
-function sync(){const desktop=active();root.toggleAttribute('data-d06-desktop',desktop);if(desktop&&meta){document.title='Catálogo de Fundos CAIXA · '+meta.content;}else document.title=originalTitle;labelsSync();}
+function sync(){const desktop=active(),changed=root.hasAttribute('data-d06-desktop')!==desktop;root.toggleAttribute('data-d06-desktop',desktop);if(desktop&&meta){document.title='Catálogo de Fundos CAIXA · '+meta.content;}else document.title=originalTitle;labelsSync();if(changed&&document.getElementById('mainTable')?.tBodies[0]?.rows.length)window.__catalogCommitGeometryV9294?.();}
 sync();document.addEventListener('DOMContentLoaded',sync,{once:true});mq.addEventListener('change',sync);coarse.addEventListener('change',sync);
 })();
 </script>
