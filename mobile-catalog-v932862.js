@@ -463,7 +463,7 @@ function refineDetails(card){
  metrics.querySelectorAll('.fund-detail-row-v468').forEach(el=>{
   const label=el.querySelector('.fund-metric-label'),spec=labels[norm(label?.textContent)];
   if(spec){
-   detailOrder(el,spec[1]);if(spec[1]===21)cotaMetric=el;
+   detailOrder(el,spec[1]===22?24:spec[1]);if(spec[1]===21)cotaMetric=el;
    const value=el.querySelector('.fund-metric-value');
    if(spec[1]===21&&value&&!value.children.length){
      mobileCopy(label,spec[0]);
@@ -496,6 +496,8 @@ function refineDetails(card){
    const value='Ref.: '+date;if(node.textContent!==value)node.textContent=value;
   }else node?.remove();
  }
+ // R258: referência explícita da própria cota, sem alterar sua precisão ou fonte.
+ if(cotaMetric){const ref=cotaMetric.querySelector('.mc8622-date');if(ref&&date)mobileCopy(ref,'Data da cota: '+date);}
  const factLabels={
   'referencia':['Benchmark / referência',24],'benchmark / referencia':['Benchmark / referência',24],'benchmark':['Benchmark / referência',24],
   'estrategia':['Estratégia',25], 'tributacao':['Tributação',26],
@@ -504,7 +506,7 @@ function refineDetails(card){
  grid.querySelectorAll('.fund-fact-mobile-v235').forEach(el=>{
   const label=el.querySelector(':scope > span'),spec=factLabels[norm(label?.textContent)];
   if(spec){
-   mobileCopy(label,spec[1]===24?'Benchmark':spec[0]);detailOrder(el,spec[1],spec[1]===45||spec[1]===46);
+   mobileCopy(label,spec[1]===24?'Benchmark':spec[0]);detailOrder(el,spec[1]===24?26:spec[1]===26?27:spec[1],spec[1]===45||spec[1]===46);
    const value=el.querySelector(':scope > strong');
    if(spec[1]===26&&value&&!value.children.length){
     const tax={'LONGO PRAZO':'Longo prazo','CURTO PRAZO':'Curto prazo','AÇÕES':'Ações','ACOES':'Ações','ISENTO':'Isento','ISENTA':'Isenta'};
@@ -590,6 +592,7 @@ function refineDetails(card){
  mobileStyle(close,'height','44px');mobileStyle(close,'min-height','44px');mobileStyle(close,'padding','4px 8px');mobileStyle(close,'border','0');mobileStyle(close,'background','transparent');
  panel.setAttribute('data-mc8622-ready','');
  const docs=panel.querySelector('.fund-card-docs-list'),official=panel.querySelector('.fund-card-docs-page-v235'),quick=card.querySelector('.fund-card-list-actions .fund-card-page-btn');
+ if(quick?.href){try{const host=new URL(quick.href).hostname.toLowerCase();if(/(?:^|\.)caixa\.gov\.br$|(?:^|\.)caixaasset\.com\.br$/.test(host)){for(const n of quick.childNodes)if(n.nodeType===3&&n.textContent.trim()==='Página')mobileCopy(n,' Página oficial');}}catch(_){}}
  if(docs&&official&&quick?.href&&official.href===quick.href){if(card.hasAttribute('data-r256-doc'))mobileStyle(official,'display','inline-flex');else mobileStyle(official,'display','none');}
  refineSections(panel,card);
 }
