@@ -433,7 +433,9 @@ function mc244Sync(card){
  if(link.getAttribute('href')!==doc.url)link.setAttribute('href',doc.url);
  if(link.title!==doc.evidence)link.title=doc.evidence;
  const note=link.querySelector('.mc246-doc-note');
- if(note){const label=doc.pending?'Verificação pendente':'';if(note.textContent!==label)note.textContent=label;note.hidden=!doc.pending;}
+ // R247: fonte visível; situação de auditoria mantida no title e no atributo técnico.
+ if(note){const label='PDF · Fonte CAIXA';if(note.textContent!==label)note.textContent=label;note.hidden=false;}
+ link.dataset.documentAudit=doc.pending?'pending':'confirmed';
  card.setAttribute('data-mc244-boletim','');
 }
 function refineDetails(card){

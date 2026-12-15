@@ -189,6 +189,10 @@ function openAboutR182(){
   const q=selector=>d.querySelector(selector);
   const loaded=readReleaseR182(document);
   const diag=document.createElement('div');diag.className='ra182-tech';diag.innerHTML='<span>Último gesto</span><strong id="radarSwipeDiagnosticR220" style="text-align:right;max-width:60%;overflow-wrap:anywhere"></strong>';q('.ra196-tech-values').append(diag);diag.querySelector('strong').textContent=swipeStatus;
+  // R247 — transparência da auditoria documental na área técnica mobile.
+  const docAudit=document.createElement('div');docAudit.style.cssText='border-top:1px solid var(--radar-border,#344155);margin-top:8px;padding-top:10px;font-size:12px;line-height:1.5;white-space:normal;overflow-wrap:anywhere;color:var(--radar-muted,#aebbd0)';
+  docAudit.innerHTML='<strong style="display:block;color:var(--radar-text,#e5edf8);margin-bottom:4px">Auditoria dos boletins comerciais</strong><span>Os links são cadastrados na base documental CAIXA. A abertura de alguns PDFs não pôde ser confirmada automaticamente (HTTP 403). Links identificados como incorretos ou inexistentes continuam bloqueados. O status individual está disponível na auditoria.</span><a href="./laboratorio-integracao/auditoria_documentos_v9276.json" target="_blank" rel="noopener" style="display:block;margin-top:8px;color:var(--radar-accent,#82b8dc)">Consultar auditoria documental ↗</a>';
+  q('.ra196-tech-values').append(docAudit);
   q('.ra182-version').textContent=loaded?.version||'Não identificada';
   q('.ra182-date').textContent=loaded?loaded.date.split('-').reverse().join('/'):'—';
   q('.ra182-tech strong').textContent=loaded?.revision||'—';
