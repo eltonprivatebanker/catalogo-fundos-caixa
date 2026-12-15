@@ -115,10 +115,9 @@ function sync(){
  const active=root.dataset.v875View||'inicio';
  const status=header.querySelector('.mf860-status');
  if(status){
-  const market=active==='mercado';
-  status.hidden=market;
-  if(market){if(status.style.getPropertyValue('display')!=='none'||status.style.getPropertyPriority('display')!=='important')status.style.setProperty('display','none','important');status.dataset.r255Hidden='1';}
-  else if(status.dataset.r255Hidden==='1'){status.style.removeProperty('display');delete status.dataset.r255Hidden;}
+  // R256 — cabeçalho uniforme; a referência financeira fica junto ao conteúdo.
+  status.hidden=true;
+  if(status.style.getPropertyValue('display')!=='none'||status.style.getPropertyPriority('display')!=='important')status.style.setProperty('display','none','important');
  }
  if(marketDates){
   const route=active==='mercado'?'mercado/'+(root.dataset.v875Market||'indicadores'):active;

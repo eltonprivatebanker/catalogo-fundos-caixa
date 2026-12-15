@@ -569,7 +569,7 @@ function refineDetails(card){
  detailOrder(operationNote,50,true);
  mobileCopy(operationNote,'Após o horário-limite, as solicitações poderão ser processadas no próximo dia útil.'+(row?.__fundosMeta?' Fonte: cadastro comercial CAIXA Asset.':''));
  for(const el of panel.children){
-  if(el.classList.contains('mc244-boletim')||el===metrics||el===facts||el===head||el===liquidity||el===autoFact||el===unitNote||el.classList.contains('mc8622-close')||el.classList.contains('mc863-section')||el.classList.contains('mc123DetailContext'))continue;
+  if(el.classList.contains('mc244-boletim')||el===metrics||el===facts||el===head||el===liquidity||el===autoFact||el===unitNote||el.classList.contains('mc8622-close')||el.classList.contains('mc863-section')||el.classList.contains('mc123DetailContext')||el.classList.contains('r256-legal')||el.classList.contains('r256-official-page'))continue;
   detailOrder(el,el.classList.contains('v9328-detail')?55:el.matches('.fund-card-mobile-docs,.fund-card-docs-empty')?60:el.classList.contains('fund-card-mobile-detail')?70:75,true);
  }
  const note=panel.querySelector('.fund-quick-note-title');
@@ -590,7 +590,7 @@ function refineDetails(card){
  mobileStyle(close,'height','44px');mobileStyle(close,'min-height','44px');mobileStyle(close,'padding','4px 8px');
  panel.setAttribute('data-mc8622-ready','');
  const docs=panel.querySelector('.fund-card-docs-list'),official=panel.querySelector('.fund-card-docs-page-v235'),quick=card.querySelector('.fund-card-list-actions .fund-card-page-btn');
- if(docs&&official&&quick?.href&&official.href===quick.href)mobileStyle(official,'display','none');
+ if(docs&&official&&quick?.href&&official.href===quick.href){if(card.hasAttribute('data-r256-doc'))mobileStyle(official,'display','inline-flex');else mobileStyle(official,'display','none');}
  refineSections(panel,card);
 }
 // V932.8.63 — controles de apresentação sobre os campos existentes.
@@ -728,11 +728,12 @@ function refineCardHierarchy(card){
   const original=app.textContent;
   const match=original.match(/^\s*Aplicação inicial:\s*(.+)\s*$/i);
   if(match){
-   const label=document.createElement('span');label.className='mc864-app-label';label.textContent='Aplicação inicial';
+   const label=document.createElement('span');label.className='mc864-app-label';label.textContent='Aplicação mínima inicial';
    const value=document.createElement('strong');value.className='mc864-app-value';value.textContent=match[1].trim();
    appOriginals.set(app,original);app.replaceChildren(label,value);
   }
  }
+ mobileCopy(card.querySelector('.fund-card-perf-short-v68>span:nth-child(3)>small'),'No ano');
  const labels=card.querySelectorAll('.fund-card-perf-highlight-v68 .fund-card-perf-main-v68>small');
  for(const el of labels){
   mobileCopy(el,el.closest('.cdi')?'% do CDI em 12M':'Rentabilidade 12M');
@@ -750,13 +751,68 @@ function clearDetailPresentation(){
   el.removeAttribute('data-mc8622-order');el.removeAttribute('data-mc8622-wide');el.removeAttribute('data-mc8622-ready');
  });
 }
+
+// R256 — resumo comercial único, usando o registro individual do fundo.
+function r256Summary(card){
+ const row=rowFor(card)?.row,left=card.querySelector('.fund-card-list-left'),app=left?.querySelector('.application-min-v902'),name=left?.querySelector('.fund-card-list-name');
+ if(!row||!left)return;
+ const cota=mc242Cota(String(row['Cota (R$)']??'').trim()),rawDate=String(row['Data Rentabilidade Ref']??'').trim();
+ const date=/^\d{2}\/\d{2}\/\d{4}$/.test(rawDate)?rawDate:/^\d{4}-\d{2}-\d{2}$/.test(rawDate)?rawDate.split('-').reverse().join('/'):'';
+ const initial=app?.querySelector('.mc864-app-value')?.textContent.trim()||'—';
+ const sig=JSON.stringify([initial,cota,date]);
+ let summary=left.querySelector('.r256-commercial-summary');
+ if(!summary){summary=document.createElement('div');summary.className='r256-commercial-summary';if(app)app.after(summary);else left.append(summary);}
+ if(summary.dataset.signature!==sig){
+  const field=(label,value,note)=>{const box=document.createElement('div'),l=document.createElement('small'),v=document.createElement('strong');l.textContent=label;v.textContent=value;box.append(l,v);if(note){const n=document.createElement('small');n.textContent=note;box.append(n);}return box;};
+  summary.replaceChildren(field('Aplicação mínima inicial',initial),field('Valor da cota',cota||'—',cota?(date?'Ref.: '+date:'Data não informada'):'Cota não disponível'));summary.dataset.signature=sig;
+ }
+ card.setAttribute('data-r256-summary','');card.toggleAttribute('data-r256-cota',!!(cota&&date));
+ if(name){
+  const full=name.textContent.trim();let short=full;
+  try{if(typeof catalogShortFundNameV594==='function')short=mc121Name(catalogShortFundNameV594(row.Fundo)||full);}catch(e){}
+  let n=left.querySelector('.r256-short-name');
+  if(short&&short!==full){if(!n){n=document.createElement('div');n.className='r256-short-name';name.after(n);}if(n.textContent!==short)n.textContent=short;card.setAttribute('data-r256-short','');}
+  else{n?.remove();card.removeAttribute('data-r256-short');}
+ }
+}
+function r256Legal(card){
+ const panel=card.querySelector('.fund-card-list-expanded'),full=card.querySelector('.fund-card-list-name')?.textContent.trim();
+ if(!panel||!full||!card.classList.contains('open'))return;
+ let legal=panel.querySelector('.r256-legal');
+ if(!legal){legal=document.createElement('div');legal.className='r256-legal';panel.append(legal);}
+ if(legal.textContent!==full)legal.textContent=full;detailOrder(legal,1,true);
+}
+function r256QuickDoc(card){
+ const actions=card.querySelector('.fund-card-list-actions'),panel=card.querySelector('.fund-card-list-expanded');
+ if(!actions||!panel)return;
+ const page=actions.querySelector('.fund-card-page-btn'),doc=mc244Boletim(rowFor(card)?.row,card);
+ let quick=actions.querySelector('.r256-quick-doc');
+ if(!doc){quick?.remove();card.removeAttribute('data-r256-doc');return;}
+ if(!quick){quick=document.createElement('a');quick.className='r256-quick-doc';quick.target='_blank';quick.rel='noopener';quick.textContent='Boletim Comercial';quick.addEventListener('click',e=>e.stopPropagation());actions.prepend(quick);}
+ if(quick.getAttribute('href')!==doc.url)quick.href=doc.url;
+ if(quick.title!==doc.evidence)quick.title=doc.evidence;quick.dataset.documentAudit=doc.pending?'pending':'confirmed';
+ const existing=panel.querySelector('.fund-card-docs-page-v235');
+ let official=panel.querySelector('.r256-official-page');
+ if(page?.href&&!existing&&!official){official=document.createElement('a');official.className='r256-official-page';official.href=page.href;official.target='_blank';official.rel='noopener';official.textContent='Página oficial do fundo ↗';official.addEventListener('click',e=>e.stopPropagation());const docs=panel.querySelector('.fund-card-docs-list');if(docs)docs.append(official);else{panel.append(official);detailOrder(official,60,true);}}
+ if(official&&page?.href&&official.getAttribute('href')!==page.href)official.href=page.href;
+ card.toggleAttribute('data-r256-doc',!!(existing||official||!page));
+}
+function r256Clean(){
+ if(!cards)return;
+ cards.querySelectorAll('.r256-commercial-summary,.r256-short-name,.r256-legal,.r256-quick-doc,.r256-official-page').forEach(n=>n.remove());
+ cards.querySelectorAll('[data-r256-summary],[data-r256-cota],[data-r256-short],[data-r256-doc]').forEach(n=>{for(const k of ['summary','cota','short','doc'])n.removeAttribute('data-r256-'+k);});
+}
+
 function present(card){
  restoreDetailState(card);
  presentAuto(card);
  const code=mc136ProductCode(rowFor(card)?.row,card),chip=card.querySelector('.fund-code-chip');
  if(code&&chip)mobileCopy(chip,mc161CodeText(code));
  refineCardHierarchy(card);
+ r256Summary(card);
  mc244Sync(card);
+ r256QuickDoc(card);
+ r256Legal(card);
  refineDetails(card);
  const risk=card.querySelector('.fund-card-list-tags .perfil-chip');
  if(risk){
@@ -885,7 +941,7 @@ function mc120Metrics(card){
  const map={
   dia:read('Dia','.fund-card-perf-short-v68>span:nth-child(1)>strong'),
   mes:read('Mês','.fund-card-perf-short-v68>span:nth-child(2)>strong'),
-  ano:read('Ano','.fund-card-perf-short-v68>span:nth-child(3)>strong'),
+  ano:read('No ano','.fund-card-perf-short-v68>span:nth-child(3)>strong'),
   m12:read('12M','.fund-card-perf-highlight-v68>span:not(.cdi)>strong'),
   cdi:read('% CDI 12M','.fund-card-perf-highlight-v68>.cdi>strong'),
   app:read('Aplic. inicial','.mc864-app-value')
@@ -1113,7 +1169,7 @@ function sync(){
 }
 function schedule(){if(!queued){queued=true;requestAnimationFrame(sync);}}
 function disable(){
- mc137SearchRestore();mc120Disable();
+ r256Clean();mc137SearchRestore();mc120Disable();
  mc868RestoreMenus();
  mc870PaginationObserver?.disconnect();mc870PaginationObserver=null;mc870Chips?.remove();mc870Chips=null;mc870Pager?.remove();mc870Pager=null;
  observer?.disconnect();observer=null;searchObserver?.disconnect();searchObserver=null;searchJump?.remove();searchJump=null;$('mc154FooterTop')?.remove();restoreCardHierarchy();restoreCopy();clearDetailPresentation();open(false);toolbar?.remove();quickExclusion?.remove();quickExclusion=null;autoQuick?.remove();autoQuick=null;cards?.querySelectorAll('.mc135AutoMark').forEach(n=>n.remove());status?.remove();filterFooter?.remove();filterFooter=filterApply=null;exclusionBox?.remove();exclusionBox=null;
@@ -1173,7 +1229,7 @@ function r248Facts(target,selectors){
  for(const selector of selectors)for(const field of document.querySelectorAll('#fspotFacts '+selector+' .ranking-v794-card')){
   const label=field.querySelector(':scope > span')?.textContent.trim()||'';
   const value=field.querySelector(':scope > strong')?.textContent.trim()||'—';
-  const map={'Conversão do resgate':'Cotização do resgate','Pagamento do resgate':'Liquidação do resgate','Adiantamento':'Antecipação de resgate','Referência':'Benchmark','Aplicação mínima':'Aplicação inicial','Horário limite':'Horários-limite','Código do fundo':'Código do fundo','Captação':'Novas aplicações'};
+  const map={'Conversão do resgate':'Cotização do resgate','Pagamento do resgate':'Liquidação do resgate','Adiantamento':'Antecipação de resgate','Referência':'Benchmark','Aplicação mínima':'Aplicação mínima inicial','Horário limite':'Horários-limite','Código do fundo':'Código do fundo','Captação':'Novas aplicações'};
   const item=r248El('div','r248-fact');
   const actualCode=label==='Código do fundo'?mc136ProductCode(r248Row,null):null;
   const displayLabel=actualCode?actualCode.label:map[label]||label;
