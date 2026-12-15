@@ -1,10 +1,6 @@
 name: Homologacao isolada motor V934.2
 on:
-  push:
-    branches: [homologacao-motor-financeiro-v934-2]
-    paths:
-      - 'laboratorio-integracao/**'
-      - '.github/workflows/homologacao-motor-v934-2.yml'
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read
