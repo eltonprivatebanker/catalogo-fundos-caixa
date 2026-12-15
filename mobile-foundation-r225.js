@@ -113,7 +113,13 @@ function sync(){
  queued=false;if(!mq.matches||!nav||!header)return;
  compactHome();
  const active=root.dataset.v875View||'inicio';
- const status=header.querySelector('.mf860-status');if(status)status.hidden=active==='mercado';
+ const status=header.querySelector('.mf860-status');
+ if(status){
+  const market=active==='mercado';
+  status.hidden=market;
+  if(market){if(status.style.getPropertyValue('display')!=='none'||status.style.getPropertyPriority('display')!=='important')status.style.setProperty('display','none','important');status.dataset.r255Hidden='1';}
+  else if(status.dataset.r255Hidden==='1'){status.style.removeProperty('display');delete status.dataset.r255Hidden;}
+ }
  if(marketDates){
   const route=active==='mercado'?'mercado/'+(root.dataset.v875Market||'indicadores'):active;
   if(route!==marketDatesRoute){marketDates.open=false;marketDatesRoute=route;}
