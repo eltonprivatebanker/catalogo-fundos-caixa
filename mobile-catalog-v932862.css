@@ -348,12 +348,18 @@ html[data-mobile-catalog-v932862].v875-real[data-v875-view="catalogo"] body #sec
 @media(max-width:820px){
 html[data-mobile-catalog-v932862] #mobileFundCards .fund-card-mobile-v26[data-mc244-boletim] .fund-card-boletim-quick-btn,
 html[data-mobile-catalog-v932862] #mobileFundCards .fund-card-mobile-v26[data-mc244-boletim] .fund-card-docs-empty{display:none!important}
-html[data-mobile-catalog-v932862].v875-real[data-v875-view="catalogo"] body #sec-fundos#sec-fundos#sec-fundos#sec-fundos#sec-fundos #mobileFundCards#mobileFundCards#mobileFundCards#mobileFundCards#mobileFundCards .fund-card-mobile.fund-card-mobile-v26.open .fund-card-list-expanded[data-mc8622-ready] .fund-card-mobile-docs>.mc244-boletim{
+html[data-mobile-catalog-v932862].v875-real[data-v875-view="catalogo"] body #sec-fundos#sec-fundos#sec-fundos#sec-fundos#sec-fundos #mobileFundCards#mobileFundCards#mobileFundCards#mobileFundCards#mobileFundCards .fund-card-mobile.fund-card-mobile-v26.open .fund-card-list-expanded[data-mc8622-ready] .fund-card-mobile-docs .fund-card-docs-list>a.mc244-boletim{
  display:flex!important;align-items:center!important;justify-content:center!important;
  min-height:44px!important;width:100%!important;box-sizing:border-box!important;
- margin:6px 0!important;padding:8px!important;
+ grid-column:1/-1!important;margin:0!important;padding:8px!important;
  border:1px solid var(--radar-accent,#82b8dc)!important;border-radius:8px!important;
  background:var(--radar-control,#161e2e)!important;color:var(--radar-accent,#82b8dc)!important;
  font:650 12px/1.35 Inter,system-ui,sans-serif!important;text-align:center!important;white-space:normal!important;
 }
+}
+
+/* R245: a contagem de documentos secundários ignora o boletim de largura total. */
+@media(max-width:820px){
+html[data-mobile-catalog-v932862].v875-real[data-v875-view="catalogo"] body #sec-fundos#sec-fundos#sec-fundos#sec-fundos#sec-fundos#sec-fundos#sec-fundos #mobileFundCards#mobileFundCards#mobileFundCards#mobileFundCards#mobileFundCards#mobileFundCards .fund-card-mobile.fund-card-mobile-v26.open .fund-card-list-expanded[data-mc8622-ready] .fund-card-docs-list:has(>a.mc244-boletim)>a:not(.mc244-boletim):last-child:nth-child(odd){grid-column:auto!important}
+html[data-mobile-catalog-v932862].v875-real[data-v875-view="catalogo"] body #sec-fundos#sec-fundos#sec-fundos#sec-fundos#sec-fundos#sec-fundos#sec-fundos #mobileFundCards#mobileFundCards#mobileFundCards#mobileFundCards#mobileFundCards#mobileFundCards .fund-card-mobile.fund-card-mobile-v26.open .fund-card-list-expanded[data-mc8622-ready] .fund-card-docs-list:has(>a.mc244-boletim)>a:not(.mc244-boletim):last-child:nth-child(even){grid-column:1/-1!important}
 }

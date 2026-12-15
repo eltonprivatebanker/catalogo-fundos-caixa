@@ -366,46 +366,49 @@ function mc242Cota(raw){
  return 'R$ '+integer+','+fraction.padEnd(2,'0');
 }
 // R244 — Boletim Comercial dentro dos documentos, sem alterar a base ou o desktop.
-function mc244Boletim(row){
- if(!row)return null;
- const isBoletim=d=>d?.csvKey==='doc_boletim'||/boletim comercial|l[aâ]mina comercial/i.test(String(d?.label||''));
+function mc244Boletim(row,card){
  const validUrl=raw=>{try{const u=new URL(raw);return u.protocol==='https:'&&u.hostname==='www.caixa.gov.br'&&!u.username&&!u.password&&!u.port&&/^\/downloads\/aplicacao-financeira-laminas-comerciais\/LAC_\d+\.pdf$/i.test(u.pathname)?u.href:'';}catch(e){return '';}};
- try{
-  const docs=typeof obterDocsFundoCompactos==='function'?obterDocsFundoCompactos(row):[];
-  const found=docs.find(d=>isBoletim(d)&&validUrl(d.url));
-  if(found)return {url:validUrl(found.url),evidence:'Cadastro documental'};
-  // Evidência pontual: PDF LAC_6445 aberto no celular, nov/2026,
-  // CNPJ 29.157.520/0001-94; auditoria HTTP 403 não comprova inexistência.
-  const cnpj=String(row.CNPJ||'').replace(/\D/g,'');
-  const code=String(row.codfundo||'').trim().replace(/^0+(?=\d)/,'');
-  if(cnpj==='29157520000194'&&code==='6445'&&typeof v9276DocumentInfo==='function'){
-   const entry=v9276DocumentInfo(row).list.find(d=>isBoletim(d)&&['candidate','registered','verified'].includes(d.state)&&validUrl(d.url)&&/\/LAC_6445\.pdf$/i.test(new URL(d.url).pathname));
-   if(entry)return {url:validUrl(entry.url),evidence:'Documento CAIXA conferido no celular'};
-  }
- }catch(e){}
- return null;
+ const isBoletim=d=>d?.csvKey==='doc_boletim'||/boletim comercial|l[aâ]mina comercial/i.test(String(d?.label||''));
+ const digits=v=>String(v??'').replace(/\D/g,'');
+ const code=String(mc136ProductCode(row,card)?.value||'').replace(/^0+(?=\d)/,'');
+ const cnpj=digits(row?.CNPJ)||digits(card?.querySelector('.fund-cnpj-value-mobile-v238')?.textContent);
+ // R245: evidência documental específica do usuário, independente da auditoria HTTP.
+ if(cnpj==='29157520000194'&&code==='6445'){
+  return {url:'https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6445.pdf',evidence:'Documento CAIXA conferido no celular'};
+ }
+ if(row){
+  try{
+   const docs=typeof obterDocsFundoCompactos==='function'?obterDocsFundoCompactos(row):[];
+   const found=docs.find(d=>isBoletim(d)&&validUrl(d.url));
+   if(found)return {url:validUrl(found.url),evidence:'Cadastro documental'};
+  }catch(e){}
+ }
+ const quick=validUrl(card?.querySelector('.fund-card-boletim-quick-btn')?.href);
+ return quick?{url:quick,evidence:'Documento disponível no catálogo'}:null;
 }
 function mc244Clear(card){
- card.querySelectorAll('.mc244-boletim,.mc244-docs-host').forEach(n=>n.remove());
+ card.querySelectorAll('.mc244-boletim,.mc244-docs-host,.mc245-docs-list').forEach(n=>n.remove());
  card.removeAttribute('data-mc244-boletim');
 }
 function mc244Sync(card){
  const panel=card.querySelector('.fund-card-list-expanded');
  if(!panel)return;
- const doc=mc244Boletim(rowFor(card)?.row);
+ const doc=mc244Boletim(rowFor(card)?.row,card);
  if(!doc){if(card.hasAttribute('data-mc244-boletim'))mc244Clear(card);return;}
  let host=panel.querySelector('.fund-card-mobile-docs');
  if(!host){
   host=document.createElement('div');host.className='fund-card-mobile-docs fund-card-mobile-docs-v236 mc244-docs-host';
   panel.append(host);
  }
+ let list=host.querySelector('.fund-card-docs-list');
+ if(!list){list=document.createElement('div');list.className='fund-card-docs-list secundarios mc245-docs-list';host.prepend(list);}
  let link=host.querySelector('.mc244-boletim');
  if(!link){
   link=document.createElement('a');link.className='fund-card-doc-pill mc244-boletim';
   link.target='_blank';link.rel='noopener';link.textContent='Boletim Comercial ↗';
   link.addEventListener('click',e=>e.stopPropagation());
-  host.prepend(link);
  }
+ if(list.firstElementChild!==link)list.prepend(link);
  if(link.getAttribute('href')!==doc.url)link.setAttribute('href',doc.url);
  if(link.title!==doc.evidence)link.title=doc.evidence;
  card.setAttribute('data-mc244-boletim','');
