@@ -357,7 +357,7 @@ document.documentElement.classList.add(
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
 <meta name="radar-app-release" content="1.0.0" data-revision="R261" data-date="2026-12-14"/>
-<meta name="radar-desktop-release" content="1.0.0" data-revision="D17" data-date="2026-12-15"/>
+<meta name="radar-desktop-release" content="1.0.0" data-revision="D18" data-date="2026-12-15"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -8810,6 +8810,23 @@ function syncAutoDesktop(){
  const value=String(n);if(count.textContent!==value)count.textContent=value;
  const label='Movimentação automática · '+n+' '+(n===1?'fundo elegível':'fundos elegíveis');
  if(btn.getAttribute('aria-label')!==label)btn.setAttribute('aria-label',label);
+ syncExclusionCountsD18(count);
+}
+// D18: same pre-exclusion base and predicates; never mutate the actual D05 state.
+function exclusionCountsD18(base,strategies,state,classifier){
+ return {
+  mono:base.filter(r=>classifier.isMono(r)&&matchesExtra(r,strategies,false,{mono:false,fmp:state.fmp})).length,
+  fmp:base.filter(r=>classifier.isFmp(r)&&matchesExtra(r,strategies,false,{mono:state.mono,fmp:false})).length
+ };
+}
+function syncExclusionCountsD18(carrier){
+ if(window.__desktopD06Active?.()!==true||document.documentElement.hasAttribute('data-mobile-foundation-v932860'))return;
+ const state=window.__desktopD05?.get('catalogo'),classifier=window.__mobileExclusionsV9328117;
+ const counts=state&&classifier?.isMono&&classifier?.isFmp&&classifier?.allow&&rows().length?exclusionCountsD18(previewBase,selected,state,classifier):null;
+ for(const key of ['mono','fmp']){
+  const attr='data-d18-'+key+'-count',value=counts?String(counts[key]):'—';
+  if(carrier.getAttribute(attr)!==value)carrier.setAttribute(attr,value);
+ }
 }
 function decorateAutoDesktop(r,fund){
  const prior=fund.querySelector('.desktop-auto-mark-v9343');
@@ -8821,8 +8838,8 @@ function decorateAutoDesktop(r,fund){
  mark.innerHTML=autoIcon;name.append(mark);
 }
 /* V908 — a seleção provisória não altera os filtros em vigor. */
-function matchesExtra(r, strategies, ignoreAuto=false){
- return (limit===null||(min(r)!==null&&min(r)<=limit))&&(!strategies.size||strategies.has(strategy(r)))&&(ignoreAuto||!(autoActive()||autoMobileActive())||autoEligible(r))&&(window.__mobileExclusionsV9328117?.catalogAllows(r)??true)&&(window.__desktopD05?.allows(r,'catalogo')??true);
+function matchesExtra(r, strategies, ignoreAuto=false, desktopExclusions){
+ return (limit===null||(min(r)!==null&&min(r)<=limit))&&(!strategies.size||strategies.has(strategy(r)))&&(ignoreAuto||!(autoActive()||autoMobileActive())||autoEligible(r))&&(window.__mobileExclusionsV9328117?.catalogAllows(r)??true)&&(desktopExclusions===undefined?(window.__desktopD05?.allows(r,'catalogo')??true):window.__mobileExclusionsV9328117.allow(r,desktopExclusions));
 }
 function panelOpen(){const host=$('strategyDockV912');return !!host&&!host.hidden}
 function preview(){
@@ -19282,7 +19299,7 @@ html[data-d06-desktop][data-d12-catalog] body #sec-fundos #fundFilterShell#fundF
 html[data-d06-desktop][data-d12-catalog] #d12CatalogBar button.d17-filter:focus-visible{outline:2px solid #e5a93c!important;outline-offset:-2px!important}
 html[data-d06-desktop][data-d12-catalog] #d12CatalogBar button.d17-filter:disabled{opacity:.45;cursor:not-allowed}
 html[data-d06-desktop][data-d12-catalog] body #sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell #d12CatalogBar button.d17-filter[hidden]{display:none!important}
-html[data-d06-desktop][data-d12-catalog] #d17AutoCount{font-variant-numeric:tabular-nums;min-width:2ch;text-align:center}
+html[data-d06-desktop][data-d12-catalog] :is(#d17AutoCount,.d18-exclusion-count){font-variant-numeric:tabular-nums;min-width:2ch;text-align:center}
 html[data-d06-desktop][data-d12-catalog] body #sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell :is(#activeFilterStrip,label[for="toggleSemDados"],#d05CatalogAdvanced,#d05CatalogQuick){display:none!important}
 @media(max-width:1180px){
 html[data-d06-desktop][data-d12-catalog] body #sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell #d17CategoryChips button.d17-filter{padding-inline:6px!important}
@@ -19358,6 +19375,19 @@ function d17Button(parent,key,label,click){
  return b;
 }
 function d17Pressed(b,on){const p=String(!!on);if(b.getAttribute('aria-pressed')!==p)b.setAttribute('aria-pressed',p);}
+// D18: render only; V9343 owns the counts and D05 owns the active states.
+function d18ExclusionLabel(b,key,label,on){
+ const raw=by('desktopAutoCountV93431')?.getAttribute('data-d18-'+key+'-count');
+ const n=raw!=null&&/^\d+$/.test(raw)?Number(raw):null;
+ let count=b.querySelector('.d18-exclusion-count');
+ if(!count){count=el('span','d18-exclusion-count');count.setAttribute('aria-hidden','true');b.append(count);}
+ setText(count,'('+(n===null?'—':n.toLocaleString('pt-BR'))+')');
+ const kind=key==='mono'?'monoação':'FMP / FGTS';
+ const action=on?'Clique para desativar.':'Clique para ocultar esses fundos.';
+ const description=n===null?label+' · Contagem indisponível. '+(on?'Filtro ativo. ':'')+action:label+' · '+n.toLocaleString('pt-BR')+' '+(n===1?'fundo ':'fundos ')+kind+' no recorte atual. '+(on?n.toLocaleString('pt-BR')+' '+(n===1?'fundo ocultado':'fundos ocultados')+' por este filtro. ':'')+action;
+ if(b.title!==description)b.title=description;
+ if(b.getAttribute('aria-label')!==description)b.setAttribute('aria-label',description);
+}
 function catalog(){
  const shell=by('fundFilterShell'),footer=by('catalogResultV915');if(!shell||!footer)return;
  const a=shell.querySelector('.desktop-audience-filter-v488'),c=shell.querySelector('.catalog-shortcuts-category-grid-v69');if(!a||!c)return;
@@ -19382,7 +19412,7 @@ function catalog(){
  const st=api?.get('catalogo')||{mono:false,fmp:false};
  for(const [key,label] of [['mono','Sem monoação'],['fmp','Sem FMP / FGTS']]){
   const b=d17Button(quick,key,label,()=>{const state=window.__desktopD05?.get('catalogo');if(state)window.__desktopD05.set('catalogo',key==='mono'?!state.mono:state.mono,key==='fmp'?!state.fmp:state.fmp);});
-  b.disabled=!api;d17Pressed(b,st[key]);
+  b.disabled=!api;d17Pressed(b,st[key]);d18ExclusionLabel(b,key,label,st[key]);
  }
  const t=node('d12CatalogTags',footer,by('clearAllV903')?.parentNode===footer?by('clearAllV903'):null),items=[];
  const benchmark=typeof activeBenchmark!=='undefined'?activeBenchmark:'';
@@ -19443,7 +19473,7 @@ function sync(){frame=0;if(!active()){root.removeAttribute('data-d12-catalog');r
 function schedule(){if(!frame)frame=requestAnimationFrame(sync);}
 function init(){
  new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['data-v875-view','data-d06-desktop','data-mobile-foundation-v932860']});
- for(const id of ['fundFilterShell','r932815Quick','r932815Advanced','comparWorkspaceCategoryV723','comparWorkspaceRiskV723','comparWorkspaceV723']){const n=by(id);if(n)new MutationObserver(schedule).observe(n,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-pressed','aria-expanded','hidden']});}
+ for(const id of ['fundFilterShell','r932815Quick','r932815Advanced','comparWorkspaceCategoryV723','comparWorkspaceRiskV723','comparWorkspaceV723']){const n=by(id);if(n)new MutationObserver(schedule).observe(n,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-pressed','aria-expanded','hidden','data-d18-mono-count','data-d18-fmp-count']});}
  document.addEventListener('click',e=>{if(!active())return;if(e.isTrusted)for(const f of fields.values())if(f.control.tagName==='DETAILS'&&f.control.open&&!f.control.contains(e.target))f.control.open=false;if(e.target.closest?.('#fundFilterShell,#rankingsSection,#comparWorkspaceV723'))schedule();});
  document.addEventListener('change',e=>{if(e.target.closest?.('#fundFilterShell,#rankingsSection,#comparWorkspaceV723'))schedule();});
  schedule();
