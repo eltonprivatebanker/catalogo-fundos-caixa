@@ -365,6 +365,51 @@ function mc242Cota(raw){
  const fraction=(m?m[2]:decimal[2])||'00';
  return 'R$ '+integer+','+fraction.padEnd(2,'0');
 }
+// R244 — Boletim Comercial dentro dos documentos, sem alterar a base ou o desktop.
+function mc244Boletim(row){
+ if(!row)return null;
+ const isBoletim=d=>d?.csvKey==='doc_boletim'||/boletim comercial|l[aâ]mina comercial/i.test(String(d?.label||''));
+ const validUrl=raw=>{try{const u=new URL(raw);return u.protocol==='https:'&&u.hostname==='www.caixa.gov.br'&&!u.username&&!u.password&&!u.port&&/^\/downloads\/aplicacao-financeira-laminas-comerciais\/LAC_\d+\.pdf$/i.test(u.pathname)?u.href:'';}catch(e){return '';}};
+ try{
+  const docs=typeof obterDocsFundoCompactos==='function'?obterDocsFundoCompactos(row):[];
+  const found=docs.find(d=>isBoletim(d)&&validUrl(d.url));
+  if(found)return {url:validUrl(found.url),evidence:'Cadastro documental'};
+  // Evidência pontual: PDF LAC_6445 aberto no celular, nov/2026,
+  // CNPJ 29.157.520/0001-94; auditoria HTTP 403 não comprova inexistência.
+  const cnpj=String(row.CNPJ||'').replace(/\D/g,'');
+  const code=String(row.codfundo||'').trim().replace(/^0+(?=\d)/,'');
+  if(cnpj==='29157520000194'&&code==='6445'&&typeof v9276DocumentInfo==='function'){
+   const entry=v9276DocumentInfo(row).list.find(d=>isBoletim(d)&&['candidate','registered','verified'].includes(d.state)&&validUrl(d.url)&&/\/LAC_6445\.pdf$/i.test(new URL(d.url).pathname));
+   if(entry)return {url:validUrl(entry.url),evidence:'Documento CAIXA conferido no celular'};
+  }
+ }catch(e){}
+ return null;
+}
+function mc244Clear(card){
+ card.querySelectorAll('.mc244-boletim,.mc244-docs-host').forEach(n=>n.remove());
+ card.removeAttribute('data-mc244-boletim');
+}
+function mc244Sync(card){
+ const panel=card.querySelector('.fund-card-list-expanded');
+ if(!panel)return;
+ const doc=mc244Boletim(rowFor(card)?.row);
+ if(!doc){if(card.hasAttribute('data-mc244-boletim'))mc244Clear(card);return;}
+ let host=panel.querySelector('.fund-card-mobile-docs');
+ if(!host){
+  host=document.createElement('div');host.className='fund-card-mobile-docs fund-card-mobile-docs-v236 mc244-docs-host';
+  panel.append(host);
+ }
+ let link=host.querySelector('.mc244-boletim');
+ if(!link){
+  link=document.createElement('a');link.className='fund-card-doc-pill mc244-boletim';
+  link.target='_blank';link.rel='noopener';link.textContent='Boletim Comercial ↗';
+  link.addEventListener('click',e=>e.stopPropagation());
+  host.prepend(link);
+ }
+ if(link.getAttribute('href')!==doc.url)link.setAttribute('href',doc.url);
+ if(link.title!==doc.evidence)link.title=doc.evidence;
+ card.setAttribute('data-mc244-boletim','');
+}
 function refineDetails(card){
  const panel=card.querySelector('.fund-card-list-expanded');
  const main=card.querySelector('.fund-card-list-actions .fund-card-detail-btn');
@@ -689,6 +734,7 @@ function present(card){
  const code=mc136ProductCode(rowFor(card)?.row,card),chip=card.querySelector('.fund-code-chip');
  if(code&&chip)mobileCopy(chip,mc161CodeText(code));
  refineCardHierarchy(card);
+ mc244Sync(card);
  refineDetails(card);
  const risk=card.querySelector('.fund-card-list-tags .perfil-chip');
  if(risk){
@@ -1052,6 +1098,7 @@ function disable(){
  for(const [el,old] of originals){if(el.isConnected&&el.textContent===old.formatted)el.textContent=old.text;el.removeAttribute('data-mc862-sign');}
  originals.clear();cards?.querySelectorAll('.mc862Compare').forEach(b=>b.remove());
  cards?.querySelectorAll('[data-mc871-risk]').forEach(b=>b.removeAttribute('data-mc871-risk'));
+ cards?.querySelectorAll('[data-mc244-boletim]').forEach(mc244Clear);
  mobileDetailStates.clear();
  root.removeAttribute('data-mobile-catalog-v932862');shell=cards=toolbar=status=sort=toggle=clear=null;
 }
