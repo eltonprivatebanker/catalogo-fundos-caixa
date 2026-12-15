@@ -366,25 +366,44 @@ function mc242Cota(raw){
  return 'R$ '+integer+','+fraction.padEnd(2,'0');
 }
 // R244 — Boletim Comercial dentro dos documentos, sem alterar a base ou o desktop.
+// R246 — índice documental independente do filtro de documentos homologados.
+let mc246Index=null,mc246Audit=null,mc246Loading=false;
+function mc246LoadDocs(){
+ if(mc246Loading||mc246Index||!active())return;
+ mc246Loading=true;
+ const read=async path=>{const r=await fetch(new URL(path,document.baseURI),{cache:'no-store',credentials:'same-origin'});if(!r.ok)throw Error('HTTP '+r.status);return r.json();};
+ Promise.all([read('fundos_caixa.json'),read('laboratorio-integracao/auditoria_documentos_v9276.json')]).then(([index,audit])=>{
+  if(!index.por_cnpj||audit.version!==1||!audit.entries)throw Error('Índice documental incompatível');
+  mc246Index=index.por_cnpj;mc246Audit=audit.entries;
+ }).catch(()=>{}).finally(()=>{mc246Loading=false;if(active())schedule();});
+}
 function mc244Boletim(row,card){
- const validUrl=raw=>{try{const u=new URL(raw);return u.protocol==='https:'&&u.hostname==='www.caixa.gov.br'&&!u.username&&!u.password&&!u.port&&/^\/downloads\/aplicacao-financeira-laminas-comerciais\/LAC_\d+\.pdf$/i.test(u.pathname)?u.href:'';}catch(e){return '';}};
- const isBoletim=d=>d?.csvKey==='doc_boletim'||/boletim comercial|l[aâ]mina comercial/i.test(String(d?.label||''));
  const digits=v=>String(v??'').replace(/\D/g,'');
- const code=String(mc136ProductCode(row,card)?.value||'').replace(/^0+(?=\d)/,'');
+ const canonical=v=>String(v??'').trim().replace(/^0+(?=\d)/,'');
+ const chip=card?.querySelector('.fund-code-chip')?.textContent||'';
+ const code=canonical(mc136ProductCode(row,card)?.value||chip.match(/SIART\s+(\d+)/i)?.[1]);
  const cnpj=digits(row?.CNPJ)||digits(card?.querySelector('.fund-cnpj-value-mobile-v238')?.textContent);
- // R245: evidência documental específica do usuário, independente da auditoria HTTP.
- if(cnpj==='29157520000194'&&code==='6445'){
-  return {url:'https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6445.pdf',evidence:'Documento CAIXA conferido no celular'};
- }
- if(row){
-  try{
-   const docs=typeof obterDocsFundoCompactos==='function'?obterDocsFundoCompactos(row):[];
-   const found=docs.find(d=>isBoletim(d)&&validUrl(d.url));
-   if(found)return {url:validUrl(found.url),evidence:'Cadastro documental'};
-  }catch(e){}
- }
+ if(!/^\d{1,12}$/.test(code)||!/^\d{14}$/.test(cnpj))return null;
+ const validUrl=raw=>{try{const u=new URL(raw);const m=u.pathname.match(/^\/downloads\/aplicacao-financeira-laminas-comerciais\/LAC_(\d+)\.pdf$/i);return u.protocol==='https:'&&u.hostname==='www.caixa.gov.br'&&!u.username&&!u.password&&!u.port&&m&&canonical(m[1])===code?u.href:'';}catch(e){return '';}};
+ const isBoletim=d=>d?.csvKey==='doc_boletim'||/boletim comercial|l[aâ]mina comercial/i.test(String(d?.label||''));
+ const key=code+'|'+cnpj;
+ const audit=mc246Audit?.[key]?.boletim||(typeof v9276DocAudit!=='undefined'?v9276DocAudit[key]?.boletim:null);
+ if(['missing','mismatch'].includes(audit?.status))return null;
+ let docs=[];
+ if(row){try{if(typeof v9276DocumentInfo==='function')docs=v9276DocumentInfo(row).list||[];}catch(e){}}
+ if(docs.some(d=>isBoletim(d)&&['missing','mismatch'].includes(d.state)))return null;
+ const entry=docs.find(d=>isBoletim(d)&&validUrl(d.url)&&['verified','registered','candidate'].includes(d.state));
+ const old=mc246Index?.[cnpj]||(typeof _fundosDocMap!=='undefined'?_fundosDocMap[cnpj]:null);
+ const matched=old&&digits(old.cnpj)===cnpj&&canonical(old.codfundo)===code;
+ const legacy=matched?validUrl(old.docs?.boletim):'';
+ const registered=validUrl(row?.doc_boletim)||validUrl(row?.__fundosMeta?.de_link_boletim_comercial);
  const quick=validUrl(card?.querySelector('.fund-card-boletim-quick-btn')?.href);
- return quick?{url:quick,evidence:'Documento disponível no catálogo'}:null;
+ const url=validUrl(entry?.url)||registered||legacy||quick;
+ // Evidência manual específica: o usuário abriu o PDF CAIXA LAC_6445.
+ if(key==='6445|29157520000194')return {url:'https://www.caixa.gov.br/Downloads/aplicacao-financeira-laminas-comerciais/LAC_6445.pdf',evidence:'Documento conferido no celular',pending:false};
+ if(!url)return null;
+ const verified=entry?.state==='verified'||(audit?.status==='verified'&&validUrl(audit.url)===url);
+ return {url,evidence:verified?'Documento verificado':'Link cadastrado · verificação pendente',pending:!verified};
 }
 function mc244Clear(card){
  card.querySelectorAll('.mc244-boletim,.mc244-docs-host,.mc245-docs-list').forEach(n=>n.remove());
@@ -405,12 +424,16 @@ function mc244Sync(card){
  let link=host.querySelector('.mc244-boletim');
  if(!link){
   link=document.createElement('a');link.className='fund-card-doc-pill mc244-boletim';
-  link.target='_blank';link.rel='noopener';link.textContent='Boletim Comercial ↗';
+  link.target='_blank';link.rel='noopener';
+  const title=document.createElement('span');title.textContent='Boletim Comercial ↗';
+  const note=document.createElement('small');note.className='mc246-doc-note';link.append(title,note);
   link.addEventListener('click',e=>e.stopPropagation());
  }
  if(list.firstElementChild!==link)list.prepend(link);
  if(link.getAttribute('href')!==doc.url)link.setAttribute('href',doc.url);
  if(link.title!==doc.evidence)link.title=doc.evidence;
+ const note=link.querySelector('.mc246-doc-note');
+ if(note){const label=doc.pending?'Verificação pendente':'';if(note.textContent!==label)note.textContent=label;note.hidden=!doc.pending;}
  card.setAttribute('data-mc244-boletim','');
 }
 function refineDetails(card){
@@ -1107,6 +1130,7 @@ function disable(){
 }
 function enable(){
  if(!active()){if(shell)disable();return;}
+ mc246LoadDocs();
  if(shell){schedule();return;}
  const host=$('fundFilterShell'),box=$('mobileFundCards'),bar=host?.querySelector('.fund-primary-toolbar-v217');
  if(!host||!box||!bar||!$('mobileSortSelectV75')||!$('applicationOrderV902'))return;

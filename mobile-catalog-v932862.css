@@ -363,3 +363,10 @@ html[data-mobile-catalog-v932862].v875-real[data-v875-view="catalogo"] body #sec
 html[data-mobile-catalog-v932862].v875-real[data-v875-view="catalogo"] body #sec-fundos#sec-fundos#sec-fundos#sec-fundos#sec-fundos#sec-fundos#sec-fundos #mobileFundCards#mobileFundCards#mobileFundCards#mobileFundCards#mobileFundCards#mobileFundCards .fund-card-mobile.fund-card-mobile-v26.open .fund-card-list-expanded[data-mc8622-ready] .fund-card-docs-list:has(>a.mc244-boletim)>a:not(.mc244-boletim):last-child:nth-child(odd){grid-column:auto!important}
 html[data-mobile-catalog-v932862].v875-real[data-v875-view="catalogo"] body #sec-fundos#sec-fundos#sec-fundos#sec-fundos#sec-fundos#sec-fundos#sec-fundos #mobileFundCards#mobileFundCards#mobileFundCards#mobileFundCards#mobileFundCards#mobileFundCards .fund-card-mobile.fund-card-mobile-v26.open .fund-card-list-expanded[data-mc8622-ready] .fund-card-docs-list:has(>a.mc244-boletim)>a:not(.mc244-boletim):last-child:nth-child(even){grid-column:1/-1!important}
 }
+
+/* R246 — status de verificação visível e discreto, apenas no mobile. */
+@media(max-width:820px){
+html[data-mobile-catalog-v932862] #mobileFundCards .fund-card-mobile-v26 .fund-card-docs-list>a.mc244-boletim{flex-direction:column!important;gap:3px!important;}
+html[data-mobile-catalog-v932862] #mobileFundCards .mc246-doc-note{display:block;font:400 10px/1.25 Inter,system-ui,sans-serif;color:var(--radar-muted,#aebbd0);}
+html[data-mobile-catalog-v932862] #mobileFundCards .mc246-doc-note[hidden]{display:none!important;}
+}
