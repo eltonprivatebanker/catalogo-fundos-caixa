@@ -356,7 +356,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R242" data-date="2026-12-14"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R243" data-date="2026-12-14"/>
 <meta name="radar-desktop-release" content="1.0.0" data-revision="D15" data-date="2026-12-14"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
@@ -11900,7 +11900,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(loaded||!mq.matches)return;
   loaded=true;
   const script=document.createElement('script');
-  script.src='mobile-foundation-r225.js?v=R225';
+  script.src='mobile-foundation-r225.js?v=R243';
   script.onerror=function(){loaded=false;script.remove();};
   document.head.appendChild(script);
  }
@@ -19413,5 +19413,37 @@ html[data-d06-desktop] body #rankingsSection#rankingsSection#rankingsSection#ran
 }
 </style>
 
+<style id="radar-mobile-market-dates-r243">
+/* R243 — exclusivamente mobile: referências fora do cabeçalho. */
+@media(max-width:820px){
+html[data-mobile-foundation-v932860][data-v875-view="mercado"] #v877-stage > #radarMarketDatesR243:not([hidden]){
+ display:block!important;position:static!important;order:999;grid-column:1/-1;flex:0 0 100%;
+ box-sizing:border-box;width:100%;max-width:100%;min-width:0;height:auto;
+ margin:12px 0 8px;padding:0 10px;
+ color:var(--radar-muted,#aebbd0);background:var(--radar-control,#101724);
+ border:1px solid var(--radar-border,#344155);border-radius:10px;
+ white-space:normal;overflow-wrap:anywhere;
+}
+#radarMarketDatesR243[hidden]{display:none!important}
+#radarMarketDatesR243>summary{
+ display:flex;align-items:center;justify-content:space-between;gap:8px;
+ min-height:44px;box-sizing:border-box;padding:0;cursor:pointer;list-style:none;
+ color:inherit;font:500 .75rem/1.4 Inter,system-ui,sans-serif;white-space:normal;
+}
+#radarMarketDatesR243>summary::-webkit-details-marker{display:none}
+#radarMarketDatesR243>summary::after{
+ content:"";width:7px;height:7px;flex:none;border-right:1px solid currentColor;
+ border-bottom:1px solid currentColor;transform:rotate(45deg);
+}
+#radarMarketDatesR243[open]>summary::after{transform:rotate(225deg)}
+#radarMarketDatesR243>summary:focus-visible{outline:2px solid var(--radar-accent,#82b8dc);outline-offset:2px}
+#radarMarketDatesR243>p{
+ box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin:0;padding:0 0 10px;
+ color:inherit;font:400 .75rem/1.5 Inter,system-ui,sans-serif;white-space:normal;overflow-wrap:anywhere;
+}
+#radarMarketDatesR243:not([open])>p{display:none!important}
+}
+@media(min-width:821px){#radarMarketDatesR243{display:none!important}}
+</style>
 </body>
 </html>

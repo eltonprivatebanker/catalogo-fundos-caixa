@@ -4,6 +4,7 @@
 const mq=window.matchMedia('(max-width:820px)');
 const root=document.documentElement;
 let nav,header,observer,sourceObserver,queued=false,aboutDialog=null,aboutRequest=null;
+let marketDates=null,marketDatesRoute='';
 
 /* R199: preferences stored locally; no data or financial calculation changes. */
 const appearanceKey='radar-mobile-appearance-v1',catalogViewKey='catalogo-caixa-mobile-view-v1';
@@ -112,6 +113,11 @@ function sync(){
  queued=false;if(!mq.matches||!nav||!header)return;
  compactHome();
  const active=root.dataset.v875View||'inicio';
+ if(marketDates){
+  const route=active==='mercado'?'mercado/'+(root.dataset.v875Market||'indicadores'):active;
+  if(route!==marketDatesRoute){marketDates.open=false;marketDatesRoute=route;}
+  marketDates.hidden=active!=='mercado';
+ }
  nav.querySelectorAll('[data-v875-go]').forEach(a=>{
    if(a.dataset.v875Go===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
  });
@@ -135,6 +141,7 @@ function disable(){
  if(aboutDialog){aboutDialog.close();aboutDialog.remove();aboutDialog=null;}
  restoreHome();
  observer?.disconnect();sourceObserver?.disconnect();observer=sourceObserver=null;
+ marketDates?.remove();marketDates=null;marketDatesRoute='';
  nav?.remove();header?.remove();nav=header=null;
  root.removeAttribute('data-mobile-foundation-v932860');root.removeAttribute('data-mf860-keyboard');
 }
@@ -147,13 +154,17 @@ function enable(){
  nav.innerHTML=items.map(([page,hash,label,paths])=>'<a href="#'+hash+'" data-v875-go="'+page+'">'+icon(paths)+'<span>'+label+'</span></a>').join('');
  header=document.createElement('div');header.id='mf860Header';
  header.classList.add('mf138-header','mf139-header');
- header.innerHTML='<div class="mf860-brand"><span class="mf860-logo" aria-hidden="true"><img src="./pwa/hub-e-r213.svg" width="32" height="32" alt=""></span><span class="mf138-brand-copy"><span class="mf860-title">Radar <span class="hub-e-word">Fundos</span></span><span class="mf134-independent">Inteligência financeira independente</span></span></div><a class="mf138-info" href="#sobre-app" aria-label="Sobre o aplicativo" title="Sobre o aplicativo" aria-haspopup="dialog">'+icon('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>')+'</a><div class="mf860-status"><div class="mf138-data"><i class="mf860-dot" aria-hidden="true"></i><span class="mf860-ref">CVM · <strong data-mf860-date>—</strong></span><span class="mf138-separator" aria-hidden="true">·</span><span class="mf860-state" title="Cotas em conferência">Em conferência</span></div><div class="mf139-ranking"><i class="mf860-dot" aria-hidden="true"></i><span>CVM · Em conferência</span></div><details class="mf139-market-dates"><summary>Datas dos indicadores</summary><p>Cada indicador tem sua própria data de referência.</p></details></div>';
+ header.innerHTML='<div class="mf860-brand"><span class="mf860-logo" aria-hidden="true"><img src="./pwa/hub-e-r213.svg" width="32" height="32" alt=""></span><span class="mf138-brand-copy"><span class="mf860-title">Radar <span class="hub-e-word">Fundos</span></span><span class="mf134-independent">Inteligência financeira independente</span></span></div><a class="mf138-info" href="#sobre-app" aria-label="Sobre o aplicativo" title="Sobre o aplicativo" aria-haspopup="dialog">'+icon('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>')+'</a><div class="mf860-status"><div class="mf138-data"><i class="mf860-dot" aria-hidden="true"></i><span class="mf860-ref">CVM · <strong data-mf860-date>—</strong></span><span class="mf138-separator" aria-hidden="true">·</span><span class="mf860-state" title="Cotas em conferência">Em conferência</span></div><div class="mf139-ranking"><i class="mf860-dot" aria-hidden="true"></i><span>CVM · Em conferência</span></div></div>';
  header.querySelector('.mf138-info').addEventListener('click',e=>{e.preventDefault();openAboutR182();});
  const settings=document.createElement('button');settings.type='button';settings.className='radar-settings-r199';settings.setAttribute('aria-label','Preferências de aparência');settings.setAttribute('aria-haspopup','dialog');settings.innerHTML=icon('<path d="M12 3a9 9 0 1 0 0 18h1.5a2 2 0 0 0 1.2-3.6 1.5 1.5 0 0 1 1-2.7H18a3 3 0 0 0 3-3C21 7 17 3 12 3Z"/><path d="M7.5 10h.01M11 7h.01M15.5 8h.01M7.5 15h.01" stroke-width="2.6"/>');settings.addEventListener('click',openAppearance);header.insertBefore(settings,header.querySelector('.mf138-info'));
  stage.prepend(header);document.body.appendChild(nav);
+ // R243: nota metodológica no fim do conteúdo de Mercado, nunca no cabeçalho.
+ marketDates=document.createElement('details');marketDates.id='radarMarketDatesR243';marketDates.hidden=true;
+ marketDates.innerHTML='<summary>Datas de referência</summary><p>Cada indicador tem sua própria data de referência. A sincronização do painel não significa que todas as fontes foram divulgadas hoje. Consulte as referências e fontes específicas nos respectivos painéis, quando disponíveis.</p>';
+ stage.appendChild(marketDates);
  root.setAttribute('data-mobile-foundation-v932860','');applyAppearance();
  observer=new MutationObserver(schedule);
- observer.observe(root,{attributes:true,attributeFilter:['data-v875-view']});
+ observer.observe(root,{attributes:true,attributeFilter:['data-v875-view','data-v875-market']});
  sourceObserver=new MutationObserver(schedule);
  ['v93283HomeDate','cvmBaseDateV929'].forEach(id=>{const n=document.getElementById(id);if(n)sourceObserver.observe(n,{childList:true,subtree:true,characterData:true});});
  sync();
