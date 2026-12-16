@@ -4441,11 +4441,11 @@ function setCdiSort(dir){
     if(count)count.textContent=active.length?'('+active.length+')':'';
     if(label)label.textContent=active.join(' · ');
   }
-  function baseRows(){
+  function baseRows(exclusionsD29){
     if(typeof allRows === 'undefined' || !Array.isArray(allRows)) return [];
     const f=rankExtraStateV932815();
     return v93295RankRows(allRows).filter(function(r){ return typeof temDados === 'function' ? temDados(r) : true; })
-      .filter(r=>universeOkV685(r)).filter(r=>categoryOkV685(r)).filter(riskOk).filter(r=>window.__desktopD05?.allows(r,'rankings')??true)
+      .filter(r=>universeOkV685(r)).filter(r=>categoryOkV685(r)).filter(riskOk).filter(r=>exclusionsD29===undefined?(window.__desktopD05?.allows(r,'rankings')??true):window.__mobileExclusionsV9328117.allow(r,exclusionsD29))
       .filter(r=>!rankAudienceV932815||catalogAudienceMatchesV553(r,rankAudienceV932815))
       .filter(r=>rankExtraMatchesV932815(r,f));
   }
@@ -4514,13 +4514,16 @@ function setCdiSort(dir){
   function rankingVisualNameD29(name){
     return desktopGovernanceD06()?String(name).replace(/\bPatrimonio\b/gi,'Patrimônio').replace(/\bInd\.\s*de\b/gi,'Índ. de').replace(/\bPrecos\b/gi,'Preços'):name;
   }
-  function summaryCard(kind, label, value, name, meta, extreme){
-    const action=desktopGovernanceD06()&&Number.isInteger(extreme)?' data-d29-extreme="'+extreme+'" role="button" tabindex="0" aria-label="'+esc('Abrir detalhes: '+label+' · '+name)+'"':'';
+  function summaryCard(kind, label, value, name, meta, extreme, row, periodo){
+    const desktop=desktopGovernanceD06(),ratio=desktop&&row?v927CdiText(row,periodo):'—';
+    if(desktop)label+=' · '+(periodo==='mes'?'Mês atual':periodo==='ano'?'No ano':'12M');
+    const action=desktop&&Number.isInteger(extreme)?' data-d29-extreme="'+extreme+'" role="button" tabindex="0" aria-label="'+esc('Abrir detalhes: '+label+' · '+name)+'"':'';
     return '<article class="ranking-v562-summary-card ranking-v682-summary-card ' + esc(kind || '') + '"'+action+'>' +
       '<span>' + esc(label) + '</span>' +
       '<strong class="' + esc(kind === 'worst' ? 'neg' : kind === 'neutral' ? 'zero' : 'pos') + '">' + esc(value || '—') + '</strong>' +
       '<small title="' + esc(name || '') + '">' + esc(name || '—') + '</small>' +
-      (meta ? '<em class="ranking-v792-summary-category">' + esc(meta) + '</em>' : '') +
+      (meta ? '<em class="ranking-v792-summary-category">' + esc(meta+(desktop&&ratio!=='—'?' · '+ratio+' do CDI':'')) + '</em>' : '') +
+      (desktop&&row?'<small class="d29-card-detail">Ver detalhes ›</small>':'')+
     '</article>';
   }
   function periodTabs(){
@@ -4587,8 +4590,10 @@ function setCdiSort(dir){
     const ratio = cdiRatioNumber(r, periodo);
     const d06=desktopGovernanceD06(),general=rankingViewValueV790()==='geral';
     const ratioClass = d06||ratio===null ? 'is-neutral' : ratio >= 100 ? 'is-above' : ratio >= 80 ? 'is-near' : 'is-below';
-    const rankPositionD16=d06&&general?(rankPositionMapD16.get(r)??i):i;
-    const medalClass = d06&&!general?'standard':rankPositionD16 === 0 ? 'gold' : rankPositionD16 === 1 ? 'silver' : rankPositionD16 === 2 ? 'bronze' : 'standard';
+    const sortKeyD29=rankSortD16.view===rankingViewValueV790()?rankSortD16.key:'';
+    const medalD29=!d06||(general&&(!sortKeyD29||['return','cdi'].includes(sortKeyD29)));
+    const rankPositionD16=d06&&general&&sortKeyD29?i:d06&&general?(rankPositionMapD16.get(r)??i):i;
+    const medalClass = !medalD29?'standard':rankPositionD16 === 0 ? 'gold' : rankPositionD16 === 1 ? 'silver' : rankPositionD16 === 2 ? 'bronze' : 'standard';
     const fullName = cleanFund(r.Fundo);
     const name = rankingVisualNameD29(rankingDisplayNameV683(fullName));
     const closedBadge = rankingClosedBadgeV646(r);
@@ -4621,16 +4626,17 @@ function setCdiSort(dir){
     const minimumText=minimum===null?'—':minimumPending?'A confirmar':minimum.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
     if(minimumPending){const key=code?.value||rankingCnpjV791(r)||r.Fundo;if(!desktopMinimumWarningsD06.has(key)){desktopMinimumWarningsD06.add(key);console.warn('[D06] Aplicação inicial a confirmar na fonte',key,minimum);}}
     const taxRaw = String(r['Taxa Adm (%)'] ?? '').trim();
-    const tax = taxRaw && taxRaw !== '—' && taxRaw !== '-' ? (typeof detailPercentV158 === 'function' ? detailPercentV158(taxRaw) : pct(taxRaw)) : '—';
+    const tax = taxRaw && taxRaw !== '—' && taxRaw !== '-' ? (d06?(/^\d+(?:[.,]\d+)?\s*%?\s*(?:a\.\s*a\.)?$/i.test(taxRaw)?Number(taxRaw.match(/^\d+(?:[.,]\d+)?/)[0].replace(',','.')).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%':taxRaw):(typeof detailPercentV158 === 'function' ? detailPercentV158(taxRaw) : pct(taxRaw))) : '—';
     const payment=String(r['Pagamento Resgate']??'').trim(),conversion=String(r['Conversao Resgate']??'').trim();
     const normalizeTerm=v=>v.replace(/^D\s*\+\s*(\d+)/i,(_,n)=>'D+'+Number(n));
-    const du=/^D\s*\+\s*\d+\s*\(?\s*du\s*\)?$/i;
-    const resgate=d06?(conversion||payment?(du.test(conversion)&&du.test(payment)?normalizeTerm(conversion).replace(/\s*\(?du\)?$/i,'')+' / '+normalizeTerm(payment).replace(/\s*\(?du\)?$/i,'')+' (du)':normalizeTerm(conversion||'—')+' / '+normalizeTerm(payment||'—')):'—'):(payment||'—');
+    const du=/^D\s*\+\s*\d+\s*(?:\(?\s*du\s*\)?|dias?\s+úteis)$/i;
+    const resgate=d06?(conversion||payment?(du.test(conversion)&&du.test(payment)?normalizeTerm(conversion).replace(/\s*(?:\(?\s*du\s*\)?|dias?\s+úteis)$/i,'')+' / '+normalizeTerm(payment).replace(/\s*(?:\(?\s*du\s*\)?|dias?\s+úteis)$/i,''):normalizeTerm(conversion||'—')+' / '+normalizeTerm(payment||'—')):'—'):(payment||'—');
+    const catToneD29=(()=>{const x=norm(item.cat||r.Categoria||'');return /PRIVATIZACAO|FMP|FGTS/.test(x)?'fmp':/REFERENCIADO/.test(x)?'rfref':/SIMPLES/.test(x)?'rfsimples':/CURTO PRAZO/.test(x)?'rfcurto':/RENDA FIXA/.test(x)?'rf':/MULTIMERCADO/.test(x)?'mm':/ACOES/.test(x)?'acoes':/CAMBIAL/.test(x)?'cambial':'other';})();
     const url = getFundUrl(r);
     const selected = idx >= 0 && comparSet.has(idx);
     return '<tr class="ranking-v682-row ranking-v793-detail-row ' + medalClass + closedClass + (leaderView ? ' ranking-v792-leader-row' : '') + '" data-ranking-row-v793="' + esc(i) + '" data-ranking-detail-v793="1">' +
-      '<td class="ranking-v682-position">'+(d06&&!general?'': '<span aria-label="Posição ' + esc(rankPositionD16+1) + '">' + (d06&&rankPositionD16<3?['🥇','🥈','🥉'][rankPositionD16]:esc(rankPositionD16+1)) + '</span>')+'</td>' +
-      (showCategory ? '<td class="r932814-category"><span>' + esc(categoryTextV792) + '</span></td>' : '') +
+      '<td class="ranking-v682-position">'+(d06&&!general?'': '<span aria-label="Posição ' + esc(rankPositionD16+1) + '">' + (d06&&medalD29&&rankPositionD16<3?['🥇','🥈','🥉'][rankPositionD16]:esc(rankPositionD16+1)) + '</span>')+'</td>' +
+      (showCategory ? '<td class="r932814-category"><span'+(d06?' data-d29-category="'+catToneD29+'"':'')+'>' + esc(categoryTextV792) + '</span></td>' : '') +
       '<th scope="row" class="ranking-v682-fund-cell">' +
         '<button type="button" class="ranking-v682-fund-wrap ranking-v793-fund-button" data-ranking-open-v793="' + esc(i) + '" aria-label="Abrir detalhes de ' + esc(name) + '" title="Abrir detalhes do fundo">' +
           '<span class="ranking-v682-icon" aria-hidden="true">' + catIcon(item.cat) + '</span>' +
@@ -4765,8 +4771,8 @@ function setCdiSort(dir){
     });
   }
   function rankHeaderD16(key,label,view,title=''){
-    const on=rankSortD16.view===view&&rankSortD16.key===key;
-    return '<th scope="col" aria-sort="'+(on?(rankSortD16.asc?'ascending':'descending'):'none')+'" title="'+esc(title)+'"><button type="button" class="d16-sort" data-d16-sort="'+key+'">'+esc(label)+' <span aria-hidden="true">'+(on?(rankSortD16.asc?'↑':'↓'):'↕')+'</span></button></th>';
+    const explicit=rankSortD16.view===view&&!!rankSortD16.key,on=explicit?rankSortD16.key===key:view==='geral'&&key==='return',asc=explicit&&rankSortD16.asc;
+    return '<th scope="col" aria-sort="'+(on?(asc?'ascending':'descending'):'none')+'" title="'+esc(title)+'"><button type="button" class="d16-sort" data-d16-sort="'+key+'">'+esc(label)+' <span aria-hidden="true">'+(on?(asc?'↑':'↓'):'↕')+'</span></button></th>';
   }
   function renderRankingsV562(){
     if(window.__rankingMobileOwnsV932892?.()){window.dispatchEvent(new Event('ranking-mobile-data-v932892'));return;}
@@ -4784,6 +4790,14 @@ function setCdiSort(dir){
 
     const filteredRows = baseRows();
     const rows = filteredRows.filter(function(r){ return rankingPeriodEligibleV685(r, periodo); });
+    if(desktopGovernanceD06()){
+      const classifier=window.__mobileExclusionsV9328117,state=window.__desktopD05?.get('rankings');
+      const eligible=r=>rankingPeriodEligibleV685(r,periodo)&&(rankingViewValueV790()!=='negativos'||finite(r[campo])<0);
+      window.__rankingExclusionCountsD29=state&&classifier?.isMono&&classifier?.isFmp&&classifier?.allow?{
+        mono:baseRows({mono:false,fmp:state.fmp}).filter(r=>eligible(r)&&classifier.isMono(r)).length,
+        fmp:baseRows({mono:state.mono,fmp:false}).filter(r=>eligible(r)&&classifier.isFmp(r)).length
+      }:null;
+    }
     const excludedIncomplete = Math.max(0, filteredRows.length - rows.length);
     const sorted = sortedRows(rows, campo);
     const ascending = sortedRows(rows, campo, true);
@@ -4864,15 +4878,15 @@ function setCdiSort(dir){
       '<section class="ranking-v562-summary ranking-v682-summary ranking-summary-v762 ranking-summary-v763 ' +
         (isLeaderView ? 'ranking-v796-leader-summary' : 'ranking-v796-general-summary') +
         '" aria-label="' + esc(summaryAriaV796) + '">' +
-        summaryCard(best && finite(best[campo]) < 0 ? 'worst' : 'best',summaryBestLabelV796, best ? pct(best[campo]) : '—', best ? rankingVisualNameD29(rankingDisplayNameV683(cleanFund(best.Fundo))) : 'Sem dados', best ? shortCat(best.Categoria) : '',best?0:null) +
-        summaryCard(lowest && finite(lowest[campo]) < 0 ? 'worst' : 'neutral',summaryWorstLabelV796, lowest ? pct(lowest[campo]) : '—', lowest ? rankingVisualNameD29(rankingDisplayNameV683(cleanFund(lowest.Fundo))) : 'Sem dados', lowest ? shortCat(lowest.Categoria) : '',lowest?1:null) +
+        summaryCard(best && finite(best[campo]) < 0 ? 'worst' : 'best',summaryBestLabelV796, best ? pct(best[campo]) : '—', best ? rankingVisualNameD29(rankingDisplayNameV683(cleanFund(best.Fundo))) : 'Sem dados', best ? shortCat(best.Categoria) : '',best?0:null,best,periodo) +
+        summaryCard(lowest && finite(lowest[campo]) < 0 ? 'worst' : 'neutral',summaryWorstLabelV796, lowest ? pct(lowest[campo]) : '—', lowest ? rankingVisualNameD29(rankingDisplayNameV683(cleanFund(lowest.Fundo))) : 'Sem dados', lowest ? shortCat(lowest.Categoria) : '',lowest?1:null,lowest,periodo) +
       '</section>' +
       '<section class="ranking-v682-board ranking-v685-board ' + (isSingleCategory ? 'is-single-category-v685' : 'is-multi-category-v685') + '" aria-label="' + esc(boardAria) + '">' +
         '<div class="ranking-v682-table-shell">' +
           '<table class="ranking-v682-table ranking-v685-table ' + (isLeaderView ? 'ranking-v792-leader-table' : 'ranking-v792-general-table') + '">' +
             '<caption>' + esc(boardCaption) + '</caption>' +
             '<colgroup><col class="col-position">' + (showCategoryColumn ? '<col class="r932814-col-category">' : '') + '<col class="col-fund"><col class="r932817-col-code"><col class="r932817-col-minimum"><col class="r930-col-admin"><col class="r930-col-resgate"><col class="col-return"><col class="col-cdi"><col class="r930-col-actions"></colgroup>' +
-            (desktopGovernanceD06()?'<thead><tr><th scope="col">'+(view==='geral'?'Pos.':'')+'</th>'+(showCategoryColumn?rankHeaderD16('category','Categoria',view):'')+rankHeaderD16('fund','Fundo',view)+'<th scope="col" title="Código cadastral do fundo">Cód. fundo</th>'+rankHeaderD16('minimum','Aplic. inicial',view,'Aplicação mínima cadastral')+rankHeaderD16('fee','Adm.',view)+rankHeaderD16('payment','Resgate (DU)',view,'Ordena pelo prazo de pagamento em dias úteis; prazos não comparáveis ao final')+rankHeaderD16('return','Rentab. '+(periodo==='mes'?'mês':periodo==='ano'?'ano':'12M'),view)+rankHeaderD16('cdi','% CDI '+(periodo==='mes'?'mês':periodo==='ano'?'ano':'12M'),view,'Rentabilidade dividida pelo CDI do mesmo período; referência comparativa, não avaliação de qualidade')+'<th scope="col">Ações</th></tr></thead>':'<thead><tr><th scope="col">'+(desktopGovernanceD06()&&view!=='geral'?'':'Pos.')+'</th>' + (showCategoryColumn ? '<th scope="col">Categoria</th>' : '') + '<th scope="col">Fundo</th><th scope="col" title="Código cadastral do fundo; clique para copiar">Cód. fundo</th><th scope="col" title="Aplicação inicial mínima (cadastro histórico)">Aplic. inicial</th><th scope="col" title="Taxa de administração">Adm.</th><th scope="col" title="Cotização / liquidação do resgate">Resgate</th><th scope="col">' + esc(retornoLabel(periodo)) + '</th><th scope="col">' + esc(cdiLabel(periodo)) + '</th><th scope="col">Ações</th></tr></thead>' )+
+            (desktopGovernanceD06()?'<thead><tr><th scope="col">'+(view==='geral'?'Pos.':'')+'</th>'+(showCategoryColumn?rankHeaderD16('category','Categoria',view):'')+rankHeaderD16('fund','Fundo',view)+'<th scope="col" title="Código cadastral do fundo">Cód. fundo</th>'+rankHeaderD16('minimum','Aplic. inicial',view,'Aplicação mínima cadastral')+rankHeaderD16('fee','Adm. (a.a.)',view)+rankHeaderD16('payment','Conv. / Pag. (DU)',view,'Ordena pelo prazo de pagamento em dias úteis; prazos não comparáveis ao final')+rankHeaderD16('return','Rentab. '+(periodo==='mes'?'mês':periodo==='ano'?'ano':'12M'),view)+rankHeaderD16('cdi','% CDI '+(periodo==='mes'?'mês':periodo==='ano'?'ano':'12M'),view,'Rentabilidade dividida pelo CDI do mesmo período; referência comparativa, não avaliação de qualidade')+'<th scope="col">Ações</th></tr></thead>':'<thead><tr><th scope="col">'+(desktopGovernanceD06()&&view!=='geral'?'':'Pos.')+'</th>' + (showCategoryColumn ? '<th scope="col">Categoria</th>' : '') + '<th scope="col">Fundo</th><th scope="col" title="Código cadastral do fundo; clique para copiar">Cód. fundo</th><th scope="col" title="Aplicação inicial mínima (cadastro histórico)">Aplic. inicial</th><th scope="col" title="Taxa de administração">Adm.</th><th scope="col" title="Cotização / liquidação do resgate">Resgate</th><th scope="col">' + esc(retornoLabel(periodo)) + '</th><th scope="col">' + esc(cdiLabel(periodo)) + '</th><th scope="col">Ações</th></tr></thead>' )+
             '<tbody>' + (boardRows || '<tr><td colspan="' + (showCategoryColumn ? 10 : 9) + '" class="ranking-empty-v50">' + (isNegativeView ? 'Nenhum fundo com retorno negativo no recorte atual.' : 'Nenhum fundo possui histórico completo para este filtro.') + '</td></tr>') + '</tbody>' +
           '</table>' +
         '</div>' +
