@@ -357,7 +357,7 @@ document.documentElement.classList.add(
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
 <meta name="radar-app-release" content="1.0.0" data-revision="R262" data-date="2026-12-15"/>
-<meta name="radar-desktop-release" content="1.0.0" data-revision="D38" data-date="2026-12-16"/>
+<meta name="radar-desktop-release" content="1.0.0" data-revision="D39" data-date="2026-12-16"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -10967,8 +10967,8 @@ html.v875-real[data-v875-view="catalogo"] body #v877-stage#v877-stage > #sec-fun
 </style>
 <script id="v932838-sidebar-js">(()=>{'use strict';
 const root=document.documentElement,key='catalogo.sidebar.collapsed.v932838';
-let collapsed=false;
-try{collapsed=localStorage.getItem(key)==='1'}catch(_){}
+let collapsed=true;
+try{const saved=localStorage.getItem(key);if(saved==='0'||saved==='1')collapsed=saved==='1'}catch(_){}
 root.classList.toggle('v932838-sidebar-collapsed',collapsed);
 function init(){
  const nav=document.getElementById('desktopAnchorNavV131'),toggle=document.getElementById('sidebarToggleV932838');
@@ -19619,6 +19619,7 @@ function d17Button(parent,key,label,click){
  return b;
 }
 function d17Pressed(b,on){const p=String(!!on);if(b.getAttribute('aria-pressed')!==p)b.setAttribute('aria-pressed',p);}
+function d39CatalogMark(b){let mark=b.querySelector('.d15-quick-mark');if(!mark){mark=el('span','d15-quick-mark');mark.setAttribute('aria-hidden','true');b.prepend(mark);}setText(mark,b.getAttribute('aria-pressed')==='true'?'✓':'□');}
 // D18: render only; V9343 owns the counts and D05 owns the active states.
 function d18ExclusionLabel(b,key,label,on,scope='catalogo'){
  const raw=scope==='rankings'?window.__rankingExclusionCountsD29?.[key]:by('desktopAutoCountV93431')?.getAttribute('data-d18-'+key+'-count');
@@ -19683,11 +19684,11 @@ function catalog(){
  let num=by('d17AutoCount');if(!num){num=el('span');num.id='d17AutoCount';ab.append(num);}
  const count=by('desktopAutoCountV93431')?.textContent.trim()||'—';setText(num,'('+count+')');
  ab.title=auto?.title||'Exibir somente fundos com movimentação automática';const al=auto?.getAttribute('aria-label')||'Movimentação automática';if(ab.getAttribute('aria-label')!==al)ab.setAttribute('aria-label',al);
- ab.disabled=!auto;d17Pressed(ab,pressed(auto));
+ ab.disabled=!auto;d17Pressed(ab,pressed(auto));d39CatalogMark(ab);
  const st=api?.get('catalogo')||{mono:false,fmp:false};
  for(const [key,label] of [['mono','Sem monoação'],['fmp','Sem FMP / FGTS']]){
   const b=d17Button(quick,key,label,()=>{const state=window.__desktopD05?.get('catalogo');if(state)window.__desktopD05.set('catalogo',key==='mono'?!state.mono:state.mono,key==='fmp'?!state.fmp:state.fmp);});
-  b.disabled=!api;d17Pressed(b,st[key]);d18ExclusionLabel(b,key,label,st[key]);
+  b.disabled=!api;d17Pressed(b,st[key]);d18ExclusionLabel(b,key,label,st[key]);d39CatalogMark(b);
  }
  const t=node('d12CatalogTags',footer,by('clearAllV903')?.parentNode===footer?by('clearAllV903'):null),items=[];
  const benchmark=typeof activeBenchmark!=='undefined'?activeBenchmark:'';
@@ -20706,5 +20707,16 @@ new MutationObserver(sync).observe(raw,{childList:true,subtree:true,characterDat
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
+<style id="desktop-d39-catalog-toggles">
+@media(min-width:821px){
+html[data-d06-desktop][data-d12-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell #d12CatalogBar #d17CatalogQuick button.d17-filter:is([data-d17-key="auto"],[data-d17-key="mono"],[data-d17-key="fmp"]){
+gap:5px!important;height:var(--d11-filter-height,34px)!important;min-height:var(--d11-filter-height,34px)!important;max-height:var(--d11-filter-height,34px)!important;padding:0 9px!important;font:550 12px/1.25 Inter,system-ui,sans-serif!important;background:var(--d11-filter-bg,#0e1420)!important;color:var(--d11-filter-ink,#e2e8f0)!important
+}
+html[data-d06-desktop][data-d12-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell #d12CatalogBar #d17CatalogQuick button.d17-filter:is([data-d17-key="auto"],[data-d17-key="mono"],[data-d17-key="fmp"])[aria-pressed="true"]{border-color:#465064!important}
+html[data-d06-desktop][data-d12-catalog]:not([data-mobile-foundation-v932860]) #d17CatalogQuick .d15-quick-mark{display:inline-block;min-width:12px;text-align:center;font:650 12px/1 Inter,system-ui,sans-serif}
+html[data-d06-desktop][data-d12-catalog]:not([data-mobile-foundation-v932860]) #d17CatalogQuick [aria-pressed="true"] .d15-quick-mark{color:#efc575}
+html[data-d06-desktop][data-d12-catalog]:not([data-mobile-foundation-v932860]) #d17CatalogQuick :is(#d17AutoCount,.d18-exclusion-count){color:var(--d11-muted,#aebbd0);font-variant-numeric:tabular-nums}
+}
+</style>
 </body>
 </html>
