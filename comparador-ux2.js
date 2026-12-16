@@ -321,11 +321,12 @@
     return {label:label,value:normalizeMetricDisplay(row.values[indices[0]]),fund:indices.length>1?'Empate entre '+indices.length+' fundos':model.funds[indices[0]],fundIndex:indices.length===1?indices[0]:-1,rowLabel:row.label};
   }
 
+  function desktopD29Ux(){return typeof window.__rankingD29CdiRef==='function'&&matchMedia('(min-width:821px)').matches&&!matchMedia('(pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)').matches&&!document.documentElement.hasAttribute('data-mobile-foundation-v932860');}
   function fixedSummary(model){
     return [
       metricWinner(model,findModelRow(model,/^retorno em 12 meses$/i),'max','MAIOR RETORNO · 12M'),
       metricWinner(model,findModelRow(model,/^taxa de administra[cç][aã]o$/i),'min','MENOR TAXA ADM.'),
-      metricWinner(model,findModelRow(model,/^% do CDI em 12 meses$/i),'max','MAIOR % DO CDI · 12M')
+      desktopD29Ux()?metricWinner(model,findModelRow(model,/^aplica[cç][aã]o m[ií]nima$/i),'min','MENOR APLICAÇÃO MÍNIMA'):metricWinner(model,findModelRow(model,/^% do CDI em 12 meses$/i),'max','MAIOR % DO CDI · 12M')
     ];
   }
 
@@ -346,7 +347,7 @@
     label.append(input,document.createTextNode('Mostrar apenas diferenças'));top.append(label);
     var grid=document.createElement('div');grid.className='compar-kpi-grid-v731 compar-kpi-grid-v820 comp-ux-grid';
     model.summary.forEach(function(item,i){
-      var card=document.createElement('article');card.className='comp-ux-card '+(i===1?'comp-ux-fee':'comp-ux-return');
+      var card=document.createElement('article');card.className='comp-ux-card '+(i===1||(i===2&&desktopD29Ux())?'comp-ux-fee':'comp-ux-return');
       var name=document.createElement('span');name.className='comp-ux-card-label';name.textContent=item.label;
       var val=document.createElement('strong');val.textContent=item.value;if(item.value.startsWith('-')&&i!==1)val.className='comp-ux-negative';
       var detail=document.createElement('div');detail.className='comp-ux-card-detail';var f=document.createElement('span');f.textContent=item.fund;detail.append(f);
@@ -428,6 +429,7 @@
     if(!header||header===processedHeader)return;
     processedHeader=header;
     var model=exportModel(),n=model.funds.length;if(n<2)return;
+    var hasAddColumn=n<6&&!desktopD29Ux();
     stripLegacyWinnerDecorations();
     table.querySelectorAll('.ct-best-mark-v731,.ct-best-trophy-v752,.ct-best-trophy-v757').forEach(function(x){x.remove()});
     table.querySelectorAll('.ct-best-v731').forEach(function(x){x.classList.remove('ct-best-v731')});
@@ -446,7 +448,7 @@
     rows.forEach(function(tr,idx){
       var item=model.rows[idx];if(!item)return;
       var group=tr.querySelector('.ct-group-label-v757');
-      if(group){var sec=document.createElement('tr');sec.className='comp-ux-section';sec.dataset.compUxSection=group.textContent.trim();var cell=document.createElement('th');cell.scope='rowgroup';cell.colSpan=n+1+(n<6?1:0);cell.textContent=group.textContent;sec.append(cell);body.insertBefore(sec,tr);group.remove();}
+      if(group){var sec=document.createElement('tr');sec.className='comp-ux-section';sec.dataset.compUxSection=group.textContent.trim();var cell=document.createElement('th');cell.scope='rowgroup';cell.colSpan=n+1+(hasAddColumn?1:0);cell.textContent=group.textContent;sec.append(cell);body.insertBefore(sec,tr);group.remove();}
       tr.dataset.compUxLabel=item.label;
       var norm=item.values.map(function(v){return normalizeMetricDisplay(v).replace(/D\+\s*0+(\d+)/gi,'D+$1').toLowerCase().trim();});
       tr.classList.toggle('comp-ux-equal',norm.length===n&&norm.every(v=>v===norm[0]));
@@ -459,17 +461,17 @@
           (td.querySelector('.ct-value-wrap-v757')||td).append(copy);
         }
       });
-      if(n<6){var extra=document.createElement('td');extra.className='comp-ux-add-cell';extra.setAttribute('aria-hidden','true');tr.append(extra);}
+      if(hasAddColumn){var extra=document.createElement('td');extra.className='comp-ux-add-cell';extra.setAttribute('aria-hidden','true');tr.append(extra);}
     });
-    if(n<6){
+    if(hasAddColumn){
       var th=document.createElement('th');th.className='comp-ux-add-cell comp-ux-add-header';var btn=document.createElement('button');btn.type='button';btn.className='comp-ux-add-col';btn.innerHTML='<span aria-hidden="true">+</span><small>Adicionar</small>';btn.setAttribute('aria-label','Adicionar fundo');btn.addEventListener('click',function(){if(typeof comparQuickAddOpenV724==='function')comparQuickAddOpenV724();else document.getElementById('comparAddFundBtnV724')?.click();});th.append(btn);header.append(th);
     }
     var footer=table.createTFoot(),tr=footer.insertRow(),label=tr.insertCell();label.className='ct-campo';label.textContent='Documentos';
     docs.forEach(function(d){var cell=tr.insertCell();if(d){var a=document.createElement('a');a.className='comp-ux-doc';a.href=d.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Abrir lâmina'+(d.state==='candidate'?'*':'');a.title=d.state==='candidate'?'Link ainda não conferido automaticamente':d.label;cell.append(a)}else{cell.textContent='—';}});
-    if(n<6){var empty=tr.insertCell();empty.className='comp-ux-add-cell';}
-    var cols=document.createElement('colgroup');var indicator=document.createElement('col');indicator.style.width='220px';cols.append(indicator);for(var ci=0;ci<n;ci++)cols.append(document.createElement('col'));if(n<6){var addCol=document.createElement('col');addCol.style.width='108px';cols.append(addCol);}table.prepend(cols);
+    if(hasAddColumn){var empty=tr.insertCell();empty.className='comp-ux-add-cell';}
+    var cols=document.createElement('colgroup');var indicator=document.createElement('col');indicator.style.width='220px';cols.append(indicator);for(var ci=0;ci<n;ci++)cols.append(document.createElement('col'));if(hasAddColumn){var addCol=document.createElement('col');addCol.style.width='108px';cols.append(addCol);}table.prepend(cols);
     table.classList.toggle('comp-ux-differences',differencesOnly);
-    table.style.setProperty('width','100%','important');table.style.setProperty('max-width','none','important');table.style.setProperty('min-width',Math.max(720,220+n*205+(n<6?108:0))+'px','important');table.style.setProperty('table-layout','fixed','important');
+    table.style.setProperty('width','100%','important');table.style.setProperty('max-width','none','important');table.style.setProperty('min-width',Math.max(720,220+n*205+(hasAddColumn?108:0))+'px','important');table.style.setProperty('table-layout','fixed','important');
     renderPremiumInsights(model);applyComparableWinners(model);
     syncFundCount();
   }
