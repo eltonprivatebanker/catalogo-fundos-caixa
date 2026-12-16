@@ -357,7 +357,7 @@ document.documentElement.classList.add(
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
 <meta name="radar-app-release" content="1.0.0" data-revision="R262" data-date="2026-12-15"/>
-<meta name="radar-desktop-release" content="1.0.0" data-revision="D37.1" data-date="2026-12-16"/>
+<meta name="radar-desktop-release" content="1.0.0" data-revision="D38" data-date="2026-12-16"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -20649,6 +20649,61 @@ function init(){
  mq.addEventListener('change',schedule);landscape.addEventListener('change',schedule);schedule();
 }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+<style id="desktop-d38-sources">
+#d38Coverage,#d38Disclaimer{display:none}
+@media(min-width:821px){
+html[data-d06-desktop][data-v875-view="fontes"]:not([data-mobile-foundation-v932860]) body #v841CompareActionBar#v841CompareActionBar{display:none!important;visibility:hidden!important;pointer-events:none!important}
+html[data-d06-desktop][data-v875-view="fontes"]:not([data-mobile-foundation-v932860]) #siteSources#siteSources .sources-v932825{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px!important;align-items:start}
+html[data-d06-desktop][data-v875-view="fontes"]:not([data-mobile-foundation-v932860]) #siteSources#siteSources :is(.src-heading,#d38Coverage,#d38Disclaimer){grid-column:1/-1}
+html[data-d06-desktop][data-v875-view="fontes"]:not([data-mobile-foundation-v932860]) #siteSources#siteSources .src-sources{grid-template-columns:1fr!important}
+html[data-d06-desktop][data-v875-view="fontes"]:not([data-mobile-foundation-v932860]) #siteSources#siteSources .src-card{min-width:0;margin:0!important}
+html[data-d06-desktop][data-v875-view="fontes"]:not([data-mobile-foundation-v932860]) #siteSources#siteSources .src-sources article a{font-size:0!important;min-width:26px;justify-content:center}
+html[data-d06-desktop][data-v875-view="fontes"]:not([data-mobile-foundation-v932860]) #siteSources#siteSources .src-sources article a::after{content:"↗";font-size:16px}
+html[data-d06-desktop][data-v875-view="fontes"]:not([data-mobile-foundation-v932860]) #siteSources#siteSources #d38Coverage:not([hidden]){display:grid;gap:8px;padding:14px 16px;border:1px solid #273447;border-radius:9px;background:#0f1524}
+html[data-d06-desktop][data-v875-view="fontes"]:not([data-mobile-foundation-v932860]) #siteSources#siteSources #d38Disclaimer{display:block;color:#aebbd0;font:400 12px/1.5 Inter,system-ui,sans-serif;padding:8px 0;border-top:1px solid #273447}
+html[data-d06-desktop][data-v875-view="fontes"]:not([data-mobile-foundation-v932860]) #siteSources#siteSources #footerDisclaimer{display:none!important}
+html[data-d06-desktop][data-v875-view="fontes"]:not([data-mobile-foundation-v932860]) #siteSources#siteSources:has(#d38Coverage:not([hidden])) #v932828Coverage{display:none!important}
+#d38Coverage .d38-head,#d38Coverage .d38-legend{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#d38Coverage .d38-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#d38Coverage .d38-metrics span{display:block;font-size:11px;color:#aebbd0}
+#d38Coverage .d38-metrics strong{display:block;font-size:22px;font-variant-numeric:tabular-nums;color:#e2e8f0}
+#d38Coverage .d38-track{display:flex;height:6px;border-radius:5px;overflow:hidden;background:#273447}
+#d38Coverage .d38-legend,#d38Coverage .d38-note{font-size:12px;color:#aebbd0}
+#d38Coverage .d38-status{color:#eac47e;font-size:12px}
+}
+</style>
+<script id="desktop-d38-sources-script">
+(function(){
+'use strict';
+const root=document.documentElement,mq=matchMedia('(min-width:821px)');
+function init(){
+const wrap=document.querySelector('#siteSources .sources-v932825'),raw=document.getElementById('v932828Coverage');if(!wrap||!raw)return;
+const card=document.createElement('section');card.id='d38Coverage';card.hidden=true;card.setAttribute('aria-label','Cobertura da base');wrap.querySelector('.src-heading').after(card);
+const note=document.createElement('div');note.id='d38Disclaimer';note.textContent=document.querySelector('#footerDisclaimer p').textContent;wrap.append(note);
+const link=raw.parentElement.querySelector('a[href="conferencia-cvm-20261208.html"]');let sig='';
+const put=(tag,cls,value)=>{const n=document.createElement(tag);n.className=cls;n.textContent=value;return n;};
+function sync(){
+const active=mq.matches&&root.hasAttribute('data-d06-desktop')&&!root.hasAttribute('data-mobile-foundation-v932860')&&root.dataset.v875View==='fontes';
+if(!active){card.hidden=true;sig='';return;}
+const t=raw.textContent.trim(),a=window.__V932_AUDIT__;
+const m=t.match(/^Referência exibida:\s*(\d{2}\/\d{2}\/\d{4})\s*·\s*(\d+)\s+cotas diárias de\s*(\d+)\s+produtos\.\s*(.*)$/i);
+if(!m||!a||a.total!==Number(m[3])||a.financial!==Number(m[2])||a.asof?.split('-').reverse().join('/')!==m[1]||a.total<=0||a.financial<0||a.financial>a.total){card.hidden=true;sig='';return;}
+if(sig===t&&!card.hidden)return;
+const head=put('div','d38-head','');head.append(put('strong','','Cobertura da base'),put('span','d38-status','Em conferência'));
+const metrics=put('div','d38-metrics','');for(const [k,v] of [['Referência mais recente',m[1]],['Produtos com cotas',m[2]+' de '+m[3]],['Cobertura',(100*a.financial/a.total).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%']]){const n=put('div','','');n.append(put('span','',k),put('strong','',v));metrics.append(n);}
+const items=[head,metrics],dist=m[4].match(/^(.+?)\.\s+Dados financeiros em conferência;\s*não utilizar para contratação\.(?:\s+Base de reserva\.)?$/i);
+if(dist){const rows=dist[1].split(/\s*·\s*/).map(x=>{const d=x.match(/^(\d+)\s+fundos?\s+em\s+(\d{2}\/\d{2}\/\d{4})$/i),z=x.match(/^(\d+)\s+sem cota$/i);return d?{n:+d[1],label:d[2],color:d[2]===m[1]?'#46a58b':'#d5b775'}:z?{n:+z[1],label:'sem cota',color:'#64748b'}:null;});
+if(rows.every(Boolean)&&rows.reduce((n,x)=>n+x.n,0)===a.total&&rows.filter(x=>x.label!=='sem cota').reduce((n,x)=>n+x.n,0)===a.financial){const bar=put('div','d38-track',''),legend=put('div','d38-legend','');bar.setAttribute('aria-hidden','true');for(const row of rows){const seg=put('span','','');seg.style.width=(100*row.n/a.total)+'%';seg.style.background=row.color;bar.append(seg);legend.append(put('span','',row.n+' · '+row.label));}items.push(bar,legend);}else items.push(put('div','d38-note',m[4]));
+}else if(m[4])items.push(put('div','d38-note',m[4]));
+items.push(put('div','d38-note','Dados em conferência cadastral e financeira, não homologados para contratação.'+(/Base de reserva\./i.test(m[4])?' Base de reserva.':'')));
+if(link){const copy=link.cloneNode(true);copy.textContent='Consultar conferência das cotas ↗';items.push(copy);}
+card.replaceChildren(...items);card.hidden=false;sig=t;
+}
+new MutationObserver(sync).observe(raw,{childList:true,subtree:true,characterData:true});new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-v875-view','data-d06-desktop','data-mobile-foundation-v932860']});mq.addEventListener('change',sync);window.addEventListener('load',sync,{once:true});sync();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
 </body>
