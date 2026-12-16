@@ -357,7 +357,7 @@ document.documentElement.classList.add(
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
 <meta name="radar-app-release" content="1.0.0" data-revision="R262" data-date="2026-12-15"/>
-<meta name="radar-desktop-release" content="1.0.0" data-revision="D39" data-date="2026-12-16"/>
+<meta name="radar-desktop-release" content="1.0.0" data-revision="D40" data-date="2026-12-16"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -8798,9 +8798,9 @@ function mountAutoDesktop(){
  const footer=$('catalogResultV915'),old=$('desktopAutoFilterV9343');
  if(!autoDesktopMq.matches){const was=old?.getAttribute('aria-pressed')==='true';old?.remove();if(was)refresh();return;}
  if(!footer||old)return;
- const btn=document.createElement('button');btn.id='desktopAutoFilterV9343';btn.type='button';btn.title='Exibir somente fundos com movimentação automática. Clique novamente para desativar. '+autoSource;
+ const btn=document.createElement('button');btn.id='desktopAutoFilterV9343';btn.type='button';btn.title='Exibir somente fundos com resgate automático. Clique novamente para desativar. '+autoSource;
  btn.setAttribute('aria-pressed','false');
- btn.innerHTML=autoIcon+'<span>Movimentação automática</span><span id="desktopAutoCountV93431" aria-hidden="true">—</span>';
+ btn.innerHTML=autoIcon+'<span>Com resgate automático</span><span id="desktopAutoCountV93431" aria-hidden="true">—</span>';
  const clear=$('clearAllV903');if(clear?.parentNode===footer)footer.insertBefore(btn,clear);else footer.append(btn);
  btn.addEventListener('click',()=>{btn.setAttribute('aria-pressed',String(!autoActive()));refresh();});
 }
@@ -8809,7 +8809,7 @@ function syncAutoDesktop(){
  const btn=$('desktopAutoFilterV9343'),count=$('desktopAutoCountV93431');if(!btn||!count)return;
  const n=previewBase.filter(r=>autoEligible(r)&&matchesExtra(r,selected,true)).length;
  const value=String(n);if(count.textContent!==value)count.textContent=value;
- const label='Movimentação automática · '+n+' '+(n===1?'fundo elegível':'fundos elegíveis');
+ const label='Com resgate automático · '+n+' '+(n===1?'fundo elegível':'fundos elegíveis');
  if(btn.getAttribute('aria-label')!==label)btn.setAttribute('aria-label',label);
  syncExclusionCountsD18(count);
 }
@@ -8835,7 +8835,7 @@ function decorateAutoDesktop(r,fund){
  const name=fund.querySelector('.fundo-cell-name');if(!name)return;
  if(prior&&prior.parentNode===name)return;
  prior?.remove();
- const mark=document.createElement('span');mark.className='desktop-auto-mark-v9343';mark.title=autoSource;mark.setAttribute('role','img');mark.setAttribute('aria-label','Movimentação automática');
+ const mark=document.createElement('span');mark.className='desktop-auto-mark-v9343';mark.title='Resgate automático · '+autoSource;mark.setAttribute('role','img');mark.setAttribute('aria-label','Com resgate automático');
  mark.innerHTML=autoIcon;name.append(mark);
 }
 /* V908 — a seleção provisória não altera os filtros em vigor. */
@@ -18710,7 +18710,7 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
   if(typeof hideSemDados!=='undefined'&&hideSemDados&&typeof temDados==='function'&&!temDados(r))why.push('Sem dados de rentabilidade');
   if(window.__favListMode&&typeof rowIsFavoritedForFilter==='function'&&!rowIsFavoritedForFilter(r))why.push('Não está nos favoritos');
   why.push(...(window.__desktopD05?.reasons(r,'catalogo')||[]));
-  return why.join(' · ')||'Não atende a um ou mais filtros ativos (estratégia, valor para investir ou movimentação automática, por exemplo).';
+  return why.join(' · ')||'Não atende a um ou mais filtros ativos (estratégia, valor para investir ou resgate automático, por exemplo).';
  }
  function row(r,outside){
   const n=btn('',()=>open(code(r)||(cnpj(r).length===14?cnpj(r):name(r)),true),'d01-row'),d=el('span');
@@ -18782,7 +18782,7 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
   if(typeof activeRisco!=='undefined'&&activeRisco)a.push('Risco: '+activeRisco);
   if(typeof hideSemDados!=='undefined'&&hideSemDados)a.push('Com dados');
   if(window.__favListMode)a.push('Favoritos');
-  if(by('desktopAutoFilterV9343')?.getAttribute('aria-pressed')==='true')a.push('Movimentação automática');
+  if(by('desktopAutoFilterV9343')?.getAttribute('aria-pressed')==='true')a.push('Com resgate automático');
   if(by('applicationLimitV902')?.value.trim())a.push('Valor para investir');
   a.push(...(window.__desktopD05?.labels('catalogo')||[]));
   return a;
@@ -18954,7 +18954,7 @@ if(desktopRankingBoot){
 const classifier=()=>window.__mobileExclusionsV9328117;
 const enabled=k=>active()&&!!(state[k]?.mono||state[k]?.fmp);
 const allows=(r,k)=>!enabled(k)|| (classifier()?.allow(r,state[k])??true);
-const labels=k=>enabled(k)?[state[k].mono?'Sem monoação':'',state[k].fmp?'Sem FMP / FGTS':''].filter(Boolean):[];
+const labels=k=>enabled(k)?[state[k].mono?'Excluir monoação':'',state[k].fmp?'Excluir FMP / FGTS':''].filter(Boolean):[];
 const reasons=(r,k)=>enabled(k)?[state[k].mono&&classifier()?.isMono(r)?'Fundo monoação excluído pelo filtro':'',state[k].fmp&&classifier()?.isFmp(r)?'Fundo FMP / FGTS excluído pelo filtro':''].filter(Boolean):[];
 window.__desktopD05={enabled,allows,labels,reasons,get:k=>({...state[k]}),set:(k,mono,fmp,rerender=true)=>{if(keys.includes(k))set(k,mono,fmp,rerender);}};
 function save(){try{localStorage.setItem(storage,JSON.stringify(state))}catch(_){}}
@@ -18966,14 +18966,14 @@ function syncButtons(){
  for(const [id,k] of [['d05CatalogQuick','catalogo'],['d05RankQuick','rankings']]){
   const b=by(id);if(!b)continue;const s=state[k],p=s.mono&&s.fmp?'true':s.mono||s.fmp?'mixed':'false';
   if(b.getAttribute('aria-pressed')!==p)b.setAttribute('aria-pressed',p);
-  const t=p==='mixed'?labels(k).join(' · '):'Sem monoação/FMP';if(b.lastElementChild.textContent!==t)b.lastElementChild.textContent=t;
+  const t=p==='mixed'?labels(k).join(' · '):'Excluir monoação e FMP';if(b.lastElementChild.textContent!==t)b.lastElementChild.textContent=t;
  }
  for(const k of ['mono','fmp']){const box=by('d05-'+k);if(box)box.checked=state.catalogo[k];}
  const clear=by('comparWorkspaceClearFiltersV758');if(clear){const on=!!by('comparWorkspaceSearchV723')?.value.trim()||!!by('comparWorkspaceCategoryV723')?.value||!!by('comparWorkspaceRiskV723')?.value;if(clear.hidden===on)clear.hidden=!on;if(clear.disabled===on)clear.disabled=!on;clear.classList.toggle('is-active-v759',on);}
 }
 function set(k,mono,fmp,rerender=true){if(!active()||!keys.includes(k))return;state[k]={mono:!!mono,fmp:!!fmp};save();syncButtons();if(rerender)refresh(k);}
 function button(id,k){
- const b=document.createElement('button');b.id=id;b.type='button';b.title='Excluir fundos monoação e FMP / FGTS';b.innerHTML=(id==='d05ComparQuick'?'':'<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>')+'<span>Sem monoação/FMP</span>';
+ const b=document.createElement('button');b.id=id;b.type='button';b.title='Excluir fundos monoação e FMP / FGTS';b.innerHTML=(id==='d05ComparQuick'?'':'<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>')+'<span>Excluir monoação e FMP</span>';
  b.addEventListener('click',()=>{const s=state[k],next=!(s.mono&&s.fmp);set(k,next,next)});return b;
 }
 function mount(){
@@ -18983,7 +18983,7 @@ function mount(){
  if(d17){by('d05CatalogQuick')?.remove();by('d05CatalogAdvanced')?.remove();}
  if(!d17&&footer&&!by('d05CatalogQuick'))footer.insertBefore(button('d05CatalogQuick','catalogo'),by('desktopAutoFilterV9343')||by('clearAllV903')||null);
  if(!d17&&shell&&!by('d05CatalogAdvanced')){
-  const fs=document.createElement('fieldset');fs.id='d05CatalogAdvanced';fs.innerHTML='<legend>Exclusão de estratégias</legend><label><input type="checkbox" id="d05-mono"> Excluir fundos monoação</label><label><input type="checkbox" id="d05-fmp"> Excluir FMP / FGTS</label>';
+  const fs=document.createElement('fieldset');fs.id='d05CatalogAdvanced';fs.innerHTML='<legend>Exclusão de estratégias</legend><label><input type="checkbox" id="d05-mono"> Excluir monoação</label><label><input type="checkbox" id="d05-fmp"> Excluir FMP / FGTS</label>';
   shell.insertBefore(fs,footer||null);fs.addEventListener('change',()=>set('catalogo',by('d05-mono').checked,by('d05-fmp').checked));
  }
  if(rank&&!by('d05RankQuick'))rank.insertBefore(button('d05RankQuick','rankings'),by('r932815AdvancedToggle')||null);
@@ -19654,12 +19654,12 @@ function catSummary(shell,bar){
  const amount=by('applicationLimitV902');
  if(amount?.getAttribute('aria-invalid')==='true')add('Valor para investir em revisão');
  else if(amount?.value.trim())add('Valor para investir: R$ '+amount.value.trim());
- if(pressed(by('desktopAutoFilterV9343')))add('Mov. automática');
+ if(pressed(by('desktopAutoFilterV9343')))add('Com resgate automático');
  if(by('toggleSemDados')?.checked)add('Ocultar sem dados');
  if(window.__favListMode)add('Favoritos');
  const st=window.__desktopD05?.get('catalogo');
- if(st?.mono)add('Sem monoação');
- if(st?.fmp)add('Sem FMP / FGTS');
+ if(st?.mono)add('Excluir monoação');
+ if(st?.fmp)add('Excluir FMP / FGTS');
  const summary=node('d21CatalogSummary',bar);
  if(!summary.hasAttribute('aria-live'))summary.setAttribute('aria-live','polite');
  const d30=document.documentElement.hasAttribute('data-d30-catalog'),hide=d30&&!items.length;if(summary.hidden!==hide)summary.hidden=hide;setText(summary,items.length?'Filtros ativos: '+items.join(' · '):d30?'':'Nenhum filtro ativo');
@@ -19680,13 +19680,13 @@ function catalog(){
  field(quick,'d12CatAudience','Público-alvo',a,'[data-audience-v488]','Todos');
  const divider=node('d17QuickDivider',quick);if(!divider.hasAttribute('aria-hidden'))divider.setAttribute('aria-hidden','true');
  const auto=by('desktopAutoFilterV9343'),api=window.__desktopD05;
- const ab=d17Button(quick,'auto','Mov. automática',()=>by('desktopAutoFilterV9343')?.click());
+ const ab=d17Button(quick,'auto','Com resgate automático',()=>by('desktopAutoFilterV9343')?.click());
  let num=by('d17AutoCount');if(!num){num=el('span');num.id='d17AutoCount';ab.append(num);}
  const count=by('desktopAutoCountV93431')?.textContent.trim()||'—';setText(num,'('+count+')');
- ab.title=auto?.title||'Exibir somente fundos com movimentação automática';const al=auto?.getAttribute('aria-label')||'Movimentação automática';if(ab.getAttribute('aria-label')!==al)ab.setAttribute('aria-label',al);
+ ab.title=auto?.title||'Exibir somente fundos com resgate automático';const al=auto?.getAttribute('aria-label')||'Com resgate automático';if(ab.getAttribute('aria-label')!==al)ab.setAttribute('aria-label',al);
  ab.disabled=!auto;d17Pressed(ab,pressed(auto));d39CatalogMark(ab);
  const st=api?.get('catalogo')||{mono:false,fmp:false};
- for(const [key,label] of [['mono','Sem monoação'],['fmp','Sem FMP / FGTS']]){
+ for(const [key,label] of [['mono','Excluir monoação'],['fmp','Excluir FMP / FGTS']]){
   const b=d17Button(quick,key,label,()=>{const state=window.__desktopD05?.get('catalogo');if(state)window.__desktopD05.set('catalogo',key==='mono'?!state.mono:state.mono,key==='fmp'?!state.fmp:state.fmp);});
   b.disabled=!api;d17Pressed(b,st[key]);d18ExclusionLabel(b,key,label,st[key]);d39CatalogMark(b);
  }
@@ -19711,8 +19711,8 @@ function rkSummary(q,bottom){
  const risk=by('rankingRiskSelectV198')?.value||'';
  if(risk)add('Risco: '+risk);
  const st=window.__desktopD05?.get('rankings');
- if(st?.mono)add('Sem monoação');
- if(st?.fmp)add('Sem FMP / FGTS');
+ if(st?.mono)add('Excluir monoação');
+ if(st?.fmp)add('Excluir FMP / FGTS');
  // O resumo legado já contém o risco; evita exibi-lo em duplicidade.
  for(const part of (by('r932815Active')?.textContent||'').split(' · ')){
   if(part.trim()!==risk&&part.trim()!=='Valor inválido')add(part);
@@ -19840,7 +19840,7 @@ function rankings(){
  // D15: atalhos independentes na barra principal, com a mesma fonte de estado dos avançados.
  const quickGroup=node('d15RankQuickExclusions',bottom,by('r932815AdvancedToggle'));
  if(!quickGroup.hasAttribute('role')){quickGroup.setAttribute('role','group');quickGroup.setAttribute('aria-label','Exclusões rápidas de estratégias');}
- for(const [key,title,description] of [['mono','Sem monoação','Excluir fundos concentrados em uma única ação'],['fmp','Sem FMP / FGTS','Excluir fundos FMP / FGTS']]){
+ for(const [key,title,description] of [['mono','Excluir monoação','Excluir fundos concentrados em uma única ação'],['fmp','Excluir FMP / FGTS','Excluir fundos FMP / FGTS']]){
   let b=quickGroup.querySelector('[data-d15-key="'+key+'"]');
   if(!b){b=el('button','d15-quick-filter');b.type='button';b.dataset.d15Key=key;b.title=description;
    const mark=el('span','d15-quick-mark');mark.setAttribute('aria-hidden','true');b.append(mark,el('span','',title));quickGroup.append(b);
@@ -19852,15 +19852,15 @@ function rankings(){
  }
  let panel=by('d12RankExclusion');
  if(!panel){panel=el('fieldset');panel.id='d12RankExclusion';panel.append(el('legend','','Exclusão de estratégias'));
- for(const [key,title] of [['mono','Excluir fundos monoação'],['fmp','Excluir FMP / FGTS']]){
+ for(const [key,title] of [['mono','Excluir monoação'],['fmp','Excluir FMP / FGTS']]){
   const lab=el('label'),input=el('input'),caption=el('span','',title);input.type='checkbox';input.dataset.exclusion=key;lab.append(input,caption);panel.append(lab);
   input.addEventListener('change',()=>{const now=api.get('rankings');api.set('rankings',key==='mono'?input.checked:now.mono,key==='fmp'?input.checked:now.fmp);schedule();});
  }
  adv.append(panel);}
  for(const input of panel.querySelectorAll('[data-exclusion]'))input.checked=st[input.dataset.exclusion];
  const clearAnchor=by('r932815Clear'),t=node('d12RankTags',bottom,clearAnchor?.parentElement===bottom?clearAnchor:null),items=[];
- if(st.mono)items.push(['Sem monoação',()=>{const n=api.get('rankings');api.set('rankings',false,n.fmp);schedule();}]);
- if(st.fmp)items.push(['Sem FMP/FGTS',()=>{const n=api.get('rankings');api.set('rankings',n.mono,false);schedule();}]);
+ if(st.mono)items.push(['Excluir monoação',()=>{const n=api.get('rankings');api.set('rankings',false,n.fmp);schedule();}]);
+ if(st.fmp)items.push(['Excluir FMP / FGTS',()=>{const n=api.get('rankings');api.set('rankings',n.mono,false);schedule();}]);
  tags(t,items);
 
  const toggle=by('r932815AdvancedToggle'),old=by('r932815AdvancedCount');
