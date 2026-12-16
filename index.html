@@ -4748,7 +4748,7 @@ html.v875-real body #sec-mercado #monthlyComparisonChipsV580
 <link rel="stylesheet" href="inflacao-juros-v899.css?v=899">
 <link rel="stylesheet" href="catalogo-v900-acabamento.css?v=900">
 
-<link rel="stylesheet" href="comparador-ux2.css?v=2">
+<link rel="stylesheet" href="comparador-ux2.css?v=2-D29">
 <style id="docs-stable-v9292">
 @media(min-width:769px){
 html body #sec-fundos #mainTable#mainTable#mainTable#mainTable#mainTable#mainTable td.col-docs .docs-mini-wrap-v570{display:flex!important;align-items:center!important;justify-content:center!important;flex-wrap:nowrap!important;width:100%!important;min-width:0!important;max-width:100%!important;gap:5px!important;box-sizing:border-box!important}
@@ -6287,7 +6287,7 @@ html body #sec-fundos #mainTable#mainTable td.col-fundo a.fundo-cell-name .deskt
 <script src="catalog-risk-v813.js?v=catalog-risk-v813" defer></script>
 <script src="market-table-v814.js?v=932843" defer></script>
 <script src="market-month-focus-v816.js?v=932843" defer></script>
-<script src="comparador-ux2.js?v=2" defer></script>
+<script src="comparador-ux2.js?v=2-D29" defer></script>
 <script src="comparador-v830-nav.js?v=comparador-v830" defer></script>
 <script src="comparador-v839-init.js?v=comparador-v839" defer></script>
 <script src="comparador-v841-ux.js?v=comparador-v841" defer></script>
@@ -19319,7 +19319,7 @@ function controls(q){
  const advanced=by('r932815AdvancedToggle'),count=by('r932815AdvancedCount')?.textContent.trim();
  advanced?.classList.toggle('d11-active',!!count||advanced.getAttribute('aria-expanded')==='true');
  const dirty=!!count||by('rankingPeriodSelectV136')?.value!=='12m'||by('rankingUniverseSelectV685')?.value!=='todos'||by('rankingClassSelectV136')?.value!=='todos'||!!q.querySelector('[data-r932815-category]:not([data-r932815-category="todos"])[aria-pressed="true"],[data-r932815-audience]:not([data-r932815-audience=""])[aria-pressed="true"],#d05RankQuick[aria-pressed="true"],#d05RankQuick[aria-pressed="mixed"]');
- const clear=by('r932815Clear');if(clear&&clear.disabled===dirty)clear.disabled=!dirty;
+ const clear=by('r932815Clear');if(clear&&!clear.closest('#rkActiveSummary')&&clear.disabled===dirty)clear.disabled=!dirty;
 }
 function table(grid){
  // D24: a cor representa o sinal do retorno, não a posição do destaque.
@@ -19649,7 +19649,12 @@ function rkSummary(q,bottom){
  }
  const summary=node('rkActiveSummary',bottom),clear=by('r932815Clear');
  if(typeof window.__rankingD29CdiRef!=='function'){
-  setText(summary,items.length?items.length+' filtros ativos':'Nenhum filtro ativo');return;
+  const extra=(by('r932815Active')?.textContent||'').split(' · ').map(t=>t.trim()).filter(Boolean);
+  const compact=items.length?(items.length===1?'1 filtro ativo':items.length+' filtros ativos'):'Nenhum filtro ativo';
+  if(!summary.hasAttribute('aria-live'))summary.setAttribute('aria-live','polite');
+  setText(summary,compact+(extra.length?' · Avançados: '+extra.join(' · '):''));
+  const detail=items.join(' · ');if(summary.title!==detail)summary.title=detail;
+  if(summary.getAttribute('aria-label')!==compact+(detail?': '+detail:''))summary.setAttribute('aria-label',compact+(detail?': '+detail:''));return;
  }
  if(!root.hasAttribute('data-d29-ranking'))root.setAttribute('data-d29-ranking','');
  let label=summary.querySelector('.d29-filter-count');
@@ -19974,7 +19979,13 @@ html[data-d06-desktop]:not([data-mobile-foundation-v932860]) body #rankingsSecti
 html[data-d06-desktop]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #r932815Quick #d12RankFields>.d12-field:first-child{display:inline-flex!important;align-items:center;gap:6px}
 html[data-d06-desktop]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #r932815Advanced #d12RankExclusion{display:none!important}
 html[data-d06-desktop]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #r932815Quick .r932815-bottom{align-items:center!important;gap:7px 10px!important}
-html[data-d06-desktop]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #r932815Quick #rkActiveSummary{padding:2px 0!important;font-variant-numeric:tabular-nums}
+ html[data-d29-ranking][data-d06-desktop][data-rk-step1]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #r932815Quick #rkActiveSummary{
+  box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:8px;height:24px!important;min-height:24px!important;max-height:24px!important;line-height:20px!important;padding:2px 0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;overflow-wrap:normal!important;word-break:normal!important;flex:1 0 100%!important
+ }
+ html[data-d29-ranking][data-d06-desktop]:not([data-mobile-foundation-v932860]) #rkActiveSummary[data-d29-empty]{visibility:hidden;pointer-events:none}
+ html[data-d29-ranking][data-d06-desktop]:not([data-mobile-foundation-v932860]) #rkActiveSummary .d29-filter-count{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ html[data-d29-ranking][data-d06-desktop]:not([data-mobile-foundation-v932860]) #rkActiveSummary #r932815Clear{height:20px!important;min-height:20px!important;padding:0 2px!important;line-height:18px!important;flex:none}
+ html[data-d29-ranking][data-d06-desktop]:not([data-mobile-foundation-v932860]) #rkActiveSummary #r932815Clear:before{content:'·';margin-right:8px}
 html[data-d06-desktop]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid .ranking-v682-table-shell{scrollbar-gutter:stable;max-height:65vh!important;overflow:auto!important}
 html[data-d06-desktop]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid .ranking-v682-summary-card[data-d24-tone]{--d24-tone:var(--d11-filter-ink,#e2e8f0);box-shadow:none!important;border-left:3px solid var(--d24-border,var(--d24-tone))!important}
 html[data-d06-desktop]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid .ranking-v682-summary-card[data-d24-tone="positive"]{--d24-tone:var(--r930-positive,#34d399)}
@@ -19986,7 +19997,7 @@ html[data-d06-desktop]:not([data-mobile-foundation-v932860]) body #rankingsSecti
 html[data-d06-desktop]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid .ranking-v682-summary-card[data-d24-tone]::before{display:none!important}
 html[data-d06-desktop]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid .d14-secondary,html[data-d06-desktop]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid .d14-secondary *{letter-spacing:normal!important;text-transform:none!important}
 html[data-d06-desktop]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid .d11-inline-meta .r932817-copy{font-variant-numeric:tabular-nums;letter-spacing:0!important}
-html[data-d06-desktop]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid table.ranking-v685-table thead th:has([data-d16-sort="payment"]),html[data-d06-desktop]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid table.ranking-v685-table thead th:has([data-d16-sort="minimum"]),html[data-d06-desktop]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid table.ranking-v685-table thead th:has([data-d16-sort="fee"]),html[data-d06-desktop]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid table.ranking-v685-table thead th:has([data-d16-sort="return"]),html[data-d06-desktop]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid table.ranking-v685-table thead th:has([data-d16-sort="cdi"]){text-align:right!important}
+html[data-d06-desktop]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid table.ranking-v685-table thead th:has([data-d16-sort="minimum"]),html[data-d06-desktop]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid table.ranking-v685-table thead th:has([data-d16-sort="fee"]),html[data-d06-desktop]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid table.ranking-v685-table thead th:has([data-d16-sort="return"]),html[data-d06-desktop]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid table.ranking-v685-table thead th:has([data-d16-sort="cdi"]){text-align:right!important}
 html[data-d06-desktop]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid .ranking-v682-cdi strong{font-variant-numeric:tabular-nums;font-weight:550!important;color:var(--d11-muted,#aebbd0)!important}
 html[data-d06-desktop]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid .r930-results{font-size:12px!important;line-height:1.4!important}
 html[data-d06-desktop]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #rankingGrid .r930-results .d11-capture{font-size:11px!important;line-height:1.4!important}
@@ -20258,6 +20269,13 @@ html[data-mobile-foundation-v932860] #radarMarketDatesR243>p{white-space:normal!
 <!-- D27 — Comparador desktop: integrar exclusão à barra de filtros e referência ao cabeçalho. -->
 <style id="desktop-d27-comparator-toolbar">
 @media(min-width:821px){
+ html[data-d06-desktop][data-v875-view="comparador"]:not([data-mobile-foundation-v932860]) body #v877-stage#v877-stage>#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723,html[data-d06-desktop][data-v875-view="comparador"]:not([data-mobile-foundation-v932860]) body #v877-stage#v877-stage>#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723>.compar-workspace-shell-v723{
+  border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;padding:0!important
+ }
+ html[data-d06-desktop][data-v875-view="comparador"]:not([data-mobile-foundation-v932860]) body #v877-stage#v877-stage>#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723 .compar-workspace-head-v723{border:0!important;box-shadow:none!important;background:transparent!important;padding:0 0 10px!important}
+ html[data-d06-desktop][data-v875-view="comparador"]:not([data-mobile-foundation-v932860]) body #v877-stage#v877-stage>#comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723 .compar-workspace-grid-v723{
+  border:1px solid var(--shell-border-v932847,#263249)!important;border-radius:var(--shell-radius-v932847,12px)!important;background:var(--d11-filter-bg,#0e1420)!important;box-sizing:border-box!important;padding:10px!important
+ }
  html[data-d06-desktop][data-v875-view="comparador"]:not([data-mobile-foundation-v932860]) body #comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723 .compar-workspace-head-v723{
   display:flex!important;align-items:flex-start!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:8px 14px!important
  }
@@ -20291,13 +20309,6 @@ html[data-mobile-foundation-v932860] #radarMarketDatesR243>p{white-space:normal!
 </style>
 <style id="desktop-d29-ranking-refinement">
 @media(min-width:821px){
- html[data-d29-ranking][data-d06-desktop][data-rk-step1]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #r932815Quick #rkActiveSummary{
-  box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:8px;height:24px!important;min-height:24px!important;max-height:24px!important;line-height:20px!important;padding:2px 0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;overflow-wrap:normal!important;word-break:normal!important;flex:1 0 100%!important
- }
- html[data-d29-ranking][data-d06-desktop]:not([data-mobile-foundation-v932860]) #rkActiveSummary[data-d29-empty]{visibility:hidden;pointer-events:none}
- html[data-d29-ranking][data-d06-desktop]:not([data-mobile-foundation-v932860]) #rkActiveSummary .d29-filter-count{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- html[data-d29-ranking][data-d06-desktop]:not([data-mobile-foundation-v932860]) #rkActiveSummary #r932815Clear{height:20px!important;min-height:20px!important;padding:0 2px!important;line-height:18px!important;flex:none}
- html[data-d29-ranking][data-d06-desktop]:not([data-mobile-foundation-v932860]) #rkActiveSummary #r932815Clear:before{content:'·';margin-right:8px}
  html[data-d29-ranking][data-d06-desktop]:not([data-mobile-foundation-v932860]) #rankingGrid .d29-cdi-ref{color:var(--d11-muted,#aebbd0);white-space:nowrap;font-variant-numeric:tabular-nums}
  html[data-d29-ranking][data-d06-desktop]:not([data-mobile-foundation-v932860]) #rankingGrid [data-d29-extreme]{cursor:pointer}
  html[data-d29-ranking][data-d06-desktop]:not([data-mobile-foundation-v932860]) #rankingGrid [data-d29-extreme]:focus-visible{outline:2px solid #e5a93c!important;outline-offset:2px}
