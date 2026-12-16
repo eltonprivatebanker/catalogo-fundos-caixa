@@ -3680,6 +3680,13 @@ function temDados(r){
   return c&&c!=='-'&&c!=='—';
 }
 
+// D29.1 — helpers de apresentação, usados somente pelos módulos desktop.
+function d291DesktopPresentation(){return matchMedia('(min-width:821px)').matches&&!matchMedia('(pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)').matches&&!document.documentElement.hasAttribute('data-mobile-foundation-v932860');}
+function d291VisualName(value){
+  return String(value??'').replace(/\bPatrimonio\b/gi,'Patrimônio').replace(/\bInd\.?\s+de\b/gi,'Índ. de').replace(/\bInd\.?\s+Pre[çc]os\b/gi,'Índ. Preços').replace(/\bPrecos\b/gi,'Preços').replace(/\bAutomatico\b/gi,'Automático').replace(/\bInflacao\b/gi,'Inflação').replace(/\bMutua\b/gi,'Mútua').replace(/\bIdka\b/gi,'IDKA').replace(/\bNivel\b/gi,'Nível');
+}
+function d291ComparName(raw){return d291VisualName(catalogShortFundNameV594(raw)).replace(/[\s\-–—]+$/,'').trim();}
+function d291ComparCode(info){return ['SIART','SIICO'].includes(info?.label)?info.label:'Cód.';}
 function catalogShortFundNameV594(nome){
   const exp=v9328Short(nome);if(exp)return exp;
   const original = String(nome || '').replace(/\s+/g,' ').trim();
@@ -4181,12 +4188,19 @@ function setCdiSort(dir){
     const m12 = typeof resolverCdiPeriodoV229 === 'function' ? resolverCdiPeriodoV229(card,12) : null;
     return first(m12, card?.acum_12m, card?.m12, window.indicState?.cdi?.m12);
   }
-  // D29: referência informativa da base carregada, sem alterar o CDI comparável individual.
+  // D29.1: os campos publicados em cards.cdi já estão em pontos percentuais.
+  // Não passar um Number decimal por toNum()/pct(), que retiram pontos.
+  function d291CdiPercent(raw){
+    if(typeof raw==='number')return Number.isFinite(raw)?raw:null;
+    const t=String(raw??'').trim().replace(/\s*%$/,'');
+    if(!/^[+-]?\d+(?:[.,]\d+)?$/.test(t))return null;
+    const n=Number(t.replace(',','.'));return Number.isFinite(n)?n:null;
+  }
   window.__rankingD29CdiRef=function(periodo){
-    if(!desktopGovernanceD06())return null;
+    if(!d291DesktopPresentation())return null;
     const card=cdiCardAtualV230();
     const candidates=periodo==='mes'?[card?.parcial_mes_atual]:periodo==='ano'?[card?.acum_ano_com_parcial,card?.acum_ano,card?.ano]:periodo==='12m'?[card?.acum_12m,card?.m12]:[];
-    for(const raw of candidates){if(raw==null||String(raw).trim()==='')continue;const value=normalizarCdiPeriodo(raw,periodo);if(value!==null&&Number.isFinite(value))return pct(value);}
+    for(const raw of candidates){const value=d291CdiPercent(raw);if(value!==null)return (value>0?'+':'')+value.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';}
     return null;
   };
   function cdiRatioNumber(r, periodo){return v927CdiRatio(r,periodo);}
@@ -4512,17 +4526,17 @@ function setCdiSort(dir){
     return '';
   }
   function rankingVisualNameD29(name){
-    return desktopGovernanceD06()?String(name).replace(/\bPatrimonio\b/gi,'Patrimônio').replace(/\bInd\.\s*de\b/gi,'Índ. de').replace(/\bPrecos\b/gi,'Preços'):name;
+    return d291DesktopPresentation()?d291VisualName(name):name;
   }
   function summaryCard(kind, label, value, name, meta, extreme, row, periodo){
-    const desktop=desktopGovernanceD06(),ratio=desktop&&row?v927CdiText(row,periodo):'—';
+    const desktop=d291DesktopPresentation(),ratio=desktop&&row?v927CdiText(row,periodo):'—';
     if(desktop)label+=' · '+(periodo==='mes'?'Mês atual':periodo==='ano'?'No ano':'12M');
     const action=desktop&&Number.isInteger(extreme)?' data-d29-extreme="'+extreme+'" role="button" tabindex="0" aria-label="'+esc('Abrir detalhes: '+label+' · '+name)+'"':'';
     return '<article class="ranking-v562-summary-card ranking-v682-summary-card ' + esc(kind || '') + '"'+action+'>' +
       '<span>' + esc(label) + '</span>' +
       '<strong class="' + esc(kind === 'worst' ? 'neg' : kind === 'neutral' ? 'zero' : 'pos') + '">' + esc(value || '—') + '</strong>' +
       '<small title="' + esc(name || '') + '">' + esc(name || '—') + '</small>' +
-      (meta ? '<em class="ranking-v792-summary-category">' + esc(meta+(desktop&&ratio!=='—'?' · '+ratio+' do CDI':'')) + '</em>' : '') +
+      (meta||desktop&&ratio!=='—' ? '<em class="ranking-v792-summary-category">' + esc([meta,desktop&&ratio!=='—'?ratio+' do CDI':''].filter(Boolean).join(' · ')) + '</em>' : '') +
       (desktop&&row?'<small class="d29-card-detail">Ver detalhes ›</small>':'')+
     '</article>';
   }
@@ -4630,7 +4644,8 @@ function setCdiSort(dir){
     const payment=String(r['Pagamento Resgate']??'').trim(),conversion=String(r['Conversao Resgate']??'').trim();
     const normalizeTerm=v=>v.replace(/^D\s*\+\s*(\d+)/i,(_,n)=>'D+'+Number(n));
     const du=/^D\s*\+\s*\d+\s*(?:\(?\s*du\s*\)?|dias?\s+úteis)$/i;
-    const resgate=d06?(conversion||payment?(du.test(conversion)&&du.test(payment)?normalizeTerm(conversion).replace(/\s*(?:\(?\s*du\s*\)?|dias?\s+úteis)$/i,'')+' / '+normalizeTerm(payment).replace(/\s*(?:\(?\s*du\s*\)?|dias?\s+úteis)$/i,''):normalizeTerm(conversion||'—')+' / '+normalizeTerm(payment||'—')):'—'):(payment||'—');
+    const displayTerm=v=>normalizeTerm(v||'—').replace(/\s*(?:\(\s*d\.?\s*u\.?\s*\)|\bd\.?\s*u\.?|dias?\s+[úu]teis)\s*$/i,'');
+    const resgate=d291DesktopPresentation()?(conversion||payment?displayTerm(conversion)+' / '+displayTerm(payment):'—'):d06?(conversion||payment?(du.test(conversion)&&du.test(payment)?normalizeTerm(conversion).replace(/\s*(?:\(?\s*du\s*\)?|dias?\s+úteis)$/i,'')+' / '+normalizeTerm(payment).replace(/\s*(?:\(?\s*du\s*\)?|dias?\s+úteis)$/i,''):normalizeTerm(conversion||'—')+' / '+normalizeTerm(payment||'—')):'—'):(payment||'—');
     const catToneD29=(()=>{const x=norm(item.cat||r.Categoria||'');return /PRIVATIZACAO|FMP|FGTS/.test(x)?'fmp':/REFERENCIADO/.test(x)?'rfref':/SIMPLES/.test(x)?'rfsimples':/CURTO PRAZO/.test(x)?'rfcurto':/RENDA FIXA/.test(x)?'rf':/MULTIMERCADO/.test(x)?'mm':/ACOES/.test(x)?'acoes':/CAMBIAL/.test(x)?'cambial':'other';})();
     const url = getFundUrl(r);
     const selected = idx >= 0 && comparSet.has(idx);
@@ -4649,7 +4664,7 @@ function setCdiSort(dir){
       '</th>' +
       '<td class="r932817-code">'+codeHtml+'</td>' +
       '<td class="r932817-minimum"'+(minimumPending?' title="Valor cadastral de '+esc(minimum.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}))+'; confirmação na fonte pendente. Não alterado na base."':d06&&minimum!==null&&minimum<=1?' title="Valor compatível com o cadastro histórico. Confirme as condições vigentes na fonte oficial."':'')+'>'+esc(minimumText)+'</td>' +
-      '<td class="r930-admin">' + esc(tax) + '</td>' +
+      '<td class="r930-admin">' + esc(d291DesktopPresentation()?tax.replace(/\s*a\s*\.\s*a\s*\.?\s*$/i,'').trim():tax) + '</td>' +
       '<td class="r930-resgate">' + esc(resgate) + '</td>' +
       '<td class="ranking-v682-return ' + cls(r[campo]) + '"><span>' + esc(retornoLabel(periodo)) + '</span><strong>' + esc(pct(r[campo])) + '</strong></td>' +
       '<td class="ranking-v682-cdi ' + ratioClass + '"'+(d06?' title="Comparação referencial com o CDI; não é avaliação da qualidade ou adequação do fundo."':'')+'><span>' + esc(cdiLabel(periodo)) + '</span><strong>' + esc(cdiRatioTxt(r, periodo)) + '</strong></td>' +
@@ -4771,9 +4786,18 @@ function setCdiSort(dir){
     });
   }
   function rankHeaderD16(key,label,view,title=''){
-    const explicit=rankSortD16.view===view&&!!rankSortD16.key,on=explicit?rankSortD16.key===key:view==='geral'&&key==='return',asc=explicit&&rankSortD16.asc;
+    const explicit=rankSortD16.view===view&&!!rankSortD16.key,modern=d291DesktopPresentation(),on=explicit?rankSortD16.key===key:modern?key===(view==='lideres'?'category':'return'):view==='geral'&&key==='return',asc=explicit?rankSortD16.asc:modern&&(view==='negativos'||view==='lideres');
+    if(modern&&!explicit&&view==='lideres'&&key==='category')title='Ordem cadastral das categorias';
     return '<th scope="col" aria-sort="'+(on?(asc?'ascending':'descending'):'none')+'" title="'+esc(title)+'"><button type="button" class="d16-sort" data-d16-sort="'+key+'">'+esc(label)+' <span aria-hidden="true">'+(on?(asc?'↑':'↓'):'↕')+'</span></button></th>';
   }
+  window.__rankingRefreshExclusionCountsD291=function(){
+    if(!d291DesktopPresentation()||typeof allRows==='undefined'||!Array.isArray(allRows)||!allRows.length)return null;
+    const classifier=window.__mobileExclusionsV9328117,state=window.__desktopD05?.get('rankings');
+    if(!state||!classifier?.isMono||!classifier?.isFmp||!classifier?.allow)return null;
+    const periodo=periodoAtual(),campo=campoPorPeriodo(periodo);
+    const eligible=r=>rankingPeriodEligibleV685(r,periodo)&&(rankingViewValueV790()!=='negativos'||finite(r[campo])<0);
+    return {mono:baseRows({mono:false,fmp:state.fmp}).filter(r=>eligible(r)&&classifier.isMono(r)).length,fmp:baseRows({mono:state.mono,fmp:false}).filter(r=>eligible(r)&&classifier.isFmp(r)).length};
+  };
   function renderRankingsV562(){
     if(window.__rankingMobileOwnsV932892?.()){window.dispatchEvent(new Event('ranking-mobile-data-v932892'));return;}
     const grid = q('#rankingGrid');
@@ -4790,14 +4814,7 @@ function setCdiSort(dir){
 
     const filteredRows = baseRows();
     const rows = filteredRows.filter(function(r){ return rankingPeriodEligibleV685(r, periodo); });
-    if(desktopGovernanceD06()){
-      const classifier=window.__mobileExclusionsV9328117,state=window.__desktopD05?.get('rankings');
-      const eligible=r=>rankingPeriodEligibleV685(r,periodo)&&(rankingViewValueV790()!=='negativos'||finite(r[campo])<0);
-      window.__rankingExclusionCountsD29=state&&classifier?.isMono&&classifier?.isFmp&&classifier?.allow?{
-        mono:baseRows({mono:false,fmp:state.fmp}).filter(r=>eligible(r)&&classifier.isMono(r)).length,
-        fmp:baseRows({mono:state.mono,fmp:false}).filter(r=>eligible(r)&&classifier.isFmp(r)).length
-      }:null;
-    }
+    if(d291DesktopPresentation())window.__rankingExclusionCountsD29=window.__rankingRefreshExclusionCountsD291();
     const excludedIncomplete = Math.max(0, filteredRows.length - rows.length);
     const sorted = sortedRows(rows, campo);
     const ascending = sortedRows(rows, campo, true);
@@ -4856,7 +4873,7 @@ function setCdiSort(dir){
     const displayedCount = Math.min(10, boardSource.length || 0);
     const resultText = isLeaderView
       ? ((boardSource.length || 0) + (isSingleCategory ? ' líder' : ' categorias com líder') + (desktopGovernanceD06()?' · exibindo '+displayedCount:''))
-      : ((boardSource.length || 0) + ' fundos · exibindo ' + displayedCount);
+      : ((boardSource.length || 0) + (d291DesktopPresentation()&&boardSource.length===1?' fundo':' fundos')+' · exibindo ' + displayedCount);
 
     const resultsEl = q('#rankingResultsV682');
     if(resultsEl) resultsEl.textContent = resultText;
@@ -4879,7 +4896,7 @@ function setCdiSort(dir){
         (isLeaderView ? 'ranking-v796-leader-summary' : 'ranking-v796-general-summary') +
         '" aria-label="' + esc(summaryAriaV796) + '">' +
         summaryCard(best && finite(best[campo]) < 0 ? 'worst' : 'best',summaryBestLabelV796, best ? pct(best[campo]) : '—', best ? rankingVisualNameD29(rankingDisplayNameV683(cleanFund(best.Fundo))) : 'Sem dados', best ? shortCat(best.Categoria) : '',best?0:null,best,periodo) +
-        summaryCard(lowest && finite(lowest[campo]) < 0 ? 'worst' : 'neutral',summaryWorstLabelV796, lowest ? pct(lowest[campo]) : '—', lowest ? rankingVisualNameD29(rankingDisplayNameV683(cleanFund(lowest.Fundo))) : 'Sem dados', lowest ? shortCat(lowest.Categoria) : '',lowest?1:null,lowest,periodo) +
+        (d291DesktopPresentation()&&isNegativeView&&boardSource.length===1?'':summaryCard(lowest && finite(lowest[campo]) < 0 ? 'worst' : 'neutral',summaryWorstLabelV796, lowest ? pct(lowest[campo]) : '—', lowest ? rankingVisualNameD29(rankingDisplayNameV683(cleanFund(lowest.Fundo))) : 'Sem dados', lowest ? shortCat(lowest.Categoria) : '',lowest?1:null,lowest,periodo)) +
       '</section>' +
       '<section class="ranking-v682-board ranking-v685-board ' + (isSingleCategory ? 'is-single-category-v685' : 'is-multi-category-v685') + '" aria-label="' + esc(boardAria) + '">' +
         '<div class="ranking-v682-table-shell">' +
@@ -12575,7 +12592,7 @@ function abrirComparador(){
   /* V756 — nome curto apenas para exibição no comparador.
      O nome oficial continua intacto na base, no title e na lâmina. */
   const comparDisplayNameV756 = (raw, categoria='') => {
-    if(desktopD29&&typeof catalogShortFundNameV594==='function')return catalogShortFundNameV594(raw).replace(/\bPatrimonio\b/gi,'Patrimônio').replace(/\bInd\.\s*de\b/gi,'Índ. de').replace(/\bPrecos\b/gi,'Preços');
+    if(d291DesktopPresentation()&&typeof catalogShortFundNameV594==='function')return d291ComparName(raw);
     let s = String(raw || '').trim();
 
     s = s
@@ -13018,7 +13035,7 @@ function comparWorkspaceRenderV723(options={}){
           <small class="compar-workspace-meta-v758">
             <span>${htmlAttr(categoria)}</span>
             <span>${htmlAttr(risco)}</span>
-            ${codeInfo.value?`<span class="compar-workspace-code-v758">Cód. ${htmlAttr(codeInfo.value)}</span>`:''}
+            ${codeInfo.value?`<span class="compar-workspace-code-v758">${d291DesktopPresentation()?htmlAttr(d291ComparCode(codeInfo)):'Cód.'} ${htmlAttr(codeInfo.value)}</span>`:''}
           </small>
         </span>
         <span class="compar-workspace-return-v723 compar-workspace-return-v764 ${rentCls}"><strong>${rentTxt}</strong></span>
