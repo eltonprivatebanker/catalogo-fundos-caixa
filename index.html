@@ -545,9 +545,9 @@ html.desktop-ranking-stable-v566 body #rankingsSection .ranking-toolbar-v136{wid
 const modoFinanceiroV934=new URLSearchParams(location.search).get('financeiro');
 const desktopCoreRevisionD05=matchMedia('(min-width:821px)').matches&&!matchMedia('(pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)').matches?'D08':'R237';
 if(modoFinanceiroV934==='previa'){
- document.write('<script src="previa-v933-bootstrap.js?v='+ (desktopCoreRevisionD05==='D08'?'D07':'1') +'"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v='+ (desktopCoreRevisionD05==='D08'?'D28':'R262') +'"><\/script>');
+ document.write('<script src="previa-v933-bootstrap.js?v='+ (desktopCoreRevisionD05==='D08'?'D07':'1') +'"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v='+ (desktopCoreRevisionD05==='D08'?'D29':'R262') +'"><\/script>');
 }else if(modoFinanceiroV934!=='anterior'){
- document.write('<script src="publicacao-seletiva-v934-1.js?v='+ (desktopCoreRevisionD05==='D08'?'D07':'3') +'"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v='+ (desktopCoreRevisionD05==='D08'?'D28':'R262') +'"><\/script>');
+ document.write('<script src="publicacao-seletiva-v934-1.js?v='+ (desktopCoreRevisionD05==='D08'?'D07':'3') +'"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v='+ (desktopCoreRevisionD05==='D08'?'D29':'R262') +'"><\/script>');
 }else{
  document.write('<script defer src="app-v932-8-31-executive.js?v='+ (desktopCoreRevisionD05==='D08'?'D28':'R262') +'"><\/script>');
 }
@@ -19384,6 +19384,19 @@ function table(grid){
   status.replaceChildren(line);status.dataset.d11Formatted='true';
  }
  if(status){
+  // D29: referência CDI informativa, sincronizada com o período atual e a base carregada.
+  const current=typeof window.__rankingD29CdiRef==='function'&&new URLSearchParams(location.search).get('financeiro')!=='anterior';
+  if(current){
+   if(!root.hasAttribute('data-d29-ranking'))root.setAttribute('data-d29-ranking','');
+   const state=window.__RANKING_DETAIL_STATE_V793,period=state?.periodo,value=window.__rankingD29CdiRef(period),line=status.querySelector('.d11-results-line');
+   let cdi=status.querySelector('.d29-cdi-ref');
+   if(value&&line){
+    const firstRow=state?.rows?.[0],year=(dateKey(firstRow?.['Data Rentabilidade Ref'])||dateKey(firstRow?.['Data Base Consulta'])||dateKey(by('cvmBaseDateV929')?.textContent)).slice(0,4);
+    const label=period==='mes'?'Mês atual':period==='ano'?'No ano'+(year?' · '+year:''):'12 meses';
+    if(!cdi){cdi=document.createElement('span');cdi.className='d29-cdi-ref';cdi.title='Referência geral dos indicadores. O % do CDI individual considera a janela comparável de cada fundo.';line.append(cdi);}
+    set(cdi,'CDI · '+label+': '+value+' (Referência)');
+   }else cdi?.remove();
+  }
   const universe=by('rankingUniverseSelectV685')?.value,needs=!!universe&&universe!=='todos';
   let warning=status.querySelector('.d11-capture');
   if(needs&&!warning){warning=document.createElement('small');warning.className='d11-capture';status.append(warning);}
@@ -20248,6 +20261,16 @@ html[data-mobile-foundation-v932860] #radarMarketDatesR243>p{white-space:normal!
  html[data-d06-desktop][data-v875-view="comparador"]:not([data-mobile-foundation-v932860]) body #comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723 .compar-workspace-controls-v723>.compar-workspace-search-v723{
   grid-column:1/-1!important
  }
+}
+</style>
+<style id="desktop-d29-ranking-refinement">
+@media(min-width:821px){
+ html[data-d29-ranking][data-d06-desktop][data-rk-step1]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection[data-r9301-refined] #r932815Quick #rkActiveSummary{
+  box-sizing:border-box!important;display:block!important;height:24px!important;min-height:24px!important;max-height:24px!important;line-height:20px!important;padding:2px 0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;overflow-wrap:normal!important;word-break:normal!important;flex:1 0 100%!important
+ }
+ html[data-d29-ranking][data-d06-desktop]:not([data-mobile-foundation-v932860]) #rankingGrid .d29-cdi-ref{color:var(--d11-muted,#aebbd0);white-space:nowrap;font-variant-numeric:tabular-nums}
+ html[data-d29-ranking][data-d06-desktop]:not([data-mobile-foundation-v932860]) #rankingGrid [data-d29-extreme]{cursor:pointer}
+ html[data-d29-ranking][data-d06-desktop]:not([data-mobile-foundation-v932860]) #rankingGrid [data-d29-extreme]:focus-visible{outline:2px solid #e5a93c!important;outline-offset:2px}
 }
 </style>
 </body>
