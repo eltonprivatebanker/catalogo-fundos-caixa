@@ -12297,8 +12297,6 @@ function comparQuickAddRenderV724(){
   const rows = Array.isArray(allRows) ? allRows : [];
   const matches = rows.map((row,idx)=>({row,idx})).filter(({row,idx})=>{
     if(comparSet.has(idx)) return false;
-    if(!(window.__mobileExclusionsV9328117?.catalogAllows(row)??true)&&!comparSet.has(idx))return false;
-        if(!(window.__desktopD05?.allows(row,'comparador')??true)&&!comparSet.has(idx))return false;
     return comparSearchMatchV725(row,q);
   }).sort((a,b)=>radarActiveSearchScore(b.row,q)-radarActiveSearchScore(a.row,q)).slice(0,8);
   if(!matches.length){
@@ -12744,8 +12742,6 @@ function comparPickerRenderV721(){
   const category = String(document.getElementById('comparPickerCategory')?.value||'');
 
   let matches = rows.map((row,idx)=>({row,idx})).filter(({row,idx})=>{
-    if(!(window.__mobileExclusionsV9328117?.catalogAllows(row)??true)&&!comparSet.has(idx))return false;
-        if(!(window.__desktopD05?.allows(row,'comparador')??true)&&!comparSet.has(idx))return false;
     if(category && String(row['Categoria']||'')!==category) return false;
     if(!search) return true;
     return comparSearchMatchV725(row,search);
@@ -12904,15 +12900,13 @@ function comparWorkspaceRenderV723(options={}){
 
   // V779 — descoberta sob demanda:
   // a lista só abre com 2+ caracteres OU com Categoria/Perfil ativos.
-  const hasFilters=!!(category || risk || window.__desktopD05?.enabled('comparador'));
+  const hasFilters=!!(category || risk);
   const hasQualifiedSearch=rawSearch.length>=2;
   const discoveryActive=hasQualifiedSearch || hasFilters;
   const waitingForSecondChar=rawSearch.length===1 && !hasFilters;
 
   let matches=discoveryActive
     ? rows.map((row,idx)=>({row,idx})).filter(({row,idx})=>{
-        if(!(window.__mobileExclusionsV9328117?.catalogAllows(row)??true)&&!comparSet.has(idx))return false;
-        if(!(window.__desktopD05?.allows(row,'comparador')??true)&&!comparSet.has(idx))return false;
         if(category && String(row['Categoria']||'')!==category) return false;
         const rowRisk=String(row['Perfil de Risco']||row['Perfil']||'Sem classificação');
         if(risk && rowRisk!==risk) return false;
