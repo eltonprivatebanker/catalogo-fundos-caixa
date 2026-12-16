@@ -308,6 +308,40 @@
     return stripDecorative(value).replace(/\s+%/g,'%').replace(/\+\s+/g,'+').replace(/-\s+/g,'-').trim();
   }
 
+  // D29.1: apresentação desktop do comparador após o render legado.
+  // A identidade vem dos objetos selecionados; não se infere origem cadastral pelo número.
+  function desktopD291Ux(){return desktopD29Ux()&&typeof d291DesktopPresentation==='function'&&d291DesktopPresentation()&&typeof d291ComparName==='function';}
+  function d291CurrencyDisplay(value){
+    var raw=String(value??'').trim().replace(/\u00a0/g,' ');
+    if(!/^R\$\s*(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d{1,2})?$/.test(raw))return value;
+    var n=Number(raw.replace(/^R\$\s*/,'').replace(/\./g,'').replace(',','.'));
+    return Number.isFinite(n)?'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):value;
+  }
+  function syncD291Presentation(header){
+    if(!desktopD291Ux()||!header)return false;
+    var changed=false,selected=ux2Selected();
+    function set(node,value){if(node&&value&&node.textContent!==value){node.textContent=value;changed=true;}}
+    Array.from(header.querySelectorAll('th.ct-fundo')).forEach(function(th,i){
+      var row=selected[i];if(!row)return;
+      var name=th.querySelector('.ct-fundo-doc-label-v755')||th.querySelector('.ct-fundo-nome');
+      if(name)set(name,d291ComparName(row['Fundo']));
+      if(typeof comparCodeInfoV725==='function'){
+        var code=comparCodeInfoV725(row);
+        if(code?.value&&['SIART','SIICO'].includes(code.label)){
+          var node=th.querySelector('.ct-fundo-code-v756');
+          if(node){set(node,code.label+' '+code.value);if(node.title!==code.label+' '+code.value)node.title=code.label+' '+code.value;}
+        }
+      }
+    });
+    table.querySelectorAll('tbody .ct-indicator-label-v757').forEach(function(label){
+      Array.from(label.childNodes).forEach(function(node){if(node.nodeType!==3)return;var clean=node.nodeValue.replace(/\s*↓\s*/g,' ').trimEnd();if(clean!==node.nodeValue){node.nodeValue=clean;changed=true;}});
+    });
+    table.querySelectorAll('tbody .ct-cell-text-v728').forEach(function(node){
+      if(!node.children.length)set(node,d291CurrencyDisplay(node.textContent));
+    });
+    return changed;
+  }
+
   function findModelRow(model,rx){
     return model.rows.find(function(row){return rx.test(String(row.label||''));}) || null;
   }
@@ -426,7 +460,9 @@
   function refreshPremiumPresentation(){
     if(!table||!isOpen())return;
     var header=table.querySelector('thead tr');
-    if(!header||header===processedHeader)return;
+    if(!header)return;
+    var presentationChanged=syncD291Presentation(header);
+    if(header===processedHeader){if(presentationChanged&&desktopD291Ux())renderPremiumInsights(exportModel());return;}
     processedHeader=header;
     var model=exportModel(),n=model.funds.length;if(n<2)return;
     var hasAddColumn=n<6&&!desktopD29Ux();
@@ -486,14 +522,15 @@
     var model={generated:new Date(),funds:[],categories:[],metadata:[],summary:[],rows:[]};
     if(!table)return model;
     var header=table.querySelector('thead tr');
-    if(header)Array.from(header.querySelectorAll('th.ct-fundo')).forEach(function(cell,i){model.funds.push(fundNameFromCell(cell,i+1));model.categories.push(cell.querySelector('.ct-fundo-cat')?.textContent.trim()||'');});
+    var selected=desktopD291Ux()?ux2Selected():[];
+    if(header)Array.from(header.querySelectorAll('th.ct-fundo')).forEach(function(cell,i){var name=selected[i]?d291ComparName(selected[i]['Fundo']):fundNameFromCell(cell,i+1);model.funds.push(name||fundNameFromCell(cell,i+1));model.categories.push(cell.querySelector('.ct-fundo-cat')?.textContent.trim()||'');});
     var section='';
     Array.from(table.querySelectorAll('tbody tr')).forEach(function(tr){
       if(tr.dataset.compUxSection){section=tr.dataset.compUxSection;return;}
       var cells=Array.from(tr.children);if(!cells.length)return;
       var group=cells[0].querySelector('.ct-group-label-v757');if(group)section=group.textContent.trim();
       var label=tr.dataset.compUxLabel||cleanIndicator(cellValue(cells[0]));if(!label)return;
-      model.rows.push({section:section,label:label,values:cells.slice(1,model.funds.length+1).map(function(c){return normalizeMetricDisplay(cellValue(c)).replace(/D\+\s*0+(\d+)/gi,'D+$1');})});
+      model.rows.push({section:section,label:label,values:cells.slice(1,model.funds.length+1).map(function(c){var value=normalizeMetricDisplay(cellValue(c)).replace(/D\+\s*0+(\d+)/gi,'D+$1');return desktopD291Ux()?d291CurrencyDisplay(value):value;})});
     });
     model.metadata=ux2Selected().slice(0,model.funds.length).map(ux2Meta);model.summary=fixedSummary(model);return model;
   }
