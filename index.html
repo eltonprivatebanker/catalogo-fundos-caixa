@@ -357,7 +357,7 @@ document.documentElement.classList.add(
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
 <meta name="radar-app-release" content="1.0.0" data-revision="R262" data-date="2026-12-15"/>
-<meta name="radar-desktop-release" content="1.0.0" data-revision="D29.1" data-date="2026-12-15"/>
+<meta name="radar-desktop-release" content="1.0.0" data-revision="D30" data-date="2026-12-15"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -544,10 +544,11 @@ html.desktop-ranking-stable-v566 body #rankingsSection .ranking-toolbar-v136{wid
 <script id="v933-release-selector">
 const modoFinanceiroV934=new URLSearchParams(location.search).get('financeiro');
 const desktopCoreRevisionD05=matchMedia('(min-width:821px)').matches&&!matchMedia('(pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)').matches?'D08':'R237';
+document.documentElement.toggleAttribute('data-d30-catalog',desktopCoreRevisionD05==='D08'&&modoFinanceiroV934!=='anterior');
 if(modoFinanceiroV934==='previa'){
- document.write('<script src="previa-v933-bootstrap.js?v='+ (desktopCoreRevisionD05==='D08'?'D07':'1') +'"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v='+ (desktopCoreRevisionD05==='D08'?'D29&rev=D29.1':'R262') +'"><\/script>');
+ document.write('<script src="previa-v933-bootstrap.js?v='+ (desktopCoreRevisionD05==='D08'?'D07':'1') +'"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v='+ (desktopCoreRevisionD05==='D08'?'D30':'R262') +'"><\/script>');
 }else if(modoFinanceiroV934!=='anterior'){
- document.write('<script src="publicacao-seletiva-v934-1.js?v='+ (desktopCoreRevisionD05==='D08'?'D07':'3') +'"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v='+ (desktopCoreRevisionD05==='D08'?'D29&rev=D29.1':'R262') +'"><\/script>');
+ document.write('<script src="publicacao-seletiva-v934-1.js?v='+ (desktopCoreRevisionD05==='D08'?'D07':'3') +'"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v='+ (desktopCoreRevisionD05==='D08'?'D30':'R262') +'"><\/script>');
 }else{
  document.write('<script defer src="app-v932-8-31-executive.js?v='+ (desktopCoreRevisionD05==='D08'?'D28':'R262') +'"><\/script>');
 }
@@ -9509,6 +9510,8 @@ html.v929-ui body #sec-fundos #mainTable#mainTable#mainTable#mainTable .col-fund
 html.v929-ui body #sec-fundos #mainTable#mainTable#mainTable#mainTable .col-fundo .v923-fund-source::before{content:none!important}
 html.v929-ui body #sec-fundos #mainTable#mainTable#mainTable#mainTable .col-fundo .v9252-finance-line:not(:has([data-v929-exception=true])){display:none!important}
 html.v929-ui body #sec-fundos #mainTable#mainTable#mainTable#mainTable .liq-v929-compact{display:block;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:12px;font-weight:550}
+ html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable#mainTable#mainTable#mainTable#mainTable .liq-v929-compact{font-weight:400!important}
+ html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable#mainTable#mainTable#mainTable#mainTable th[data-adm-v929]{padding-inline:2px!important;white-space:nowrap!important}
 html.v929-ui body #sec-fundos #mainTable#mainTable#mainTable#mainTable .liq-unified-cell:has(.liq-v929-compact) .liq-unified-inner{display:none!important}
 html.v929-ui body #sec-fundos #mainTable#mainTable#mainTable#mainTable .exp-btn{font-size:0!important}
 html.v929-ui body #sec-fundos #mainTable#mainTable#mainTable#mainTable .exp-btn::after{content:"▸";display:inline-block;font-size:15px;line-height:1;color:#94a3b8}
@@ -9571,18 +9574,19 @@ function table(base){
  const head=$('tableHead')?.querySelector('tr'),body=$('tableBody');if(!head||!body)return;
  if(!mq.matches){document.querySelectorAll('#mainTable [data-adm-v929],#mainTable .liq-v929-compact').forEach(n=>n.remove());for(const th of head.cells){const k=th.dataset.column;if(returns[k])label(th,k);else if(k==='Conv / Pag')label(th,'Conv / Pag')}return}
  const f=[...head.cells].find(th=>th.dataset.column==='Fundo');if(!f||typeof filtered==='undefined'||!Array.isArray(filtered))return;
- let a=head.querySelector('[data-adm-v929]');if(!a){a=document.createElement('th');a.dataset.admV929='header';a.scope='col';a.title='Taxa de administração anual';a.textContent='ADM.'}
+ let a=head.querySelector('[data-adm-v929]');if(!a){a=document.createElement('th');a.dataset.admV929='header';a.scope='col';a.title='Taxa de administração anual';a.textContent='ADM.'}text(a,root.hasAttribute('data-d30-catalog')?'ADM. (A.A.)':'ADM.');
  const anchor=head.querySelector('[data-application-v907]')||f;if(anchor.nextElementSibling!==a)anchor.after(a);
  for(const th of head.cells){const k=th.dataset.column;if(returns[k]){attr(th,'data-return-v929',returns[k][1]);label(th,returns[k][0])}else if(k==='Conv / Pag'){label(th,'RESGATE (DU)');attr(th,'title','Conversão / pagamento. Unidades diferentes de dias úteis são mantidas.')}}
  for(const tr of body.rows){
   if(!tr.hasAttribute('data-idx')){if(tr.cells.length===1&&tr.cells[0].colSpan!==head.cells.length)tr.cells[0].colSpan=head.cells.length;continue}
   const r=filtered[Number(tr.dataset.idx)],fund=tr.querySelector('.col-fundo');if(!r||!fund)continue;
+   const catBadge=fund.querySelector('.fundo-cat-badge');if(catBadge){if(root.hasAttribute('data-d30-catalog')){const x=String(r.Categoria||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();const tone=/PRIVATIZACAO|FMP|FGTS/.test(x)?'fmp':/REFERENCIADO/.test(x)?'rfref':/SIMPLES/.test(x)?'rfsimples':/CURTO PRAZO/.test(x)?'rfcurto':/RENDA FIXA/.test(x)?'rf':/MULTIMERCADO/.test(x)?'mm':/ACOES/.test(x)?'acoes':/CAMBIAL/.test(x)?'cambial':'';if(tone)attr(catBadge,'data-d30-category',tone);else if(catBadge.hasAttribute('data-d30-category'))catBadge.removeAttribute('data-d30-category');}else if(catBadge.hasAttribute('data-d30-category'))catBadge.removeAttribute('data-d30-category');}
   let cell=tr.querySelector('[data-adm-v929]');if(!cell){cell=document.createElement('td');cell.dataset.admV929='value';cell.title='Taxa de administração anual'}
   text(cell,admValue(r));const anchor=tr.querySelector('[data-application-v907]')||fund;if(anchor.nextElementSibling!==cell)anchor.after(cell);
   const d=String(r['Data Rentabilidade Ref']||'').trim(),source=String(r['Fonte Financeira']||'').trim(),n=fund.querySelector('.v923-fund-source');
-  if(n){const available=!!dateKey(d)&&(typeof temDados!=='function'||!!temDados(r));const state=!available?'missing':source.toUpperCase()==='CVM'&&dateKey(d)===dateKey(base)?'aligned':'divergent';attr(n,'data-v929-exception',String(state!=='aligned'));attr(n,'data-v9321-cota',state);const extra=typeof v9328Line==='function'?v9328Line(r):'';const description=extra||(available?'Cota: '+d+' · '+(source||'Fonte não informada'):'Sem cota confirmada');if(extra)attr(n,'data-v9321-cota','divergent');text(n,description);const meta=fund.querySelector('.fundo-cell-meta');const explanation=state==='aligned'?'Alinhada à data-base comum':state==='divergent'?'Data ou fonte divergente da referência comum':'Cota indisponível';if(meta)attr(meta,'title','Data individual da cota: '+(d||'indisponível')+' · Fonte: '+(source||'não informada'));attr(n,'title',explanation+' · '+description+(r['Alerta Rentabilidade Defasada']?' · '+r['Alerta Rentabilidade Defasada']:''));attr(n,'aria-label',description+' · '+explanation)}
+  if(n){const available=!!dateKey(d)&&(typeof temDados!=='function'||!!temDados(r));const extra=typeof v9328Line==='function'?v9328Line(r):'';const d30=root.hasAttribute('data-d30-catalog'),kind=d30&&typeof v9328Info==='function'?v9328Info(r)?.tipo:null;const state=d30&&kind==='fii'?'divergent':!available?'missing':source.toUpperCase()==='CVM'&&dateKey(d)===dateKey(base)?'aligned':'divergent';attr(n,'data-v929-exception',String(state!=='aligned'));attr(n,'data-v9321-cota',state);const description=extra||(available?'Cota: '+d+' · '+(source||'Fonte não informada'):'Sem cota confirmada');if(extra&&!d30)attr(n,'data-v9321-cota','divergent');text(n,description);const meta=fund.querySelector('.fundo-cell-meta');const explanation=state==='aligned'?'Alinhada à data-base comum':state==='divergent'?'Data ou fonte divergente da referência comum':'Cota indisponível';if(meta)attr(meta,'title','Data individual da cota: '+(d||'indisponível')+' · Fonte: '+(source||'não informada'));attr(n,'title',explanation+' · '+description+(r['Alerta Rentabilidade Defasada']?' · '+r['Alerta Rentabilidade Defasada']:''));attr(n,'aria-label',description+' · '+explanation)}
   const liq=tr.querySelector('.liq-unified-cell'),c=String(r['Conversao Resgate']||'').trim(),p=String(r['Pagamento Resgate']||'').trim();
-  if(liq&&(c||p)){let n=liq.querySelector('.liq-v929-compact');if(!n){n=document.createElement('span');n.className='liq-v929-compact';liq.append(n)}const d07=window.__desktopD06Active?.(),du=/^D\s*\+\s*\d+\s*\(?\s*du\s*\)?$/i; text(n,d07&&du.test(c)&&du.test(p)?term(c)+' / '+term(p)+' (du)':term(c)+' / '+term(p));attr(n,'title','Conversão: '+(c||'Não informada')+' · Pagamento: '+(p||'Não informado'))}
+  if(liq&&(c||p)){let n=liq.querySelector('.liq-v929-compact');if(!n){n=document.createElement('span');n.className='liq-v929-compact';liq.append(n)}const d07=window.__desktopD06Active?.()&&!root.hasAttribute('data-d30-catalog'),du=/^D\s*\+\s*\d+\s*\(?\s*du\s*\)?$/i; text(n,d07&&du.test(c)&&du.test(p)?term(c)+' / '+term(p)+' (du)':term(c)+' / '+term(p));attr(n,'title','Conversão: '+(c||'Não informada')+' · Pagamento: '+(p||'Não informado'))}
   for(const b of tr.querySelectorAll('.doc-mini-primary-v768'))if(/Lâmina\s*\*/i.test(b.textContent)&&!/ainda não conferido automaticamente/i.test(b.title))b.title=(b.title?b.title+' · ':'')+'Link direto ainda não conferido automaticamente.';
   if(tr.cells.length===head.cells.length)for(let i=0;i<head.cells.length;i++){const th=head.cells[i],td=tr.cells[i],k=th.dataset.returnV929;if(k)attr(td,'data-return-v929',k);else if(td.hasAttribute('data-return-v929'))td.removeAttribute('data-return-v929');const cdi=typeof activeCdiSort!=='undefined'&&['asc','desc'].includes(activeCdiSort);const active=cdi?k==='12m':th.classList.contains('sa')||th.classList.contains('sd')||['ascending','descending'].includes(th.getAttribute('aria-sort'));attr(th,'data-sort-active-v929',String(active));attr(td,'data-sort-active-v929',String(active))}
  }
@@ -9797,7 +9801,8 @@ html body #rankingsSection#rankingsSection[data-r9301-refined] > .ranking-toolba
 </style>
 <style id="v9321-cota-individual">
 @media(min-width:821px){
-html.v929-ui body #sec-fundos #mainTable#mainTable#mainTable#mainTable .col-fundo .v9252-finance-line:not(:has([data-v929-exception=true])){display:flex!important}
+html.v929-ui:not([data-d30-catalog]) body #sec-fundos #mainTable#mainTable#mainTable#mainTable .col-fundo .v9252-finance-line:not(:has([data-v929-exception=true])){display:flex!important}
+ html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable#mainTable#mainTable#mainTable#mainTable .col-fundo .v923-fund-source[data-v9321-cota="aligned"]{display:none!important}
 html.v929-ui body #sec-fundos #mainTable#mainTable#mainTable#mainTable .col-fundo .v923-fund-source[data-v9321-cota]{display:inline-flex!important;align-items:center!important;gap:5px!important;width:auto!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#94a3b8!important;opacity:1!important;font:400 10px/1.35 Inter,system-ui,sans-serif!important;white-space:normal!important;font-variant-numeric:tabular-nums}
 html.v929-ui body #sec-fundos #mainTable#mainTable#mainTable#mainTable .col-fundo .v923-fund-source[data-v9321-cota]::before{content:""!important;display:inline-block!important;flex:0 0 5px;width:5px;height:5px;border-radius:50%;background:#34d399;margin:0!important;opacity:1!important}
 html.v929-ui body #sec-fundos #mainTable#mainTable#mainTable#mainTable .col-fundo .v923-fund-source[data-v9321-cota=divergent]{color:#e5a93c!important}
@@ -18541,13 +18546,15 @@ html.v875-real[data-v875-view="inicio"] #desktopHomeSearchD01{padding:12px 16px;
 #desktopHomeSearchD01 .d01-actions kbd{margin-left:auto}
 #desktopHomeSearchD01 #desktopHomeStatusD01[hidden]{display:none!important}
 #desktopSearchHelpD01 .d03-search-title{display:inline-flex;align-items:center;gap:7px;min-width:0}
-#desktopSearchHelpD01 .d03-scope-info{position:relative;flex:none}
-#desktopSearchHelpD01 .d03-scope-info summary{list-style:none;display:grid;place-items:center;width:24px;height:24px;cursor:pointer;border-radius:5px;color:#aebbd0;font-size:16px;line-height:1}
-#desktopSearchHelpD01 .d03-scope-info summary::-webkit-details-marker{display:none}
-#desktopSearchHelpD01 .d03-scope-info summary:hover,#desktopSearchHelpD01 .d03-scope-info[open] summary{color:#f0bd65;background:#202838}
-#desktopSearchHelpD01 .d03-scope-info summary:focus-visible{outline:2px solid #e8b95f;outline-offset:2px}
-#desktopSearchHelpD01 .d03-scope-popup{position:absolute;left:0;top:calc(100% + 5px);z-index:60;width:300px;max-width:calc(100vw - 40px);box-sizing:border-box;border:1px solid #43516a;border-radius:8px;background:#182234;color:#e5eaf3;padding:10px 12px;box-shadow:0 8px 24px #0006;font:400 12px/1.5 Inter,system-ui,sans-serif}
+:is(#desktopSearchHelpD01,#desktopCatalogTitleD021) .d03-scope-info{position:relative;flex:none}
+:is(#desktopSearchHelpD01,#desktopCatalogTitleD021) .d03-scope-info summary{list-style:none;display:grid;place-items:center;width:24px;height:24px;cursor:pointer;border-radius:5px;color:#aebbd0;font-size:16px;line-height:1}
+:is(#desktopSearchHelpD01,#desktopCatalogTitleD021) .d03-scope-info summary::-webkit-details-marker{display:none}
+:is(#desktopSearchHelpD01,#desktopCatalogTitleD021) .d03-scope-info summary:hover,:is(#desktopSearchHelpD01,#desktopCatalogTitleD021) .d03-scope-info[open] summary{color:#f0bd65;background:#202838}
+:is(#desktopSearchHelpD01,#desktopCatalogTitleD021) .d03-scope-info summary:focus-visible{outline:2px solid #e8b95f;outline-offset:2px}
+:is(#desktopSearchHelpD01,#desktopCatalogTitleD021) .d03-scope-popup{position:absolute;left:0;top:calc(100% + 5px);z-index:60;width:300px;max-width:calc(100vw - 40px);box-sizing:border-box;border:1px solid #43516a;border-radius:8px;background:#182234;color:#e5eaf3;padding:10px 12px;box-shadow:0 8px 24px #0006;font:400 12px/1.5 Inter,system-ui,sans-serif}
 #desktopSearchHelpD01 .d03-search-shortcut{margin-left:auto}
+ #desktopSearchShortcutD30{flex:0 0 auto;margin-left:auto;pointer-events:none}
+ #desktopSearchShortcutD30 kbd{font:500 11px/1.4 Inter,system-ui,sans-serif;color:#aebbd0;border:1px solid #43516a;border-radius:5px;padding:4px 6px;white-space:nowrap}
 #desktopSearchHelpD01 .d03-search-shortcut kbd{display:inline-block}
 html.v875-real[data-v875-view="catalogo"] #desktopCatalogTitleD021{display:flex!important;align-items:center;gap:10px;margin:0 0 12px;color:#eef2fb}
 #desktopCatalogTitleD021 h1{font:650 22px/1.3 Inter,system-ui,sans-serif;margin:0;color:#eef2fb}
@@ -18563,7 +18570,11 @@ html.v875-real[data-v875-view="catalogo"] #desktopCatalogTitleD021{display:flex!
 #desktopSearchHelpD01 .d02-examples button:hover{border-color:#a38249;color:#f0bd65}
 #desktopSearchHelpD01 kbd{font:500 11px/1.4 Inter,system-ui,sans-serif;color:#aebbd0;border:1px solid #43516a;border-radius:5px;padding:4px 6px;white-space:nowrap}
 #desktopSearchFilterStateD01{display:none!important}
-html.v875-real[data-v875-view="catalogo"] body #sec-fundos #fundFilterShell .fund-search-main{border-color:#75603b!important}
+html.v875-real[data-v875-view="catalogo"]:not([data-d30-catalog]) body #sec-fundos #fundFilterShell .fund-search-main{border-color:#75603b!important}
+ html[data-d30-catalog]:not([data-mobile-foundation-v932860])[data-v875-view="catalogo"] body #sec-fundos #fundFilterShell .fund-search-main{border-color:#344155!important}
+ html[data-d30-catalog]:not([data-mobile-foundation-v932860])[data-v875-view="catalogo"] body #sec-fundos #fundFilterShell .fund-search-main:focus-within{border-color:#ad843c!important}
+ html[data-d30-catalog]:not([data-mobile-foundation-v932860])[data-v875-view="catalogo"] body #sec-fundos #fundFilterShell .fund-search-main #searchInput{flex:1 1 0!important;min-width:0!important;width:auto!important}
+ html[data-d30-catalog]:not([data-mobile-foundation-v932860])[data-v875-view="catalogo"] body #sec-fundos #fundFilterShell .fund-search-main #catalogSearchClearV761{position:static!important;flex:none!important;transform:none!important}
 html.v875-real[data-v875-view="catalogo"] body #sec-fundos #fundFilterShell #searchInput::placeholder{color:#aebbd0!important}
 #desktopSearchHelpD01 button:focus-visible{outline:2px solid #e8b95f;outline-offset:2px}
 @media(max-width:1200px){#desktopSearchHelpD01 .d02-search-description{flex:1 1 240px}}
@@ -18696,7 +18707,9 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
  }
  function mountCatalog(){
   const shell=by('fundFilterShell'),input=by('searchInput');if(!shell||!input)return;
-  if(!by('desktopSearchHelpD01')){
+  const d30=document.documentElement.hasAttribute('data-d30-catalog');
+  if(by('desktopCatalogTitleD021')&&!!by('desktopSearchShortcutD30')!==d30){for(const id of ['desktopSearchHelpD01','desktopCatalogTitleD021','desktopSearchShortcutD30'])by(id)?.remove();}
+  if(!by('desktopCatalogTitleD021')){
    const titleBar=el('div','','d021-catalog-title');titleBar.id='desktopCatalogTitleD021';
    const folder=el('span');folder.setAttribute('aria-hidden','true');folder.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 6h7l2 2h9v12H3z"/></svg>';
    titleBar.append(folder,el('h1','Catálogo de fundos CAIXA'));shell.before(titleBar);
@@ -18708,7 +18721,10 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
    heading.append(title,info);
    const desc=el('span','Localize fundos mesmo fora dos filtros ativos.','d02-search-description');desc.id='desktopSearchDescriptionD02';
    const shortcut=el('span','','d03-search-shortcut');shortcut.append(el('kbd','Ctrl + K'));
-   help.append(heading,desc,shortcut);shell.before(help);
+   if(d30){
+    popup.id='desktopSearchDescriptionD02';popup.textContent+=' Localize fundos mesmo fora dos filtros ativos.';
+    titleBar.append(info);shortcut.id='desktopSearchShortcutD30';shortcut.setAttribute('aria-hidden','true');input.closest('.fund-search-main')?.append(shortcut);
+   }else{help.append(heading,desc,shortcut);shell.before(help);}
   }
   if(!by('desktopOutsideD01')){const p=el('section');p.id='desktopOutsideD01';p.hidden=true;p.setAttribute('aria-label','Resultados fora dos filtros');shell.after(p);}
   if(!original)original={placeholder:input.getAttribute('placeholder'),description:input.getAttribute('aria-describedby')};
@@ -18775,7 +18791,7 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
  function onKey(e){if(!mq.matches||e.defaultPrevented||!(e.ctrlKey||e.metaKey)||e.altKey||e.key.toLowerCase()!=='k')return;if(view()==='inicio'&&by('desktopHomeQueryD01')){e.preventDefault();by('desktopHomeQueryD01').focus();}else if(by('searchInput')){e.preventDefault();if(view()!=='catalogo')open(query(),false);else by('searchInput').focus();}}
  function enable(){
   if(!mq.matches||observer)return;
-  observer=new MutationObserver(()=>schedule(40));observer.observe(document.documentElement,{attributes:true,attributeFilter:['data-v875-view']});
+  observer=new MutationObserver(()=>schedule(40));observer.observe(document.documentElement,{attributes:true,attributeFilter:['data-v875-view','data-d30-catalog']});
   const t=by('tableBody');if(t)observer.observe(t,{childList:true});
   document.addEventListener('input',onInput,true);document.addEventListener('click',onClick,true);document.addEventListener('keydown',onKey);
   sync();[200,800,2000,5000,10000].forEach(ms=>setTimeout(()=>{if(mq.matches)sync();},ms));
@@ -18783,7 +18799,7 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
  function disable(){
   observer?.disconnect();observer=null;clearTimeout(timer);
   document.removeEventListener('input',onInput,true);document.removeEventListener('click',onClick,true);document.removeEventListener('keydown',onKey);
-  ['desktopHomeSearchD01','desktopSearchHelpD01','desktopOutsideD01','desktopCatalogTitleD021'].forEach(id=>by(id)?.remove());
+  ['desktopHomeSearchD01','desktopSearchHelpD01','desktopOutsideD01','desktopCatalogTitleD021','desktopSearchShortcutD30'].forEach(id=>by(id)?.remove());
   const input=by('searchInput');if(input&&original){for(const [attr,value] of [['placeholder',original.placeholder],['aria-describedby',original.description]]){if(value===null)input.removeAttribute(attr);else input.setAttribute(attr,value);}}
   for(const [node,value] of scopeText)node.textContent=value;scopeText.clear();
   unwrapDesktopIdentityD16();document.querySelectorAll('#tableBody .d04-fund-code').forEach(n=>n.remove());
@@ -19080,7 +19096,7 @@ function amount(v){if(v==null||String(v).trim()==='')return null;if(typeof v==='
 window.__desktopD06MinimumConfirmed=(r,n)=>{const m=typeof obterMetaFundo==='function'?obterMetaFundo(r):null;return !!m&&amount(m.vr_aplicacao_inicial)===n;};
 const warned=new Set();window.__desktopD06WarnMinimum=(r,n)=>{const k=String(r.codfundo||r.CNPJ||r.Fundo||'sem código');if(!warned.has(k)){warned.add(k);console.warn('[D07] Aplicação inicial a confirmar na fonte',k,n);}};
 const originals=new Map();function labelsSync(){for(const el of document.querySelectorAll('[data-preset="renda-fixa-curto-prazo"],[data-r932815-category="renda-fixa-curto-prazo"]')){if(!originals.has(el))originals.set(el,el.textContent);const label=active()?labels['RENDA FIXA CURTO PRAZO']:originals.get(el);if(el.textContent!==label)el.textContent=label;}}
-function sync(){const desktop=active(),changed=root.hasAttribute('data-d06-desktop')!==desktop;root.toggleAttribute('data-d06-desktop',desktop);if(desktop&&meta){document.title='Catálogo de Fundos CAIXA · '+meta.content;}else document.title=originalTitle;labelsSync();if(changed&&document.getElementById('mainTable')?.tBodies[0]?.rows.length)window.__catalogCommitGeometryV9294?.();}
+function sync(){const desktop=active(),changed=root.hasAttribute('data-d06-desktop')!==desktop;root.toggleAttribute('data-d06-desktop',desktop);root.toggleAttribute('data-d30-catalog',desktop&&modoFinanceiroV934!=='anterior');if(desktop&&meta){document.title='Catálogo de Fundos CAIXA · '+meta.content;}else document.title=originalTitle;labelsSync();if(changed&&document.getElementById('mainTable')?.tBodies[0]?.rows.length)window.__catalogCommitGeometryV9294?.();}
 sync();document.addEventListener('DOMContentLoaded',sync,{once:true});mq.addEventListener('change',sync);coarse.addEventListener('change',sync);
 })();
 </script>
@@ -19599,7 +19615,7 @@ function catSummary(shell,bar){
  if(st?.fmp)add('Sem FMP / FGTS');
  const summary=node('d21CatalogSummary',bar);
  if(!summary.hasAttribute('aria-live'))summary.setAttribute('aria-live','polite');
- setText(summary,items.length?'Filtros ativos: '+items.join(' · '):'Nenhum filtro ativo');
+ const d30=document.documentElement.hasAttribute('data-d30-catalog'),hide=d30&&!items.length;if(summary.hidden!==hide)summary.hidden=hide;setText(summary,items.length?'Filtros ativos: '+items.join(' · '):d30?'':'Nenhum filtro ativo');
 }
 function catalog(){
  const shell=by('fundFilterShell'),footer=by('catalogResultV915');if(!shell||!footer)return;
@@ -19886,7 +19902,7 @@ html[data-d06-desktop] body #rankingsSection#rankingsSection#rankingsSection#ran
 /* D21: oculto por padrão, inclusive em mobile ou antes da montagem. */
 #d21CatalogSummary,#rkUniverseChips,#rkAdvancedExtra,#rkActiveSummary{display:none!important}
 @media(min-width:821px){
-html[data-d06-desktop][data-d12-catalog]:not([data-mobile-foundation-v932860]) #fundFilterShell #d21CatalogSummary{
+html[data-d06-desktop][data-d12-catalog]:not([data-mobile-foundation-v932860]) #fundFilterShell #d21CatalogSummary:not([hidden]){
  display:block!important;grid-column:1/-1;width:100%;min-width:0;box-sizing:border-box;padding:7px 1px 2px;color:var(--d11-muted,#aebbd0);font:500 11px/1.5 Inter,system-ui,sans-serif;white-space:normal;overflow-wrap:anywhere
 }
 html[data-d06-desktop][data-rk-step1]:not([data-mobile-foundation-v932860]) #rankingsSection #rkUniverseChips{display:inline-flex!important;align-items:center;flex-wrap:wrap;gap:5px;min-width:0;order:-1}
@@ -20314,6 +20330,49 @@ html[data-mobile-foundation-v932860] #radarMarketDatesR243>p{white-space:normal!
  html[data-d06-desktop][data-v875-view="comparador"]:not([data-mobile-foundation-v932860]) body #comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723 .compar-workspace-controls-v723>.compar-workspace-search-v723{
   grid-column:1/-1!important
  }
+}
+</style>
+<style id="desktop-d30-catalog-presentation">
+@media(min-width:821px){
+html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable#mainTable#mainTable#mainTable#mainTable .col-fundo .fundo-cat-badge[data-d30-category]{background:var(--d29-cat-bg)!important;color:var(--d29-cat-ink)!important;border:1px solid var(--d11-filter-border,#303b50)!important;border-radius:5px!important;font:550 11px/1.25 Inter,system-ui,sans-serif!important;text-transform:none!important;letter-spacing:0!important;white-space:nowrap!important}
+html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable#mainTable#mainTable#mainTable#mainTable .col-fundo .fundo-cat-badge[data-d30-category="rf"]{--d29-cat-bg:#18322e;--d29-cat-ink:#9cd9bf}
+html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable#mainTable#mainTable#mainTable#mainTable .col-fundo .fundo-cat-badge[data-d30-category="rfref"]{--d29-cat-bg:#20344b;--d29-cat-ink:#a7cef8}
+html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable#mainTable#mainTable#mainTable#mainTable .col-fundo .fundo-cat-badge[data-d30-category="rfsimples"]{--d29-cat-bg:#1c3a33;--d29-cat-ink:#a8e0ce}
+html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable#mainTable#mainTable#mainTable#mainTable .col-fundo .fundo-cat-badge[data-d30-category="rfcurto"]{--d29-cat-bg:#263c3d;--d29-cat-ink:#b5e0df}
+html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable#mainTable#mainTable#mainTable#mainTable .col-fundo .fundo-cat-badge[data-d30-category="mm"]{--d29-cat-bg:#302842;--d29-cat-ink:#d5c1ef}
+html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable#mainTable#mainTable#mainTable#mainTable .col-fundo .fundo-cat-badge[data-d30-category="acoes"]{--d29-cat-bg:#3a2b23;--d29-cat-ink:#e7c09e}
+html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable#mainTable#mainTable#mainTable#mainTable .col-fundo .fundo-cat-badge[data-d30-category="cambial"]{--d29-cat-bg:#24374d;--d29-cat-ink:#a7d1f2}
+html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable#mainTable#mainTable#mainTable#mainTable .col-fundo .fundo-cat-badge[data-d30-category="fmp"]{--d29-cat-bg:#3b3024;--d29-cat-ink:#e5c395}
+
+html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable .detail-panel-v559[data-d30-detail] .detail-compact-head-v559{display:flex!important;align-items:center!important;justify-content:space-between!important;border-bottom:1px solid #253043!important;padding-bottom:12px!important;margin-bottom:12px!important}
+html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable .detail-panel-v559[data-d30-detail] .detail-key-grid-v559{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:0!important;margin-bottom:18px!important}
+html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable .detail-panel-v559[data-d30-detail] .detail-field-v559{min-width:0!important;min-height:0!important;grid-column:auto!important;padding:10px 12px!important;background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:5px!important}
+html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable .detail-panel-v559[data-d30-detail] .detail-key-grid-v559>.detail-field-v559{border-inline-end:1px solid #253043!important}
+html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable .detail-panel-v559[data-d30-detail] .detail-key-grid-v559>.detail-field-v559:nth-child(5n){border-inline-end:0!important}
+html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable .detail-panel-v559[data-d30-detail] .detail-key-grid-v559>.detail-field-v559:nth-child(-n+5){border-bottom:1px solid #253043!important}
+html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable .detail-panel-v559[data-d30-detail] .detail-field-v559>span{font:500 10.5px/1.35 Inter,system-ui,sans-serif!important;color:#9ba8bc!important;text-transform:uppercase;letter-spacing:.025em}
+html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable .detail-panel-v559[data-d30-detail] .detail-field-v559>strong{font:550 12px/1.4 Inter,system-ui,sans-serif!important;color:#e2e8f0!important;white-space:normal!important;overflow-wrap:anywhere!important;text-transform:none!important;font-variant-numeric:normal!important}
+html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable .detail-panel-v559[data-d30-detail] .detail-field-v559[data-d30-numeric]>strong{font-variant-numeric:tabular-nums!important}
+html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable .detail-panel-v559[data-d30-detail] .detail-field-v559[data-d30-empty]>strong{color:#8591a4!important;font-weight:400!important}
+html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable .detail-panel-v559[data-d30-detail] .detail-field-v559[data-d30-tone]>strong{display:inline-flex!important;align-items:center;gap:5px;padding:2px 7px!important;border-radius:5px!important;background:var(--d30-tone-bg)!important;color:var(--d30-tone-ink)!important}
+html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable .detail-panel-v559[data-d30-detail] [data-d30-tone="closed"],html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable .detail-panel-v559[data-d30-detail] [data-d30-tone="agressivo"]{--d30-tone-bg:#39242d;--d30-tone-ink:#f49ca8}
+html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable .detail-panel-v559[data-d30-detail] [data-d30-tone="open"],html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable .detail-panel-v559[data-d30-detail] [data-d30-tone="conservador"]{--d30-tone-bg:#18322e;--d30-tone-ink:#9cd9bf}
+html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable .detail-panel-v559[data-d30-detail] [data-d30-tone="moderado"]{--d30-tone-bg:#20344b;--d30-tone-ink:#a7cef8}
+html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable .detail-panel-v559[data-d30-detail] [data-d30-tone="arrojado"]{--d30-tone-bg:#3b3024;--d30-tone-ink:#e5c395}
+html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable .detail-panel-v559[data-d30-detail] :is([data-d30-tone="open"],[data-d30-tone="closed"])>strong::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable .detail-panel-v559[data-d30-detail] .detail-oper-grid-v559{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable .detail-panel-v559[data-d30-detail] .detail-oper-card-v559{min-width:0!important;border:1px solid #253043!important;border-left:4px solid #34b991!important;border-radius:9px!important;background:#111827!important;padding:10px 12px!important}
+html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable .detail-panel-v559[data-d30-detail] .detail-oper-card-v559.redemption{border-left-color:#548ae0!important}
+html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable .detail-panel-v559[data-d30-detail] .detail-oper-fields-v559{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important}
+html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable .detail-panel-v559[data-d30-detail] .detail-oper-fields-v559>.detail-field-v559{padding:6px 9px!important;border-inline-end:1px solid #253043!important}
+html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable .detail-panel-v559[data-d30-detail] .detail-oper-fields-v559>.detail-field-v559:last-child{border-inline-end:0!important}
+html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable .detail-panel-v559[data-d30-detail] .d30-page-link{display:inline-flex!important;align-items:center!important;gap:7px!important}
+html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable .detail-panel-v559[data-d30-detail] .d30-page-link::after{content:"";width:14px;height:14px;flex:none;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 5h6v6M19 5l-9 9M19 13v6H5V5h6'/%3E%3C/svg%3E") center/contain no-repeat}
+
+}
+@media(min-width:821px) and (max-width:1180px){
+html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable .detail-panel-v559[data-d30-detail] .detail-oper-fields-v559{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #mainTable .detail-panel-v559[data-d30-detail] .detail-oper-fields-v559>.detail-field-v559:nth-child(2n){border-inline-end:0!important}
 }
 </style>
 <style id="desktop-d29-ranking-refinement">
