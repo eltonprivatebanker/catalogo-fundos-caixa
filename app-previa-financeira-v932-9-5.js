@@ -12403,6 +12403,7 @@ function initComparQuickAddV724(){
 function abrirComparador(){
   if(comparSet.size < 2){ comparToastV721('Selecione ao menos 2 fundos'); return; }
   const fundos = [...comparSet.values()];
+  const desktopD29=matchMedia('(min-width:821px)').matches&&!matchMedia('(pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)').matches;
   if(fundos.some(r=>!v93295CompareOK(r))){comparToastV721('Comparação bloqueada: referências incompatíveis.');return;}
   const chaves = [...comparSet.keys()];
   const tbl = document.getElementById('comparTable');
@@ -12431,7 +12432,15 @@ function abrirComparador(){
     const n = parseFloat(String(v).replace(',','.'));
     return isNaN(n) ? String(v) : (n>0?'+':'')+n.toFixed(dec).replace('.',',')+' %';
   };
+  const minimumValueD29 = r => {
+    const raw=r?.['Aplicacao Minima (R$)'];
+    if(raw==null||String(raw).trim()==='')return NaN;
+    const t=String(raw).trim().replace(/^R\$\s*/i,'').replace(/\s/g,'');
+    const n=typeof raw==='number'?raw:/^\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?$/.test(t)?Number(t.replace(/\./g,'').replace(',','.')):/^\d+(?:[.,]\d{1,2})?$/.test(t)?Number(t.replace(',','.')):NaN;
+    return Number.isFinite(n)&&n>=0&&(n>1||window.__desktopD06MinimumConfirmed?.(r,n))?n:NaN;
+  };
   const fmtN = v => {
+    if(desktopD29)return Number.isFinite(v)?v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
     if(!v||v==='—') return '—';
     const n = parseFloat(String(v).replace(',','.'));
     if(isNaN(n)) return v;
@@ -12536,8 +12545,8 @@ function abrirComparador(){
     { label:'CNPJ', key: r => r['CNPJ']||'—', tipo:'txt' },
     { label:'Data de início', key: r => fmtStartDateV782(r), tipo:'txt', help:'Data de início do fundo. Quando ainda não completou 12 meses, essa condição é indicada ao lado da data.' },
 
-    { group:'CUSTOS E ACESSO', label:'Taxa de administração ↓', key: r => fmtTaxaAdmV780(r['Taxa Adm (%)']), tipo:'txt compare', val: r => pctNum(r['Taxa Adm (%)']), better:'min', sectionStart:true, help:'Menor taxa de administração entre os fundos selecionados.' },
-    { label:'Aplicação mínima ↓', key: r => r['Aplicacao Minima (R$)'] ? 'R$ '+fmtN(r['Aplicacao Minima (R$)']) : '—', tipo:'txt compare', val: r => num(r['Aplicacao Minima (R$)']), better:'min', help:'Menor valor mínimo exigido para aplicação.' },
+    { group:'CUSTOS E ACESSO', label:desktopD29?'Taxa de administração':'Taxa de administração ↓', key: r => fmtTaxaAdmV780(r['Taxa Adm (%)']), tipo:'txt compare', val: r => pctNum(r['Taxa Adm (%)']), better:'min', sectionStart:true, help:'Menor taxa de administração entre os fundos selecionados.' },
+    { label:desktopD29?'Aplicação mínima':'Aplicação mínima ↓', key: r => desktopD29?(Number.isFinite(minimumValueD29(r))?'R$ '+fmtN(minimumValueD29(r)):r['Aplicacao Minima (R$)']&&r['Aplicacao Minima (R$)']!=='—'&&r['Aplicacao Minima (R$)']!=='-'?'Consultar':'—'):(r['Aplicacao Minima (R$)'] ? 'R$ '+fmtN(r['Aplicacao Minima (R$)']) : '—'), tipo:'txt compare', val: r => desktopD29?minimumValueD29(r):num(r['Aplicacao Minima (R$)']), better:'min', help:'Menor valor mínimo exigido para aplicação.' },
 
     { group:'RENTABILIDADE', label:'Retorno no mês', key: r => fmt(r['Acum. Mes (%)']), tipo:'pct', val: r => pctNum(r['Acum. Mes (%)']), better:'max', sectionStart:true, perfKey:'Acum. Mes (%)', help:'Rentabilidade acumulada no mês corrente.' },
     { label:'Retorno no ano', key: r => fmt(r['Acum. Ano (%)']), tipo:'pct', val: r => pctNum(r['Acum. Ano (%)']), better:'max', perfKey:'Acum. Ano (%)', help:'Rentabilidade acumulada no ano corrente.' },
@@ -12556,8 +12565,8 @@ function abrirComparador(){
         return v927CdiRatio(r)??NaN;
       }, better:'max', help:'Quanto o fundo rendeu em relação ao CDI no mesmo período. Fundos sem 12 meses completos não concorrem ao destaque.' },
 
-    { group:'LIQUIDEZ', label:'Conversão da cota ↓', key: r => r['Conversao Resgate']||'—', tipo:'txt compare', val: r => parsePrazo(r['Conversao Resgate']), better:'min', sectionStart:true, help:'Prazo para conversão do resgate. “du” significa dias úteis.' },
-    { label:'Pagamento do resgate ↓', key: r => r['Pagamento Resgate']||'—', tipo:'txt compare', val: r => parsePrazo(r['Pagamento Resgate']), better:'min', help:'Prazo de pagamento após a conversão. “du” significa dias úteis.' },
+    { group:'LIQUIDEZ', label:desktopD29?'Conversão da cota':'Conversão da cota ↓', key: r => r['Conversao Resgate']||'—', tipo:'txt compare', val: r => parsePrazo(r['Conversao Resgate']), better:'min', sectionStart:true, help:'Prazo para conversão do resgate. “du” significa dias úteis.' },
+    { label:desktopD29?'Pagamento do resgate':'Pagamento do resgate ↓', key: r => r['Pagamento Resgate']||'—', tipo:'txt compare', val: r => parsePrazo(r['Pagamento Resgate']), better:'min', help:'Prazo de pagamento após a conversão. “du” significa dias úteis.' },
   ];
 
   const catAbrev = {'RENDA FIXA SIMPLES':'RF Simples','RENDA FIXA':'RF','RENDA FIXA REFERENCIADO':'RF Ref.','RENDA FIXA CURTO PRAZO':'RF CP','MULTIMERCADO':'MM','CAMBIAL':'CAM','ACOES':'Ações','FUNDO DE INDICE':'ETF','FUNDOS MUTUOS DE PRIVATIZACAO':'FMP'};
@@ -12566,6 +12575,7 @@ function abrirComparador(){
   /* V756 — nome curto apenas para exibição no comparador.
      O nome oficial continua intacto na base, no title e na lâmina. */
   const comparDisplayNameV756 = (raw, categoria='') => {
+    if(desktopD29&&typeof catalogShortFundNameV594==='function')return catalogShortFundNameV594(raw).replace(/\bPatrimonio\b/gi,'Patrimônio').replace(/\bInd\.\s*de\b/gi,'Índ. de').replace(/\bPrecos\b/gi,'Preços');
     let s = String(raw || '').trim();
 
     s = s
@@ -12601,7 +12611,7 @@ function abrirComparador(){
     const nomeExibicao = comparDisplayNameV756(nomeOficial, cat);
     const codigo = comparCodeInfoV725(r);
     const codigoMarkupV756 = codigo?.value
-      ? `<span class="ct-fundo-code-v756" title="${htmlAttr(codigo.label)} ${htmlAttr(codigo.value)}">Cód. ${htmlAttr(codigo.value)}</span>`
+      ? `<span class="ct-fundo-code-v756" title="${htmlAttr(codigo.label)} ${htmlAttr(codigo.value)}">${desktopD29&&['SIART','SIICO'].includes(codigo.label)?htmlAttr(codigo.label):'Cód.'} ${htmlAttr(codigo.value)}</span>`
       : '';
 
     const docV755 = docInfoV755(r);
@@ -12702,7 +12712,17 @@ function abrirComparador(){
       cards.push('<article class="compar-kpi-v731 compar-kpi-muted-v782"><span>Histórico · 12M</span><strong>—</strong><small>Nenhum fundo com 12M completos</small><em>Sem destaque neste critério</em></article>');
     }
     if(idxFee>=0) cards.push(`<article class="compar-kpi-v731 compar-kpi-no-detail-v783"><span>Menor taxa adm.</span><strong>${fmtPctPlain(fundos[idxFee]['Taxa Adm (%)'], false)}</strong><small title="${shortName(idxFee)}">${shortName(idxFee)}</small></article>`);
-    if(idxCdi>=0){
+    if(desktopD29){
+      const metricWinner=(get,mode)=>{
+        const values=fundos.map(get),valid=values.filter(Number.isFinite);
+        if(valid.length<2)return {value:NaN,indices:[]};
+        const value=mode==='min'?Math.min(...valid):Math.max(...valid);
+        return {value,indices:values.map((v,i)=>v===value?i:-1).filter(i=>i>=0)};
+      };
+      const m=metricWinner(minimumValueD29,'min');
+      const desc=m.indices.length>1?'Empate entre '+m.indices.length+' fundos':m.indices.length===1?shortName(m.indices[0]):'Dados insuficientes';
+      cards.push(`<article class="compar-kpi-v731 compar-kpi-no-detail-v783"><span>Menor aplicação mínima</span><strong>${Number.isFinite(m.value)?'R$ '+fmtN(m.value):'—'}</strong><small>${desc}</small></article>`);
+    }else if(idxCdi>=0){
       const rent = pctNum(fundos[idxCdi]['Acum. 12M (%)']);
       const cdi = indicState?.cdi?.m12;
       const ratio = v927CdiText(fundos[idxCdi]);
