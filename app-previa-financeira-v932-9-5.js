@@ -4181,6 +4181,14 @@ function setCdiSort(dir){
     const m12 = typeof resolverCdiPeriodoV229 === 'function' ? resolverCdiPeriodoV229(card,12) : null;
     return first(m12, card?.acum_12m, card?.m12, window.indicState?.cdi?.m12);
   }
+  // D29: referência informativa da base carregada, sem alterar o CDI comparável individual.
+  window.__rankingD29CdiRef=function(periodo){
+    if(!desktopGovernanceD06())return null;
+    const card=cdiCardAtualV230();
+    const candidates=periodo==='mes'?[card?.parcial_mes_atual]:periodo==='ano'?[card?.acum_ano_com_parcial,card?.acum_ano,card?.ano]:periodo==='12m'?[card?.acum_12m,card?.m12]:[];
+    for(const raw of candidates){if(raw==null||String(raw).trim()==='')continue;const value=normalizarCdiPeriodo(raw,periodo);if(value!==null&&Number.isFinite(value))return pct(value);}
+    return null;
+  };
   function cdiRatioNumber(r, periodo){return v927CdiRatio(r,periodo);}
   function cdiRatioTxt(r, periodo){return v927CdiText(r,periodo);}
   function retornoLabel(periodo){
@@ -4503,8 +4511,12 @@ function setCdiSort(dir){
   function contextLine(rows, periodo){
     return '';
   }
-  function summaryCard(kind, label, value, name, meta){
-    return '<article class="ranking-v562-summary-card ranking-v682-summary-card ' + esc(kind || '') + '">' +
+  function rankingVisualNameD29(name){
+    return desktopGovernanceD06()?String(name).replace(/\bPatrimonio\b/gi,'Patrimônio').replace(/\bInd\.\s*de\b/gi,'Índ. de').replace(/\bPrecos\b/gi,'Preços'):name;
+  }
+  function summaryCard(kind, label, value, name, meta, extreme){
+    const action=desktopGovernanceD06()&&Number.isInteger(extreme)?' data-d29-extreme="'+extreme+'" role="button" tabindex="0" aria-label="'+esc('Abrir detalhes: '+label+' · '+name)+'"':'';
+    return '<article class="ranking-v562-summary-card ranking-v682-summary-card ' + esc(kind || '') + '"'+action+'>' +
       '<span>' + esc(label) + '</span>' +
       '<strong class="' + esc(kind === 'worst' ? 'neg' : kind === 'neutral' ? 'zero' : 'pos') + '">' + esc(value || '—') + '</strong>' +
       '<small title="' + esc(name || '') + '">' + esc(name || '—') + '</small>' +
@@ -4578,7 +4590,7 @@ function setCdiSort(dir){
     const rankPositionD16=d06&&general?(rankPositionMapD16.get(r)??i):i;
     const medalClass = d06&&!general?'standard':rankPositionD16 === 0 ? 'gold' : rankPositionD16 === 1 ? 'silver' : rankPositionD16 === 2 ? 'bronze' : 'standard';
     const fullName = cleanFund(r.Fundo);
-    const name = rankingDisplayNameV683(fullName);
+    const name = rankingVisualNameD29(rankingDisplayNameV683(fullName));
     const closedBadge = rankingClosedBadgeV646(r);
     const closedClass = closedBadge ? ' is-closed-captacao-v646' : '';
     const riskText = String(r['Perfil de Risco'] || 'Risco não informado').trim();
@@ -4648,7 +4660,7 @@ function setCdiSort(dir){
   function alertRows(rows, campo){
     return rows.map(function(r, i){
       const fullName = cleanFund(r.Fundo);
-      const name = rankingDisplayNameV683(fullName);
+      const name = rankingVisualNameD29(rankingDisplayNameV683(fullName));
       return '<div class="ranking-v562-alert-row">' +
         '<span>' + (i + 1) + '</span>' +
         '<strong title="' + esc(fullName) + '">' + esc(name) + '</strong>' +
@@ -4813,6 +4825,7 @@ function setCdiSort(dir){
     const extrema=desktopGovernanceD06()&&isLeaderView?sortedRows(boardSource,campo):boardSource;
     const best = isNegativeView ? extrema[extrema.length-1] : extrema[0];
     const lowest = isNegativeView ? extrema[0] : extrema[extrema.length-1];
+    if(desktopGovernanceD06())window.__RANKING_DETAIL_STATE_V793.extremes=[best,lowest].map(row=>row?{row,position:orderedBoardD16.indexOf(row)+1}:null);
     const alertBody = alertRows(negatives.slice(0,8), campo);
     const boardAria = isNegativeView ? 'Fundos com retorno negativo, do menor retorno ao maior' : isLeaderView
       ? (isSingleCategory
@@ -4851,8 +4864,8 @@ function setCdiSort(dir){
       '<section class="ranking-v562-summary ranking-v682-summary ranking-summary-v762 ranking-summary-v763 ' +
         (isLeaderView ? 'ranking-v796-leader-summary' : 'ranking-v796-general-summary') +
         '" aria-label="' + esc(summaryAriaV796) + '">' +
-        summaryCard(best && finite(best[campo]) < 0 ? 'worst' : 'best',summaryBestLabelV796, best ? pct(best[campo]) : '—', best ? rankingDisplayNameV683(cleanFund(best.Fundo)) : 'Sem dados', best ? shortCat(best.Categoria) : '') +
-        summaryCard(lowest && finite(lowest[campo]) < 0 ? 'worst' : 'neutral',summaryWorstLabelV796, lowest ? pct(lowest[campo]) : '—', lowest ? rankingDisplayNameV683(cleanFund(lowest.Fundo)) : 'Sem dados', lowest ? shortCat(lowest.Categoria) : '') +
+        summaryCard(best && finite(best[campo]) < 0 ? 'worst' : 'best',summaryBestLabelV796, best ? pct(best[campo]) : '—', best ? rankingVisualNameD29(rankingDisplayNameV683(cleanFund(best.Fundo))) : 'Sem dados', best ? shortCat(best.Categoria) : '',best?0:null) +
+        summaryCard(lowest && finite(lowest[campo]) < 0 ? 'worst' : 'neutral',summaryWorstLabelV796, lowest ? pct(lowest[campo]) : '—', lowest ? rankingVisualNameD29(rankingDisplayNameV683(cleanFund(lowest.Fundo))) : 'Sem dados', lowest ? shortCat(lowest.Categoria) : '',lowest?1:null) +
       '</section>' +
       '<section class="ranking-v682-board ranking-v685-board ' + (isSingleCategory ? 'is-single-category-v685' : 'is-multi-category-v685') + '" aria-label="' + esc(boardAria) + '">' +
         '<div class="ranking-v682-table-shell">' +
@@ -5319,7 +5332,7 @@ function setCdiSort(dir){
     return '<article class="ranking-v555-summary-card ' + esc(mode || '') + '">' +
       '<span>' + esc(label) + '</span>' +
       '<strong class="' + cls(r[campo]) + '">' + esc(pct(r[campo])) + '</strong>' +
-      '<small title="' + esc(nome) + '">' + esc(compactFund(nome)) + '</small>' +
+      '<small title="' + esc(nome) + '">' + esc(rankingVisualNameD29(compactFund(nome))) + '</small>' +
       '<em>' + esc(shortCat(r.Categoria)) + (cdiRatio(r, periodo) !== '—' ? ' · ' + esc(cdiRatio(r, periodo)) + ' do CDI' : '') + '</em>' +
     '</article>';
   }
@@ -5342,7 +5355,7 @@ function setCdiSort(dir){
     return '<article class="ranking-v555-category-card">' +
       '<span class="ranking-v555-cat">' + esc(shortCat(cat)) + '</span>' +
       '<strong class="' + cls(r[campo]) + '">' + esc(pct(r[campo])) + '</strong>' +
-      '<small title="' + esc(nome) + '">' + esc(compactFund(nome)) + '</small>' +
+      '<small title="' + esc(nome) + '">' + esc(rankingVisualNameD29(compactFund(nome))) + '</small>' +
       '<em>' + (ratio === '—' ? 'CDI indisponível' : esc(ratio) + ' do CDI') + '</em>' +
     '</article>';
   }
@@ -5360,7 +5373,7 @@ function setCdiSort(dir){
     const nome = cleanFund(r.Fundo);
     return '<div class="ranking-v555-alert-row">' +
       '<span>' + (i + 1) + '</span>' +
-      '<strong title="' + esc(nome) + '">' + esc(compactFund(nome)) + '</strong>' +
+      '<strong title="' + esc(nome) + '">' + esc(rankingVisualNameD29(compactFund(nome))) + '</strong>' +
       '<small>' + esc(shortCat(r.Categoria)) + '</small>' +
       '<em class="' + cls(r[campo]) + '">' + esc(pct(r[campo])) + '</em>' +
     '</div>';
@@ -13106,9 +13119,10 @@ console.info('[Catálogo CAIXA] Rankings V792 ativo · categoria priorizada na v
   if(window.__RANKING_FUND_DETAILS_V793__) return;
   window.__RANKING_FUND_DETAILS_V793__ = true;
 
-  function openIndexV793(idx){
+  function openIndexV793(idx,extreme=false){
     const state = window.__RANKING_DETAIL_STATE_V793;
-    const row = state?.rows?.[idx];
+    const selected=extreme?state?.extremes?.[idx]:null;
+    const row = extreme?selected?.row:state?.rows?.[idx];
     if(!row) return;
 
     const opener = window.__openFundSpotlightRowV793;
@@ -13119,7 +13133,7 @@ console.info('[Catálogo CAIXA] Rankings V792 ativo · categoria priorizada na v
 
     opener(row,{
       source:'ranking',
-      position:idx+1,
+      position:extreme?selected.position:idx+1,
       period:state.periodo,
       periodLabel:state.periodoLabel,
       field:state.campo,
@@ -13132,6 +13146,8 @@ console.info('[Catálogo CAIXA] Rankings V792 ativo · categoria priorizada na v
     const target = ev.target instanceof Element ? ev.target : null;
     if(!target) return;
 
+    const card=target.closest('#rankingGrid [data-d29-extreme]');
+    if(card&&matchMedia('(min-width:821px)').matches){ev.preventDefault();openIndexV793(Number(card.dataset.d29Extreme),true);return;}
     const button = target.closest('[data-ranking-open-v793]');
     const row = target.closest('#rankingGrid tr[data-ranking-row-v793]');
     if(!button && !row) return;
@@ -13145,6 +13161,10 @@ console.info('[Catálogo CAIXA] Rankings V792 ativo · categoria priorizada na v
 
     ev.preventDefault();
     openIndexV793(idx);
+  });
+  document.addEventListener('keydown',function(ev){
+    const card=ev.target instanceof Element?ev.target.closest('#rankingGrid [data-d29-extreme]'):null;
+    if(card&&matchMedia('(min-width:821px)').matches&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();card.click();}
   });
 })();
 
