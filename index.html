@@ -357,7 +357,7 @@ document.documentElement.classList.add(
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
 <meta name="radar-app-release" content="1.0.0" data-revision="R262" data-date="2026-12-15"/>
-<meta name="radar-desktop-release" content="1.0.0" data-revision="D42" data-date="2026-12-16"/>
+<meta name="radar-desktop-release" content="1.0.0" data-revision="D43" data-date="2026-12-16"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -9179,7 +9179,8 @@ function start(){
   const five=pp.querySelector('option[value="5"]');
   const normalize=()=>{if(five&&five.textContent!=='5 fundos')five.textContent='5 fundos'};
   normalize();new MutationObserver(normalize).observe(pp,{childList:true,subtree:true,characterData:true});
-  pp.value='10';pp.dispatchEvent(new Event('change',{bubbles:true}));
+  const desktopFive=matchMedia('(min-width:821px)').matches&&!matchMedia('(pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)').matches&&!document.documentElement.hasAttribute('data-mobile-foundation-v932860');
+  pp.value=desktopFive?'5':'10';pp.dispatchEvent(new Event('change',{bubbles:true}));
  }
  document.addEventListener('change',e=>{if(e.target.id==='mobileSortSelectV75'&&order){order='';$('applicationOrderV902').value='';setTimeout(refresh,0)}},true);
  ['tableHead','tableBody','mobileFundCards'].forEach(id=>{const el=$(id);if(el)new MutationObserver(schedule).observe(el,{childList:true,subtree:true})});
