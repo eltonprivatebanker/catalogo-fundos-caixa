@@ -357,7 +357,7 @@ document.documentElement.classList.add(
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
 <meta name="radar-app-release" content="1.0.0" data-revision="R262" data-date="2026-12-15"/>
-<meta name="radar-desktop-release" content="1.0.0" data-revision="D41" data-date="2026-12-16"/>
+<meta name="radar-desktop-release" content="1.0.0" data-revision="D42" data-date="2026-12-16"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -19559,6 +19559,8 @@ const pressed=b=>b?.getAttribute('aria-pressed')==='true';
 const source=(scope,selector)=>[...scope.querySelectorAll(selector)];
 const setText=(n,t)=>{if(n&&n.textContent!==t)n.textContent=t;};
 const fields=new Map();
+const d42AudienceLabel=v=>({PF:'Pessoa física',PJ:'Pessoa jurídica',Qualificado:'Investidor qualificado'}[v]||v);
+const d42Audience=id=>id==='d12CatAudience'||id==='d12RankAudience';
 // D13 — seletor desktop compartilhado.
 function picker(parent,id,title,read,choose,multi=false,withCaption=true){
  let f=fields.get(id);
@@ -19584,13 +19586,21 @@ function picker(parent,id,title,read,choose,multi=false,withCaption=true){
   if(multi){f.menu.append(el('small','','Selecione uma ou mais categorias.'));const done=el('button','d13-done','Concluir');done.type='button';done.addEventListener('click',()=>{f.control.open=false;f.summary.focus();});f.menu.append(done);}
  }
  const nonDefault=chosen.filter(o=>!o.default),txt=multi&&nonDefault.length>1?nonDefault.length+' categorias':(chosen[0]?.label||options[0]?.label||'Todas');
- setText(f.summary,txt);f.control.classList.toggle('d12-selected',nonDefault.length>0);
+ if(d42Audience(id)){
+  let value=f.summary.querySelector('.d42-audience-value');
+  if(!value){
+   f.summary.innerHTML='<svg class="d42-audience-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/><circle cx="9" cy="7" r="4"/></svg><span class="d42-audience-prefix">Público:</span><span class="d42-audience-value"></span>';
+   value=f.summary.querySelector('.d42-audience-value');
+  }
+  setText(value,txt);const label='Público: '+txt;if(f.summary.getAttribute('aria-label')!==label)f.summary.setAttribute('aria-label',label);
+ }else setText(f.summary,txt);
+ f.control.classList.toggle('d12-selected',nonDefault.length>0);
  for(const b of f.menu.querySelectorAll('.d13-option')){const p=String(chosen.some(o=>o.key===b.dataset.key));if(b.getAttribute('aria-pressed')!==p)b.setAttribute('aria-pressed',p);}
  return f;
 }
 function field(parent,id,title,scope,selector,all,multi=false){
  const get=()=>source(scope,selector);
- return picker(parent,id,title,()=>get().map((b,i)=>({key:String(i),label:i===0?all:b.textContent.trim(),default:i===0,selected:pressed(b),disabled:b.disabled})),key=>get()[Number(key)]?.click(),multi);
+ return picker(parent,id,title,()=>get().map((b,i)=>({key:String(i),label:i===0?all:d42Audience(id)?d42AudienceLabel(b.textContent.trim()):b.textContent.trim(),default:i===0,selected:pressed(b),disabled:b.disabled})),key=>get()[Number(key)]?.click(),multi,!d42Audience(id));
 }
 function nativeField(sel,title){
  if(!sel||!sel.parentElement)return;
@@ -19641,7 +19651,7 @@ function catSummary(shell,bar){
  const category=shell.querySelector('.catalog-shortcuts-category-grid-v69 [data-preset]:not([data-preset="all"])[aria-pressed="true"]');
  if(category)add('Categoria: '+category.textContent.trim());
  const audience=shell.querySelector('[data-audience-v488]:not([data-audience-v488=""])[aria-pressed="true"]');
- if(audience)add('Público: '+audience.textContent.trim());
+ if(audience)add('Público: '+d42AudienceLabel(audience.textContent.trim()));
  for(const b of by('activeFilterStrip')?.querySelectorAll('[data-clear-filter]')||[]){
   if(['all','cat','semDados'].includes(b.dataset.clearFilter))continue;
   const label=b.querySelector('small')?.textContent.trim()||'',copy=b.cloneNode(true);
@@ -19677,7 +19687,7 @@ function catalog(){
   const b=d17Button(cats,key,label,()=>nativeCategory(key)?.click());d17Pressed(b,pressed(src));
   b.disabled=src.disabled;const hide=!!raw&&universe.length>0&&!present.has(raw)&&!pressed(src);if(b.hidden!==hide)b.hidden=hide;
  }
- field(quick,'d12CatAudience','Público-alvo',a,'[data-audience-v488]','Todos');
+ field(quick,'d12CatAudience','Público',a,'[data-audience-v488]','Todos');
  const divider=node('d17QuickDivider',quick);if(!divider.hasAttribute('aria-hidden'))divider.setAttribute('aria-hidden','true');
  const auto=by('desktopAutoFilterV9343'),api=window.__desktopD05;
  const ab=d17Button(quick,'auto','Com resgate automático',()=>by('desktopAutoFilterV9343')?.click());
@@ -19705,7 +19715,7 @@ function rkSummary(q,bottom){
  const add=v=>{const t=String(v||'').trim();if(t&&!items.includes(t))items.push(t);};
  if(by('rankingUniverseSelectV685')?.value==='abertos')add('Abertos para captação');
  const audience=q.querySelector('[data-r932815-audience]:not([data-r932815-audience=""])[aria-pressed="true"]');
- if(audience)add('Público: '+audience.textContent.trim());
+ if(audience)add('Público: '+d42AudienceLabel(audience.textContent.trim()));
  const categories=source(q,'[data-r932815-category]:not([data-r932815-category="todos"])[aria-pressed="true"]').map(b=>b.textContent.trim());
  if(categories.length)add('Categoria: '+categories.join(', '));
  const risk=by('rankingRiskSelectV198')?.value||'';
@@ -19832,7 +19842,7 @@ function rankings(){
  const universeOptions=()=>source(u,'[data-r932814-universe]').filter(b=>['todos','abertos'].includes(b.dataset.r932814Universe));
  picker(bar,'d12RankUniverse','Disponibilidade',()=>universeOptions().map(b=>({key:b.dataset.r932814Universe,label:b.dataset.r932814Universe==='todos'?'Todos os fundos':'Abertos para captação',default:b.dataset.r932814Universe==='todos',selected:native?.value===b.dataset.r932814Universe})),key=>universeOptions().find(x=>x.dataset.r932814Universe===key)?.click());
 
- field(bar,'d12RankAudience','Público-alvo',a,'[data-r932815-audience]','Todos os públicos');
+ field(bar,'d12RankAudience','Público',a,'[data-r932815-audience]','Todos');
  bar.querySelector('#d12RankAudience')?.setAttribute('title','Classificação cadastral do público; não confirma elegibilidade individual.');
  field(bar,'d12RankCategory','Categoria',c,'[data-r932815-category]','Todas',true);
  const st=api?.get?.('rankings')||{mono:false,fmp:false};
@@ -20725,6 +20735,20 @@ html[data-d06-desktop][data-d12-catalog]:not([data-mobile-foundation-v932860]) b
 html[data-d06-desktop][data-d12-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell #d12CatalogBar #d17CatalogQuick .d15-quick-mark{display:inline-flex;align-items:center;justify-content:center;width:14px;min-width:14px;height:14px;flex:0 0 14px;font:650 14px/1 Inter,system-ui,sans-serif}
 html[data-d06-desktop][data-d12-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell #d12CatalogBar #d17CatalogQuick [aria-pressed="true"] .d15-quick-mark{color:#efc575}
 html[data-d06-desktop][data-d12-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell #d12CatalogBar #d17CatalogQuick :is(#d17AutoCount,.d18-exclusion-count){color:var(--d11-muted,#aebbd0);font-variant-numeric:tabular-nums}
+}
+</style>
+<style id="desktop-d42-audience">
+@media(min-width:821px){
+html[data-d06-desktop][data-d12-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell #d12CatalogBar #d17CatalogQuick #d12CatAudience>summary,html[data-d06-desktop][data-d12-ranking]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection #r932815Quick #d12RankAudience>summary{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;box-sizing:border-box!important;height:34px!important;min-height:34px!important;max-height:34px!important;min-width:0!important;max-width:none!important;width:max-content!important;padding:0 9px!important;margin:0!important;white-space:nowrap!important;border-radius:8px!important;font:550 12px/1.25 Inter,system-ui,sans-serif!important}
+html[data-d06-desktop][data-d12-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell #d12CatalogBar #d17CatalogQuick #d12CatAudience>summary:after,html[data-d06-desktop][data-d12-ranking]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection #r932815Quick #d12RankAudience>summary:after{margin-left:4px;flex:none}
+html[data-d06-desktop][data-d12-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell #d12CatalogBar #d17CatalogQuick #d12CatAudience.d12-selected>summary,html[data-d06-desktop][data-d12-ranking]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection #r932815Quick #d12RankAudience.d12-selected>summary{border-color:#ad843c!important;background:var(--d11-filter-bg,#0e1420)!important;color:#efc575!important}
+html[data-d06-desktop][data-d12-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell #d12CatalogBar #d17CatalogQuick #d12CatAudience .d42-audience-icon,html[data-d06-desktop][data-d12-ranking]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection #r932815Quick #d12RankAudience .d42-audience-icon{width:15px;height:15px;flex:0 0 15px;color:#aebbd0}
+html[data-d06-desktop][data-d12-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell #d12CatalogBar #d17CatalogQuick #d12CatAudience .d42-audience-prefix,html[data-d06-desktop][data-d12-ranking]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection #r932815Quick #d12RankAudience .d42-audience-prefix{color:#aebbd0;font-weight:500}
+html[data-d06-desktop][data-d12-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell #d12CatalogBar #d17CatalogQuick #d12CatAudience .d12-menu,html[data-d06-desktop][data-d12-ranking]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection #r932815Quick #d12RankAudience .d12-menu{min-width:218px!important;gap:2px!important;padding:6px!important}
+html[data-d06-desktop][data-d12-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell #d12CatalogBar #d17CatalogQuick #d12CatAudience .d12-menu button.d13-option,html[data-d06-desktop][data-d12-ranking]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection #r932815Quick #d12RankAudience .d12-menu button.d13-option{border:0!important;box-shadow:none!important;background:transparent!important;border-radius:5px!important;min-height:30px!important;color:#dce5f2!important}
+html[data-d06-desktop][data-d12-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell #d12CatalogBar #d17CatalogQuick #d12CatAudience .d12-menu button.d13-option:hover,html[data-d06-desktop][data-d12-ranking]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection #r932815Quick #d12RankAudience .d12-menu button.d13-option:hover{background:#1c2637!important}
+html[data-d06-desktop][data-d12-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell #d12CatalogBar #d17CatalogQuick #d12CatAudience .d12-menu button.d13-option[aria-pressed=true],html[data-d06-desktop][data-d12-ranking]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection #r932815Quick #d12RankAudience .d12-menu button.d13-option[aria-pressed=true]{background:#30271c!important;color:#efc575!important}
+html[data-d06-desktop][data-d12-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell #d12CatalogBar #d17CatalogQuick #d12CatAudience .d12-menu button.d13-option:focus-visible,html[data-d06-desktop][data-d12-ranking]:not([data-mobile-foundation-v932860]) body #rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection#rankingsSection #r932815Quick #d12RankAudience .d12-menu button.d13-option:focus-visible{outline:2px solid #e5a93c!important;outline-offset:-2px}
 }
 </style>
 </body>
