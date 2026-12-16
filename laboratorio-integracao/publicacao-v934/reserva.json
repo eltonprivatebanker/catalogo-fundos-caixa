@@ -14,7 +14,7 @@
     },
     "datas_financeiras": {
       "2026-12-08": 68,
-      "2026-12-10": 136,
+      "2026-12-11": 136,
       "sem_cota": 6
     },
     "cotas_publicas_reproduzidas": 136,
@@ -24,10 +24,10 @@
   "publicar": false,
   "aplicar": false,
   "modo": "previa_experimental",
-  "run_id": 48952947120,
+  "run_id": 49633646401,
   "tentativa": 1,
-  "pasta": "run-48952947120-1",
-  "validado_em": "2026-12-12T14:27:56Z",
-  "sha256_manifesto": "29d09e82e1476ffb6f38f2e905ebec9aedf8e4c7a8cc2f1142c2f220872f4dff",
-  "sha256_payload": "e312c1cd95d1609bc343a1153beb67fdcabf012f86563c4915b7503a080b597c"
+  "pasta": "run-49633646401-1",
+  "validado_em": "2026-12-16T00:13:07.045214+00:00",
+  "sha256_manifesto": "ca117a70e4eb0b479be5474b76ade8fbb9e19843419e60c5f6bb6945997a261f",
+  "sha256_payload": "d9cae65848e083a3b2c7a2fed974f77abee7c9b00decdb941ec468e84e41dc93"
 }
