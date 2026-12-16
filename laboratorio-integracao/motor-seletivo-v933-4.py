@@ -21,6 +21,26 @@ def index(rows,key,n=210):
     d={str(x[key]):x for x in rows};need(len(d)==len(rows)==n,"Inventario invalido "+key);return d
 def same_identity(a,b):
     return bool(a and b and all(a.get(k)==b.get(k) for k in STABLE))
+VOLATILE=("id_registro_fundo","id_registro_classe")
+def reconcile_identity(old,new):
+    """Return explicit ID transitions, or None for any non-ID difference."""
+    transitions={}
+    for label,a,b in (
+        ("vinculo_financeiro",old["registro_fonte"]["candidato"],new["registro_fonte"]["candidato"]),
+        ("identidade_proposta",old["identidade_proposta"],new["identidade_proposta"]),
+    ):
+        if not same_identity(a,b) or set(a)!=set(b):
+            return None
+        if any(a[k]!=b[k] for k in a if k not in VOLATILE):
+            return None
+        if any(not isinstance(v.get(k),str) or not v[k].isdigit() or int(v[k])<=0
+               for v in (a,b) for k in VOLATILE):
+            return None
+        changes={k:{"anterior":a[k],"atual":b[k]} for k in VOLATILE if a[k]!=b[k]}
+        if changes:transitions[label]=changes
+    if not all(same_identity(r["registro_fonte"]["candidato"],r["identidade_proposta"]) for r in (old,new)):
+        return None
+    return transitions
 def groups(rows):
     b=defaultdict(list)
     for x in rows:

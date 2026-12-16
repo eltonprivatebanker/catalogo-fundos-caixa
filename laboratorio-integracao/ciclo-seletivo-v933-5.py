@@ -33,7 +33,7 @@ def screen(old,new,allowed):
     if not new or new["estado"]!="avanco_simulado" or not new["data_referencia_financeira"]:return "candidato_indisponivel"
     o,n=old["registro_fonte"],new["registro_fonte"]
     if old["siico"]!=new["siico"] or o["cnpj_caixa"]!=n["cnpj_caixa"] or o["nome_caixa"]!=n["nome_caixa"]:return "cadastro_divergente"
-    if not M["same_identity"](o["candidato"],n["candidato"]) or old["identidade_proposta"]!=new["identidade_proposta"]:return "identidade_ou_ids_alterados"
+    if M["reconcile_identity"](old,new) is None:return "identidade_ou_ids_alterados"
     d0,d1=old["data_referencia_financeira"],new["data_referencia_financeira"]
     if not d0 or d1<d0:return "retrocesso"
     if d1==d0:return "sem_avanco" if finance(old)==finance(new) else "revisao_na_mesma_data"
@@ -133,6 +133,17 @@ def selftest(old):
     picked,why=choose(old,n,True,lambda a,b:None);need(picked==n and why=="atualizado","Teste avanco")
     for bad,allow,ver in [(None,True,lambda a,b:None),(n,False,lambda a,b:None),(n,True,lambda a,b:"lacuna"),(old,True,lambda a,b:None)]:
         picked,why=choose(old,bad,allow,ver);need(picked==old and why!="atualizado","Teste preservacao")
+    renumber=copy.deepcopy(n)
+    renumber["identidade_proposta"]["id_registro_fundo"]=str(int(n["identidade_proposta"]["id_registro_fundo"])+1)
+    renumber["identidade_proposta"]["id_registro_classe"]=str(int(n["identidade_proposta"]["id_registro_classe"])+1)
+    need(M["reconcile_identity"](old,renumber)=={"identidade_proposta":{k:{"anterior":old["identidade_proposta"][k],"atual":renumber["identidade_proposta"][k]} for k in M["VOLATILE"]}},"Teste trilha cadastral")
+    need(choose(old,renumber,True,lambda a,b:None)[1]=="atualizado","Teste IDs reconciliados")
+    need(choose(old,renumber,True,lambda a,b:"ancoras_asset_divergentes")[0]==old,"Teste IDs nao dispensam serie")
+    for k in M["STABLE"]:
+        invalid=copy.deepcopy(renumber);invalid["identidade_proposta"][k]="invalid"
+        need(screen(old,invalid,True)=="identidade_ou_ids_alterados","Teste identidade estavel "+k)
+    invalid=copy.deepcopy(renumber);invalid["identidade_proposta"]["campo_novo"]="x"
+    need(screen(old,invalid,True)=="identidade_ou_ids_alterados","Teste campo desconhecido")
     tampered=copy.deepcopy(n);tampered["identidade_proposta"]["cnpj_financeiro"]="0"
     need(choose(old,tampered,True,lambda a,b:None)[0]==old,"Teste identidade")
     tampered=copy.deepcopy(old);tampered["registro_fonte"]["cota_data_comum"]="999"
@@ -170,7 +181,13 @@ def main():
     rows=[];decisions=[]
     for s,o in oi.items():
         n,why=choose(o,ni[s],s in allowed,verify)
-        rows.append(n);decisions.append({"siico":s,"resultado":why,"referencia":n["data_referencia_financeira"],"candidata":ni[s]["data_referencia_financeira"]})
+        screened=screen(o,ni[s],s in allowed)
+        checked=screened is None and error is None
+        transition=M["reconcile_identity"](o,ni[s]) if screened is None else None
+        rows.append(n);decisions.append({"siico":s,"resultado":why,"referencia":n["data_referencia_financeira"],"candidata":ni[s]["data_referencia_financeira"],
+            "alias":o["registro_fonte"]["status"]=="candidato_alias_explicito",
+            "reconciliacao_cadastral":transition,
+            "verificacao_serie":{"executada":checked,"aprovada":checked and why=="atualizado","resultado":("ok" if why=="atualizado" else why) if checked else "nao_executada"}})
         need(why=="atualizado" or n==o,"Preservacao alterada")
         need(not o["data_referencia_financeira"] or n["data_referencia_financeira"]>=o["data_referencia_financeira"],"Retrocesso")
     # A partial update must not introduce distinct intervals for the same period and date in the legacy UI.
@@ -194,7 +211,12 @@ def main():
         data=prior;nextptr=ptr
         if not reserve.exists():write(out/"reserva.json",ptr)
         else:checked_pointer(read(reserve))
-    report={"versao":"933.5","run_origem":a.run,"tentativa":a.attempt,"verificado_em":datetime.now(timezone.utc).isoformat(),"atualizados":updated,"preservados":210-updated,"lote_elegivel":len(allowed),"datas_financeiras":data["resumo"]["datas_financeiras"],"decisoes":dict(counts),"erro_fonte":error,"evidencias":evidence,"registros":decisions,"ponteiro_ativo":nextptr["pasta"],"gate":{"liberar":False},**FLAGS}
+    checks=[r for r in decisions if r["verificacao_serie"]["executada"]]
+    alias_checks=[r for r in checks if r["alias"]]
+    summary={"executados":len(checks),"aprovados":sum(r["verificacao_serie"]["aprovada"] for r in checks),
+             "aliases_elegiveis":sum(r["alias"] and r["siico"] in allowed for r in decisions),
+             "aliases_executados":len(alias_checks),"aliases_aprovados":sum(r["verificacao_serie"]["aprovada"] for r in alias_checks)}
+    report={"sha256_payload_anterior":ptr["sha256_payload"],"sha256_payload_candidato":nextptr["sha256_payload"],"verificacao_series":summary,"versao":"933.5","run_origem":a.run,"tentativa":a.attempt,"verificado_em":datetime.now(timezone.utc).isoformat(),"atualizados":updated,"preservados":210-updated,"lote_elegivel":len(allowed),"datas_financeiras":data["resumo"]["datas_financeiras"],"decisoes":dict(counts),"erro_fonte":error,"evidencias":evidence,"registros":decisions,"ponteiro_ativo":nextptr["pasta"],"gate":{"liberar":False},**FLAGS}
     write(out/"ultimo-ciclo-v933-5.json",report)
     print("V933.5",json.dumps({k:v for k,v in report.items() if k not in ("registros","evidencias")},ensure_ascii=False),flush=True)
 if __name__=="__main__":main()

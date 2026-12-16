@@ -2,6 +2,7 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),fs=r
 const ptr=JSON.parse(fs.readFileSync("laboratorio-integracao/publicacao-v934/atual.json"));
 const reserve=JSON.parse(fs.readFileSync("laboratorio-integracao/publicacao-v934/reserva.json"));
 const expected=Object.fromEntries(Object.entries(ptr.resumo.datas_financeiras).map(([d,n])=>[d==="sem_cota"?d:d.split("-").reverse().join("/"),n]));
+const preview=JSON.parse(fs.readFileSync("laboratorio-integracao/previa-dinamica/atual.json"));
 const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").sort().reverse();
 (async()=>{
  const browser=await chromium.launch({headless:true});const root="http://127.0.0.1:8765/index.html";
@@ -9,7 +10,12 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
  try{
  for(const width of [1440,390]){
   const c=await browser.newContext({viewport:{width,height:900},isMobile:width===390,hasTouch:width===390,serviceWorkers:"block"});
-  const p=await c.newPage();await p.goto(root+"#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
+  const p=await c.newPage();
+  const scripts=[];
+  p.on("request",r=>{if(r.resourceType()==="script")scripts.push(new URL(r.url()).pathname.split("/").pop());});
+  await p.goto(root+"#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
+  assert.equal(scripts.filter(s=>s==="publicacao-seletiva-v934-1.js").length,1);
+  assert.ok(!scripts.includes("previa-v933-bootstrap.js"));
   const s=await p.evaluate(()=>{
    const counts={};for(const r of allRows){const k=r["Data Rentabilidade Ref"]||"sem_cota";counts[k]=(counts[k]||0)+1;}
    return {counts,ref:window.__V932_AUDIT__.asof,hash:window.__V932_AUDIT__.snapshotHash,mode:window.__v934PublicacaoSeletiva};
@@ -21,14 +27,38 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
   const notice=await p.locator("#v932828Coverage").textContent();
   assert.ok(notice.indexOf(dates[0].split("-").reverse().join("/"))>=0);
   assert.ok(!notice.includes("sem cota")||notice.indexOf("sem cota")>notice.indexOf(dates[0].split("-").reverse().join("/")));
+  // The financial modes must run independently of layout regression checks.
+  if(process.argv.includes("--finance-only")){
+   scripts.length=0;
+   await p.goto(root+"?financeiro=previa#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
+   assert.equal(scripts.filter(s=>s==="previa-v933-bootstrap.js").length,1);
+   assert.ok(!scripts.includes("publicacao-seletiva-v934-1.js"));
+   assert.equal(await p.evaluate(()=>window.__v933Load?.mode),"atual");
+   assert.equal(await p.evaluate(()=>window.__V932_AUDIT__.snapshotHash),preview.sha256_payload);
+   await p.route("**/publicacao-v934/atual.json",r=>r.fulfill({status:503,body:"teste"}));
+   await p.goto(root+"?teste=reserva#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
+   assert.equal(await p.evaluate(()=>window.__v934Reserva),true);
+   assert.equal(await p.evaluate(()=>window.__V932_AUDIT__.snapshotHash),reserve.sha256_payload);
+   scripts.length=0;
+   await p.goto(root+"?financeiro=anterior#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
+   assert.equal(await p.evaluate(()=>window.__V932_AUDIT__.asof),"2026-12-08");
+   assert.ok(scripts.includes("app-v932-8-31-executive.js"));
+   assert.ok(!scripts.includes("publicacao-seletiva-v934-1.js")&&!scripts.includes("previa-v933-bootstrap.js"));
+   console.log("V934.2 modos financeiros OK",width,JSON.stringify(s));
+   await c.close();continue;
+  }
   if(width===1440){
    const official=JSON.parse(fs.readFileSync("laboratorio-integracao/base-comercial-v932-2/fundos.json")).filter(r=>r.ic_mov_automatica===true);
    assert.equal(official.length,13);
    const expectedAuto=official.map(r=>String(r.co_siico)+"|"+r.nu_cnpj).sort();
-   const auto=p.locator("#desktopAutoFilterV9343");
+   const auto=p.locator('#d17CatalogQuick button[data-d17-key="auto"]');
    await auto.waitFor({state:"visible"});
    await p.waitForFunction(()=>document.querySelector('#tableBody tr[data-idx] td.col-fundo')&&getComputedStyle(document.querySelector('#tableBody tr[data-idx] td.col-fundo')).paddingTop==="5px");
    const firstRow=p.locator('#tableBody tr[data-idx]').first();
+   // V929.3 deliberately hides the initial desktop table until its geometry is stable.
+   await p.waitForFunction(()=>!document.getElementById('mainTable')?.hasAttribute('data-v9293-initial'),{},{timeout:30000});
+   await firstRow.locator('.fundo-cell-name').waitFor({state:"visible",timeout:30000});
+   await firstRow.locator('.v923-fund-source').waitFor({state:"visible",timeout:30000});
    assert.ok(await firstRow.locator('.fundo-cell-name').isVisible());
    assert.ok(await firstRow.locator('.v923-fund-source').isVisible());
    const advanced=p.locator('#filtersAdvancedV9278');
@@ -70,12 +100,39 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
    assert.equal(await p.evaluate(()=>window.__v93295RankDate),dates[0]);
    assert.ok(await p.evaluate(d=>{const r=v93295RankRows(allRows);return r.length>0&&r.every(x=>x["Data Rentabilidade Ref"]===d.split("-").reverse().join("/"));},dates[0]));
   }else{
-   await p.locator("#v934Notice select").waitFor({state:"visible",timeout:30000});
-   assert.equal(await p.locator("#v934Notice span").isVisible(),false);
-   for(const d of dates){
-    await p.locator("#v934Notice select").selectOption(d);
+   // MR131 hides the native select and forwards real menu clicks to its change event.
+   const native=p.locator('#v934Notice select[data-mr131-native]');
+   const trigger=p.locator('#v934Notice select[data-mr131-native] + button.mr131-date-trigger');
+   const menu=p.locator('#mr131DateMenu[role="listbox"]');
+   await trigger.waitFor({state:"visible",timeout:30000});
+   assert.equal(await native.count(),1);
+   assert.equal(await native.isVisible(),false);
+   assert.equal(await trigger.getAttribute("aria-controls"),"mr131DateMenu");
+   assert.equal(await p.locator("#v934Notice > span").isVisible(),false);
+   const options=await native.locator('option').evaluateAll(os=>os.map(o=>({value:o.value,label:o.textContent.trim()})));
+   assert.deepEqual(options.map(o=>o.value).sort(),[...dates].sort());
+   // Exercise every date, including a genuine change back to the latest date.
+   for(const d of [...dates.slice().reverse(),dates[0]]){
+    const i=options.findIndex(o=>o.value===d),label=options[i].label;
+    await trigger.click();
+    await menu.waitFor({state:"visible",timeout:30000});
+    assert.equal(await trigger.getAttribute("aria-expanded"),"true");
+    assert.deepEqual(await menu.getByRole("option").evaluateAll(bs=>bs.map(b=>b.querySelector('span')?.textContent.trim())),options.map(o=>o.label));
+    const option=menu.locator('button[role="option"][data-index="'+i+'"]');
+    assert.ok(await option.isVisible());
+    assert.equal(await option.locator('span').first().textContent(),label);
+    await option.click();
+    await menu.waitFor({state:"hidden",timeout:30000});
+    await p.waitForFunction(({d,label})=>{
+     const n=document.querySelector('#v934Notice select[data-mr131-native]'),b=n?.nextElementSibling;
+     return n?.value===d&&b?.getAttribute('aria-label')==='Data-base: '+label&&window.__v93295RankDate===d;
+    },{d,label},{timeout:30000});
+    assert.equal(await native.inputValue(),d);
+    assert.equal(await trigger.getAttribute("aria-expanded"),"false");
+    assert.equal(await trigger.getAttribute("aria-label"),"Data-base: "+label);
     assert.ok(await p.evaluate(d=>{const r=v93295RankRows(allRows);return r.length>0&&r.every(x=>x["Data Rentabilidade Ref"]===d.split("-").reverse().join("/"));},d));
-    if(width===390)assert.ok(await p.evaluate(d=>{const s=window.__rankingMobileSnapshotV932887({period:"12m",mobilePresentationV894:true});return s.loaded&&s.rows.every(x=>x.row["Data Rentabilidade Ref"]===d.split("-").reverse().join("/"));},d));
+    if(width===390)assert.ok(await p.evaluate(d=>{const s=window.__rankingMobileSnapshotV932887({period:"12m",mobilePresentationV894:true});return s.loaded&&s.rows.length>0&&s.rows.every(x=>x.row["Data Rentabilidade Ref"]===d.split("-").reverse().join("/"));},d));
+    console.log("V934.2 MR131 OK",width,d,label);
    }
   }
   const compare=await p.evaluate(()=>{
@@ -145,12 +202,22 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
    await p.waitForFunction(()=>document.documentElement.dataset.v875Market==="indicadores");
   }
 
+  scripts.length=0;
+  await p.goto(root+"?financeiro=previa#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
+  assert.equal(scripts.filter(s=>s==="previa-v933-bootstrap.js").length,1);
+  assert.ok(!scripts.includes("publicacao-seletiva-v934-1.js"));
+  assert.equal(await p.evaluate(()=>window.__v933Load?.mode),"atual");
+  assert.equal(await p.evaluate(()=>window.__V932_AUDIT__.snapshotHash),preview.sha256_payload);
   await p.route("**/publicacao-v934/atual.json",r=>r.fulfill({status:503,body:"teste"}));
   await p.goto(root+"?teste=reserva#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
   assert.equal(await p.evaluate(()=>window.__v934Reserva),true);assert.equal(await p.evaluate(()=>window.__V932_AUDIT__.snapshotHash),reserve.sha256_payload);
   assert.ok((await p.locator("#v934Notice span").textContent()).includes("Base de reserva"));
   assert.equal(await p.locator("#v934Notice span").isVisible(),true);
-  await p.goto(root+"?financeiro=anterior#catalogo",{waitUntil:"domcontentloaded"});await ready(p);assert.equal(await p.evaluate(()=>window.__V932_AUDIT__.asof),"2026-12-08");
+  scripts.length=0;
+  await p.goto(root+"?financeiro=anterior#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
+  assert.equal(await p.evaluate(()=>window.__V932_AUDIT__.asof),"2026-12-08");
+  assert.ok(scripts.includes("app-v932-8-31-executive.js"));
+  assert.ok(!scripts.includes("publicacao-seletiva-v934-1.js")&&!scripts.includes("previa-v933-bootstrap.js"));
   console.log("V934.1 OK",width,JSON.stringify(s));await c.close();
  }
  }finally{await browser.close()}
