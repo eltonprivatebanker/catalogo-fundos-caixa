@@ -1,6 +1,11 @@
 name: V934.3 - Auditoria residual isolada
 on:
   workflow_dispatch:
+  push:
+    branches: [auditoria-residual-v934-3]
+    paths:
+      - .github/workflows/homologacao-motor-v934-2.yml
+      - laboratorio-integracao/auditar-residual-v934-3.py
 permissions:
   contents: read
   actions: read
