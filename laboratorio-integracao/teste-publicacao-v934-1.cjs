@@ -56,29 +56,11 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
    await p.waitForFunction(()=>document.querySelector('#tableBody tr[data-idx] td.col-fundo')&&getComputedStyle(document.querySelector('#tableBody tr[data-idx] td.col-fundo')).paddingTop==="5px");
    const firstRow=p.locator('#tableBody tr[data-idx]').first();
    // V929.3 deliberately hides the initial desktop table until its geometry is stable.
-   // Capture the actual row before waiting, and preserve the visibility assertions.
-   const inspectFirstRow=()=>firstRow.evaluate(row=>{
-    const name=row.querySelector('.fundo-cell-name'),table=row.closest('table');
-    const ancestors=[];
-    for(let n=name||row;n;n=n.parentElement){
-     const style=getComputedStyle(n),rect=n.getBoundingClientRect();
-     ancestors.push({tag:n.tagName,id:n.id,className:n.className,display:style.display,visibility:style.visibility,opacity:style.opacity,width:rect.width,height:rect.height});
-     if(n===table)break;
-    }
-    return {viewport:{width:innerWidth,height:innerHeight},initial:table?.getAttribute('data-v9293-initial'),nameCount:row.querySelectorAll('.fundo-cell-name').length,html:row.outerHTML,ancestors};
-   });
-   console.log("V934.2 firstRow antes",JSON.stringify(await inspectFirstRow()));
-   try{
-    await p.waitForFunction(()=>!document.getElementById('mainTable')?.hasAttribute('data-v9293-initial'),{},{timeout:30000});
-    await firstRow.locator('.fundo-cell-name').waitFor({state:"visible",timeout:30000});
-    await firstRow.locator('.v923-fund-source').waitFor({state:"visible",timeout:30000});
-    assert.ok(await firstRow.locator('.fundo-cell-name').isVisible());
-    assert.ok(await firstRow.locator('.v923-fund-source').isVisible());
-    console.log("V934.2 firstRow depois",JSON.stringify(await inspectFirstRow()));
-   }catch(e){
-    console.error("V934.2 firstRow falha",JSON.stringify(await inspectFirstRow().catch(err=>({error:String(err)}))));
-    throw e;
-   }
+   await p.waitForFunction(()=>!document.getElementById('mainTable')?.hasAttribute('data-v9293-initial'),{},{timeout:30000});
+   await firstRow.locator('.fundo-cell-name').waitFor({state:"visible",timeout:30000});
+   await firstRow.locator('.v923-fund-source').waitFor({state:"visible",timeout:30000});
+   assert.ok(await firstRow.locator('.fundo-cell-name').isVisible());
+   assert.ok(await firstRow.locator('.v923-fund-source').isVisible());
    const advanced=p.locator('#filtersAdvancedV9278');
    await advanced.click();
    const geometry=await p.evaluate(()=>['.catalog-risk-trigger-v813','#strategyToggleV901','.application-input-v902'].map(s=>{const e=document.querySelector('#fundFilterShell '+s),r=e.getBoundingClientRect();return {top:r.top,height:r.height};}));
@@ -118,12 +100,39 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
    assert.equal(await p.evaluate(()=>window.__v93295RankDate),dates[0]);
    assert.ok(await p.evaluate(d=>{const r=v93295RankRows(allRows);return r.length>0&&r.every(x=>x["Data Rentabilidade Ref"]===d.split("-").reverse().join("/"));},dates[0]));
   }else{
-   await p.locator("#v934Notice select").waitFor({state:"visible",timeout:30000});
-   assert.equal(await p.locator("#v934Notice span").isVisible(),false);
-   for(const d of dates){
-    await p.locator("#v934Notice select").selectOption(d);
+   // MR131 hides the native select and forwards real menu clicks to its change event.
+   const native=p.locator('#v934Notice select[data-mr131-native]');
+   const trigger=p.locator('#v934Notice select[data-mr131-native] + button.mr131-date-trigger');
+   const menu=p.locator('#mr131DateMenu[role="listbox"]');
+   await trigger.waitFor({state:"visible",timeout:30000});
+   assert.equal(await native.count(),1);
+   assert.equal(await native.isVisible(),false);
+   assert.equal(await trigger.getAttribute("aria-controls"),"mr131DateMenu");
+   assert.equal(await p.locator("#v934Notice > span").isVisible(),false);
+   const options=await native.locator('option').evaluateAll(os=>os.map(o=>({value:o.value,label:o.textContent.trim()})));
+   assert.deepEqual(options.map(o=>o.value).sort(),[...dates].sort());
+   // Exercise every date, including a genuine change back to the latest date.
+   for(const d of [...dates.slice().reverse(),dates[0]]){
+    const i=options.findIndex(o=>o.value===d),label=options[i].label;
+    await trigger.click();
+    await menu.waitFor({state:"visible",timeout:30000});
+    assert.equal(await trigger.getAttribute("aria-expanded"),"true");
+    assert.deepEqual(await menu.getByRole("option").evaluateAll(bs=>bs.map(b=>b.querySelector('span')?.textContent.trim())),options.map(o=>o.label));
+    const option=menu.locator('button[role="option"][data-index="'+i+'"]');
+    assert.ok(await option.isVisible());
+    assert.equal(await option.locator('span').first().textContent(),label);
+    await option.click();
+    await menu.waitFor({state:"hidden",timeout:30000});
+    await p.waitForFunction(({d,label})=>{
+     const n=document.querySelector('#v934Notice select[data-mr131-native]'),b=n?.nextElementSibling;
+     return n?.value===d&&b?.getAttribute('aria-label')==='Data-base: '+label&&window.__v93295RankDate===d;
+    },{d,label},{timeout:30000});
+    assert.equal(await native.inputValue(),d);
+    assert.equal(await trigger.getAttribute("aria-expanded"),"false");
+    assert.equal(await trigger.getAttribute("aria-label"),"Data-base: "+label);
     assert.ok(await p.evaluate(d=>{const r=v93295RankRows(allRows);return r.length>0&&r.every(x=>x["Data Rentabilidade Ref"]===d.split("-").reverse().join("/"));},d));
-    if(width===390)assert.ok(await p.evaluate(d=>{const s=window.__rankingMobileSnapshotV932887({period:"12m",mobilePresentationV894:true});return s.loaded&&s.rows.every(x=>x.row["Data Rentabilidade Ref"]===d.split("-").reverse().join("/"));},d));
+    if(width===390)assert.ok(await p.evaluate(d=>{const s=window.__rankingMobileSnapshotV932887({period:"12m",mobilePresentationV894:true});return s.loaded&&s.rows.length>0&&s.rows.every(x=>x.row["Data Rentabilidade Ref"]===d.split("-").reverse().join("/"));},d));
+    console.log("V934.2 MR131 OK",width,d,label);
    }
   }
   const compare=await p.evaluate(()=>{
