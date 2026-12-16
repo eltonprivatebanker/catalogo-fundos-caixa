@@ -30012,10 +30012,12 @@ function buildDetailPanel(r,colspan){
   const urlFund = isFallbackUrl(r) ? '' : getFundUrl(r);
 
   const termD30=value=>String(value??'').trim().replace(/^D\s*\+\s*0*(\d+)(?:\s*(?:\(\s*d\.?\s*u\.?\s*\)|d\.?\s*u\.?|dias?\s+[úu]teis))?$/i,(_,n)=>'D+'+Number(n)).replace(/^D\s*\+\s*0*(\d+)/i,(_,n)=>'D+'+Number(n));
-  const tribD30=/^a[çc][õo]es$/i.test(String(trib??'').trim())?'Ações':trib;
+  const tribTextD302=String(trib??'').trim();
+  const tribD30=/^a[çc][õo]es$/i.test(tribTextD302)?'Ações':/^longo prazo$/i.test(tribTextD302)?'Longo prazo':/^curto prazo$/i.test(tribTextD302)?'Curto prazo':trib;
   const rawPL=r['PL (milhoes R$)'],pl=typeof rawPL==='number'?rawPL:toNum(rawPL);
   const plText=pl!==null&&Number.isFinite(pl)&&pl>=0?'R$ '+(pl>=1000?pl/1000:pl).toLocaleString('pt-BR',{maximumFractionDigits:2})+(pl>=1000?' bi':' mi'):'Não informado';
   const fullName=detailValueV158(r,['Razão Social','Razao Social','no_razao_social'],String(r.__fundosMeta?.no_razao_social||r.Fundo||'').trim()||'Não informado');
+  const longNameD302=d30&&String(fullName).length>48;
   const field = (label, value, cls='') => {
     if(!d30)return `<div class="detail-field-v559 ${cls}"><span>${htmlAttr(label)}</span><strong>${htmlAttr(value || '—')}</strong></div>`;
     const raw=String(value??'').trim(),empty=!raw||/^(?:—|-|n[aã]o informad[oa]s?|indispon[ií]vel|null|n\/a)$/i.test(raw);
@@ -30023,12 +30025,13 @@ function buildDetailPanel(r,colspan){
     const risk=val.toLocaleLowerCase('pt-BR'),tone=label==='Captação'?(cls==='positive'?'open':cls==='negative'?'closed':''):label==='Perfil de risco'&&['conservador','moderado','arrojado','agressivo'].includes(risk)?risk:'';
     if(label==='Perfil de risco'&&tone)val=risk[0].toUpperCase()+risk.slice(1);
     const numeric=!empty&&/^(?:R\$|D\s*\+\s*\d|\d{1,2}[h:]\d|\d{2}\/\d{2}\/\d{4})/i.test(val);
-    return `<div class="detail-field-v559"${numeric?' data-d30-numeric':''}${empty?' data-d30-empty':''}${tone?' data-d30-tone="'+tone+'"':''}><span>${htmlAttr(label)}</span><strong>${htmlAttr(val)}</strong></div>`;
+    const roleD302=label==='Nome completo'?'name':label==='Público-alvo'?'audience':'';
+    return `<div class="detail-field-v559"${roleD302?' data-d302-field="'+roleD302+'"':''}${numeric?' data-d30-numeric':''}${empty?' data-d30-empty':''}${tone?' data-d30-tone="'+tone+'"':''}><span>${htmlAttr(label)}</span><strong>${htmlAttr(val)}</strong></div>`;
   };
   const link = (href, label, cls='') => href ? `<a class="detail-doc-link-v559 ${cls}" href="${htmlAttr(href)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${label}</a>` : '';
 
   return `<tr class="detail-row detail-row-v559"><td colspan="${colspan}" style="padding:0">
-    <div class="detail-panel detail-panel-v559"${d30?' data-d30-detail':''}>
+    <div class="detail-panel detail-panel-v559"${d30?' data-d30-detail':''}${longNameD302?' data-d302-long-name':''}>
       <div class="detail-compact-head-v559">
         <div>
           <strong>Dados operacionais do fundo</strong>
@@ -30040,12 +30043,13 @@ function buildDetailPanel(r,colspan){
       </div>
 
       <div class="detail-key-grid-v559">
+        ${longNameD302?field('Nome completo',fullName):''}
         ${field('Captação', capLabel, capCls)}
         ${field('Estratégia', d.estrategia.texto)}
         ${field('Benchmark', d.benchmark.texto)}
         ${d30?field('Patrimônio líquido',plText):field('Taxa adm.', taxAdm)}
         ${field('Perfil de risco', profile)}
-        ${d30?field('Nome completo',fullName):field('Código SIART', code)}
+        ${d30?(longNameD302?'':field('Nome completo',fullName)):field('Código SIART', code)}
         ${field('Saldo mínimo', balanceMin)}
         ${field('Tributação', d30?tribD30:trib)}
         ${field('Público-alvo', audienceText, 'wide')}
