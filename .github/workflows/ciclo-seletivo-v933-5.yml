@@ -1,12 +1,5 @@
 name: V933.5 - Ciclo financeiro seletivo
 on:
-  push:
-    branches: ['Testes-da-versão-01']
-    paths:
-      - '.github/workflows/ciclo-seletivo-v933-5.yml'
-      - 'laboratorio-integracao/ciclo-seletivo-v933-5.py'
-      - 'laboratorio-integracao/montar-previa-v933-5.py'
-      - 'laboratorio-integracao/teste-navegador-v933-5.cjs'
   workflow_run:
     workflows: ['V932.5 - Atualizacao automatica CVM e indicadores']
     types: [completed]

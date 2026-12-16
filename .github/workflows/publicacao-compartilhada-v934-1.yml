@@ -1,12 +1,5 @@
 name: V934.1 - Publicacao financeira compartilhada
 on:
-  push:
-    branches: ['Testes-da-versão-01']
-    paths:
-      - '.github/workflows/publicacao-compartilhada-v934-1.yml'
-      - 'laboratorio-integracao/preparar-publicacao-v934-1.py'
-      - 'laboratorio-integracao/teste-publicacao-v934-1.cjs'
-      - 'publicacao-seletiva-v934-1.js'
   workflow_run:
     workflows: ['V933.5 - Ciclo financeiro seletivo']
     types: [completed]
