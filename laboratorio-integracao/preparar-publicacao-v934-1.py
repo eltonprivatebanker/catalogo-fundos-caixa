@@ -19,6 +19,49 @@ def get(ptr):
     need(sha(d/"manifesto-dinamico-v932-9-5.json")==ptr["sha256_manifesto"] and sha(d/"previa-dinamica-v932-9-5.json")==ptr["sha256_payload"]==m["sha256"],"Hash divergente")
     need(ptr["resumo"]==m["resumo"]==p["resumo"],"Resumo divergente")
     return p
+import subprocess
+
+def transition(target):
+    """Recover the exact committed evidence for a snapshot, never a later no-op."""
+    report_path=(BASE/"ultimo-ciclo-v933-5.json").relative_to(ROOT).as_posix()
+    reserve_path=(BASE/"reserva.json").relative_to(ROOT).as_posix()
+    active_path=(BASE/"atual.json").relative_to(ROOT).as_posix()
+    def git(*args):
+        return subprocess.check_output(["git",*args],cwd=ROOT)
+    def matches(r):
+        return (r.get("run_origem")==target["run_id"] and r.get("tentativa")==target["tentativa"]
+                and r.get("ponteiro_ativo")==target["pasta"] and r.get("sha256_payload_candidato")==target["sha256_payload"]
+                and isinstance(r.get("atualizados"),int) and r["atualizados"]>0)
+    latest=read(ROOT/report_path)
+    if matches(latest):
+        need(read(ROOT/active_path)==target,"Ponteiro do relatorio divergente")
+        return latest,read(ROOT/reserve_path)
+    for commit in git("log","--format=%H","HEAD","--",report_path).decode().splitlines():
+        try:
+            historical=json.loads(git("show",f"{commit}:{report_path}"))
+        except subprocess.CalledProcessError:
+            continue  # Path may have been deleted at this commit.
+        if matches(historical):
+            need(json.loads(git("show",f"{commit}:{active_path}"))==target,"Ponteiro historico divergente")
+            return historical,json.loads(git("show",f"{commit}:{reserve_path}"))
+    raise ValueError("Evidencia do snapshot ausente; preservar publicacao")
+
+def publication_chain(prior,candidate):
+    """Find every exact transition from public to candidate; fail closed on any gap."""
+    chain=[];target=candidate;seen=set()
+    while target["sha256_payload"]!=prior["sha256_payload"]:
+        key=target["pasta"]
+        need(key not in seen,"Ciclo na cadeia de evidencias");seen.add(key)
+        report,previous=transition(target)
+        M["locked"](report)
+        need(report["sha256_payload_anterior"]==previous["sha256_payload"],"Relatorio nao vinculado ao predecessor")
+        need((prior["run_id"],prior["tentativa"])<=(previous["run_id"],previous["tentativa"])<(target["run_id"],target["tentativa"]),"Ordem da cadeia invalida")
+        for k in ("sha256_asset","sha256_referencia_publica","referencia_publica"):
+            need(previous[k]==target[k]==prior[k],"Base comercial mudou na cadeia")
+        chain.append((previous,target,report));target=previous
+    need(target==prior,"Predecessor nao corresponde ao ponteiro publicado")
+    return list(reversed(chain))
+
 # Cache-busting belongs to the front-end. Validate the stable loader name;
 # browser tests independently check actual requests and mode behavior.
 loader=ROOT/"publicacao-seletiva-v934-1.js"
@@ -39,8 +82,12 @@ oi=M["index"](old["registros"],"siico");ni=M["index"](payload["registros"],"siic
 need(oi.keys()==ni.keys(),"Inventario mudou")
 allowed={r["siico"] for r in M["read"](LAB/"auditoria-p3-v933-3-4.json",blob="6928426780496e7070ce2e3dc74bc5a5f0ff2ea5")["registros"] if r["estado_financeiro"]=="evidencias_financeiras_conferidas"}
 need(len(allowed)==136,"Lote divergente")
-changed={s for s in oi if oi[s]!=ni[s]}
-if changed:
+def validate_transition(prior,candidate,report):
+    old=get(prior);payload=get(candidate)
+    oi=M["index"](old["registros"],"siico");ni=M["index"](payload["registros"],"siico")
+    need(oi.keys()==ni.keys(),"Inventario mudou")
+    changed={s for s in oi if oi[s]!=ni[s]}
+    need(bool(changed),"Mudanca sem avanco")
     need(report["run_origem"]==candidate["run_id"] and report["tentativa"]==candidate["tentativa"] and report["ponteiro_ativo"]==candidate["pasta"] and report["erro_fonte"] is None,"Ciclo nao corresponde")
     need(report["atualizados"]==len(changed) and changed=={r["siico"] for r in report["registros"] if r["resultado"]=="atualizado"} and changed<=allowed,"Avanco nao comprovado")
     need(bool(report["evidencias"].get("fontes_cvm")) and bool(report["evidencias"].get("fonte_cdi")),"Evidencias ausentes")
@@ -55,8 +102,18 @@ if changed:
         need(row.get("verificacao_serie")=={"executada":True,"aprovada":True,"resultado":"ok"} and row["referencia"]==row["candidata"]==z["data_referencia_financeira"],"Serie nao validada "+s)
         need(z["data_referencia_financeira"]>a["data_referencia_financeira"] and x["cnpj_caixa"]==y["cnpj_caixa"] and x["nome_caixa"]==y["nome_caixa"] and M["same_identity"](x["candidato"],y["candidato"]),"Identidade/retrocesso "+s)
         for k in M["PERIODS"]:need(x["rentabilidades"][k]["status"]!="calculado_preliminar" or y["rentabilidades"][k]["status"]=="calculado_preliminar","Perda de periodo "+s)
+    return len(changed)
+
+changed={s for s in oi if oi[s]!=ni[s]}
+chain=publication_chain(prior,candidate)
+for previous,target,evidence in chain:
+    n=validate_transition(previous,target,evidence)
+    print("V934.2 evidencia validada",target["pasta"],n,"fundos")
+if chain:
+    need(bool(changed),"Mudanca sem avanco")
     write(PUB/"reserva.json",prior)
-elif candidate["sha256_payload"]!=prior["sha256_payload"]:raise ValueError("Mudanca sem avanco")
+else:
+    need(not changed and candidate["sha256_payload"]==prior["sha256_payload"],"Mudanca sem avanco")
 if not (PUB/"reserva.json").exists():write(PUB/"reserva.json",prior)
 else:get(read(PUB/"reserva.json"))
 write(PUB/"atual.json",candidate)
