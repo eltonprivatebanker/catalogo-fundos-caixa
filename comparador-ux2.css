@@ -75,6 +75,9 @@ html body > #comparOverlay.open.comp-ux-modal #comparTable tbody tr > td{padding
 html body > #comparOverlay.open.comp-ux-modal #comparTable .ct-indicator-label-v757,html body > #comparOverlay.open.comp-ux-modal #comparTable .ct-campo{font:500 12px/1.35 Inter,system-ui,sans-serif!important;letter-spacing:0!important}
 html body > #comparOverlay.open.comp-ux-modal #comparTable .ct-cell-text-v728{font:500 13px/1.35 Inter,system-ui,sans-serif!important;font-variant-numeric:tabular-nums!important}
 html body > #comparOverlay.open.comp-ux-modal #comparTable .ct-fundo-nome{font-size:13px!important;line-height:1.35!important}
+@media(min-width:821px){
+html[data-d06-desktop]:not([data-mobile-foundation-v932860]) body > #comparOverlay.open.comp-ux-modal #comparTable :is(.ct-fundo-nome,.ct-fundo-doc-label-v755){text-transform:none!important;letter-spacing:normal!important}
+}
 html body > #comparOverlay.open.comp-ux-modal #comparTable th.ct-fundo{padding:8px 32px 8px 11px!important}
 html body > #comparOverlay.open.comp-ux-modal #comparTable .ct-remove{display:flex!important;align-items:center!important;justify-content:center!important;width:26px!important;height:26px!important;font:600 17px/1 system-ui,sans-serif!important;top:5px!important;right:5px!important;padding:0!important;border:1px solid #354052!important;border-radius:6px!important;background:#161E2E!important;color:#b9c5d6!important}
 html body > #comparOverlay.open.comp-ux-modal #comparTable .ct-remove:hover{color:#F87171!important;border-color:#F87171!important}
