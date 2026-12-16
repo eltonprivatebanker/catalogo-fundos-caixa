@@ -58,9 +58,33 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
    // V929.3 deliberately hides the initial desktop table until its geometry is stable.
    await p.waitForFunction(()=>!document.getElementById('mainTable')?.hasAttribute('data-v9293-initial'),{},{timeout:30000});
    await firstRow.locator('.fundo-cell-name').waitFor({state:"visible",timeout:30000});
-   await firstRow.locator('.v923-fund-source').waitFor({state:"visible",timeout:30000});
+   // D30 intentionally hides only aligned sources; exceptions must remain visible.
+   // Keep checking the financial metadata even when the aligned label is hidden.
+   await firstRow.locator('.v923-fund-source[data-v9321-cota]').waitFor({state:"attached",timeout:30000});
    assert.ok(await firstRow.locator('.fundo-cell-name').isVisible());
-   assert.ok(await firstRow.locator('.v923-fund-source').isVisible());
+   const d30=await p.evaluate(()=>document.documentElement.hasAttribute('data-d30-catalog'));
+   const sourceRows=await p.locator('#tableBody tr[data-idx]').evaluateAll(rows=>rows.map(tr=>{
+    const r=filtered[Number(tr.dataset.idx)],n=tr.querySelector('.v923-fund-source');
+    const meta=tr.querySelector('.fundo-cell-meta');
+    return {date:String(r?.["Data Rentabilidade Ref"]||"").trim(),source:String(r?.["Fonte Financeira"]||"").trim(),
+     state:n?.dataset.v9321Cota,exception:n?.dataset.v929Exception,title:meta?.title,
+     label:n?.textContent.trim(),visible:!!n&&!!(n.offsetWidth||n.offsetHeight||n.getClientRects().length)&&getComputedStyle(n).visibility!=="hidden"};
+   }));
+   assert.ok(sourceRows.length>0);
+   for(const row of sourceRows){
+    assert.ok(['aligned','divergent','missing'].includes(row.state),JSON.stringify(row));
+    assert.ok(row.label,JSON.stringify(row));
+    assert.ok(row.title?.includes(row.date||'indisponível')&&row.title?.includes(row.source||'não informada'),JSON.stringify(row));
+    if(d30){
+     assert.equal(row.exception,String(row.state!=='aligned'),JSON.stringify(row));
+     assert.equal(row.visible,row.state!=='aligned',JSON.stringify(row));
+     if(row.state==='aligned'){
+      assert.equal(row.date,dates[0].split('-').reverse().join('/'));
+      assert.equal(row.source.toUpperCase(),'CVM');
+     }
+    }else if(row===sourceRows[0])assert.equal(row.visible,true,JSON.stringify(row));
+   }
+   console.log("V934.1 fontes do catálogo OK",width,"D30="+d30,"linhas="+sourceRows.length);
    const advanced=p.locator('#filtersAdvancedV9278');
    await advanced.click();
    const geometry=await p.evaluate(()=>['.catalog-risk-trigger-v813','#strategyToggleV901','.application-input-v902'].map(s=>{const e=document.querySelector('#fundFilterShell '+s),r=e.getBoundingClientRect();return {top:r.top,height:r.height};}));
