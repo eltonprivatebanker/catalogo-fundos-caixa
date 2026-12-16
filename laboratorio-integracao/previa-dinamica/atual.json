@@ -4,13 +4,13 @@
   "homologado": false,
   "publicar": false,
   "aplicar": false,
-  "run_id": 49690404871,
+  "run_id": 49747469844,
   "tentativa": 1,
-  "validado_em": "2026-12-16T01:12:36.525617+00:00",
-  "pasta": "run-49690404871-1",
-  "sha256_manifesto": "0e52630d07ca9c029307b60d1658e0644dcd46ed76e909d35c9edd7b2ead7e1e",
-  "sha256_payload": "6cdc3f8df5d37c2b27625ab612a06131fb7607ce2f1562b29b52832cab84977b",
-  "sha256_artefato": "3d4ca8bd8d3e10f6e357fdad1c69e17ea7d9adb95d27c1a6cd712f489ce50844",
+  "validado_em": "2026-12-16T07:52:20.906170+00:00",
+  "pasta": "run-49747469844-1",
+  "sha256_manifesto": "f742a0e2e840d41965533c2b200276c466e9519d93129da9916c9d5e9182e959",
+  "sha256_payload": "5974270f0b95c0b1f58f06d34739d45e05205fd63b194ecdf437d02fa91b9c5d",
+  "sha256_artefato": "e7025173df44c2d15de3b0470e49b3ff3cb7e161ab713865272d150755f7d4b9",
   "referencia_publica": "2026-12-08",
   "sha256_referencia_publica": "e53bd45e643ccc934b3393753a67f4fe78ff9739e6612fa0640a26ececb99267",
   "sha256_asset": "62b374977d3899ef64726eaefebb28cded24d244631ab880b623cfc9ad871bd9",
@@ -24,7 +24,7 @@
       "fora_da_fila_seletiva": 31
     },
     "datas_financeiras": {
-      "2026-12-11": 179,
+      "2026-12-14": 179,
       "2026-12-08": 25,
       "sem_cota": 6
     },
