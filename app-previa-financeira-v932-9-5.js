@@ -29991,6 +29991,7 @@ function buildDocsCompactos(row){
 
 function buildDetailPanel(r,colspan){
   const d = obterDadosOperacionaisFundo(r);
+  const d30=d291DesktopPresentation();
   const capCls = classeStatusOperacional(d.captacao.status,'captacao');
   const capLabel = capCls === 'positive' ? 'Aberta' : capCls === 'negative' ? 'Fechada' : (d.captacao.texto || 'Não informada');
   const code = radarCodeDisplay(detailValueV158(r,['codfundo','Código SIART','Codigo SIART','SIART','Código SIICO','Codigo SIICO','SIICO','Código do Fundo','Codigo do Fundo','Cod Fundo','Cód. Fundo']));
@@ -30010,18 +30011,31 @@ function buildDetailPanel(r,colspan){
   const startDateText = (startDate !== '—' && fundoSem12MCompleto(r)) ? `${startDate} · < 12M` : startDate;
   const urlFund = isFallbackUrl(r) ? '' : getFundUrl(r);
 
-  const field = (label, value, cls='') => `<div class="detail-field-v559 ${cls}"><span>${htmlAttr(label)}</span><strong>${htmlAttr(value || '—')}</strong></div>`;
+  const termD30=value=>String(value??'').trim().replace(/^D\s*\+\s*0*(\d+)(?:\s*(?:\(\s*d\.?\s*u\.?\s*\)|d\.?\s*u\.?|dias?\s+[úu]teis))?$/i,(_,n)=>'D+'+Number(n)).replace(/^D\s*\+\s*0*(\d+)/i,(_,n)=>'D+'+Number(n));
+  const tribD30=/^a[çc][õo]es$/i.test(String(trib??'').trim())?'Ações':trib;
+  const rawPL=r['PL (milhoes R$)'],pl=typeof rawPL==='number'?rawPL:toNum(rawPL);
+  const plText=pl!==null&&Number.isFinite(pl)&&pl>=0?'R$ '+(pl>=1000?pl/1000:pl).toLocaleString('pt-BR',{maximumFractionDigits:2})+(pl>=1000?' bi':' mi'):'Não informado';
+  const fullName=detailValueV158(r,['Razão Social','Razao Social','no_razao_social'],String(r.__fundosMeta?.no_razao_social||r.Fundo||'').trim()||'Não informado');
+  const field = (label, value, cls='') => {
+    if(!d30)return `<div class="detail-field-v559 ${cls}"><span>${htmlAttr(label)}</span><strong>${htmlAttr(value || '—')}</strong></div>`;
+    const raw=String(value??'').trim(),empty=!raw||/^(?:—|-|n[aã]o informad[oa]s?|indispon[ií]vel|null|n\/a)$/i.test(raw);
+    let val=empty?'Não informado':raw;
+    const risk=val.toLocaleLowerCase('pt-BR'),tone=label==='Captação'?(cls==='positive'?'open':cls==='negative'?'closed':''):label==='Perfil de risco'&&['conservador','moderado','arrojado','agressivo'].includes(risk)?risk:'';
+    if(label==='Perfil de risco'&&tone)val=risk[0].toUpperCase()+risk.slice(1);
+    const numeric=!empty&&/^(?:R\$|D\s*\+\s*\d|\d{1,2}[h:]\d|\d{2}\/\d{2}\/\d{4})/i.test(val);
+    return `<div class="detail-field-v559"${numeric?' data-d30-numeric':''}${empty?' data-d30-empty':''}${tone?' data-d30-tone="'+tone+'"':''}><span>${htmlAttr(label)}</span><strong>${htmlAttr(val)}</strong></div>`;
+  };
   const link = (href, label, cls='') => href ? `<a class="detail-doc-link-v559 ${cls}" href="${htmlAttr(href)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${label}</a>` : '';
 
   return `<tr class="detail-row detail-row-v559"><td colspan="${colspan}" style="padding:0">
-    <div class="detail-panel detail-panel-v559">
+    <div class="detail-panel detail-panel-v559"${d30?' data-d30-detail':''}>
       <div class="detail-compact-head-v559">
         <div>
           <strong>Dados operacionais do fundo</strong>
-          <small>Campos essenciais para consulta rápida no atendimento.</small>
+          ${d30?'':'<small>Campos essenciais para consulta rápida no atendimento.</small>'}
         </div>
         <div class="detail-doc-actions-v559">
-          ${urlFund ? link(urlFund,'Página do fundo') : ''}
+          ${urlFund ? link(urlFund,'Página do fundo',d30?'d30-page-link':'') : ''}
         </div>
       </div>
 
@@ -30029,11 +30043,11 @@ function buildDetailPanel(r,colspan){
         ${field('Captação', capLabel, capCls)}
         ${field('Estratégia', d.estrategia.texto)}
         ${field('Benchmark', d.benchmark.texto)}
-        ${field('Taxa adm.', taxAdm)}
+        ${d30?field('Patrimônio líquido',plText):field('Taxa adm.', taxAdm)}
         ${field('Perfil de risco', profile)}
-        ${field('Código SIART', code)}
+        ${d30?field('Nome completo',fullName):field('Código SIART', code)}
         ${field('Saldo mínimo', balanceMin)}
-        ${field('Tributação', trib)}
+        ${field('Tributação', d30?tribD30:trib)}
         ${field('Público-alvo', audienceText, 'wide')}
         ${field('Data de início', startDateText)}
       </div>
@@ -30043,7 +30057,7 @@ function buildDetailPanel(r,colspan){
           <h4>Aplicação</h4>
           <div class="detail-oper-fields-v559">
             ${field('Horário máximo', d.horarios.aplicacao)}
-            ${field('Conversão da cota', conversionApp)}
+            ${field('Conversão da cota', d30?termD30(conversionApp):conversionApp)}
             ${field('Aplicação inicial', appInitial)}
             ${field('Aplicação adicional', appAdditional)}
           </div>
@@ -30052,8 +30066,8 @@ function buildDetailPanel(r,colspan){
           <h4>Resgate</h4>
           <div class="detail-oper-fields-v559">
             ${field('Horário máximo', d.horarios.resgate)}
-            ${field('Conversão da cota', conversionRed)}
-            ${field('Crédito em conta', paymentRed)}
+            ${field('Conversão da cota', d30?termD30(conversionRed):conversionRed)}
+            ${field('Crédito em conta', d30?termD30(paymentRed):paymentRed)}
             ${field('Resgate mínimo', redemptionMin)}
           </div>
         </section>
