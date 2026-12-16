@@ -1,11 +1,12 @@
-name: Homologacao isolada motor V934.2
+name: V934.3 - Auditoria residual isolada
 on:
   workflow_dispatch:
 permissions:
   contents: read
   actions: read
 jobs:
-  validar:
+  auditar:
+    if: github.ref == 'refs/heads/auditoria-residual-v934-3'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -18,58 +19,52 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Recuperar artefato original e verificar hash
+      - name: Recuperar artefato original com hash fixado
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49633646401" > /tmp/run.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49930214972" >/tmp/run.json
           jq -e --arg repo "$GITHUB_REPOSITORY" '.conclusion=="success" and .head_branch=="main" and .head_repository.full_name==$repo and .path==".github/workflows/atualizacao-v932-2.yml" and .run_attempt==1' /tmp/run.json >/dev/null
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49633646401/artifacts" > /tmp/artifacts.json
-          jq -e '.artifacts[]|select(.id==16923063109 and .name=="auditoria-financeira-v932-5" and .expired==false and .digest=="sha256:676eae887cb5388b552c70861739402da9fadac6ce8c08992233e5c4c792c0a7")' /tmp/artifacts.json >/dev/null
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16923063109/zip" >/tmp/source.zip
-          echo "676eae887cb5388b552c70861739402da9fadac6ce8c08992233e5c4c792c0a7  /tmp/source.zip" | sha256sum -c -
-          mkdir -p /tmp/source /tmp/piloto
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49930214972/artifacts" >/tmp/artifacts.json
+          jq -e '.artifacts[]|select(.id==17060700807 and .name=="auditoria-financeira-v932-5" and .expired==false and .digest=="sha256:3733991a568bf68f2f4e35bb0c480c747474c7e77e02f498c6c2f36707405e0a")' /tmp/artifacts.json >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17060700807/zip" >/tmp/source.zip
+          echo "3733991a568bf68f2f4e35bb0c480c747474c7e77e02f498c6c2f36707405e0a  /tmp/source.zip" | sha256sum -c -
+          mkdir -p /tmp/source /tmp/auditoria
           python - <<'PY'
           from pathlib import Path
           from zipfile import ZipFile
           with ZipFile('/tmp/source.zip') as z:
-              for n in ('manifesto-dinamico-v932-9-5.json','previa-dinamica-v932-9-5.json','registro-v932-5.json'):
+              for n in ('manifesto-dinamico-v932-9-5.json','previa-dinamica-v932-9-5.json','registro-v932-5.json','decisao-v932-5.json','candidato.json','reconciliacao-cadastral-v932-9-2.json','validacao-financeira-v932-9-3.json','simulacao-seletiva-v932-9-4.json'):
                   assert z.namelist().count(n)==1 and z.getinfo(n).file_size<=20*1024*1024
                   (Path('/tmp/source')/n).write_bytes(z.read(n))
           PY
-      - name: Ciclo verify_series sem publicacao
+      - name: Validar modelos e executar triagem reproduzivel
         run: |
           set -euo pipefail
-          python -m py_compile laboratorio-integracao/{motor-seletivo-v933-4,ciclo-seletivo-v933-5,preparar-publicacao-v934-1}.py
-          node --check laboratorio-integracao/teste-publicacao-v934-1.cjs
-          python laboratorio-integracao/ciclo-seletivo-v933-5.py /tmp/source /tmp/piloto 49633646401 1
-          report=/tmp/piloto/laboratorio-integracao/previa-seletiva-v933-4/ultimo-ciclo-v933-5.json
-          jq '{verificacao_series,decisoes,erro_fonte,datas_financeiras}' "$report" | tee -a "$GITHUB_STEP_SUMMARY"
-          jq -e '.erro_fonte==null and .verificacao_series.executados==136 and .verificacao_series.aliases_executados==11 and .lote_elegivel==136 and .gate.liberar==false and .publicar==false and .homologado==false' "$report"
-      - name: Simular ponteiro somente no checkout descartavel
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs';
+          import {validatePreview} from './laboratorio-integracao/carregador-dinamico-v932-9-5.mjs';
+          const read=p=>JSON.parse(readFileSync(p));
+          const ptr=read('laboratorio-integracao/publicacao-v934/atual.json');
+          const trust={referenceDate:ptr.referencia_publica,publicHash:ptr.sha256_referencia_publica,assetHash:ptr.sha256_asset,total:210};
+          for (const base of ['/tmp/source/', 'laboratorio-integracao/previa-seletiva-v933-4/'+ptr.pasta+'/']){
+            validatePreview(read(base+'manifesto-dinamico-v932-9-5.json'),read(base+'previa-dinamica-v932-9-5.json'),trust);
+          }
+          JS
+          python -m py_compile laboratorio-integracao/auditar-residual-v934-3.py
+          python laboratorio-integracao/auditar-residual-v934-3.py /tmp/source /tmp/auditoria/triagem-artefato.json --offline
+      - name: Recoletar CVM e CDI e revisar documentos P2
         run: |
           set -euo pipefail
-          cp -a /tmp/piloto/. .
-          sha256sum index.html >/tmp/index.sha
-          python laboratorio-integracao/preparar-publicacao-v934-1.py
-          sha256sum -c /tmp/index.sha
-          git diff --exit-code -- index.html
-      - name: Testar navegador desktop mobile anterior previa reserva
-        env:
-          NODE_PATH: /tmp/v934-browser/node_modules
-        run: |
-          set -euo pipefail
-          npm install --prefix /tmp/v934-browser playwright@1.58.2
-          /tmp/v934-browser/node_modules/.bin/playwright install --with-deps chromium
-          python -m http.server 8765 --bind 127.0.0.1 >/tmp/http.log 2>&1 &
-          trap 'kill $! || true' EXIT
-          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
-          node laboratorio-integracao/teste-publicacao-v934-1.cjs --finance-only
-          node laboratorio-integracao/teste-publicacao-v934-1.cjs
+          command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+          python laboratorio-integracao/auditar-residual-v934-3.py /tmp/source /tmp/auditoria/relatorio-v934-3.json
+          jq -e '.homologado==false and .publicar==false and .aplicar==false and .gate.liberar==false and .resumo.total==74 and .resumo.liberados==0' /tmp/auditoria/relatorio-v934-3.json
+          jq '{referencia,resumo,erro_documental}' /tmp/auditoria/relatorio-v934-3.json | tee -a "$GITHUB_STEP_SUMMARY"
+          git diff --exit-code
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: homologacao-v934-2-sem-publicacao
-          path: /tmp/piloto/
-          if-no-files-found: warn
+          name: auditoria-residual-v934-3-sem-publicacao
+          path: /tmp/auditoria/
+          if-no-files-found: error
