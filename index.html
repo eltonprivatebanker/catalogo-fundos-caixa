@@ -357,7 +357,7 @@ document.documentElement.classList.add(
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
 <meta name="radar-app-release" content="1.0.0" data-revision="R262" data-date="2026-12-15"/>
-<meta name="radar-desktop-release" content="1.0.0" data-revision="D40" data-date="2026-12-16"/>
+<meta name="radar-desktop-release" content="1.0.0" data-revision="D41" data-date="2026-12-16"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -20707,15 +20707,24 @@ new MutationObserver(sync).observe(raw,{childList:true,subtree:true,characterDat
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
-<style id="desktop-d39-catalog-toggles">
+<style id="desktop-d41-catalog-toggles">
 @media(min-width:821px){
+html[data-d06-desktop][data-d12-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell #d12CatalogBar{--d41-control-height:34px}
+html[data-d06-desktop][data-d12-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell #d12CatalogBar :is(#d17CategoryChips,#d17CatalogQuick){gap:6px!important;align-items:center!important}
+html[data-d06-desktop][data-d12-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell #d12CatalogBar #d17QuickDivider{display:none!important}
+html[data-d06-desktop][data-d12-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell #d12CatalogBar :is(#d17CategoryChips,#d17CatalogQuick) button.d17-filter,
+html[data-d06-desktop][data-d12-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell #d12CatalogBar #d17CatalogQuick #d12CatAudience>summary{
+box-sizing:border-box!important;height:var(--d41-control-height)!important;min-height:var(--d41-control-height)!important;max-height:var(--d41-control-height)!important;padding:0 9px!important;font:550 12px/1.25 Inter,system-ui,sans-serif!important;border-radius:8px!important;align-items:center!important;margin:0!important
+}
+html[data-d06-desktop][data-d12-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell #d12CatalogBar #d17CatalogQuick #d12CatAudience>summary{min-width:112px;max-width:180px;display:flex!important;justify-content:space-between!important}
+html[data-d06-desktop][data-d12-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell #d12CatalogBar #d17CatalogQuick>.d12-field{align-items:center!important;gap:6px!important;font:550 12px/1.25 Inter,system-ui,sans-serif!important}
 html[data-d06-desktop][data-d12-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell #d12CatalogBar #d17CatalogQuick button.d17-filter:is([data-d17-key="auto"],[data-d17-key="mono"],[data-d17-key="fmp"]){
-gap:5px!important;height:var(--d11-filter-height,34px)!important;min-height:var(--d11-filter-height,34px)!important;max-height:var(--d11-filter-height,34px)!important;padding:0 9px!important;font:550 12px/1.25 Inter,system-ui,sans-serif!important;background:var(--d11-filter-bg,#0e1420)!important;color:var(--d11-filter-ink,#e2e8f0)!important
+gap:5px!important;background:var(--d11-filter-bg,#0e1420)!important;color:var(--d11-filter-ink,#e2e8f0)!important
 }
 html[data-d06-desktop][data-d12-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell #d12CatalogBar #d17CatalogQuick button.d17-filter:is([data-d17-key="auto"],[data-d17-key="mono"],[data-d17-key="fmp"])[aria-pressed="true"]{border-color:#465064!important}
-html[data-d06-desktop][data-d12-catalog]:not([data-mobile-foundation-v932860]) #d17CatalogQuick .d15-quick-mark{display:inline-block;min-width:12px;text-align:center;font:650 12px/1 Inter,system-ui,sans-serif}
-html[data-d06-desktop][data-d12-catalog]:not([data-mobile-foundation-v932860]) #d17CatalogQuick [aria-pressed="true"] .d15-quick-mark{color:#efc575}
-html[data-d06-desktop][data-d12-catalog]:not([data-mobile-foundation-v932860]) #d17CatalogQuick :is(#d17AutoCount,.d18-exclusion-count){color:var(--d11-muted,#aebbd0);font-variant-numeric:tabular-nums}
+html[data-d06-desktop][data-d12-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell #d12CatalogBar #d17CatalogQuick .d15-quick-mark{display:inline-flex;align-items:center;justify-content:center;width:14px;min-width:14px;height:14px;flex:0 0 14px;font:650 14px/1 Inter,system-ui,sans-serif}
+html[data-d06-desktop][data-d12-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell #d12CatalogBar #d17CatalogQuick [aria-pressed="true"] .d15-quick-mark{color:#efc575}
+html[data-d06-desktop][data-d12-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell #d12CatalogBar #d17CatalogQuick :is(#d17AutoCount,.d18-exclusion-count){color:var(--d11-muted,#aebbd0);font-variant-numeric:tabular-nums}
 }
 </style>
 </body>
