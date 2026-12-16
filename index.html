@@ -357,7 +357,7 @@ document.documentElement.classList.add(
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
 <meta name="radar-app-release" content="1.0.0" data-revision="R261" data-date="2026-12-14"/>
-<meta name="radar-desktop-release" content="1.0.0" data-revision="D26" data-date="2026-12-15"/>
+<meta name="radar-desktop-release" content="1.0.0" data-revision="D27" data-date="2026-12-15"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -18920,7 +18920,7 @@ function button(id,k){
 }
 function mount(){
  if(!active()){by('d20CvmContext')?.remove();const about=by('d05About');if(about?.open)about.close();for(const id of ['d05AboutLink','d05CatalogQuick','d05CatalogAdvanced','d05RankQuick','d05ComparQuick'])by(id)?.remove();return;}
- const footer=by('catalogResultV915'),shell=by('fundFilterShell'),rank=by('r932815Quick')?.querySelector('.r932815-bottom'),compar=by('comparWorkspaceV723')?.querySelector('.compar-workspace-status-v723');
+ const footer=by('catalogResultV915'),shell=by('fundFilterShell'),rank=by('r932815Quick')?.querySelector('.r932815-bottom'),compar=by('comparWorkspaceV723')?.querySelector('.compar-workspace-controls-v723');
  const d17=window.__desktopD06Active?.()===true;
  if(d17){by('d05CatalogQuick')?.remove();by('d05CatalogAdvanced')?.remove();}
  if(!d17&&footer&&!by('d05CatalogQuick'))footer.insertBefore(button('d05CatalogQuick','catalogo'),by('desktopAutoFilterV9343')||by('clearAllV903')||null);
@@ -18929,7 +18929,10 @@ function mount(){
   shell.insertBefore(fs,footer||null);fs.addEventListener('change',()=>set('catalogo',by('d05-mono').checked,by('d05-fmp').checked));
  }
  if(rank&&!by('d05RankQuick'))rank.insertBefore(button('d05RankQuick','rankings'),by('r932815AdvancedToggle')||null);
- if(compar&&!by('d05ComparQuick'))compar.before(button('d05ComparQuick','comparador'));
+ if(compar){
+  const clear=compar.querySelector('#comparWorkspaceClearFiltersV758'),quick=by('d05ComparQuick')||button('d05ComparQuick','comparador');
+  if(quick.parentElement!==compar||quick.nextElementSibling!==clear)compar.insertBefore(quick,clear);
+ }
  const nav=by('desktopAnchorNavV131')?.querySelector('.desktop-anchor-nav-inner-v131');
  if(nav){
   let b=by('d05AboutLink');
@@ -18990,7 +18993,7 @@ function syncCvmContextD20(){
  const route=root.dataset.v875View;
  const count=route==='catalogo'?by('strategyCountV901'):null;
  const rank=route==='rankings'?by('rankingGrid')?.querySelector('.r930-results[data-d11-formatted="true"] .d11-results-line'):null;
- const compar=route==='comparador'?by('comparWorkspaceV723')?.querySelector('.compar-workspace-status-v723'):null;
+ const compar=route==='comparador'?by('comparWorkspaceV723')?.querySelector('.compar-workspace-head-v723'):null;
  const target=count?.parentElement?.id==='catalogResultV915'?count.parentElement:rank||compar;
  if(!target){pill?.remove();return;}
  if(!pill){pill=document.createElement('button');pill.type='button';pill.id='d20CvmContext';pill.addEventListener('click',()=>{const link=by('desktopAnchorNavV131')?.querySelector('a[data-anchor-target="siteSources"]');if(link)link.click();else if(typeof window.__openSourcesV932826==='function')window.__openSourcesV932826();else location.hash='fontes';});}
@@ -20217,5 +20220,39 @@ html[data-mobile-foundation-v932860] #radarMarketDatesR243>p{white-space:normal!
 }
 </style>
 
+<!-- D27 — Comparador desktop: integrar exclusão à barra de filtros e referência ao cabeçalho. -->
+<style id="desktop-d27-comparator-toolbar">
+@media(min-width:821px){
+ html[data-d06-desktop][data-v875-view="comparador"]:not([data-mobile-foundation-v932860]) body #comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723 .compar-workspace-head-v723{
+  display:flex!important;align-items:flex-start!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:8px 14px!important
+ }
+ html[data-d06-desktop][data-v875-view="comparador"]:not([data-mobile-foundation-v932860]) body #comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723 .compar-workspace-head-v723>div:first-child{
+  flex:1 1 350px!important;min-width:0!important
+ }
+ html[data-d06-desktop][data-v875-view="comparador"]:not([data-mobile-foundation-v932860]) body #comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723 .compar-workspace-head-v723>#d20CvmContext{
+  align-self:flex-start!important;margin:4px 0 0 auto!important;max-width:100%!important;white-space:normal!important;text-align:left!important
+ }
+ html[data-d06-desktop][data-v875-view="comparador"]:not([data-mobile-foundation-v932860]) body #comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723 .compar-workspace-controls-v723{
+  display:grid!important;grid-template-columns:minmax(180px,1fr) minmax(110px,.23fr) minmax(110px,.22fr) max-content max-content!important;grid-auto-flow:row!important;align-items:end!important;gap:8px!important
+ }
+ html[data-d06-desktop][data-v875-view="comparador"]:not([data-mobile-foundation-v932860]) body #comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723 .compar-workspace-controls-v723>:is(label,#d05ComparQuick,#comparWorkspaceClearFiltersV758){
+  grid-column:auto!important;grid-row:auto!important;min-width:0!important;max-width:100%!important;align-self:end!important
+ }
+ html[data-d06-desktop][data-v875-view="comparador"]:not([data-mobile-foundation-v932860]) body #comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723 .compar-workspace-controls-v723>#d05ComparQuick{
+  box-sizing:border-box!important;height:var(--d11-filter-height,34px)!important;min-height:var(--d11-filter-height,34px)!important;margin:0!important;padding-inline:10px!important;justify-self:stretch!important
+ }
+ html[data-d06-desktop][data-v875-view="comparador"]:not([data-mobile-foundation-v932860]) body #comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723.v844-guidance-active .compar-workspace-status-v723:has(#comparWorkspaceResultV723:empty):not(:has(#d20CvmContext)){
+  display:none!important
+ }
+}
+@media(min-width:821px) and (max-width:1100px){
+ html[data-d06-desktop][data-v875-view="comparador"]:not([data-mobile-foundation-v932860]) body #comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723 .compar-workspace-controls-v723{
+  grid-template-columns:minmax(110px,1fr) minmax(110px,1fr) max-content max-content!important
+ }
+ html[data-d06-desktop][data-v875-view="comparador"]:not([data-mobile-foundation-v932860]) body #comparWorkspaceV723#comparWorkspaceV723#comparWorkspaceV723 .compar-workspace-controls-v723>.compar-workspace-search-v723{
+  grid-column:1/-1!important
+ }
+}
+</style>
 </body>
 </html>
