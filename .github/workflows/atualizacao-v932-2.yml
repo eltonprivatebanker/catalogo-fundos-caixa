@@ -3,7 +3,7 @@ on:
   # Acionamento pontual auditavel; nao altera os cronogramas existentes.
   push:
     branches: [main]
-    paths: ['laboratorio-integracao/reprocessar-cvm-v934-6.json','laboratorio-integracao/reprocessar-cvm-v934-7.json','laboratorio-integracao/reprocessar-cvm-v934-8.json','laboratorio-integracao/reprocessar-cvm-v934-9.json']
+    paths: ['laboratorio-integracao/reprocessar-cvm-v934-6.json','laboratorio-integracao/reprocessar-cvm-v934-7.json','laboratorio-integracao/reprocessar-cvm-v934-8.json','laboratorio-integracao/reprocessar-cvm-v934-9.json','laboratorio-integracao/reprocessar-cvm-v935.json']
   schedule:
     - cron: '0 10 * * 1-5'
     - cron: '0 17 * * 1-5'
