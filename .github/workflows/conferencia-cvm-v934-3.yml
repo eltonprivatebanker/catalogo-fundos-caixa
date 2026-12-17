@@ -119,17 +119,29 @@ jobs:
           for n in 1 2 3; do
             git fetch origin refs/heads/Testes-da-versão-01
             git reset --hard FETCH_HEAD
-            git diff --quiet "$base" HEAD -- laboratorio-integracao/gerar-conferencia-cvm.py laboratorio-integracao/teste-gerar-conferencia-cvm.py laboratorio-integracao/fila-homologacao-v933-3-1.json
+            git diff --quiet "$base" HEAD -- laboratorio-integracao/gerar-conferencia-cvm.py laboratorio-integracao/teste-gerar-conferencia-cvm.py laboratorio-integracao/fila-homologacao-v933-3-1.json laboratorio-integracao/gerar-cotas-pontuais-v935-2.py laboratorio-integracao/conferir-cvm-v933-1-2.py laboratorio-integracao/rede_financeira_resiliente.py
             python laboratorio-integracao/gerar-conferencia-cvm.py --archive /tmp/conferencia-fonte/source.zip --run "${meta[0]}" --attempt "${meta[1]}" --artifact "${meta[2]}" --sha256 "${meta[3]}" --queue laboratorio-integracao/fila-homologacao-v933-3-1.json --output conferencia-cvm-dados
             python laboratorio-integracao/teste-gerar-conferencia-cvm.py
+            # Cotas pontuais: verificar na fonte oficial em area temporaria. Falha nao
+            # altera ultimo relatorio aprovado nem impede historico candidato da Central.
+            if test -f laboratorio-integracao/gerar-cotas-pontuais-v935-2.py; then
+              rm -rf /tmp/v9352-publicacao
+              cp -a conferencia-cvm-dados /tmp/v9352-publicacao
+              if python laboratorio-integracao/gerar-cotas-pontuais-v935-2.py --archive /tmp/conferencia-fonte/source.zip --run "${meta[0]}" --attempt "${meta[1]}" --artifact "${meta[2]}" --sha256 "${meta[3]}" --queue laboratorio-integracao/fila-homologacao-v933-3-1.json --output /tmp/v9352-publicacao; then
+                cp /tmp/v9352-publicacao/cotas-pontuais-*.json conferencia-cvm-dados/
+              else
+                echo "::warning::Cotas pontuais nao aprovadas; relatorio anterior preservado"
+              fi
+            fi
             node --check conferencia-cvm.js
+            node --check publicacao-seletiva-v934-1.js
             git add -- conferencia-cvm-dados/
             if git diff --cached --quiet; then echo "Historico ja registrado"; exit 0; fi
             git diff --cached --name-only | while IFS= read -r f; do
-              [[ "$f" == conferencia-cvm-dados/indice.json || "$f" =~ ^conferencia-cvm-dados/run-[0-9]+-[0-9]+\.json$ ]]
+              [[ "$f" == conferencia-cvm-dados/indice.json || "$f" =~ ^conferencia-cvm-dados/run-[0-9]+-[0-9]+\.json$ || "$f" == conferencia-cvm-dados/cotas-pontuais-atual.json || "$f" =~ ^conferencia-cvm-dados/cotas-pontuais-run-[0-9]+-[0-9]+\.json$ ]]
             done
             git diff --quiet
-            git commit -m 'Central CVM: registrar coleta experimental sem alterar catalogo'
+            git commit -m 'Central CVM: registrar coleta e cotas pontuais sem alterar rentabilidades'
             if git push origin HEAD:refs/heads/Testes-da-versão-01; then echo 'changed=true' >> "$GITHUB_OUTPUT"; exit 0; fi
             sleep "$n"
           done
