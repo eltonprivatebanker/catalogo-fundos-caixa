@@ -1,0 +1,74 @@
+'use strict';
+const $=id=>document.getElementById(id), snapshotPath='./conferencia-cvm-dados/', publicPath='./laboratorio-integracao/publicacao-v934/atual.json';
+const bank=new Map(), periodNames=['dia','mes','ano','12m'];
+const names={ancoras_asset_cvm_divergentes:'Âncoras CAIXA Asset × CVM divergentes',fora_da_fila_prioritaria:'Fora da fila financeira prioritária',reproduzido_experimental:'Série reproduzida (experimental)',fonte_especifica_necessaria_FII:'Fonte específica de FII necessária',P0_sem_serie:'P0 · sem série',P1_excecao_financeira:'P1 · exceção financeira',P2_documento_prioritario:'P2 · documento prioritário',P3_revisao_regular:'P3 · revisão regular',fora_do_lote_financeiro_p3:'Fora do lote autorizado P3',referencia_publica_preservada:'Referência anterior preservada',continuidade_historica_e_vinculo_comercial:'Continuidade histórica e vínculo comercial',documentos_comerciais:'Documentos comerciais',documento_prioritario:'Documento prioritário',variacao_atipica:'Variação atípica',identidade_pendente:'Identidade pendente'};
+let catalog=null,data=null,entries=[],shown=[],request=0;
+function norm(v){return String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function date(v){return typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)?v.split('-').reverse().join('/'):'—'}
+function clock(v){const d=new Date(v);return Number.isFinite(d.valueOf())?d.toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'})+' (Brasília)':'—'}
+function validNum(x){return typeof x==='string'&&x.trim()!==''&&Number.isFinite(Number(x))}
+function fmt(x,n){return validNum(x)?Number(x).toLocaleString('pt-BR',{minimumFractionDigits:n,maximumFractionDigits:n}):'—'}
+function key(x){return String(x).replace(/^0+(?=\d)/,'')}
+function friendly(x){return names[x]||String(x??'').replace(/_/g,' ')}
+function exactDecimal(x){if(!validNum(x))return null;const m=String(x).match(/^([+-]?)(\d+)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$/);if(!m)return null;let s=(m[2]+(m[3]||'')).replace(/^0+/,'');if(!s)return '0';let exponent=Number(m[4]||0)-(m[3]||'').length;while(s.endsWith('0')){s=s.slice(0,-1);exponent++}return (m[1]==='-'?'-':'')+s+'e'+exponent}
+function locked(x){return x&&['homologado','publicar','aplicar'].every(k=>x[k]===false)}
+async function read(url,hash){const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status+' · '+url);const bytes=await r.arrayBuffer();if(hash){if(!/^[a-f0-9]{64}$/.test(hash))throw Error('Hash inválido');const h=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');if(h!==hash)throw Error('Integridade do arquivo não confirmada')}return JSON.parse(new TextDecoder().decode(bytes))}
+function mapRows(rows,id){if(!Array.isArray(rows)||rows.length!==210)throw Error('Universo diferente de 210');const m=new Map();for(const r of rows){const k=key(r[id]);if(!/^\d+$/.test(k)||m.has(k))throw Error('SIICO inválido ou duplicado');m.set(k,r)}return m}
+async function loadCatalog(){
+ const t=await read(publicPath);if(!locked(t)||!/^run-\d+-\d+$/.test(t.pasta)||t.pasta!==('run-'+t.run_id+'-'+t.tentativa))throw Error('Ponteiro incompatível');
+ const base='./laboratorio-integracao/previa-seletiva-v933-4/'+t.pasta+'/';
+ const m=await read(base+'manifesto-dinamico-v932-9-5.json',t.sha256_manifesto),p=await read(base+'previa-dinamica-v932-9-5.json',t.sha256_payload);
+ if(!locked(m)||!locked(p)||m.sha256!==t.sha256_payload||m.sha256_asset!==t.sha256_asset||p.sha256_asset!==t.sha256_asset||m.sha256_referencia_publica!==t.sha256_referencia_publica||p.sha256_referencia_publica!==t.sha256_referencia_publica)throw Error('Base financeira incompatível');
+ const map=mapRows(p.registros,'siico');
+ for(const r of map.values()){if(!r.registro_fonte||!/^\d{14}$/.test(r.registro_fonte.cnpj_caixa)||key(r.registro_fonte.codigo_siico)!==key(r.siico))throw Error('Identidade do catálogo divergente')}
+ return {map,t};
+}
+function status(r){
+ if(!r.cota)return {kind:'missing',text:'Sem cota CVM',pub:null};
+ if(!catalog)return {kind:'unknown',text:'Catálogo indisponível',pub:null};
+ const p=catalog.map.get(key(r.siico));
+ if(!p||p.registro_fonte.cnpj_caixa!==r.cnpj)return {kind:'unknown',text:'Identidade não reconciliada',pub:null};
+ const pc=p.registro_fonte.cota_data_comum, pd=p.data_referencia_financeira;
+ if(pd===r.data&&exactDecimal(pc)===exactDecimal(r.cota))return {kind:'matching',text:'Coincide com catálogo',pub:p};
+ if(pd&&pd>r.data)return {kind:'pending',text:'Catálogo tem referência posterior',pub:p};
+ if(pd===r.data)return {kind:'pending',text:'Cota diferente na mesma data',pub:p};
+ return {kind:'pending',text:'Candidata não exibida',pub:p};
+}
+function publicRow(r,s){if(s.pub)return s.pub;if(!catalog)return null;const p=catalog.map.get(key(r.siico));return p?.registro_fonte?.cnpj_caixa===r.cnpj?p:null}
+function append(parent,tag,txt,cls){const e=document.createElement(tag);e.textContent=txt??'';if(cls)e.className=cls;parent.append(e);return e}
+function visible(){const term=norm($('q').value).trim(), digits=term.replace(/\D/g,''),f=$('filter').value;return data.rows.filter(r=>(!term||norm([r.nome,r.siico,r.cnpj,r.cnpj_cvm].join(' ')).includes(term)||(/^\d+$/.test(term)&&key(r.siico)===key(term))||(digits.length>=4&&[r.cnpj,r.cnpj_cvm].some(c=>c?.includes(digits))))&&(f==='all'||status(r).kind===f))}
+function bkey(r){return data.run_id+':'+data.tentativa+':'+r.siico+':'+r.data}
+function bp(raw){const s=raw.trim();if(!/^(?:\d+|\d{1,3}(?:\.\d{3})+)(?:,\d+)?$/.test(s)&&!/^\d+\.\d+$/.test(s))return null;const n=Number(s.includes(',')?s.replace(/\./g,'').replace(',','.'):s);return Number.isFinite(n)&&n>0?n:null}
+function difference(r,raw){const n=bp(raw);return n&&r.cota?String((Number(r.cota)/n-1)*100):null}
+function draw(){
+ if(!data)return;const count={matching:0,pending:0,missing:0,unknown:0};for(const r of data.rows)count[status(r).kind]++;
+ $('total').textContent=data.total;$('available').textContent=data.cotas;$('matching').textContent=catalog?count.matching:'—';$('pending').textContent=catalog?count.pending:'—';
+ shown=visible();$('count').textContent=shown.length+' de '+data.total+' fundos';const frag=document.createDocumentFragment();
+ for(const r of shown){const st=status(r),p=publicRow(r,st),tr=document.createElement('tr'),f=append(tr,'td',r.nome);append(f,'small','SIICO '+r.siico+' · CNPJ '+r.cnpj+(r.cnpj_cvm&&r.cnpj_cvm!==r.cnpj?' · CVM '+r.cnpj_cvm:''));
+ append(tr,'td',date(p?.data_referencia_financeira));append(tr,'td',fmt(p?.registro_fonte.cota_data_comum,8));append(tr,'td',date(r.data));append(tr,'td',fmt(r.cota,8));
+ for(const k of periodNames){const val=r.retornos[k];append(tr,'td',fmt(val,4),Number(val)>0?'pos':Number(val)<0?'neg':'')}
+ const td=append(tr,'td','', 'status'),tag=append(td,'span',st.text,'tag '+(st.kind==='matching'?'ok':st.kind==='pending'?'pending':'missing'));append(td,'small',friendly(r.triagem));if(st.kind!=='matching'){if(p?.motivo)append(td,'small',friendly(p.motivo));if(r.motivos.length)append(td,'small',r.motivos.map(friendly).join(' · '));const det=document.createElement('details');append(det,'summary','Fila e evidências');append(det,'small',friendly(r.prioridade_fila)+' · '+r.pendencias_fila.map(friendly).join(' · '));append(det,'small','Reconciliação: '+friendly(r.reconciliacao));td.append(det)}
+ const b=append(tr,'td',''),input=document.createElement('input');input.type='text';input.inputMode='decimal';input.placeholder='0,00000000';input.disabled=!r.cota;input.setAttribute('aria-label','Cota banco '+r.nome+' '+date(r.data));input.value=bank.get(bkey(r))||'';b.append(input);const diff=append(tr,'td',fmt(difference(r,input.value),6));input.addEventListener('input',()=>{bank.set(bkey(r),input.value);diff.textContent=fmt(difference(r,input.value),6)});frag.append(tr)}
+ $('body').replaceChildren(frag);$('csv').disabled=false;
+}
+function exportCsv(){
+ if(!data)return;const quote=x=>{let s=String(x??'');if(/^[=+@\-\t\r]/.test(s)&&!/^[-+]?\d+(?:,\d+)?$/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+ let fields=['SIICO','Fundo','CNPJ','CNPJ CVM','Referência catálogo atual','Cota catálogo atual','Referência CVM candidata','Cota CVM candidata','Dia %','Mês %','Ano %','12m %','Conferência','Triagem experimental','Motivos','Fila histórica','Cota banco (data CVM)','Dif. CVM − banco %'];const lines=[fields.map(quote).join(';')];
+ for(const r of shown){const st=status(r),p=publicRow(r,st),raw=bank.get(bkey(r))||'';lines.push([r.siico,r.nome,r.cnpj,r.cnpj_cvm,date(p?.data_referencia_financeira),fmt(p?.registro_fonte.cota_data_comum,8),date(r.data),fmt(r.cota,8),...periodNames.map(k=>fmt(r.retornos[k],8)),st.text,friendly(r.triagem),[p?.motivo,...r.motivos].filter(Boolean).map(friendly).join(' · '),friendly(r.prioridade_fila),bp(raw)?raw:'',fmt(difference(r,raw),6)].map(quote).join(';'))}
+ const url=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='conferencia-cvm-'+data.referencia+'-run-'+data.run_id+'-'+data.tentativa+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function validateSnapshot(j,entry){
+ if(!locked(j)||j.versao!==1||j.modo!=='conferencia_experimental'||j.referencia!==entry.referencia||j.run_id!==entry.run_id||j.tentativa!==entry.tentativa||j.total!==210||j.cotas!==entry.cotas)throw Error('Snapshot incompatível');mapRows(j.rows,'siico');
+ for(const r of j.rows){if(!/^\d{14}$/.test(r.cnpj)||(!r.cota)!==(!r.data)||(r.cota&&(!validNum(r.cota)||Number(r.cota)<=0||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(r.data)||r.data>j.referencia))||!r.retornos||!Array.isArray(r.motivos)||!Array.isArray(r.pendencias_fila))throw Error('Registro incompatível')}
+ if(j.rows.filter(r=>r.cota).length!==j.cotas)throw Error('Cobertura incompatível');
+}
+async function choose(){
+ const id=++request, e=entries.find(x=>x.arquivo===$('history').value);if(!e)return;data=null;$('csv').disabled=true;$('body').replaceChildren();$('count').textContent='';for(const id of ['total','available','matching','pending'])$(id).textContent='—';$('meta').textContent='Carregando referência…';$('source').textContent='';
+ try{const j=await read(snapshotPath+e.arquivo,e.sha256);validateSnapshot(j,e);if(id!==request)return;data=j;$('meta').textContent='Referência da coleta: '+date(j.referencia)+' · Processado em '+clock(j.gerado_em)+' · '+j.cotas+' cotas localizadas';const s=$('source');s.textContent='Execução CVM: ';const a=append(s,'a',String(j.run_id));a.href='https://github.com/eltonprivatebanker/catalogo-fundos-caixa/actions/runs/'+j.run_id;append(s,'span',' · tentativa '+j.tentativa+' · Fila de revisão: '+clock(j.fila_origem));draw()}catch(err){if(id===request)$('meta').textContent='Referência indisponível: '+err.message+'. Nenhum valor estimado.'}
+}
+async function init(){
+ const id=++request;$('reload').disabled=true;$('history').disabled=true;$('csv').disabled=true;data=null;catalog=null;$('body').replaceChildren();$('source').textContent='';$('count').textContent='';for(const k of ['total','available','matching','pending'])$(k).textContent='—';$('meta').textContent='Verificando referências…';$('catalogMeta').textContent='Consultando base atual do catálogo…';
+ try{const [idx,cp]=await Promise.all([read(snapshotPath+'indice.json'),loadCatalog().catch(e=>({error:e.message}))]);if(id!==request)return;if(idx.versao!==1||!Array.isArray(idx.snapshots)||!idx.snapshots.length)throw Error('Índice de referências inválido');entries=idx.snapshots;if(entries.some(e=>!/^run-\d+-\d+\.json$/.test(e.arquivo)||e.arquivo!=='run-'+e.run_id+'-'+e.tentativa+'.json'||!Number.isSafeInteger(e.run_id)||!Number.isSafeInteger(e.tentativa)))throw Error('Histórico incompatível');catalog=cp.error?null:cp;$('catalogMeta').textContent=catalog?'Base atual do catálogo: execução '+cp.t.run_id+' · validada em '+clock(cp.t.validado_em):'Comparação com catálogo indisponível: '+cp.error;
+ $('history').replaceChildren();for(const [i,e] of entries.entries()){const opt=append($('history'),'option',date(e.referencia)+(i===0?' · última coleta':'')+' · '+clock(e.gerado_em));opt.value=e.arquivo}$('history').disabled=false;await choose()}catch(err){$('meta').textContent='Central indisponível: '+err.message+'. Nenhum valor estimado.'}finally{$('reload').disabled=false}
+}
+$('q').addEventListener('input',draw);$('filter').addEventListener('change',draw);$('history').addEventListener('change',choose);$('csv').addEventListener('click',exportCsv);$('reload').addEventListener('click',init);init();
