@@ -1,0 +1,32 @@
+name: V935.1 - Validar separacao de cotas e retornos
+on:
+  push:
+    branches: [validacao-v935-1]
+permissions:
+  contents: read
+jobs:
+  teste:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Validar integridade e historico
+        run: |
+          python laboratorio-integracao/teste-gerar-conferencia-cvm.py
+          node --check conferencia-cvm.js
+      - name: Reproduzir 31 cotas pontuais na CVM
+        run: python laboratorio-integracao/auditar-cotas-pontuais-v935-1.py
+      - name: Testar desktop e mobile
+        env:
+          NODE_PATH: /tmp/conferencia-browser/node_modules
+        run: |
+          set -euo pipefail
+          npm install --prefix /tmp/conferencia-browser playwright@1.58.2
+          /tmp/conferencia-browser/node_modules/.bin/playwright install --with-deps chromium
+          python -m http.server 8766 --bind 127.0.0.1 >/tmp/conferencia-http.log 2>&1 &
+          trap 'kill $! || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8766/conferencia-cvm.html -o /dev/null && break; sleep 1; done
+          node laboratorio-integracao/teste-conferencia-cvm.cjs

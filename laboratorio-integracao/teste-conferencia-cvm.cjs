@@ -14,6 +14,25 @@ const current=JSON.parse(fs.readFileSync('conferencia-cvm-dados/'+index.snapshot
   const counts=await p.locator('.stats strong').allTextContents();
   assert.equal(Number(counts[2])+Number(counts[3]),current.cotas);
   const base=JSON.parse(fs.readFileSync('laboratorio-integracao/publicacao-v934/atual.json'));if(current.run_id===49930214972&&base.run_id===49747469844){assert.equal(counts[2],'136');assert.equal(counts[3],'68')}
+  // A cota nova e a serie historica sao diferentes eixos; as rentabilidades nao vazam no CSV.
+  await p.locator('#filter').selectOption('exact-newer');
+  const newer=await p.locator('#body tr').count();
+  if(current.run_id===49970603736&&base.run_id===49970603736)assert.equal(newer,30);
+  for(const tr of await p.locator('#body tr').all()){
+    assert.match(await tr.locator('td').nth(9).innerText(),/CNPJ coincide · cota mais recente localizada/);
+    for(let i=5;i<=8;i++)assert.equal(await tr.locator('td').nth(i).textContent(),'—');
+  }
+  if(newer){
+    const dl=await Promise.all([p.waitForEvent('download'),p.locator('#csv').click()]);
+    assert.match(fs.readFileSync(await dl[0].path(),'utf8'),/Identidade da cota/);
+  }
+  await p.locator('#filter').selectOption('identity-review');
+  if(current.run_id===49970603736&&base.run_id===49970603736){
+    await p.locator('#q').fill('8515');assert.equal(await p.locator('#body tr').count(),1);
+    assert.match(await p.locator('#body tr').innerText(),/conferir subclasse/);assert.equal(await p.locator('#body input').isDisabled(),true);
+    await p.locator('#q').fill('');
+  }
+  await p.locator('#filter').selectOption('all');
   await p.locator('#q').fill('0058');assert.equal(await p.locator('#body tr').count(),1);
   assert.match(await p.locator('#body tr').innerText(),/SIICO 58 /);
   const bank=p.locator('#body input');await bank.fill('34,00');assert.notEqual(await p.locator('#body tr td').last().textContent(),'—');
@@ -55,3 +74,4 @@ const current=JSON.parse(fs.readFileSync('conferencia-cvm-dados/'+index.snapshot
   console.log('Central: busca, 210 produtos, base atual, filtro, CSV, mobile e proteção de integridade OK',counts);
  } finally {await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
+
