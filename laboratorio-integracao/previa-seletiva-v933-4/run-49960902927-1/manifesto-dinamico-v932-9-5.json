@@ -1,0 +1,30 @@
+{
+  "versao": "932.9.5",
+  "modo": "previa_isolada_nao_consumir",
+  "referencia_publica": "2026-12-08",
+  "sha256_referencia_publica": "e53bd45e643ccc934b3393753a67f4fe78ff9739e6612fa0640a26ececb99267",
+  "sha256_asset": "62b374977d3899ef64726eaefebb28cded24d244631ab880b623cfc9ad871bd9",
+  "sha256_simulacao": "de400ef9bfd920466c3875941f04f7b695d7208a6cd6ff9bff0a6129ac1cc352",
+  "resumo": {
+    "total": 210,
+    "estados": {
+      "avanco_simulado": 153,
+      "referencia_publica_preservada": 57
+    },
+    "motivos": {
+      "fora_do_lote_financeiro_p3": 57
+    },
+    "datas_financeiras": {
+      "2026-12-14": 153,
+      "2026-12-08": 51,
+      "sem_cota": 6
+    },
+    "cotas_publicas_reproduzidas": 153,
+    "grupos_comparaveis": 8
+  },
+  "homologado": false,
+  "publicar": false,
+  "aplicar": false,
+  "arquivo": "previa-dinamica-v932-9-5.json",
+  "sha256": "3d587b473cc47d8b6f3d1771340491081689c5c78b1d762af8403ae9fc15bd65"
+}
