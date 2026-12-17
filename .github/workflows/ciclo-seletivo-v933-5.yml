@@ -62,7 +62,7 @@ jobs:
           from pathlib import Path
           from zipfile import ZipFile
           with ZipFile('/tmp/source.zip') as z:
-              for n in ('manifesto-dinamico-v932-9-5.json','previa-dinamica-v932-9-5.json','registro-v932-5.json'):
+              for n in ('manifesto-dinamico-v932-9-5.json','previa-dinamica-v932-9-5.json','registro-v932-5.json','candidato.json','reconciliacao-cadastral-v932-9-2.json'):
                   assert z.namelist().count(n)==1 and z.getinfo(n).file_size<=20*1024*1024
                   (Path('/tmp/source')/n).write_bytes(z.read(n))
           PY
