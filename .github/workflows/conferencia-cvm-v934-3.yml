@@ -1,0 +1,140 @@
+name: V934.3 - Central de conferencia CVM
+on:
+  workflow_run:
+    workflows: ['V932.5 - Atualizacao automatica CVM e indicadores']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+  push:
+    branches: [main, conferencia-cvm-v934-3]
+    paths: ['.github/workflows/conferencia-cvm-v934-3.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: conferencia-cvm-v934-3-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  teste-isolado:
+    if: github.event_name == 'push' && github.ref_name == 'conferencia-cvm-v934-3'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Validar gerador e historico
+        run: |
+          python laboratorio-integracao/teste-gerar-conferencia-cvm.py
+          node --check conferencia-cvm.js
+      - name: Conferencia desktop e mobile
+        env:
+          NODE_PATH: /tmp/conferencia-browser/node_modules
+        run: |
+          set -euo pipefail
+          npm install --prefix /tmp/conferencia-browser playwright@1.58.2
+          /tmp/conferencia-browser/node_modules/.bin/playwright install --with-deps chromium
+          python -m http.server 8766 --bind 127.0.0.1 >/tmp/conferencia-http.log 2>&1 &
+          trap 'kill $! || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8766/conferencia-cvm.html -o /dev/null && break; sleep 1; done
+          node laboratorio-integracao/teste-conferencia-cvm.cjs
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: conferencia-cvm-telas
+          path: /tmp/conferencia-*.png
+          if-no-files-found: ignore
+  atualizar:
+    if: >
+      github.ref_name == 'main' &&
+      (github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.workflow_id == 446482595))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+      pages: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: Testes-da-versão-01
+          fetch-depth: 0
+      - name: Selecionar artefato CVM de execucao confiavel
+        id: fonte
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          EVENT_RUN: ${{ github.event.workflow_run.id }}
+          EVENT_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/conferencia-fonte
+          if [[ "$EVENT" == "workflow_run" ]]; then
+            [[ "$EVENT_RUN" =~ ^[0-9]+$ ]]
+            runs="$EVENT_RUN"
+          else
+            runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/446482595/runs?branch=main&status=success&per_page=30" --jq '.workflow_runs[].id')
+          fi
+          for run in $runs; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > /tmp/conferencia-fonte/run.json
+            jq -e --arg repo "$GITHUB_REPOSITORY" '.workflow_id == 446482595 and .head_branch == "main" and .head_repository.full_name == $repo and .conclusion == "success"' /tmp/conferencia-fonte/run.json >/dev/null || continue
+            attempt=$(jq -r .run_attempt /tmp/conferencia-fonte/run.json)
+            if [[ "$EVENT" == "workflow_run" && "$attempt" != "$EVENT_ATTEMPT" ]]; then continue; fi
+            # Indicadores nao produzem artefato financeiro. Nao criar snapshot nesse caso.
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/attempts/$attempt/jobs" --jq '.jobs[] | select(.name=="cvm" and .conclusion=="success") | .id' > /tmp/conferencia-fonte/job
+            test -s /tmp/conferencia-fonte/job || continue
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/attempts/$attempt" > /tmp/conferencia-fonte/attempt.json
+            started=$(jq -r .run_started_at /tmp/conferencia-fonte/attempt.json)
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts" --jq '.artifacts' > /tmp/conferencia-fonte/artifacts.json
+            meta=$(jq -c --arg started "$started" --argjson run "$run" '[.[] | select(.name=="auditoria-financeira-v932-5" and .expired==false and .workflow_run.id==$run and .workflow_run.head_branch=="main" and .created_at >= $started and (.digest|test("^sha256:[a-f0-9]{64}$")))] | sort_by(.id) | last // empty' /tmp/conferencia-fonte/artifacts.json)
+            test -n "$meta" || continue
+            aid=$(jq -r .id <<< "$meta")
+            digest=$(jq -r .digest <<< "$meta" | cut -d: -f2)
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > /tmp/conferencia-fonte/source.zip
+            echo "$digest  /tmp/conferencia-fonte/source.zip" | sha256sum -c -
+            printf '%s\n' "$run" "$attempt" "$aid" "$digest" > /tmp/conferencia-fonte/meta
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+            exit 0
+          done
+          if [[ "$EVENT" == "workflow_run" && -s /tmp/conferencia-fonte/job ]]; then
+            echo "::error::Execucao CVM sem artefato verificavel; preservar a central anterior"
+            exit 1
+          fi
+          echo "Sem novo artefato CVM verificavel; nenhum dado foi alterado."
+      - name: Gerar e publicar apenas historico experimental
+        if: steps.fonte.outputs.ready == 'true'
+        id: dados
+        run: |
+          set -euo pipefail
+          mapfile -t meta < /tmp/conferencia-fonte/meta
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          base=$(git rev-parse HEAD)
+          for n in 1 2 3; do
+            git fetch origin refs/heads/Testes-da-versão-01
+            git reset --hard FETCH_HEAD
+            git diff --quiet "$base" HEAD -- laboratorio-integracao/gerar-conferencia-cvm.py laboratorio-integracao/teste-gerar-conferencia-cvm.py laboratorio-integracao/fila-homologacao-v933-3-1.json
+            python laboratorio-integracao/gerar-conferencia-cvm.py --archive /tmp/conferencia-fonte/source.zip --run "${meta[0]}" --attempt "${meta[1]}" --artifact "${meta[2]}" --sha256 "${meta[3]}" --queue laboratorio-integracao/fila-homologacao-v933-3-1.json --output conferencia-cvm-dados
+            python laboratorio-integracao/teste-gerar-conferencia-cvm.py
+            node --check conferencia-cvm.js
+            git add -- conferencia-cvm-dados/
+            if git diff --cached --quiet; then echo "Historico ja registrado"; exit 0; fi
+            git diff --cached --name-only | while IFS= read -r f; do
+              [[ "$f" == conferencia-cvm-dados/indice.json || "$f" =~ ^conferencia-cvm-dados/run-[0-9]+-[0-9]+\.json$ ]]
+            done
+            git diff --quiet
+            git commit -m 'Central CVM: registrar coleta experimental sem alterar catalogo'
+            if git push origin HEAD:refs/heads/Testes-da-versão-01; then echo 'changed=true' >> "$GITHUB_OUTPUT"; exit 0; fi
+            sleep "$n"
+          done
+          exit 1
+      - name: Solicitar Pages
+        if: steps.dados.outputs.changed == 'true' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
