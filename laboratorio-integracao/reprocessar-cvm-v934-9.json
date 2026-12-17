@@ -1,0 +1,10 @@
+{
+  "versao": "934.9",
+  "motivo": "Nova coleta apos auditoria nominal 5490",
+  "run_teste": 49967088334,
+  "commit_testado": "af98ded13fef8732de7d8f1b1aff401de7e39fda",
+  "commit_integrado": "1a683f6c01b0fa3eecbefef492665135446e4f59",
+  "homologado": false,
+  "aplicar": false,
+  "publicar": false
+}
