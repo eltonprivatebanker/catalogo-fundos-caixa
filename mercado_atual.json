@@ -1,5 +1,5 @@
 {
-    "atualizado_em": "17/12/2026 13:18:35",
+    "atualizado_em": "17/12/2026 15:27:40",
     "cards": {
         "selic_meta": {
             "valor": 13.75,
@@ -5211,31 +5211,31 @@
             "nota": "TR + 0,50% a.m. — independente da Selic"
         },
         "ouro": {
-            "valor": 679.3006,
+            "valor": 687.4922,
             "unidade": "R$/g",
-            "cotacao_usd_onca": 3690.2,
-            "variacao_mensal": 3.85,
-            "acum_ano": -11.55,
-            "acum_12m": -11.55,
-            "acum_24m": 29.2,
-            "acum_36m": 110.65,
+            "cotacao_usd_onca": 3734.7,
+            "variacao_mensal": 5.1,
+            "acum_ano": -10.48,
+            "acum_12m": -10.48,
+            "acum_24m": 30.75,
+            "acum_36m": 113.19,
             "data_ref_ouro": "2026-12-17",
             "data_ref_ptax": "2026-12-17",
             "fonte": "Yahoo Finance GC=F (futuro COMEX) + BCB PTAX venda",
             "fallback": false
         },
         "ibovespa": {
-            "atual": 165429.91,
+            "atual": 165103.8,
             "anterior": 178348.0,
-            "variacao_mensal": -7.24,
+            "variacao_mensal": -7.43,
             "fechamento_mes_anterior": 178348.0,
             "fechamento_mes_base": 167922.0,
             "variacao_mes_fechado": 6.21,
-            "variacao_mes_atual": -7.24,
-            "acum_ano": 2.67,
-            "acum_12m": 5.15,
-            "acum_24m": 32.66,
-            "acum_36m": 27.06,
+            "variacao_mes_atual": -7.43,
+            "acum_ano": 2.47,
+            "acum_12m": 4.94,
+            "acum_24m": 32.4,
+            "acum_36m": 26.81,
             "mes_anterior_label": "nov/2026",
             "mes_base_label": "out/2026",
             "data_mes_anterior": "2026-11-30",
@@ -5460,8 +5460,8 @@
                 {
                     "key": "2026-12",
                     "label": "dez/2026",
-                    "valor": -7.24,
-                    "fechamento": 165429.91
+                    "valor": -7.43,
+                    "fechamento": 165103.8
                 }
             ],
             "fonte": "Yahoo Finance"
@@ -6112,10 +6112,10 @@
             "label": "dez/2026",
             "cdi": 0.6112,
             "ipca": null,
-            "ibov": -7.24,
+            "ibov": -7.43,
             "dolar": 3.16,
-            "ouro": 3.85,
-            "ouro_usd": 0.67
+            "ouro": 5.1,
+            "ouro_usd": 1.88
         }
     ],
     "indices_mercado": {
@@ -6413,12 +6413,12 @@
             "fonte": "Yahoo Finance GC=F (futuro COMEX) + BCB PTAX venda",
             "nota": "Conversão indicativa; não representa ouro spot, preço de negociação ou rendimento líquido.",
             "gramas_por_onca_troy": 31.1034768,
-            "fechamento_atual": 679.3006,
+            "fechamento_atual": 687.4922,
             "data_atual": "2026-12-17",
             "competencia_atual": "2026-12",
             "data_ref_ouro": "2026-12-17",
             "data_ref_ptax": "2026-12-17",
-            "cotacao_usd_onca": 3690.2,
+            "cotacao_usd_onca": 3734.7,
             "ptax_brl_usd": 5.7256,
             "fechamento_mes_anterior": 654.1248,
             "data_mes_anterior": "2026-11-30",
@@ -6427,11 +6427,11 @@
             "mes_anterior_label": "nov/2026",
             "mes_base_label": "out/2026",
             "variacao_mes_fechado": -3.74,
-            "variacao_mes_atual": 3.85,
-            "acum_ano": -11.55,
-            "acum_12m": -11.55,
-            "acum_24m": 29.2,
-            "acum_36m": 110.65,
+            "variacao_mes_atual": 5.1,
+            "acum_ano": -10.48,
+            "acum_12m": -10.48,
+            "acum_24m": 30.75,
+            "acum_36m": 113.19,
             "base_ano": 767.9678,
             "base_12m": 767.9678,
             "base_24m": 525.7889,
@@ -6766,9 +6766,9 @@
                 {
                     "key": "2026-12",
                     "label": "dez/2026",
-                    "valor": 3.85,
-                    "fechamento": 679.3006,
-                    "cotacao_usd_onca": 3690.2,
+                    "valor": 5.1,
+                    "fechamento": 687.4922,
+                    "cotacao_usd_onca": 3734.7,
                     "ptax_brl_usd": 5.7256,
                     "data_ref_ptax": "2026-12-17"
                 }
@@ -6786,13 +6786,13 @@
             "fechamento_mes_base": 3898.9,
             "data_mes_base": "2026-10-30",
             "variacao_mes_fechado": -5.98,
-            "fechamento_atual": 3690.2,
+            "fechamento_atual": 3734.7,
             "data_atual": "2026-12-17",
-            "variacao_mes_atual": 0.67,
-            "acum_ano": -14.99,
-            "acum_12m": -15.63,
-            "acum_24m": 38.63,
-            "acum_36m": 81.27,
+            "variacao_mes_atual": 1.88,
+            "acum_ano": -13.97,
+            "acum_12m": -14.61,
+            "acum_24m": 40.3,
+            "acum_36m": 83.46,
             "base_ano": 4341.1,
             "base_12m": 4373.9,
             "base_24m": 2662.0,
@@ -7019,8 +7019,8 @@
                 {
                     "key": "2026-12",
                     "label": "dez/2026",
-                    "valor": 0.67,
-                    "fechamento": 3690.2
+                    "valor": 1.88,
+                    "fechamento": 3734.7
                 }
             ],
             "unidade": "USD/onça-troy",
@@ -7039,13 +7039,13 @@
             "fechamento_mes_base": 167922.0,
             "data_mes_base": "2026-10-30",
             "variacao_mes_fechado": 6.21,
-            "fechamento_atual": 165429.91,
+            "fechamento_atual": 165103.8,
             "data_atual": "2026-12-17",
-            "variacao_mes_atual": -7.24,
-            "acum_ano": 2.67,
-            "acum_12m": 5.15,
-            "acum_24m": 32.66,
-            "acum_36m": 27.06,
+            "variacao_mes_atual": -7.43,
+            "acum_ano": 2.47,
+            "acum_12m": 4.94,
+            "acum_24m": 32.4,
+            "acum_36m": 26.81,
             "base_ano": 161125.0,
             "base_12m": 157327.0,
             "base_24m": 124698.0,
@@ -7272,8 +7272,8 @@
                 {
                     "key": "2026-12",
                     "label": "dez/2026",
-                    "valor": -7.24,
-                    "fechamento": 165429.91
+                    "valor": -7.43,
+                    "fechamento": 165103.8
                 }
             ]
         },
@@ -7295,13 +7295,13 @@
             "fechamento_mes_base": 7580.07,
             "data_mes_base": "2026-10-30",
             "variacao_mes_fechado": -3.1,
-            "fechamento_atual": 7144.15,
+            "fechamento_atual": 7184.4,
             "data_atual": "2026-12-17",
-            "variacao_mes_atual": -2.73,
-            "acum_ano": 4.36,
-            "acum_12m": 6.29,
-            "acum_24m": 18.07,
-            "acum_36m": 51.39,
+            "variacao_mes_atual": -2.18,
+            "acum_ano": 4.95,
+            "acum_12m": 6.89,
+            "acum_24m": 18.74,
+            "acum_36m": 52.24,
             "base_ano": 6845.5,
             "base_12m": 6721.43,
             "base_24m": 6050.61,
@@ -7528,11 +7528,11 @@
                 {
                     "key": "2026-12",
                     "label": "dez/2026",
-                    "valor": -2.73,
-                    "fechamento": 7144.15
+                    "valor": -2.18,
+                    "fechamento": 7184.4
                 }
             ],
-            "fechamento_atual_brl": 40904.55,
+            "fechamento_atual_brl": 41135.0,
             "fechamento_mes_anterior_brl": 40763.99,
             "fechamento_mes_base_brl": 41093.08,
             "base_ano_brl": 37666.68,
@@ -7540,11 +7540,11 @@
             "base_24m_brl": 37467.19,
             "base_36m_brl": 22847.01,
             "variacao_mes_fechado_brl": -0.8,
-            "variacao_mes_atual_brl": 0.34,
-            "acum_ano_brl": 8.6,
-            "acum_12m_brl": 10.6,
-            "acum_24m_brl": 9.17,
-            "acum_36m_brl": 79.04
+            "variacao_mes_atual_brl": 0.91,
+            "acum_ano_brl": 9.21,
+            "acum_12m_brl": 11.22,
+            "acum_24m_brl": 9.79,
+            "acum_36m_brl": 80.05
         },
         "dow_jones": {
             "nome": "Dow Jones",
@@ -7557,13 +7557,13 @@
             "fechamento_mes_base": 51770.31,
             "data_mes_base": "2026-10-30",
             "variacao_mes_fechado": -1.83,
-            "fechamento_atual": 48696.1,
+            "fechamento_atual": 48914.47,
             "data_atual": "2026-12-17",
-            "variacao_mes_atual": -4.19,
-            "acum_ano": 1.32,
-            "acum_12m": 1.69,
-            "acum_24m": 12.07,
-            "acum_36m": 30.53,
+            "variacao_mes_atual": -3.76,
+            "acum_ano": 1.77,
+            "acum_12m": 2.15,
+            "acum_24m": 12.58,
+            "acum_36m": 31.12,
             "base_ano": 48063.29,
             "base_12m": 47885.97,
             "base_24m": 43449.9,
@@ -7790,11 +7790,11 @@
                 {
                     "key": "2026-12",
                     "label": "dez/2026",
-                    "valor": -4.19,
-                    "fechamento": 48696.1
+                    "valor": -3.76,
+                    "fechamento": 48914.47
                 }
             ],
-            "fechamento_atual_brl": 278814.39,
+            "fechamento_atual_brl": 280064.69,
             "fechamento_mes_anterior_brl": 282076.78,
             "fechamento_mes_base_brl": 280657.2,
             "base_ano_brl": 264463.45,
@@ -7802,11 +7802,11 @@
             "base_24m_brl": 269054.82,
             "base_36m_brl": 180605.47,
             "variacao_mes_fechado_brl": 0.51,
-            "variacao_mes_atual_brl": -1.16,
-            "acum_ano_brl": 5.43,
-            "acum_12m_brl": 5.82,
-            "acum_24m_brl": 3.63,
-            "acum_36m_brl": 54.38
+            "variacao_mes_atual_brl": -0.71,
+            "acum_ano_brl": 5.9,
+            "acum_12m_brl": 6.29,
+            "acum_24m_brl": 4.09,
+            "acum_36m_brl": 55.07
         },
         "nasdaq": {
             "nome": "Nasdaq",
@@ -7819,13 +7819,13 @@
             "fechamento_mes_base": 25437.0,
             "data_mes_base": "2026-10-30",
             "variacao_mes_fechado": -3.77,
-            "fechamento_atual": 24204.22,
+            "fechamento_atual": 24372.77,
             "data_atual": "2026-12-17",
-            "variacao_mes_atual": -1.12,
-            "acum_ano": 4.14,
-            "acum_12m": 6.66,
-            "acum_24m": 20.36,
-            "acum_36m": 63.39,
+            "variacao_mes_atual": -0.43,
+            "acum_ano": 4.87,
+            "acum_12m": 7.4,
+            "acum_24m": 21.2,
+            "acum_36m": 64.53,
             "base_ano": 23241.99,
             "base_12m": 22693.32,
             "base_24m": 20109.06,
@@ -8052,11 +8052,11 @@
                 {
                     "key": "2026-12",
                     "label": "dez/2026",
-                    "valor": -1.12,
-                    "fechamento": 24204.22
+                    "valor": -0.43,
+                    "fechamento": 24372.77
                 }
             ],
-            "fechamento_atual_brl": 138583.68,
+            "fechamento_atual_brl": 139548.73,
             "fechamento_mes_anterior_brl": 135862.06,
             "fechamento_mes_base_brl": 137899.06,
             "base_ano_brl": 127886.73,
@@ -8064,18 +8064,18 @@
             "base_24m_brl": 124521.33,
             "base_36m_brl": 71718.63,
             "variacao_mes_fechado_brl": -1.48,
-            "variacao_mes_atual_brl": 2.0,
-            "acum_ano_brl": 8.36,
-            "acum_12m_brl": 10.98,
-            "acum_24m_brl": 11.29,
-            "acum_36m_brl": 93.23
+            "variacao_mes_atual_brl": 2.71,
+            "acum_ano_brl": 9.12,
+            "acum_12m_brl": 11.76,
+            "acum_24m_brl": 12.07,
+            "acum_36m_brl": 94.58
         }
     },
     "indices_internacionais": {
-        "sp500_usd": 7144.15,
-        "sp500_brl": 40904.55,
-        "dow_jones": 48696.1,
-        "nasdaq": 24204.22,
+        "sp500_usd": 7184.4,
+        "sp500_brl": 41135.0,
+        "dow_jones": 48914.47,
+        "nasdaq": 24372.77,
         "sp500": {
             "nome": "S&P 500",
             "ticker": "^GSPC",
@@ -8087,13 +8087,13 @@
             "fechamento_mes_base": 7580.07,
             "data_mes_base": "2026-10-30",
             "variacao_mes_fechado": -3.1,
-            "fechamento_atual": 7144.15,
+            "fechamento_atual": 7184.4,
             "data_atual": "2026-12-17",
-            "variacao_mes_atual": -2.73,
-            "acum_ano": 4.36,
-            "acum_12m": 6.29,
-            "acum_24m": 18.07,
-            "acum_36m": 51.39,
+            "variacao_mes_atual": -2.18,
+            "acum_ano": 4.95,
+            "acum_12m": 6.89,
+            "acum_24m": 18.74,
+            "acum_36m": 52.24,
             "base_ano": 6845.5,
             "base_12m": 6721.43,
             "base_24m": 6050.61,
@@ -8320,11 +8320,11 @@
                 {
                     "key": "2026-12",
                     "label": "dez/2026",
-                    "valor": -2.73,
-                    "fechamento": 7144.15
+                    "valor": -2.18,
+                    "fechamento": 7184.4
                 }
             ],
-            "fechamento_atual_brl": 40904.55,
+            "fechamento_atual_brl": 41135.0,
             "fechamento_mes_anterior_brl": 40763.99,
             "fechamento_mes_base_brl": 41093.08,
             "base_ano_brl": 37666.68,
@@ -8332,11 +8332,11 @@
             "base_24m_brl": 37467.19,
             "base_36m_brl": 22847.01,
             "variacao_mes_fechado_brl": -0.8,
-            "variacao_mes_atual_brl": 0.34,
-            "acum_ano_brl": 8.6,
-            "acum_12m_brl": 10.6,
-            "acum_24m_brl": 9.17,
-            "acum_36m_brl": 79.04
+            "variacao_mes_atual_brl": 0.91,
+            "acum_ano_brl": 9.21,
+            "acum_12m_brl": 11.22,
+            "acum_24m_brl": 9.79,
+            "acum_36m_brl": 80.05
         },
         "dow_jones_detalhado": {
             "nome": "Dow Jones",
@@ -8349,13 +8349,13 @@
             "fechamento_mes_base": 51770.31,
             "data_mes_base": "2026-10-30",
             "variacao_mes_fechado": -1.83,
-            "fechamento_atual": 48696.1,
+            "fechamento_atual": 48914.47,
             "data_atual": "2026-12-17",
-            "variacao_mes_atual": -4.19,
-            "acum_ano": 1.32,
-            "acum_12m": 1.69,
-            "acum_24m": 12.07,
-            "acum_36m": 30.53,
+            "variacao_mes_atual": -3.76,
+            "acum_ano": 1.77,
+            "acum_12m": 2.15,
+            "acum_24m": 12.58,
+            "acum_36m": 31.12,
             "base_ano": 48063.29,
             "base_12m": 47885.97,
             "base_24m": 43449.9,
@@ -8582,11 +8582,11 @@
                 {
                     "key": "2026-12",
                     "label": "dez/2026",
-                    "valor": -4.19,
-                    "fechamento": 48696.1
+                    "valor": -3.76,
+                    "fechamento": 48914.47
                 }
             ],
-            "fechamento_atual_brl": 278814.39,
+            "fechamento_atual_brl": 280064.69,
             "fechamento_mes_anterior_brl": 282076.78,
             "fechamento_mes_base_brl": 280657.2,
             "base_ano_brl": 264463.45,
@@ -8594,11 +8594,11 @@
             "base_24m_brl": 269054.82,
             "base_36m_brl": 180605.47,
             "variacao_mes_fechado_brl": 0.51,
-            "variacao_mes_atual_brl": -1.16,
-            "acum_ano_brl": 5.43,
-            "acum_12m_brl": 5.82,
-            "acum_24m_brl": 3.63,
-            "acum_36m_brl": 54.38
+            "variacao_mes_atual_brl": -0.71,
+            "acum_ano_brl": 5.9,
+            "acum_12m_brl": 6.29,
+            "acum_24m_brl": 4.09,
+            "acum_36m_brl": 55.07
         },
         "nasdaq_detalhado": {
             "nome": "Nasdaq",
@@ -8611,13 +8611,13 @@
             "fechamento_mes_base": 25437.0,
             "data_mes_base": "2026-10-30",
             "variacao_mes_fechado": -3.77,
-            "fechamento_atual": 24204.22,
+            "fechamento_atual": 24372.77,
             "data_atual": "2026-12-17",
-            "variacao_mes_atual": -1.12,
-            "acum_ano": 4.14,
-            "acum_12m": 6.66,
-            "acum_24m": 20.36,
-            "acum_36m": 63.39,
+            "variacao_mes_atual": -0.43,
+            "acum_ano": 4.87,
+            "acum_12m": 7.4,
+            "acum_24m": 21.2,
+            "acum_36m": 64.53,
             "base_ano": 23241.99,
             "base_12m": 22693.32,
             "base_24m": 20109.06,
@@ -8844,11 +8844,11 @@
                 {
                     "key": "2026-12",
                     "label": "dez/2026",
-                    "valor": -1.12,
-                    "fechamento": 24204.22
+                    "valor": -0.43,
+                    "fechamento": 24372.77
                 }
             ],
-            "fechamento_atual_brl": 138583.68,
+            "fechamento_atual_brl": 139548.73,
             "fechamento_mes_anterior_brl": 135862.06,
             "fechamento_mes_base_brl": 137899.06,
             "base_ano_brl": 127886.73,
@@ -8856,11 +8856,11 @@
             "base_24m_brl": 124521.33,
             "base_36m_brl": 71718.63,
             "variacao_mes_fechado_brl": -1.48,
-            "variacao_mes_atual_brl": 2.0,
-            "acum_ano_brl": 8.36,
-            "acum_12m_brl": 10.98,
-            "acum_24m_brl": 11.29,
-            "acum_36m_brl": 93.23
+            "variacao_mes_atual_brl": 2.71,
+            "acum_ano_brl": 9.12,
+            "acum_12m_brl": 11.76,
+            "acum_24m_brl": 12.07,
+            "acum_36m_brl": 94.58
         }
     },
     "ptax_historico": [
@@ -9162,7 +9162,7 @@
         }
     ],
     "focus": {
-        "data_coleta": "17/12/2026 13:18",
+        "data_coleta": "17/12/2026 15:27",
         "fonte": "odata",
         "IPCA": {
             "2026": {
