@@ -7,6 +7,7 @@ BASE=LAB/"previa-seletiva-v933-4"
 PUB=LAB/"publicacao-v934"
 M=runpy.run_path(str(LAB/"motor-seletivo-v933-4.py"))
 P2=runpy.run_path(str(LAB/"politica-p2-v934-4.py"))
+P1=runpy.run_path(str(LAB/"politica-saltos-v934-6.py"))
 def need(x,msg):
     if not x:raise ValueError(msg)
 def read(p):return json.loads(p.read_bytes())
@@ -83,7 +84,8 @@ oi=M["index"](old["registros"],"siico");ni=M["index"](payload["registros"],"siic
 need(oi.keys()==ni.keys(),"Inventario mudou")
 allowed={r["siico"] for r in M["read"](LAB/"auditoria-p3-v933-3-4.json",blob="6928426780496e7070ce2e3dc74bc5a5f0ff2ea5")["registros"] if r["estado_financeiro"]=="evidencias_financeiras_conferidas"}
 need(len(allowed)==136 and not allowed.intersection(P2["ROWS"]),"Lote inicial divergente")
-allowed.update(P2["ROWS"]);need(len(allowed)==147,"Lote autorizado divergente")
+allowed.update(P2["ROWS"]);need(len(allowed)==147 and not allowed.intersection(P1["ROWS"]),"Lote anterior divergente")
+allowed.update(P1["ROWS"]);need(len(allowed)==153,"Lote autorizado divergente")
 def validate_transition(prior,candidate,report):
     old=get(prior);payload=get(candidate)
     oi=M["index"](old["registros"],"siico");ni=M["index"](payload["registros"],"siico")
@@ -101,6 +103,19 @@ def validate_transition(prior,candidate,report):
         row=evidence_rows[s]
         effective,proof=P2["effective_old"](a,z,report["run_origem"],report["tentativa"],report.get("sha256_payload_origem"))
         need(effective is not None and row.get("autorizacao_v934_4")==proof,"Autorizacao P2 ausente/divergente "+s)
+        effective,p1proof=P1["effective_old"](effective,z,report["run_origem"],report["tentativa"],report.get("sha256_payload_origem"))
+        need(effective is not None and row.get("autorizacao_v934_6")==p1proof,"Autorizacao de salto ausente/divergente "+s)
+        if s in P1["ROWS"]:
+            event=P1["event_for"](effective,z)
+            need(event is not None,"Identidade do salto divergente "+s)
+            confirmed=row.get("saltos_reconciliados")
+            need(confirmed in ([],[event]),"Salto nao autorizado "+s)
+            # While the historical event is within the collected window, the
+            # cycle must provide the exact reconciled event proof.
+            if report["evidencias"]["inicio"]<=event["base"] and z["data_referencia_financeira"]>=event["fim"]:
+                need(confirmed==[event],"Prova obrigatoria do salto ausente "+s)
+        else:
+            need(not row.get("saltos_reconciliados"),"Salto fora do lote "+s)
         transition=M["reconcile_identity"](effective,z)
         need(transition is not None and row.get("reconciliacao_cadastral")==transition,"Reconciliacao cadastral ausente/divergente "+s)
         need(row.get("verificacao_serie")=={"executada":True,"aprovada":True,"resultado":"ok"} and row["referencia"]==row["candidata"]==z["data_referencia_financeira"],"Serie nao validada "+s)
