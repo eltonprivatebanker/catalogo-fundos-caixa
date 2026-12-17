@@ -40,7 +40,7 @@ const root="http://127.0.0.1:8765/index.html";
   assert.equal(compare,1);
   // Tampered quote-only overlay must not cause loss of the existing financial data.
   await p.route("**/conferencia-cvm-dados/cotas-pontuais-run-*.json",r=>r.fulfill({status:200,body:"{}",contentType:"application/json"}));
-  await p.goto(root+"#catalogo",{waitUntil:"domcontentloaded"});await p.waitForFunction(()=>window.__V932_AUDIT__?.total===210&&window.__V9352_QUOTE_AUDIT__?.estado==="preservado",{},{timeout:90000});
+  await p.goto(root+"?teste=cota-adulterada#catalogo",{waitUntil:"domcontentloaded"});await p.waitForFunction(()=>window.__V932_AUDIT__?.total===210&&window.__V9352_QUOTE_AUDIT__?.estado==="preservado",{},{timeout:90000});
   assert.equal(await p.locator(".v9352-quote").count(),0);assert.equal(await p.evaluate(()=>window.__V932_AUDIT__.snapshotHash),published.sha256_payload);
   console.log("V935.2 desktop/mobile: cobertura, busca, cotas, subclasse, retorno, ranking, comparador, integridade OK",width);
   await c.close();
