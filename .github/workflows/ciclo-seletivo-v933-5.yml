@@ -11,7 +11,7 @@ on:
     inputs:
       run_id:
         description: Execucao CVM de origem
-        default: '49964528791'
+        default: '49968168782'
         required: true
 permissions:
   contents: write
@@ -44,7 +44,7 @@ jobs:
           MANUAL_RUN: ${{ inputs.run_id }}
         run: |
           set -euo pipefail
-          run="${EVENT_RUN:-${MANUAL_RUN:-49964528791}}"
+          run="${EVENT_RUN:-${MANUAL_RUN:-49968168782}}"
           [[ "$run" =~ ^[0-9]+$ ]]
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > /tmp/run.json
           jq -e --arg repo "$GITHUB_REPOSITORY" '.conclusion=="success" and .head_branch=="main" and .head_repository.full_name==$repo and .path==".github/workflows/atualizacao-v932-2.yml"' /tmp/run.json >/dev/null
@@ -130,7 +130,7 @@ jobs:
           for attempt in 1 2 3; do
             git fetch origin refs/heads/Testes-da-versão-01
             git reset --hard FETCH_HEAD
-            git diff --quiet "$source_sha" HEAD -- laboratorio-integracao/previa-seletiva-v933-4/ laboratorio-integracao/ciclo-seletivo-v933-5.py laboratorio-integracao/montar-previa-v933-5.py laboratorio-integracao/teste-navegador-v933-5.cjs laboratorio-integracao/motor-seletivo-v933-4.py laboratorio-integracao/auditoria-p3-v933-3-4.json laboratorio-integracao/politica-p2-v934-4.py laboratorio-integracao/autorizacao-p2-v934-4.json laboratorio-integracao/politica-saltos-v934-6.py laboratorio-integracao/autorizacao-saltos-v934-6.json laboratorio-integracao/politica-saltos-v934-7.py laboratorio-integracao/autorizacao-saltos-v934-7.json laboratorio-integracao/politica-estruturado-v934-8.py laboratorio-integracao/autorizacao-estruturado-v934-8.json laboratorio-integracao/politica-ancoras-v934-9.py laboratorio-integracao/autorizacao-ancoras-v934-9.json previa-financeira-v933-4.html previa-financeira-v933-5.html app-previa-financeira-v932-9-5.js laboratorio-integracao/carregador-dinamico-v932-9-5.mjs laboratorio-integracao/modelo-interface-financeira-v932-9-5.mjs
+            git diff --quiet "$source_sha" HEAD -- laboratorio-integracao/previa-seletiva-v933-4/ laboratorio-integracao/ciclo-seletivo-v933-5.py laboratorio-integracao/montar-previa-v933-5.py laboratorio-integracao/teste-navegador-v933-5.cjs laboratorio-integracao/motor-seletivo-v933-4.py laboratorio-integracao/auditoria-p3-v933-3-4.json laboratorio-integracao/politica-p2-v934-4.py laboratorio-integracao/autorizacao-p2-v934-4.json laboratorio-integracao/politica-saltos-v934-6.py laboratorio-integracao/autorizacao-saltos-v934-6.json laboratorio-integracao/politica-saltos-v934-7.py laboratorio-integracao/autorizacao-saltos-v934-7.json laboratorio-integracao/politica-estruturado-v934-8.py laboratorio-integracao/autorizacao-estruturado-v934-8.json laboratorio-integracao/politica-ancoras-v934-9.py laboratorio-integracao/autorizacao-ancoras-v934-9.json laboratorio-integracao/politica-ancoras-v935.py laboratorio-integracao/autorizacao-ancoras-v935.json previa-financeira-v933-4.html previa-financeira-v933-5.html app-previa-financeira-v932-9-5.js laboratorio-integracao/carregador-dinamico-v932-9-5.mjs laboratorio-integracao/modelo-interface-financeira-v932-9-5.mjs
             cp -a /tmp/piloto/. .
             git add -- previa-financeira-v933-5.html laboratorio-integracao/previa-seletiva-v933-4/
             if git diff --cached --quiet; then exit 0; fi
