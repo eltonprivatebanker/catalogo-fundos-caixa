@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main, conferencia-cvm-v934-3]
-    paths: ['.github/workflows/conferencia-cvm-v934-3.yml']
+    paths: ['.github/workflows/conferencia-cvm-v934-3.yml', 'conferencia-cvm.html', 'conferencia-cvm.js', 'laboratorio-integracao/teste-conferencia-cvm.cjs']
 permissions:
   contents: read
   actions: read
@@ -26,6 +26,7 @@ jobs:
           node-version: '22'
       - name: Validar gerador e historico
         run: |
+          python laboratorio-integracao/importar-conferencia-historica.py
           python laboratorio-integracao/teste-gerar-conferencia-cvm.py
           node --check conferencia-cvm.js
       - name: Conferencia desktop e mobile
