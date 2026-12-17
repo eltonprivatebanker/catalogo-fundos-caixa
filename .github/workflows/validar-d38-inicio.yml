@@ -34,20 +34,20 @@ jobs:
               for(const width of [1440,1920,390]){
                 const mobile=width===390;
                 const ctx=await browser.newContext({viewport:{width,height:900},isMobile:mobile,hasTouch:mobile,serviceWorkers:'block'});
-                const p=await ctx.newPage();
                 async function open(route,before=false){
-                  await p.unroute('**/index.html');
+                  const p=await ctx.newPage();
                   if(before)await p.route('**/index.html',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:baseline}));
                   await p.goto('http://127.0.0.1:8765/index.html#'+route,{waitUntil:'domcontentloaded'});
                   await p.waitForFunction(()=>window.__V932_AUDIT__?.total===210&&typeof allRows!=='undefined'&&allRows.length===210,{},{timeout:90000});
                   await p.waitForFunction(v=>document.documentElement.dataset.v875View===v,route);
                   if(!mobile) await p.locator(route==='inicio'?'#desktopHomeSearchD01':'#desktopCatalogTitleD021').waitFor({state:'visible'});
                   await p.waitForTimeout(1000);
-                  return p.evaluate(route=>{
+                  const result=await p.evaluate(route=>{
                     const rect=s=>{const e=document.querySelector(s);if(!e)return null;const r=e.getBoundingClientRect(),c=getComputedStyle(e);return {x:r.x,y:r.y,w:r.width,h:r.height,font:c.fontSize,weight:c.fontWeight,line:c.lineHeight,letter:c.letterSpacing,min:c.minHeight,display:c.display};};
                     const home=route==='inicio',bar=home?'#topo>header.site-header-clean':'#desktopCatalogTitleD021';
                     return {desktop:document.documentElement.hasAttribute('data-d06-desktop'),header:rect(bar),icon:rect(bar+(home?' .brand-logo':'>span')),title:rect(bar+' h1'),stage:rect('#v877-stage'),card:rect(home?'#desktopHomeSearchD01':'#fundFilterShell'),homeCard:rect('#v875-home .v875-workcard')};
                   },route);
+                  await p.close();return result;
                 }
                 const before=await open('inicio',true),after=await open('inicio');
                 console.log('INICIO',width,JSON.stringify({before,after}));
@@ -67,6 +67,7 @@ jobs:
                   assert.ok(Math.abs(after.title.y-cat.title.y)<=2,'home/catalog title top');
                   assert.ok(Math.abs(after.icon.x-cat.icon.x)<=2,'home/catalog icon x');
                   assert.ok(Math.abs(after.title.x-cat.title.x)<=2,'home/catalog title x');
+                  assert.ok(Math.abs(after.card.y-(after.header.y+after.header.h)-(cat.card.y-(cat.header.y+cat.header.h)))<=3,'comparable gap to content');
                 }
                 await ctx.close();
               }
