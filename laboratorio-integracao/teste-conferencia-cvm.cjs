@@ -17,7 +17,7 @@ const current=JSON.parse(fs.readFileSync('conferencia-cvm-dados/'+index.snapshot
   // A cota nova e a serie historica sao diferentes eixos; as rentabilidades nao vazam no CSV.
   await p.locator('#filter').selectOption('exact-newer');
   const newer=await p.locator('#body tr').count();
-  if(current.run_id===49970603736&&base.run_id===49970603736)assert.equal(newer,30);
+  if(current.run_id===49970603736&&base.run_id===49970603736){assert.equal(newer,0);assert.deepEqual(counts,['210','204','204','0']);}
   for(const tr of await p.locator('#body tr').all()){
     assert.match(await tr.locator('td').nth(9).innerText(),/CNPJ coincide · cota mais recente localizada/);
     for(let i=5;i<=8;i++)assert.equal(await tr.locator('td').nth(i).textContent(),'—');
@@ -26,10 +26,23 @@ const current=JSON.parse(fs.readFileSync('conferencia-cvm-dados/'+index.snapshot
     const dl=await Promise.all([p.waitForEvent('download'),p.locator('#csv').click()]);
     assert.match(fs.readFileSync(await dl[0].path(),'utf8'),/Identidade da cota/);
   }
-  await p.locator('#filter').selectOption('identity-review');
+  await p.locator('#filter').selectOption('pontual-integrada');
   if(current.run_id===49970603736&&base.run_id===49970603736){
+    assert.equal(await p.locator('#body tr').count(),31);
+    assert.match(await p.locator('#quoteMeta').textContent(),/31 cotas pontuais.*173 séries/);
+    for(const tr of await p.locator('#body tr').all()){
+      assert.match(await tr.locator('td').nth(1).innerText(),/14\/12\/2026.*Série: 08\/12\/2026/s);
+      for(let i=5;i<=8;i++)assert.equal(await tr.locator('td').nth(i).textContent(),'—');
+    }
     await p.locator('#q').fill('8515');assert.equal(await p.locator('#body tr').count(),1);
-    assert.match(await p.locator('#body tr').innerText(),/conferir subclasse/);assert.equal(await p.locator('#body input').isDisabled(),true);
+    assert.match(await p.locator('#body tr').innerText(),/subclasse 7TMPF1787344237/);
+    assert.equal(await p.locator('#body input').isDisabled(),false);
+    const cvm=await p.locator('#body tr td').nth(4).textContent();
+    assert.equal(await p.locator('#body tr td').nth(2).textContent(),cvm);
+    const dl=await Promise.all([p.waitForEvent('download'),p.locator('#csv').click()]);
+    const csv=fs.readFileSync(await dl[0].path(),'utf8');
+    assert.match(csv,/Data série financeira do catálogo/);assert.match(csv,/08\/12\/2026/);
+    assert.match(csv,/Cota coincide · série em conferência/);
     await p.locator('#q').fill('');
   }
   await p.locator('#filter').selectOption('all');
@@ -71,7 +84,13 @@ const current=JSON.parse(fs.readFileSync('conferencia-cvm-dados/'+index.snapshot
   const broken=await browser.newPage();await broken.route('**/conferencia-cvm-dados/run-*.json',route=>route.fulfill({status:200,contentType:'application/json',body:'{}'}));
   await broken.goto(root+'conferencia-cvm.html');await broken.waitForFunction(()=>document.querySelector('#meta').textContent.includes('Integridade'));
   assert.equal(await broken.locator('#body tr').count(),0);assert.equal(await broken.locator('#csv').isDisabled(),true);
+  // Camada pontual adulterada: preserva series e nao finge coincidencia.
+  const partial=await browser.newPage();await partial.route('**/conferencia-cvm-dados/cotas-pontuais-run-*.json',r=>r.fulfill({status:200,contentType:'application/json',body:'{}'}));
+  await partial.goto(root+'conferencia-cvm.html');await partial.waitForFunction(()=>document.querySelector('#total').textContent==='210');
+  assert.match(await partial.locator('#catalogMeta').textContent(),/Cotas pontuais indisponíveis/);
+  if(current.run_id===49970603736&&base.run_id===49970603736)assert.deepEqual(await partial.locator('.stats strong').allTextContents(),['210','204','173','31']);
   console.log('Central: busca, 210 produtos, base atual, filtro, CSV, mobile e proteção de integridade OK',counts);
  } finally {await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
+
 

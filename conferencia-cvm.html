@@ -15,18 +15,19 @@
 <div class="stat"><span>Produtos</span><strong id="total">—</strong></div>
 <div class="stat"><span>Cotas localizadas na CVM</span><strong id="available">—</strong></div>
 <div class="stat"><span>Cota coincide com catálogo atual</span><strong id="matching">—</strong></div>
-<div class="stat"><span>Cotas diferentes ou mais recentes</span><strong id="pending">—</strong></div>
+<div class="stat"><span>Cotas ainda diferentes do catálogo</span><strong id="pending">—</strong></div>
 </div>
 <p id="quoteMeta" role="status" aria-live="polite"></p><p id="catalogMeta" role="status">Consultando a base atual do catálogo…</p>
 <div class="toolbar">
 <div class="control history"><label for="history">Referência da coleta</label><select id="history" disabled></select></div>
 <div class="control search"><label for="q">Busca</label><input type="search" id="q" placeholder="Nome, código SIICO ou CNPJ" autocomplete="off"></div>
-<div class="control"><label for="filter">Conferência</label><select id="filter"><option value="all">Todos os produtos</option><option value="matching">Coincide com catálogo</option><option value="pending">Diferente do catálogo atual</option><option value="exact-newer">Cota mais recente · CNPJ coincide</option><option value="identity-review">Identidade / subclasse em conferência</option><option value="missing">Sem cota CVM</option><option value="unknown">Comparação indisponível</option></select></div>
+<div class="control"><label for="filter">Conferência</label><select id="filter"><option value="all">Todos os produtos</option><option value="matching">Coincide com catálogo</option><option value="pending">Diferente do catálogo atual</option><option value="pontual-integrada">Cota pontual integrada · rentabilidade pendente</option><option value="exact-newer">Cota mais recente · CNPJ coincide</option><option value="identity-review">Identidade / subclasse em conferência</option><option value="missing">Sem cota CVM</option><option value="unknown">Comparação indisponível</option></select></div>
 <button id="csv" disabled>Exportar CSV</button><button id="reload" type="button">Verificar atualizações</button>
 </div>
 <p id="count" class="hint"></p>
-<div class="wrap" tabindex="0" aria-label="Tabela de conferência de cotas"><table><thead><tr><th>Fundo / SIICO / CNPJ</th><th>Referência catálogo atual</th><th>Cota catálogo atual</th><th>Data da cota CVM</th><th>Cota CVM localizada</th><th>Dia % (prévia)</th><th>Mês % (prévia)</th><th>Ano % (prévia)</th><th>12 meses % (prévia)</th><th>Conferência / Pendências</th><th>Cota banco (data CVM)</th><th>Dif. CVM − banco %</th></tr></thead><tbody id="body"></tbody></table></div>
-<p class="hint">A comparação com o catálogo sempre usa sua base atual, mesmo ao selecionar uma coleta histórica. Na última coleta, se a cota difere da base do catálogo, os retornos candidatos ficam ocultos até a conferência da série. CNPJ coincidente não implica homologação; subclasses exigem identificação adicional. A referência histórica mantém os retornos originais da coleta. Digite apenas a cota do banco para o mesmo fundo e data; o valor fica na memória desta página e não é enviado ao servidor.</p>
+<div class="wrap" tabindex="0" aria-label="Tabela de conferência de cotas"><table><thead><tr><th>Fundo / SIICO / CNPJ</th><th>Data cota exibida no catálogo</th><th>Cota exibida no catálogo</th><th>Data da cota CVM</th><th>Cota CVM localizada</th><th>Dia % (prévia)</th><th>Mês % (prévia)</th><th>Ano % (prévia)</th><th>12 meses % (prévia)</th><th>Conferência / Pendências</th><th>Cota banco (data CVM)</th><th>Dif. CVM − banco %</th></tr></thead><tbody id="body"></tbody></table></div>
+<p class="hint">A comparação com o catálogo sempre usa sua base atual, mesmo ao selecionar uma coleta histórica. A cota exibida inclui a camada pontual do catálogo, quando reproduzida na CVM. A data da série financeira aparece separadamente; os retornos candidatos ficam ocultos até a conferência da série, mesmo quando a cota coincide. CNPJ coincidente não implica homologação; subclasses exigem identificação adicional. A referência histórica mantém os retornos originais da coleta. Digite apenas a cota do banco para o mesmo fundo e data; o valor fica na memória desta página e não é enviado ao servidor.</p>
 <footer><p id="source"></p><p>Fontes: CVM e BCB/SGS. A fila de revisão é uma evidência histórica, não a aprovação comercial atual.</p></footer>
-</main><script src="./conferencia-cvm.js?v=935.1"></script></body></html>
+</main><script src="./conferencia-cvm.js?v=935.3"></script></body></html>
+
 
