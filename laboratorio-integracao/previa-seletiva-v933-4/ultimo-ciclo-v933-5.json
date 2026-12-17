@@ -1,139 +1,33 @@
 {
   "sha256_payload_origem": "a3d6ff63d0c7366cf82086679e844a0da4edda06e143ca27f697195a2b6a8ec2",
-  "sha256_payload_anterior": "bda1a8eee03e9561fe756fd189b2cde46457eaacd479b0231cb345af1f6e738c",
+  "sha256_payload_anterior": "144c3b81249842f5018fded27a2e154d224be256d96a6d290a425bf2a979275a",
   "sha256_payload_candidato": "144c3b81249842f5018fded27a2e154d224be256d96a6d290a425bf2a979275a",
   "verificacao_series": {
-    "executados": 1,
-    "aprovados": 1,
+    "executados": 0,
+    "aprovados": 0,
     "aliases_elegiveis": 12,
-    "aliases_executados": 1,
-    "aliases_aprovados": 1
+    "aliases_executados": 0,
+    "aliases_aprovados": 0
   },
   "versao": "933.5",
   "run_origem": 49964528791,
   "tentativa": 1,
-  "verificado_em": "2026-12-17T03:06:37.633616+00:00",
-  "atualizados": 1,
-  "preservados": 209,
-  "lote_elegivel": 171,
+  "verificado_em": "2026-12-17T03:24:46.334003+00:00",
+  "atualizados": 0,
+  "preservados": 210,
+  "lote_elegivel": 172,
   "datas_financeiras": {
     "2026-12-14": 171,
     "2026-12-08": 33,
     "sem_cota": 6
   },
   "decisoes": {
-    "sem_avanco": 170,
-    "fora_lote_P3": 39,
-    "atualizado": 1
+    "sem_avanco": 171,
+    "fora_lote_P3": 38,
+    "autorizacao_individual_incompativel": 1
   },
   "erro_fonte": null,
-  "evidencias": {
-    "calendario": {
-      "observadas": 277,
-      "esperadas_ajustadas": 277,
-      "extras_documentadas": [
-        "2025-12-24",
-        "2025-12-31"
-      ],
-      "fonte": "SGS 12 + calendario B3 de referencia",
-      "fonte_calendario_2027": "https://www.b3.com.br/data/files/30/44/54/98/ECAE1A108E6A2C1AAC094EA8/OC%20057-2026-VNC%20CALENDARIO%20DE%20FERIADOS%20EM%202027%20E%20FUNCIONAMENTO%20DA%20B3%20EM%2010022027%20QUARTAFEIRA%20DE%20CINZAS_PT.pdf"
-    },
-    "fonte_cdi": {
-      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?formato=json&dataInicial=04%2F11%2F2025&dataFinal=14%2F12%2F2026",
-      "sha256": "40be7285a7065c10968db6d4877eabef55acdec3728208a95ffe5e5f2a8448c2",
-      "bytes": 11358,
-      "observacoes": 277,
-      "unidade": "% a.d."
-    },
-    "fontes_cvm": [
-      {
-        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202511.zip",
-        "sha256": "4b67be52107576e0d8c51bf5018264eb89e815b4c28207785b0c3254ec3b83cb",
-        "last_modified": "Sat, 31 Oct 2026 09:24:51 GMT",
-        "bytes": 10343806
-      },
-      {
-        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202512.zip",
-        "sha256": "415363652777dd833ac1060429b4ad8f8f25acff98013477764996ff2fa7012b",
-        "last_modified": "Sat, 28 Nov 2026 09:24:48 GMT",
-        "bytes": 11937340
-      },
-      {
-        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202601.zip",
-        "sha256": "80b999cfaa79842be8e375cce2b81d9301ca550dd058cd869d3bd4535865fa0a",
-        "last_modified": "Sat, 12 Dec 2026 09:23:39 GMT",
-        "bytes": 11474245
-      },
-      {
-        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202602.zip",
-        "sha256": "830ad76c704e241d22ec1639b006ee62b81d02bf0d5e1749dcacc43a2c147731",
-        "last_modified": "Sat, 12 Dec 2026 09:20:59 GMT",
-        "bytes": 9942102
-      },
-      {
-        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202603.zip",
-        "sha256": "bf21a17ad51a089a7331e5df240a260c40adec9bd1ea4031a2e0b43cfa0d6ab7",
-        "last_modified": "Sat, 12 Dec 2026 09:18:45 GMT",
-        "bytes": 12157735
-      },
-      {
-        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202604.zip",
-        "sha256": "c837751910980f7401689b1772c5a697e5b928314f8a50e2f8af82eb845178ac",
-        "last_modified": "Sat, 12 Dec 2026 09:16:11 GMT",
-        "bytes": 11063699
-      },
-      {
-        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202605.zip",
-        "sha256": "94a2138113e482399e34b6054f7c0ca4bdd7c22f319197b947e8486992f03f38",
-        "last_modified": "Sat, 12 Dec 2026 09:13:50 GMT",
-        "bytes": 11074112
-      },
-      {
-        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202606.zip",
-        "sha256": "13b2eb39e9e808e872e8d3c929d3244a2f774aa179d7cc06d696f5fb53cfad3b",
-        "last_modified": "Sat, 12 Dec 2026 09:11:37 GMT",
-        "bytes": 11632719
-      },
-      {
-        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202607.zip",
-        "sha256": "71c873303f7c7387acb45f93dee80d9d5f2d542e8d0c97fbf6ad51e43ef3151b",
-        "last_modified": "Sat, 12 Dec 2026 09:09:28 GMT",
-        "bytes": 12658313
-      },
-      {
-        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202608.zip",
-        "sha256": "faeb874fa19d1152d2896d886e957dbd6900447db92b88b9cbde05130b25a9c1",
-        "last_modified": "Sat, 12 Dec 2026 09:07:07 GMT",
-        "bytes": 11618741
-      },
-      {
-        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202609.zip",
-        "sha256": "1a101a3e220d1beeca2ff132f0465e985484bdbc385a67dc3932d5541aaf1d7d",
-        "last_modified": "Sat, 12 Dec 2026 09:04:50 GMT",
-        "bytes": 11639451
-      },
-      {
-        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202610.zip",
-        "sha256": "bf11d4c2bc5d10cab1724e28e48f46a04e2fa45f026b8c6e1fb4fb40c1bda486",
-        "last_modified": "Sat, 12 Dec 2026 09:02:36 GMT",
-        "bytes": 11796417
-      },
-      {
-        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202611.zip",
-        "sha256": "f9eefc5705a110cdc9ae7e7838b4bbf485b6d11b8f164f500757981a00885bd1",
-        "last_modified": "Wed, 16 Dec 2026 03:57:33 GMT",
-        "bytes": 10640565
-      },
-      {
-        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202612.zip",
-        "sha256": "0200d0b0a4733ec4faa14a867e3b9bae73705fba4b3b363232c2bcc8dcfd4758",
-        "last_modified": "Wed, 16 Dec 2026 03:55:41 GMT",
-        "bytes": 5560383
-      }
-    ],
-    "inicio": "2025-11-04",
-    "fim": "2026-12-14"
-  },
+  "evidencias": {},
   "registros": [
     {
       "siico": "5395",
@@ -146,6 +40,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -164,6 +59,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -182,6 +78,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -200,6 +97,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -218,6 +116,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -236,6 +135,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -254,6 +154,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -272,6 +173,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -290,6 +192,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -308,6 +211,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -326,6 +230,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -344,6 +249,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -362,6 +268,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -380,6 +287,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -398,6 +306,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -416,6 +325,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -434,6 +344,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -452,6 +363,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -470,6 +382,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -488,6 +401,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -506,6 +420,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -524,6 +439,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -542,6 +458,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -560,6 +477,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -578,6 +496,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -596,6 +515,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -614,6 +534,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -632,6 +553,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -650,6 +572,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -668,6 +591,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -686,6 +610,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -704,6 +629,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -722,6 +648,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -731,7 +658,7 @@
     },
     {
       "siico": "5490",
-      "resultado": "fora_lote_P3",
+      "resultado": "autorizacao_individual_incompativel",
       "referencia": "2026-12-08",
       "candidata": "2026-12-08",
       "alias": false,
@@ -740,6 +667,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -758,6 +686,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -776,6 +705,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -794,6 +724,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -812,6 +743,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -830,6 +762,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -848,6 +781,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -866,6 +800,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -884,6 +819,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -902,6 +838,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -920,6 +857,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -938,6 +876,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -956,6 +895,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -974,6 +914,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -992,6 +933,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1010,6 +952,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1028,6 +971,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1046,6 +990,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1064,6 +1009,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1082,6 +1028,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1100,6 +1047,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1118,6 +1066,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1136,6 +1085,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1154,6 +1104,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1172,6 +1123,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1190,6 +1142,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1208,6 +1161,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1226,6 +1180,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1244,6 +1199,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1262,6 +1218,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1280,6 +1237,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1298,6 +1256,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1316,6 +1275,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1334,6 +1294,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1352,6 +1313,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1370,6 +1332,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1388,6 +1351,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1406,6 +1370,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1424,6 +1389,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1442,6 +1408,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1460,6 +1427,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1478,6 +1446,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1496,6 +1465,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1514,6 +1484,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1532,6 +1503,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1550,6 +1522,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1568,6 +1541,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1586,6 +1560,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1604,6 +1579,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1622,6 +1598,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1640,6 +1617,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1658,6 +1636,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1676,6 +1655,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1694,6 +1674,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1712,6 +1693,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1730,6 +1712,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1748,6 +1731,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1766,6 +1750,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1784,6 +1769,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1802,6 +1788,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1820,6 +1807,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1838,6 +1826,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1856,6 +1845,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1874,6 +1864,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1892,6 +1883,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1910,6 +1902,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1928,6 +1921,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1946,6 +1940,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1964,6 +1959,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -1982,6 +1978,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2000,6 +1997,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2009,36 +2007,21 @@
     },
     {
       "siico": "6608",
-      "resultado": "atualizado",
+      "resultado": "sem_avanco",
       "referencia": "2026-12-14",
       "candidata": "2026-12-14",
       "alias": true,
-      "reconciliacao_cadastral": {
-        "identidade_proposta": {
-          "id_registro_fundo": {
-            "anterior": "73625",
-            "atual": "73658"
-          },
-          "id_registro_classe": {
-            "anterior": "15082",
-            "atual": "15056"
-          }
-        }
-      },
+      "reconciliacao_cadastral": null,
       "autorizacao_v934_4": null,
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
-      "autorizacao_v934_8": {
-        "sha256_politica": "1a37fe902b6ecfff50e894008d1abc77eb8f2a25ee6b233e853d7b5028728dd9",
-        "tipo": "entrada_inicial_estruturado",
-        "sha256_linha_anterior": "92525638c7b2a2b16c6e275b1bad3b358ae5d7eb9ec936675e6d62e972719055",
-        "sha256_linha_candidata": "78a82c295dc9e7e1956c3e83d1030aff2180fe8398b468bffe0bb6b40480e91a"
-      },
+      "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": true,
-        "aprovada": true,
-        "resultado": "ok"
+        "executada": false,
+        "aprovada": false,
+        "resultado": "nao_executada"
       }
     },
     {
@@ -2052,6 +2035,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2070,6 +2054,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2088,6 +2073,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2106,6 +2092,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2124,6 +2111,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2142,6 +2130,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2160,6 +2149,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2178,6 +2168,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2196,6 +2187,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2214,6 +2206,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2232,6 +2225,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2250,6 +2244,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2268,6 +2263,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2286,6 +2282,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2304,6 +2301,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2322,6 +2320,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2340,6 +2339,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2358,6 +2358,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2376,6 +2377,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2394,6 +2396,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2412,6 +2415,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2430,6 +2434,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2448,6 +2453,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2466,6 +2472,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2484,6 +2491,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2502,6 +2510,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2520,6 +2529,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2538,6 +2548,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2556,6 +2567,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2574,6 +2586,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2592,6 +2605,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2610,6 +2624,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2628,6 +2643,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2646,6 +2662,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2664,6 +2681,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2682,6 +2700,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2700,6 +2719,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2718,6 +2738,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2736,6 +2757,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2754,6 +2776,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2772,6 +2795,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2790,6 +2814,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2808,6 +2833,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2826,6 +2852,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2844,6 +2871,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2862,6 +2890,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2880,6 +2909,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2898,6 +2928,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2916,6 +2947,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2934,6 +2966,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2952,6 +2985,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2970,6 +3004,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -2988,6 +3023,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3006,6 +3042,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3024,6 +3061,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3042,6 +3080,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3060,6 +3099,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3078,6 +3118,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3096,6 +3137,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3114,6 +3156,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3132,6 +3175,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3150,6 +3194,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3168,6 +3213,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3186,6 +3232,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3204,6 +3251,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3222,6 +3270,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3240,6 +3289,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3258,6 +3308,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3276,6 +3327,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3294,6 +3346,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3312,6 +3365,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3330,6 +3384,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3348,6 +3403,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3366,6 +3422,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3384,6 +3441,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3402,6 +3460,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3420,6 +3479,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3438,6 +3498,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3456,6 +3517,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3474,6 +3536,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3492,6 +3555,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3510,6 +3574,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3528,6 +3593,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3546,6 +3612,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3564,6 +3631,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3582,6 +3650,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3600,6 +3669,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3618,6 +3688,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3636,6 +3707,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3654,6 +3726,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3672,6 +3745,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3690,6 +3764,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3708,6 +3783,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3726,6 +3802,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3744,6 +3821,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3762,6 +3840,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3780,6 +3859,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3798,6 +3878,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3816,6 +3897,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3834,6 +3916,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3852,6 +3935,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3870,6 +3954,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3888,6 +3973,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3906,6 +3992,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
@@ -3924,6 +4011,7 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
+      "autorizacao_v934_9": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
         "executada": false,
