@@ -6,7 +6,7 @@ from decimal import Decimal, InvalidOperation
 from collections import defaultdict
 ROOT=Path(__file__).resolve().parent
 P=json.loads((ROOT/'fila-residual-v935.json').read_text())
-def git(*args):return subprocess.check_output(['git',*args],cwd=ROOT)
+def git(*args):return subprocess.check_output(['git',*args],cwd=ROOT.parent)
 def clean(x):return re.sub(r'\D','',str(x or ''))
 def dec(x,br=False):
  try:
