@@ -1,0 +1,42 @@
+name: V934.5 - Auditoria isolada de saltos
+on:
+  push:
+    branches: [auditoria-saltos-v934-5]
+    paths:
+      - 'laboratorio-integracao/auditar-saltos-v934-5.py'
+      - '.github/workflows/auditoria-saltos-v934-5.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  auditar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Artefatos imutaveis
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/v9345/source /tmp/v9345/prior
+          gh api repos/$GITHUB_REPOSITORY/actions/artifacts/17060700807/zip > /tmp/v9345/source.zip
+          gh api repos/$GITHUB_REPOSITORY/actions/artifacts/17061668408/zip > /tmp/v9345/prior.zip
+          echo '3733991a568bf68f2f4e35bb0c480c747474c7e77e02f498c6c2f36707405e0a  /tmp/v9345/source.zip' | sha256sum -c
+          echo 'df392244aa4145fcb6cf7addbd192d59add79eb01e9e0160956e4c6af1be1e96  /tmp/v9345/prior.zip' | sha256sum -c
+          unzip -q /tmp/v9345/source.zip -d /tmp/v9345/source
+          unzip -q /tmp/v9345/prior.zip -d /tmp/v9345/prior
+      - name: Recoletar e auditar sem autorizar publicacao
+        run: |
+          set -euo pipefail
+          command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils)
+          python -m py_compile laboratorio-integracao/auditar-saltos-v934-5.py
+          python laboratorio-integracao/auditar-saltos-v934-5.py /tmp/v9345/source /tmp/v9345/prior/relatorio-v934-3.json /tmp/v9345/out
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        with:
+          name: auditoria-saltos-v934-5
+          path: /tmp/v9345/out
+          retention-days: 14
