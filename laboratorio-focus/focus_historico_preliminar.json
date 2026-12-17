@@ -1,0 +1,150 @@
+{
+  "status": "base_documental_preliminar",
+  "metodologia": "Mediana do boletim de dezembro anterior; ainda não conciliada com a API diária",
+  "registros": [
+    {
+      "ano": 2009,
+      "data_referencia_focus": "2008-12-26",
+      "mediana_focus": 5,
+      "ipca_realizado": 4.31,
+      "pagina_focus": 2,
+      "fonte_focus": "https://www.bcb.gov.br/content/focus/focus/R20081226.pdf"
+    },
+    {
+      "ano": 2010,
+      "data_referencia_focus": "2009-12-31",
+      "mediana_focus": 4.5,
+      "ipca_realizado": 5.91,
+      "pagina_focus": 2,
+      "fonte_focus": "https://www.bcb.gov.br/content/focus/focus/R20091231.pdf"
+    },
+    {
+      "ano": 2011,
+      "data_referencia_focus": "2010-12-31",
+      "mediana_focus": 5.32,
+      "ipca_realizado": 6.5,
+      "pagina_focus": 2,
+      "fonte_focus": "https://www.bcb.gov.br/content/focus/focus/R20101231.pdf"
+    },
+    {
+      "ano": 2012,
+      "data_referencia_focus": "2011-12-30",
+      "mediana_focus": 5.32,
+      "ipca_realizado": 5.84,
+      "pagina_focus": 2,
+      "fonte_focus": "https://www.bcb.gov.br/content/focus/focus/R20111230.pdf"
+    },
+    {
+      "ano": 2013,
+      "data_referencia_focus": "2012-12-28",
+      "mediana_focus": 5.47,
+      "ipca_realizado": 5.91,
+      "pagina_focus": 2,
+      "fonte_focus": "https://www.bcb.gov.br/content/focus/focus/R20121228.pdf"
+    },
+    {
+      "ano": 2014,
+      "data_referencia_focus": "2013-12-27",
+      "mediana_focus": 5.98,
+      "ipca_realizado": 6.41,
+      "pagina_focus": 2,
+      "fonte_focus": "https://www.bcb.gov.br/content/focus/focus/R20131227.pdf"
+    },
+    {
+      "ano": 2015,
+      "data_referencia_focus": "2014-12-26",
+      "mediana_focus": 6.53,
+      "ipca_realizado": 10.67,
+      "pagina_focus": 2,
+      "fonte_focus": "https://www.bcb.gov.br/content/focus/focus/R20141226.pdf"
+    },
+    {
+      "ano": 2016,
+      "data_referencia_focus": "2015-12-31",
+      "mediana_focus": 6.87,
+      "ipca_realizado": 6.29,
+      "pagina_focus": 2,
+      "fonte_focus": "https://www.bcb.gov.br/content/focus/focus/R20151231.pdf"
+    },
+    {
+      "ano": 2017,
+      "data_referencia_focus": "2016-12-30",
+      "mediana_focus": 4.87,
+      "ipca_realizado": 2.95,
+      "pagina_focus": 2,
+      "fonte_focus": "https://www.bcb.gov.br/content/focus/focus/R20161230.pdf"
+    },
+    {
+      "ano": 2018,
+      "data_referencia_focus": "2017-12-29",
+      "mediana_focus": 3.96,
+      "ipca_realizado": 3.75,
+      "pagina_focus": 2,
+      "fonte_focus": "https://www.bcb.gov.br/content/focus/focus/R20171229.pdf"
+    },
+    {
+      "ano": 2019,
+      "data_referencia_focus": "2018-12-28",
+      "mediana_focus": 4.01,
+      "ipca_realizado": 4.31,
+      "pagina_focus": 1,
+      "fonte_focus": "https://www.bcb.gov.br/content/focus/focus/R20181228.pdf"
+    },
+    {
+      "ano": 2020,
+      "data_referencia_focus": "2019-12-27",
+      "mediana_focus": 3.61,
+      "ipca_realizado": 4.52,
+      "pagina_focus": 1,
+      "fonte_focus": "https://www.bcb.gov.br/content/focus/focus/R20191227.pdf"
+    },
+    {
+      "ano": 2021,
+      "data_referencia_focus": "2020-12-31",
+      "mediana_focus": 3.32,
+      "ipca_realizado": 10.06,
+      "pagina_focus": 1,
+      "fonte_focus": "https://www.bcb.gov.br/content/focus/focus/R20201231.pdf"
+    },
+    {
+      "ano": 2022,
+      "data_referencia_focus": "2021-12-31",
+      "mediana_focus": 5.03,
+      "ipca_realizado": 5.79,
+      "pagina_focus": 1,
+      "fonte_focus": "https://www.bcb.gov.br/content/focus/focus/R20211231.pdf"
+    },
+    {
+      "ano": 2023,
+      "data_referencia_focus": "2022-12-30",
+      "mediana_focus": 5.31,
+      "ipca_realizado": 4.62,
+      "pagina_focus": 1,
+      "fonte_focus": "https://www.bcb.gov.br/content/focus/focus/R20221230.pdf"
+    },
+    {
+      "ano": 2024,
+      "data_referencia_focus": "2023-12-29",
+      "mediana_focus": 3.9,
+      "ipca_realizado": 4.83,
+      "pagina_focus": 1,
+      "fonte_focus": "https://www.bcb.gov.br/content/focus/focus/R20231229.pdf"
+    },
+    {
+      "ano": 2025,
+      "data_referencia_focus": "2024-12-27",
+      "mediana_focus": 4.96,
+      "ipca_realizado": 4.26,
+      "pagina_focus": 1,
+      "fonte_focus": "https://www.bcb.gov.br/content/focus/focus/R20241227.pdf"
+    },
+    {
+      "ano": 2026,
+      "data_referencia_focus": "2025-12-26",
+      "mediana_focus": 4.05,
+      "ipca_realizado": null,
+      "pagina_focus": 1,
+      "fonte_focus": "https://www.bcb.gov.br/content/focus/focus/R20251226.pdf"
+    }
+  ]
+}
