@@ -1,0 +1,87 @@
+{
+  "versao": "935.0",
+  "siico": "7877",
+  "origem": {
+    "run": 49968168782,
+    "tentativa": 1,
+    "sha256_payload": "d62151e5999adef3c2f2adf47d05a1aea01d7c21c07ddcf4300fafa8195911d7",
+    "auditoria_run": 49969717114,
+    "auditoria_sha256": "0733737e56f8a132347661e49d8ce7c593a1023f3dad366df393a11ca2708b2d"
+  },
+  "sha256_anterior": "99b2b6beb7d9b51949871b29285af99f40c5da8abcbc9d4d57513c03411d4c76",
+  "sha256_candidata": "658534e50f456c9a09da96590721d52381e72efc2755ac26eef21e851f2cee99",
+  "sha256_preservada": "ee4a0b80e1d0162df3b40d9c269a5c46a689c8644589807777830c2b91142db2",
+  "sha256_reconciliacao": "816db0c2cba61322bf6aa721585b92c6c646c9b4f8956ac98c1fe25c716eccac",
+  "identidade_anterior": {
+    "cnpj_financeiro": "51408738000123",
+    "id_registro_fundo": "77960",
+    "id_registro_classe": "17394",
+    "id_subclasse": null,
+    "tipo_fundo": "FI",
+    "tipo_classe": "Classes de Cotas de Fundos FIF"
+  },
+  "identidade_proposta": {
+    "cnpj_financeiro": "51408738000123",
+    "id_registro_fundo": "77993",
+    "id_registro_classe": "17364",
+    "id_subclasse": null,
+    "tipo_fundo": "FI",
+    "tipo_classe": "Classes de Cotas de Fundos FIF"
+  },
+  "nome": "CAIXA FIC FIF FOF SMART LONG SHORT LP RESP LTDA",
+  "evidencia": {
+    "fonte": "ANBIMA Data - dados informados pelos responsaveis do fundo; nao verificados pela ANBIMA",
+    "url": "https://data.anbima.com.br/fundos/C0000713783/dados-periodicos",
+    "cnpj": "51408738000123",
+    "codigo_anbima": "C0000713783",
+    "consultado_em": "2026-12-17",
+    "atualizado_na_fonte": "2026-12-16 16:05",
+    "data": "2026-11-17",
+    "asset_original": "1.296548",
+    "cvm": "1.295924000000",
+    "cotas_anbima": {
+      "2026-11-16": "1.296628",
+      "2026-11-17": "1.295924",
+      "2026-12-08": "1.303721",
+      "2026-12-14": "1.308746"
+    },
+    "homologado": false
+  },
+  "ancoras": [
+    {
+      "data": "2026-11-17",
+      "asset": "1.296548",
+      "cvm": "1.295924000000",
+      "status": "divergente"
+    },
+    {
+      "data": "2026-11-16",
+      "asset": "1.296628",
+      "cvm": "1.296628000000",
+      "status": "exata"
+    },
+    {
+      "data": "2026-10-30",
+      "asset": "1.286417",
+      "cvm": "1.286417000000",
+      "status": "exata"
+    },
+    {
+      "data": "2025-12-31",
+      "asset": "1.221329",
+      "cvm": "1.221329000000",
+      "status": "exata"
+    },
+    {
+      "data": "2025-11-18",
+      "asset": "1.204809",
+      "cvm": "1.204809000000",
+      "status": "exata"
+    }
+  ],
+  "cota_publica": "1.303721000000",
+  "alias_sha256": "7645e74ba6a40bf5cf9fd84ce72632621a2109f4627400061ebee6192653de87",
+  "homologado": false,
+  "publicar": false,
+  "aplicar": false
+}
