@@ -1,5 +1,5 @@
 {
-  "sha256_payload_origem": "b9bb874f92b5b2b558f3f7e87be36fbb1d6b0a15ca176cbd63077cd8f56e0387",
+  "sha256_payload_origem": "a3d6ff63d0c7366cf82086679e844a0da4edda06e143ca27f697195a2b6a8ec2",
   "sha256_payload_anterior": "144c3b81249842f5018fded27a2e154d224be256d96a6d290a425bf2a979275a",
   "sha256_payload_candidato": "144c3b81249842f5018fded27a2e154d224be256d96a6d290a425bf2a979275a",
   "verificacao_series": {
@@ -10,9 +10,9 @@
     "aliases_aprovados": 0
   },
   "versao": "933.5",
-  "run_origem": 49967815410,
+  "run_origem": 49964528791,
   "tentativa": 1,
-  "verificado_em": "2026-12-17T03:29:09.080122+00:00",
+  "verificado_em": "2026-12-17T03:30:49.304781+00:00",
   "atualizados": 0,
   "preservados": 210,
   "lote_elegivel": 172,
@@ -24,7 +24,7 @@
   "decisoes": {
     "sem_avanco": 171,
     "fora_lote_P3": 38,
-    "autorizacao_individual_incompativel": 1
+    "aguardar_nova_execucao_cvm": 1
   },
   "erro_fonte": null,
   "evidencias": {},
@@ -658,9 +658,9 @@
     },
     {
       "siico": "5490",
-      "resultado": "autorizacao_individual_incompativel",
+      "resultado": "aguardar_nova_execucao_cvm",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-08",
+      "candidata": "2026-12-14",
       "alias": false,
       "reconciliacao_cadastral": null,
       "autorizacao_v934_4": null,
