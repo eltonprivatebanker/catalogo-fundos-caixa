@@ -28,13 +28,13 @@ def quote_proof(s,row,arch):
         arch["codfundo"]==s and re.sub(r"\D","",arch["CNPJ"])==row["cnpj_caixa"] and
         arch["Data Base Consulta"]==arch["Data Rentabilidade Ref"]=="17/11/2026" and
         arch["Fallback Rentabilidade"]==arch["Alerta Rentabilidade Defasada"]=="Não" and
-        arch["Dias Úteis Fallback"]=="0" and Decimal(arch["Cota (R$)"].replace(",","."))==Decimal(a["cvm"]))
+        arch["Dias Úteis Fallback"]=="0" and Decimal(arch["Cota (R$)"].replace(".","").replace(",","."))==Decimal(a["cvm"]))
 audit=[]
 for s in sorted(ids):
     z=ri[s];a=next(x for x in z["asset"]["ancoras"] if x["data"]=="2026-11-17")
     ar=[x for x in rows if x["codfundo"]==s];need(len(ar)<=1,"Duplicidade arquivo")
     arch=ar[0] if ar else None
-    match=bool(arch and arch["Data Rentabilidade Ref"]=="17/11/2026" and re.sub(r"\D","",arch["CNPJ"])==z["cnpj_caixa"] and Decimal(arch["Cota (R$)"].replace(",","."))==Decimal(a["cvm"]))
+    match=bool(arch and arch["Data Rentabilidade Ref"]=="17/11/2026" and re.sub(r"\D","",arch["CNPJ"])==z["cnpj_caixa"] and Decimal(arch["Cota (R$)"].replace(".","").replace(",","."))==Decimal(a["cvm"]))
     audit.append({"siico":s,"cnpj":z["cnpj_caixa"],"nome":z["nome_caixa"],"asset":a["asset"],"cvm":a["cvm"],"tabela_publica_arquivada":arch["Cota (R$)"] if arch else None,"coincidencia":match,"resultado":"recoleta_isolada" if match else "preservar"})
 need([x["siico"] for x in audit if x["coincidencia"]]==["5490"],"Escopo mudou")
 s="5490";old=oi[s];z=ri[s];r=ci[s];arch=next(x for x in rows if x["codfundo"]==s)
