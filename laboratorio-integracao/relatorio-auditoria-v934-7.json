@@ -1,0 +1,1965 @@
+{
+  "versao": "934.7",
+  "origem": {
+    "commit_asset": "42795cdaefb6e254ec088eff9fb9161c29f0f0e4",
+    "blob_asset": "de8e54839d7d3626777c372166a0f10931da1a6d",
+    "run_auditoria": 49947862588,
+    "artefato_auditoria": 17066264737,
+    "sha256_artefato_auditoria": "bdcb7488d91ab17c598fb43ef85a59c141c78df32317bde5fdaaa5415ce57159",
+    "run_cvm": 49960902927,
+    "tentativa_cvm": 1,
+    "sha256_candidato": "bd4186f8454fbcb8cbc99b5ad5a5389a310e49090ca3f16a448c986ac041317e",
+    "sha256_publicado": "3d587b473cc47d8b6f3d1771340491081689c5c78b1d762af8403ae9fc15bd65"
+  },
+  "registros": [
+    {
+      "id": "5251",
+      "nome": "CAIXA FMP FGTS CL ABSOLUTO - RESP LTDA",
+      "diag": "salto_reproduzido_atribuicao_pendente",
+      "docs": [],
+      "dates": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "21.515205000000",
+          "q1": "16.152932000000",
+          "percent": "-24.92317874730917042156930413",
+          "asset": true
+        }
+      ],
+      "asset_28_10": {
+        "siico": "5251",
+        "cnpj": "04602186000100",
+        "nome": "CAIXA FMP FGTS CL ABSOLUTO - RESP LTDA",
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "q0": 21.515205,
+        "q1": 16.152932,
+        "ret": -24.92317874730917
+      },
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "15.246202",
+          "cvm": "15.246202000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "15.17111",
+          "cvm": "15.171110000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "14.496734",
+          "cvm": "14.496734000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "16.865921",
+          "cvm": "16.865921000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "16.276325",
+          "cvm": "16.276325000000",
+          "status": "exata"
+        }
+      ],
+      "decisao": "par_exato_Asset_CVM_documentos_sem_efeito_cota",
+      "elegivel_teste": true,
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "id": "5392",
+      "nome": "CAIXA FIF ACOES IBrX ATIVO -RESP LTDA",
+      "diag": "salto_reproduzido_atribuicao_pendente",
+      "docs": [],
+      "dates": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "5.505029000000",
+          "q1": "4.339942000000",
+          "percent": "-21.16404836377792015264588070",
+          "asset": true
+        }
+      ],
+      "asset_28_10": {
+        "siico": "5392",
+        "cnpj": "05164370000188",
+        "nome": "CAIXA FIF ACOES IBrX ATIVO -RESP LTDA",
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "q0": 5.505029,
+        "q1": 4.339942,
+        "ret": -21.16404836377792
+      },
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "4.207336",
+          "cvm": "4.207336000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "4.196207",
+          "cvm": "4.196207000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "4.114933",
+          "cvm": "4.114933000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "4.487728",
+          "cvm": "4.487728000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "4.360759",
+          "cvm": "4.360759000000",
+          "status": "exata"
+        }
+      ],
+      "decisao": "par_exato_Asset_CVM_documentos_sem_efeito_cota",
+      "elegivel_teste": true,
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "id": "5396",
+      "nome": "CAIXA BRASIL IBX-50 FIF ACOES - RESP LTDA",
+      "diag": "salto_reproduzido_atribuicao_pendente",
+      "docs": [],
+      "dates": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "2.369186000000",
+          "q1": "1.965912000000",
+          "percent": "-17.02162683723439189662609858",
+          "asset": true
+        }
+      ],
+      "asset_28_10": {
+        "siico": "5396",
+        "cnpj": "03737217000177",
+        "nome": "CAIXA BRASIL IBX-50 FIF ACOES - RESP LTDA",
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "q0": 2.369186,
+        "q1": 1.965912,
+        "ret": -17.021626837234393
+      },
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.881008",
+          "cvm": "1.881008000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.87905",
+          "cvm": "1.879050000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.856498",
+          "cvm": "1.856498000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.895392",
+          "cvm": "1.895392000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.859309",
+          "cvm": "1.859309000000",
+          "status": "exata"
+        }
+      ],
+      "decisao": "par_exato_Asset_CVM_documentos_sem_efeito_cota",
+      "elegivel_teste": true,
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "id": "5902",
+      "nome": "CAIXA FIF INDEXA OURO MULTIMERCADO LP - RESP LTDA",
+      "diag": "salto_reproduzido_atribuicao_pendente",
+      "docs": [],
+      "dates": [
+        {
+          "base": "2026-01-29",
+          "fim": "2026-01-30",
+          "q0": "5.437663000000",
+          "q1": "4.822081000000",
+          "percent": "-11.32070891484080569170983932",
+          "asset": "sem par"
+        }
+      ],
+      "asset_28_10": {
+        "siico": "5902",
+        "cnpj": "16916060000199",
+        "nome": "CAIXA FIF INDEXA OURO MULTIMERCADO LP - RESP LTDA",
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "q0": 4.303935,
+        "q1": 4.325133,
+        "ret": 0.4925260256021525
+      },
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "4.15338",
+          "cvm": "4.153380000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "4.14245",
+          "cvm": "4.142450000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "4.183426",
+          "cvm": "4.183426000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "4.443203",
+          "cvm": "4.443203000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "4.145303",
+          "cvm": "4.145303000000",
+          "status": "exata"
+        }
+      ],
+      "decisao": "sem_par_historico_completo",
+      "elegivel_teste": false,
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "id": "5390",
+      "nome": "CAIXA FIF ACOES DIVIDENDOS RESP LTDA",
+      "diag": "salto_reproduzido_atribuicao_pendente",
+      "docs": [],
+      "dates": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "7.757204000000",
+          "q1": "6.772599000000",
+          "percent": "-12.69278209004172121810899907",
+          "asset": true
+        }
+      ],
+      "asset_28_10": {
+        "siico": "5390",
+        "cnpj": "05900798000141",
+        "nome": "CAIXA FIF ACOES DIVIDENDOS RESP LTDA",
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "q0": 7.757204,
+        "q1": 6.772599,
+        "ret": -12.692782090041721
+      },
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "6.549092",
+          "cvm": "6.549092000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "6.542837",
+          "cvm": "6.542837000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "6.438305",
+          "cvm": "6.438305000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "6.342347",
+          "cvm": "6.342347000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "6.156755",
+          "cvm": "6.156755000000",
+          "status": "exata"
+        }
+      ],
+      "decisao": "par_exato_Asset_CVM_documentos_sem_efeito_cota",
+      "elegivel_teste": true,
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "id": "6601",
+      "nome": "CAIXA FMP FGTS ELETROBRAS MIGRAÇÃO - RESP LTDA",
+      "diag": "salto_reproduzido_atribuicao_pendente",
+      "docs": [],
+      "dates": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "2.002123000000",
+          "q1": "1.755430000000",
+          "percent": "-12.32157065275210364198403395",
+          "asset": true
+        }
+      ],
+      "asset_28_10": {
+        "siico": "6601",
+        "cnpj": "45443366000173",
+        "nome": "CAIXA FMP FGTS ELETROBRAS MIGRAÇÃO - RESP LTDA",
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "q0": 2.002123,
+        "q1": 1.75543,
+        "ret": -12.321570652752104
+      },
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.639585",
+          "cvm": "1.639585000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.637208",
+          "cvm": "1.637208000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.639883",
+          "cvm": "1.639883000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.755752",
+          "cvm": "1.755752000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.693018",
+          "cvm": "1.693018000000",
+          "status": "exata"
+        }
+      ],
+      "decisao": "par_exato_Asset_CVM_documentos_sem_efeito_cota",
+      "elegivel_teste": true,
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "id": "5394",
+      "nome": "CAIXA FIF ACOES IBOVESPA ATIVO RESP LTDA",
+      "diag": "salto_reproduzido_atribuicao_pendente",
+      "docs": [],
+      "dates": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "2.563268000000",
+          "q1": "2.143695000000",
+          "percent": "-16.36867467623362051880646113",
+          "asset": true
+        }
+      ],
+      "asset_28_10": {
+        "siico": "5394",
+        "cnpj": "08046355000123",
+        "nome": "CAIXA FIF ACOES IBOVESPA ATIVO RESP LTDA",
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "q0": 2.563268,
+        "q1": 2.143695,
+        "ret": -16.36867467623362
+      },
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "2.093167",
+          "cvm": "2.093167000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "2.077891",
+          "cvm": "2.077891000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.983442",
+          "cvm": "1.983442000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "2.09818",
+          "cvm": "2.098180000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "2.049949",
+          "cvm": "2.049949000000",
+          "status": "exata"
+        }
+      ],
+      "decisao": "par_exato_Asset_CVM_documentos_sem_efeito_cota",
+      "elegivel_teste": true,
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "id": "5563",
+      "nome": "CAIXA EXPERT VINCI VALOR RPPS FIC FIF ACOES - RESP LTDA",
+      "diag": "salto_reproduzido_atribuicao_pendente",
+      "docs": [],
+      "dates": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "2.979186270000",
+          "q1": "2.384010980000",
+          "percent": "-19.97778037557886570147223456",
+          "asset": false
+        }
+      ],
+      "asset_28_10": {
+        "siico": "5563",
+        "cnpj": "14507699000195",
+        "nome": "CAIXA EXPERT VINCI VALOR RPPS FIC FIF ACOES - RESP LTDA",
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "q0": 2.97918627,
+        "q1": 2.40235722,
+        "ret": -19.361966581565913
+      },
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "2.29862743",
+          "cvm": "2.298627430000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "2.29092741",
+          "cvm": "2.290927410000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "2.27224788",
+          "cvm": "2.272247880000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "2.36356823",
+          "cvm": "2.363568230000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "2.34645451",
+          "cvm": "2.346454510000",
+          "status": "exata"
+        }
+      ],
+      "decisao": "par_Asset_CVM_divergente",
+      "elegivel_teste": false,
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "id": "5567",
+      "nome": "CAIXA FIF ACOES CONSUMO RESP LTDA",
+      "diag": "salto_reproduzido_atribuicao_pendente",
+      "docs": [],
+      "dates": [
+        {
+          "base": "2026-10-02",
+          "fim": "2026-10-05",
+          "q0": "1.139830000000",
+          "q1": "1.257100000000",
+          "percent": "10.28837633682215769018186920",
+          "asset": "sem par"
+        },
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "1.321970000000",
+          "q1": "0.979560000000",
+          "percent": "-25.90149549535919877153036756",
+          "asset": true
+        }
+      ],
+      "asset_28_10": {
+        "siico": "5567",
+        "cnpj": "10577512000179",
+        "nome": "CAIXA FIF ACOES CONSUMO RESP LTDA",
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "q0": 1.32197,
+        "q1": 0.97956,
+        "ret": -25.9014954953592
+      },
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "0.987241",
+          "cvm": "0.987241000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "0.97936",
+          "cvm": "0.979360000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "0.908473",
+          "cvm": "0.908473000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.163943",
+          "cvm": "1.163943000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.17662",
+          "cvm": "1.176620000000",
+          "status": "exata"
+        }
+      ],
+      "decisao": "sem_par_historico_completo",
+      "elegivel_teste": false,
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "id": "5397",
+      "nome": "CAIXA FIF ACOES CONSTRUCAO CIVIL RESP LTDA",
+      "diag": "salto_reproduzido_atribuicao_pendente",
+      "docs": [],
+      "dates": [
+        {
+          "base": "2026-10-02",
+          "fim": "2026-10-05",
+          "q0": "1.813039000000",
+          "q1": "2.004035000000",
+          "percent": "10.53457757941224650986548000",
+          "asset": "sem par"
+        },
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "2.159292000000",
+          "q1": "1.455099000000",
+          "percent": "-32.61221733790520226074102067",
+          "asset": true
+        }
+      ],
+      "asset_28_10": {
+        "siico": "5397",
+        "cnpj": "10551375000101",
+        "nome": "CAIXA FIF ACOES CONSTRUCAO CIVIL RESP LTDA",
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "q0": 2.159292,
+        "q1": 1.455099,
+        "ret": -32.6122173379052
+      },
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.355746",
+          "cvm": "1.355746000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.370086",
+          "cvm": "1.370086000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.274785",
+          "cvm": "1.274785000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.901419",
+          "cvm": "1.901419000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.963629",
+          "cvm": "1.963629000000",
+          "status": "exata"
+        }
+      ],
+      "decisao": "sem_par_historico_completo",
+      "elegivel_teste": false,
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "id": "5978",
+      "nome": "CAIXA ATENA FIC FIF ACOES LIVRE QUANT RESP LTDA",
+      "diag": "salto_reproduzido_atribuicao_pendente",
+      "docs": [],
+      "dates": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "2.439917000000",
+          "q1": "1.824251000000",
+          "percent": "-25.23307145284040399734909015",
+          "asset": true
+        }
+      ],
+      "asset_28_10": {
+        "siico": "5978",
+        "cnpj": "22791154000181",
+        "nome": "CAIXA ATENA FIC FIF ACOES LIVRE QUANT RESP LTDA",
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "q0": 2.439917,
+        "q1": 1.824251,
+        "ret": -25.233071452840402
+      },
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.714733",
+          "cvm": "1.714733000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.702428",
+          "cvm": "1.702428000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.632724",
+          "cvm": "1.632724000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.937582",
+          "cvm": "1.937582000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.87439",
+          "cvm": "1.874390000000",
+          "status": "exata"
+        }
+      ],
+      "decisao": "par_exato_Asset_CVM_documentos_sem_efeito_cota",
+      "elegivel_teste": true,
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "id": "6160",
+      "nome": "CAIXA EXPERT VINCI VALOR DIVIDENDOS RPPS FIC FIF ACOES - RESP LTDA",
+      "diag": "salto_reproduzido_atribuicao_pendente",
+      "docs": [],
+      "dates": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "4.054497700000",
+          "q1": "3.326304390000",
+          "percent": "-17.96013622106629879207971927",
+          "asset": false
+        }
+      ],
+      "asset_28_10": {
+        "siico": "6160",
+        "cnpj": "15154441000115",
+        "nome": "CAIXA EXPERT VINCI VALOR DIVIDENDOS RPPS FIC FIF ACOES - RESP LTDA",
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "q0": 4.0544977,
+        "q1": 3.35155184,
+        "ret": -17.33743393170503
+      },
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "3.23173131",
+          "cvm": "3.231731310000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "3.22401026",
+          "cvm": "3.224010260000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "3.16364853",
+          "cvm": "3.163648530000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "3.25330136",
+          "cvm": "3.253301360000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "3.24110119",
+          "cvm": "3.241101190000",
+          "status": "exata"
+        }
+      ],
+      "decisao": "par_Asset_CVM_divergente",
+      "elegivel_teste": false,
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "id": "6530",
+      "nome": "CAIXA FIF ACOES INDEXA SETOR FINANCEIRO RESP LTDA",
+      "diag": "salto_reproduzido_atribuicao_pendente",
+      "docs": [
+        "assembleia_demonstracoes_contabeis_30_06_2026"
+      ],
+      "dates": [
+        {
+          "base": "2026-10-02",
+          "fim": "2026-10-05",
+          "q0": "1741.421269000000",
+          "q1": "1986.446856000000",
+          "percent": "14.07043725500747860683215300",
+          "asset": "sem par"
+        },
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "1952.430023000000",
+          "q1": "1518.397499000000",
+          "percent": "-22.23037542380590610288930186",
+          "asset": true
+        }
+      ],
+      "asset_28_10": {
+        "siico": "6530",
+        "cnpj": "40209029000100",
+        "nome": "CAIXA FIF ACOES INDEXA SETOR FINANCEIRO RESP LTDA",
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "q0": 1952.430023,
+        "q1": 1518.397499,
+        "ret": -22.230375423805906
+      },
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1406.321216",
+          "cvm": "1406.321216000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1415.519101",
+          "cvm": "1415.519101000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1375.36669",
+          "cvm": "1375.366690000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1455.296395",
+          "cvm": "1455.296395000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1430.450102",
+          "cvm": "1430.450102000000",
+          "status": "exata"
+        }
+      ],
+      "decisao": "sem_par_historico_completo",
+      "elegivel_teste": false,
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "id": "6425",
+      "nome": "CAIXA ATENA BRASIL ACOES LIVRE QUANT FIC FIF ACOES - RESP LTDA",
+      "diag": "salto_reproduzido_atribuicao_pendente",
+      "docs": [
+        "abertura_fechamento_aplicacoes"
+      ],
+      "dates": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "2.612217000000",
+          "q1": "1.951361000000",
+          "percent": "-25.29866393182495941187121897",
+          "asset": true
+        }
+      ],
+      "asset_28_10": {
+        "siico": "6425",
+        "cnpj": "30068169000144",
+        "nome": "CAIXA ATENA BRASIL ACOES LIVRE QUANT FIC FIF ACOES - RESP LTDA",
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "q0": 2.612217,
+        "q1": 1.951361,
+        "ret": -25.298663931824958
+      },
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.833593",
+          "cvm": "1.833593000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.820375",
+          "cvm": "1.820375000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.745806",
+          "cvm": "1.745806000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "2.073254",
+          "cvm": "2.073254000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "2.005553",
+          "cvm": "2.005553000000",
+          "status": "exata"
+        }
+      ],
+      "decisao": "par_exato_Asset_CVM_documentos_sem_efeito_cota",
+      "elegivel_teste": true,
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "id": "6591",
+      "nome": "CAIXA FIC FIF ACOES DIVIDENDOS QUANTITATIVO RESP LTDA",
+      "diag": "salto_reproduzido_atribuicao_pendente",
+      "docs": [],
+      "dates": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "2.258805000000",
+          "q1": "1.879478000000",
+          "percent": "-16.79326015304552628491613929",
+          "asset": true
+        }
+      ],
+      "asset_28_10": {
+        "siico": "6591",
+        "cnpj": "42120405000103",
+        "nome": "CAIXA FIC FIF ACOES DIVIDENDOS QUANTITATIVO RESP LTDA",
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "q0": 2.258805,
+        "q1": 1.879478,
+        "ret": -16.793260153045527
+      },
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.817417",
+          "cvm": "1.817417000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.809949",
+          "cvm": "1.809949000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.762463",
+          "cvm": "1.762463000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "2.034424",
+          "cvm": "2.034424000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.95599",
+          "cvm": "1.955990000000",
+          "status": "exata"
+        }
+      ],
+      "decisao": "par_exato_Asset_CVM_documentos_sem_efeito_cota",
+      "elegivel_teste": true,
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "id": "6397",
+      "nome": "CAIXA EXPERT CLARITAS VALOR FIC FIF AÇÕES - RESP LTDA",
+      "diag": "dupla_pendencia_ancora_e_salto",
+      "docs": [],
+      "dates": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "1810.275042000000",
+          "q1": "1473.154631000000",
+          "percent": "-18.62260723804421759243366954",
+          "asset": false
+        }
+      ],
+      "asset_28_10": {
+        "siico": "6397",
+        "cnpj": "30068060000107",
+        "nome": "CAIXA EXPERT CLARITAS VALOR FIC FIF AÇÕES - RESP LTDA",
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "q0": 1794.371433,
+        "q1": 1810.227159,
+        "ret": 0.8836367826861184
+      },
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1419.176089",
+          "cvm": "1425.583076000000",
+          "status": "divergente"
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1419.214639",
+          "cvm": "1419.214639000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1386.007062",
+          "cvm": "1386.007062000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1495.79565",
+          "cvm": "1495.795650000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1496.111399",
+          "cvm": "1496.111399000000",
+          "status": "exata"
+        }
+      ],
+      "decisao": "par_Asset_CVM_divergente",
+      "elegivel_teste": false,
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "id": "6421",
+      "nome": "CAIXA FIC FIF ACOES ACOES MULTIGESTOR RESP LTDA",
+      "diag": "dupla_pendencia_ancora_e_salto",
+      "docs": [],
+      "dates": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "1.563295000000",
+          "q1": "1.224924000000",
+          "percent": "-21.64473116078539239235077193",
+          "asset": false
+        }
+      ],
+      "asset_28_10": {
+        "siico": "6421",
+        "cnpj": "30068224000104",
+        "nome": "CAIXA FIC FIF ACOES ACOES MULTIGESTOR RESP LTDA",
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "q0": 1.546592,
+        "q1": 1.562761,
+        "ret": 1.045459953239122
+      },
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.191082",
+          "cvm": "1.196272000000",
+          "status": "divergente"
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.19137",
+          "cvm": "1.191370000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.146932",
+          "cvm": "1.146932000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.287092",
+          "cvm": "1.287092000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.280505",
+          "cvm": "1.280505000000",
+          "status": "exata"
+        }
+      ],
+      "decisao": "par_Asset_CVM_divergente",
+      "elegivel_teste": false,
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "id": "6602",
+      "nome": "CAIXA FIF ACOES ELETROBRAS RESP LTDA",
+      "diag": "salto_reproduzido_atribuicao_pendente",
+      "docs": [],
+      "dates": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "1.962706000000",
+          "q1": "1.719850000000",
+          "percent": "-12.37352919897325427241777424",
+          "asset": true
+        }
+      ],
+      "asset_28_10": {
+        "siico": "6602",
+        "cnpj": "45443475000190",
+        "nome": "CAIXA FIF ACOES ELETROBRAS RESP LTDA",
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "q0": 1.962706,
+        "q1": 1.71985,
+        "ret": -12.373529198973253
+      },
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.605638",
+          "cvm": "1.605638000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.603303",
+          "cvm": "1.603303000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.606071",
+          "cvm": "1.606071000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.719018",
+          "cvm": "1.719018000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.661102",
+          "cvm": "1.661102000000",
+          "status": "exata"
+        }
+      ],
+      "decisao": "par_exato_Asset_CVM_documentos_sem_efeito_cota",
+      "elegivel_teste": true,
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "id": "6994",
+      "nome": "CAIXA EXPERT VERDE AM ACOES FIC FIF ACOES - RESP LTDA",
+      "diag": "dupla_pendencia_ancora_e_salto",
+      "docs": [
+        "abertura_fechamento_aplicacoes"
+      ],
+      "dates": [
+        {
+          "base": "2026-10-02",
+          "fim": "2026-10-05",
+          "q0": "1095.891443000000",
+          "q1": "1217.179996000000",
+          "percent": "11.06757003850426086409363450",
+          "asset": "sem par"
+        },
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "1229.101725000000",
+          "q1": "986.066025000000",
+          "percent": "-19.77344064015531342615274582",
+          "asset": false
+        }
+      ],
+      "asset_28_10": {
+        "siico": "6994",
+        "cnpj": "30068071000197",
+        "nome": "CAIXA EXPERT VERDE AM ACOES FIC FIF ACOES - RESP LTDA",
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "q0": 1222.314164,
+        "q1": 1229.061898,
+        "ret": 0.5520457995772681
+      },
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "967.863335",
+          "cvm": "971.664495000000",
+          "status": "divergente"
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "967.89498",
+          "cvm": "967.894980000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "955.192462",
+          "cvm": "955.192462000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "980.352394",
+          "cvm": "980.352394000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "972.087773",
+          "cvm": "972.087773000000",
+          "status": "exata"
+        }
+      ],
+      "decisao": "par_Asset_CVM_divergente",
+      "elegivel_teste": false,
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "id": "6600",
+      "nome": "CAIXA FMP FGTS ELETROBRAS - RESP LTDA",
+      "diag": "salto_reproduzido_atribuicao_pendente",
+      "docs": [],
+      "dates": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "1.956691000000",
+          "q1": "1.714428000000",
+          "percent": "-12.38125999455202686576470173",
+          "asset": true
+        }
+      ],
+      "asset_28_10": {
+        "siico": "6600",
+        "cnpj": "45160183000140",
+        "nome": "CAIXA FMP FGTS ELETROBRAS - RESP LTDA",
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "q0": 1.956691,
+        "q1": 1.714428,
+        "ret": -12.381259994552027
+      },
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.600827",
+          "cvm": "1.600827000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.598482",
+          "cvm": "1.598482000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.600935",
+          "cvm": "1.600935000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.711895",
+          "cvm": "1.711895000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.653745",
+          "cvm": "1.653745000000",
+          "status": "exata"
+        }
+      ],
+      "decisao": "par_exato_Asset_CVM_documentos_sem_efeito_cota",
+      "elegivel_teste": true,
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "id": "6478",
+      "nome": "CAIXA ATENA FIC FIF ACOES FUNCIONARIOS ACOES LIVRE QUANT RESP LTDA",
+      "diag": "salto_reproduzido_atribuicao_pendente",
+      "docs": [],
+      "dates": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "2525.023526000000",
+          "q1": "1886.465665000000",
+          "percent": "-25.28918461253180418882164506",
+          "asset": true
+        }
+      ],
+      "asset_28_10": {
+        "siico": "6478",
+        "cnpj": "35536497000141",
+        "nome": "CAIXA ATENA FIC FIF ACOES FUNCIONARIOS ACOES LIVRE QUANT RESP LTDA",
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "q0": 2525.023526,
+        "q1": 1886.465665,
+        "ret": -25.289184612531805
+      },
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1774.394415",
+          "cvm": "1774.394415000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1761.579569",
+          "cvm": "1761.579569000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1688.529679",
+          "cvm": "1688.529679000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1985.134923",
+          "cvm": "1985.134923000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1917.806952",
+          "cvm": "1917.806952000000",
+          "status": "exata"
+        }
+      ],
+      "decisao": "par_exato_Asset_CVM_documentos_sem_efeito_cota",
+      "elegivel_teste": true,
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "id": "7876",
+      "nome": "CAIXA FIC FOF SMART LONG BIAS MM RESP LTDA",
+      "diag": "dupla_pendencia_ancora_e_salto",
+      "docs": [
+        "assembleia_demonstracoes_contabeis_30_06_2026"
+      ],
+      "dates": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "1.589058000000",
+          "q1": "1.376875000000",
+          "percent": "-13.35275364398278728655593440",
+          "asset": false
+        }
+      ],
+      "asset_28_10": {
+        "siico": "7876",
+        "cnpj": "51408950000190",
+        "nome": "CAIXA FIC FOF SMART LONG BIAS MM RESP LTDA",
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "q0": 1.580455,
+        "q1": 1.588979,
+        "ret": 0.5393383550939445
+      },
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.363139",
+          "cvm": "1.366200000000",
+          "status": "divergente"
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.36321",
+          "cvm": "1.363210000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.343824",
+          "cvm": "1.343824000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.365056",
+          "cvm": "1.365056000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.348806",
+          "cvm": "1.348806000000",
+          "status": "exata"
+        }
+      ],
+      "decisao": "par_Asset_CVM_divergente",
+      "elegivel_teste": false,
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "id": "7980",
+      "nome": "CAIXA EXPERT HASHDEX NASDAQ CRYPTO INDEX FIC FIF MM - RESP LTDA",
+      "diag": "dupla_pendencia_ancora_e_salto",
+      "docs": [
+        "abertura_fechamento_aplicacoes",
+        "abertura_fechamento_aplicacoes",
+        "abertura_fechamento_aplicacoes",
+        "abertura_fechamento_aplicacoes",
+        "abertura_fechamento_aplicacoes",
+        "abertura_fechamento_aplicacoes",
+        "abertura_fechamento_aplicacoes"
+      ],
+      "dates": [
+        {
+          "base": "2026-02-04",
+          "fim": "2026-02-05",
+          "q0": "0.563321560000",
+          "q1": "0.487090700000",
+          "percent": "-13.53238814434867360659868939",
+          "asset": "sem par"
+        }
+      ],
+      "asset_28_10": {
+        "siico": "7980",
+        "cnpj": "62769135000173",
+        "nome": "CAIXA EXPERT HASHDEX NASDAQ CRYPTO INDEX FIC FIF MM - RESP LTDA",
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "q0": 0.57467868,
+        "q1": 0.56768493,
+        "ret": -1.216984419884865
+      },
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "0.52156693",
+          "cvm": "0.512307110000",
+          "status": "divergente"
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "0.52158684",
+          "cvm": "0.521586840000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "0.58726153",
+          "cvm": "0.587261530000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "0.72209158",
+          "cvm": "0.722091580000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "0.74749625",
+          "cvm": "0.747496250000",
+          "status": "exata"
+        }
+      ],
+      "decisao": "sem_par_historico_completo",
+      "elegivel_teste": false,
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "id": "6447",
+      "nome": "CAIXA FIF ACOES BANCO DO BRASIL PLUS RESP LTDA",
+      "diag": "salto_reproduzido_atribuicao_pendente",
+      "docs": [],
+      "dates": [
+        {
+          "base": "2026-10-02",
+          "fim": "2026-10-05",
+          "q0": "1499.755988000000",
+          "q1": "1663.980511000000",
+          "percent": "10.95008283440839310721258480",
+          "asset": "sem par"
+        },
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "1561.372314000000",
+          "q1": "1105.437534000000",
+          "percent": "-29.20090076606802187732400128",
+          "asset": true
+        },
+        {
+          "base": "2026-11-25",
+          "fim": "2026-11-26",
+          "q0": "930.037054000000",
+          "q1": "1046.691190000000",
+          "percent": "12.54295573475075757572988050",
+          "asset": "sem par"
+        }
+      ],
+      "asset_28_10": {
+        "siico": "6447",
+        "cnpj": "30068271000140",
+        "nome": "CAIXA FIF ACOES BANCO DO BRASIL PLUS RESP LTDA",
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "q0": 1561.372314,
+        "q1": 1105.437534,
+        "ret": -29.20090076606802
+      },
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "925.883641",
+          "cvm": "925.883641000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "946.716615",
+          "cvm": "946.716615000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1042.942821",
+          "cvm": "1042.942821000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1367.003179",
+          "cvm": "1367.003179000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1359.641264",
+          "cvm": "1359.641264000000",
+          "status": "exata"
+        }
+      ],
+      "decisao": "sem_par_historico_completo",
+      "elegivel_teste": false,
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "id": "7909",
+      "nome": "CAIXA FIF BRASIL 2040 X TP RF - RL",
+      "diag": "salto_reproduzido_atribuicao_pendente",
+      "docs": [
+        "assembleia_demonstracoes_contabeis_30_06_2026"
+      ],
+      "dates": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "1.056359310000",
+          "q1": "0.938090810000",
+          "percent": "-11.19585910593243126716041344",
+          "asset": true
+        }
+      ],
+      "asset_28_10": {
+        "siico": "7909",
+        "cnpj": "54390771000161",
+        "nome": "CAIXA FIF BRASIL 2040 X TP RF - RL",
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "q0": 1.05635931,
+        "q1": 0.93809081,
+        "ret": -11.195859105932431
+      },
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "0.97415498",
+          "cvm": "0.974154980000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "0.9674969",
+          "cvm": "0.967496900000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "0.9584262",
+          "cvm": "0.958426200000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "0.96209177",
+          "cvm": "0.962091770000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "0.95462284",
+          "cvm": "0.954622840000",
+          "status": "exata"
+        }
+      ],
+      "decisao": "par_exato_Asset_CVM_documentos_sem_efeito_cota",
+      "elegivel_teste": true,
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "id": "6950",
+      "nome": "CAIXA FIC FIF LONG BIAS MM - RL",
+      "diag": "salto_reproduzido_atribuicao_pendente",
+      "docs": [],
+      "dates": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "1.437926000000",
+          "q1": "1.104309000000",
+          "percent": "-23.20126348643810599432794177",
+          "asset": true
+        }
+      ],
+      "asset_28_10": {
+        "siico": "6950",
+        "cnpj": "54439846000151",
+        "nome": "CAIXA FIC FIF LONG BIAS MM - RL",
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "q0": 1.437926,
+        "q1": 1.104309,
+        "ret": -23.201263486438105
+      },
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.055292",
+          "cvm": "1.055292000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.054076",
+          "cvm": "1.054076000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.019182",
+          "cvm": "1.019182000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.159468",
+          "cvm": "1.159468000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.122541",
+          "cvm": "1.122541000000",
+          "status": "exata"
+        }
+      ],
+      "decisao": "par_exato_Asset_CVM_documentos_sem_efeito_cota",
+      "elegivel_teste": true,
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "id": "7932",
+      "nome": "CAIXA BRASIL 2037 SEM CUPOM TP FIF RF - RESP LTDA",
+      "diag": "salto_reproduzido_atribuicao_pendente",
+      "docs": [],
+      "dates": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "1.106686000000",
+          "q1": "0.951263000000",
+          "percent": "-14.04400164093518848164700737",
+          "asset": true
+        }
+      ],
+      "asset_28_10": {
+        "siico": "7932",
+        "cnpj": "68786122000199",
+        "nome": "CAIXA BRASIL 2037 SEM CUPOM TP FIF RF - RESP LTDA",
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "q0": 1.106686,
+        "q1": 0.951263,
+        "ret": -14.044001640935189
+      },
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.015976",
+          "cvm": "1.015976000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.004001",
+          "cvm": "1.004001000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "0.985675",
+          "cvm": "0.985675000000",
+          "status": "exata"
+        }
+      ],
+      "decisao": "par_exato_Asset_CVM_documentos_sem_efeito_cota",
+      "elegivel_teste": true,
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "id": "5842",
+      "nome": "CAIXA BRASIL ETF IBOVESPA FIF ACOES - RESP LTDA",
+      "diag": "salto_reproduzido_atribuicao_pendente",
+      "docs": [
+        "comunicado_inconsistencia_data"
+      ],
+      "dates": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "4.201781000000",
+          "q1": "3.633638000000",
+          "percent": "-13.52148053408780705134322803",
+          "asset": true
+        }
+      ],
+      "asset_28_10": {
+        "siico": "5842",
+        "cnpj": "15154236000150",
+        "nome": "CAIXA BRASIL ETF IBOVESPA FIF ACOES - RESP LTDA",
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "q0": 4.201781,
+        "q1": 3.633638,
+        "ret": -13.521480534087807
+      },
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "3.499712",
+          "cvm": "3.499712000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "3.487152",
+          "cvm": "3.487152000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "3.460753",
+          "cvm": "3.460753000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "3.334055",
+          "cvm": "3.334055000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "3.237874",
+          "cvm": "3.237874000000",
+          "status": "exata"
+        }
+      ],
+      "decisao": "data_inconsistente_documento",
+      "elegivel_teste": false,
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "id": "5398",
+      "nome": "CAIXA FIF ACOES INFRAESTRUTURA RESP LTDA",
+      "diag": "salto_reproduzido_atribuicao_pendente",
+      "docs": [],
+      "dates": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "3.597186000000",
+          "q1": "2.965810000000",
+          "percent": "-17.55194199021123733940919374",
+          "asset": true
+        }
+      ],
+      "asset_28_10": {
+        "siico": "5398",
+        "cnpj": "10551382000103",
+        "nome": "CAIXA FIF ACOES INFRAESTRUTURA RESP LTDA",
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "q0": 3.597186,
+        "q1": 2.96581,
+        "ret": -17.551941990211237
+      },
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "2.95042",
+          "cvm": "2.950420000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "2.903584",
+          "cvm": "2.903584000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "2.808705",
+          "cvm": "2.808705000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "2.725491",
+          "cvm": "2.725491000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "2.763392",
+          "cvm": "2.763392000000",
+          "status": "exata"
+        }
+      ],
+      "decisao": "par_exato_Asset_CVM_documentos_sem_efeito_cota",
+      "elegivel_teste": true,
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "id": "5841",
+      "nome": "CAIXA FIF ACOES SMALL CAPS ATIVO RESP LTDA",
+      "diag": "salto_reproduzido_atribuicao_pendente",
+      "docs": [],
+      "dates": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "1.756592000000",
+          "q1": "1.180641000000",
+          "percent": "-32.78797808483700255950158033",
+          "asset": true
+        }
+      ],
+      "asset_28_10": {
+        "siico": "5841",
+        "cnpj": "15154220000147",
+        "nome": "CAIXA FIF ACOES SMALL CAPS ATIVO RESP LTDA",
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "q0": 1.756592,
+        "q1": 1.180641,
+        "ret": -32.787978084837
+      },
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.17096",
+          "cvm": "1.170960000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.16246",
+          "cvm": "1.162460000000",
+          "status": "exata"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.080313",
+          "cvm": "1.080313000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.524458",
+          "cvm": "1.524458000000",
+          "status": "exata"
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.536792",
+          "cvm": "1.536792000000",
+          "status": "exata"
+        }
+      ],
+      "decisao": "par_exato_Asset_CVM_documentos_sem_efeito_cota",
+      "elegivel_teste": true,
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    }
+  ],
+  "homologado": false,
+  "publicar": false,
+  "aplicar": false
+}

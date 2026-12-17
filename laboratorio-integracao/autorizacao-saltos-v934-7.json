@@ -1,0 +1,609 @@
+{
+  "versao": "934.7",
+  "origem": {
+    "commit_asset": "42795cdaefb6e254ec088eff9fb9161c29f0f0e4",
+    "blob_asset": "de8e54839d7d3626777c372166a0f10931da1a6d",
+    "run_auditoria": 49947862588,
+    "artefato_auditoria": 17066264737,
+    "sha256_artefato_auditoria": "bdcb7488d91ab17c598fb43ef85a59c141c78df32317bde5fdaaa5415ce57159",
+    "run_cvm": 49960902927,
+    "tentativa_cvm": 1,
+    "sha256_candidato": "bd4186f8454fbcb8cbc99b5ad5a5389a310e49090ca3f16a448c986ac041317e",
+    "sha256_publicado": "3d587b473cc47d8b6f3d1771340491081689c5c78b1d762af8403ae9fc15bd65"
+  },
+  "registros": [
+    {
+      "siico": "5251",
+      "cnpj": "04602186000100",
+      "nome": "CAIXA FMP FGTS CL ABSOLUTO - RESP LTDA",
+      "identidade_anterior": {
+        "cnpj_financeiro": "04602186000100",
+        "id_registro_fundo": "30863",
+        "id_registro_classe": "782",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta_auditada": {
+        "cnpj_financeiro": "04602186000100",
+        "id_registro_fundo": "30896",
+        "id_registro_classe": "782",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "sha256_linha_anterior": "8f834cc090ac4b23afd916961383f7e504985fca533eb3fb8344e6164ac8d2aa",
+      "sha256_linha_candidata_auditada": "04b6fb2545e64adfe1da3d9cd9bc97d6148e2e0848e49bb7ea0c9a0347e6db9a",
+      "referencia_auditada": "2026-12-14",
+      "evento": {
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "cota_base": "21.515205000000",
+        "cota_fim": "16.152932000000",
+        "retorno_pct": "-24.92317874730917042156930413",
+        "retorno_asset": "-24.92317874730917"
+      },
+      "documentos_revisados": [],
+      "decisao": "autorizar_somente_salto_historico_exato"
+    },
+    {
+      "siico": "5390",
+      "cnpj": "05900798000141",
+      "nome": "CAIXA FIF ACOES DIVIDENDOS RESP LTDA",
+      "identidade_anterior": {
+        "cnpj_financeiro": "05900798000141",
+        "id_registro_fundo": "33017",
+        "id_registro_classe": "1251",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta_auditada": {
+        "cnpj_financeiro": "05900798000141",
+        "id_registro_fundo": "33050",
+        "id_registro_classe": "1251",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "sha256_linha_anterior": "8b5279cd92d046d0046bd5d1492d55f2bdc5dcb7a4d8c13f52c6a7362283671b",
+      "sha256_linha_candidata_auditada": "f75f13d6f52fbd4e6f36cbb277c85485c7f5e8b6427c29e873c897aac03b0f1c",
+      "referencia_auditada": "2026-12-14",
+      "evento": {
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "cota_base": "7.757204000000",
+        "cota_fim": "6.772599000000",
+        "retorno_pct": "-12.69278209004172121810899907",
+        "retorno_asset": "-12.692782090041721"
+      },
+      "documentos_revisados": [],
+      "decisao": "autorizar_somente_salto_historico_exato"
+    },
+    {
+      "siico": "5392",
+      "cnpj": "05164370000188",
+      "nome": "CAIXA FIF ACOES IBrX ATIVO -RESP LTDA",
+      "identidade_anterior": {
+        "cnpj_financeiro": "05164370000188",
+        "id_registro_fundo": "31943",
+        "id_registro_classe": "1063",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta_auditada": {
+        "cnpj_financeiro": "05164370000188",
+        "id_registro_fundo": "31976",
+        "id_registro_classe": "1063",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "sha256_linha_anterior": "8a9a3bb57091b57d839866a57a7b874f4523ce8ce89388aa6f41c9dc7a3f6158",
+      "sha256_linha_candidata_auditada": "a389c8a263bd8f256cf8d90694c6ba020a8ab796578ed11fbe788fd0aa25452c",
+      "referencia_auditada": "2026-12-14",
+      "evento": {
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "cota_base": "5.505029000000",
+        "cota_fim": "4.339942000000",
+        "retorno_pct": "-21.16404836377792015264588070",
+        "retorno_asset": "-21.16404836377792"
+      },
+      "documentos_revisados": [],
+      "decisao": "autorizar_somente_salto_historico_exato"
+    },
+    {
+      "siico": "5394",
+      "cnpj": "08046355000123",
+      "nome": "CAIXA FIF ACOES IBOVESPA ATIVO RESP LTDA",
+      "identidade_anterior": {
+        "cnpj_financeiro": "08046355000123",
+        "id_registro_fundo": "35452",
+        "id_registro_classe": "1713",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta_auditada": {
+        "cnpj_financeiro": "08046355000123",
+        "id_registro_fundo": "35485",
+        "id_registro_classe": "1713",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "sha256_linha_anterior": "252735fcf9a4a1057ba87491af65dfdbe308f46963ec3b3f21efc27cb915f440",
+      "sha256_linha_candidata_auditada": "b93c75269f2c420d221a6d0b04688ef21a0b5268ba3c81c1ddd8fd21bf7af959",
+      "referencia_auditada": "2026-12-14",
+      "evento": {
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "cota_base": "2.563268000000",
+        "cota_fim": "2.143695000000",
+        "retorno_pct": "-16.36867467623362051880646113",
+        "retorno_asset": "-16.36867467623362"
+      },
+      "documentos_revisados": [],
+      "decisao": "autorizar_somente_salto_historico_exato"
+    },
+    {
+      "siico": "5396",
+      "cnpj": "03737217000177",
+      "nome": "CAIXA BRASIL IBX-50 FIF ACOES - RESP LTDA",
+      "identidade_anterior": {
+        "cnpj_financeiro": "03737217000177",
+        "id_registro_fundo": "29858",
+        "id_registro_classe": "505",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta_auditada": {
+        "cnpj_financeiro": "03737217000177",
+        "id_registro_fundo": "29891",
+        "id_registro_classe": "505",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "sha256_linha_anterior": "245db2b36b028cc74de17f9a9bcce41b8f02700bf92558e498ebb06ec11731c4",
+      "sha256_linha_candidata_auditada": "4d8770ca1bb3519455d1088a20d55cd0c7cd5dff45a9651ce6ecde4831db0a6a",
+      "referencia_auditada": "2026-12-14",
+      "evento": {
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "cota_base": "2.369186000000",
+        "cota_fim": "1.965912000000",
+        "retorno_pct": "-17.02162683723439189662609858",
+        "retorno_asset": "-17.021626837234393"
+      },
+      "documentos_revisados": [],
+      "decisao": "autorizar_somente_salto_historico_exato"
+    },
+    {
+      "siico": "5398",
+      "cnpj": "10551382000103",
+      "nome": "CAIXA FIF ACOES INFRAESTRUTURA RESP LTDA",
+      "identidade_anterior": {
+        "cnpj_financeiro": "10551382000103",
+        "id_registro_fundo": "40771",
+        "id_registro_classe": "2598",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta_auditada": {
+        "cnpj_financeiro": "10551382000103",
+        "id_registro_fundo": "40804",
+        "id_registro_classe": "2596",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "sha256_linha_anterior": "de9fef044b2c48da86203a39dedbd36b7296e47fb4667b47f8828ff8f723ab3c",
+      "sha256_linha_candidata_auditada": "aae75dc385f98b0203d5fb33dc264340e1d918e1e60e53f9269dc6b1b313c894",
+      "referencia_auditada": "2026-12-14",
+      "evento": {
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "cota_base": "3.597186000000",
+        "cota_fim": "2.965810000000",
+        "retorno_pct": "-17.55194199021123733940919374",
+        "retorno_asset": "-17.551941990211237"
+      },
+      "documentos_revisados": [],
+      "decisao": "autorizar_somente_salto_historico_exato"
+    },
+    {
+      "siico": "5841",
+      "cnpj": "15154220000147",
+      "nome": "CAIXA FIF ACOES SMALL CAPS ATIVO RESP LTDA",
+      "identidade_anterior": {
+        "cnpj_financeiro": "15154220000147",
+        "id_registro_fundo": "46375",
+        "id_registro_classe": "3997",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta_auditada": {
+        "cnpj_financeiro": "15154220000147",
+        "id_registro_fundo": "46408",
+        "id_registro_classe": "3995",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "sha256_linha_anterior": "2a2cd67a05cc3570b8f8b5ab31e058a9ec00edf7dd112151c586cfa8982b19d8",
+      "sha256_linha_candidata_auditada": "7a1bcd568ad3464abbc1ff0b200e90fb63253834b9b3e05bab93b2e4bec12ed8",
+      "referencia_auditada": "2026-12-14",
+      "evento": {
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "cota_base": "1.756592000000",
+        "cota_fim": "1.180641000000",
+        "retorno_pct": "-32.78797808483700255950158033",
+        "retorno_asset": "-32.787978084837"
+      },
+      "documentos_revisados": [],
+      "decisao": "autorizar_somente_salto_historico_exato"
+    },
+    {
+      "siico": "5978",
+      "cnpj": "22791154000181",
+      "nome": "CAIXA ATENA FIC FIF ACOES LIVRE QUANT RESP LTDA",
+      "identidade_anterior": {
+        "cnpj_financeiro": "22791154000181",
+        "id_registro_fundo": "53095",
+        "id_registro_classe": "5927",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta_auditada": {
+        "cnpj_financeiro": "22791154000181",
+        "id_registro_fundo": "53128",
+        "id_registro_classe": "5922",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "sha256_linha_anterior": "a52ae8e8478506d23129d4c885e7dbfcba393c24e951b9e11e1a94dd50535af3",
+      "sha256_linha_candidata_auditada": "3b3f9d0d58fd358ec3ad070ff4d929bb08a58c8cdb88f7fdb2402ee5381d8d76",
+      "referencia_auditada": "2026-12-14",
+      "evento": {
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "cota_base": "2.439917000000",
+        "cota_fim": "1.824251000000",
+        "retorno_pct": "-25.23307145284040399734909015",
+        "retorno_asset": "-25.233071452840402"
+      },
+      "documentos_revisados": [],
+      "decisao": "autorizar_somente_salto_historico_exato"
+    },
+    {
+      "siico": "6425",
+      "cnpj": "30068169000144",
+      "nome": "CAIXA ATENA BRASIL ACOES LIVRE QUANT FIC FIF ACOES - RESP LTDA",
+      "identidade_anterior": {
+        "cnpj_financeiro": "30068169000144",
+        "id_registro_fundo": "58431",
+        "id_registro_classe": "8054",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta_auditada": {
+        "cnpj_financeiro": "30068169000144",
+        "id_registro_fundo": "58464",
+        "id_registro_classe": "8047",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "sha256_linha_anterior": "146dbae3c93629e030485fef116988b09b874062d6d67ae574e18ad38facafec",
+      "sha256_linha_candidata_auditada": "3dc67da915b767d315a6f9f1c3aeb6df64732dc4b2bb90482dae178e992ad263",
+      "referencia_auditada": "2026-12-14",
+      "evento": {
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "cota_base": "2.612217000000",
+        "cota_fim": "1.951361000000",
+        "retorno_pct": "-25.29866393182495941187121897",
+        "retorno_asset": "-25.298663931824958"
+      },
+      "documentos_revisados": [
+        {
+          "url_final": "https://sistemas.cvm.gov.br/docsrecebidos/20260205111520UP9e479c0c7fe44e4b962cffaf17894d81.pdf",
+          "sha256_pdf": "87a3115ed82674ce5a53ac245ccd10a8f4e19c501129530a57608627a33e5134",
+          "conclusao": "Comunicado sobre aplicações; não explica quantitativamente o salto da cota."
+        }
+      ],
+      "decisao": "autorizar_somente_salto_historico_exato"
+    },
+    {
+      "siico": "6478",
+      "cnpj": "35536497000141",
+      "nome": "CAIXA ATENA FIC FIF ACOES FUNCIONARIOS ACOES LIVRE QUANT RESP LTDA",
+      "identidade_anterior": {
+        "cnpj_financeiro": "35536497000141",
+        "id_registro_fundo": "63170",
+        "id_registro_classe": "10227",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta_auditada": {
+        "cnpj_financeiro": "35536497000141",
+        "id_registro_fundo": "63203",
+        "id_registro_classe": "10217",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "sha256_linha_anterior": "b1df720bbf2b976952b2a71e8b91dc39ec0b3e606bc51da172cb5db600898220",
+      "sha256_linha_candidata_auditada": "800439065422912186143f2331b128721e58a5731efd4f75f61bda2b62dcaa74",
+      "referencia_auditada": "2026-12-14",
+      "evento": {
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "cota_base": "2525.023526000000",
+        "cota_fim": "1886.465665000000",
+        "retorno_pct": "-25.28918461253180418882164506",
+        "retorno_asset": "-25.289184612531805"
+      },
+      "documentos_revisados": [],
+      "decisao": "autorizar_somente_salto_historico_exato"
+    },
+    {
+      "siico": "6591",
+      "cnpj": "42120405000103",
+      "nome": "CAIXA FIC FIF ACOES DIVIDENDOS QUANTITATIVO RESP LTDA",
+      "identidade_anterior": {
+        "cnpj_financeiro": "42120405000103",
+        "id_registro_fundo": "70680",
+        "id_registro_classe": "13667",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta_auditada": {
+        "cnpj_financeiro": "42120405000103",
+        "id_registro_fundo": "70713",
+        "id_registro_classe": "13650",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "sha256_linha_anterior": "a4fc9fcd9ef3ddbcf0c74eeef7a4baecf16e8be7f902a9e7905648ccf3cef0d0",
+      "sha256_linha_candidata_auditada": "97d7c815efbde31de29d637fa809a31497f38a038003adfc323b28d83a70734e",
+      "referencia_auditada": "2026-12-14",
+      "evento": {
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "cota_base": "2.258805000000",
+        "cota_fim": "1.879478000000",
+        "retorno_pct": "-16.79326015304552628491613929",
+        "retorno_asset": "-16.793260153045527"
+      },
+      "documentos_revisados": [],
+      "decisao": "autorizar_somente_salto_historico_exato"
+    },
+    {
+      "siico": "6600",
+      "cnpj": "45160183000140",
+      "nome": "CAIXA FMP FGTS ELETROBRAS - RESP LTDA",
+      "identidade_anterior": {
+        "cnpj_financeiro": "45160183000140",
+        "id_registro_fundo": "74126",
+        "id_registro_classe": "15331",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta_auditada": {
+        "cnpj_financeiro": "45160183000140",
+        "id_registro_fundo": "74159",
+        "id_registro_classe": "15309",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "sha256_linha_anterior": "b9e40539e08b92ed2667d653961bacc28272b68e13c60efdbbe15ba92f10be2b",
+      "sha256_linha_candidata_auditada": "7dbbe463dbc4146022343125041e43bee3983e9b68d9dfc95b37bc9260524623",
+      "referencia_auditada": "2026-12-14",
+      "evento": {
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "cota_base": "1.956691000000",
+        "cota_fim": "1.714428000000",
+        "retorno_pct": "-12.38125999455202686576470173",
+        "retorno_asset": "-12.381259994552027"
+      },
+      "documentos_revisados": [],
+      "decisao": "autorizar_somente_salto_historico_exato"
+    },
+    {
+      "siico": "6601",
+      "cnpj": "45443366000173",
+      "nome": "CAIXA FMP FGTS ELETROBRAS MIGRAÇÃO - RESP LTDA",
+      "identidade_anterior": {
+        "cnpj_financeiro": "45443366000173",
+        "id_registro_fundo": "74262",
+        "id_registro_classe": "15410",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta_auditada": {
+        "cnpj_financeiro": "45443366000173",
+        "id_registro_fundo": "74295",
+        "id_registro_classe": "15388",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "sha256_linha_anterior": "5ebd90dd3876917756a18e0b1dce27593b5fe1d152a2b58173ae006f154cde37",
+      "sha256_linha_candidata_auditada": "43b40bc330cfb7715338db2a0dc53e0563cf3cd68dfffd8be0d9e153c6db0e88",
+      "referencia_auditada": "2026-12-14",
+      "evento": {
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "cota_base": "2.002123000000",
+        "cota_fim": "1.755430000000",
+        "retorno_pct": "-12.32157065275210364198403395",
+        "retorno_asset": "-12.321570652752104"
+      },
+      "documentos_revisados": [],
+      "decisao": "autorizar_somente_salto_historico_exato"
+    },
+    {
+      "siico": "6602",
+      "cnpj": "45443475000190",
+      "nome": "CAIXA FIF ACOES ELETROBRAS RESP LTDA",
+      "identidade_anterior": {
+        "cnpj_financeiro": "45443475000190",
+        "id_registro_fundo": "74264",
+        "id_registro_classe": "15412",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta_auditada": {
+        "cnpj_financeiro": "45443475000190",
+        "id_registro_fundo": "74297",
+        "id_registro_classe": "15390",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "sha256_linha_anterior": "18fdcd3d09f2f9cad0126a60d36cfe207a38c48fa86f2648d2ecd3f47b494967",
+      "sha256_linha_candidata_auditada": "0e9cb603f91516e2829da89f244a5b1f45bb82ce0f440bbeb5a3c5045f022042",
+      "referencia_auditada": "2026-12-14",
+      "evento": {
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "cota_base": "1.962706000000",
+        "cota_fim": "1.719850000000",
+        "retorno_pct": "-12.37352919897325427241777424",
+        "retorno_asset": "-12.373529198973253"
+      },
+      "documentos_revisados": [],
+      "decisao": "autorizar_somente_salto_historico_exato"
+    },
+    {
+      "siico": "6950",
+      "cnpj": "54439846000151",
+      "nome": "CAIXA FIC FIF LONG BIAS MM - RL",
+      "identidade_anterior": {
+        "cnpj_financeiro": "54439846000151",
+        "id_registro_fundo": "80644",
+        "id_registro_classe": "19094",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta_auditada": {
+        "cnpj_financeiro": "54439846000151",
+        "id_registro_fundo": "80677",
+        "id_registro_classe": "19062",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "sha256_linha_anterior": "09e1e5f4f86e20dd938ed8c5d0879afdd317a6b168c470bf7ae9c514bf3d11ec",
+      "sha256_linha_candidata_auditada": "8313eecc93dda27e741897400bbedbef068809085915bb3745ebf8836e57faa1",
+      "referencia_auditada": "2026-12-14",
+      "evento": {
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "cota_base": "1.437926000000",
+        "cota_fim": "1.104309000000",
+        "retorno_pct": "-23.20126348643810599432794177",
+        "retorno_asset": "-23.201263486438105"
+      },
+      "documentos_revisados": [],
+      "decisao": "autorizar_somente_salto_historico_exato"
+    },
+    {
+      "siico": "7909",
+      "cnpj": "54390771000161",
+      "nome": "CAIXA FIF BRASIL 2040 X TP RF - RL",
+      "identidade_anterior": {
+        "cnpj_financeiro": "54390771000161",
+        "id_registro_fundo": "80599",
+        "id_registro_classe": "19065",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta_auditada": {
+        "cnpj_financeiro": "54390771000161",
+        "id_registro_fundo": "80632",
+        "id_registro_classe": "19033",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "sha256_linha_anterior": "d59fceae59e490033638e625d59b9e128f5f8f93c5265ed4cf92080685c0bfbb",
+      "sha256_linha_candidata_auditada": "83af1190e54043df4dbca18e611a10eeb9b3ff295c5338e41deb95dea1dd9d91",
+      "referencia_auditada": "2026-12-14",
+      "evento": {
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "cota_base": "1.056359310000",
+        "cota_fim": "0.938090810000",
+        "retorno_pct": "-11.19585910593243126716041344",
+        "retorno_asset": "-11.195859105932431"
+      },
+      "documentos_revisados": [
+        {
+          "url_final": "https://sistemas.cvm.gov.br/docsrecebidos/20261027174220UP9427cec4613442ea852f0aec134b791b.pdf",
+          "sha256_pdf": "2d24fc5e35b566d728e97b8ca8450f13327c8558cc733a2c114610435d9e4916",
+          "conclusao": "Ata de 23/10/2026, aprovação de contas; não atribui salto a evento na cota."
+        }
+      ],
+      "decisao": "autorizar_somente_salto_historico_exato"
+    },
+    {
+      "siico": "7932",
+      "cnpj": "68786122000199",
+      "nome": "CAIXA BRASIL 2037 SEM CUPOM TP FIF RF - RESP LTDA",
+      "identidade_anterior": {
+        "cnpj_financeiro": "68786122000199",
+        "id_registro_fundo": "88882",
+        "id_registro_classe": "25927",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta_auditada": {
+        "cnpj_financeiro": "68786122000199",
+        "id_registro_fundo": "88915",
+        "id_registro_classe": "25875",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "sha256_linha_anterior": "82cb5bdef1b84980011f4aacbc1c6d9c1c61f9a984242486cc550cfdd96b0bd6",
+      "sha256_linha_candidata_auditada": "1c86e073455cb3425fe6d69d2d699e1d7227725d70a53fdc64b6366f9629a72c",
+      "referencia_auditada": "2026-12-14",
+      "evento": {
+        "base": "2026-10-23",
+        "fim": "2026-10-26",
+        "cota_base": "1.106686000000",
+        "cota_fim": "0.951263000000",
+        "retorno_pct": "-14.04400164093518848164700737",
+        "retorno_asset": "-14.044001640935189"
+      },
+      "documentos_revisados": [],
+      "decisao": "autorizar_somente_salto_historico_exato"
+    }
+  ],
+  "homologado": false,
+  "publicar": false,
+  "aplicar": false
+}

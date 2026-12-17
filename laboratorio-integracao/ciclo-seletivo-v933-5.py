@@ -12,6 +12,7 @@ H=runpy.run_path(str(ROOT/"homologar-v933-3.py"))
 Q=runpy.run_path(str(ROOT/"fila-homologacao-v933-3-1.py"))
 P2=runpy.run_path(str(ROOT/"politica-p2-v934-4.py"))
 P1=runpy.run_path(str(ROOT/"politica-saltos-v934-6.py"))
+P7=runpy.run_path(str(ROOT/"politica-saltos-v934-7.py"))
 FLAGS=M["FLAGS"]; PERIODS=M["PERIODS"]; need=M["need"]
 PUBLIC="2026-12-08"
 PN="previa-dinamica-v932-9-5.json";MN="manifesto-dinamico-v932-9-5.json"
@@ -112,7 +113,7 @@ def verify_series(old,new,series,rates):
     if prior not in quotes or end not in quotes:return "cota_anterior_ou_nova_ausente"
     if quotes[prior]!=Decimal(old["registro_fonte"]["cota_data_comum"]) or quotes[end]!=Decimal(new["registro_fonte"]["cota_data_comum"]):return "cota_anterior_ou_nova_divergente"
     if any(d not in quotes for d in rates if min(quotes)<=d<=end) or any(d not in rates for d in quotes):return "lacuna_ou_data_extra"
-    why,_=P1["historical_check"](old,new,quotes)
+    why,_=(P7 if old["siico"] in P7["ROWS"] else P1)["historical_check"](old,new,quotes)
     if why:return why
     anchors=new["registro_fonte"]["asset"]["ancoras"]
     exact={x["data"] for x in anchors if x["status"]=="exata" and iso(x["data"]) in quotes and quotes[iso(x["data"])]==Decimal(x["asset"])}
@@ -163,7 +164,8 @@ def main():
     allowed={x["siico"] for x in audit["registros"] if x["estado_financeiro"]=="evidencias_financeiras_conferidas"}
     need(len(allowed)==136 and not allowed.intersection(P2["ROWS"]),"Lote inicial divergente")
     p3=allowed.copy();allowed.update(P2["ROWS"]);need(len(allowed)==147 and not allowed.intersection(P1["ROWS"]),"Lote anterior divergente")
-    allowed.update(P1["ROWS"]);need(len(allowed)==153,"Lote autorizado divergente")
+    allowed.update(P1["ROWS"]);need(len(allowed)==153 and not allowed.intersection(P7["ROWS"]),"Lote autorizado anterior divergente")
+    allowed.update(P7["ROWS"]);need(len(allowed)==170,"Lote V934.7 divergente")
     src=read(a.source/PN);sm=read(a.source/MN);reg=read(a.source/"registro-v932-5.json")
     for x in (src,sm):M["locked"](x)
     need(reg["run_id"]==a.run and reg["tentativa"]==a.attempt and reg["rotina"]=="cvm" and reg["resultado_tecnico"]=="success" and reg["publicou"] is False and reg["publicacao_autorizada"] is False and reg["homologado"] is False,"Origem nao autorizada")
@@ -178,12 +180,13 @@ def main():
     gate={}
     for s,o in oi.items():
         effective,proof=P2["effective_old"](o,ni[s],a.run,a.attempt,source_hash)
-        p1proof=None
+        p1proof=None;p7proof=None
         if effective is not None:effective,p1proof=P1["effective_old"](effective,ni[s],a.run,a.attempt,source_hash)
+        if effective is not None:effective,p7proof=P7["effective_old"](effective,ni[s],a.run,a.attempt,source_hash)
         screened="autorizacao_individual_incompativel" if effective is None else screen(effective,ni[s],s in allowed)
         if screened is None and (a.run,a.attempt)==(ptr["run_id"],ptr["tentativa"]):screened="aguardar_nova_execucao_cvm"
-        gate[s]=(effective,proof,p1proof,screened)
-    targets=[(effective,ni[s]) for s,(effective,_,_,screened) in gate.items() if screened is None]
+        gate[s]=(effective,proof,p1proof,p7proof,screened)
+    targets=[(effective,ni[s]) for s,(effective,_,_,_,screened) in gate.items() if screened is None]
     evidence={};obs={};rates={};error=None
     if targets:
         try:obs,rates,evidence=collect(targets)
@@ -193,7 +196,7 @@ def main():
         return verify_series(o,n,obs.get(o["siico"],{}),rates)
     rows=[];decisions=[]
     for s,o in oi.items():
-        effective,proof,p1proof,screened=gate[s]
+        effective,proof,p1proof,p7proof,screened=gate[s]
         why=screened if screened is not None else verify(effective,ni[s])
         why=why or "atualizado"
         # Preserve the actual prior row byte-for-byte on any failed test, never the temporary effective row.
@@ -201,13 +204,13 @@ def main():
         checked=screened is None and error is None
         transition=M["reconcile_identity"](effective,ni[s]) if screened is None else None
         confirmed=[]
-        if why=="atualizado" and s in P1["ROWS"]:
+        if why=="atualizado" and s in (P1["ROWS"].keys()|P7["ROWS"].keys()):
             sz={d:v[0] for d,v in obs[s].items() if d<=iso(ni[s]["data_referencia_financeira"])}
-            w,confirmed=P1["historical_check"](effective,ni[s],sz);need(w is None,"Prova de salto divergente")
+            w,confirmed=(P7 if s in P7["ROWS"] else P1)["historical_check"](effective,ni[s],sz);need(w is None,"Prova de salto divergente")
         rows.append(n);decisions.append({"siico":s,"resultado":why,"referencia":n["data_referencia_financeira"],"candidata":ni[s]["data_referencia_financeira"],
             "alias":o["registro_fonte"]["status"]=="candidato_alias_explicito",
             "reconciliacao_cadastral":transition,"autorizacao_v934_4":proof if why=="atualizado" else None,
-            "autorizacao_v934_6":p1proof if why=="atualizado" else None,"saltos_reconciliados":confirmed,
+            "autorizacao_v934_6":p1proof if why=="atualizado" else None,"autorizacao_v934_7":p7proof if why=="atualizado" else None,"saltos_reconciliados":confirmed,
             "verificacao_serie":{"executada":checked,"aprovada":checked and why=="atualizado","resultado":("ok" if why=="atualizado" else why) if checked else "nao_executada"}})
         need(why=="atualizado" or n==o,"Preservacao alterada")
         need(not o["data_referencia_financeira"] or n["data_referencia_financeira"]>=o["data_referencia_financeira"],"Retrocesso")
@@ -220,7 +223,7 @@ def main():
     if updated:
         need((a.run,a.attempt)>(ptr["run_id"],ptr["tentativa"]),"Mesmo run nao pode mudar dados")
         data=M["payload"]({"data_referencia":PUBLIC},src,audit,rows)
-        data["politica_seletiva"]="934.6"
+        data["politica_seletiva"]="934.7"
         folder=out/f"run-{a.run}-{a.attempt}"
         write(folder/PN,data)
         manifest={k:data[k] for k in ("versao","modo","referencia_publica","sha256_referencia_publica","sha256_asset","sha256_simulacao","resumo",*FLAGS)}
