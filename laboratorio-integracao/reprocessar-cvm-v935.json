@@ -1,0 +1,9 @@
+{
+  "versao": "935.0",
+  "motivo": "Nova coleta apos validacao nominal 7877",
+  "run_teste": 49970351393,
+  "commit_integrado": "9aae8181eea56f633446d4d82d0453ad9aa3dacb",
+  "homologado": false,
+  "aplicar": false,
+  "publicar": false
+}
