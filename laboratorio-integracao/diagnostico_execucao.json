@@ -1,17 +1,17 @@
 {
   "versao": 1,
-  "inicio": "2026-12-16T09:53:14.873151-03:00",
-  "fim": "2026-12-16T09:53:32.000944-03:00",
+  "inicio": "2026-12-17T04:46:19.800956-03:00",
+  "fim": "2026-12-17T04:46:35.281052-03:00",
   "estado": "ok",
   "homologado": false,
   "publicar": false,
   "etapas": [
     {
       "nome": "Coleta CVM",
-      "inicio": "2026-12-16T09:53:14.894312-03:00",
+      "inicio": "2026-12-17T04:46:19.818777-03:00",
       "estado": "ok",
       "resumo": {
-        "gerado_em": "2026-12-16T09:53:25.391421-03:00",
+        "gerado_em": "2026-12-17T04:46:28.028173-03:00",
         "homologado": false,
         "cnpjs_lista": 166,
         "situacoes": {
@@ -65,11 +65,11 @@
         "falhas": {},
         "metodologia": "Variação de cota. Mês e ano: encerramento anterior; 12m: aniversário de 12 meses. Datas efetivas explícitas. Sem %CDI; sem publicação."
       },
-      "fim": "2026-12-16T09:53:25.393264-03:00"
+      "fim": "2026-12-17T04:46:28.029882-03:00"
     },
     {
       "nome": "Auditoria mesma data",
-      "inicio": "2026-12-16T09:53:25.393273-03:00",
+      "inicio": "2026-12-17T04:46:28.029890-03:00",
       "estado": "ok",
       "resumo": {
         "registros": 184,
@@ -84,11 +84,11 @@
         "tolerancia_pct": "0.01",
         "homologado": false
       },
-      "fim": "2026-12-16T09:53:27.070298-03:00"
+      "fim": "2026-12-17T04:46:29.297286-03:00"
     },
     {
       "nome": "Investigacao de divergencias",
-      "inicio": "2026-12-16T09:53:27.070316-03:00",
+      "inicio": "2026-12-17T04:46:29.297303-03:00",
       "estado": "ok",
       "resumo": {
         "registros": 22,
@@ -101,17 +101,17 @@
         "falhas": {},
         "homologado": false
       },
-      "fim": "2026-12-16T09:53:29.521367-03:00"
+      "fim": "2026-12-17T04:46:31.256082-03:00"
     },
     {
       "nome": "Consolidacao",
-      "inicio": "2026-12-16T09:53:29.521385-03:00",
+      "inicio": "2026-12-17T04:46:31.256097-03:00",
       "estado": "ok",
       "resumo": {
         "versao": 1,
         "homologado": false,
         "publicacao_habilitada": false,
-        "coleta_cvm_em": "2026-12-16T09:53:25.391421-03:00",
+        "coleta_cvm_em": "2026-12-17T04:46:28.028173-03:00",
         "registros_caixa": 184,
         "grupos": {
           "prioridade_exata": 122,
@@ -125,7 +125,7 @@
         "prioridade_exata": {
           "registros": 122,
           "datas_cvm": {
-            "2026-12-14": 122
+            "2026-12-15": 122
           },
           "retornos_disponiveis": {
             "dia": 122,
@@ -135,28 +135,28 @@
           }
         },
         "fontes_sha256": {
-          "cvm_candidatos.csv": "1bd48cd4ab0c697f330c7e6d7faf7a77722980b2055b318fee7339756d10ce6d",
-          "auditoria_mesma_data.csv": "430598324dde09b17bb85c79ff64e20eefd2349935f23c6926fdc95991fd6da0",
-          "investigacao_divergencias.csv": "8abfa5e37334ffb234c1d13d9d6a40fd456733f25d00cfbc3002a21b45056a6c",
-          "diagnostico_cvm.json": "948dd97ecbcc84009b9d7387fd7de4154b6c916b6418934a30b7687af827d033",
+          "cvm_candidatos.csv": "306439a97bdb78142fea856760f021bbd9eb1178192b659898ea2a90d6f524e3",
+          "auditoria_mesma_data.csv": "4fc507b4e4d97d3a8187541fb243cd33516bda8b558d6c2b7aaf6eba7b61ae65",
+          "investigacao_divergencias.csv": "3069a42dd0a55cb6516fe967b347f5253b63d584e27e89a98ea10776054dc9c4",
+          "diagnostico_cvm.json": "06f68b6c9db5c548aeb5da6850f4f482b374375613754e408c867e24e001bbb6",
           "diagnostico_mesma_data.json": "0b7e2f32ab43125f2b50be05bca825ea084afee1251051365ce402102cccf111",
           "diagnostico_divergencias.json": "2c61dd2a8f299a32c81e80cc2378c82dc0f550eb8041c6ab3ff63d41253be5dc"
         },
         "observacao": "Triagem de laboratorio. Correspondencia de cota nao confirma identidade nem homologa rentabilidades. Percentuais do CDI nao calculados. Nenhum registro autorizado para publicacao."
       },
-      "fim": "2026-12-16T09:53:29.526565-03:00"
+      "fim": "2026-12-17T04:46:31.260362-03:00"
     },
     {
       "nome": "Calculo CDI",
-      "inicio": "2026-12-16T09:53:29.526579-03:00",
+      "inicio": "2026-12-17T04:46:31.260373-03:00",
       "estado": "ok",
       "resumo": {
-        "gerado_em": "2026-12-16T09:53:31.994396-03:00",
+        "gerado_em": "2026-12-17T04:46:35.275865-03:00",
         "fonte": "BCB SGS 12 (% ao dia); SGS 11 apenas para conferencia de datas",
-        "inicio_consulta": "2025-12-12",
-        "fim_consulta": "2026-12-14",
+        "inicio_consulta": "2025-12-15",
+        "fim_consulta": "2026-12-15",
         "observacoes_cdi": 250,
-        "sha256_triagem": "0c56fba792ed5372421fb4b12c5ef61d7f19b7ee8a071c0cd2dc7c4a3eb5abc0",
+        "sha256_triagem": "40a80d926238b8a196570a6e3b6b5780c4779df9c0fb437ff8ec7e69af7d0514",
         "total": 184,
         "prioritarios": 122,
         "situacoes": {
@@ -179,11 +179,11 @@
         "publicar": false,
         "convencao": "base exclusiva, data final inclusiva; capitalizacao composta; percentual CDI = retorno fundo / retorno CDI x 100. Calendario conferido com SGS 11, nao substitui calendario oficial B3 nem homologacao da convencao."
       },
-      "fim": "2026-12-16T09:53:31.997697-03:00"
+      "fim": "2026-12-17T04:46:35.278438-03:00"
     }
   ],
-  "run_id": "49801147566",
-  "commit_origem": "8ad76b0ef91a99983be52389674521d3d90045fd",
+  "run_id": "50003667909",
+  "commit_origem": "09799871d1b21709ffde23ce3ba38e85f869e894",
   "sha256_caixa": "66d789ce812ebbbf33930cdde637527410f9430aae69abea16c86d7d19e0181f",
   "registros_caixa": 184,
   "grupos": {
@@ -197,10 +197,10 @@
   },
   "prioritarios": 122,
   "datas_cvm_prioritarias": {
-    "2026-12-14": 122
+    "2026-12-15": 122
   },
   "calculos_cdi": 486,
   "downloads_cvm_distintos": 6,
-  "sha256_triagem": "27be12912f34a4a3e41272f24ce6c59b4989f1e7132b9f8ca02d24267a816528",
-  "duracao_segundos": 17.13
+  "sha256_triagem": "5802c64dd2af6f79ec438b38ce93bb2ed4f91d1dcc56ee15bb03a86f9b20ec0d",
+  "duracao_segundos": 15.48
 }
