@@ -1,0 +1,7 @@
+{
+  "versao": "934.6",
+  "motivo": "Reexecutar coleta CVM autenticada apos validacao nominal de seis fundos",
+  "teste_isolado": 49949809542,
+  "commit_politica": "b7eb5f23a27dc8504feeffcf69d697622c84eddc",
+  "publicacao_direta": false
+}

@@ -130,7 +130,7 @@ jobs:
           for attempt in 1 2 3; do
             git fetch origin refs/heads/Testes-da-versão-01
             git reset --hard FETCH_HEAD
-            git diff --quiet "$source_sha" HEAD -- laboratorio-integracao/previa-seletiva-v933-4/ laboratorio-integracao/ciclo-seletivo-v933-5.py laboratorio-integracao/montar-previa-v933-5.py laboratorio-integracao/teste-navegador-v933-5.cjs laboratorio-integracao/motor-seletivo-v933-4.py laboratorio-integracao/auditoria-p3-v933-3-4.json laboratorio-integracao/politica-p2-v934-4.py laboratorio-integracao/autorizacao-p2-v934-4.json previa-financeira-v933-4.html previa-financeira-v933-5.html app-previa-financeira-v932-9-5.js laboratorio-integracao/carregador-dinamico-v932-9-5.mjs laboratorio-integracao/modelo-interface-financeira-v932-9-5.mjs
+            git diff --quiet "$source_sha" HEAD -- laboratorio-integracao/previa-seletiva-v933-4/ laboratorio-integracao/ciclo-seletivo-v933-5.py laboratorio-integracao/montar-previa-v933-5.py laboratorio-integracao/teste-navegador-v933-5.cjs laboratorio-integracao/motor-seletivo-v933-4.py laboratorio-integracao/auditoria-p3-v933-3-4.json laboratorio-integracao/politica-p2-v934-4.py laboratorio-integracao/autorizacao-p2-v934-4.json laboratorio-integracao/politica-saltos-v934-6.py laboratorio-integracao/autorizacao-saltos-v934-6.json previa-financeira-v933-4.html previa-financeira-v933-5.html app-previa-financeira-v932-9-5.js laboratorio-integracao/carregador-dinamico-v932-9-5.mjs laboratorio-integracao/modelo-interface-financeira-v932-9-5.mjs
             cp -a /tmp/piloto/. .
             git add -- previa-financeira-v933-5.html laboratorio-integracao/previa-seletiva-v933-4/
             if git diff --cached --quiet; then exit 0; fi
