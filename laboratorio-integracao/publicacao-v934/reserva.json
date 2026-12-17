@@ -6,28 +6,28 @@
   "resumo": {
     "total": 210,
     "estados": {
-      "referencia_publica_preservada": 74,
-      "avanco_simulado": 136
+      "referencia_publica_preservada": 63,
+      "avanco_simulado": 147
     },
     "motivos": {
-      "fora_do_lote_financeiro_p3": 74
+      "fora_do_lote_financeiro_p3": 63
     },
     "datas_financeiras": {
-      "2026-12-08": 68,
-      "2026-12-14": 136,
+      "2026-12-08": 57,
+      "2026-12-14": 147,
       "sem_cota": 6
     },
-    "cotas_publicas_reproduzidas": 136,
+    "cotas_publicas_reproduzidas": 147,
     "grupos_comparaveis": 8
   },
   "homologado": false,
   "publicar": false,
   "aplicar": false,
   "modo": "previa_experimental",
-  "run_id": 49747469844,
+  "run_id": 49930214972,
   "tentativa": 1,
-  "pasta": "run-49747469844-1",
-  "validado_em": "2026-12-16T07:53:40.080481+00:00",
-  "sha256_manifesto": "ba2a1f15152e14f465624a5feb889bb831e92cb44d99fd8d92d49a4388188323",
-  "sha256_payload": "9c72aeaf6ae5c65ce12b0c94baff9a797f7bcd15f81a9f5b6567232c3ea9b6be"
+  "pasta": "run-49930214972-1",
+  "validado_em": "2026-12-17T00:43:24.987575+00:00",
+  "sha256_manifesto": "4eb4bca45fa0553fccc5e649b9cf8a3fda38f4be376fa569c65c612e2f96d361",
+  "sha256_payload": "57ed8ea9b205b30bcfacebcb33c73fb98f1ab1df3a67a63e5e211faf6a5126fb"
 }
