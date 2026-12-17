@@ -15,6 +15,7 @@ P1=runpy.run_path(str(ROOT/"politica-saltos-v934-6.py"))
 P7=runpy.run_path(str(ROOT/"politica-saltos-v934-7.py"))
 P8=runpy.run_path(str(ROOT/"politica-estruturado-v934-8.py"))
 P9=runpy.run_path(str(ROOT/"politica-ancoras-v934-9.py"))
+P10=runpy.run_path(str(ROOT/"politica-ancoras-v935.py"))
 FLAGS=M["FLAGS"]; PERIODS=M["PERIODS"]; need=M["need"]
 PUBLIC="2026-12-08"
 PN="previa-dinamica-v932-9-5.json";MN="manifesto-dinamico-v932-9-5.json"
@@ -119,7 +120,7 @@ def verify_series(old,new,series,rates):
     if why:return why
     anchors=new["registro_fonte"]["asset"]["ancoras"]
     exact={x["data"] for x in anchors if x["status"]=="exata" and iso(x["data"]) in quotes and quotes[iso(x["data"])]==Decimal(x["asset"])}
-    if len(exact)<2 or any((x["status"]=="divergente" and not P9["anchor_allowed"](old,new,x,quotes)) or (x["status"]=="exata" and x["data"] not in exact) for x in anchors):return "ancoras_asset_divergentes"
+    if len(exact)<2 or any((x["status"]=="divergente" and not (P9["anchor_allowed"](old,new,x,quotes) or P10["anchor_allowed"](old,new,x,quotes))) or (x["status"]=="exata" and x["data"] not in exact) for x in anchors):return "ancoras_asset_divergentes"
     for x,ref in ((old,prior),(new,end)):
         for p in PERIODS:
             v=x["registro_fonte"]["rentabilidades"][p]
@@ -169,7 +170,8 @@ def main():
     allowed.update(P1["ROWS"]);need(len(allowed)==153 and not allowed.intersection(P7["ROWS"]),"Lote autorizado anterior divergente")
     allowed.update(P7["ROWS"]);need(len(allowed)==170 and not allowed.intersection(P8["ROWS"]),"Lote V934.7 divergente")
     allowed.update(P8["ROWS"]);need(len(allowed)==171 and not allowed.intersection(P9["ROWS"]),"Lote V934.8 divergente")
-    allowed.update(P9["ROWS"]);need(len(allowed)==172,"Lote V934.9 divergente")
+    allowed.update(P9["ROWS"]);need(len(allowed)==172 and not allowed.intersection(P10["ROWS"]),"Lote V934.9 divergente")
+    allowed.update(P10["ROWS"]);need(len(allowed)==173,"Lote V935 divergente")
     src=read(a.source/PN);sm=read(a.source/MN);reg=read(a.source/"registro-v932-5.json")
     for x in (src,sm):M["locked"](x)
     need(reg["run_id"]==a.run and reg["tentativa"]==a.attempt and reg["rotina"]=="cvm" and reg["resultado_tecnico"]=="success" and reg["publicou"] is False and reg["publicacao_autorizada"] is False and reg["homologado"] is False,"Origem nao autorizada")
@@ -183,19 +185,20 @@ def main():
     selftest(next(oi[s] for s in p3 if oi[s]["data_referencia_financeira"]=="2026-12-10") if any(oi[s]["data_referencia_financeira"]=="2026-12-10" for s in p3) else next(oi[s] for s in p3))
     gate={}
     for s,o in oi.items():
-        if s in P9["ROWS"]:
-            reconstructed=P9["candidate"](o,ni[s],a.source,a.run,a.attempt,source_hash)
+        if s in (P9["ROWS"].keys()|P10["ROWS"].keys()):
+            reconstructed=(P9 if s in P9["ROWS"] else P10)["candidate"](o,ni[s],a.source,a.run,a.attempt,source_hash)
             if reconstructed is not None:ni[s]=reconstructed
         effective,proof=P2["effective_old"](o,ni[s],a.run,a.attempt,source_hash)
-        p1proof=None;p7proof=None;p8proof=None;p9proof=None
+        p1proof=None;p7proof=None;p8proof=None;p9proof=None;p10proof=None
         if effective is not None:effective,p1proof=P1["effective_old"](effective,ni[s],a.run,a.attempt,source_hash)
         if effective is not None:effective,p7proof=P7["effective_old"](effective,ni[s],a.run,a.attempt,source_hash)
         if effective is not None:effective,p8proof=P8["effective_old"](effective,ni[s],a.run,a.attempt,source_hash)
         if effective is not None:effective,p9proof=P9["effective_old"](effective,ni[s],a.run,a.attempt,source_hash)
+        if effective is not None:effective,p10proof=P10["effective_old"](effective,ni[s],a.run,a.attempt,source_hash)
         screened="autorizacao_individual_incompativel" if effective is None else screen(effective,ni[s],s in allowed)
         if screened is None and (a.run,a.attempt)==(ptr["run_id"],ptr["tentativa"]):screened="aguardar_nova_execucao_cvm"
-        gate[s]=(effective,proof,p1proof,p7proof,p8proof,p9proof,screened)
-    targets=[(effective,ni[s]) for s,(effective,_,_,_,_,_,screened) in gate.items() if screened is None]
+        gate[s]=(effective,proof,p1proof,p7proof,p8proof,p9proof,p10proof,screened)
+    targets=[(effective,ni[s]) for s,(effective,_,_,_,_,_,_,screened) in gate.items() if screened is None]
     evidence={};obs={};rates={};error=None
     if targets:
         try:obs,rates,evidence=collect(targets)
@@ -205,7 +208,7 @@ def main():
         return verify_series(o,n,obs.get(o["siico"],{}),rates)
     rows=[];decisions=[]
     for s,o in oi.items():
-        effective,proof,p1proof,p7proof,p8proof,p9proof,screened=gate[s]
+        effective,proof,p1proof,p7proof,p8proof,p9proof,p10proof,screened=gate[s]
         why=screened if screened is not None else verify(effective,ni[s])
         why=why or "atualizado"
         # Preserve the actual prior row byte-for-byte on any failed test, never the temporary effective row.
@@ -219,7 +222,7 @@ def main():
         rows.append(n);decisions.append({"siico":s,"resultado":why,"referencia":n["data_referencia_financeira"],"candidata":ni[s]["data_referencia_financeira"],
             "alias":o["registro_fonte"]["status"]=="candidato_alias_explicito",
             "reconciliacao_cadastral":transition,"autorizacao_v934_4":proof if why=="atualizado" else None,
-            "autorizacao_v934_6":p1proof if why=="atualizado" else None,"autorizacao_v934_7":p7proof if why=="atualizado" else None,"autorizacao_v934_8":p8proof if why=="atualizado" else None,"autorizacao_v934_9":p9proof if why=="atualizado" else None,"saltos_reconciliados":confirmed,
+            "autorizacao_v934_6":p1proof if why=="atualizado" else None,"autorizacao_v934_7":p7proof if why=="atualizado" else None,"autorizacao_v934_8":p8proof if why=="atualizado" else None,"autorizacao_v934_9":p9proof if why=="atualizado" else None,"autorizacao_v935":p10proof if why=="atualizado" else None,"saltos_reconciliados":confirmed,
             "verificacao_serie":{"executada":checked,"aprovada":checked and why=="atualizado","resultado":("ok" if why=="atualizado" else why) if checked else "nao_executada"}})
         need(why=="atualizado" or n==o,"Preservacao alterada")
         need(not o["data_referencia_financeira"] or n["data_referencia_financeira"]>=o["data_referencia_financeira"],"Retrocesso")
@@ -232,7 +235,7 @@ def main():
     if updated:
         need((a.run,a.attempt)>(ptr["run_id"],ptr["tentativa"]),"Mesmo run nao pode mudar dados")
         data=M["payload"]({"data_referencia":PUBLIC},src,audit,rows)
-        data["politica_seletiva"]="934.9"
+        data["politica_seletiva"]="935.0"
         folder=out/f"run-{a.run}-{a.attempt}"
         write(folder/PN,data)
         manifest={k:data[k] for k in ("versao","modo","referencia_publica","sha256_referencia_publica","sha256_asset","sha256_simulacao","resumo",*FLAGS)}
