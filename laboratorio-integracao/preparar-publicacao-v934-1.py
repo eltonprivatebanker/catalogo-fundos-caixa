@@ -6,6 +6,7 @@ LAB=ROOT/"laboratorio-integracao"
 BASE=LAB/"previa-seletiva-v933-4"
 PUB=LAB/"publicacao-v934"
 M=runpy.run_path(str(LAB/"motor-seletivo-v933-4.py"))
+P2=runpy.run_path(str(LAB/"politica-p2-v934-4.py"))
 def need(x,msg):
     if not x:raise ValueError(msg)
 def read(p):return json.loads(p.read_bytes())
@@ -81,7 +82,8 @@ for k in ("sha256_asset","sha256_referencia_publica","referencia_publica"):need(
 oi=M["index"](old["registros"],"siico");ni=M["index"](payload["registros"],"siico")
 need(oi.keys()==ni.keys(),"Inventario mudou")
 allowed={r["siico"] for r in M["read"](LAB/"auditoria-p3-v933-3-4.json",blob="6928426780496e7070ce2e3dc74bc5a5f0ff2ea5")["registros"] if r["estado_financeiro"]=="evidencias_financeiras_conferidas"}
-need(len(allowed)==136,"Lote divergente")
+need(len(allowed)==136 and not allowed.intersection(P2["ROWS"]),"Lote inicial divergente")
+allowed.update(P2["ROWS"]);need(len(allowed)==147,"Lote autorizado divergente")
 def validate_transition(prior,candidate,report):
     old=get(prior);payload=get(candidate)
     oi=M["index"](old["registros"],"siico");ni=M["index"](payload["registros"],"siico")
@@ -96,8 +98,10 @@ def validate_transition(prior,candidate,report):
     need(len(evidence_rows)==len(report["registros"])==210 and evidence_rows.keys()==oi.keys(),"Relatorio de registros divergente")
     for s in changed:
         a,z=oi[s],ni[s];x,y=a["registro_fonte"],z["registro_fonte"]
-        transition=M["reconcile_identity"](a,z)
         row=evidence_rows[s]
+        effective,proof=P2["effective_old"](a,z,report["run_origem"],report["tentativa"],report.get("sha256_payload_origem"))
+        need(effective is not None and row.get("autorizacao_v934_4")==proof,"Autorizacao P2 ausente/divergente "+s)
+        transition=M["reconcile_identity"](effective,z)
         need(transition is not None and row.get("reconciliacao_cadastral")==transition,"Reconciliacao cadastral ausente/divergente "+s)
         need(row.get("verificacao_serie")=={"executada":True,"aprovada":True,"resultado":"ok"} and row["referencia"]==row["candidata"]==z["data_referencia_financeira"],"Serie nao validada "+s)
         need(z["data_referencia_financeira"]>a["data_referencia_financeira"] and x["cnpj_caixa"]==y["cnpj_caixa"] and x["nome_caixa"]==y["nome_caixa"] and M["same_identity"](x["candidato"],y["candidato"]),"Identidade/retrocesso "+s)

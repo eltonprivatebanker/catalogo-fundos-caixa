@@ -10,6 +10,7 @@ M=runpy.run_path(str(ROOT/"motor-seletivo-v933-4.py"))
 R=runpy.run_path(str(ROOT/"reconstruir-financeiro-v933-2.py"))
 H=runpy.run_path(str(ROOT/"homologar-v933-3.py"))
 Q=runpy.run_path(str(ROOT/"fila-homologacao-v933-3-1.py"))
+P2=runpy.run_path(str(ROOT/"politica-p2-v934-4.py"))
 FLAGS=M["FLAGS"]; PERIODS=M["PERIODS"]; need=M["need"]
 PUBLIC="2026-12-08"
 PN="previa-dinamica-v932-9-5.json";MN="manifesto-dinamico-v932-9-5.json"
@@ -156,21 +157,28 @@ def main():
     p=argparse.ArgumentParser();p.add_argument("source",type=Path);p.add_argument("out",type=Path);p.add_argument("run",type=int);p.add_argument("attempt",type=int);a=p.parse_args()
     test_calendar_2027()
     ptr=read(BASE/"atual.json");prior=checked_pointer(ptr)
-    # Immutable initial audit, financial eligibility only; no automatic expansion of the P3 set.
+    # Immutable initial P3 audit plus the 11 separately reviewed and authorized P2 rows.
     audit=M["read"](ROOT/"auditoria-p3-v933-3-4.json",blob="6928426780496e7070ce2e3dc74bc5a5f0ff2ea5")
     allowed={x["siico"] for x in audit["registros"] if x["estado_financeiro"]=="evidencias_financeiras_conferidas"}
-    need(len(allowed)==136,"Lote inicial divergente")
+    need(len(allowed)==136 and not allowed.intersection(P2["ROWS"]),"Lote inicial divergente")
+    p3=allowed.copy();allowed.update(P2["ROWS"]);need(len(allowed)==147,"Lote autorizado divergente")
     src=read(a.source/PN);sm=read(a.source/MN);reg=read(a.source/"registro-v932-5.json")
     for x in (src,sm):M["locked"](x)
     need(reg["run_id"]==a.run and reg["tentativa"]==a.attempt and reg["rotina"]=="cvm" and reg["resultado_tecnico"]=="success" and reg["publicou"] is False and reg["publicacao_autorizada"] is False and reg["homologado"] is False,"Origem nao autorizada")
-    need(sha(a.source/PN)==sm["sha256"] and sm["resumo"]==src["resumo"],"Manifesto origem divergente")
+    source_hash=sha(a.source/PN)
+    need(source_hash==sm["sha256"] and sm["resumo"]==src["resumo"],"Manifesto origem divergente")
     for k in ("referencia_publica","sha256_referencia_publica","sha256_asset"):need(prior[k]==src[k]==ptr[k], "Base comercial divergente")
     oi=M["index"](prior["registros"],"siico");ni=M["index"](src["registros"],"siico")
     need(oi.keys()==ni.keys() and allowed<=oi.keys(),"Inventario divergente")
     need((a.run,a.attempt)>=(ptr["run_id"],ptr["tentativa"]),"Execucao anterior a base vigente")
     for x in list(oi.values())+list(ni.values()):M["locked"](x);M["locked"](x["registro_fonte"])
-    selftest(next(oi[s] for s in allowed if oi[s]["data_referencia_financeira"]=="2026-12-10") if any(oi[s]["data_referencia_financeira"]=="2026-12-10" for s in allowed) else next(oi[s] for s in allowed))
-    targets=[(o,ni[s]) for s,o in oi.items() if screen(o,ni[s],s in allowed) is None]
+    selftest(next(oi[s] for s in p3 if oi[s]["data_referencia_financeira"]=="2026-12-10") if any(oi[s]["data_referencia_financeira"]=="2026-12-10" for s in p3) else next(oi[s] for s in p3))
+    gate={}
+    for s,o in oi.items():
+        effective,proof=P2["effective_old"](o,ni[s],a.run,a.attempt,source_hash)
+        screened="autorizacao_P2_incompativel" if effective is None else screen(effective,ni[s],s in allowed)
+        gate[s]=(effective,proof,screened)
+    targets=[(effective,ni[s]) for s,(effective,_,screened) in gate.items() if screened is None]
     evidence={};obs={};rates={};error=None
     if targets:
         try:obs,rates,evidence=collect(targets)
@@ -180,13 +188,16 @@ def main():
         return verify_series(o,n,obs.get(o["siico"],{}),rates)
     rows=[];decisions=[]
     for s,o in oi.items():
-        n,why=choose(o,ni[s],s in allowed,verify)
-        screened=screen(o,ni[s],s in allowed)
+        effective,proof,screened=gate[s]
+        why=screened if screened is not None else verify(effective,ni[s])
+        why=why or "atualizado"
+        # Preserve the actual prior row byte-for-byte on any failed test, never the temporary effective row.
+        n=copy.deepcopy(ni[s] if why=="atualizado" else o)
         checked=screened is None and error is None
-        transition=M["reconcile_identity"](o,ni[s]) if screened is None else None
+        transition=M["reconcile_identity"](effective,ni[s]) if screened is None else None
         rows.append(n);decisions.append({"siico":s,"resultado":why,"referencia":n["data_referencia_financeira"],"candidata":ni[s]["data_referencia_financeira"],
             "alias":o["registro_fonte"]["status"]=="candidato_alias_explicito",
-            "reconciliacao_cadastral":transition,
+            "reconciliacao_cadastral":transition,"autorizacao_v934_4":proof if why=="atualizado" else None,
             "verificacao_serie":{"executada":checked,"aprovada":checked and why=="atualizado","resultado":("ok" if why=="atualizado" else why) if checked else "nao_executada"}})
         need(why=="atualizado" or n==o,"Preservacao alterada")
         need(not o["data_referencia_financeira"] or n["data_referencia_financeira"]>=o["data_referencia_financeira"],"Retrocesso")
@@ -199,7 +210,7 @@ def main():
     if updated:
         need((a.run,a.attempt)>(ptr["run_id"],ptr["tentativa"]),"Mesmo run nao pode mudar dados")
         data=M["payload"]({"data_referencia":PUBLIC},src,audit,rows)
-        data["politica_seletiva"]="933.5"
+        data["politica_seletiva"]="934.4"
         folder=out/f"run-{a.run}-{a.attempt}"
         write(folder/PN,data)
         manifest={k:data[k] for k in ("versao","modo","referencia_publica","sha256_referencia_publica","sha256_asset","sha256_simulacao","resumo",*FLAGS)}
@@ -216,7 +227,7 @@ def main():
     summary={"executados":len(checks),"aprovados":sum(r["verificacao_serie"]["aprovada"] for r in checks),
              "aliases_elegiveis":sum(r["alias"] and r["siico"] in allowed for r in decisions),
              "aliases_executados":len(alias_checks),"aliases_aprovados":sum(r["verificacao_serie"]["aprovada"] for r in alias_checks)}
-    report={"sha256_payload_anterior":ptr["sha256_payload"],"sha256_payload_candidato":nextptr["sha256_payload"],"verificacao_series":summary,"versao":"933.5","run_origem":a.run,"tentativa":a.attempt,"verificado_em":datetime.now(timezone.utc).isoformat(),"atualizados":updated,"preservados":210-updated,"lote_elegivel":len(allowed),"datas_financeiras":data["resumo"]["datas_financeiras"],"decisoes":dict(counts),"erro_fonte":error,"evidencias":evidence,"registros":decisions,"ponteiro_ativo":nextptr["pasta"],"gate":{"liberar":False},**FLAGS}
+    report={"sha256_payload_origem":source_hash,"sha256_payload_anterior":ptr["sha256_payload"],"sha256_payload_candidato":nextptr["sha256_payload"],"verificacao_series":summary,"versao":"933.5","run_origem":a.run,"tentativa":a.attempt,"verificado_em":datetime.now(timezone.utc).isoformat(),"atualizados":updated,"preservados":210-updated,"lote_elegivel":len(allowed),"datas_financeiras":data["resumo"]["datas_financeiras"],"decisoes":dict(counts),"erro_fonte":error,"evidencias":evidence,"registros":decisions,"ponteiro_ativo":nextptr["pasta"],"gate":{"liberar":False},**FLAGS}
     write(out/"ultimo-ciclo-v933-5.json",report)
     print("V933.5",json.dumps({k:v for k,v in report.items() if k not in ("registros","evidencias")},ensure_ascii=False),flush=True)
 if __name__=="__main__":main()

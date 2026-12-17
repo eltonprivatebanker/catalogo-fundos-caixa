@@ -1,0 +1,435 @@
+{
+  "versao": "934.4",
+  "escopo": "11 P2 nominativos; autorizacao do responsavel para o ciclo seletivo experimental, nao homologacao oficial bancaria",
+  "origem": {
+    "run_cvm": 49930214972,
+    "tentativa": 1,
+    "artefato_cvm": 17060700807,
+    "sha256_zip_cvm": "3733991a568bf68f2f4e35bb0c480c747474c7e77e02f498c6c2f36707405e0a",
+    "run_auditoria": 49936235244,
+    "artefato_auditoria": 17061668408,
+    "sha256_zip_auditoria": "df392244aa4145fcb6cf7addbd192d59add79eb01e9e0160956e4c6af1be1e96",
+    "sha256_relatorio_auditoria": "217c2656e196b8fe9f87da5fa63043ed97e57aafb64792d7cb769a71fc3b151c",
+    "sha256_payload_publicado": "9c72aeaf6ae5c65ce12b0c94baff9a797f7bcd15f81a9f5b6567232c3ea9b6be",
+    "sha256_payload_candidato": "6282bb8b0b7da4e42f9e76c44333ffff82977427afa6b5b82b361438ccfea211"
+  },
+  "excluido_estruturado": "6608",
+  "registros": [
+    {
+      "siico": "5405",
+      "cnpj": "07986172000125",
+      "nome": "CAIXA FIC FIF EQUILIBRIO MPE RF LP - RESP LTDA",
+      "identidade_anterior": {
+        "cnpj_financeiro": "07986172000125",
+        "id_registro_fundo": "35370",
+        "id_registro_classe": "1694",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta_auditada": {
+        "cnpj_financeiro": "07986172000125",
+        "id_registro_fundo": "35403",
+        "id_registro_classe": "1694",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "sha256_linha_anterior": "896ac18a9ff691e0baf8426a6b0f5f42a832a7c4289f45d7923082ce6ce0d9cc",
+      "sha256_linha_candidata": "4539ebbaaefcb8a7d9b9735196f5123f02d155e8cc354dfd2c58e1195e2401ca",
+      "referencia_anterior": "2026-12-08",
+      "referencia_candidata": "2026-12-14",
+      "cota_anterior": "6.264681000000",
+      "cota_candidata": "6.277017000000",
+      "documentos": [
+        {
+          "url": "https://sistemas.cvm.gov.br/docsrecebidos/20251111165215UPfb7cc16d5bd44670acc0944f258915e0.pdf",
+          "sha256_pdf": "67afe557b31aeb64ac719ee7ce5b63676fa3fc96fd22d7039c9fcebf5ffe51b0",
+          "sha256_texto": "38eaed9eb229fe0dc643883cf198018904dddcf3e87a41cbffbe3bd3c43de69e",
+          "parecer": "comunicado de falencia Oi em 2025; impacto provisionado em 2023, sem novo efeito financeiro comunicado"
+        }
+      ],
+      "serie_independente": "ok",
+      "decisao": "autorizar_validacao_financeira_recorrente"
+    },
+    {
+      "siico": "5406",
+      "cnpj": "07986178000100",
+      "nome": "CAIXA FIC FIF SUPREMO RF LONGO PRAZO - RESP LTDA",
+      "identidade_anterior": {
+        "cnpj_financeiro": "07986178000100",
+        "id_registro_fundo": "35371",
+        "id_registro_classe": "1695",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta_auditada": {
+        "cnpj_financeiro": "07986178000100",
+        "id_registro_fundo": "35404",
+        "id_registro_classe": "1695",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "sha256_linha_anterior": "ad4cda1f5b2bebdc4ad5eab2f5f2917f0b5b95888ca2c890cbd914fa4ff27bb6",
+      "sha256_linha_candidata": "9f988d0a1310c967ea8f1239b5af1ef407a4d604bb048a893e25450c6b557ab8",
+      "referencia_anterior": "2026-12-08",
+      "referencia_candidata": "2026-12-14",
+      "cota_anterior": "6.582486000000",
+      "cota_candidata": "6.595679000000",
+      "documentos": [
+        {
+          "url": "https://sistemas.cvm.gov.br/docsrecebidos/20251111165417UP0793f5f965db499f804ddb76ad53bce7.pdf",
+          "sha256_pdf": "e2948ff5ec1d319dbbe8a9c21178ae252be0ddacc0000e26557c3027b251e722",
+          "sha256_texto": "b8900f289b2cca2d4e1abbca8107cfb5c892b74b7c0714c9e97f371651606795",
+          "parecer": "comunicado de falencia Oi em 2025; impacto provisionado em 2023, sem novo efeito financeiro comunicado"
+        }
+      ],
+      "serie_independente": "ok",
+      "decisao": "autorizar_validacao_financeira_recorrente"
+    },
+    {
+      "siico": "5410",
+      "cnpj": "10322668000109",
+      "nome": "CAIXA FIF FIDELIDADE II RF CRED PRIV LP RESP LTDA",
+      "identidade_anterior": {
+        "cnpj_financeiro": "10322668000109",
+        "id_registro_fundo": "40295",
+        "id_registro_classe": "2498",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta_auditada": {
+        "cnpj_financeiro": "10322668000109",
+        "id_registro_fundo": "40328",
+        "id_registro_classe": "2496",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "sha256_linha_anterior": "e6feb2b1529de859a0de03c1f11ffd7f7ffd2a62bc22489aa6765da77ed8c061",
+      "sha256_linha_candidata": "03b51f693c9511f27d4a288e2b6f0b2c7c5059eef23b7a77587174c9ace86172",
+      "referencia_anterior": "2026-12-08",
+      "referencia_candidata": "2026-12-14",
+      "cota_anterior": "5.667198000000",
+      "cota_candidata": "5.679442000000",
+      "documentos": [
+        {
+          "url": "https://sistemas.cvm.gov.br/docsrecebidos/20251121171008UP624c739427e74468add52990bfbe46ba.pdf",
+          "sha256_pdf": "33fef364ac08f7cdff8f63718f4caf82cdce45760b1980dfe72af5fcccd6714d",
+          "sha256_texto": "d2cd1105b87b7b55d745dca9c3c99fe3cc9144299d38d85d5994599851909474",
+          "parecer": "abertura de aplicacoes em 2025, sem ajuste de cota descrito"
+        },
+        {
+          "url": "https://sistemas.cvm.gov.br/docsrecebidos/20251201150714UP2c3446cf9e974d72abbfefe34c0ca3ff.pdf",
+          "sha256_pdf": "951a0a778a8a398c5189800630342cb08a83ffb3685702974916e0a9ebf5353f",
+          "sha256_texto": "64c24756913e14792fd241db5a993e3d6c5fb42151edb29b6520f729f78ac61c",
+          "parecer": "abertura de aplicacoes em 2025, sem ajuste de cota descrito"
+        }
+      ],
+      "serie_independente": "ok",
+      "decisao": "autorizar_validacao_financeira_recorrente"
+    },
+    {
+      "siico": "5565",
+      "cnpj": "10577509000155",
+      "nome": "CAIXA FIC FIF RELACIONAMENTO PERSONAL RF LP - RESP LTDA",
+      "identidade_anterior": {
+        "cnpj_financeiro": "10577509000155",
+        "id_registro_fundo": "40806",
+        "id_registro_classe": "2608",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta_auditada": {
+        "cnpj_financeiro": "10577509000155",
+        "id_registro_fundo": "40839",
+        "id_registro_classe": "2606",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "sha256_linha_anterior": "2c6079b75bb3e48f7fed0dab445f2c4d45704de55246873fd0b39aec07c6066e",
+      "sha256_linha_candidata": "40d8ff626086670441e9e7af78c0c02c760633013a2f218f1a84fb06127bcee4",
+      "referencia_anterior": "2026-12-08",
+      "referencia_candidata": "2026-12-14",
+      "cota_anterior": "3.709749000000",
+      "cota_candidata": "3.717243000000",
+      "documentos": [
+        {
+          "url": "https://sistemas.cvm.gov.br/docsrecebidos/20251111165732UP816831a46d09423aa2d2e23e77d27d40.pdf",
+          "sha256_pdf": "f8a00b646d36a6036e1f5af5d4579d0a073598f1b2d990432afd5a1128ca1ad4",
+          "sha256_texto": "0ac905b718bae1ed2b39a00aa102cc2cfdc032da64dbc0f65eb6f7d6405b74f6",
+          "parecer": "comunicado de falencia Oi em 2025; impacto provisionado em 2023, sem novo efeito financeiro comunicado"
+        }
+      ],
+      "serie_independente": "ok",
+      "decisao": "autorizar_validacao_financeira_recorrente"
+    },
+    {
+      "siico": "58",
+      "cnpj": "01165781000137",
+      "nome": "CAIXA FIC FIF EXECUTIVO RF LONGO PRAZO - RESP LTDA",
+      "identidade_anterior": {
+        "cnpj_financeiro": "01165781000137",
+        "id_registro_fundo": "28293",
+        "id_registro_classe": "106",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta_auditada": {
+        "cnpj_financeiro": "01165781000137",
+        "id_registro_fundo": "28326",
+        "id_registro_classe": "106",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "sha256_linha_anterior": "acc0da40d98ff4c30081424928a5c3adcf8b0576843c5d10cbde2bacbd4bd8ab",
+      "sha256_linha_candidata": "73bdba19d44c3d53d1b85af6029a706a6f19aa0d296b1d939d3fb4eac144846c",
+      "referencia_anterior": "2026-12-08",
+      "referencia_candidata": "2026-12-14",
+      "cota_anterior": "34.807495000000",
+      "cota_candidata": "34.875003000000",
+      "documentos": [
+        {
+          "url": "https://sistemas.cvm.gov.br/docsrecebidos/20251111164322UP0a23ec05c69543119dec30ef475f0d20.pdf",
+          "sha256_pdf": "a31402defdcd9a15df7fc5b947c26f51c8908d5c09b693a990077d54914e4dc0",
+          "sha256_texto": "5cfee8bd7db2d47125df1502cb270e90a59d02454aabd63a662cbfa9647ac9b5",
+          "parecer": "comunicado de falencia Oi em 2025; impacto provisionado em 2023, sem novo efeito financeiro comunicado"
+        }
+      ],
+      "serie_independente": "ok",
+      "decisao": "autorizar_validacao_financeira_recorrente"
+    },
+    {
+      "siico": "5833",
+      "cnpj": "15154429000100",
+      "nome": "CAIXA FIC FIF TITULO PUBLICO MPE RF LP - RESP LTDA",
+      "identidade_anterior": {
+        "cnpj_financeiro": "15154429000100",
+        "id_registro_fundo": "46384",
+        "id_registro_classe": "4005",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta_auditada": {
+        "cnpj_financeiro": "15154429000100",
+        "id_registro_fundo": "46417",
+        "id_registro_classe": "4003",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "sha256_linha_anterior": "8153a6427e5caa1c698c822d870a92dc9224f0b342aaecc8980d5512d357cb16",
+      "sha256_linha_candidata": "2485fd489ab114992e528866fc7737fd67f94846bd719ea47d6678b8612f8763",
+      "referencia_anterior": "2026-12-08",
+      "referencia_candidata": "2026-12-14",
+      "cota_anterior": "3.427181000000",
+      "cota_candidata": "3.434491000000",
+      "documentos": [
+        {
+          "url": "https://sistemas.cvm.gov.br/docsrecebidos/20251111165945UPafffea0943194e768d8aa83f64bd716a.pdf",
+          "sha256_pdf": "ee16043be7ca5e4db51eff3cf17f862dbe5ca7362a14a6e23a2db7e8558a18a3",
+          "sha256_texto": "55fdfcf6210af7da987b8f2fdf43968c9c29aba328374a667740fee3456c50b7",
+          "parecer": "comunicado de falencia Oi em 2025; impacto provisionado em 2023, sem novo efeito financeiro comunicado"
+        }
+      ],
+      "serie_independente": "ok",
+      "decisao": "autorizar_validacao_financeira_recorrente"
+    },
+    {
+      "siico": "5834",
+      "cnpj": "15154422000199",
+      "nome": "CAIXA FIC FIF E-FUNDO RF LP - RESP LTDA",
+      "identidade_anterior": {
+        "cnpj_financeiro": "15154422000199",
+        "id_registro_fundo": "46383",
+        "id_registro_classe": "4004",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta_auditada": {
+        "cnpj_financeiro": "15154422000199",
+        "id_registro_fundo": "46416",
+        "id_registro_classe": "4002",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "sha256_linha_anterior": "c814191778bec9548e8da8c3d6a5639f250bd7b432cd40cd9864dcbfd745b2de",
+      "sha256_linha_candidata": "d06c792b52bdb42cd29776a12358513ac79a1008ac5aaa7881df8881b853db41",
+      "referencia_anterior": "2026-12-08",
+      "referencia_candidata": "2026-12-14",
+      "cota_anterior": "3.569913000000",
+      "cota_candidata": "3.577051000000",
+      "documentos": [
+        {
+          "url": "https://sistemas.cvm.gov.br/docsrecebidos/20251111170204UP7d4f8a7be5514e208a96fd80b0200a2b.pdf",
+          "sha256_pdf": "85716b4085f8a7c59808d0ae99ef7999348d9ed97db2060549565fe368c4a55a",
+          "sha256_texto": "2744a36d5fb49d1746283c5f732993ec1cc4b0a66ff799ef3b49aad869794adf",
+          "parecer": "comunicado de falencia Oi em 2025; impacto provisionado em 2023, sem novo efeito financeiro comunicado"
+        }
+      ],
+      "serie_independente": "ok",
+      "decisao": "autorizar_validacao_financeira_recorrente"
+    },
+    {
+      "siico": "5940",
+      "cnpj": "17687735000138",
+      "nome": "CAIXA INDEXA TESOURO SELIC FIC FIF RF LP - RESP LTDA",
+      "identidade_anterior": {
+        "cnpj_financeiro": "17687735000138",
+        "id_registro_fundo": "48692",
+        "id_registro_classe": "4603",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta_auditada": {
+        "cnpj_financeiro": "17687735000138",
+        "id_registro_fundo": "48725",
+        "id_registro_classe": "4600",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "sha256_linha_anterior": "412f8e9d99a74e3cfd03125a8fe19723f8c3ea7ca26a7ef94fb32e15fd134266",
+      "sha256_linha_candidata": "ab362a69c0568224d9d8e0e84c331d1b0dd49e9bfa6937b3657149a83ee0b730",
+      "referencia_anterior": "2026-12-08",
+      "referencia_candidata": "2026-12-14",
+      "cota_anterior": "3.434907000000",
+      "cota_candidata": "3.442532000000",
+      "documentos": [
+        {
+          "url": "https://sistemas.cvm.gov.br/docsrecebidos/20251201151036UP47f5745709454b6ab842f06eb78f80d0.pdf",
+          "sha256_pdf": "a9aee3f25c6424541321e14ecf2420bd956352c13760e1661c459fd5086f2909",
+          "sha256_texto": "6025177b8829a215253ace9869edf95bc296530d8412f140230361e38b105bcf",
+          "parecer": "abertura de aplicacoes em 2025, sem ajuste de cota descrito"
+        }
+      ],
+      "serie_independente": "ok",
+      "decisao": "autorizar_validacao_financeira_recorrente"
+    },
+    {
+      "siico": "83",
+      "cnpj": "02201163000168",
+      "nome": "CAIXA FIC FIF PERSONAL RF LONGO PRAZO - RESP LTDA",
+      "identidade_anterior": {
+        "cnpj_financeiro": "02201163000168",
+        "id_registro_fundo": "28804",
+        "id_registro_classe": "209",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta_auditada": {
+        "cnpj_financeiro": "02201163000168",
+        "id_registro_fundo": "28837",
+        "id_registro_classe": "209",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "sha256_linha_anterior": "bc4932adbede585d0325ca57aa33ef45f28bf5d0e7640bb204b836b419e93ac6",
+      "sha256_linha_candidata": "08fd9f03600a90f086d2511b7bfb8fe77ff8897e52bf332057ad2b2ab9f42bab",
+      "referencia_anterior": "2026-12-08",
+      "referencia_candidata": "2026-12-14",
+      "cota_anterior": "32.595365000000",
+      "cota_candidata": "32.661838000000",
+      "documentos": [
+        {
+          "url": "https://sistemas.cvm.gov.br/docsrecebidos/20251111164553UP2f0acfdd0027482ab68d533a3b5fa4d5.pdf",
+          "sha256_pdf": "757eaed01ddc6831c37cf88d0a915be7b67be0f27941e71c8ee28d6e18ba6006",
+          "sha256_texto": "38f32f77a198d62d04a69a3547b2edc0e218fba4c3bfeadcc5501b742e1b0d60",
+          "parecer": "comunicado de falencia Oi em 2025; impacto provisionado em 2023, sem novo efeito financeiro comunicado"
+        }
+      ],
+      "serie_independente": "ok",
+      "decisao": "autorizar_validacao_financeira_recorrente"
+    },
+    {
+      "siico": "84",
+      "cnpj": "03737190000112",
+      "nome": "CAIXA FIC FIF ESPECIAL RF LONGO PRAZO RESP LTDA",
+      "identidade_anterior": {
+        "cnpj_financeiro": "03737190000112",
+        "id_registro_fundo": "29847",
+        "id_registro_classe": "497",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta_auditada": {
+        "cnpj_financeiro": "03737190000112",
+        "id_registro_fundo": "29880",
+        "id_registro_classe": "497",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "sha256_linha_anterior": "3a07a2edbccfdc8e48bdc3382110791bda58187b4beac5c79f4e999b91c9dc7e",
+      "sha256_linha_candidata": "c536235758fae7635d0217fa6e8de3a26a05a66132219746b4f752708b2dfd31",
+      "referencia_anterior": "2026-12-08",
+      "referencia_candidata": "2026-12-14",
+      "cota_anterior": "11.291818000000",
+      "cota_candidata": "11.315192000000",
+      "documentos": [
+        {
+          "url": "https://sistemas.cvm.gov.br/docsrecebidos/20251111164746UP917d7fdc10ad45b1b910facfc09684b9.pdf",
+          "sha256_pdf": "5492e6989b677201018a32c2643f7cbef4b27c2f325cfa34c74b4237bbbcaf8b",
+          "sha256_texto": "0fb92d67e0ddb4b874536019bcd62bd0994a28e82df479500bcadb534ef5ce47",
+          "parecer": "comunicado de falencia Oi em 2025; impacto provisionado em 2023, sem novo efeito financeiro comunicado"
+        }
+      ],
+      "serie_independente": "ok",
+      "decisao": "autorizar_validacao_financeira_recorrente"
+    },
+    {
+      "siico": "89",
+      "cnpj": "03164294000185",
+      "nome": "CAIXA FIC FIF INVESTIDOR RF LONGO PRAZO - RESP LTDA",
+      "identidade_anterior": {
+        "cnpj_financeiro": "03164294000185",
+        "id_registro_fundo": "29321",
+        "id_registro_classe": "338",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta_auditada": {
+        "cnpj_financeiro": "03164294000185",
+        "id_registro_fundo": "29354",
+        "id_registro_classe": "338",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "sha256_linha_anterior": "feafa1a09bb52c07c85b2d9dbcfdd5b9dc418fe06ae6953ffa5f5b773d86bb24",
+      "sha256_linha_candidata": "8f2636d9553fe4872fe323d6180b42e2bbfd3043c69294244e422596a761706f",
+      "referencia_anterior": "2026-12-08",
+      "referencia_candidata": "2026-12-14",
+      "cota_anterior": "20.238767000000",
+      "cota_candidata": "20.279226000000",
+      "documentos": [
+        {
+          "url": "https://sistemas.cvm.gov.br/docsrecebidos/20251111164952UPf709839a7380407498004ff1971fe495.pdf",
+          "sha256_pdf": "0383719625f1835595dfd2754d8d847cdb2b25e5c284af195019cedf4b54dce0",
+          "sha256_texto": "af9b9b037c846146d2454ba33182efef3b21ec09453bb47fe6e39801df60677e",
+          "parecer": "comunicado de falencia Oi em 2025; impacto provisionado em 2023, sem novo efeito financeiro comunicado"
+        }
+      ],
+      "serie_independente": "ok",
+      "decisao": "autorizar_validacao_financeira_recorrente"
+    }
+  ],
+  "homologado": false,
+  "publicar": false,
+  "aplicar": false
+}
