@@ -9,6 +9,7 @@ M=runpy.run_path(str(LAB/"motor-seletivo-v933-4.py"))
 P2=runpy.run_path(str(LAB/"politica-p2-v934-4.py"))
 P1=runpy.run_path(str(LAB/"politica-saltos-v934-6.py"))
 P7=runpy.run_path(str(LAB/"politica-saltos-v934-7.py"))
+P8=runpy.run_path(str(LAB/"politica-estruturado-v934-8.py"))
 def need(x,msg):
     if not x:raise ValueError(msg)
 def read(p):return json.loads(p.read_bytes())
@@ -87,7 +88,8 @@ allowed={r["siico"] for r in M["read"](LAB/"auditoria-p3-v933-3-4.json",blob="69
 need(len(allowed)==136 and not allowed.intersection(P2["ROWS"]),"Lote inicial divergente")
 allowed.update(P2["ROWS"]);need(len(allowed)==147 and not allowed.intersection(P1["ROWS"]),"Lote anterior divergente")
 allowed.update(P1["ROWS"]);need(len(allowed)==153 and not allowed.intersection(P7["ROWS"]),"Lote autorizado anterior divergente")
-allowed.update(P7["ROWS"]);need(len(allowed)==170,"Lote V934.7 divergente")
+allowed.update(P7["ROWS"]);need(len(allowed)==170 and not allowed.intersection(P8["ROWS"]),"Lote V934.7 divergente")
+allowed.update(P8["ROWS"]);need(len(allowed)==171,"Lote V934.8 divergente")
 def validate_transition(prior,candidate,report):
     old=get(prior);payload=get(candidate)
     oi=M["index"](old["registros"],"siico");ni=M["index"](payload["registros"],"siico")
@@ -109,6 +111,8 @@ def validate_transition(prior,candidate,report):
         need(effective is not None and row.get("autorizacao_v934_6")==p1proof,"Autorizacao de salto ausente/divergente "+s)
         effective,p7proof=P7["effective_old"](effective,z,report["run_origem"],report["tentativa"],report.get("sha256_payload_origem"))
         need(effective is not None and row.get("autorizacao_v934_7")==p7proof,"Autorizacao V934.7 ausente/divergente "+s)
+        effective,p8proof=P8["effective_old"](effective,z,report["run_origem"],report["tentativa"],report.get("sha256_payload_origem"))
+        need(effective is not None and row.get("autorizacao_v934_8")==p8proof,"Autorizacao V934.8 ausente/divergente "+s)
         if s in (P1["ROWS"].keys()|P7["ROWS"].keys()):
             event=(P7 if s in P7["ROWS"] else P1)["event_for"](effective,z)
             need(event is not None,"Identidade do salto divergente "+s)

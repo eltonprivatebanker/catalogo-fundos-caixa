@@ -1,0 +1,64 @@
+{
+  "versao": "934.8",
+  "origem": {
+    "run_cvm": 49962692644,
+    "tentativa": 1,
+    "artefato_cvm": 17074742259,
+    "sha256_zip_cvm": "9e68e47e43315da0b45c0619e60576018431fd90501c39fff8e1d66cd083a34f",
+    "sha256_payload_candidato": "9b8453a3dc811c23932db19ae0d92e923623278410e882a3bd8b6789716e2b51",
+    "sha256_payload_publicado": "bda1a8eee03e9561fe756fd189b2cde46457eaacd479b0231cb345af1f6e738c",
+    "run_auditoria": 49936235244,
+    "artefato_auditoria": 17061668408,
+    "sha256_zip_auditoria": "df392244aa4145fcb6cf7addbd192d59add79eb01e9e0160956e4c6af1be1e96",
+    "sha256_relatorio_auditoria": "217c2656e196b8fe9f87da5fa63043ed97e57aafb64792d7cb769a71fc3b151c"
+  },
+  "registros": [
+    {
+      "siico": "6608",
+      "cnpj": "44683343000173",
+      "nome": "CAIXA CAPITAL PROTEGIDO CICLICO III FIC FIF MM - RESP LTDA",
+      "identidade_anterior": {
+        "cnpj_financeiro": "44683343000173",
+        "id_registro_fundo": "73625",
+        "id_registro_classe": "15082",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta_auditada": {
+        "cnpj_financeiro": "44683343000173",
+        "id_registro_fundo": "73658",
+        "id_registro_classe": "15056",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "sha256_linha_anterior": "92525638c7b2a2b16c6e275b1bad3b358ae5d7eb9ec936675e6d62e972719055",
+      "sha256_linha_candidata": "78a82c295dc9e7e1956c3e83d1030aff2180fe8398b468bffe0bb6b40480e91a",
+      "referencia_anterior": "2026-12-08",
+      "referencia_candidata": "2026-12-14",
+      "cota_anterior": "1.616943000000",
+      "cota_candidata": "1.623375000000",
+      "documentos": [
+        {
+          "url": "https://sistemas.cvm.gov.br/docsrecebidos/20260427102258UPb20d07c1601049db94f940ffc3174bf1.pdf",
+          "sha256_pdf": "add5c9e09dfb29bc642b59a820c26f47588c2d963cbfcb6f2264bac8398d8795",
+          "sha256_texto": "94e270dc9b092907be39a973a42e7bce47fc7509a32978255e019bc346a4672c",
+          "parecer": "Fechamento a novas aplicacoes e inicio de carencia; sem evento de ajuste de cota descrito; cadastro comercial fechado preservado."
+        },
+        {
+          "url": "https://sistemas.cvm.gov.br/docsrecebidos/20260429113005UP3f05fc03c6d346b5a48f234b03ff57bb.pdf",
+          "sha256_pdf": "e23dbd730bd84a83bd9126868a43d3c79bddf74a6e1ceb97f44d5ea47c5b4943",
+          "sha256_texto": "bc824728a491491f2a01c63ca2ba186fcb2fa6641f9745ef462b7c878051a01c",
+          "parecer": "Parametros e cenarios da estrategia estruturada vigente ate 2028; nao constituem a rentabilidade da cota diaria nem descrevem ajuste de cota. Nao projetar ganho ou alterar condicoes comerciais."
+        }
+      ],
+      "serie_independente": "ok",
+      "decisao": "autorizar_validacao_financeira_recorrente",
+      "cadastro_comercial": "Fechado para captacao; carencia preservada"
+    }
+  ],
+  "homologado": false,
+  "publicar": false,
+  "aplicar": false
+}
