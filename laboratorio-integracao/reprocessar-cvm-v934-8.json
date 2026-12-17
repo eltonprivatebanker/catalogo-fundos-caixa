@@ -1,0 +1,10 @@
+{
+  "versao": "934.8",
+  "motivo": "Nova coleta apos validacao isolada 6608",
+  "run_teste": 49964271531,
+  "commit_testado": "9c6f8eed9032d7cc112f714d910c34c2967cde45",
+  "commit_integrado": "5d39e94b331a42466963fc17b45ed4a6e35086dc",
+  "homologado": false,
+  "aplicar": false,
+  "publicar": false
+}
