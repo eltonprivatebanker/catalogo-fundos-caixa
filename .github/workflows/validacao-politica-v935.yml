@@ -1,0 +1,55 @@
+name: V935.0 - Validacao nominal Smart Long Short 7877
+on:
+  push:
+    branches: [validacao-politica-v935]
+    paths: ['.github/workflows/validacao-politica-v935.yml','laboratorio-integracao/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  testar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Recuperar origem imutavel CVM
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17076188817/zip" > /tmp/source.zip
+          echo '00c5b7f70e1c34128fff153f0be1f8eb083e209e8fb8ddbb5091bd5b5bca3bdd  /tmp/source.zip' | sha256sum -c
+          mkdir -p /tmp/source /tmp/v935-test
+          unzip -q /tmp/source.zip -d /tmp/source
+      - name: Recoletar cotas e ancoras, testar bloqueios e modelo
+        run: |
+          set -euo pipefail
+          python -m py_compile laboratorio-integracao/teste-v935.py
+          python laboratorio-integracao/teste-v935.py /tmp/source /tmp/v935-test
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs';
+          import {validatePreview} from './laboratorio-integracao/carregador-dinamico-v932-9-5.mjs';
+          import {testFinancialView} from './laboratorio-integracao/modelo-interface-financeira-v932-9-5.mjs';
+          const r=p=>JSON.parse(readFileSync(p,'utf8'));
+          const t=r('laboratorio-integracao/publicacao-v934/atual.json');
+          const trust={referenceDate:t.referencia_publica,publicHash:t.sha256_referencia_publica,assetHash:t.sha256_asset,total:210};
+          for(const b of ['/tmp/v935-test/', 'laboratorio-integracao/previa-seletiva-v933-4/'+t.pasta+'/']){
+            const m=r(b+'manifesto-dinamico-v932-9-5.json'),p=r(b+'previa-dinamica-v932-9-5.json');
+            validatePreview(m,p,trust);testFinancialView(m,p,trust);
+          }
+          JS
+          python laboratorio-integracao/preparar-publicacao-v934-1.py
+          git diff --exit-code
+      - uses: actions/upload-artifact@v6
+        with:
+          name: prova-ancora-v935
+          path: /tmp/v935-test/
