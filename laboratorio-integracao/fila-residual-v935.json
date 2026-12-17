@@ -1,0 +1,3945 @@
+{
+  "versao": "935.0",
+  "origem_publicada": {
+    "run": 49968168782,
+    "sha256_payload": "2b7ff5362680abe91516f987c9bb0a8f3898dd37192f95a15a9b9f453cbbe392"
+  },
+  "registros": [
+    {
+      "siico": "5902",
+      "nome": "CAIXA FIF INDEXA OURO MULTIMERCADO LP - RESP LTDA",
+      "cnpj": "16916060000199",
+      "saltos": [
+        {
+          "base": "2026-01-29",
+          "fim": "2026-01-30",
+          "retorno_pct": "-11.32070891484080569170983932"
+        }
+      ],
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "4.15338",
+          "cvm": "4.153380000000",
+          "status": "exata",
+          "cvm_independente": "4.153380000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "4.14245",
+          "cvm": "4.142450000000",
+          "status": "exata",
+          "cvm_independente": "4.142450000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "4.183426",
+          "cvm": "4.183426000000",
+          "status": "exata",
+          "cvm_independente": "4.183426000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "4.443203",
+          "cvm": "4.443203000000",
+          "status": "exata",
+          "cvm_independente": "4.443203000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "4.145303",
+          "cvm": "4.145303000000",
+          "status": "exata",
+          "cvm_independente": "4.145303000000",
+          "coincide_asset": true
+        }
+      ],
+      "diagnostico": "salto_historico_revisar",
+      "periodos": {
+        "anterior": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-1.2955793254600E-26",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "-2.54677350055131E-23"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-1.1643007977200E-26",
+              "cdi_pct": "7.625042402900E-27",
+              "percentual_cdi": "-3.5959488960315E-23"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-3.087101804710E-27",
+              "cdi_pct": "5.9224409600650E-25",
+              "percentual_cdi": "2.88830674255653E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "3.440146648970E-27",
+              "cdi_pct": "8.772465157810E-26",
+              "percentual_cdi": "2.5276087752097E-25"
+            }
+          }
+        },
+        "candidata": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "7.81423660210E-28",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "1.562305387513E-24"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-1.45155678300E-28",
+              "cdi_pct": "-8.4125301596100E-26",
+              "percentual_cdi": "3.84875923493637E-23"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-4.97299808269E-27",
+              "cdi_pct": "6.2671791423410E-25",
+              "percentual_cdi": "3.77990133996508E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-3.74845186525E-27",
+              "cdi_pct": "-7.5358052347070E-25",
+              "percentual_cdi": "-3.83730798737304E-24"
+            }
+          }
+        }
+      },
+      "pares_cvm_auditados": [
+        {
+          "base": "2026-01-29",
+          "fim": "2026-01-30",
+          "q0": "5.437663000000",
+          "q1": "4.822081000000",
+          "percent": "-11.32070891484080569170983932",
+          "asset": "sem par"
+        }
+      ]
+    },
+    {
+      "siico": "5563",
+      "nome": "CAIXA EXPERT VINCI VALOR RPPS FIC FIF ACOES - RESP LTDA",
+      "cnpj": "14507699000195",
+      "saltos": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "retorno_pct": "-19.97778037557886570147223456"
+        }
+      ],
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "2.29862743",
+          "cvm": "2.298627430000",
+          "status": "exata",
+          "cvm_independente": "2.298627430000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "2.29092741",
+          "cvm": "2.290927410000",
+          "status": "exata",
+          "cvm_independente": "2.290927410000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "2.27224788",
+          "cvm": "2.272247880000",
+          "status": "exata",
+          "cvm_independente": "2.272247880000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "2.36356823",
+          "cvm": "2.363568230000",
+          "status": "exata",
+          "cvm_independente": "2.363568230000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "2.34645451",
+          "cvm": "2.346454510000",
+          "status": "exata",
+          "cvm_independente": "2.346454510000",
+          "coincide_asset": true
+        }
+      ],
+      "diagnostico": "salto_historico_revisar",
+      "periodos": {
+        "anterior": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "3.2489557615700E-27",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "6.633448376723E-24"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "3.798240432890E-27",
+              "cdi_pct": "7.625042402900E-27",
+              "percentual_cdi": "5.8512943743405E-23"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-2.120527191210E-27",
+              "cdi_pct": "5.9224409600650E-25",
+              "percentual_cdi": "1.49337416575208E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "3.673681966680E-27",
+              "cdi_pct": "8.772465157810E-26",
+              "percentual_cdi": "2.0581627748463E-25"
+            }
+          }
+        },
+        "candidata": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-7.346515387300E-28",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "-1.542276795168E-24"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "1.634774349630E-27",
+              "cdi_pct": "-8.4125301596100E-26",
+              "percentual_cdi": "-2.80937359103157E-22"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "2.927452574530E-27",
+              "cdi_pct": "6.2671791423410E-25",
+              "percentual_cdi": "2.14592110030647E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "1.161783302220E-27",
+              "cdi_pct": "-7.5358052347070E-25",
+              "percentual_cdi": "-2.59614777171636E-24"
+            }
+          }
+        }
+      },
+      "pares_cvm_auditados": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "2.979186270000",
+          "q1": "2.384010980000",
+          "percent": "-19.97778037557886570147223456",
+          "asset": false
+        }
+      ]
+    },
+    {
+      "siico": "5567",
+      "nome": "CAIXA FIF ACOES CONSUMO RESP LTDA",
+      "cnpj": "10577512000179",
+      "saltos": [
+        {
+          "base": "2026-10-02",
+          "fim": "2026-10-05",
+          "retorno_pct": "10.28837633682215769018186920"
+        },
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "retorno_pct": "-25.90149549535919877153036756"
+        }
+      ],
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "0.987241",
+          "cvm": "0.987241000000",
+          "status": "exata",
+          "cvm_independente": "0.987241000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "0.97936",
+          "cvm": "0.979360000000",
+          "status": "exata",
+          "cvm_independente": "0.979360000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "0.908473",
+          "cvm": "0.908473000000",
+          "status": "exata",
+          "cvm_independente": "0.908473000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.163943",
+          "cvm": "1.163943000000",
+          "status": "exata",
+          "cvm_independente": "1.163943000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.17662",
+          "cvm": "1.176620000000",
+          "status": "exata",
+          "cvm_independente": "1.176620000000",
+          "coincide_asset": true
+        }
+      ],
+      "diagnostico": "salto_historico_revisar",
+      "periodos": {
+        "anterior": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-1.835369937300E-27",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "-3.554875043908E-24"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-3.719411151760E-27",
+              "cdi_pct": "7.625042402900E-27",
+              "percentual_cdi": "6.9495057436353E-23"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-4.102434569E-29",
+              "cdi_pct": "5.9224409600650E-25",
+              "percentual_cdi": "4.9447636544731E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-4.38886592256E-27",
+              "cdi_pct": "8.772465157810E-26",
+              "percentual_cdi": "5.595746692068E-25"
+            }
+          }
+        },
+        "candidata": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "4.3127442643000E-26",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "8.491532457076475E-23"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-1.84999701628E-27",
+              "cdi_pct": "-8.4125301596100E-26",
+              "percentual_cdi": "-3.33577483787895E-22"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-1.68572687838E-27",
+              "cdi_pct": "6.2671791423410E-25",
+              "percentual_cdi": "5.6660193539860E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "4.91067908162E-27",
+              "cdi_pct": "-7.5358052347070E-25",
+              "percentual_cdi": "-6.6743310262668E-24"
+            }
+          }
+        }
+      },
+      "pares_cvm_auditados": [
+        {
+          "base": "2026-10-02",
+          "fim": "2026-10-05",
+          "q0": "1.139830000000",
+          "q1": "1.257100000000",
+          "percent": "10.28837633682215769018186920",
+          "asset": "sem par"
+        },
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "1.321970000000",
+          "q1": "0.979560000000",
+          "percent": "-25.90149549535919877153036756",
+          "asset": true
+        }
+      ]
+    },
+    {
+      "siico": "5911",
+      "nome": "CAIXA EXPERT BTG PACTUAL X 10 FIC FF MM LP - RESP LTDA",
+      "cnpj": "17433039000103",
+      "saltos": [],
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "7.078589",
+          "cvm": "7.079462000000",
+          "status": "divergente",
+          "cvm_independente": "7.079462000000",
+          "coincide_asset": false
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "7.078882",
+          "cvm": "7.078882000000",
+          "status": "exata",
+          "cvm_independente": "7.078882000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "7.052065",
+          "cvm": "7.052065000000",
+          "status": "exata",
+          "cvm_independente": "7.052065000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "6.43131",
+          "cvm": "6.431310000000",
+          "status": "exata",
+          "cvm_independente": "6.431310000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "6.363738",
+          "cvm": "6.363738000000",
+          "status": "exata",
+          "cvm_independente": "6.363738000000",
+          "coincide_asset": true
+        }
+      ],
+      "diagnostico": "ancoras_asset_divergentes",
+      "periodos": {
+        "anterior": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "3.9974978370500E-27",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "7.8770060586162E-24"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-4.2338808311400E-27",
+              "cdi_pct": "7.625042402900E-27",
+              "percentual_cdi": "2.5305563776168E-24"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-1.229920498310E-26",
+              "cdi_pct": "5.9224409600650E-25",
+              "percentual_cdi": "-3.64872685144703E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "3.027086463910E-26",
+              "cdi_pct": "8.772465157810E-26",
+              "percentual_cdi": "-2.7803244326064E-25"
+            }
+          }
+        },
+        "candidata": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "3.1741770555300E-26",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "6.24665404333701E-23"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "4.5146240038800E-27",
+              "cdi_pct": "-8.4125301596100E-26",
+              "percentual_cdi": "-1.10189719402512E-24"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-9.98754530570E-27",
+              "cdi_pct": "6.2671791423410E-25",
+              "percentual_cdi": "-3.86794303324983E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "2.329454293980E-26",
+              "cdi_pct": "-7.5358052347070E-25",
+              "percentual_cdi": "4.38729860144588E-24"
+            }
+          }
+        }
+      },
+      "pares_cvm_auditados": []
+    },
+    {
+      "siico": "5397",
+      "nome": "CAIXA FIF ACOES CONSTRUCAO CIVIL RESP LTDA",
+      "cnpj": "10551375000101",
+      "saltos": [
+        {
+          "base": "2026-10-02",
+          "fim": "2026-10-05",
+          "retorno_pct": "10.53457757941224650986548000"
+        },
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "retorno_pct": "-32.61221733790520226074102067"
+        }
+      ],
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.355746",
+          "cvm": "1.355746000000",
+          "status": "exata",
+          "cvm_independente": "1.355746000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.370086",
+          "cvm": "1.370086000000",
+          "status": "exata",
+          "cvm_independente": "1.370086000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.274785",
+          "cvm": "1.274785000000",
+          "status": "exata",
+          "cvm_independente": "1.274785000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.901419",
+          "cvm": "1.901419000000",
+          "status": "exata",
+          "cvm_independente": "1.901419000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.963629",
+          "cvm": "1.963629000000",
+          "status": "exata",
+          "cvm_independente": "1.963629000000",
+          "coincide_asset": true
+        }
+      ],
+      "diagnostico": "salto_historico_revisar",
+      "periodos": {
+        "anterior": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-6.73792548760E-28",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "-1.596819226510E-24"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "1.94385889679E-27",
+              "cdi_pct": "7.625042402900E-27",
+              "percentual_cdi": "9.8712997220607E-23"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-4.63390762373E-27",
+              "cdi_pct": "5.9224409600650E-25",
+              "percentual_cdi": "1.01326611961013E-23"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-2.04373232021E-27",
+              "cdi_pct": "8.772465157810E-26",
+              "percentual_cdi": "1.3589743895548E-24"
+            }
+          }
+        },
+        "candidata": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-1.562092605370E-27",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "-3.070828946542E-24"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "1.32019528827E-27",
+              "cdi_pct": "-8.4125301596100E-26",
+              "percentual_cdi": "-4.18457879902727E-22"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-3.25962347068E-27",
+              "cdi_pct": "6.2671791423410E-25",
+              "percentual_cdi": "1.06546958356875E-23"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-2.21436227661E-27",
+              "cdi_pct": "-7.5358052347070E-25",
+              "percentual_cdi": "-1.23449788307055E-23"
+            }
+          }
+        }
+      },
+      "pares_cvm_auditados": [
+        {
+          "base": "2026-10-02",
+          "fim": "2026-10-05",
+          "q0": "1.813039000000",
+          "q1": "2.004035000000",
+          "percent": "10.53457757941224650986548000",
+          "asset": "sem par"
+        },
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "2.159292000000",
+          "q1": "1.455099000000",
+          "percent": "-32.61221733790520226074102067",
+          "asset": true
+        }
+      ]
+    },
+    {
+      "siico": "6160",
+      "nome": "CAIXA EXPERT VINCI VALOR DIVIDENDOS RPPS FIC FIF ACOES - RESP LTDA",
+      "cnpj": "15154441000115",
+      "saltos": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "retorno_pct": "-17.96013622106629879207971927"
+        }
+      ],
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "3.23173131",
+          "cvm": "3.231731310000",
+          "status": "exata",
+          "cvm_independente": "3.231731310000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "3.22401026",
+          "cvm": "3.224010260000",
+          "status": "exata",
+          "cvm_independente": "3.224010260000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "3.16364853",
+          "cvm": "3.163648530000",
+          "status": "exata",
+          "cvm_independente": "3.163648530000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "3.25330136",
+          "cvm": "3.253301360000",
+          "status": "exata",
+          "cvm_independente": "3.253301360000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "3.24110119",
+          "cvm": "3.241101190000",
+          "status": "exata",
+          "cvm_independente": "3.241101190000",
+          "coincide_asset": true
+        }
+      ],
+      "diagnostico": "salto_historico_revisar",
+      "periodos": {
+        "anterior": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-3.5701079285900E-27",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "-6.986193448433E-24"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "3.634266212280E-27",
+              "cdi_pct": "7.625042402900E-27",
+              "percentual_cdi": "5.8718660911822E-23"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-4.676136612200E-27",
+              "cdi_pct": "5.9224409600650E-25",
+              "percentual_cdi": "9.1396703591967E-25"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-8.95849261330E-28",
+              "cdi_pct": "8.772465157810E-26",
+              "percentual_cdi": "7.950016323930E-26"
+            }
+          }
+        },
+        "candidata": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-1.0844079703200E-27",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "-2.317255986296E-24"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "4.022455129370E-27",
+              "cdi_pct": "-8.4125301596100E-26",
+              "percentual_cdi": "-2.62269983701729E-22"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-2.627490494760E-27",
+              "cdi_pct": "6.2671791423410E-25",
+              "percentual_cdi": "1.33401405277254E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-1.661580954780E-27",
+              "cdi_pct": "-7.5358052347070E-25",
+              "percentual_cdi": "-1.63000787124448E-24"
+            }
+          }
+        }
+      },
+      "pares_cvm_auditados": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "4.054497700000",
+          "q1": "3.326304390000",
+          "percent": "-17.96013622106629879207971927",
+          "asset": false
+        }
+      ]
+    },
+    {
+      "siico": "6530",
+      "nome": "CAIXA FIF ACOES INDEXA SETOR FINANCEIRO RESP LTDA",
+      "cnpj": "40209029000100",
+      "saltos": [
+        {
+          "base": "2026-10-02",
+          "fim": "2026-10-05",
+          "retorno_pct": "14.07043725500747860683215300"
+        },
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "retorno_pct": "-22.23037542380590610288930186"
+        }
+      ],
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1406.321216",
+          "cvm": "1406.321216000000",
+          "status": "exata",
+          "cvm_independente": "1406.321216000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1415.519101",
+          "cvm": "1415.519101000000",
+          "status": "exata",
+          "cvm_independente": "1415.519101000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1375.36669",
+          "cvm": "1375.366690000000",
+          "status": "exata",
+          "cvm_independente": "1375.366690000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1455.296395",
+          "cvm": "1455.296395000000",
+          "status": "exata",
+          "cvm_independente": "1455.296395000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1430.450102",
+          "cvm": "1430.450102000000",
+          "status": "exata",
+          "cvm_independente": "1430.450102000000",
+          "coincide_asset": true
+        }
+      ],
+      "diagnostico": "salto_historico_revisar",
+      "periodos": {
+        "anterior": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "4.0935488057000E-27",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "8.0720894811767E-24"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-3.869190300320E-27",
+              "cdi_pct": "7.625042402900E-27",
+              "percentual_cdi": "7.8522713998495E-23"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "3.708104904640E-27",
+              "cdi_pct": "5.9224409600650E-25",
+              "percentual_cdi": "1.14728215135879E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "3.564766736460E-27",
+              "cdi_pct": "8.772465157810E-26",
+              "percentual_cdi": "1.2334821569944E-25"
+            }
+          }
+        },
+        "candidata": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "2.416985254500E-27",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "4.835680189218E-24"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-1.54309826307E-27",
+              "cdi_pct": "-8.4125301596100E-26",
+              "percentual_cdi": "-4.03832262948930E-22"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "2.273979727680E-27",
+              "cdi_pct": "6.2671791423410E-25",
+              "percentual_cdi": "2.16974641876352E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "4.593384902670E-27",
+              "cdi_pct": "-7.5358052347070E-25",
+              "percentual_cdi": "-2.44920188888700E-24"
+            }
+          }
+        }
+      },
+      "pares_cvm_auditados": [
+        {
+          "base": "2026-10-02",
+          "fim": "2026-10-05",
+          "q0": "1741.421269000000",
+          "q1": "1986.446856000000",
+          "percent": "14.07043725500747860683215300",
+          "asset": "sem par"
+        },
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "1952.430023000000",
+          "q1": "1518.397499000000",
+          "percent": "-22.23037542380590610288930186",
+          "asset": true
+        }
+      ]
+    },
+    {
+      "siico": "7940",
+      "nome": "CAIXA EXPERT ABSOLUTE CRETA FIC FIF RF CRED PRIV LP - RESP LTDA",
+      "cnpj": "59861817000105",
+      "saltos": [],
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.234948",
+          "cvm": "1.235361000000",
+          "status": "divergente",
+          "cvm_independente": "1.235361000000",
+          "coincide_asset": false
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.234966",
+          "cvm": "1.234966000000",
+          "status": "exata",
+          "cvm_independente": "1.234966000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.233378",
+          "cvm": "1.233378000000",
+          "status": "exata",
+          "cvm_independente": "1.233378000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.110443",
+          "cvm": "1.110443000000",
+          "status": "exata",
+          "cvm_independente": "1.110443000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.093522",
+          "cvm": "1.093522000000",
+          "status": "exata",
+          "cvm_independente": "1.093522000000",
+          "coincide_asset": true
+        }
+      ],
+      "diagnostico": "ancoras_asset_divergentes",
+      "periodos": {
+        "anterior": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-2.0685362864700E-26",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "-4.07003758066866E-23"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-3.4251006267500E-26",
+              "cdi_pct": "7.625042402900E-27",
+              "percentual_cdi": "-1.43515103122684E-23"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-2.669943436990E-26",
+              "cdi_pct": "5.9224409600650E-25",
+              "percentual_cdi": "-4.35376880871393E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-4.151394791410E-26",
+              "cdi_pct": "8.772465157810E-26",
+              "percentual_cdi": "-8.6584670549677E-25"
+            }
+          }
+        },
+        "candidata": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "2.4769352824200E-26",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "4.87567473107821E-23"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "1.9818831519800E-26",
+              "cdi_pct": "-8.4125301596100E-26",
+              "percentual_cdi": "2.37773317367737E-23"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-3.808056784540E-26",
+              "cdi_pct": "6.2671791423410E-25",
+              "percentual_cdi": "-4.62175183557394E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "4.551951183250E-26",
+              "cdi_pct": "-7.5358052347070E-25",
+              "percentual_cdi": "5.27026479387014E-24"
+            }
+          }
+        }
+      },
+      "pares_cvm_auditados": []
+    },
+    {
+      "siico": "7877",
+      "nome": "CAIXA FIC FIF FOF SMART LONG SHORT LP RESP LTDA",
+      "cnpj": "51408738000123",
+      "saltos": [],
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.296548",
+          "cvm": "1.295924000000",
+          "status": "divergente",
+          "cvm_independente": "1.295924000000",
+          "coincide_asset": false
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.296628",
+          "cvm": "1.296628000000",
+          "status": "exata",
+          "cvm_independente": "1.296628000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.286417",
+          "cvm": "1.286417000000",
+          "status": "exata",
+          "cvm_independente": "1.286417000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.221329",
+          "cvm": "1.221329000000",
+          "status": "exata",
+          "cvm_independente": "1.221329000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.204809",
+          "cvm": "1.204809000000",
+          "status": "exata",
+          "cvm_independente": "1.204809000000",
+          "coincide_asset": true
+        }
+      ],
+      "diagnostico": "ancoras_asset_divergentes",
+      "periodos": {
+        "anterior": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "3.691536445700E-28",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "7.734536594668E-25"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "5.327684234900E-28",
+              "cdi_pct": "7.625042402900E-27",
+              "percentual_cdi": "6.7325968439887E-24"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-8.603824194800E-27",
+              "cdi_pct": "5.9224409600650E-25",
+              "percentual_cdi": "-2.38514395260036E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-3.8845804968100E-26",
+              "cdi_pct": "8.772465157810E-26",
+              "percentual_cdi": "-6.0501841831903E-25"
+            }
+          }
+        },
+        "candidata": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-3.2114826765900E-26",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "-6.31934842204852E-23"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-1.6911988507000E-27",
+              "cdi_pct": "-8.4125301596100E-26",
+              "percentual_cdi": "-1.378306014616999E-23"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-1.7098996257400E-26",
+              "cdi_pct": "6.2671791423410E-25",
+              "percentual_cdi": "-2.64447526591687E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "4.9639249520500E-26",
+              "cdi_pct": "-7.5358052347070E-25",
+              "percentual_cdi": "3.26345912225855E-24"
+            }
+          }
+        }
+      },
+      "pares_cvm_auditados": []
+    },
+    {
+      "siico": "6397",
+      "nome": "CAIXA EXPERT CLARITAS VALOR FIC FIF AÇÕES - RESP LTDA",
+      "cnpj": "30068060000107",
+      "saltos": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "retorno_pct": "-18.62260723804421759243366954"
+        }
+      ],
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1419.176089",
+          "cvm": "1425.583076000000",
+          "status": "divergente",
+          "cvm_independente": "1425.583076000000",
+          "coincide_asset": false
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1419.214639",
+          "cvm": "1419.214639000000",
+          "status": "exata",
+          "cvm_independente": "1419.214639000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1386.007062",
+          "cvm": "1386.007062000000",
+          "status": "exata",
+          "cvm_independente": "1386.007062000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1495.79565",
+          "cvm": "1495.795650000000",
+          "status": "exata",
+          "cvm_independente": "1495.795650000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1496.111399",
+          "cvm": "1496.111399000000",
+          "status": "exata",
+          "cvm_independente": "1496.111399000000",
+          "coincide_asset": true
+        }
+      ],
+      "diagnostico": "salto_historico_revisar",
+      "periodos": {
+        "anterior": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "1.103703517380E-27",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "2.608063946956E-24"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "3.94102568470E-28",
+              "cdi_pct": "7.625042402900E-27",
+              "percentual_cdi": "5.3775051392565E-23"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "1.24044016310E-28",
+              "cdi_pct": "5.9224409600650E-25",
+              "percentual_cdi": "1.69785143856231E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "2.852930868120E-27",
+              "cdi_pct": "8.772465157810E-26",
+              "percentual_cdi": "2.4555291153722E-25"
+            }
+          }
+        },
+        "candidata": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-1.9093197832400E-27",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "-4.026698793495E-24"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "8.82513682530E-28",
+              "cdi_pct": "-8.4125301596100E-26",
+              "percentual_cdi": "-2.67637272277167E-22"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-2.867243262810E-27",
+              "cdi_pct": "6.2671791423410E-25",
+              "percentual_cdi": "2.30371657878352E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-1.151917422910E-27",
+              "cdi_pct": "-7.5358052347070E-25",
+              "percentual_cdi": "-3.14650923790568E-24"
+            }
+          }
+        }
+      },
+      "pares_cvm_auditados": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "1810.275042000000",
+          "q1": "1473.154631000000",
+          "percent": "-18.62260723804421759243366954",
+          "asset": false
+        }
+      ]
+    },
+    {
+      "siico": "6475",
+      "nome": "CAIXA EXPERT SPX NIMITZ FIC FIF MM - RESP LTDA",
+      "cnpj": "34660453000166",
+      "saltos": [],
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.916076",
+          "cvm": "1.916428000000",
+          "status": "divergente",
+          "cvm_independente": "1.916428000000",
+          "coincide_asset": false
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.916115",
+          "cvm": "1.916115000000",
+          "status": "exata",
+          "cvm_independente": "1.916115000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.890108",
+          "cvm": "1.890108000000",
+          "status": "exata",
+          "cvm_independente": "1.890108000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.766526",
+          "cvm": "1.766526000000",
+          "status": "exata",
+          "cvm_independente": "1.766526000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.742421",
+          "cvm": "1.742421000000",
+          "status": "exata",
+          "cvm_independente": "1.742421000000",
+          "coincide_asset": true
+        }
+      ],
+      "diagnostico": "ancoras_asset_divergentes",
+      "periodos": {
+        "anterior": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-3.9145117595100E-27",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "-7.70673576338899E-24"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-1.9330870036800E-27",
+              "cdi_pct": "7.625042402900E-27",
+              "percentual_cdi": "7.4789899341707E-25"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "3.9959445827600E-26",
+              "cdi_pct": "5.9224409600650E-25",
+              "percentual_cdi": "-2.83474658397513E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "3.16664979300E-27",
+              "cdi_pct": "8.772465157810E-26",
+              "percentual_cdi": "-4.3334864171856E-25"
+            }
+          }
+        },
+        "candidata": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-1.9313665525900E-26",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "-3.80125571510987E-23"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-1.4810959080100E-26",
+              "cdi_pct": "-8.4125301596100E-26",
+              "percentual_cdi": "1.122969917744578E-23"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-1.0074122883000E-26",
+              "cdi_pct": "6.2671791423410E-25",
+              "percentual_cdi": "-3.51106804949577E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-9.79352565670E-27",
+              "cdi_pct": "-7.5358052347070E-25",
+              "percentual_cdi": "3.91847487870416E-24"
+            }
+          }
+        }
+      },
+      "pares_cvm_auditados": []
+    },
+    {
+      "siico": "7987",
+      "nome": "CAIXA EXPERT VOX DESENV SUSTENTAVEL IS RF CRED PRIV LP - RESP LTDA",
+      "cnpj": "63455348000193",
+      "saltos": [],
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.098945",
+          "cvm": "1.099492000000",
+          "status": "divergente",
+          "cvm_independente": "1.099492000000",
+          "coincide_asset": false
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.098959",
+          "cvm": "1.098959000000",
+          "status": "exata",
+          "cvm_independente": "1.098959000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.093403",
+          "cvm": "1.093403000000",
+          "status": "exata",
+          "cvm_independente": "1.093403000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "0.980545",
+          "cvm": "0.980545000000",
+          "status": "exata",
+          "cvm_independente": "0.980545000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.00109",
+          "cvm": "1.001090000000",
+          "status": "exata",
+          "cvm_independente": "1.001090000000",
+          "coincide_asset": true
+        }
+      ],
+      "diagnostico": "ancoras_asset_divergentes",
+      "periodos": {
+        "anterior": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-3.4700856863700E-26",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "-6.82935198544932E-23"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-1.3828410709600E-26",
+              "cdi_pct": "7.625042402900E-27",
+              "percentual_cdi": "-7.0716049837795E-24"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "1.350728421440E-26",
+              "cdi_pct": "5.9224409600650E-25",
+              "percentual_cdi": "-4.33426307939717E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-4.577495428560E-26",
+              "cdi_pct": "8.772465157810E-26",
+              "percentual_cdi": "-8.5990767817168E-25"
+            }
+          }
+        },
+        "candidata": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "1.5009961965000E-26",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "2.955119863944239E-23"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-4.8090452079200E-26",
+              "cdi_pct": "-8.4125301596100E-26",
+              "percentual_cdi": "7.1766209481128E-24"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "3.885237291510E-26",
+              "cdi_pct": "6.2671791423410E-25",
+              "percentual_cdi": "-4.32712305608698E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "3.570333729210E-26",
+              "cdi_pct": "-7.5358052347070E-25",
+              "percentual_cdi": "5.28576403147158E-24"
+            }
+          }
+        }
+      },
+      "pares_cvm_auditados": []
+    },
+    {
+      "siico": "6421",
+      "nome": "CAIXA FIC FIF ACOES ACOES MULTIGESTOR RESP LTDA",
+      "cnpj": "30068224000104",
+      "saltos": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "retorno_pct": "-21.64473116078539239235077193"
+        }
+      ],
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.191082",
+          "cvm": "1.196272000000",
+          "status": "divergente",
+          "cvm_independente": "1.196272000000",
+          "coincide_asset": false
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.19137",
+          "cvm": "1.191370000000",
+          "status": "exata",
+          "cvm_independente": "1.191370000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.146932",
+          "cvm": "1.146932000000",
+          "status": "exata",
+          "cvm_independente": "1.146932000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.287092",
+          "cvm": "1.287092000000",
+          "status": "exata",
+          "cvm_independente": "1.287092000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.280505",
+          "cvm": "1.280505000000",
+          "status": "exata",
+          "cvm_independente": "1.280505000000",
+          "coincide_asset": true
+        }
+      ],
+      "diagnostico": "salto_historico_revisar",
+      "periodos": {
+        "anterior": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-3.553638878350E-27",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "-7.181064185142E-24"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-2.338924214020E-27",
+              "cdi_pct": "7.625042402900E-27",
+              "percentual_cdi": "6.3953168449625E-23"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "4.33038197740E-28",
+              "cdi_pct": "5.9224409600650E-25",
+              "percentual_cdi": "2.51785633016989E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-2.24908236500E-28",
+              "cdi_pct": "8.772465157810E-26",
+              "percentual_cdi": "3.1076947913130E-25"
+            }
+          }
+        },
+        "candidata": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "4.2820486259100E-27",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "8.881248771186E-24"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "2.80889467880E-28",
+              "cdi_pct": "-8.4125301596100E-26",
+              "percentual_cdi": "-3.14818715337956E-22"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-2.617435272690E-27",
+              "cdi_pct": "6.2671791423410E-25",
+              "percentual_cdi": "3.18352428436497E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "1.31658100016E-27",
+              "cdi_pct": "-7.5358052347070E-25",
+              "percentual_cdi": "-3.83025765327263E-24"
+            }
+          }
+        }
+      },
+      "pares_cvm_auditados": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "1.563295000000",
+          "q1": "1.224924000000",
+          "percent": "-21.64473116078539239235077193",
+          "asset": false
+        }
+      ]
+    },
+    {
+      "siico": "6535",
+      "nome": "CAIXA EXPERT GIANT ZARATHUSTRA FIC FIF MM - RESP LTDA",
+      "cnpj": "40209061000188",
+      "saltos": [],
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.355006",
+          "cvm": "1.351681000000",
+          "status": "divergente",
+          "cvm_independente": "1.351681000000",
+          "coincide_asset": false
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.355034",
+          "cvm": "1.355034000000",
+          "status": "exata",
+          "cvm_independente": "1.355034000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.322234",
+          "cvm": "1.322234000000",
+          "status": "exata",
+          "cvm_independente": "1.322234000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.283496",
+          "cvm": "1.283496000000",
+          "status": "exata",
+          "cvm_independente": "1.283496000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.291256",
+          "cvm": "1.291256000000",
+          "status": "exata",
+          "cvm_independente": "1.291256000000",
+          "coincide_asset": true
+        }
+      ],
+      "diagnostico": "ancoras_asset_divergentes",
+      "periodos": {
+        "anterior": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-2.313101432600E-28",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "-4.888598552020E-25"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "1.1454309777700E-26",
+              "cdi_pct": "7.625042402900E-27",
+              "percentual_cdi": "-9.6598539777180E-24"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "9.745881561000E-27",
+              "cdi_pct": "5.9224409600650E-25",
+              "percentual_cdi": "-3.16583286543508E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "1.350011161830E-26",
+              "cdi_pct": "8.772465157810E-26",
+              "percentual_cdi": "-3.9946568649402E-25"
+            }
+          }
+        },
+        "candidata": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-2.9405736827500E-27",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "-5.7746508678231E-24"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-4.7089071706200E-26",
+              "cdi_pct": "-8.4125301596100E-26",
+              "percentual_cdi": "3.16371161985249E-23"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-9.434232751800E-27",
+              "cdi_pct": "6.2671791423410E-25",
+              "percentual_cdi": "-3.23581660541332E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-3.257535599600E-26",
+              "cdi_pct": "-7.5358052347070E-25",
+              "percentual_cdi": "3.63097529008098E-24"
+            }
+          }
+        }
+      },
+      "pares_cvm_auditados": []
+    },
+    {
+      "siico": "7874",
+      "nome": "CAIXA FIC FOF SMART MACRO MM LP RESP LTDA",
+      "cnpj": "51408514000111",
+      "saltos": [],
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.335027",
+          "cvm": "1.334330000000",
+          "status": "divergente",
+          "cvm_independente": "1.334330000000",
+          "coincide_asset": false
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.335086",
+          "cvm": "1.335086000000",
+          "status": "exata",
+          "cvm_independente": "1.335086000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.323785",
+          "cvm": "1.323785000000",
+          "status": "exata",
+          "cvm_independente": "1.323785000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.262147",
+          "cvm": "1.262147000000",
+          "status": "exata",
+          "cvm_independente": "1.262147000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.237199",
+          "cvm": "1.237199000000",
+          "status": "exata",
+          "cvm_independente": "1.237199000000",
+          "coincide_asset": true
+        }
+      ],
+      "diagnostico": "ancoras_asset_divergentes",
+      "periodos": {
+        "anterior": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "1.0994290561600E-26",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "2.1647204775931322E-23"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "1.3802358452300E-27",
+              "cdi_pct": "7.625042402900E-27",
+              "percentual_cdi": "2.85442090522637E-24"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "1.0384685777500E-26",
+              "cdi_pct": "5.9224409600650E-25",
+              "percentual_cdi": "-2.02475384733007E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-4.3557841607100E-26",
+              "cdi_pct": "8.772465157810E-26",
+              "percentual_cdi": "-6.3643920543785E-25"
+            }
+          }
+        },
+        "candidata": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "2.1034664823800E-26",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "4.13906057017406E-23"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "3.9920814134300E-26",
+              "cdi_pct": "-8.4125301596100E-26",
+              "percentual_cdi": "9.369675025239854E-24"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-2.8610613502200E-26",
+              "cdi_pct": "6.2671791423410E-25",
+              "percentual_cdi": "-2.48959659532987E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "2.7533115362200E-26",
+              "cdi_pct": "-7.5358052347070E-25",
+              "percentual_cdi": "3.01161963674265E-24"
+            }
+          }
+        }
+      },
+      "pares_cvm_auditados": []
+    },
+    {
+      "siico": "7992",
+      "nome": "CAIXA CARTEIRA QUANTITATIVA UNO FIC FIF MM LP - RESP LTDA",
+      "cnpj": "65794476000197",
+      "saltos": [],
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.070918",
+          "cvm": "1.071828000000",
+          "status": "divergente",
+          "cvm_independente": "1.071828000000",
+          "coincide_asset": false
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.070953",
+          "cvm": "1.070953000000",
+          "status": "exata",
+          "cvm_independente": "1.070953000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.06438",
+          "cvm": "1.064380000000",
+          "status": "exata",
+          "cvm_independente": "1.064380000000",
+          "coincide_asset": true
+        }
+      ],
+      "diagnostico": "ancoras_asset_divergentes",
+      "periodos": {
+        "anterior": {
+          "dia": {
+            "status": "divergente",
+            "diferencas_pp": {
+              "retorno_pct": "-0.001298023302391720688446958189",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "-2.555767705740963787601319581"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "2.8870621852900E-26",
+              "cdi_pct": "7.625042402900E-27",
+              "percentual_cdi": "9.03910191668158E-24"
+            }
+          },
+          "ano": {
+            "status": "indisponivel_em_uma_serie"
+          },
+          "12m": {
+            "status": "indisponivel_em_uma_serie"
+          }
+        },
+        "candidata": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-2.3322423470500E-26",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "-4.591765037115067E-23"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "8.80520171700E-28",
+              "cdi_pct": "-8.4125301596100E-26",
+              "percentual_cdi": "6.50212982758495E-24"
+            }
+          },
+          "ano": {
+            "status": "indisponivel_em_uma_serie"
+          },
+          "12m": {
+            "status": "indisponivel_em_uma_serie"
+          }
+        }
+      },
+      "pares_cvm_auditados": []
+    },
+    {
+      "siico": "6994",
+      "nome": "CAIXA EXPERT VERDE AM ACOES FIC FIF ACOES - RESP LTDA",
+      "cnpj": "30068071000197",
+      "saltos": [
+        {
+          "base": "2026-10-02",
+          "fim": "2026-10-05",
+          "retorno_pct": "11.06757003850426086409363450"
+        },
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "retorno_pct": "-19.77344064015531342615274582"
+        }
+      ],
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "967.863335",
+          "cvm": "971.664495000000",
+          "status": "divergente",
+          "cvm_independente": "971.664495000000",
+          "coincide_asset": false
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "967.89498",
+          "cvm": "967.894980000000",
+          "status": "exata",
+          "cvm_independente": "967.894980000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "955.192462",
+          "cvm": "955.192462000000",
+          "status": "exata",
+          "cvm_independente": "955.192462000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "980.352394",
+          "cvm": "980.352394000000",
+          "status": "exata",
+          "cvm_independente": "980.352394000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "972.087773",
+          "cvm": "972.087773000000",
+          "status": "exata",
+          "cvm_independente": "972.087773000000",
+          "coincide_asset": true
+        }
+      ],
+      "diagnostico": "salto_historico_revisar",
+      "periodos": {
+        "anterior": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-4.8484846868100E-27",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "-9.476736014039E-24"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-3.305199090970E-27",
+              "cdi_pct": "7.625042402900E-27",
+              "percentual_cdi": "4.1848419053641E-23"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "1.0112985351700E-27",
+              "cdi_pct": "5.9224409600650E-25",
+              "percentual_cdi": "2.86949251200765E-25"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-3.2359875596000E-27",
+              "cdi_pct": "8.772465157810E-26",
+              "percentual_cdi": "7.242087871129E-27"
+            }
+          }
+        },
+        "candidata": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "8.751792100700E-28",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "2.106362152615E-24"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "2.09576855310E-28",
+              "cdi_pct": "-8.4125301596100E-26",
+              "percentual_cdi": "-2.11567543745770E-22"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "6.64322078450E-28",
+              "cdi_pct": "6.2671791423410E-25",
+              "percentual_cdi": "7.6048279681875E-25"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-1.773505764720E-27",
+              "cdi_pct": "-7.5358052347070E-25",
+              "percentual_cdi": "-1.34436864199888E-24"
+            }
+          }
+        }
+      },
+      "pares_cvm_auditados": [
+        {
+          "base": "2026-10-02",
+          "fim": "2026-10-05",
+          "q0": "1095.891443000000",
+          "q1": "1217.179996000000",
+          "percent": "11.06757003850426086409363450",
+          "asset": "sem par"
+        },
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "1229.101725000000",
+          "q1": "986.066025000000",
+          "percent": "-19.77344064015531342615274582",
+          "asset": false
+        }
+      ]
+    },
+    {
+      "siico": "5954",
+      "nome": "CAIXA FIC FOF SMART MULTIESTRATEGIA MM RESP LTDA",
+      "cnpj": "18007710000109",
+      "saltos": [],
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "2.933201",
+          "cvm": "2.932439000000",
+          "status": "divergente",
+          "cvm_independente": "2.932439000000",
+          "coincide_asset": false
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "2.93333",
+          "cvm": "2.933330000000",
+          "status": "exata",
+          "cvm_independente": "2.933330000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "2.907894",
+          "cvm": "2.907894000000",
+          "status": "exata",
+          "cvm_independente": "2.907894000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "2.793055",
+          "cvm": "2.793055000000",
+          "status": "exata",
+          "cvm_independente": "2.793055000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "2.743233",
+          "cvm": "2.743233000000",
+          "status": "exata",
+          "cvm_independente": "2.743233000000",
+          "coincide_asset": true
+        }
+      ],
+      "diagnostico": "ancoras_asset_divergentes",
+      "periodos": {
+        "anterior": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "7.625423876200E-28",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "1.4837961479483E-24"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "3.2641001470200E-27",
+              "cdi_pct": "7.625042402900E-27",
+              "percentual_cdi": "6.0852013415937E-24"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "4.7754877723500E-26",
+              "cdi_pct": "5.9224409600650E-25",
+              "percentual_cdi": "-1.48423082588012E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "1.1958698361600E-26",
+              "cdi_pct": "8.772465157810E-26",
+              "percentual_cdi": "-1.9542570756719E-25"
+            }
+          }
+        },
+        "candidata": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "2.0392457907300E-26",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "4.01711780485548E-23"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-7.20185006100E-29",
+              "cdi_pct": "-8.4125301596100E-26",
+              "percentual_cdi": "-1.071862817381676E-23"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-2.337941787800E-27",
+              "cdi_pct": "6.2671791423410E-25",
+              "percentual_cdi": "-2.01033118512555E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "3.808073224800E-27",
+              "cdi_pct": "-7.5358052347070E-25",
+              "percentual_cdi": "2.43944185550288E-24"
+            }
+          }
+        }
+      },
+      "pares_cvm_auditados": []
+    },
+    {
+      "siico": "6518",
+      "nome": "CAIXA FIC FIF MULTIGESTOR GLOBAL EQUITIES IE MM RESP LTDA",
+      "cnpj": "39528038000177",
+      "saltos": [],
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1364.771703",
+          "cvm": "1365.068335000000",
+          "status": "divergente",
+          "cvm_independente": "1365.068335000000",
+          "coincide_asset": false
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1369.701134",
+          "cvm": "1385.003893000000",
+          "status": "divergente",
+          "cvm_independente": "1385.003893000000",
+          "coincide_asset": false
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1315.896986",
+          "cvm": "1315.896986000000",
+          "status": "exata",
+          "cvm_independente": "1315.896986000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1254.787618",
+          "cvm": "1254.787618000000",
+          "status": "exata",
+          "cvm_independente": "1254.787618000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1190.860138",
+          "cvm": "1190.860138000000",
+          "status": "exata",
+          "cvm_independente": "1190.860138000000",
+          "coincide_asset": true
+        }
+      ],
+      "diagnostico": "ancoras_asset_divergentes",
+      "periodos": {
+        "anterior": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "7.986659160000E-27",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "1.5337046467670E-23"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "2.6173883092300E-26",
+              "cdi_pct": "7.625042402900E-27",
+              "percentual_cdi": "-1.28337847987645E-23"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "4.3804126062100E-26",
+              "cdi_pct": "5.9224409600650E-25",
+              "percentual_cdi": "-2.07278343270136E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "4.9531680935300E-26",
+              "cdi_pct": "8.772465157810E-26",
+              "percentual_cdi": "-4.892095211569E-26"
+            }
+          }
+        },
+        "candidata": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "4.1584924988700E-26",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "8.2007019352406E-23"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "3.5647778557500E-26",
+              "cdi_pct": "-8.4125301596100E-26",
+              "percentual_cdi": "3.45029900856085E-23"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-1.0201707298000E-26",
+              "cdi_pct": "6.2671791423410E-25",
+              "percentual_cdi": "-1.88631081193844E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "2.1084840113400E-26",
+              "cdi_pct": "-7.5358052347070E-25",
+              "percentual_cdi": "2.79666768092366E-24"
+            }
+          }
+        }
+      },
+      "pares_cvm_auditados": []
+    },
+    {
+      "siico": "7991",
+      "nome": "CAIXA CARTEIRA QUANTITATIVA QUALI FIC FIF MM LP - RESP LTDA",
+      "cnpj": "65795384000121",
+      "saltos": [],
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "0.985231",
+          "cvm": "0.986239000000",
+          "status": "divergente",
+          "cvm_independente": "0.986239000000",
+          "coincide_asset": false
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "0.985352",
+          "cvm": "0.985352000000",
+          "status": "exata",
+          "cvm_independente": "0.985352000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "0.980322",
+          "cvm": "0.980322000000",
+          "status": "exata",
+          "cvm_independente": "0.980322000000",
+          "coincide_asset": true
+        }
+      ],
+      "diagnostico": "ancoras_asset_divergentes",
+      "periodos": {
+        "anterior": {
+          "dia": {
+            "status": "divergente",
+            "diferencas_pp": {
+              "retorno_pct": "-0.009455657304364851119841802527",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "-18.61789655896048499614436980"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-9.454522896400E-28",
+              "cdi_pct": "7.625042402900E-27",
+              "percentual_cdi": "5.5348328803794E-24"
+            }
+          },
+          "ano": {
+            "status": "indisponivel_em_uma_serie"
+          },
+          "12m": {
+            "status": "indisponivel_em_uma_serie"
+          }
+        },
+        "candidata": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-4.2289937693900E-27",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "-8.3432184165354E-24"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-1.6858591387000E-27",
+              "cdi_pct": "-8.4125301596100E-26",
+              "percentual_cdi": "-2.95196505933447E-23"
+            }
+          },
+          "ano": {
+            "status": "indisponivel_em_uma_serie"
+          },
+          "12m": {
+            "status": "indisponivel_em_uma_serie"
+          }
+        }
+      },
+      "pares_cvm_auditados": []
+    },
+    {
+      "siico": "7876",
+      "nome": "CAIXA FIC FOF SMART LONG BIAS MM RESP LTDA",
+      "cnpj": "51408950000190",
+      "saltos": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "retorno_pct": "-13.35275364398278728655593440"
+        }
+      ],
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.363139",
+          "cvm": "1.366200000000",
+          "status": "divergente",
+          "cvm_independente": "1.366200000000",
+          "coincide_asset": false
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.36321",
+          "cvm": "1.363210000000",
+          "status": "exata",
+          "cvm_independente": "1.363210000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.343824",
+          "cvm": "1.343824000000",
+          "status": "exata",
+          "cvm_independente": "1.343824000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.365056",
+          "cvm": "1.365056000000",
+          "status": "exata",
+          "cvm_independente": "1.365056000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.348806",
+          "cvm": "1.348806000000",
+          "status": "exata",
+          "cvm_independente": "1.348806000000",
+          "coincide_asset": true
+        }
+      ],
+      "diagnostico": "salto_historico_revisar",
+      "periodos": {
+        "anterior": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-1.9967977093700E-27",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "-3.9488180463298E-24"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-6.48715639110E-28",
+              "cdi_pct": "7.625042402900E-27",
+              "percentual_cdi": "2.8728070763274E-23"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "1.139293919100E-27",
+              "cdi_pct": "5.9224409600650E-25",
+              "percentual_cdi": "-7.2691640359370E-26"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "3.6064374542800E-26",
+              "cdi_pct": "8.772465157810E-26",
+              "percentual_cdi": "2.512461616072404E-25"
+            }
+          }
+        },
+        "candidata": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "1.4254937531200E-27",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "2.7980659862960E-24"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "3.081662033600E-27",
+              "cdi_pct": "-8.4125301596100E-26",
+              "percentual_cdi": "-1.192786961976745E-22"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-3.4938346851700E-26",
+              "cdi_pct": "6.2671791423410E-25",
+              "percentual_cdi": "-2.694148846641502E-25"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-2.8086584034900E-27",
+              "cdi_pct": "-7.5358052347070E-25",
+              "percentual_cdi": "-3.43920038000895E-25"
+            }
+          }
+        }
+      },
+      "pares_cvm_auditados": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "1.589058000000",
+          "q1": "1.376875000000",
+          "percent": "-13.35275364398278728655593440",
+          "asset": false
+        }
+      ]
+    },
+    {
+      "siico": "7980",
+      "nome": "CAIXA EXPERT HASHDEX NASDAQ CRYPTO INDEX FIC FIF MM - RESP LTDA",
+      "cnpj": "62769135000173",
+      "saltos": [
+        {
+          "base": "2026-02-04",
+          "fim": "2026-02-05",
+          "retorno_pct": "-13.53238814434867360659868939"
+        }
+      ],
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "0.52156693",
+          "cvm": "0.512307110000",
+          "status": "divergente",
+          "cvm_independente": "0.512307110000",
+          "coincide_asset": false
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "0.52158684",
+          "cvm": "0.521586840000",
+          "status": "exata",
+          "cvm_independente": "0.521586840000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "0.58726153",
+          "cvm": "0.587261530000",
+          "status": "exata",
+          "cvm_independente": "0.587261530000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "0.72209158",
+          "cvm": "0.722091580000",
+          "status": "exata",
+          "cvm_independente": "0.722091580000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "0.74749625",
+          "cvm": "0.747496250000",
+          "status": "exata",
+          "cvm_independente": "0.747496250000",
+          "coincide_asset": true
+        }
+      ],
+      "diagnostico": "salto_historico_revisar",
+      "periodos": {
+        "anterior": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "2.6763919867500E-27",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "5.3039694155115E-24"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "2.72549249395E-27",
+              "cdi_pct": "7.625042402900E-27",
+              "percentual_cdi": "1.21063312573134E-22"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "4.37542839095E-27",
+              "cdi_pct": "5.9224409600650E-25",
+              "percentual_cdi": "1.59461341891806E-23"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "3.4800651210E-28",
+              "cdi_pct": "8.772465157810E-26",
+              "percentual_cdi": "2.0993202262247E-24"
+            }
+          }
+        },
+        "candidata": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "4.2087192347200E-27",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "8.2599260351264E-24"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-1.33912219674E-27",
+              "cdi_pct": "-8.4125301596100E-26",
+              "percentual_cdi": "-5.08965673083228E-22"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-4.20171441412E-27",
+              "cdi_pct": "6.2671791423410E-25",
+              "percentual_cdi": "1.64984219249852E-23"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "1.70354780282E-27",
+              "cdi_pct": "-7.5358052347070E-25",
+              "percentual_cdi": "-1.83751670079217E-23"
+            }
+          }
+        }
+      },
+      "pares_cvm_auditados": [
+        {
+          "base": "2026-02-04",
+          "fim": "2026-02-05",
+          "q0": "0.563321560000",
+          "q1": "0.487090700000",
+          "percent": "-13.53238814434867360659868939",
+          "asset": "sem par"
+        }
+      ]
+    },
+    {
+      "siico": "6447",
+      "nome": "CAIXA FIF ACOES BANCO DO BRASIL PLUS RESP LTDA",
+      "cnpj": "30068271000140",
+      "saltos": [
+        {
+          "base": "2026-10-02",
+          "fim": "2026-10-05",
+          "retorno_pct": "10.95008283440839310721258480"
+        },
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "retorno_pct": "-29.20090076606802187732400128"
+        },
+        {
+          "base": "2026-11-25",
+          "fim": "2026-11-26",
+          "retorno_pct": "12.54295573475075757572988050"
+        }
+      ],
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "925.883641",
+          "cvm": "925.883641000000",
+          "status": "exata",
+          "cvm_independente": "925.883641000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "946.716615",
+          "cvm": "946.716615000000",
+          "status": "exata",
+          "cvm_independente": "946.716615000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1042.942821",
+          "cvm": "1042.942821000000",
+          "status": "exata",
+          "cvm_independente": "1042.942821000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1367.003179",
+          "cvm": "1367.003179000000",
+          "status": "exata",
+          "cvm_independente": "1367.003179000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1359.641264",
+          "cvm": "1359.641264000000",
+          "status": "exata",
+          "cvm_independente": "1359.641264000000",
+          "coincide_asset": true
+        }
+      ],
+      "diagnostico": "salto_historico_revisar",
+      "periodos": {
+        "anterior": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-3.9397142210500E-26",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "-8.116709106580E-23"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-4.786525859950E-27",
+              "cdi_pct": "7.625042402900E-27",
+              "percentual_cdi": "2.4194918757063E-23"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-2.46890153721E-27",
+              "cdi_pct": "5.9224409600650E-25",
+              "percentual_cdi": "8.6578744657699E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-7.0278050312E-28",
+              "cdi_pct": "8.772465157810E-26",
+              "percentual_cdi": "1.1011387346807E-24"
+            }
+          }
+        },
+        "candidata": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "3.772475569410E-27",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "7.542245352071E-24"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "2.696030334170E-27",
+              "cdi_pct": "-8.4125301596100E-26",
+              "percentual_cdi": "-3.13684240830720E-22"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "2.26769729407E-27",
+              "cdi_pct": "6.2671791423410E-25",
+              "percentual_cdi": "1.06489958915507E-23"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-1.12694933744E-27",
+              "cdi_pct": "-7.5358052347070E-25",
+              "percentual_cdi": "-1.12479614911067E-23"
+            }
+          }
+        }
+      },
+      "pares_cvm_auditados": [
+        {
+          "base": "2026-10-02",
+          "fim": "2026-10-05",
+          "q0": "1499.755988000000",
+          "q1": "1663.980511000000",
+          "percent": "10.95008283440839310721258480",
+          "asset": "sem par"
+        },
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "1561.372314000000",
+          "q1": "1105.437534000000",
+          "percent": "-29.20090076606802187732400128",
+          "asset": true
+        },
+        {
+          "base": "2026-11-25",
+          "fim": "2026-11-26",
+          "q0": "930.037054000000",
+          "q1": "1046.691190000000",
+          "percent": "12.54295573475075757572988050",
+          "asset": "sem par"
+        }
+      ]
+    },
+    {
+      "siico": "7875",
+      "nome": "CAIXA EXPERT PIMCO INCOME IE FIC FIF MM LP - RESP LTDA",
+      "cnpj": "51659921000100",
+      "saltos": [],
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.435909",
+          "cvm": "1.437301000000",
+          "status": "divergente",
+          "cvm_independente": "1.437301000000",
+          "coincide_asset": false
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.435964",
+          "cvm": "1.435964000000",
+          "status": "exata",
+          "cvm_independente": "1.435964000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.448098",
+          "cvm": "1.448098000000",
+          "status": "exata",
+          "cvm_independente": "1.448098000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.37769",
+          "cvm": "1.377690000000",
+          "status": "exata",
+          "cvm_independente": "1.377690000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.346843",
+          "cvm": "1.346843000000",
+          "status": "exata",
+          "cvm_independente": "1.346843000000",
+          "coincide_asset": true
+        }
+      ],
+      "diagnostico": "ancoras_asset_divergentes",
+      "periodos": {
+        "anterior": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-2.2101480436200E-27",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "-4.3682445530834E-24"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "1.5838967635700E-27",
+              "cdi_pct": "7.625042402900E-27",
+              "percentual_cdi": "3.5659579483427E-24"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "4.7913536426900E-26",
+              "cdi_pct": "5.9224409600650E-25",
+              "percentual_cdi": "-1.47572238841653E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "1.2044078971100E-26",
+              "cdi_pct": "8.772465157810E-26",
+              "percentual_cdi": "-2.2578376220188E-25"
+            }
+          }
+        },
+        "candidata": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-3.1971742141900E-26",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "-6.29686661059699E-23"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-4.9202045509100E-26",
+              "cdi_pct": "-8.4125301596100E-26",
+              "percentual_cdi": "1.28185719295381E-23"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "1.3830397259200E-26",
+              "cdi_pct": "6.2671791423410E-25",
+              "percentual_cdi": "-2.17082875058414E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-4.715566328600E-27",
+              "cdi_pct": "-7.5358052347070E-25",
+              "percentual_cdi": "2.97621271092891E-24"
+            }
+          }
+        }
+      },
+      "pares_cvm_auditados": []
+    },
+    {
+      "siico": "7990",
+      "nome": "CAIXA CARTEIRA QUANTITATIVA DUO FIC FIF MM LP - RESP LTDA",
+      "cnpj": "65795043000156",
+      "saltos": [],
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.043366",
+          "cvm": "1.044241000000",
+          "status": "divergente",
+          "cvm_independente": "1.044241000000",
+          "coincide_asset": false
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.043452",
+          "cvm": "1.043452000000",
+          "status": "exata",
+          "cvm_independente": "1.043452000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.036812",
+          "cvm": "1.036812000000",
+          "status": "exata",
+          "cvm_independente": "1.036812000000",
+          "coincide_asset": true
+        }
+      ],
+      "diagnostico": "ancoras_asset_divergentes",
+      "periodos": {
+        "anterior": {
+          "dia": {
+            "status": "divergente",
+            "diferencas_pp": {
+              "retorno_pct": "-0.01342801938333371160913300983",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "-26.43935453913072302341696824"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-8.126299250600E-28",
+              "cdi_pct": "7.625042402900E-27",
+              "percentual_cdi": "3.4909642664410E-24"
+            }
+          },
+          "ano": {
+            "status": "indisponivel_em_uma_serie"
+          },
+          "12m": {
+            "status": "indisponivel_em_uma_serie"
+          }
+        },
+        "candidata": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "1.860021461800E-28",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "3.6517473848153E-25"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "3.4039866296400E-27",
+              "cdi_pct": "-8.4125301596100E-26",
+              "percentual_cdi": "-1.79949145394037E-23"
+            }
+          },
+          "ano": {
+            "status": "indisponivel_em_uma_serie"
+          },
+          "12m": {
+            "status": "indisponivel_em_uma_serie"
+          }
+        }
+      },
+      "pares_cvm_auditados": []
+    },
+    {
+      "siico": "7999",
+      "nome": "CAIXA EXPERT VINLAND DEB INCENT FIC FIF RF CRED PRIV - RESP LTDA",
+      "cnpj": "65789297000161",
+      "saltos": [],
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.01110959",
+          "cvm": "1.010239130000",
+          "status": "divergente",
+          "cvm_independente": "1.010239130000",
+          "coincide_asset": false
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.01113459",
+          "cvm": "1.011134590000",
+          "status": "exata",
+          "cvm_independente": "1.011134590000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.02704188",
+          "cvm": "1.027041880000",
+          "status": "exata",
+          "cvm_independente": "1.027041880000",
+          "coincide_asset": true
+        }
+      ],
+      "diagnostico": "ancoras_asset_divergentes",
+      "periodos": {
+        "anterior": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "3.3397106519700E-27",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "6.5756451365874E-24"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "1.1183642389200E-27",
+              "cdi_pct": "7.625042402900E-27",
+              "percentual_cdi": "5.0183352724259E-24"
+            }
+          },
+          "ano": {
+            "status": "indisponivel_em_uma_serie"
+          },
+          "12m": {
+            "status": "indisponivel_em_uma_serie"
+          }
+        },
+        "candidata": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-3.3378401693000E-26",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "-6.572026481255415E-23"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "2.9346170403100E-27",
+              "cdi_pct": "-8.4125301596100E-26",
+              "percentual_cdi": "-1.69075607436342E-23"
+            }
+          },
+          "ano": {
+            "status": "indisponivel_em_uma_serie"
+          },
+          "12m": {
+            "status": "indisponivel_em_uma_serie"
+          }
+        }
+      },
+      "pares_cvm_auditados": []
+    },
+    {
+      "siico": "7931",
+      "nome": "CAIXA FIF FIC EXPERT SULAMERICA RF CRED PRI LP - RESP LTDA",
+      "cnpj": "58113332000162",
+      "saltos": [],
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.309917",
+          "cvm": "1.310570000000",
+          "status": "divergente",
+          "cvm_independente": "1.310570000000",
+          "coincide_asset": false
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.309935",
+          "cvm": "1.309935000000",
+          "status": "exata",
+          "cvm_independente": "1.309935000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.305495",
+          "cvm": "1.305495000000",
+          "status": "exata",
+          "cvm_independente": "1.305495000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.171207",
+          "cvm": "1.171207000000",
+          "status": "exata",
+          "cvm_independente": "1.171207000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.152775",
+          "cvm": "1.152775000000",
+          "status": "exata",
+          "cvm_independente": "1.152775000000",
+          "coincide_asset": true
+        }
+      ],
+      "diagnostico": "ancoras_asset_divergentes",
+      "periodos": {
+        "anterior": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-3.4537957797700E-26",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "-6.80359962938096E-23"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-3.9716626298000E-26",
+              "cdi_pct": "7.625042402900E-27",
+              "percentual_cdi": "-1.57054466032437E-23"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-9.83464067410E-27",
+              "cdi_pct": "5.9224409600650E-25",
+              "percentual_cdi": "-4.44415955185968E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-6.05663887550E-27",
+              "cdi_pct": "8.772465157810E-26",
+              "percentual_cdi": "-6.4651147487933E-25"
+            }
+          }
+        },
+        "candidata": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "3.3089631792800E-26",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "6.51884693092857E-23"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "9.795643526400E-27",
+              "cdi_pct": "-8.4125301596100E-26",
+              "percentual_cdi": "1.92181131541331E-23"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-4.18013212010E-27",
+              "cdi_pct": "6.2671791423410E-25",
+              "percentual_cdi": "-4.58535314716963E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "3.195804261910E-26",
+              "cdi_pct": "-7.5358052347070E-25",
+              "percentual_cdi": "5.41505876180605E-24"
+            }
+          }
+        }
+      },
+      "pares_cvm_auditados": []
+    },
+    {
+      "siico": "6479",
+      "nome": "CAIXA FIC FIF FUNCIONARIOS ESTRATEGIA LIVRE MM LP RESP LTDA",
+      "cnpj": "35536472000148",
+      "saltos": [],
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1716.348972",
+          "cvm": "1716.134938000000",
+          "status": "divergente",
+          "cvm_independente": "1716.134938000000",
+          "coincide_asset": false
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1716.398628",
+          "cvm": "1716.398628000000",
+          "status": "exata",
+          "cvm_independente": "1716.398628000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1716.230426",
+          "cvm": "1716.230426000000",
+          "status": "exata",
+          "cvm_independente": "1716.230426000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1581.484756",
+          "cvm": "1581.484756000000",
+          "status": "exata",
+          "cvm_independente": "1581.484756000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1555.479265",
+          "cvm": "1555.479265000000",
+          "status": "exata",
+          "cvm_independente": "1555.479265000000",
+          "coincide_asset": true
+        }
+      ],
+      "diagnostico": "ancoras_asset_divergentes",
+      "periodos": {
+        "anterior": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-4.2372581340400E-26",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "-8.34756661817752E-23"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-1.0394149887300E-27",
+              "cdi_pct": "7.625042402900E-27",
+              "percentual_cdi": "1.66413514106501E-24"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-2.8371390005400E-26",
+              "cdi_pct": "5.9224409600650E-25",
+              "percentual_cdi": "-3.56462686084919E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-2.029548314110E-26",
+              "cdi_pct": "8.772465157810E-26",
+              "percentual_cdi": "-6.1157220081405E-25"
+            }
+          }
+        },
+        "candidata": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-3.7297250597400E-27",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "-7.3826515313460E-24"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-2.6295676416300E-27",
+              "cdi_pct": "-8.4125301596100E-26",
+              "percentual_cdi": "-1.94700576901119E-23"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-4.4802247591200E-26",
+              "cdi_pct": "6.2671791423410E-25",
+              "percentual_cdi": "-3.62807707573750E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-3.3600917046900E-26",
+              "cdi_pct": "-7.5358052347070E-25",
+              "percentual_cdi": "3.54485191831633E-24"
+            }
+          }
+        }
+      },
+      "pares_cvm_auditados": []
+    },
+    {
+      "siico": "7880",
+      "nome": "CAIXA FIC FIF FOF SMART CRED PRIV MM LP RESP LTDA",
+      "cnpj": "51943346000164",
+      "saltos": [],
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.490937",
+          "cvm": "1.491489000000",
+          "status": "divergente",
+          "cvm_independente": "1.491489000000",
+          "coincide_asset": false
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.49094",
+          "cvm": "1.490940000000",
+          "status": "exata",
+          "cvm_independente": "1.490940000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.487111",
+          "cvm": "1.487111000000",
+          "status": "exata",
+          "cvm_independente": "1.487111000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.33885",
+          "cvm": "1.338850000000",
+          "status": "exata",
+          "cvm_independente": "1.338850000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.318391",
+          "cvm": "1.318391000000",
+          "status": "exata",
+          "cvm_independente": "1.318391000000",
+          "coincide_asset": true
+        }
+      ],
+      "diagnostico": "ancoras_asset_divergentes",
+      "periodos": {
+        "anterior": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-4.9292204126400E-26",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "-9.705804388123179E-23"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-3.248224847700E-27",
+              "cdi_pct": "7.625042402900E-27",
+              "percentual_cdi": "-3.8268059072885E-24"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "4.185681741790E-26",
+              "cdi_pct": "5.9224409600650E-25",
+              "percentual_cdi": "-3.88587624288792E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-3.177189716380E-26",
+              "cdi_pct": "8.772465157810E-26",
+              "percentual_cdi": "-8.1001234908271E-25"
+            }
+          }
+        },
+        "candidata": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-2.8760618063300E-26",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "-5.66626015265417E-23"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "3.6991275478800E-26",
+              "cdi_pct": "-8.4125301596100E-26",
+              "percentual_cdi": "2.56611117509667E-23"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "3.554169623180E-26",
+              "cdi_pct": "6.2671791423410E-25",
+              "percentual_cdi": "-4.12448208252739E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "1.847370772190E-26",
+              "cdi_pct": "-7.5358052347070E-25",
+              "percentual_cdi": "5.16446634951806E-24"
+            }
+          }
+        }
+      },
+      "pares_cvm_auditados": []
+    },
+    {
+      "siico": "7978",
+      "nome": "CAIXA EXPERT RB ASSET CDI DEB INC FIC FIF RF CRED PRIV - RESP LTDA",
+      "cnpj": "62890286000185",
+      "saltos": [],
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.07636424",
+          "cvm": "1.074736650000",
+          "status": "divergente",
+          "cvm_independente": "1.074736650000",
+          "coincide_asset": false
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1.07637875",
+          "cvm": "1.076378750000",
+          "status": "exata",
+          "cvm_independente": "1.076378750000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.09775841",
+          "cvm": "1.097758410000",
+          "status": "exata",
+          "cvm_independente": "1.097758410000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "1.03331226",
+          "cvm": "1.033312260000",
+          "status": "exata",
+          "cvm_independente": "1.033312260000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "1.01795072",
+          "cvm": "1.017950720000",
+          "status": "exata",
+          "cvm_independente": "1.017950720000",
+          "coincide_asset": true
+        }
+      ],
+      "diagnostico": "ancoras_asset_divergentes",
+      "periodos": {
+        "anterior": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "5.026738736300E-28",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "9.878669639088E-25"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-1.2420673920900E-26",
+              "cdi_pct": "7.625042402900E-27",
+              "percentual_cdi": "-6.10032732572746E-24"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-2.3796475617200E-26",
+              "cdi_pct": "5.9224409600650E-25",
+              "percentual_cdi": "-1.48522764276763E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "4.4082136681500E-26",
+              "cdi_pct": "8.772465157810E-26",
+              "percentual_cdi": "1.1000103280673E-25"
+            }
+          }
+        },
+        "candidata": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-2.5531001172200E-27",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "-5.0548793361030E-24"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-5.242972923700E-27",
+              "cdi_pct": "-8.4125301596100E-26",
+              "percentual_cdi": "1.051729232320270E-23"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-1.6884352073800E-26",
+              "cdi_pct": "6.2671791423410E-25",
+              "percentual_cdi": "-1.50515955786967E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "2.3921596699500E-26",
+              "cdi_pct": "-7.5358052347070E-25",
+              "percentual_cdi": "1.92715411538736E-24"
+            }
+          }
+        }
+      },
+      "pares_cvm_auditados": []
+    },
+    {
+      "siico": "5842",
+      "nome": "CAIXA BRASIL ETF IBOVESPA FIF ACOES - RESP LTDA",
+      "cnpj": "15154236000150",
+      "saltos": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "retorno_pct": "-13.52148053408780705134322803"
+        }
+      ],
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "3.499712",
+          "cvm": "3.499712000000",
+          "status": "exata",
+          "cvm_independente": "3.499712000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "3.487152",
+          "cvm": "3.487152000000",
+          "status": "exata",
+          "cvm_independente": "3.487152000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "3.460753",
+          "cvm": "3.460753000000",
+          "status": "exata",
+          "cvm_independente": "3.460753000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-12-31",
+          "asset": "3.334055",
+          "cvm": "3.334055000000",
+          "status": "exata",
+          "cvm_independente": "3.334055000000",
+          "coincide_asset": true
+        },
+        {
+          "data": "2025-11-18",
+          "asset": "3.237874",
+          "cvm": "3.237874000000",
+          "status": "exata",
+          "cvm_independente": "3.237874000000",
+          "coincide_asset": true
+        }
+      ],
+      "diagnostico": "salto_historico_revisar",
+      "periodos": {
+        "anterior": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "6.011587008600E-28",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "1.089782430614E-24"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-2.964060224870E-27",
+              "cdi_pct": "7.625042402900E-27",
+              "percentual_cdi": "4.6659073511759E-23"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-4.4217476916200E-26",
+              "cdi_pct": "5.9224409600650E-25",
+              "percentual_cdi": "-1.59241097543107E-24"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "9.381089980500E-27",
+              "cdi_pct": "8.772465157810E-26",
+              "percentual_cdi": "-1.8348176976663E-25"
+            }
+          }
+        },
+        "candidata": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "3.6598241623100E-27",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "7.070615425514E-24"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "4.865744851560E-27",
+              "cdi_pct": "-8.4125301596100E-26",
+              "percentual_cdi": "-2.60363268622390E-22"
+            }
+          },
+          "ano": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-9.301286271500E-27",
+              "cdi_pct": "6.2671791423410E-25",
+              "percentual_cdi": "-4.78514215385151E-25"
+            }
+          },
+          "12m": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-1.3941937955900E-26",
+              "cdi_pct": "-7.5358052347070E-25",
+              "percentual_cdi": "5.9778171270927E-25"
+            }
+          }
+        }
+      },
+      "pares_cvm_auditados": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "q0": "4.201781000000",
+          "q1": "3.633638000000",
+          "percent": "-13.52148053408780705134322803",
+          "asset": true
+        }
+      ]
+    },
+    {
+      "siico": "8515",
+      "nome": "CAIXA IMPULSO DEBENT INCENT FIF RF LP - SINGULAR",
+      "cnpj": "68258527000154",
+      "saltos": [],
+      "ancoras": [
+        {
+          "data": "2026-11-13",
+          "asset": "1.00656064",
+          "cvm": "1.025251850000",
+          "status": "divergente",
+          "cvm_independente": "1.025251850000",
+          "coincide_asset": false
+        },
+        {
+          "data": "2026-11-12",
+          "asset": "1.00619762",
+          "cvm": "1.024864030000",
+          "status": "divergente",
+          "cvm_independente": "1.024864030000",
+          "coincide_asset": false
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.00358505",
+          "cvm": "1.021823810000",
+          "status": "divergente",
+          "cvm_independente": "1.021823810000",
+          "coincide_asset": false
+        }
+      ],
+      "diagnostico": "ancoras_asset_divergentes",
+      "periodos": {
+        "anterior": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "1.5681970000E-29",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "2.48680200047E-26"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "5.854794408200E-27",
+              "cdi_pct": "7.625042402900E-27",
+              "percentual_cdi": "-1.0714355935255E-24"
+            }
+          },
+          "ano": {
+            "status": "indisponivel_em_uma_serie"
+          },
+          "12m": {
+            "status": "indisponivel_em_uma_serie"
+          }
+        },
+        "candidata": {
+          "dia": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "4.9968988619400E-26",
+              "cdi_pct": "0E-8",
+              "percentual_cdi": "9.84051677943609E-23"
+            }
+          },
+          "mes": {
+            "status": "reproduzido",
+            "diferencas_pp": {
+              "retorno_pct": "-2.3383146348100E-26",
+              "cdi_pct": "-8.4125301596100E-26",
+              "percentual_cdi": "1.79969964279152E-23"
+            }
+          },
+          "ano": {
+            "status": "indisponivel_em_uma_serie"
+          },
+          "12m": {
+            "status": "indisponivel_em_uma_serie"
+          }
+        }
+      },
+      "pares_cvm_auditados": []
+    }
+  ],
+  "homologado": false,
+  "publicar": false,
+  "aplicar": false
+}
