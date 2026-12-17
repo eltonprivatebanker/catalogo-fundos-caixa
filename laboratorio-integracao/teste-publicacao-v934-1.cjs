@@ -67,7 +67,7 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
     const r=filtered[Number(tr.dataset.idx)],n=tr.querySelector('.v923-fund-source');
     const meta=tr.querySelector('.fundo-cell-meta');
     return {date:String(r?.["Data Rentabilidade Ref"]||"").trim(),source:String(r?.["Fonte Financeira"]||"").trim(),
-     state:n?.dataset.v9321Cota,exception:n?.dataset.v929Exception,title:meta?.title,
+     state:n?.dataset.v9321Cota,exception:n?.dataset.v929Exception,title:meta?.title,pontual:!!tr.querySelector('.v9352-quote'),
      label:n?.textContent.trim(),visible:!!n&&!!(n.offsetWidth||n.offsetHeight||n.getClientRects().length)&&getComputedStyle(n).visibility!=="hidden"};
    }));
    assert.ok(sourceRows.length>0);
@@ -77,7 +77,7 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
     assert.ok(row.title?.includes(row.date||'indisponível')&&row.title?.includes(row.source||'não informada'),JSON.stringify(row));
     if(d30){
      assert.equal(row.exception,String(row.state!=='aligned'),JSON.stringify(row));
-     assert.equal(row.visible,row.state!=='aligned',JSON.stringify(row));
+     assert.equal(row.visible,row.state!=='aligned'&&!row.pontual,JSON.stringify(row));
      if(row.state==='aligned'){
       assert.equal(row.date,dates[0].split('-').reverse().join('/'));
       assert.equal(row.source.toUpperCase(),'CVM');
@@ -246,3 +246,4 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
  }
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});
+

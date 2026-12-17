@@ -1,0 +1,53 @@
+name: V935.2 - Cotas pontuais no catalogo
+on:
+  push:
+    branches: [validacao-v935-2]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  cotas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+      - name: Reproduzir coleta e cotas na fonte oficial
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/v9352-cotas
+          cp conferencia-cvm-dados/indice.json conferencia-cvm-dados/run-49970603736-1.json /tmp/v9352-cotas/
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17077143929/zip" > /tmp/v9352-source.zip
+          echo 'abf54aa561b101aaeb4962abe6588909dbe72206df6d9a2ca581d8133e5b7423  /tmp/v9352-source.zip' | sha256sum -c -
+          python laboratorio-integracao/gerar-cotas-pontuais-v935-2.py --archive /tmp/v9352-source.zip --run 49970603736 --attempt 1 --artifact 17077143929 --sha256 abf54aa561b101aaeb4962abe6588909dbe72206df6d9a2ca581d8133e5b7423 --queue laboratorio-integracao/fila-homologacao-v933-3-1.json --output /tmp/v9352-cotas
+          python - <<'PY'
+          import json
+          old=json.load(open('conferencia-cvm-dados/cotas-pontuais-run-49970603736-1.json'))
+          new=json.load(open('/tmp/v9352-cotas/cotas-pontuais-run-49970603736-1.json'))
+          a={x['siico']:x for x in new['registros']}
+          assert len(a)==204 and len(old['registros'])==31
+          assert all(a[x['siico']]==x for x in old['registros'])
+          print('31 cotas preservadas dentro de 204 reproduzidas independentemente')
+          PY
+          node --check publicacao-seletiva-v934-1.js
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Desktop mobile e protecoes financeiras
+        env:
+          NODE_PATH: /tmp/v9352-browser/node_modules
+        run: |
+          set -euo pipefail
+          npm install --prefix /tmp/v9352-browser playwright@1.58.2
+          /tmp/v9352-browser/node_modules/.bin/playwright install --with-deps chromium
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/v9352-http.log 2>&1 &
+          trap 'kill $! || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
+          node laboratorio-integracao/teste-cotas-pontuais-v935-2.cjs
+          node laboratorio-integracao/teste-publicacao-v934-1.cjs --finance-only

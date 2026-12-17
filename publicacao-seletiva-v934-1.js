@@ -79,3 +79,110 @@ function init(){
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
+
+
+// V935.2: camada exclusivamente visual de cotas pontuais CVM reproduzidas.
+// Nao altera allRows, Data Rentabilidade Ref, Cota (R$), CDI, ranking, comparador ou exportacao financeira.
+(()=>{
+"use strict";
+const mode="cotas_pontuais_experimentais",dir=new URL("./conferencia-cvm-dados/",location.href);
+const locked=x=>x&&["homologado","publicar","aplicar"].every(k=>x[k]===false);
+const hash=x=>typeof x==="string"&&/^[a-f0-9]{64}$/.test(x);
+const iso=x=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;
+const br=x=>x.split("-").reverse().join("/");
+const short=x=>br(x).slice(0,5);
+const key=x=>String(x??"").replace(/^0+(?=\d)/,"");
+const digits=x=>String(x??"").replace(/\D/g,"");
+const decimal=x=>typeof x==="string"&&/^\d+(?:\.\d+)?$/.test(x)&&Number.isFinite(Number(x))&&Number(x)>0;
+const normalized=x=>x.replace(/^0+(?=\d)/,"").replace(/(\.\d*?)0+$/,"$1").replace(/\.$/,"");
+const same=(a,b)=>decimal(a)&&decimal(b)&&normalized(a)===normalized(b);
+const money=x=>"R$ "+Number(x).toLocaleString("pt-BR",{minimumFractionDigits:6,maximumFractionDigits:8,useGrouping:true});
+const require=(ok,m)=>{if(!ok)throw Error(m)};
+async function read(name,digest){
+ const res=await fetch(new URL(name,dir),{cache:"no-store",redirect:"error",signal:AbortSignal.timeout(20000)});
+ require(res.ok,"Arquivo pontual indisponível");const bytes=await res.arrayBuffer();require(bytes.byteLength<=2_500_000,"Arquivo pontual excessivo");
+ if(digest){require(hash(digest),"Hash inválido");const h=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),b=>b.toString(16).padStart(2,"0")).join("");require(h===digest,"Hash pontual divergente")}
+ return JSON.parse(new TextDecoder().decode(bytes));
+}
+function validate(t,r,s,p){
+ require(locked(t)&&locked(r)&&locked(s)&&locked(p)&&t.versao===1&&r.versao===1&&t.modo===mode&&r.modo===mode&&s.modo==="conferencia_experimental","Modo pontual inválido");
+ require(Number.isSafeInteger(t.run_id)&&t.run_id>0&&Number.isSafeInteger(t.tentativa)&&t.tentativa>0&&t.arquivo==="cotas-pontuais-run-"+t.run_id+"-"+t.tentativa+".json"&&iso(t.referencia),"Ponteiro pontual inválido");
+ for(const k of ["run_id","tentativa","referencia"])require(t[k]===r[k]&&r[k]===s[k],"Fonte pontual divergente");
+ require(r.sha256_asset===p.sha256_asset&&hash(r.sha256_asset)&&hash(r.sha256_artefato)&&r.sha256_artefato===s.sha256_artefato,"Cadastro ou artefato divergente");
+ require(Array.isArray(r.fontes)&&r.fontes.length>0&&r.fontes.every(f=>hash(f.sha256)&&/^https:\/\/dados\.cvm\.gov\.br\/dados\/FI\/DOC\/INF_DIARIO\/DADOS\/inf_diario_fi_\d{6}\.zip$/.test(f.url)),"Fonte CVM inválida");
+ require(Array.isArray(s.rows)&&s.rows.length===210&&Array.isArray(p.registros)&&p.registros.length===210&&Array.isArray(r.registros)&&r.registros.length>0&&r.registros.length<=210,"Universo pontual inválido");
+ const central=new Map(s.rows.map(x=>[key(x.siico),x])),base=new Map(p.registros.map(x=>[key(x.siico),x])),seen=new Set(),identities=new Set(),overlay=new Map();
+ require(central.size===210&&base.size===210,"Universo duplicado");
+ for(const q of r.registros){
+  const id=key(q.siico),x=central.get(id),b=base.get(id),f=b?.registro_fonte,c=f?.candidato;
+  require(/^\d+$/.test(id)&&!seen.has(id)&&/^\d{14}$/.test(q.cnpj)&&typeof q.subclasse==="string"&&/^[A-Za-z0-9_-]{0,80}$/.test(q.subclasse)&&iso(q.data)&&q.data<=t.referencia&&decimal(q.cota),"Registro pontual inválido");
+  const identity=q.cnpj+"|"+q.subclasse+"|"+q.data;require(!identities.has(identity),"Chave pontual duplicada");seen.add(id);identities.add(identity);
+  require(x&&b&&f&&x.cnpj===q.cnpj&&x.cnpj_cvm===q.cnpj&&f.cnpj_caixa===q.cnpj&&x.data===q.data&&same(x.cota,q.cota),"Cota não coincide com coleta ou cadastro");
+  require(r.fontes.some(z=>z.url.endsWith("inf_diario_fi_"+q.data.slice(0,7).replace("-","")+".zip")),"Fonte do mês ausente");
+  // Nao atribuir cota de uma nova identidade comercial/financeira, nem liberar fundos sem serie historica.
+  if(!c||c.cnpj_financeiro!==q.cnpj||(c.id_subclasse||"")!==q.subclasse||c.tipo_fundo!=="FI"||!iso(b.data_referencia_financeira)||q.data<=b.data_referencia_financeira)continue;
+  overlay.set(id,Object.freeze({...q,serie:b.data_referencia_financeira}));
+ }
+ return overlay;
+}
+let map=new Map(),pending=false,active=false;
+function item(row){const q=map.get(key(row?.codfundo));return q&&digits(row.CNPJ)===q.cnpj&&row["Data Rentabilidade Ref"]===br(q.serie)?q:null}
+function note(parent,q,cls=""){
+ let el=parent.querySelector(":scope > .v9352-quote");
+ if(!q){el?.remove();return}
+ if(!el){el=document.createElement("div");el.className="v9352-quote "+cls;parent.append(el)}
+ const signature=q.siico+"|"+q.data+"|"+q.cota+"|"+q.serie;if(el.dataset.signature===signature)return;
+ el.dataset.signature=signature;el.dataset.siico=q.siico;el.dataset.dataCota=q.data;el.dataset.dataSerie=q.serie;
+ const strong=document.createElement("strong");strong.textContent="Cota CVM "+short(q.data)+": "+money(q.cota);
+ const small=document.createElement("span");small.textContent="Rentab. "+short(q.serie)+" · em conferência";
+ el.replaceChildren(strong,small);
+ el.title="Cota pontual CVM de "+br(q.data)+" · "+q.cota.replace(".",",")+" · "+(q.subclasse?"subclasse "+q.subclasse+" · ":"")+"Rentabilidades e CDI da série de "+br(q.serie)+" · prévia não homologada; não usar para contratação.";
+}
+function refresh(){
+ pending=false;if(!active||typeof filtered==="undefined"||!Array.isArray(filtered))return;
+ const section=document.getElementById("sec-fundos");if(!section)return;
+ for(const tr of section.querySelectorAll("#tableBody tr[data-idx]")){
+  const row=filtered[Number(tr.dataset.idx)],q=item(row),cell=tr.querySelector(".col-fundo");if(!cell)continue;
+  note(cell,q);
+  const legacy=cell.querySelector(".v923-fund-source");if(legacy&&q&&!legacy.hasAttribute("data-v9352-series")){legacy.dataset.v9352Series="true";legacy.style.setProperty("display","none","important")}
+  else if(legacy&&!q&&legacy.hasAttribute("data-v9352-series")){legacy.removeAttribute("data-v9352-series");legacy.style.removeProperty("display")}
+  // Na vista completa, o campo numerico continua sendo a cota da serie / mesma ordenacao.
+  const head=section.querySelector("#tableHead tr");const col=head?[...head.cells].findIndex(x=>x.dataset.column==="Cota (R$)"):-1;
+  if(col>=0&&tr.cells[col]&&q){const td=tr.cells[col];let l=td.querySelector(".v9352-series-label");if(!l){l=document.createElement("small");l.className="v9352-series-label";td.append(l)}const label="Série "+short(q.serie);if(l.textContent!==label)l.textContent=label}
+  else tr.querySelector(".v9352-series-label")?.remove();
+  const detail=tr.nextElementSibling?.matches(".detail-row")?tr.nextElementSibling.querySelector(".detail-main"):null;if(detail)note(detail,q,"v9352-detail");
+ }
+ for(const card of section.querySelectorAll("#mobileFundCards .fund-card-mobile[data-idx],#mobileFundCards .fund-list-row-v45[data-idx]")){
+  const q=item(filtered[Number(card.dataset.idx)]),parent=card.querySelector(".fund-card-list-left,.fund-list-main-v45")||card;note(parent,q);
+  const metric=[...card.querySelectorAll(".fund-metric-label")].find(x=>x.textContent==="Cota"||x.hasAttribute("data-v9352-series"));
+  if(metric&&q){const label="Cota da série "+short(q.serie);if(metric.textContent!==label)metric.textContent=label;metric.dataset.v9352Series="true"}
+  else if(metric?.hasAttribute("data-v9352-series")){metric.textContent="Cota";metric.removeAttribute("data-v9352-series")}
+ }
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(refresh)}}
+function mount(p){
+ const section=document.getElementById("sec-fundos");if(!section||!map.size)return;
+ const css=document.createElement("style");css.textContent=".v9352-quote{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:10px;line-height:1.4;margin:3px 0;color:#d7e7ee;white-space:normal;max-width:100%;overflow-wrap:anywhere}.v9352-quote strong{font-size:inherit;font-weight:650;color:#80d8ef}.v9352-quote span{color:#e5b96a}.v9352-detail{padding:8px 10px;margin:7px 0;border:1px solid #40556b;border-radius:6px;font-size:12px}.v9352-series-label{display:block;font-size:10px;color:#e5b96a}.v9352-coverage{font-size:11px;color:var(--muted,#94a3b8);margin:6px 0;line-height:1.5}.v9352-coverage a{color:inherit;text-decoration:underline}#mobileFundCards .v9352-quote{font-size:11px;margin:5px 0}";
+ document.head.append(css);
+ const coverage=document.createElement("div");coverage.className="v9352-coverage";coverage.id="v9352Coverage";coverage.setAttribute("role","status");
+ const dates=new Map();for(const x of p.registros){const q=map.get(key(x.siico)),d=q?.data||x.data_referencia_financeira;if(d)dates.set(d,(dates.get(d)||0)+1)}
+ const mostRecent=[...dates.keys()].sort().at(-1),total=[...dates.values()].reduce((a,b)=>a+b,0);
+ coverage.textContent=total+" cotas CVM localizadas · "+dates.get(mostRecent)+" em "+br(mostRecent)+" · "+map.size+" com rentabilidades em referência anterior. ";
+ const a=document.createElement("a");a.href="./conferencia-cvm.html";a.textContent="Conferir cotas";coverage.append(a);
+ const wrap=section.querySelector(".table-wrap");if(wrap)wrap.before(coverage);else section.prepend(coverage);
+ active=true;new MutationObserver(schedule).observe(section,{childList:true,subtree:true});window.addEventListener("hashchange",schedule);schedule();
+ window.__V9352_QUOTE_AUDIT__=Object.freeze({estado:"ativo",pontuais:map.size,total,referencias:Object.fromEntries(dates),homologado:false});
+}
+window.__V9352_QUOTE_AUDIT__=Object.freeze({estado:"carregando",pontuais:0});
+(async()=>{
+ try{
+  const p=await window.__v93295Input;if(!p||window.__v934Reserva)throw Error("Base de reserva ou indisponível");
+  const t=await read("cotas-pontuais-atual.json");require(locked(t)&&t.versao===1&&t.modo===mode&&Number.isSafeInteger(t.run_id)&&Number.isSafeInteger(t.tentativa)&&t.arquivo==="cotas-pontuais-run-"+t.run_id+"-"+t.tentativa+".json"&&hash(t.sha256),"Ponteiro pontual inválido");
+  const r=await read(t.arquivo,t.sha256);const idx=await read("indice.json"),name="run-"+t.run_id+"-"+t.tentativa+".json";
+  require(idx.versao===1&&Array.isArray(idx.snapshots),"Índice central inválido");const entries=idx.snapshots.filter(e=>e.arquivo===name);require(entries.length===1&&entries[0].sha256===r.sha256_snapshot&&hash(r.sha256_snapshot),"Snapshot central divergente");
+  const s=await read(name,r.sha256_snapshot);map=validate(t,r,s,p);
+  if(!map.size){window.__V9352_QUOTE_AUDIT__=Object.freeze({estado:"sem_avancos",pontuais:0});return}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>mount(p),{once:true});else mount(p);
+ }catch(e){window.__V9352_QUOTE_AUDIT__=Object.freeze({estado:"preservado",pontuais:0,motivo:String(e.message)});console.warn("[V935.2]",e.message)}
+})();
+})();
