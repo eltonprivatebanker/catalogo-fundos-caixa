@@ -10,7 +10,7 @@ def response(date, value):
 def fake(url, params):
     if url == SGS:
         return [{"data":"01/11/2022","valor":"5.90"},{"data":"01/12/2022","valor":"5.79"}]
-    return {"value":[response("2021-12-31",5.04),response("2021-12-30",5.03)]}
+    return {"value":[response("2021-12-31",5.04),response("2021-12-30",5.0302)]}
 
 class AuditTests(unittest.TestCase):
     def test_exact_and_last_distinct(self):

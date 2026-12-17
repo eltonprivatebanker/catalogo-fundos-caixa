@@ -4,11 +4,11 @@ Não altera o catálogo, a amostra documental nem as automações existentes.
 """
 import argparse
 from datetime import date, datetime
-from decimal import Decimal
+from decimal import Decimal, ROUND_HALF_UP
 import json
 from pathlib import Path
 import sys
-from urllib.parse import urlencode
+from urllib.parse import urlencode, quote
 from urllib.request import Request, urlopen
 
 OLINDA = "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoAnuais"
@@ -17,7 +17,7 @@ BASE = Path(__file__).with_name("focus_historico_preliminar.json")
 
 
 def fetch(url, params):
-    req = Request(url + "?" + urlencode(params), headers={"Accept": "application/json", "User-Agent": "radar-fundos-focus-audit/1.0"})
+    req = Request(url + "?" + urlencode(params, quote_via=quote), headers={"Accept": "application/json", "User-Agent": "radar-fundos-focus-audit/1.0"})
     with urlopen(req, timeout=30) as response:
         return json.load(response)
 
@@ -81,6 +81,7 @@ def compare(record, actuals, daily):
     projection = num(record["mediana_focus"])
     actual_doc = num(record["ipca_realizado"]) if record["ipca_realizado"] is not None else None
     exact = daily.get(dt)
+    rounded_exact = exact.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP) if exact is not None else None
     last_date = max(daily, default=None)
     last = daily.get(last_date)
     actual = actuals.get(year)
@@ -88,12 +89,12 @@ def compare(record, actuals, daily):
         return float(v) if v is not None else None
     return {
         "ano": year, "data_boletim": dt, "mediana_documental": f(projection),
-        "mediana_api_mesma_data": f(exact),
+        "mediana_api_mesma_data": f(exact), "mediana_api_mesma_data_arredondada": f(rounded_exact),
         "ultima_data_api_dezembro": last_date, "mediana_api_ultima_data": f(last),
-        "diferenca_api_mesma_data_pp": f(exact - projection) if exact is not None else None,
+        "diferenca_api_mesma_data_pp": f(rounded_exact - projection) if rounded_exact is not None else None,
         "diferenca_api_ultima_data_pp": f(last - projection) if last is not None else None,
         "ipca_documental": f(actual_doc), "ipca_sgs_dezembro": f(actual),
-        "status_focus": "sem_observacao_na_data" if exact is None else "coincide" if exact == projection else "divergente",
+        "status_focus": "sem_observacao_na_data" if exact is None else "coincide" if rounded_exact == projection else "divergente",
         "status_ipca": "realizado_pendente" if actual_doc is None and actual is None else
             "novo_realizado" if actual_doc is None else "ausente_na_api" if actual is None else
             "coincide" if actual == actual_doc else "divergente",
