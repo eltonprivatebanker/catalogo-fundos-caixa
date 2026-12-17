@@ -1,0 +1,78 @@
+{
+  "versao": "934.9",
+  "siico": "5490",
+  "origem": {
+    "run": 49964528791,
+    "tentativa": 1,
+    "sha256_payload": "a3d6ff63d0c7366cf82086679e844a0da4edda06e143ca27f697195a2b6a8ec2",
+    "auditoria_run": 49966586184,
+    "auditoria_sha256": "7b63bd428b072a165c2857654913dbdef11402ef0d46657be662f5d453bf5b32"
+  },
+  "sha256_anterior": "c6552c1be69275e4b02f4b1ec5a5d207b393836faa3cb20745db2f8ae6fd14a0",
+  "sha256_candidata": "f5580cb462baea58b72818ea8213a9e4eb590e44625c494ee218a8e527b9c82b",
+  "sha256_preservada": "15bbe0a24cb43c47af64a2df1d819faa9e7ba0c7389e273ed89fd32492c69dae",
+  "sha256_reconciliacao": "26098ca4db58b7f7296cf720becba7889a55bc8cb5a561ed08c5223aeb357dcb",
+  "identidade_anterior": {
+    "cnpj_financeiro": "03737200000110",
+    "id_registro_fundo": "29848",
+    "id_registro_classe": "498",
+    "id_subclasse": null,
+    "tipo_fundo": "FI",
+    "tipo_classe": "Classes de Cotas de Fundos FIF"
+  },
+  "identidade_proposta": {
+    "cnpj_financeiro": "03737200000110",
+    "id_registro_fundo": "29881",
+    "id_registro_classe": "498",
+    "id_subclasse": null,
+    "tipo_fundo": "FI",
+    "tipo_classe": "Classes de Cotas de Fundos FIF"
+  },
+  "nome": "CAIXA FIC FIF ESTRATEGICO MULTIMERCADO LP RESP LTDA",
+  "evidencia": {
+    "data": "2026-11-17",
+    "asset_original": "5.47629376",
+    "cvm": "5.482306520000",
+    "tabela_publica": "5.48230652",
+    "commit": "6ad58294c98574796b9b9e5b3d9b631020bfd851",
+    "blob": "61a7fd8f17c2a428b66d6fd10d71e1a9d9402a5a",
+    "arquivo": "sipii_caixa_20261118.csv",
+    "homologado": false
+  },
+  "ancoras": [
+    {
+      "data": "2026-11-17",
+      "asset": "5.47629376",
+      "cvm": "5.482306520000",
+      "status": "divergente"
+    },
+    {
+      "data": "2026-11-16",
+      "asset": "5.47648657",
+      "cvm": "5.476486570000",
+      "status": "exata"
+    },
+    {
+      "data": "2026-10-30",
+      "asset": "5.48154789",
+      "cvm": "5.481547890000",
+      "status": "exata"
+    },
+    {
+      "data": "2025-12-31",
+      "asset": "5.13111083",
+      "cvm": "5.131110830000",
+      "status": "exata"
+    },
+    {
+      "data": "2025-11-18",
+      "asset": "5.04883684",
+      "cvm": "5.048836840000",
+      "status": "exata"
+    }
+  ],
+  "cota_publica": "5.536768860000",
+  "homologado": false,
+  "publicar": false,
+  "aplicar": false
+}
