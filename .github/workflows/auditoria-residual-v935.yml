@@ -1,0 +1,35 @@
+name: V935.0 - Evidencias historicas dos fundos residuais
+on:
+  push:
+    branches: [auditoria-residual-v935]
+    paths: ['.github/workflows/auditoria-residual-v935.yml','laboratorio-integracao/auditar-arquivos-v935.py','laboratorio-integracao/fila-residual-v935.json']
+permissions:
+  contents: read
+jobs:
+  auditar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Verificar base vigente e consultar arquivos historicos
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          p=Path('laboratorio-integracao');r=json.loads((p/'publicacao-v934/atual.json').read_text());f=json.loads((p/'fila-residual-v935.json').read_text());assert r['sha256_payload']==f['origem_publicada']['sha256_payload']
+          b=(p/'previa-seletiva-v933-4'/r['pasta']/'previa-dinamica-v932-9-5.json').read_bytes();assert hashlib.sha256(b).hexdigest()==r['sha256_payload']
+          d=json.loads(b);assert {x['siico'] for x in d['registros'] if x['data_referencia_financeira']=='2026-12-08'}=={x['siico'] for x in f['registros']}
+          PY
+          python laboratorio-integracao/auditar-arquivos-v935.py /tmp/auditoria-residual-v935.json
+          git diff --exit-code
+      - uses: actions/upload-artifact@v6
+        with:
+          name: auditoria-residual-v935
+          path: /tmp/auditoria-residual-v935.json
