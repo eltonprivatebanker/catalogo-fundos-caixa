@@ -64,7 +64,7 @@ jobs:
           for attempt in 1 2 3; do
             git fetch origin refs/heads/Testes-da-versão-01
             git reset --hard FETCH_HEAD
-            git diff --quiet "$source_sha" HEAD -- index.html app-v932-8-31-executive.js app-previa-financeira-v932-9-5.js publicacao-seletiva-v934-1.js laboratorio-integracao/publicacao-v934/ laboratorio-integracao/previa-seletiva-v933-4/ laboratorio-integracao/base-comercial-v932-2/ laboratorio-integracao/carregador-dinamico-v932-9-5.mjs laboratorio-integracao/preparar-publicacao-v934-1.py laboratorio-integracao/politica-p2-v934-4.py laboratorio-integracao/autorizacao-p2-v934-4.json laboratorio-integracao/politica-saltos-v934-6.py laboratorio-integracao/autorizacao-saltos-v934-6.json laboratorio-integracao/teste-publicacao-v934-1.cjs
+            git diff --quiet "$source_sha" HEAD -- index.html app-v932-8-31-executive.js app-previa-financeira-v932-9-5.js publicacao-seletiva-v934-1.js laboratorio-integracao/publicacao-v934/ laboratorio-integracao/previa-seletiva-v933-4/ laboratorio-integracao/base-comercial-v932-2/ laboratorio-integracao/carregador-dinamico-v932-9-5.mjs laboratorio-integracao/preparar-publicacao-v934-1.py laboratorio-integracao/politica-p2-v934-4.py laboratorio-integracao/autorizacao-p2-v934-4.json laboratorio-integracao/politica-saltos-v934-6.py laboratorio-integracao/autorizacao-saltos-v934-6.json laboratorio-integracao/politica-saltos-v934-7.py laboratorio-integracao/autorizacao-saltos-v934-7.json laboratorio-integracao/teste-publicacao-v934-1.cjs
             cp -a /tmp/v9341/publicacao-v934 laboratorio-integracao/
             git add -- laboratorio-integracao/publicacao-v934/
             if git diff --cached --quiet; then exit 0; fi

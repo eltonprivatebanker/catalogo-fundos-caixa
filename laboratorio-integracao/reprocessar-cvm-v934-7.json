@@ -1,0 +1,10 @@
+{
+  "versao": "934.7",
+  "motivo": "Nova coleta apos validacao isolada 17 fundos",
+  "run_teste": 49962428204,
+  "commit_testado": "194143c5bde8872f7952f8bec044a0c301597340",
+  "commit_integrado": "9a3ab007fbc2c3591109362678753157f225d3aa",
+  "homologado": false,
+  "aplicar": false,
+  "publicar": false
+}
