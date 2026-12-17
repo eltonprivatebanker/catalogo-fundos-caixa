@@ -1,6 +1,6 @@
 # Central de Conferência CVM — V934.3
 
-A página permanente `conferencia-cvm.html` é uma ferramenta de auditoria independente, não homologada. A página datada de 08/12/2026 continua sendo histórica.
+A página permanente `conferencia-cvm.html` é uma ferramenta de auditoria independente, não homologada. O endereço datado de 08/12/2026 redireciona para a central. A referência histórica de 08/12 está no seletor, importada do JSON original imutável (SHA-256 fixo) pela rotina `importar-conferencia-historica.py`. A cota de 07/12 é preservada junto à coleta de 08/12. Nenhuma classificação posterior é atribuída retroativamente.
 
 ## Fluxo de dados
 - A rotina V932.5 coleta CVM / BCB e gera o artefato `auditoria-financeira-v932-5`.
