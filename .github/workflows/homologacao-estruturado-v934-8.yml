@@ -1,0 +1,51 @@
+name: V934.8 - Validacao isolada de Capital Protegido 6608
+on:
+  push:
+    branches: [homologacao-estruturado-v934-8]
+    paths: ['.github/workflows/homologacao-estruturado-v934-8.yml','laboratorio-integracao/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  testar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Recuperar origem imutavel CVM
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17074742259/zip" > /tmp/source.zip
+          echo '9e68e47e43315da0b45c0619e60576018431fd90501c39fff8e1d66cd083a34f  /tmp/source.zip' | sha256sum -c
+          mkdir -p /tmp/source /tmp/v9348-test
+          unzip -q /tmp/source.zip -d /tmp/source
+      - name: Recoletar cota estruturado, testar bloqueios e modelo
+        run: |
+          set -euo pipefail
+          python -m py_compile laboratorio-integracao/{ciclo-seletivo-v933-5,politica-estruturado-v934-8,preparar-publicacao-v934-1,teste-v934-8}.py
+          python laboratorio-integracao/teste-v934-8.py /tmp/source /tmp/v9348-test
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs';
+          import {validatePreview} from './laboratorio-integracao/carregador-dinamico-v932-9-5.mjs';
+          import {testFinancialView} from './laboratorio-integracao/modelo-interface-financeira-v932-9-5.mjs';
+          const r=p=>JSON.parse(readFileSync(p,'utf8'));
+          const t=r('laboratorio-integracao/publicacao-v934/atual.json');
+          const trust={referenceDate:t.referencia_publica,publicHash:t.sha256_referencia_publica,assetHash:t.sha256_asset,total:210};
+          for(const b of ['/tmp/v9348-test/', 'laboratorio-integracao/previa-seletiva-v933-4/'+t.pasta+'/']){
+            const m=r(b+'manifesto-dinamico-v932-9-5.json'),p=r(b+'previa-dinamica-v932-9-5.json');
+            validatePreview(m,p,trust);testFinancialView(m,p,trust);
+          }
+          JS
+          python laboratorio-integracao/preparar-publicacao-v934-1.py
+          git diff --exit-code

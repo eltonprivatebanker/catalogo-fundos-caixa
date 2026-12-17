@@ -1,0 +1,1471 @@
+{
+  "versao": "934.8",
+  "origem": {
+    "run_cvm": 49962692644,
+    "tentativa": 1,
+    "artefato_cvm": 17074742259,
+    "sha256_zip_cvm": "9e68e47e43315da0b45c0619e60576018431fd90501c39fff8e1d66cd083a34f",
+    "sha256_payload_candidato": "9b8453a3dc811c23932db19ae0d92e923623278410e882a3bd8b6789716e2b51",
+    "sha256_payload_publicado": "bda1a8eee03e9561fe756fd189b2cde46457eaacd479b0231cb345af1f6e738c",
+    "run_auditoria": 49936235244,
+    "artefato_auditoria": 17061668408,
+    "sha256_zip_auditoria": "df392244aa4145fcb6cf7addbd192d59add79eb01e9e0160956e4c6af1be1e96",
+    "sha256_relatorio_auditoria": "217c2656e196b8fe9f87da5fa63043ed97e57aafb64792d7cb769a71fc3b151c"
+  },
+  "investigacao_17_11": {
+    "estado": "concluida",
+    "erro": null,
+    "total": 24,
+    "janela_dias_corridos": 3,
+    "fontes": [
+      "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202611.zip"
+    ],
+    "resultados": {
+      "sem_correspondencia_exata_na_janela": 24
+    },
+    "causa_confirmada": false
+  },
+  "registros": [
+    {
+      "siico": "5902",
+      "nome": "CAIXA FIF INDEXA OURO MULTIMERCADO LP - RESP LTDA",
+      "cnpj": "16916060000199",
+      "referencia_preservada": "2026-12-08",
+      "ancoras_divergentes": [],
+      "ancoras_exatas": 5,
+      "identidade_anterior": {
+        "cnpj_financeiro": "16916060000199",
+        "id_registro_fundo": "47484",
+        "id_registro_classe": "4266",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta": {
+        "cnpj_financeiro": "16916060000199",
+        "id_registro_fundo": "47517",
+        "id_registro_classe": "4263",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "auditoria_saltos": {
+        "id": "5902",
+        "nome": "CAIXA FIF INDEXA OURO MULTIMERCADO LP - RESP LTDA",
+        "diag": "salto_reproduzido_atribuicao_pendente",
+        "docs": [],
+        "dates": [
+          {
+            "base": "2026-01-29",
+            "fim": "2026-01-30",
+            "q0": "5.437663000000",
+            "q1": "4.822081000000",
+            "percent": "-11.32070891484080569170983932",
+            "asset": "sem par"
+          }
+        ]
+      },
+      "decisao": "preservar_pendencia_salto_ou_documento_v934_7",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "5490",
+      "nome": "CAIXA FIC FIF ESTRATEGICO MULTIMERCADO LP RESP LTDA",
+      "cnpj": "03737200000110",
+      "referencia_preservada": "2026-12-08",
+      "ancoras_divergentes": [
+        {
+          "data": "2026-11-17",
+          "asset": "5.47629376",
+          "cvm": "5.482306520000",
+          "status": "divergente"
+        }
+      ],
+      "ancoras_exatas": 4,
+      "identidade_anterior": {
+        "cnpj_financeiro": "03737200000110",
+        "id_registro_fundo": "29848",
+        "id_registro_classe": "498",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta": {
+        "cnpj_financeiro": "03737200000110",
+        "id_registro_fundo": "29881",
+        "id_registro_classe": "498",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "auditoria_saltos": null,
+      "decisao": "preservar_ancoras_divergentes",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "5563",
+      "nome": "CAIXA EXPERT VINCI VALOR RPPS FIC FIF ACOES - RESP LTDA",
+      "cnpj": "14507699000195",
+      "referencia_preservada": "2026-12-08",
+      "ancoras_divergentes": [],
+      "ancoras_exatas": 5,
+      "identidade_anterior": {
+        "cnpj_financeiro": "14507699000195",
+        "id_registro_fundo": "45916",
+        "id_registro_classe": "3893",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta": {
+        "cnpj_financeiro": "14507699000195",
+        "id_registro_fundo": "45949",
+        "id_registro_classe": "3891",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "auditoria_saltos": {
+        "id": "5563",
+        "nome": "CAIXA EXPERT VINCI VALOR RPPS FIC FIF ACOES - RESP LTDA",
+        "diag": "salto_reproduzido_atribuicao_pendente",
+        "docs": [],
+        "dates": [
+          {
+            "base": "2026-10-23",
+            "fim": "2026-10-26",
+            "q0": "2.979186270000",
+            "q1": "2.384010980000",
+            "percent": "-19.97778037557886570147223456",
+            "asset": false
+          }
+        ]
+      },
+      "decisao": "preservar_pendencia_salto_ou_documento_v934_7",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "5567",
+      "nome": "CAIXA FIF ACOES CONSUMO RESP LTDA",
+      "cnpj": "10577512000179",
+      "referencia_preservada": "2026-12-08",
+      "ancoras_divergentes": [],
+      "ancoras_exatas": 5,
+      "identidade_anterior": {
+        "cnpj_financeiro": "10577512000179",
+        "id_registro_fundo": "40807",
+        "id_registro_classe": "2609",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta": {
+        "cnpj_financeiro": "10577512000179",
+        "id_registro_fundo": "40840",
+        "id_registro_classe": "2607",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "auditoria_saltos": {
+        "id": "5567",
+        "nome": "CAIXA FIF ACOES CONSUMO RESP LTDA",
+        "diag": "salto_reproduzido_atribuicao_pendente",
+        "docs": [],
+        "dates": [
+          {
+            "base": "2026-10-02",
+            "fim": "2026-10-05",
+            "q0": "1.139830000000",
+            "q1": "1.257100000000",
+            "percent": "10.28837633682215769018186920",
+            "asset": "sem par"
+          },
+          {
+            "base": "2026-10-23",
+            "fim": "2026-10-26",
+            "q0": "1.321970000000",
+            "q1": "0.979560000000",
+            "percent": "-25.90149549535919877153036756",
+            "asset": true
+          }
+        ]
+      },
+      "decisao": "preservar_pendencia_salto_ou_documento_v934_7",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "5911",
+      "nome": "CAIXA EXPERT BTG PACTUAL X 10 FIC FF MM LP - RESP LTDA",
+      "cnpj": "17433039000103",
+      "referencia_preservada": "2026-12-08",
+      "ancoras_divergentes": [
+        {
+          "data": "2026-11-17",
+          "asset": "7.078589",
+          "cvm": "7.079462000000",
+          "status": "divergente"
+        }
+      ],
+      "ancoras_exatas": 4,
+      "identidade_anterior": {
+        "cnpj_financeiro": "17433039000103",
+        "id_registro_fundo": "48440",
+        "id_registro_classe": "4520",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta": {
+        "cnpj_financeiro": "17433039000103",
+        "id_registro_fundo": "48473",
+        "id_registro_classe": "4517",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "auditoria_saltos": null,
+      "decisao": "preservar_ancoras_divergentes",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "5397",
+      "nome": "CAIXA FIF ACOES CONSTRUCAO CIVIL RESP LTDA",
+      "cnpj": "10551375000101",
+      "referencia_preservada": "2026-12-08",
+      "ancoras_divergentes": [],
+      "ancoras_exatas": 5,
+      "identidade_anterior": {
+        "cnpj_financeiro": "10551375000101",
+        "id_registro_fundo": "40770",
+        "id_registro_classe": "2597",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta": {
+        "cnpj_financeiro": "10551375000101",
+        "id_registro_fundo": "40803",
+        "id_registro_classe": "2595",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "auditoria_saltos": {
+        "id": "5397",
+        "nome": "CAIXA FIF ACOES CONSTRUCAO CIVIL RESP LTDA",
+        "diag": "salto_reproduzido_atribuicao_pendente",
+        "docs": [],
+        "dates": [
+          {
+            "base": "2026-10-02",
+            "fim": "2026-10-05",
+            "q0": "1.813039000000",
+            "q1": "2.004035000000",
+            "percent": "10.53457757941224650986548000",
+            "asset": "sem par"
+          },
+          {
+            "base": "2026-10-23",
+            "fim": "2026-10-26",
+            "q0": "2.159292000000",
+            "q1": "1.455099000000",
+            "percent": "-32.61221733790520226074102067",
+            "asset": true
+          }
+        ]
+      },
+      "decisao": "preservar_pendencia_salto_ou_documento_v934_7",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "6160",
+      "nome": "CAIXA EXPERT VINCI VALOR DIVIDENDOS RPPS FIC FIF ACOES - RESP LTDA",
+      "cnpj": "15154441000115",
+      "referencia_preservada": "2026-12-08",
+      "ancoras_divergentes": [],
+      "ancoras_exatas": 5,
+      "identidade_anterior": {
+        "cnpj_financeiro": "15154441000115",
+        "id_registro_fundo": "46385",
+        "id_registro_classe": "4006",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta": {
+        "cnpj_financeiro": "15154441000115",
+        "id_registro_fundo": "46418",
+        "id_registro_classe": "4004",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "auditoria_saltos": {
+        "id": "6160",
+        "nome": "CAIXA EXPERT VINCI VALOR DIVIDENDOS RPPS FIC FIF ACOES - RESP LTDA",
+        "diag": "salto_reproduzido_atribuicao_pendente",
+        "docs": [],
+        "dates": [
+          {
+            "base": "2026-10-23",
+            "fim": "2026-10-26",
+            "q0": "4.054497700000",
+            "q1": "3.326304390000",
+            "percent": "-17.96013622106629879207971927",
+            "asset": false
+          }
+        ]
+      },
+      "decisao": "preservar_pendencia_salto_ou_documento_v934_7",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "6530",
+      "nome": "CAIXA FIF ACOES INDEXA SETOR FINANCEIRO RESP LTDA",
+      "cnpj": "40209029000100",
+      "referencia_preservada": "2026-12-08",
+      "ancoras_divergentes": [],
+      "ancoras_exatas": 5,
+      "identidade_anterior": {
+        "cnpj_financeiro": "40209029000100",
+        "id_registro_fundo": "67961",
+        "id_registro_classe": "12408",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta": {
+        "cnpj_financeiro": "40209029000100",
+        "id_registro_fundo": "67994",
+        "id_registro_classe": "12394",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "auditoria_saltos": {
+        "id": "6530",
+        "nome": "CAIXA FIF ACOES INDEXA SETOR FINANCEIRO RESP LTDA",
+        "diag": "salto_reproduzido_atribuicao_pendente",
+        "docs": [
+          "assembleia_demonstracoes_contabeis_30_06_2026"
+        ],
+        "dates": [
+          {
+            "base": "2026-10-02",
+            "fim": "2026-10-05",
+            "q0": "1741.421269000000",
+            "q1": "1986.446856000000",
+            "percent": "14.07043725500747860683215300",
+            "asset": "sem par"
+          },
+          {
+            "base": "2026-10-23",
+            "fim": "2026-10-26",
+            "q0": "1952.430023000000",
+            "q1": "1518.397499000000",
+            "percent": "-22.23037542380590610288930186",
+            "asset": true
+          }
+        ]
+      },
+      "decisao": "preservar_pendencia_salto_ou_documento_v934_7",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "7940",
+      "nome": "CAIXA EXPERT ABSOLUTE CRETA FIC FIF RF CRED PRIV LP - RESP LTDA",
+      "cnpj": "59861817000105",
+      "referencia_preservada": "2026-12-08",
+      "ancoras_divergentes": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.234948",
+          "cvm": "1.235361000000",
+          "status": "divergente"
+        }
+      ],
+      "ancoras_exatas": 4,
+      "identidade_anterior": {
+        "cnpj_financeiro": "59861817000105",
+        "id_registro_fundo": "84275",
+        "id_registro_classe": "21806",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta": {
+        "cnpj_financeiro": "59861817000105",
+        "id_registro_fundo": "84308",
+        "id_registro_classe": "21765",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "auditoria_saltos": null,
+      "decisao": "preservar_ancoras_divergentes",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "7877",
+      "nome": "CAIXA FIC FIF FOF SMART LONG SHORT LP RESP LTDA",
+      "cnpj": "51408738000123",
+      "referencia_preservada": "2026-12-08",
+      "ancoras_divergentes": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.296548",
+          "cvm": "1.295924000000",
+          "status": "divergente"
+        }
+      ],
+      "ancoras_exatas": 4,
+      "identidade_anterior": {
+        "cnpj_financeiro": "51408738000123",
+        "id_registro_fundo": "77960",
+        "id_registro_classe": "17394",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta": {
+        "cnpj_financeiro": "51408738000123",
+        "id_registro_fundo": "77993",
+        "id_registro_classe": "17364",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "auditoria_saltos": null,
+      "decisao": "preservar_ancoras_divergentes",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "6397",
+      "nome": "CAIXA EXPERT CLARITAS VALOR FIC FIF AÇÕES - RESP LTDA",
+      "cnpj": "30068060000107",
+      "referencia_preservada": "2026-12-08",
+      "ancoras_divergentes": [
+        {
+          "data": "2026-11-17",
+          "asset": "1419.176089",
+          "cvm": "1425.583076000000",
+          "status": "divergente"
+        }
+      ],
+      "ancoras_exatas": 4,
+      "identidade_anterior": {
+        "cnpj_financeiro": "30068060000107",
+        "id_registro_fundo": "58427",
+        "id_registro_classe": "8050",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta": {
+        "cnpj_financeiro": "30068060000107",
+        "id_registro_fundo": "58460",
+        "id_registro_classe": "8043",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "auditoria_saltos": {
+        "id": "6397",
+        "nome": "CAIXA EXPERT CLARITAS VALOR FIC FIF AÇÕES - RESP LTDA",
+        "diag": "dupla_pendencia_ancora_e_salto",
+        "docs": [],
+        "dates": [
+          {
+            "base": "2026-10-23",
+            "fim": "2026-10-26",
+            "q0": "1810.275042000000",
+            "q1": "1473.154631000000",
+            "percent": "-18.62260723804421759243366954",
+            "asset": false
+          }
+        ]
+      },
+      "decisao": "preservar_pendencia_salto_ou_documento_v934_7",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "6475",
+      "nome": "CAIXA EXPERT SPX NIMITZ FIC FIF MM - RESP LTDA",
+      "cnpj": "34660453000166",
+      "referencia_preservada": "2026-12-08",
+      "ancoras_divergentes": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.916076",
+          "cvm": "1.916428000000",
+          "status": "divergente"
+        }
+      ],
+      "ancoras_exatas": 4,
+      "identidade_anterior": {
+        "cnpj_financeiro": "34660453000166",
+        "id_registro_fundo": "62385",
+        "id_registro_classe": "9855",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta": {
+        "cnpj_financeiro": "34660453000166",
+        "id_registro_fundo": "62418",
+        "id_registro_classe": "9846",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "auditoria_saltos": null,
+      "decisao": "preservar_ancoras_divergentes",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "6608",
+      "nome": "CAIXA CAPITAL PROTEGIDO CICLICO III FIC FIF MM - RESP LTDA",
+      "cnpj": "44683343000173",
+      "referencia_preservada": "2026-12-08",
+      "ancoras_divergentes": [],
+      "ancoras_exatas": 5,
+      "identidade_anterior": {
+        "cnpj_financeiro": "44683343000173",
+        "id_registro_fundo": "73625",
+        "id_registro_classe": "15082",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta": {
+        "cnpj_financeiro": "44683343000173",
+        "id_registro_fundo": "73658",
+        "id_registro_classe": "15056",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "auditoria_saltos": null,
+      "decisao": "elegivel_teste_financeiro_documentos_revisados",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "7987",
+      "nome": "CAIXA EXPERT VOX DESENV SUSTENTAVEL IS RF CRED PRIV LP - RESP LTDA",
+      "cnpj": "63455348000193",
+      "referencia_preservada": "2026-12-08",
+      "ancoras_divergentes": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.098945",
+          "cvm": "1.099492000000",
+          "status": "divergente"
+        }
+      ],
+      "ancoras_exatas": 4,
+      "identidade_anterior": {
+        "cnpj_financeiro": "63455348000193",
+        "id_registro_fundo": "86479",
+        "id_registro_classe": "23698",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta": {
+        "cnpj_financeiro": "63455348000193",
+        "id_registro_fundo": "86512",
+        "id_registro_classe": "23650",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "auditoria_saltos": null,
+      "decisao": "preservar_ancoras_divergentes",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "6421",
+      "nome": "CAIXA FIC FIF ACOES ACOES MULTIGESTOR RESP LTDA",
+      "cnpj": "30068224000104",
+      "referencia_preservada": "2026-12-08",
+      "ancoras_divergentes": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.191082",
+          "cvm": "1.196272000000",
+          "status": "divergente"
+        }
+      ],
+      "ancoras_exatas": 4,
+      "identidade_anterior": {
+        "cnpj_financeiro": "30068224000104",
+        "id_registro_fundo": "58436",
+        "id_registro_classe": "8059",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta": {
+        "cnpj_financeiro": "30068224000104",
+        "id_registro_fundo": "58469",
+        "id_registro_classe": "8052",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "auditoria_saltos": {
+        "id": "6421",
+        "nome": "CAIXA FIC FIF ACOES ACOES MULTIGESTOR RESP LTDA",
+        "diag": "dupla_pendencia_ancora_e_salto",
+        "docs": [],
+        "dates": [
+          {
+            "base": "2026-10-23",
+            "fim": "2026-10-26",
+            "q0": "1.563295000000",
+            "q1": "1.224924000000",
+            "percent": "-21.64473116078539239235077193",
+            "asset": false
+          }
+        ]
+      },
+      "decisao": "preservar_pendencia_salto_ou_documento_v934_7",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "6535",
+      "nome": "CAIXA EXPERT GIANT ZARATHUSTRA FIC FIF MM - RESP LTDA",
+      "cnpj": "40209061000188",
+      "referencia_preservada": "2026-12-08",
+      "ancoras_divergentes": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.355006",
+          "cvm": "1.351681000000",
+          "status": "divergente"
+        }
+      ],
+      "ancoras_exatas": 4,
+      "identidade_anterior": {
+        "cnpj_financeiro": "40209061000188",
+        "id_registro_fundo": "67962",
+        "id_registro_classe": "12409",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta": {
+        "cnpj_financeiro": "40209061000188",
+        "id_registro_fundo": "67995",
+        "id_registro_classe": "12395",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "auditoria_saltos": null,
+      "decisao": "preservar_ancoras_divergentes",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "7874",
+      "nome": "CAIXA FIC FOF SMART MACRO MM LP RESP LTDA",
+      "cnpj": "51408514000111",
+      "referencia_preservada": "2026-12-08",
+      "ancoras_divergentes": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.335027",
+          "cvm": "1.334330000000",
+          "status": "divergente"
+        }
+      ],
+      "ancoras_exatas": 4,
+      "identidade_anterior": {
+        "cnpj_financeiro": "51408514000111",
+        "id_registro_fundo": "77959",
+        "id_registro_classe": "17393",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta": {
+        "cnpj_financeiro": "51408514000111",
+        "id_registro_fundo": "77992",
+        "id_registro_classe": "17363",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "auditoria_saltos": null,
+      "decisao": "preservar_ancoras_divergentes",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "7992",
+      "nome": "CAIXA CARTEIRA QUANTITATIVA UNO FIC FIF MM LP - RESP LTDA",
+      "cnpj": "65794476000197",
+      "referencia_preservada": "2026-12-08",
+      "ancoras_divergentes": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.070918",
+          "cvm": "1.071828000000",
+          "status": "divergente"
+        }
+      ],
+      "ancoras_exatas": 2,
+      "identidade_anterior": {
+        "cnpj_financeiro": "65794476000197",
+        "id_registro_fundo": "87626",
+        "id_registro_classe": "24747",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta": {
+        "cnpj_financeiro": "65794476000197",
+        "id_registro_fundo": "87659",
+        "id_registro_classe": "24699",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "auditoria_saltos": null,
+      "decisao": "preservar_ancoras_divergentes",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "6994",
+      "nome": "CAIXA EXPERT VERDE AM ACOES FIC FIF ACOES - RESP LTDA",
+      "cnpj": "30068071000197",
+      "referencia_preservada": "2026-12-08",
+      "ancoras_divergentes": [
+        {
+          "data": "2026-11-17",
+          "asset": "967.863335",
+          "cvm": "971.664495000000",
+          "status": "divergente"
+        }
+      ],
+      "ancoras_exatas": 4,
+      "identidade_anterior": {
+        "cnpj_financeiro": "30068071000197",
+        "id_registro_fundo": "58428",
+        "id_registro_classe": "8051",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta": {
+        "cnpj_financeiro": "30068071000197",
+        "id_registro_fundo": "58461",
+        "id_registro_classe": "8044",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "auditoria_saltos": {
+        "id": "6994",
+        "nome": "CAIXA EXPERT VERDE AM ACOES FIC FIF ACOES - RESP LTDA",
+        "diag": "dupla_pendencia_ancora_e_salto",
+        "docs": [
+          "abertura_fechamento_aplicacoes"
+        ],
+        "dates": [
+          {
+            "base": "2026-10-02",
+            "fim": "2026-10-05",
+            "q0": "1095.891443000000",
+            "q1": "1217.179996000000",
+            "percent": "11.06757003850426086409363450",
+            "asset": "sem par"
+          },
+          {
+            "base": "2026-10-23",
+            "fim": "2026-10-26",
+            "q0": "1229.101725000000",
+            "q1": "986.066025000000",
+            "percent": "-19.77344064015531342615274582",
+            "asset": false
+          }
+        ]
+      },
+      "decisao": "preservar_pendencia_salto_ou_documento_v934_7",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "5954",
+      "nome": "CAIXA FIC FOF SMART MULTIESTRATEGIA MM RESP LTDA",
+      "cnpj": "18007710000109",
+      "referencia_preservada": "2026-12-08",
+      "ancoras_divergentes": [
+        {
+          "data": "2026-11-17",
+          "asset": "2.933201",
+          "cvm": "2.932439000000",
+          "status": "divergente"
+        }
+      ],
+      "ancoras_exatas": 4,
+      "identidade_anterior": {
+        "cnpj_financeiro": "18007710000109",
+        "id_registro_fundo": "49125",
+        "id_registro_classe": "4718",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta": {
+        "cnpj_financeiro": "18007710000109",
+        "id_registro_fundo": "49158",
+        "id_registro_classe": "4715",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "auditoria_saltos": null,
+      "decisao": "preservar_ancoras_divergentes",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "6518",
+      "nome": "CAIXA FIC FIF MULTIGESTOR GLOBAL EQUITIES IE MM RESP LTDA",
+      "cnpj": "39528038000177",
+      "referencia_preservada": "2026-12-08",
+      "ancoras_divergentes": [
+        {
+          "data": "2026-11-17",
+          "asset": "1364.771703",
+          "cvm": "1365.068335000000",
+          "status": "divergente"
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1369.701134",
+          "cvm": "1385.003893000000",
+          "status": "divergente"
+        }
+      ],
+      "ancoras_exatas": 3,
+      "identidade_anterior": {
+        "cnpj_financeiro": "39528038000177",
+        "id_registro_fundo": "67186",
+        "id_registro_classe": "12080",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta": {
+        "cnpj_financeiro": "39528038000177",
+        "id_registro_fundo": "67219",
+        "id_registro_classe": "12068",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "auditoria_saltos": null,
+      "decisao": "preservar_ancoras_divergentes",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "7991",
+      "nome": "CAIXA CARTEIRA QUANTITATIVA QUALI FIC FIF MM LP - RESP LTDA",
+      "cnpj": "65795384000121",
+      "referencia_preservada": "2026-12-08",
+      "ancoras_divergentes": [
+        {
+          "data": "2026-11-17",
+          "asset": "0.985231",
+          "cvm": "0.986239000000",
+          "status": "divergente"
+        }
+      ],
+      "ancoras_exatas": 2,
+      "identidade_anterior": {
+        "cnpj_financeiro": "65795384000121",
+        "id_registro_fundo": "87630",
+        "id_registro_classe": "24751",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta": {
+        "cnpj_financeiro": "65795384000121",
+        "id_registro_fundo": "87663",
+        "id_registro_classe": "24703",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "auditoria_saltos": null,
+      "decisao": "preservar_ancoras_divergentes",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "7876",
+      "nome": "CAIXA FIC FOF SMART LONG BIAS MM RESP LTDA",
+      "cnpj": "51408950000190",
+      "referencia_preservada": "2026-12-08",
+      "ancoras_divergentes": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.363139",
+          "cvm": "1.366200000000",
+          "status": "divergente"
+        }
+      ],
+      "ancoras_exatas": 4,
+      "identidade_anterior": {
+        "cnpj_financeiro": "51408950000190",
+        "id_registro_fundo": "77961",
+        "id_registro_classe": "17395",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta": {
+        "cnpj_financeiro": "51408950000190",
+        "id_registro_fundo": "77994",
+        "id_registro_classe": "17365",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "auditoria_saltos": {
+        "id": "7876",
+        "nome": "CAIXA FIC FOF SMART LONG BIAS MM RESP LTDA",
+        "diag": "dupla_pendencia_ancora_e_salto",
+        "docs": [
+          "assembleia_demonstracoes_contabeis_30_06_2026"
+        ],
+        "dates": [
+          {
+            "base": "2026-10-23",
+            "fim": "2026-10-26",
+            "q0": "1.589058000000",
+            "q1": "1.376875000000",
+            "percent": "-13.35275364398278728655593440",
+            "asset": false
+          }
+        ]
+      },
+      "decisao": "preservar_pendencia_salto_ou_documento_v934_7",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "7980",
+      "nome": "CAIXA EXPERT HASHDEX NASDAQ CRYPTO INDEX FIC FIF MM - RESP LTDA",
+      "cnpj": "62769135000173",
+      "referencia_preservada": "2026-12-08",
+      "ancoras_divergentes": [
+        {
+          "data": "2026-11-17",
+          "asset": "0.52156693",
+          "cvm": "0.512307110000",
+          "status": "divergente"
+        }
+      ],
+      "ancoras_exatas": 4,
+      "identidade_anterior": {
+        "cnpj_financeiro": "62769135000173",
+        "id_registro_fundo": "85941",
+        "id_registro_classe": "23230",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta": {
+        "cnpj_financeiro": "62769135000173",
+        "id_registro_fundo": "85974",
+        "id_registro_classe": "23188",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "auditoria_saltos": {
+        "id": "7980",
+        "nome": "CAIXA EXPERT HASHDEX NASDAQ CRYPTO INDEX FIC FIF MM - RESP LTDA",
+        "diag": "dupla_pendencia_ancora_e_salto",
+        "docs": [
+          "abertura_fechamento_aplicacoes",
+          "abertura_fechamento_aplicacoes",
+          "abertura_fechamento_aplicacoes",
+          "abertura_fechamento_aplicacoes",
+          "abertura_fechamento_aplicacoes",
+          "abertura_fechamento_aplicacoes",
+          "abertura_fechamento_aplicacoes"
+        ],
+        "dates": [
+          {
+            "base": "2026-02-04",
+            "fim": "2026-02-05",
+            "q0": "0.563321560000",
+            "q1": "0.487090700000",
+            "percent": "-13.53238814434867360659868939",
+            "asset": "sem par"
+          }
+        ]
+      },
+      "decisao": "preservar_pendencia_salto_ou_documento_v934_7",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "6447",
+      "nome": "CAIXA FIF ACOES BANCO DO BRASIL PLUS RESP LTDA",
+      "cnpj": "30068271000140",
+      "referencia_preservada": "2026-12-08",
+      "ancoras_divergentes": [],
+      "ancoras_exatas": 5,
+      "identidade_anterior": {
+        "cnpj_financeiro": "30068271000140",
+        "id_registro_fundo": "58439",
+        "id_registro_classe": "8061",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta": {
+        "cnpj_financeiro": "30068271000140",
+        "id_registro_fundo": "58472",
+        "id_registro_classe": "8054",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "auditoria_saltos": {
+        "id": "6447",
+        "nome": "CAIXA FIF ACOES BANCO DO BRASIL PLUS RESP LTDA",
+        "diag": "salto_reproduzido_atribuicao_pendente",
+        "docs": [],
+        "dates": [
+          {
+            "base": "2026-10-02",
+            "fim": "2026-10-05",
+            "q0": "1499.755988000000",
+            "q1": "1663.980511000000",
+            "percent": "10.95008283440839310721258480",
+            "asset": "sem par"
+          },
+          {
+            "base": "2026-10-23",
+            "fim": "2026-10-26",
+            "q0": "1561.372314000000",
+            "q1": "1105.437534000000",
+            "percent": "-29.20090076606802187732400128",
+            "asset": true
+          },
+          {
+            "base": "2026-11-25",
+            "fim": "2026-11-26",
+            "q0": "930.037054000000",
+            "q1": "1046.691190000000",
+            "percent": "12.54295573475075757572988050",
+            "asset": "sem par"
+          }
+        ]
+      },
+      "decisao": "preservar_pendencia_salto_ou_documento_v934_7",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "7875",
+      "nome": "CAIXA EXPERT PIMCO INCOME IE FIC FIF MM LP - RESP LTDA",
+      "cnpj": "51659921000100",
+      "referencia_preservada": "2026-12-08",
+      "ancoras_divergentes": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.435909",
+          "cvm": "1.437301000000",
+          "status": "divergente"
+        }
+      ],
+      "ancoras_exatas": 4,
+      "identidade_anterior": {
+        "cnpj_financeiro": "51659921000100",
+        "id_registro_fundo": "78148",
+        "id_registro_classe": "17495",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta": {
+        "cnpj_financeiro": "51659921000100",
+        "id_registro_fundo": "78181",
+        "id_registro_classe": "17465",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "auditoria_saltos": null,
+      "decisao": "preservar_ancoras_divergentes",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "7990",
+      "nome": "CAIXA CARTEIRA QUANTITATIVA DUO FIC FIF MM LP - RESP LTDA",
+      "cnpj": "65795043000156",
+      "referencia_preservada": "2026-12-08",
+      "ancoras_divergentes": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.043366",
+          "cvm": "1.044241000000",
+          "status": "divergente"
+        }
+      ],
+      "ancoras_exatas": 2,
+      "identidade_anterior": {
+        "cnpj_financeiro": "65795043000156",
+        "id_registro_fundo": "87628",
+        "id_registro_classe": "24749",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta": {
+        "cnpj_financeiro": "65795043000156",
+        "id_registro_fundo": "87661",
+        "id_registro_classe": "24701",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "auditoria_saltos": null,
+      "decisao": "preservar_ancoras_divergentes",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "7999",
+      "nome": "CAIXA EXPERT VINLAND DEB INCENT FIC FIF RF CRED PRIV - RESP LTDA",
+      "cnpj": "65789297000161",
+      "referencia_preservada": "2026-12-08",
+      "ancoras_divergentes": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.01110959",
+          "cvm": "1.010239130000",
+          "status": "divergente"
+        }
+      ],
+      "ancoras_exatas": 2,
+      "identidade_anterior": {
+        "cnpj_financeiro": "65789297000161",
+        "id_registro_fundo": "87614",
+        "id_registro_classe": "24735",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta": {
+        "cnpj_financeiro": "65789297000161",
+        "id_registro_fundo": "87647",
+        "id_registro_classe": "24687",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "auditoria_saltos": null,
+      "decisao": "preservar_ancoras_divergentes",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "7931",
+      "nome": "CAIXA FIF FIC EXPERT SULAMERICA RF CRED PRI LP - RESP LTDA",
+      "cnpj": "58113332000162",
+      "referencia_preservada": "2026-12-08",
+      "ancoras_divergentes": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.309917",
+          "cvm": "1.310570000000",
+          "status": "divergente"
+        }
+      ],
+      "ancoras_exatas": 4,
+      "identidade_anterior": {
+        "cnpj_financeiro": "58113332000162",
+        "id_registro_fundo": "83334",
+        "id_registro_classe": "21066",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta": {
+        "cnpj_financeiro": "58113332000162",
+        "id_registro_fundo": "83367",
+        "id_registro_classe": "21025",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "auditoria_saltos": null,
+      "decisao": "preservar_ancoras_divergentes",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "6479",
+      "nome": "CAIXA FIC FIF FUNCIONARIOS ESTRATEGIA LIVRE MM LP RESP LTDA",
+      "cnpj": "35536472000148",
+      "referencia_preservada": "2026-12-08",
+      "ancoras_divergentes": [
+        {
+          "data": "2026-11-17",
+          "asset": "1716.348972",
+          "cvm": "1716.134938000000",
+          "status": "divergente"
+        }
+      ],
+      "ancoras_exatas": 4,
+      "identidade_anterior": {
+        "cnpj_financeiro": "35536472000148",
+        "id_registro_fundo": "63169",
+        "id_registro_classe": "10226",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta": {
+        "cnpj_financeiro": "35536472000148",
+        "id_registro_fundo": "63202",
+        "id_registro_classe": "10216",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "auditoria_saltos": null,
+      "decisao": "preservar_ancoras_divergentes",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "7880",
+      "nome": "CAIXA FIC FIF FOF SMART CRED PRIV MM LP RESP LTDA",
+      "cnpj": "51943346000164",
+      "referencia_preservada": "2026-12-08",
+      "ancoras_divergentes": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.490937",
+          "cvm": "1.491489000000",
+          "status": "divergente"
+        }
+      ],
+      "ancoras_exatas": 4,
+      "identidade_anterior": {
+        "cnpj_financeiro": "51943346000164",
+        "id_registro_fundo": "78371",
+        "id_registro_classe": "17634",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta": {
+        "cnpj_financeiro": "51943346000164",
+        "id_registro_fundo": "78404",
+        "id_registro_classe": "17604",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "auditoria_saltos": null,
+      "decisao": "preservar_ancoras_divergentes",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "7978",
+      "nome": "CAIXA EXPERT RB ASSET CDI DEB INC FIC FIF RF CRED PRIV - RESP LTDA",
+      "cnpj": "62890286000185",
+      "referencia_preservada": "2026-12-08",
+      "ancoras_divergentes": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.07636424",
+          "cvm": "1.074736650000",
+          "status": "divergente"
+        }
+      ],
+      "ancoras_exatas": 4,
+      "identidade_anterior": {
+        "cnpj_financeiro": "62890286000185",
+        "id_registro_fundo": "86018",
+        "id_registro_classe": "23299",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta": {
+        "cnpj_financeiro": "62890286000185",
+        "id_registro_fundo": "86051",
+        "id_registro_classe": "23257",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "auditoria_saltos": null,
+      "decisao": "preservar_ancoras_divergentes",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "5842",
+      "nome": "CAIXA BRASIL ETF IBOVESPA FIF ACOES - RESP LTDA",
+      "cnpj": "15154236000150",
+      "referencia_preservada": "2026-12-08",
+      "ancoras_divergentes": [],
+      "ancoras_exatas": 5,
+      "identidade_anterior": {
+        "cnpj_financeiro": "15154236000150",
+        "id_registro_fundo": "46376",
+        "id_registro_classe": "3998",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta": {
+        "cnpj_financeiro": "15154236000150",
+        "id_registro_fundo": "46409",
+        "id_registro_classe": "3996",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "auditoria_saltos": {
+        "id": "5842",
+        "nome": "CAIXA BRASIL ETF IBOVESPA FIF ACOES - RESP LTDA",
+        "diag": "salto_reproduzido_atribuicao_pendente",
+        "docs": [
+          "comunicado_inconsistencia_data"
+        ],
+        "dates": [
+          {
+            "base": "2026-10-23",
+            "fim": "2026-10-26",
+            "q0": "4.201781000000",
+            "q1": "3.633638000000",
+            "percent": "-13.52148053408780705134322803",
+            "asset": true
+          }
+        ]
+      },
+      "decisao": "preservar_pendencia_salto_ou_documento_v934_7",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "8515",
+      "nome": "CAIXA IMPULSO DEBENT INCENT FIF RF LP - SINGULAR",
+      "cnpj": "68258527000154",
+      "referencia_preservada": "2026-12-08",
+      "ancoras_divergentes": [
+        {
+          "data": "2026-11-13",
+          "asset": "1.00656064",
+          "cvm": "1.025251850000",
+          "status": "divergente"
+        },
+        {
+          "data": "2026-11-12",
+          "asset": "1.00619762",
+          "cvm": "1.024864030000",
+          "status": "divergente"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.00358505",
+          "cvm": "1.021823810000",
+          "status": "divergente"
+        }
+      ],
+      "ancoras_exatas": 0,
+      "identidade_anterior": {
+        "cnpj_financeiro": "68258527000154",
+        "id_registro_fundo": "88652",
+        "id_registro_classe": "25706",
+        "id_subclasse": "7TMPF1787344237",
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "identidade_proposta": {
+        "cnpj_financeiro": "68258527000154",
+        "id_registro_fundo": "88685",
+        "id_registro_classe": "25656",
+        "id_subclasse": "7TMPF1787344237",
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "auditoria_saltos": null,
+      "decisao": "preservar_ancoras_divergentes",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    }
+  ],
+  "homologado": false,
+  "publicar": false,
+  "aplicar": false
+}
