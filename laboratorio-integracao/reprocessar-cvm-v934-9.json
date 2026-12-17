@@ -6,5 +6,7 @@
   "commit_integrado": "1a683f6c01b0fa3eecbefef492665135446e4f59",
   "homologado": false,
   "aplicar": false,
-  "publicar": false
+  "publicar": false,
+  "reexecucao": "Execucao nova com artefato unico; tentativa anterior de coleta aprovada, dois artefatos preservados",
+  "run_anterior": 49967361985
 }
