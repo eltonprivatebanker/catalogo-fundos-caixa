@@ -8814,6 +8814,32 @@ function syncAutoDesktop(){
  const label='Com resgate automático · '+n+' '+(n===1?'fundo elegível':'fundos elegíveis');
  if(btn.getAttribute('aria-label')!==label)btn.setAttribute('aria-label',label);
  syncExclusionCountsD18(count);
+ syncCategoryCountsD44(count);
+}
+// D44: categoria é a única dimensão ignorada; os demais predicados são os mesmos do catálogo.
+function categoryCountsD44(){
+ const base=rows(),counts=Object.create(null);
+ if(!base.length)return null;
+ const q=String(activeSearch||'').trim(),fav=!!window.__favListMode;
+ let total=0;
+ for(const r of base){
+  if(fav&&!rowIsFavoritedForFilter(r))continue;
+  if(hideSemDados&&!temDados(r))continue;
+  if(activeBenchmark&&detectarBenchmarkFundo(r).label!==activeBenchmark)continue;
+  if(activePerfil&&!catalogAudienceMatchesV553(r,activePerfil))continue;
+  if(activeRisco&&!perfilRiscoCorrespondeV198(r['Perfil de Risco'],activeRisco))continue;
+  if(q&&!rowMatchesCatalogSearch(r,q))continue;
+  if(!matchesExtra(r,selected))continue;
+  const cat=String(r.Categoria||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Z0-9]+/gi,' ').replace(/\s+/g,' ').trim().toUpperCase();
+  if(cat)counts[cat]=(counts[cat]||0)+1;
+  total++;
+ }
+ return {total,counts};
+}
+function syncCategoryCountsD44(carrier){
+ if(window.__desktopD06Active?.()!==true||document.documentElement.hasAttribute('data-mobile-foundation-v932860'))return;
+ const value=JSON.stringify(categoryCountsD44()||null);
+ if(carrier.getAttribute('data-d44-category-counts')!==value)carrier.setAttribute('data-d44-category-counts',value);
 }
 // D18: same pre-exclusion base and predicates; never mutate the actual D05 state.
 function exclusionCountsD18(base,strategies,state,classifier){
@@ -19548,6 +19574,7 @@ html[data-d06-desktop][data-d12-catalog] #d12CatalogBar button.d17-filter:focus-
 html[data-d06-desktop][data-d12-catalog] #d12CatalogBar button.d17-filter:disabled{opacity:.45;cursor:not-allowed}
 html[data-d06-desktop][data-d12-catalog] body #sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell #d12CatalogBar button.d17-filter[hidden]{display:none!important}
 html[data-d06-desktop][data-d12-catalog] :is(#d17AutoCount,.d18-exclusion-count){font-variant-numeric:tabular-nums;min-width:2ch;text-align:center}
+html[data-d06-desktop][data-d12-catalog] #d17CategoryChips .d44-category-count{font-variant-numeric:tabular-nums;opacity:.78;font-weight:500;white-space:nowrap}
 html[data-d06-desktop][data-d12-catalog] body #sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell :is(#activeFilterStrip,label[for="toggleSemDados"],#d05CatalogAdvanced,#d05CatalogQuick){display:none!important}
 @media(max-width:1180px){
 html[data-d06-desktop][data-d12-catalog] body #sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell #d17CategoryChips button.d17-filter{padding-inline:6px!important}
@@ -19686,10 +19713,15 @@ function catalog(){
  const nativeCategory=key=>c.querySelector('[data-preset="'+key+'"]');
  const universe=typeof allRows!=='undefined'&&Array.isArray(allRows)?allRows:[];
  const present=new Set(universe.map(r=>d17Canon(r?.Categoria)));
+ let categoryCounts=null;try{categoryCounts=JSON.parse(by('desktopAutoCountV93431')?.getAttribute('data-d44-category-counts')||'null');}catch(e){}
  for(const [key,label,raw] of d17Categories){
   const src=nativeCategory(key);if(!src)continue;
   const b=d17Button(cats,key,label,()=>nativeCategory(key)?.click());d17Pressed(b,pressed(src));
   b.disabled=src.disabled;const hide=!!raw&&universe.length>0&&!present.has(raw)&&!pressed(src);if(b.hidden!==hide)b.hidden=hide;
+  let qty=b.querySelector('.d44-category-count');if(!qty){qty=el('span','d44-category-count');b.append(qty);}
+  const n=categoryCounts?(raw?(categoryCounts.counts[raw]||0):categoryCounts.total):null;
+  setText(qty,'('+(n===null?'—':n.toLocaleString('pt-BR'))+')');
+  const title=label+' · '+(n===null?'Contagem indisponível':n.toLocaleString('pt-BR')+' '+(n===1?'fundo':'fundos')+' com os demais filtros aplicados');if(b.title!==title)b.title=title;
  }
  field(quick,'d12CatAudience','Público',a,'[data-audience-v488]','Todos');
  const divider=node('d17QuickDivider',quick);if(!divider.hasAttribute('aria-hidden'))divider.setAttribute('aria-hidden','true');
@@ -19891,7 +19923,7 @@ function init(){
  const rankGridD29=by('rankingGrid');if(rankGridD29)new MutationObserver(records=>{if(records.some(r=>r.target===rankGridD29||r.target.matches?.('.r930-results')||r.target.matches?.('.d11-results-line')))schedule();}).observe(rankGridD29,{childList:true,subtree:true});
  const rkSection=by('rankingsSection');
  if(rkSection)new MutationObserver(()=>{if(active()&&rkSection.dataset.r930Bound==='1')rkSync();schedule();}).observe(rkSection,{attributes:true,attributeFilter:['data-r930-bound']});
- for(const id of ['fundFilterShell','r932815Quick','r932815Advanced','comparWorkspaceCategoryV723','comparWorkspaceRiskV723','comparWorkspaceV723']){const n=by(id);if(n)new MutationObserver(schedule).observe(n,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-pressed','aria-expanded','hidden','data-d18-mono-count','data-d18-fmp-count','data-ux928-strategies','aria-invalid']});}
+ for(const id of ['fundFilterShell','r932815Quick','r932815Advanced','comparWorkspaceCategoryV723','comparWorkspaceRiskV723','comparWorkspaceV723']){const n=by(id);if(n)new MutationObserver(schedule).observe(n,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-pressed','aria-expanded','hidden','data-d18-mono-count','data-d18-fmp-count','data-d44-category-counts','data-ux928-strategies','aria-invalid']});}
  document.addEventListener('click',e=>{if(!active())return;if(e.isTrusted)for(const f of fields.values())if(f.control.tagName==='DETAILS'&&f.control.open&&!f.control.contains(e.target))f.control.open=false;if(e.target.closest?.('#fundFilterShell,#rankingsSection,#comparWorkspaceV723'))schedule();});
  document.addEventListener('change',e=>{if(e.target.closest?.('#fundFilterShell,#rankingsSection,#comparWorkspaceV723'))schedule();});
  document.addEventListener('input',e=>{if(active()&&e.target.closest?.('#fundFilterShell,#rankingsSection'))schedule();});
