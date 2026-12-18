@@ -356,7 +356,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R264" data-date="2026-12-17"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R265" data-date="2026-12-17"/>
 <meta name="radar-desktop-release" content="1.0.0" data-revision="D43" data-date="2026-12-16"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
@@ -12079,7 +12079,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   const root=document.documentElement;
   root.setAttribute('data-r152-catalog-loading','');
   const fallback=setTimeout(()=>root.removeAttribute('data-r152-catalog-loading'),8000);
-  script.src='mobile-catalog-v932862.js?v=R264';
+  script.src='mobile-catalog-v932862.js?v=R265';
   script.onerror=function(){loaded=false;clearTimeout(fallback);root.removeAttribute('data-r152-catalog-loading');script.remove();};
   document.head.appendChild(script);
  }
@@ -20447,6 +20447,19 @@ html[data-mobile-foundation-v932860][data-v875-view="catalogo"] .r256-context[da
 html[data-mobile-foundation-v932860][data-v875-view="catalogo"] .r256-context[data-route="catalogo"]>details[data-kind="coverage"]:not([open]){flex-basis:0;width:0;height:0}
 html[data-mobile-foundation-v932860][data-v875-view="catalogo"] .r256-context[data-route="catalogo"]>details[data-kind="coverage"] .v9352-coverage{margin:0 0 6px;line-height:1.45}
 html[data-mobile-catalog-v932862][data-v875-view="catalogo"] #mobileFundCards[data-mc120-list] .fund-card-mobile-v26[data-r256-cota] .fund-card-list-expanded [data-mc8622-order].fund-detail-row-v468:has(.mc8622-date){display:none!important}
+}
+</style>
+
+<style id="radar-mobile-catalog-r265">
+@media(max-width:820px){
+html[data-mobile-catalog-v932862][data-v875-view="catalogo"] #mobileFundCards .r256-commercial-summary{gap:3px 12px;padding:2px 0 4px;align-items:start}
+html[data-mobile-catalog-v932862][data-v875-view="catalogo"] #mobileFundCards .r256-commercial-summary>.r265-reference{grid-column:1/-1;grid-row:1;justify-self:end;font-weight:400!important;text-align:right}
+html[data-mobile-catalog-v932862][data-v875-view="catalogo"] #mobileFundCards .r256-commercial-summary>div{gap:2px}
+html[data-mobile-catalog-v932862][data-v875-view="catalogo"] #mobileFundCards .fund-card-list-expanded[data-mc863-accordion][data-mc863-open-liquidity]>.mc137Liquidity{display:flex!important;align-items:center;justify-content:space-between}
+html[data-mobile-catalog-v932862][data-v875-view="catalogo"] #mobileFundCards .fund-card-list-expanded[data-mc863-accordion]:not([data-mc863-open-liquidity])>:is(.mc137Liquidity,.mc179UnitNote){display:none!important}
+html[data-mobile-catalog-v932862][data-v875-view="catalogo"] #mobileFundCards .fund-card-list-expanded[data-mc863-accordion]>.mc179UnitNote{grid-column:1/-1}
+html[data-mobile-catalog-v932862][data-v875-view="catalogo"] #mobileFundCards .fund-card-list-expanded[data-mc863-accordion] [data-r265-duplicate]{display:none!important}
+html[data-mobile-catalog-v932862][data-v875-view="catalogo"] #mobileFundCards .fund-card-list-actions>.r256-quick-doc::before{content:"";display:block;width:15px;height:15px;flex:0 0 15px;background:currentColor;color:var(--radar-accent,#82b8dc);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h8l4 4v14H6zM14 3v5h5M9 12h6M9 16h6'/%3E%3C/svg%3E") center/contain no-repeat}
 }
 </style>
 <!-- R258 — refinamento exclusivamente mobile, sem tocar em fontes ou cálculos. -->
