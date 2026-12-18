@@ -357,7 +357,7 @@ document.documentElement.classList.add(
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
 <meta name="radar-app-release" content="1.0.0" data-revision="R267" data-date="2026-12-17"/>
-<meta name="radar-desktop-release" content="1.0.0" data-revision="D46" data-date="2026-12-17"/>
+<meta name="radar-desktop-release" content="1.0.0" data-revision="D47" data-date="2026-12-18"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -8072,6 +8072,15 @@ html body #sec-fundos #mainTable#mainTable td.col-fundo a.fundo-cell-name .deskt
    }
   }
   if(current==='fontes'){mark('siteSources',true,'block');var sources=by('siteSources');if(sources)sources.hidden=false;var disclosure=by('footerDisclaimer');if(disclosure&&disclosure.tagName!=='DETAILS')disclosure.open=true;}
+  // D47: preparar a interface do Catálogo desktop na mesma tarefa de navegação,
+  // antes de expor o módulo. Sem chamadas de rede ou novo applyFilter().
+  if(current==='catalogo'&&!mobile&&window.__desktopD06Active?.()===true&&
+     !document.documentElement.hasAttribute('data-mobile-foundation-v932860')&&
+     (changed||!by('desktopCatalogTitleD021')||!by('d12CatalogBar')||by('d20CvmContext')?.parentElement!==by('desktopCatalogTitleD021'))){
+   for(const prepare of [window.__desktopCatalogPrepareD47,window.__desktopCatalogFiltersD47,window.__desktopCatalogContextD47]){
+    if(typeof prepare==='function')try{prepare();}catch(err){console.warn('[D47] Preparação do catálogo:',err);}
+   }
+  }
   keepIsolation();v879Market();navUpdate();updateMarketCaption();
   if(updateUrl){
    if(mobile)mobileNavigateHistory(mobileRoute(),updateUrl,changed);
@@ -18919,6 +18928,9 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
  function setScope(selector,from,to){const node=document.querySelector(selector);if(!node)return;const t=[...node.childNodes].find(n=>n.nodeType===3&&n.textContent.trim()===from);if(t&&from!==to){scopeText.set(t,t.textContent);t.textContent=t.textContent.replace(from,to);}}
  function syncScope(){setScope('#rankingsSection .ranking-head .section-title-text-v302','Rankings de fundos',document.documentElement.hasAttribute('data-d06-desktop')?'Rankings de rentabilidade':'Rankings do portfólio CAIXA');setScope('#rankingsSection .ranking-section-subtitle-v136','Compare os fundos por desempenho dentro de cada categoria.','Compare o desempenho dos fundos do portfólio CAIXA em cada categoria.');setScope('#comparWorkspaceTitleV723','Comparar fundos',document.documentElement.hasAttribute('data-d06-desktop')?'Comparador de fundos':'Comparador de fundos CAIXA');setScope('#comparWorkspaceV723 .compar-workspace-head-v723 p','Selecione de 2 a 6 fundos para comparar lado a lado.',document.documentElement.hasAttribute('data-d06-desktop')?'Selecione de 2 a 6 fundos para comparar lado a lado.':'Selecione de 2 a 6 fundos do portfólio CAIXA para comparar lado a lado.');setScope('#comparOverlay .section-title-text-v302','Comparador de fundos','Comparador de fundos CAIXA');}
  function sync(){if(!mq.matches)return;syncScope();if(view()==='inicio')syncHome();else if(view()==='catalogo')syncCatalog();}
+ // Pré-montagem leve do cabeçalho; atualização dos códigos e busca ocorre na entrada.
+ const d47Desktop=()=>mq.matches&&window.__desktopD06Active?.()===true&&!document.documentElement.hasAttribute('data-mobile-foundation-v932860');
+ window.__desktopCatalogPrepareD47=()=>{if(!d47Desktop()||view()!=='catalogo')return;clearTimeout(timer);syncCatalog();};
  function onInput(e){if(!mq.matches)return;if(e.target.id==='searchInput'){outLimit=5;lastOutside='';schedule(450);}else if(e.target.closest?.('#fundFilterShell'))schedule(450);}
  function onClick(e){if(mq.matches&&e.target.closest?.('#fundFilterShell,#desktopAnchorNavV131,#v875-home'))schedule(450);}
  function onKey(e){if(!mq.matches||e.defaultPrevented||!(e.ctrlKey||e.metaKey)||e.altKey||e.key.toLowerCase()!=='k')return;if(view()==='inicio'&&by('desktopHomeQueryD01')){e.preventDefault();by('desktopHomeQueryD01').focus();}else if(by('searchInput')){e.preventDefault();if(view()!=='catalogo')open(query(),false);else by('searchInput').focus();}}
@@ -18927,6 +18939,7 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
   observer=new MutationObserver(()=>schedule(40));observer.observe(document.documentElement,{attributes:true,attributeFilter:['data-v875-view','data-d30-catalog']});
   const t=by('tableBody');if(t)observer.observe(t,{childList:true});
   document.addEventListener('input',onInput,true);document.addEventListener('click',onClick,true);document.addEventListener('keydown',onKey);
+  if(d47Desktop())mountCatalog();
   sync();[200,800,2000,5000,10000].forEach(ms=>setTimeout(()=>{if(mq.matches)sync();},ms));
  }
  function disable(){
@@ -19136,11 +19149,11 @@ function syncCvmContextD20(){
  if(!d20Active()){pill?.remove();return;}
  const st=readCvmStatusD20();syncCvmAboutD20(st);
  const route=root.dataset.v875View;
- const count=route==='catalogo'?by('strategyCountV901'):null;
  const catalog=route==='catalogo'?by('desktopCatalogTitleD021'):null;
  const rank=route==='rankings'?by('rankingsSection')?.querySelector(':scope > .ranking-head'):null;
  const compar=route==='comparador'?by('comparWorkspaceV723')?.querySelector('.compar-workspace-head-v723'):null;
- const target=catalog||rank||compar||(count?.parentElement?.id==='catalogResultV915'?count.parentElement:null);
+ // D47: no Catálogo desktop a pílula tem um único destino, mesmo durante a montagem.
+ const target=route==='catalogo'?catalog:(rank||compar);
  if(!target){pill?.remove();return;}
  if(!pill){pill=document.createElement('button');pill.type='button';pill.id='d20CvmContext';pill.addEventListener('click',()=>{const link=by('desktopAnchorNavV131')?.querySelector('a[data-anchor-target="siteSources"]');if(link)link.click();else if(typeof window.__openSourcesV932826==='function')window.__openSourcesV932826();else location.hash='fontes';});}
  const short=st.validDate&&st.load==='ok'&&st.tone!=='error'?'Cotas até '+st.date.slice(0,5)+' · ':'';
@@ -19148,9 +19161,9 @@ function syncCvmContextD20(){
  if(pill.dataset.tone!==st.tone)pill.dataset.tone=st.tone;
  if(pill.title!==st.tooltip)pill.title=st.tooltip;
  const aria=pill.textContent+' · Abrir Fontes e metodologia';if(pill.getAttribute('aria-label')!==aria)pill.setAttribute('aria-label',aria);
- if(count&&target===count.parentElement){if(count.nextElementSibling!==pill)count.after(pill);}
- else if(pill.parentElement!==target)target.append(pill);
+ if(pill.parentElement!==target)target.append(pill);
 }
+window.__desktopCatalogContextD47=()=>{if(d20Active()&&root.dataset.v875View==='catalogo')syncCvmContextD20();};
 function readRelease(doc){const m=doc.querySelector('meta[name="radar-desktop-release"]');if(!m)return null;const version=m.content,revision=m.dataset.revision,date=m.dataset.date;return /^\d+\.\d+\.\d+$/.test(version)&&/^D\d+(?:\.\d+)*$/.test(revision)&&/^\d{4}-\d{2}-\d{2}$/.test(date)?{version,revision,date}:null;}
 let request=null,aboutTrigger=null;
 function openAbout(event){
@@ -19803,6 +19816,7 @@ function catalog(){
  catSummary(shell,bar);
  if(!root.hasAttribute('data-d12-catalog'))root.setAttribute('data-d12-catalog','');
 }
+window.__desktopCatalogFiltersD47=()=>{if(active()&&root.dataset.v875View==='catalogo')catalog();};
 // D25: D05 inicializa a visão e exclusões; D12 apenas espelha o estado.
 // D33.1: preserva os mesmos nós e seus eventos quando o ranking substitui o innerHTML.
 let d331Summary=null,d331Clear=null;
