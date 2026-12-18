@@ -12079,7 +12079,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   const root=document.documentElement;
   root.setAttribute('data-r152-catalog-loading','');
   const fallback=setTimeout(()=>root.removeAttribute('data-r152-catalog-loading'),8000);
-  script.src='mobile-catalog-v932862.js?v=R259';
+  script.src='mobile-catalog-v932862.js?v=R264';
   script.onerror=function(){loaded=false;clearTimeout(fallback);root.removeAttribute('data-r152-catalog-loading');script.remove();};
   document.head.appendChild(script);
  }
@@ -20379,11 +20379,11 @@ function sync(){
  if(!critical.isConnected)header.after(critical);
  if(!['catalogo','rankings','comparador'].includes(route)){ctx?.remove();root.removeAttribute('data-r-mobile-coverage');return;}
  const target=route==='catalogo'?document.getElementById('fundFilterShell'):route==='rankings'?document.querySelector('#mr887 .mr893-filters'):document.getElementById('radarQuickCompareR229');
- if(!ctx){ctx=document.createElement('div');ctx.className='r256-context';const button=document.createElement('button');button.type='button';button.addEventListener('click',()=>document.querySelector('#mf860Header .mf138-info')?.click());const state=document.createElement('span');state.className='r256-state';ctx.append(button,state);}
+ if(!ctx){ctx=document.createElement('div');ctx.className='r256-context';const button=document.createElement('button');button.type='button';button.addEventListener('click',()=>{const coverage=ctx.dataset.route==='catalogo'?ctx.querySelector('details[data-kind="coverage"]'):null;if(coverage){coverage.open=!coverage.open;}else document.querySelector('#mf860Header .mf138-info')?.click();});const state=document.createElement('span');state.className='r256-state';ctx.append(button,state);}
  const date=(document.getElementById('v93283HomeDate')||document.getElementById('cvmBaseDateV929'))?.textContent.trim()||'—';
  const audit=window.__V9352_QUOTE_AUDIT__,latest=Object.keys(audit?.referencias||{}).sort().at(-1);
  const quoteDate=latest&&/^\d{4}-\d{2}-\d{2}$/.test(latest)?latest.split('-').reverse().join('/'):null;
- const label=route==='rankings'?'CVM · Metodologia':quoteDate?'Cotas CVM até '+quoteDate:'Base CVM: '+date;
+ const label=route==='rankings'?'CVM · Metodologia':quoteDate?'CVM · Cotas até '+quoteDate:'Base CVM: '+date;
  if(ctx.dataset.route!==route)ctx.dataset.route=route;
  if(route==='comparador'){
   const selected=typeof comparSet!=='undefined'&&typeof allRows!=='undefined'?Array.from(comparSet).map(i=>allRows[i]):[];
@@ -20406,7 +20406,7 @@ function sync(){
  if(route==='catalogo'){
   const coverage=document.getElementById('v9352Coverage');
   if(coverage){
-   let details=ctx.querySelector('details');if(!details){details=document.createElement('details');details.dataset.kind='coverage';const summary=document.createElement('summary');summary.textContent='Cobertura e ressalvas';details.append(summary);ctx.append(details);}if(details.dataset.signature!==coverage.textContent){const copy=coverage.cloneNode(true);copy.removeAttribute('id');copy.removeAttribute('role');if(details.children.length>1)details.lastChild.replaceWith(copy);else details.append(copy);details.dataset.signature=coverage.textContent;}
+   let details=ctx.querySelector('details');if(!details){details=document.createElement('details');details.dataset.kind='coverage';const summary=document.createElement('summary');summary.textContent='ⓘ';summary.setAttribute('aria-label','Cobertura e ressalvas das cotas CVM');summary.title='Cobertura e ressalvas';details.append(summary);ctx.append(details);}if(details.dataset.signature!==coverage.textContent){const copy=coverage.cloneNode(true);copy.removeAttribute('id');copy.removeAttribute('role');if(details.children.length>1)details.lastChild.replaceWith(copy);else details.append(copy);details.dataset.signature=coverage.textContent;}
    root.setAttribute('data-r-mobile-coverage','');
   }else root.removeAttribute('data-r-mobile-coverage');
  }else root.removeAttribute('data-r-mobile-coverage');
@@ -20435,6 +20435,20 @@ html[data-mobile-foundation-v932860] .r256-context[data-route="comparador"]>.r25
 }
 </style>
 
+
+<style id="radar-mobile-catalog-r264">
+@media(max-width:820px){
+html[data-mobile-foundation-v932860][data-v875-view="catalogo"] .r256-context[data-route="catalogo"]:has(>details[data-kind="coverage"]){position:relative;padding-right:36px;column-gap:4px;row-gap:0;min-height:44px;align-content:center;margin:0 0 3px}
+html[data-mobile-foundation-v932860][data-v875-view="catalogo"] .r256-context[data-route="catalogo"]>button{min-height:44px!important;font-weight:500!important;flex:1 1 auto}
+html[data-mobile-foundation-v932860][data-v875-view="catalogo"] .r256-context[data-route="catalogo"]>details[data-kind="coverage"]{margin:0;padding:0;flex:0 0 100%;min-height:0}
+html[data-mobile-foundation-v932860][data-v875-view="catalogo"] .r256-context[data-route="catalogo"]>details[data-kind="coverage"]>summary{position:absolute;right:0;top:0;width:34px;height:44px;display:flex;align-items:center;justify-content:center;list-style:none;font-size:17px;padding:0;box-sizing:border-box}
+html[data-mobile-foundation-v932860][data-v875-view="catalogo"] .r256-context[data-route="catalogo"]>details[data-kind="coverage"]>summary::-webkit-details-marker{display:none}
+html[data-mobile-foundation-v932860][data-v875-view="catalogo"] .r256-context[data-route="catalogo"]>details[data-kind="coverage"]>summary:focus-visible{outline:2px solid var(--radar-accent,#82b8dc);outline-offset:-2px;border-radius:5px}
+html[data-mobile-foundation-v932860][data-v875-view="catalogo"] .r256-context[data-route="catalogo"]>details[data-kind="coverage"]:not([open]){flex-basis:0;width:0;height:0}
+html[data-mobile-foundation-v932860][data-v875-view="catalogo"] .r256-context[data-route="catalogo"]>details[data-kind="coverage"] .v9352-coverage{margin:0 0 6px;line-height:1.45}
+html[data-mobile-catalog-v932862][data-v875-view="catalogo"] #mobileFundCards[data-mc120-list] .fund-card-mobile-v26[data-r256-cota] .fund-card-list-expanded [data-mc8622-order].fund-detail-row-v468:has(.mc8622-date){display:none!important}
+}
+</style>
 <!-- R258 — refinamento exclusivamente mobile, sem tocar em fontes ou cálculos. -->
 <style id="radar-refinements-r258">
 @media(max-width:820px){
