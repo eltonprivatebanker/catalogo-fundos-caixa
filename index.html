@@ -356,7 +356,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R265" data-date="2026-12-17"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R266" data-date="2026-12-17"/>
 <meta name="radar-desktop-release" content="1.0.0" data-revision="D43" data-date="2026-12-16"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
@@ -12978,6 +12978,61 @@ function build(){
  const hd=el('details','mr-box mr-highlights');hd.append(el('summary','','Resumo do período'));high=el('div');hd.append(high);host.append(hd);
  buildSheet();section.append(host);syncControls();
 }
+// R266 — ficha mobile do ranking; usa a linha da fotografia selecionada e os serviços existentes.
+function r266Open(r,entry,i,s,leaders){
+ const options={source:'ranking',position:i+1,period:s.period,periodLabel:labels[s.period],field:s.campo,isLeaderView:leaders,view:state.view};
+ const fallback=()=>window.__openFundSpotlightRowV793(r,options);
+ if(!mq.matches||root.dataset.v875View!=='rankings'||typeof HTMLDialogElement==='undefined')return fallback();
+ const trigger=document.activeElement;
+ const d=el('dialog','r266-detail');d.setAttribute('aria-labelledby','r266DetailTitle');
+ try{
+ const read=(...keys)=>{for(const k of keys){const v=r?.[k];if(v!=null&&String(v).trim()&&!['—','-'].includes(String(v).trim()))return String(v).trim();}return '—';};
+ const foldText=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().trim();
+ const number=v=>{const raw=String(v??'').trim();if(!raw||!/^[-+]?\d+(?:[.,]\d+)*$/.test(raw))return null;const n=Number(raw.includes(',')?raw.replace(/\./g,'').replace(',','.'):raw);return Number.isFinite(n)?n:null;};
+ const money=v=>{const n=number(v);return n===null?'—':n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});};
+ const date=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)?v.split('-').reverse().join('/'):v;
+ const quote=v=>{const raw=String(v).replace(/^R\$\s*/,'').trim();const m=raw.match(/^(\d+|\d{1,3}(?:\.\d{3})+)(?:,(\d+))?$/);const dec=m?null:raw.match(/^(\d+)\.(\d+)$/);if(!m&&!dec)return '—';return 'R$ '+(m?m[1]:dec[1]).replace(/\./g,'').replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+((m?m[2]:dec[2])||'00');};
+ const op=typeof obterDadosOperacionaisFundo==='function'?obterDadosOperacionaisFundo(r):null;
+ const code=mr150Code(r),legal=read('Razão Social','Fundo'),ref=date(read('Data Rentabilidade Ref'));
+ const close=button('×',()=>d.close());close.className='r266-close';close.setAttribute('aria-label','Fechar detalhes');
+ const hd=el('header','r266-head');hd.append(el('small','r266-kicker',(i+1)+'º lugar · '+(leaders?'Líder por categoria':labels[state.view])+' · '+labels[s.period]),close);
+ const title=el('h2','',name(r));title.id='r266DetailTitle';hd.append(title,el('p','r266-muted',legal),el('p','r266-muted',[cat(r),read('Perfil de Risco'),code?code.label+' '+code.value:''].filter(v=>v&&v!=='—').join(' · ')));
+ const body=el('div','r266-body'),foot=el('footer','r266-footer');
+ function metric(label,value,cls=''){const box=el('div','r266-field '+cls);box.append(el('small','',label),el('strong','',value));return box;}
+ function grid(...nodes){const g=el('div','r266-grid');g.append(...nodes);return g;}
+ function section(label,...nodes){const det=el('details','r266-section');det.append(el('summary','',label),...nodes);body.append(det);return det;}
+ const selected=entry.value,ratio=mr208Cdi(r,s.period);
+ const main=grid(metric(labels[s.period],pct(selected),selected>0?'r266-positive':selected<0?'r266-negative':''),metric('% CDI '+(s.period==='12m'?'12M':s.period==='ano'?'no ano':'no mês'),ratio===null?'—':format.format(ratio)+'%'));main.classList.add('r266-performance');body.append(main);
+ const short=el('div','r266-short');for(const [lab,key] of [['Dia','Variacao Dia (%)'],['Mês','Acum. Mes (%)'],['No ano','Acum. Ano (%)']]){const n=number(read(key));short.append(metric(lab,pct(n),n>0?'r266-positive':n<0?'r266-negative':''));}body.append(short);
+ body.append(el('p','r266-ref','Referência da rentabilidade: '+ref),grid(metric('Aplicação mínima inicial',money(read('Aplicacao Minima (R$)','Aplicação Mínima','Aplicacao Minima'))),metric('Valor da cota da série',quote(read('Cota (R$)')))));
+ const docs=typeof obterDocsFundoCompactos==='function'?obterDocsFundoCompactos(r):[];
+ function link(label,url){if(!url)return null;let u;try{u=new URL(url,document.baseURI);if(!['https:','http:'].includes(u.protocol))return null;}catch(_){return null;}const a=el('a','r266-link',label+' ↗');a.href=u.href;a.target='_blank';a.rel='noopener';return a;}
+ const bulletin=docs.find(x=>x.csvKey==='doc_boletim'||/boletim/i.test(x.label||''));if(bulletin){const a=link('Boletim Comercial',bulletin.url);if(a){a.classList.add('r266-boletim');body.append(a);}}
+ const cnpj=read('CNPJ'),digits=cnpj.replace(/\D/g,'');const cnpjRow=el('div','r266-cnpj');cnpjRow.append(metric('CNPJ',digits.length===14?digits.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/,'$1.$2.$3/$4-$5'):cnpj));
+ if(digits.length===14){const cp=button('⧉',async()=>{try{await navigator.clipboard.writeText(digits);cp.textContent='✓';}catch(_){cp.textContent='Copiar indisponível';}});cp.setAttribute('aria-label','Copiar CNPJ');cnpjRow.append(cp);}
+ const pl=number(read('PL (milhoes R$)')),fee=number(read('Taxa Adm (%)'));
+ const strategy=op?.estrategia?.texto;const facts=[metric('Patrimônio líquido',pl===null?'—':'R$ '+format.format(pl)+' mi'),metric('Data de início',date(read('Data Inicio','Data Início','Data de Inicio','Data de Início'))),metric('Taxa de administração',fee===null?'—':format.format(fee)+'% a.a.'),metric('Benchmark',(op?.benchmark?.texto||'Não informado')+(op?.benchmark?.estimado?' · indicativo':'')),metric('Tributação',op?.tributacao?.texto||'Não informada')];if(strategy&&foldText(strategy)!==foldText(cat(r)))facts.push(metric('Estratégia',strategy+(op?.estrategia?.estimada?' · indicativa':'')));
+ section('Características',cnpjRow,grid(...facts));
+ const cap=op?.captacao,adi=op?.adiantamento;
+ const capClass=typeof classeStatusOperacional==='function'?classeStatusOperacional(cap?.status,'captacao'):'unknown',adiClass=typeof classeStatusOperacional==='function'?classeStatusOperacional(adi?.status,'adiantamento'):'unknown';
+ const flag=r?.__fundosMeta?.ic_mov_automatica,autoRaw=foldText(read('Movimentação Automática','Movimentacao Automatica')),auto=typeof flag==='boolean'?flag:autoRaw==='SIM'?true:autoRaw==='NAO'?false:null;
+ const status=(label,value,positive)=>{const n=metric(label,value,positive?'r266-positive':'');n.classList.add('r266-status');return n;};
+ const hour=v=>String(v||'Não informado').replace(/^(\d{1,2})[:h]00$/i,'$1h');
+ const prazo=v=>String(v).replace(/\s*\(du\)$/i,'');
+ section('Movimentação e liquidez',grid(metric('Limite para aplicação',hour(op?.horarios?.aplicacao)),metric('Limite para resgate',hour(op?.horarios?.resgate)),metric('Cotização do resgate',prazo(read('Conversao Resgate'))),metric('Liquidação do resgate',prazo(read('Pagamento Resgate')))),status('Novas aplicações',capClass==='positive'?'Permitidas':capClass==='negative'?'Não permitidas':cap?.texto||'Não informado',capClass==='positive'),status('Antecipação de resgate',String(adi?.texto||'Não informado').replace(/^Sim\s*·\s*/i,''),adiClass==='positive'),status('Movimentação automática',auto===true?'Disponível':auto===false?'Indisponível':'Não informada',auto===true),el('p','r266-muted','Prazos em dias úteis, salvo indicação de dias corridos. Consulte as condições e horários na fonte oficial.'));
+ const links=el('div','r266-grid');for(const doc of docs){if(doc===bulletin)continue;const label=String(doc.label||doc.curto||'Documento').replace(/^Informe complementar$/i,'Informe');const a=link(label,doc.url);if(a)links.append(a);}
+ if(typeof getFundUrl==='function'&&typeof isFallbackUrl==='function'&&!isFallbackUrl(r)){const a=link('Página oficial',getFundUrl(r));if(a)links.append(a);}
+ if(!links.childElementCount)links.append(el('p','r266-muted','Nenhum documento disponível nesta referência.'));
+ section('Documentos oficiais',links);
+ if(typeof gerarLeituraRapidaFundo==='function'){const tmp=document.createElement('div');tmp.innerHTML=gerarLeituraRapidaFundo(r);const paragraphs=Array.from(tmp.querySelectorAll('.fund-quick-note-text p')).map(n=>el('p','r266-muted',n.textContent));if(paragraphs.length)section('Leitura consultiva',...paragraphs,el('p','r266-muted','Leitura interpretativa. Consulte os documentos oficiais.'));}
+ const locate=button('Abrir no catálogo',()=>{d.close();if(typeof goToFundInCatalog==='function')goToFundInCatalog(r);else{fallback();document.getElementById('fspotVerTabela')?.click();}});
+ const compare=button('Comparar',()=>{const idx=resolve();if(idx<0)return;comparToggle(idx,allRows[idx]);refresh();});compare.className='r266-compare';
+ function resolve(){if(typeof allRows==='undefined'||typeof comparSet==='undefined'||typeof comparToggle!=='function')return -1;const idx=allRows.indexOf(r);if(idx>=0)return idx;const code=String(r.codfundo||'').replace(/^0+(?=\d)/,'');if(!code||digits.length!==14)return -1;const matches=allRows.map((x,k)=>[x,k]).filter(([x])=>String(x.codfundo||'').replace(/^0+(?=\d)/,'')===code&&String(x.CNPJ||'').replace(/\D/g,'')===digits&&date(String(x['Data Rentabilidade Ref']||''))===ref);return matches.length===1?matches[0][1]:-1;}
+ function refresh(){const idx=resolve(),on=idx>=0&&comparSet.has(idx);compare.textContent=on?'✓ Selecionado':'Comparar';compare.setAttribute('aria-pressed',String(on));compare.disabled=idx<0||(!on&&comparSet.size>=6);compare.title=idx<0?'Referência não disponível no comparador atual':(!on&&compare.disabled?'Limite de seis fundos atingido':'Adicionar ou remover fundo');}
+ refresh();foot.append(locate,compare);d.append(hd,body,foot);document.body.append(d);
+ const cleanup=()=>{mq.removeEventListener('change',onResize);d.remove();trigger?.focus?.({preventScroll:true});};const onResize=()=>{if(!mq.matches&&d.open)d.close();};mq.addEventListener('change',onResize);d.addEventListener('close',cleanup,{once:true});d.showModal();
+ }catch(err){d.remove();console.warn('[R266] ficha mobile indisponível',err);fallback();}
+}
 function linkedName(r){
  const title=el('span','mr889-fund-title'),full=name(r),cut=full.lastIndexOf(' ');
  if(cut>=0)title.append(document.createTextNode(full.slice(0,cut+1)));
@@ -13047,7 +13102,7 @@ function render(snapshot){
  const categoryLabel=el('span','r229-category',cat(r));categoryLabel.title=cat(r);category.append(categoryLabel);
  const code=mr150Code(r);if(code){const c=el('span','mr150-code',(code.label==='SIART'?'SIART':code.label==='SIICO'?'SIICO':'Cód.')+' '+code.value);c.title=code.label;c.setAttribute('aria-label',code.label+' '+code.value);category.append(c);}
  if(typeof window.__openFundSpotlightRowV793==='function'){
- const b=button(name(r),()=>window.__openFundSpotlightRowV793(r,{source:'ranking',position:i+1,period:s.period,periodLabel:labels[s.period],field:s.campo,isLeaderView:leaders,view:state.view}));b.setAttribute('aria-label','Ver detalhes de '+r.Fundo);b.className='mr889-fund';b.replaceChildren(linkedName(r),category);identity.append(b);
+ const b=button(name(r),()=>r266Open(r,entry,i,s,leaders));b.setAttribute('aria-label','Ver detalhes de '+r.Fundo);b.className='mr889-fund';b.replaceChildren(linkedName(r),category);identity.append(b);
  }else identity.append(el('strong','',name(r)),category);
  row.append(identity,val(entry.value),mr208CdiCell(r,s.period));results.append(row);
  });
@@ -17948,7 +18003,7 @@ html.v875-real[data-v875-view="rankings"] body #rankingsSection#rankingsSection[
 </style>
 <style id="radar-mobile-ranking-cdi-r208">
 @media(max-width:820px){
-html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887#mr887 .mr-board :is(.mr-row,.mr-columns){grid-template-columns:24px minmax(0,1fr) minmax(58px,max-content) minmax(65px,max-content)!important;column-gap:5px!important}
+html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887#mr887 .mr-board :is(.mr-row,.mr-columns){grid-template-columns:20px minmax(0,1fr) 58px 68px!important;column-gap:4px!important}
 html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887#mr887#mr887#mr887 .mr-board[data-mr894-view="lideres"] :is(.mr-row,.mr-columns){grid-template-columns:minmax(0,1fr) minmax(58px,max-content) minmax(65px,max-content)!important}
 html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887 .mr208-col{text-align:right;white-space:nowrap}
 html.v875-real[data-v875-view="rankings"] body #rankingsSection[data-mr887] #mr887 .mr208-cdi{color:inherit!important;font:600 12px/1.35 Inter,system-ui,sans-serif;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
@@ -20460,6 +20515,28 @@ html[data-mobile-catalog-v932862][data-v875-view="catalogo"] #mobileFundCards .f
 html[data-mobile-catalog-v932862][data-v875-view="catalogo"] #mobileFundCards .fund-card-list-expanded[data-mc863-accordion]>.mc179UnitNote{grid-column:1/-1}
 html[data-mobile-catalog-v932862][data-v875-view="catalogo"] #mobileFundCards .fund-card-list-expanded[data-mc863-accordion] [data-r265-duplicate]{display:none!important}
 html[data-mobile-catalog-v932862][data-v875-view="catalogo"] #mobileFundCards .fund-card-list-actions>.r256-quick-doc::before{content:"";display:block;width:15px;height:15px;flex:0 0 15px;background:currentColor;color:var(--radar-accent,#82b8dc);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h8l4 4v14H6zM14 3v5h5M9 12h6M9 16h6'/%3E%3C/svg%3E") center/contain no-repeat}
+}
+</style>
+<style id="radar-mobile-ranking-r266">
+@media(max-width:820px){
+html[data-mobile-foundation-v932860][data-v875-view="rankings"] #mr887 .r256-context{min-height:44px;margin:0;padding:0 2px}
+html[data-mobile-foundation-v932860][data-v875-view="rankings"] #mr887 .r256-context>button::after{content:" ⓘ";color:var(--radar-accent,#82b8dc)}
+html[data-mobile-foundation-v932860][data-v875-view="rankings"] #mr887 .mr-board .mr-columns>span:first-child{grid-column:1/3}
+html[data-mobile-foundation-v932860][data-v875-view="rankings"] #mr887 .mr-board[data-mr894-view="lideres"] .mr-columns>span:first-child{grid-column:auto}
+html[data-mobile-foundation-v932860][data-v875-view="rankings"] #mr887 .mr-board .mr-columns>.mr208-col{text-align:right}
+html[data-mobile-foundation-v932860][data-v875-view="rankings"] #mr887 .mr-board .mr-name{min-width:0}
+html[data-mobile-foundation-v932860][data-v875-view="rankings"] #mr887 .mr-board .mr-pos svg{width:19px;height:19px}
+html[data-mobile-foundation-v932860][data-v875-view="rankings"] #mr887 .mr-board .mr150-code{white-space:nowrap}
+.r266-detail{position:fixed;inset:auto 0 0;margin:0 auto;width:100%;max-width:540px;max-height:85dvh;box-sizing:border-box;padding:0;border:1px solid var(--radar-border,#344155);border-radius:16px 16px 0 0;color:var(--radar-text,#e5edf8);background:var(--radar-surface,#141b26);font:500 13px/1.4 Inter,system-ui,sans-serif;overflow:hidden}
+.r266-detail[open]{display:flex;flex-direction:column}.r266-detail::backdrop{background:#0009}
+.r266-head,.r266-footer{padding:12px 13px;flex:none}.r266-head{position:relative;border-bottom:1px solid var(--radar-border,#344155);padding-right:48px}.r266-head h2{margin:4px 0;font-size:18px;line-height:1.25}.r266-head p{margin:3px 0}.r266-kicker{color:var(--radar-accent,#82b8dc)}.r266-muted{color:var(--radar-muted,#aebbd0);font-size:11px;line-height:1.45}
+.r266-detail button,.r266-link{box-sizing:border-box;min-height:44px;border:1px solid var(--radar-border,#344155);border-radius:8px;background:var(--radar-control,#101724);color:inherit;font:600 12px/1.3 Inter,system-ui,sans-serif;padding:6px;text-align:center;cursor:pointer}
+.r266-close{position:absolute;right:6px;top:6px;width:44px;border:0!important;background:none!important;font-size:23px!important}
+.r266-body{padding:10px 13px;overflow:auto;min-height:0;overscroll-behavior:contain}
+.r266-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}.r266-field{min-width:0;display:flex;flex-direction:column;gap:3px;overflow-wrap:anywhere}.r266-field small{color:var(--radar-muted,#aebbd0);font-size:11px}.r266-field strong{font-size:13px;font-variant-numeric:tabular-nums}.r266-positive strong{color:#45c5a0}.r266-negative strong{color:#f08080}
+.r266-performance{border:1px solid var(--radar-border,#344155);background:var(--radar-control,#101724);border-radius:9px;padding:9px;text-align:center}.r266-performance strong{font-size:20px}.r266-short{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;margin:9px 0}.r266-ref{font-size:11px;color:var(--radar-muted,#aebbd0);text-align:right;margin:6px 0}
+.r266-section{border-top:1px solid var(--radar-border,#344155);margin-top:6px}.r266-section summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;color:var(--radar-accent,#82b8dc);font-weight:600;list-style:none;cursor:pointer}.r266-section summary::after{content:"⌄"}.r266-section[open] summary::after{transform:rotate(180deg)}.r266-section[open]{padding-bottom:7px}.r266-status{flex-direction:row;justify-content:space-between;align-items:center;border-bottom:1px solid var(--radar-border,#344155);padding:7px 0}.r266-status strong{text-align:right;max-width:55%}.r266-cnpj{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.r266-cnpj button{min-width:44px}
+.r266-link{display:flex;align-items:center;justify-content:center;color:var(--radar-accent,#82b8dc);text-decoration:none}.r266-boletim{margin:9px 0;background:var(--radar-accent-soft,#243547);border-color:var(--radar-accent-border,#587b94)}.r266-footer{border-top:1px solid var(--radar-border,#344155);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding-bottom:max(12px,env(safe-area-inset-bottom))}.r266-footer .r266-compare{background:var(--radar-accent-soft,#243547);color:var(--radar-accent,#82b8dc)}.r266-footer button:disabled{opacity:.5}
 }
 </style>
 <!-- R258 — refinamento exclusivamente mobile, sem tocar em fontes ou cálculos. -->
