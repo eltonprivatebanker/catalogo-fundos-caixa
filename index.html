@@ -5,6 +5,8 @@
 <style id="hub-e-mobile-r193-priority">
 /* R193: first cascade layer gives only these mobile color declarations priority over legacy important rules. */
 @layer hub-e-semantic-r193 {
+/* R269: suppress legacy navigation until the mobile shell mounts; retain failure fallback. */
+@media(max-width:820px){html:not([data-r269-mobile-fallback]) body nav.mobile-bottom-nav{visibility:hidden!important;opacity:0!important;pointer-events:none!important;transition:none!important}}
 @media(max-width:820px){
 html.v875-real[data-v875-view="rankings"] #mr887 .mr-icon,html.v875-real[data-v875-view="rankings"] #mr128Loading .mr128-icon,html.v875-real[data-v875-view="comparador"] #comparWorkspaceV723 #comparWorkspaceTitleV723>span[aria-hidden="true"],html.v875-real[data-v875-view="mercado"] #v932848MarketHeading .shell-icon-v932848,html.v875-real[data-v875-view="mercado"] .market-hero-v306 .section-title-icon-v302{color:var(--radar-accent,#85b7d9)!important;background-color:var(--radar-accent-soft,#142638)!important;border-color:var(--radar-accent-border,#385a73)!important}
 html.v875-real[data-v875-view="comparador"] #comparWorkspaceV723 #comparWorkspaceTitleV723>span[aria-hidden="true"]::before,html.v875-real[data-v875-view="comparador"] #comparWorkspaceV723 #comparWorkspaceTitleV723>span[aria-hidden="true"]::after,html.v875-real[data-v875-view="rankings"] #mr887 .mr-icon::after,html.v875-real[data-v875-view="rankings"] #mr128Loading .mr128-icon::after,html.v875-real[data-v875-view="mercado"] .market-hero-v306 .section-title-icon-v302::after{background-color:var(--radar-accent,#85b7d9)!important}
@@ -219,7 +221,8 @@ root.dataset.v875View=route[0];
 root.dataset.v875Market=route[1]||'indicadores';
 let released=false,started=false,frame=0,watchdog=0;
 function release(reason){
- if(released)return;released=true;clearTimeout(watchdog);if(frame)cancelAnimationFrame(frame);
+ if(released)return;
+ if(matchMedia('(max-width:820px)').matches&&!root.hasAttribute('data-mobile-foundation-v932860'))root.setAttribute('data-r269-mobile-fallback','');released=true;clearTimeout(watchdog);if(frame)cancelAnimationFrame(frame);
  root.classList.remove('v93286-boot');root.dataset.v93286Ready=reason;
  const n=document.getElementById('v93286Loading');if(n)n.hidden=true;
 }
@@ -234,6 +237,7 @@ function begin(){
   const status=document.getElementById('v921Status');
   const financial=!!window.__V932_AUDIT__||/dados indisponíveis|Ampliação indisponível/i.test(status?.textContent||'');
   const fontsReady=!document.fonts||document.fonts.status==='loaded'||now-start>=180;
+  if(matchMedia('(max-width:820px)').matches&&!root.hasAttribute('data-mobile-foundation-v932860')){frame=requestAnimationFrame(tick);return;}
   if(now-start>=900){release('limite-local');return}
   if(nodes[0]&&stable>=2&&fontsReady&&(financial||now-start>=550)){release('geometria-estavel');return}
   frame=requestAnimationFrame(tick);
@@ -356,7 +360,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R268" data-date="2026-12-18"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R269" data-date="2026-12-18"/>
 <meta name="radar-desktop-release" content="1.0.0" data-revision="D47" data-date="2026-12-18"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
