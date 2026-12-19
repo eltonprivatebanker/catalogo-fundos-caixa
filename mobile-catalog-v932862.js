@@ -84,7 +84,7 @@ function syncComparatorExclusions(){
  for(const [id,key] of [['comparWorkspaceSearchV723','workspace'],['comparPickerSearch','picker'],['comparQuickAddSearchV724','quick']]){
   const input=$(id),parent=input?.closest('label')||input?.parentElement;if(!parent||!parent.parentElement)continue;
   let button=$('mc119-comparator-'+key);
-  if(!button){button=document.createElement('button');button.type='button';button.id='mc119-comparator-'+key;button.className='mobile119-exclude mc119-comparator';button.textContent='Excluir monoação e FMP';button.addEventListener('click',()=>{if(!mq.matches)return;const next=!(exclusionState.mono&&exclusionState.fmp);exclusionState.mono=exclusionState.fmp=next;publishExclusions();});parent.after(button);}
+  if(!button){button=document.createElement('button');button.type='button';button.id='mc119-comparator-'+key;button.className='mobile119-exclude mc119-comparator';button.textContent='Sem monoação/FMP';button.setAttribute('aria-label','Excluir fundos monoação e FMP');button.addEventListener('click',()=>{if(!mq.matches)return;const next=!(exclusionState.mono&&exclusionState.fmp);exclusionState.mono=exclusionState.fmp=next;publishExclusions();});parent.after(button);}
   const both=exclusionState.mono&&exclusionState.fmp;button.setAttribute('aria-pressed',String(both));button.dataset.partial=String(!both&&(exclusionState.mono||exclusionState.fmp));
  }
 }
@@ -1201,7 +1201,7 @@ function mc870SyncPagination(){
  }
 }
 let mc137SearchOriginal=null;
-function mc137SearchCopy(){const input=$('searchInput');if(!input)return;if(!mc137SearchOriginal)mc137SearchOriginal={input,placeholder:input.getAttribute('placeholder'),aria:input.getAttribute('aria-label')};const label='Buscar por nome, SIART ou CNPJ';if(input.placeholder!==label)input.placeholder=label;if(input.getAttribute('aria-label')!==label)input.setAttribute('aria-label',label);}
+function mc137SearchCopy(){const input=$('searchInput');if(!input)return;if(!mc137SearchOriginal)mc137SearchOriginal={input,placeholder:input.getAttribute('placeholder'),aria:input.getAttribute('aria-label')};const label='Nome, SIART, CNPJ ou benchmark';if(input.placeholder!==label)input.placeholder=label;if(input.getAttribute('aria-label')!==label)input.setAttribute('aria-label',label);}
 function mc137SearchRestore(){if(!mc137SearchOriginal)return;const {input,placeholder,aria}=mc137SearchOriginal;for(const [key,val] of [['placeholder',placeholder],['aria-label',aria]]){if(val===null)input.removeAttribute(key);else input.setAttribute(key,val);}mc137SearchOriginal=null;}
 function sync(){
  queued=false;syncCompareCount();syncSearchJump();if(!active()||!shell)return;
@@ -1257,7 +1257,7 @@ function enable(){
  toolbar.innerHTML='<button id="mc862Toggle" type="button" aria-expanded="false" aria-controls="mobileCategorySelectShellV74 strategyFilterV901 applicationFilterV902 mc117Exclusions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4h18l-7 8v6l-4 2v-8z"/></svg><span>Filtros</span><span class="mc167-filter-count" aria-hidden="true" hidden>0</span></button><select id="mc862Sort" aria-label="Ordenar fundos"></select>';
  status=document.createElement('div');status.id='mc862Status';status.innerHTML='<span aria-live="polite">Carregando fundos…</span><button id="mc862Clear" type="button" aria-label="Limpar filtros" hidden>Limpar</button>';
  mc870Chips=document.createElement('div');mc870Chips.id='mc870Chips';mc870Chips.hidden=true;mc870Chips.setAttribute('aria-label','Filtros ativos');
- quickExclusion=document.createElement('button');quickExclusion.id='mc119QuickExclusion';quickExclusion.className='mobile119-exclude';quickExclusion.type='button';quickExclusion.textContent='Excluir monoação e FMP';quickExclusion.setAttribute('aria-pressed','false');quickExclusion.addEventListener('click',()=>{if(!active())return;const next=!(exclusionState.mono&&exclusionState.fmp);exclusionState.mono=exclusionState.fmp=next;publishExclusions();});
+ quickExclusion=document.createElement('button');quickExclusion.id='mc119QuickExclusion';quickExclusion.className='mobile119-exclude';quickExclusion.type='button';quickExclusion.textContent='Sem monoação/FMP';quickExclusion.setAttribute('aria-label','Excluir fundos monoação e FMP');quickExclusion.setAttribute('aria-pressed','false');quickExclusion.addEventListener('click',()=>{if(!active())return;const next=!(exclusionState.mono&&exclusionState.fmp);exclusionState.mono=exclusionState.fmp=next;publishExclusions();});
  bar.append(toolbar,quickExclusion,mountAutoQuick(),mc870Chips,status);toggle=$('mc862Toggle');sort=$('mc862Sort');clear=$('mc862Clear');
  open(false);
  toggle.addEventListener('click',()=>open(!shell.hasAttribute('data-mc862-open')));
