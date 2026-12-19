@@ -361,7 +361,7 @@ document.documentElement.classList.add(
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
 <meta name="radar-app-release" content="1.0.0" data-revision="R269" data-date="2026-12-18"/>
-<meta name="radar-desktop-release" content="1.0.0" data-revision="D49" data-date="2026-12-19"/>
+<meta name="radar-desktop-release" content="1.0.0" data-revision="D49.1" data-date="2026-12-19"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -18957,8 +18957,18 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
  function d49SyncRecent(){
   if(!d48Desktop()||view()!=='inicio')return;
   const bar=by('d49HomeActions'),input=by('desktopHomeQueryD01');if(!bar||!input)return;
-  const stored=d49Read(),resolved=rows().length?d49Resolve(stored):[];
-  if(rows().length&&resolved.length!==stored.length&&!d49StorageBlocked)d49Write(resolved.map(item=>item.key));
+  const stored=d49Read(),ready=rows().length>0;
+  // D49.1 — com histórico salvo, aguardar a base antes de decidir o conteúdo.
+  // Nunca mostrar exemplos provisórios nem descartar chaves durante a carga.
+  if(stored.length&&!ready){
+   if(bar.dataset.d49Signature!=='pending'){
+    bar.dataset.d49Signature='pending';bar.replaceChildren();bar.setAttribute('aria-busy','true');
+   }
+   return;
+  }
+  bar.removeAttribute('aria-busy');
+  const resolved=ready?d49Resolve(stored):[];
+  if(ready&&resolved.length!==stored.length&&!d49StorageBlocked)d49Write(resolved.map(item=>item.key));
   const recent=d49StorageBlocked?[]:resolved;
   const signature=JSON.stringify(recent.map(({key,row})=>[key,name(row),codeLabel(row)]));
   if(bar.dataset.d49Signature===signature)return;bar.dataset.d49Signature=signature;
@@ -21277,7 +21287,7 @@ html.v875-real[data-d06-desktop][data-v875-view="inicio"]:not([data-mobile-found
 </style>
 <style id="desktop-d49-recentes-style">
 @media(min-width:821px){
-html.v875-real[data-d06-desktop][data-v875-view="inicio"]:not([data-mobile-foundation-v932860]) body #desktopHomeSearchD01[data-d48-search] #d49HomeActions{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;min-width:0!important;gap:6px!important}
+html.v875-real[data-d06-desktop][data-v875-view="inicio"]:not([data-mobile-foundation-v932860]) body #desktopHomeSearchD01[data-d48-search] #d49HomeActions{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;min-width:0!important;min-height:33px!important;gap:6px!important}
 html.v875-real[data-d06-desktop][data-v875-view="inicio"]:not([data-mobile-foundation-v932860]) body #desktopHomeSearchD01[data-d48-search] #d49HomeActions .d49-label{flex:0 0 auto!important;white-space:nowrap!important}
 html.v875-real[data-d06-desktop][data-v875-view="inicio"]:not([data-mobile-foundation-v932860]) body #desktopHomeSearchD01[data-d48-search] #d49HomeActions .d49-recent-chip{flex:0 1 auto!important;min-width:0!important;max-width:210px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 html.v875-real[data-d06-desktop][data-v875-view="inicio"]:not([data-mobile-foundation-v932860]) body #desktopHomeSearchD01[data-d48-search] #d49HomeActions .d49-clear{flex:0 0 auto!important;white-space:nowrap!important;margin-inline-start:auto!important;background:transparent!important;border-color:transparent!important;min-height:32px!important;color:var(--d08-muted,#aebbd0)!important;padding:6px 8px!important}
