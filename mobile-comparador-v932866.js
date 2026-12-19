@@ -261,12 +261,34 @@ function mc879RestoreLabels(){
  for(const [node,old] of mc879Labels)if(node.isConnected&&node.nodeValue===old.short)node.nodeValue=old.raw;
  mc879Labels.clear();
 }
+
+const r2652Copy=new Map();
+function r2652Set(el,value){if(!el||el.children.length||el.textContent===value)return;const old=r2652Copy.get(el);if(!old||el.textContent!==old.applied)r2652Copy.set(el,{raw:el.textContent,applied:value});else old.applied=value;el.textContent=value;}
+function r2652Restore(){for(const [el,old] of r2652Copy)if(el.isConnected&&el.textContent===old.applied)el.textContent=old.raw;r2652Copy.clear();}
+function r2652Presentation(overlay,table){
+ if(!mq.matches){r2652Restore();return;}
+ for(const el of r2652Copy.keys())if(!el.isConnected)r2652Copy.delete(el);
+ const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();
+ const categories={'MM':'Multimercado','MULTIMERCADO':'Multimercado','ACOES':'Ações','RENDA FIXA':'Renda fixa','RF SIMPLES':'RF simples','RF REFERENCIADO':'RF referenciado','RF CURTO PRAZO':'RF curto prazo','FMP / PRIVATIZACAO':'FMP / Privatização','CAMBIAL':'Cambial'};
+ for(const el of table.querySelectorAll('thead .ct-fundo-cat')){const label=categories[normalize(el.textContent)];if(label)r2652Set(el,label);}
+ for(const tr of table.querySelectorAll('tbody tr')){
+  const label=tr.querySelector('.ct-indicator-label-v757');if(!label)continue;
+  const name=normalize(label.textContent);
+  if(/^APLICACAO MINIMA/.test(name))for(const el of tr.querySelectorAll('.ct-cell-text-v728')){
+   const raw=el.textContent.trim();if(/^R\$\s*\d+(?:\.\d{3})*$/.test(raw))r2652Set(el,raw+',00');
+  }
+  for(const node of label.childNodes){if(node.nodeType!==3)continue;const raw=node.nodeValue,clean=raw.trim();const next=clean==='Pagamento'?'Liquidação do resgate':clean==='Cotização'?'Cotização do resgate':null;if(next){const span=document.createElement('span');span.className='r2652-mobile-label';span.textContent=next;const orig=document.createElement('span');orig.className='r2652-original-label';orig.textContent=raw;node.replaceWith(orig,span);}}
+ }
+ const title=overlay.querySelector('#mc866InsightsToggle');if(title)r2652Set(title,'Destaques dos '+selectionCount()+' fundos selecionados');
+ const add=overlay.querySelector('#comparQuickAddV724'); // Native selection controls remain untouched.
+}
+
 function setupOverlay(){
  const overlay=$('comparOverlay'),insights=$('comparInsightsV728'),table=$('comparTable');
  if(!overlay||!insights||!table)return;
  const open=overlay.classList.contains('open');
  if(!resultMq.matches||!open){
-  r254DocumentRestore(table);mc879RestoreLabels();mc878Clean(overlay);r262Restore();
+  r2652Restore();r254DocumentRestore(table);mc879RestoreLabels();mc878Clean(overlay);r262Restore();
   if(resultHistory){resultHistory=false;if(!resultBack&&!open)window.__mobileHistoryV932875?.close('compare-result');}
   resultBack=false;
   insights.querySelector('#mc866InsightsToggle')?.remove();
@@ -305,7 +327,7 @@ function setupOverlay(){
   toggle.setAttribute('aria-controls',grid.id);toggle.setAttribute('aria-expanded',String(insightsOpen));
   insights.setAttribute('data-mc866-ready','');insights.toggleAttribute('data-mc866-expanded',insightsOpen);
  }
- mc878Result(overlay,table);mc879SyncLabels(table);r254DocumentSync(table);r262Result(overlay,table);
+ mc878Result(overlay,table);mc879SyncLabels(table);r254DocumentSync(table);r2652Presentation(overlay,table);r262Result(overlay,table);
  const scroller=overlay.querySelector('.compar-scroll');
  if(scroller){
   let hint=overlay.querySelector('#mc866ScrollHint');
