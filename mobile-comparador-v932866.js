@@ -98,7 +98,9 @@ function mc876Restore(){
 // V932.8.78 — reversible presentation only; never change the financial model.
 const mc878Originals=new Map(),mc878Risks=new Set();
 function mc878Format(raw){
- return raw.replace(/(\d)\s+%/g,'$1%').replace(/\bD\+\s*0+(\d+)\b/gi,'D+$1');
+ const normalized=raw.replace(/(\d)\s+%/g,'$1%').replace(/\bD\+\s*0+(\d+)\b/gi,'D+$1');
+ // Format only whole monetary strings; never alter cotas, percentages or model values.
+ return normalized.replace(/^(\s*R\$\s*(?:\d{1,3}(?:\.\d{3})+|\d+))(?:(,\d))?(\s*)$/,(_,base,frac,tail)=>base+(frac?frac+'0':',00')+tail);
 }
 function mc878Apply(el){
  if(!el||el.children.length)return;
@@ -125,6 +127,28 @@ function mc878Clean(scope){
 function mc878Workspace(workspace){
  workspace.querySelectorAll('.compar-workspace-meta-v758>span').forEach(mc878Risk);
  workspace.querySelectorAll('.compar-workspace-return-v723>strong').forEach(mc878Apply);
+}
+const r262Copies=new Map();
+const r262Categories={'MM':'Multimercado','MULTIMERCADO':'Multimercado','RENDA FIXA':'Renda fixa','RF SIMPLES':'RF simples','RF REFERENCIADO':'RF referenciado','RF CURTO PRAZO':'RF curto prazo','RF LONGO PRAZO':'RF longo prazo','AÇÕES':'Ações','ACOES':'Ações','FMP / PRIVATIZAÇÃO':'FMP / Privatização','FUNDO DE ÍNDICE':'Fundo de índice','INVESTIMENTO IMOBILIÁRIO':'Investimento imobiliário'};
+function r262Set(el,value){
+ if(!el||el.children.length||el.textContent===value)return;
+ const prev=r262Copies.get(el);
+ r262Copies.set(el,{original:prev&&el.textContent===prev.applied?prev.original:el.textContent,applied:value});
+ el.textContent=value;
+}
+function r262Restore(){
+ for(const [el,v] of r262Copies){if(el.isConnected&&el.textContent===v.applied)el.textContent=v.original;}
+ r262Copies.clear();
+}
+function r262Result(overlay,table){
+ for(const el of r262Copies.keys())if(!el.isConnected)r262Copies.delete(el);
+ for(const el of table.querySelectorAll('thead .ct-fundo-cat')){
+  const category=r262Categories[el.textContent.trim().toUpperCase()];
+  if(category)r262Set(el,category);
+ }
+ const n=table.querySelectorAll('thead th.ct-fundo').length;
+ const title=overlay.querySelector('#mc866InsightsToggle');
+ if(title&&n)r262Set(title,'Destaques · '+n+' fundos selecionados');
 }
 function mc878Result(overlay,table){
  table.querySelectorAll('.ct-cell-text-v728').forEach(mc878Apply);
@@ -242,7 +266,7 @@ function setupOverlay(){
  if(!overlay||!insights||!table)return;
  const open=overlay.classList.contains('open');
  if(!resultMq.matches||!open){
-  r254DocumentRestore(table);mc879RestoreLabels();mc878Clean(overlay);
+  r254DocumentRestore(table);mc879RestoreLabels();mc878Clean(overlay);r262Restore();
   if(resultHistory){resultHistory=false;if(!resultBack&&!open)window.__mobileHistoryV932875?.close('compare-result');}
   resultBack=false;
   insights.querySelector('#mc866InsightsToggle')?.remove();
@@ -281,7 +305,7 @@ function setupOverlay(){
   toggle.setAttribute('aria-controls',grid.id);toggle.setAttribute('aria-expanded',String(insightsOpen));
   insights.setAttribute('data-mc866-ready','');insights.toggleAttribute('data-mc866-expanded',insightsOpen);
  }
- mc878Result(overlay,table);mc879SyncLabels(table);r254DocumentSync(table);
+ mc878Result(overlay,table);mc879SyncLabels(table);r254DocumentSync(table);r262Result(overlay,table);
  const scroller=overlay.querySelector('.compar-scroll');
  if(scroller){
   let hint=overlay.querySelector('#mc866ScrollHint');
