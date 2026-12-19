@@ -148,7 +148,7 @@ function r262Result(overlay,table){
  }
  const n=selectionCount()||table.querySelectorAll('thead th.ct-fundo').length;
  const title=overlay.querySelector('#mc866InsightsToggle');
- if(title&&n)r262Set(title,'Destaques dos '+(selectionCount()||n)+' fundos selecionados');
+ if(title&&n)r262Set(title,'Destaques do comparativo');
 }
 function mc878Result(overlay,table){
  table.querySelectorAll('.ct-cell-text-v728').forEach(mc878Apply);
@@ -339,8 +339,7 @@ function r266Presentation(overlay,table){
  for(const tr of table.querySelectorAll('tbody tr')){
   const label=tr.querySelector('.ct-indicator-label-v757');if(!label)continue;
   const labelText=Array.from(label.childNodes).filter(n=>n.nodeType===3).map(n=>n.nodeValue).join(' ').trim();
-  const next=/^(?:Cotização|Conversão)(?: do resgate)?$/i.test(labelText)?'Cotização do resgate':/^(?:Pagamento|Liquidação)(?: do resgate)?$/i.test(labelText)?'Liquidação do resgate':null;
-  if(next){for(const node of label.childNodes)if(node.nodeType===3&&node.nodeValue.trim())r266Set(node,next);if(label.hasAttribute('data-mc882-short'))label.dataset.mc882Short=next;}
+  // R266.7: the mobile navigation label map owns the displayed terminology; do not overwrite it.
   const numeric=/^(?:Mês atual|Retorno|No ano|12 meses|%|Taxa|Aplicação|Cotização|Liquidação|Pagamento|Conversão)/i.test(labelText);
   tr.toggleAttribute('data-r2663-align',numeric);
  }
@@ -350,10 +349,10 @@ function r266Presentation(overlay,table){
  r266Style(pager,{'position':'relative','inset':'auto','height':'auto','min-height':'44px','max-height':'none','flex':'0 0 auto','margin':'0','transform':'none'});
  for(const tr of table.querySelectorAll('tbody tr')){
   const label=tr.querySelector('.ct-indicator-label-v757');if(!label)continue;
-  for(const node of label.childNodes)if(node.nodeType===3){const raw=node.nodeValue.trim(),next=({'Cotização':'Cotização do resgate','Pagamento':'Liquidação do resgate'})[raw];if(next)r266Set(node,next)}
+  // R266.7: preserve the original row label for the mobile grouping logic.
   if(/^aplica[cç][aã]o m[ií]nima/i.test(label.textContent.trim()))for(const el of tr.querySelectorAll('.ct-cell-text-v728'))for(const node of el.childNodes)if(node.nodeType===3){const raw=node.nodeValue.trim();if(/^R\$\s*(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d{1,2})?$/.test(raw)){const [whole,decimal='']=raw.split(',');r266Set(node,whole+','+decimal.padEnd(2,'0'))}}
  }
- const title=overlay.querySelector('#mc866InsightsToggle');if(title&&selectionCount())text(title,'Destaques dos '+selectionCount()+' fundos selecionados');
+ const title=overlay.querySelector('#mc866InsightsToggle');if(title&&selectionCount())text(title,'Destaques do comparativo');
 }
 
 function setupOverlay(){
