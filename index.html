@@ -12137,7 +12137,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   const root=document.documentElement;
   root.setAttribute('data-r152-catalog-loading','');
   const fallback=setTimeout(()=>root.removeAttribute('data-r152-catalog-loading'),8000);
-  script.src='mobile-catalog-v932862.js?v=R265.2';
+  script.src='mobile-catalog-v932862.js?v=R271';
   script.onerror=function(){loaded=false;clearTimeout(fallback);root.removeAttribute('data-r152-catalog-loading');script.remove();};
   document.head.appendChild(script);
  }
@@ -12155,7 +12155,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(loaded||!mq.matches)return;
   loaded=true;
   const script=document.createElement('script');
-  script.src='mobile-comparador-v932866.js?v=R266.7';
+  script.src='mobile-comparador-v932866.js?v=R271';
   script.onerror=function(){loaded=false;script.remove();};
   document.head.appendChild(script);
  }
@@ -13058,7 +13058,7 @@ function build(){
  const filterPath=document.createElementNS('http://www.w3.org/2000/svg','path');filterPath.setAttribute('d','M4 7h16M4 12h16M4 17h16M8 4v6M16 9v6M10 14v6');filterPath.setAttribute('fill','none');filterPath.setAttribute('stroke','currentColor');filterPath.setAttribute('stroke-width','1.6');filterPath.setAttribute('stroke-linecap','round');filterIcon.append(filterPath);
  summary.append(filterIcon,el('span','mr894-filter-text','Filtros'));summary.setAttribute('aria-controls',body.id);summary.setAttribute('aria-expanded','false');extra.append(summary);
  pair.append(category,extra);filters.append(pair);
- const quick=button('Excluir monoação e FMP',()=>{const next=!(state.mono&&state.fmp);state.mono=state.fmp=next;change();});quick.id='mr119QuickExclusion';quick.className='mobile119-exclude';quick.setAttribute('aria-pressed','false');filters.append(quick);
+ const quick=button('Sem monoação/FMP',()=>{const next=!(state.mono&&state.fmp);state.mono=state.fmp=next;change();});quick.id='mr119QuickExclusion';quick.setAttribute('aria-label','Excluir fundos monoação e FMP');quick.className='mobile119-exclude';quick.setAttribute('aria-pressed','false');filters.append(quick);
  body.append(choices('universe','Universo',[['todos','Todos'],['abertos','Apenas abertos'],['sem-fmp','Sem FMP'],['diversificados','Diversificados']]));
  const riskPair=el('div','mr-pair');
  riskPair.append(choices('risk','Perfil de risco',[['','Todos'],...['Conservador','Moderado','Arrojado','Agressivo','Sem classificação'].map(x=>[x,x])]),choices('audience','Público-alvo',[['','Todos'],...['PF','PJ','Private','Qualificado','Institucional'].map(x=>[x,({PF:'Pessoa física (PF)',PJ:'Pessoa jurídica (PJ)'})[x]||x])]));
@@ -16158,7 +16158,7 @@ function close(restoreFocus){
 }
 function cleanup(){
  close(false);sourceWatch?.disconnect();sourceWatch=null;
- if(source){source.removeAttribute('data-mr131-native');source.removeEventListener('change',schedule);}
+ if(source){source.parentElement?.removeAttribute('data-r271-date-source');source.removeAttribute('data-mr131-native');source.removeEventListener('change',schedule);}
  trigger?.remove();source=trigger=caption=null;
 }
 function selectedOption(){return source?.options[source.selectedIndex];}
@@ -16226,6 +16226,8 @@ function sync(){
  const el=Array.from(document.querySelectorAll(selector)).find(s=>s.options.length&&s.parentElement.getClientRects().length&&!s.closest('[hidden],[inert]'));
  if(!el){cleanup();return;}
  if(el!==source||!trigger?.isConnected)bind(el);
+ const header=document.getElementById('mf860Header');
+ if(header&&trigger.parentElement!==header){header.append(trigger);source.parentElement?.setAttribute('data-r271-date-source','');}
  const text=labelText(selectedOption());if(caption.textContent!==text)caption.textContent=text;
  const aria='Data-base: '+text;if(trigger.getAttribute('aria-label')!==aria)trigger.setAttribute('aria-label',aria);
  trigger.disabled=source.disabled;
@@ -16576,7 +16578,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  if(!root)return;
  var tabs=root.querySelector('.monthly-indicators-tabs-v445'),summary=document.getElementById('monthlyIndicatorsSummaryV445');
  if(!tabs||!summary)return;
- var options=[['current','Mês\natual','Mês atual'],['previous','Mês\nanterior','Mês anterior'],['6m','6\nmeses','6 meses'],['year','No ano','No ano'],['12m','12\nmeses','12 meses']];
+ var options=[['current','Mês','Mês atual'],['previous','Anterior','Mês anterior'],['6m','6M','6 meses'],['year','No ano','No ano'],['12m','12M','12 meses']];
  var period='year';try{var saved=localStorage.getItem('market-summary-period-r144');if(options.some(function(p){return p[0]===saved;}))period=saved;}catch(e){}
  var host=document.createElement('div');host.id='r144Periods';host.hidden=true;
  var grid=document.createElement('div');grid.className='r144-period-grid';grid.setAttribute('role','group');grid.setAttribute('aria-label','Período do resumo');
@@ -18045,9 +18047,9 @@ html[data-mobile-foundation-v932860][data-v875-view="catalogo"][data-radar-share
 const mq=matchMedia('(max-width:820px)'),root=document.documentElement;
 const pages={
  catalogo:['Catálogo de fundos','<path d="M3 6h7l2 2h9v12H3z"/>'],
- comparador:['Comparador de fundos','<path d="M12 3v17M5 21h14M4 6h16M6 6l-4 8h8zM18 6l-4 8h8z"/>'],
- rankings:['Rankings de fundos','<path d="M8 3h8v7a4 4 0 0 1-8 0zM8 5H4v3a4 4 0 0 0 4 4M16 5h4v3a4 4 0 0 1-4 4M12 14v5M7 21h10"/>'],
- mercado:['Indicadores de mercado','<path d="M3 3v18h18M7 15l5-5 4 3 5-7"/>']
+ comparador:['Comparador','<path d="M12 3v17M5 21h14M4 6h16M6 6l-4 8h8zM18 6l-4 8h8z"/>'],
+ rankings:['Rankings','<path d="M8 3h8v7a4 4 0 0 1-8 0zM8 5H4v3a4 4 0 0 0 4 4M16 5h4v3a4 4 0 0 1-4 4M12 14v5M7 21h10"/>'],
+ mercado:['Mercado','<path d="M3 3v18h18M7 15l5-5 4 3 5-7"/>']
 };
 let heading=null,active=null,stageObserver=null,observedStage=null;
 function sync(){
@@ -18478,6 +18480,7 @@ function suggestions(){
  if(!snapshot?.loaded||snapshot.invalid){prior?.remove();return;}
  const clean=s=>String(s||'').trim().replace(/[\s\-–—]+$/,'').trim();
  const seen=new Set(),items=[];
+ const siartOf=row=>{for(const raw of [row?.['Código SIART'],row?.['Codigo SIART'],row?.SIART,row?.codfundo,row?.__fundosMeta?.codfundo]){const v=String(raw??'').trim();if(/^\d{1,12}$/.test(v))return v.padStart(4,'0');}return '';};
  for(const entry of snapshot.rows||[]){
   const row=entry.row,idx=allRows.indexOf(row),name=clean(row?.Fundo);
   if(idx<0||seen.has(idx)||!name||!Number.isFinite(entry.value)||typeof v9328Info==='function'&&v9328Info(row)?.tipo==='fii')continue;
@@ -18486,7 +18489,7 @@ function suggestions(){
   // Drop only trailing generic type/maturity tokens; preserve series, issuer and strategy.
   const compact=full.replace(/(?:\s+(?:Longo Prazo|LP|RF|MM))+\s*$/i,'').trim()||full;
   const selected=comparSet.has(idx),disabled=!selected&&(comparSet.size>=6||(typeof v93295CompareOK==='function'&&!v93295CompareOK(row)));
-  items.push({row,idx,name,full,compact,category:clean(row.Categoria),selected,disabled,value:entry.value});
+  items.push({row,idx,name,full,compact,category:clean(row.Categoria),siart:siartOf(row),selected,disabled,value:entry.value});
  }
  if(!items.length){prior?.remove();return;}
  const duplicates=new Set(items.filter(item=>items.some(other=>other!==item&&other.compact===item.compact)).map(item=>item.compact));
@@ -18496,7 +18499,7 @@ function suggestions(){
  else if(count>=2&&r254LastCount<2)leadersExpanded=false;
  r254LastCount=count;
  const visible=leadersExpanded?items:[];
- const signature=JSON.stringify([leadersExpanded,items.map(x=>[x.idx,x.name,x.full,x.category,x.value,x.selected,x.disabled,x.row['Data Rentabilidade Ref']])]);
+ const signature=JSON.stringify([leadersExpanded,items.map(x=>[x.idx,x.name,x.full,x.category,x.siart,x.value,x.selected,x.disabled,x.row['Data Rentabilidade Ref']])]);
  if(prior?.parentNode===list&&prior.dataset.key===signature)return;
  prior?.remove();
  const box=document.createElement('section');box.id='radarQuickCompareR229';box.dataset.key=signature;box.setAttribute('aria-label','Líderes por categoria em 12 meses');
@@ -18512,10 +18515,11 @@ function suggestions(){
   const title=document.createElement('span');title.className='r253-leader-copy';
   if(item.category){const category=document.createElement('small');category.className='r253-leader-category';category.textContent=r254Category(item.category);title.append(category);}
   const fund=document.createElement('span');fund.className='r260-leader-name';fund.textContent=label.replace(/\bInflacao\b/g,'Inflação').replace(/\bAutomatico\b/g,'Automático');title.append(fund);
+  if(item.siart){const code=document.createElement('small');code.className='r271-leader-siart';code.textContent='SIART '+item.siart;title.append(code);}
   const performance=document.createElement('span');performance.className='r260-leader-return';performance.textContent=(item.value>0?'+':'')+new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}).format(item.value===0?0:item.value)+'%';
   button.append(title,performance,icon);
   button.title=item.full+' · '+item.category+(item.disabled?' · Não disponível para esta seleção':'');
-  button.setAttribute('aria-label',(item.selected?'Remover ':'Adicionar ')+item.full+' · '+r254Category(item.category)+' · Retorno 12 meses: '+performance.textContent);
+  button.setAttribute('aria-label',(item.selected?'Remover ':'Adicionar ')+item.full+(item.siart?' · SIART '+item.siart:'')+' · '+r254Category(item.category)+' · Retorno 12 meses: '+performance.textContent);
   button.setAttribute('aria-pressed',String(item.selected));
   button.addEventListener('click',()=>{
    if(!mq.matches||root.dataset.v875View!=='comparador'||allRows[item.idx]!==item.row)return;
@@ -21605,6 +21609,36 @@ html.v875-real[data-mobile-foundation-v932860]:is([data-v875-view="comparador"],
 html.v875-real[data-mobile-foundation-v932860]:is([data-v875-view="comparador"],[data-v875-view="rankings"],[data-v875-view="mercado"])[data-radar-shared-title-r203] body #mf860Header:has(>#radarPageTitleR203)>#radarPageTitleR203>.radar-page-icon{width:27px!important;height:27px!important;flex-basis:27px!important}
 }
 }
+</style>
+
+<style id="radar-mobile-r271-standard">
+/* R271: presentation only; retain existing controls, datasets and financial engines. */
+@layer hub-e-semantic-r193 {@media(max-width:820px){
+html.v875-real[data-mobile-foundation-v932860][data-v875-view="catalogo"][data-radar-shared-title-r203="catalogo"] #v877-stage>#radarPageTitleR203{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;max-height:1px!important;min-width:0!important;max-width:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;margin:0!important;padding:0!important;border:0!important;white-space:nowrap!important;pointer-events:none!important}
+html.v875-real[data-mobile-foundation-v932860]:is([data-v875-view="comparador"],[data-v875-view="rankings"],[data-v875-view="mercado"])[data-radar-shared-title-r203] body #mf860Header:has(>#radarPageTitleR203){grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"brand meta"!important;grid-template-rows:minmax(44px,auto)!important;column-gap:6px!important;margin-block-end:4px!important}
+html.v875-real[data-mobile-foundation-v932860]:is([data-v875-view="comparador"],[data-v875-view="rankings"],[data-v875-view="mercado"])[data-radar-shared-title-r203] body #mf860Header:has(>#radarPageTitleR203)>:is(button.radar-settings-r199,a.mf138-info){display:none!important}
+html.v875-real[data-mobile-foundation-v932860]:is([data-v875-view="comparador"],[data-v875-view="rankings"],[data-v875-view="mercado"])[data-radar-shared-title-r203] body #mf860Header:has(>#radarPageTitleR203)>#radarPageTitleR203{font:650 18px/1.2 Inter,system-ui,sans-serif!important;min-height:44px!important}
+html.v875-real[data-mobile-foundation-v932860]:is([data-v875-view="comparador"],[data-v875-view="rankings"],[data-v875-view="mercado"])[data-radar-shared-title-r203] body #mf860Header:has(>#radarPageTitleR203)>#r271CompareCount{grid-area:meta!important;justify-self:end!important;align-self:center!important;color:var(--radar-accent,#82b8dc)!important;font:600 12px/1.3 Inter,system-ui,sans-serif!important;font-variant-numeric:tabular-nums!important;white-space:nowrap!important}
+html.v875-real[data-mobile-foundation-v932860][data-v875-view="comparador"]:has(#mf860Header>#r271CompareCount) #comparWorkspaceSelectionStripV765 .compar-workspace-selection-summary-v765>strong{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;max-height:1px!important;min-width:0!important;max-width:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;margin:0!important;padding:0!important;border:0!important;white-space:nowrap!important;pointer-events:none!important}
+html.v875-real[data-mobile-foundation-v932860][data-v875-view="rankings"] #rankingsSection [data-r271-date-source]{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;max-height:1px!important;min-width:0!important;max-width:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;margin:0!important;padding:0!important;border:0!important;white-space:nowrap!important;pointer-events:none!important}
+html.v875-real[data-mobile-foundation-v932860][data-v875-view="rankings"] #mf860Header>.mr131-date-trigger{grid-area:meta!important;box-sizing:border-box!important;display:grid!important;grid-template-columns:auto 8px!important;grid-template-rows:auto auto!important;align-content:center!important;align-items:center!important;justify-content:end!important;column-gap:5px!important;row-gap:1px!important;min-height:44px!important;height:44px!important;padding:0 2px!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--radar-accent,#82b8dc)!important;font:600 12px/1.2 Inter,system-ui,sans-serif!important;white-space:nowrap!important;font-variant-numeric:tabular-nums!important;cursor:pointer!important}
+html.v875-real[data-mobile-foundation-v932860][data-v875-view="rankings"] #mf860Header>.mr131-date-trigger::before{content:"Data-base"!important;grid-column:1/-1!important;text-align:right!important;color:var(--radar-muted,#aebbd0)!important;font:400 10px/1.1 Inter,system-ui,sans-serif!important}
+html.v875-real[data-mobile-foundation-v932860][data-v875-view="rankings"] #mf860Header>.mr131-date-trigger:disabled{opacity:.6!important}
+html.v875-real[data-mobile-foundation-v932860][data-v875-view="rankings"] #mf860Header>.mr131-date-trigger:focus-visible{outline:2px solid var(--radar-accent,#82b8dc)!important;outline-offset:-2px!important}
+html.v875-real[data-mobile-foundation-v932860][data-v875-view="rankings"] #rankingsSection[data-mr887] #mr887 .mr893-filters{gap:2px 5px!important;padding:3px 0!important;margin-block:0 5px!important;min-height:0!important}
+html.v875-real[data-mobile-foundation-v932860][data-v875-view="rankings"] #rankingsSection[data-mr887] #mr887 .mr893-filters>:is(.mr-seg,.mr893-main-filters){margin:0!important;gap:3px!important;padding:0!important;min-height:0!important}
+html.v875-real[data-mobile-foundation-v932860][data-v875-view="rankings"] #rankingsSection[data-mr887] #mr887 .mr893-filters :is(.mr-seg>button,.mr889-trigger,#mr119QuickExclusion){min-height:44px!important;height:44px!important;padding-block:0!important;--mds-visual:34px}
+html.v875-real[data-mobile-foundation-v932860][data-v875-view="rankings"] #rankingsSection[data-mr887] #mr887 .mr893-filters>.mr-label{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;max-height:1px!important;min-width:0!important;max-width:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;margin:0!important;padding:0!important;border:0!important;white-space:nowrap!important;pointer-events:none!important}
+html.v875-real[data-mobile-foundation-v932860][data-v875-view="rankings"] #rankingsSection[data-mr887] #mr887 .mr893-filters>#v934Notice:not([hidden]){margin:0!important;padding:0!important;min-height:0!important}
+html.v875-real[data-mobile-foundation-v932860][data-v875-view="comparador"] #radarQuickCompareR229 .r253-leader-copy{min-width:0!important;gap:2px!important}
+html.v875-real[data-mobile-foundation-v932860][data-v875-view="comparador"] #radarQuickCompareR229 .r271-leader-siart{display:block!important;font:500 10px/1.3 Inter,system-ui,sans-serif!important;color:var(--radar-muted,#aebbd0)!important;white-space:nowrap!important;font-variant-numeric:tabular-nums!important}
+html.v875-real[data-mobile-foundation-v932860][data-v875-view="mercado"][data-v875-market="indicadores"] #r144Periods .r144-period-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px!important}
+html.v875-real[data-mobile-foundation-v932860][data-v875-view="mercado"][data-v875-market="indicadores"] #r144Periods .r144-period-grid>button{min-width:0!important;width:100%!important;min-height:44px!important;padding:0 2px!important;white-space:nowrap!important;font:600 11px/1.2 Inter,system-ui,sans-serif!important}
+html.v875-real[data-mobile-foundation-v932860][data-v875-view="mercado"] #v877-stage>#v875-market-menu .v875-market-bar{gap:2px!important;padding-inline:0 18px!important;scroll-padding-inline-end:22px!important}
+html.v875-real[data-mobile-foundation-v932860][data-v875-view="mercado"] #v877-stage>#v875-market-menu .v875-market-bar>button[data-v875-market]{padding-inline:8px!important;white-space:nowrap!important}
+html.v875-real[data-mobile-foundation-v932860][data-v875-view="mercado"] #v877-stage>#v875-market-menu[data-r268-more]::after{content:""!important;display:block!important;position:absolute!important;right:0!important;top:0!important;width:32px!important;height:44px!important;background:linear-gradient(90deg,transparent,var(--radar-surface,#141b26) 90%)!important;pointer-events:none!important;z-index:4!important}
+html.v875-real[data-mobile-foundation-v932860][data-v875-view="mercado"] #v877-stage>#v875-market-menu:not([data-r268-more])::after{display:none!important}
+}}
 </style>
 </body>
 </html>
