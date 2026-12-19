@@ -305,12 +305,37 @@ function r263Presentation(overlay,table){
  
 }
 
+// R266: apply reversible layout directly to the rendered mobile result.
+const r266Styles=new Map(),r266Texts=new Map();
+function r266Style(el,props){if(!el)return;let saved=r266Styles.get(el);if(!saved){saved=new Map();r266Styles.set(el,saved)}for(const [k,v] of Object.entries(props)){if(!saved.has(k))saved.set(k,[el.style.getPropertyValue(k),el.style.getPropertyPriority(k)]);if(el.style.getPropertyValue(k)!==v||el.style.getPropertyPriority(k)!=='important')el.style.setProperty(k,v,'important')}}
+function r266Text(node,value){if(!node||node.nodeValue===value)return;if(!r266Texts.has(node))r266Texts.set(node,node.nodeValue);node.nodeValue=value}
+function r266Restore(){for(const [el,props] of r266Styles)for(const [k,[v,p]] of props){if(v)el.style.setProperty(k,v,p);else el.style.removeProperty(k)}r266Styles.clear();for(const [n,v] of r266Texts)if(n.isConnected)n.nodeValue=v;r266Texts.clear()}
+function r266Layout(overlay,table){
+ if(!mq.matches){r266Restore();return}
+ for(const el of r266Styles.keys())if(!el.isConnected)r266Styles.delete(el);
+ for(const el of r266Texts.keys())if(!el.isConnected)r266Texts.delete(el);
+ const auto={height:'auto','min-height':'0','max-height':'none'};
+ const wrap={'white-space':'normal','overflow-wrap':'anywhere','text-overflow':'clip','-webkit-line-clamp':'unset'};
+ for(const th of table.querySelectorAll('thead th.ct-fundo')){
+  r266Style(th,{...auto,position:'relative','vertical-align':'top',padding:'7px 6px','box-sizing':'border-box'});
+  for(const el of th.querySelectorAll('.ct-fundo-nome,.ct-fundo-doc-v755,.ct-fundo-doc-label-v755,.r249-compare-commercial,.r254-bulletin'))r266Style(el,{...auto,...wrap,display:'block',position:'static',margin:'3px 0',padding:'0','max-width':'100%','align-self':'start'});
+  const name=th.querySelector('.ct-fundo-nome');r266Style(name,{'padding-right':'24px'});
+  for(const el of th.querySelectorAll('.ct-fundo-meta-v756,.ct-fundo-meta-left-v756'))r266Style(el,{...auto,display:'flex','flex-direction':'column','justify-content':'flex-start','align-items':'flex-start',position:'static',inset:'auto',gap:'2px',margin:'3px 0 0',padding:'0','min-width':'0','max-width':'100%','flex':'0 0 auto'});
+  for(const el of th.querySelectorAll('.ct-fundo-cat')){r266Style(el,{...auto,...wrap,'box-sizing':'border-box','max-width':'100%','min-width':'0',width:'auto','text-transform':'none',overflow:'visible','font-size':'10px'});const key=el.textContent.trim().toUpperCase();const label=r262Categories[key]||({'RF':'Renda fixa','RF REF.':'RF referenciado','RF CURTO':'RF curto prazo'})[key];if(label&&el.childNodes.length===1&&el.firstChild.nodeType===3)r266Text(el.firstChild,label)}
+  r266Style(th.querySelector('.ct-remove'),{position:'absolute',top:'2px',right:'2px',bottom:'auto',left:'auto',width:'24px','min-width':'24px',height:'32px','min-height':'32px',padding:'0',margin:'0','z-index':'3'});
+ }
+ const legend=overlay.querySelector('#radarCompareLegendR210'),pager=overlay.querySelector('#mc882Pager');
+ r266Style(legend,{...auto,position:'relative',inset:'auto',display:'flex','flex-wrap':'wrap','flex':'0 0 auto','align-content':'start',gap:'0 5px',padding:'0 10px',margin:'0',overflow:'visible'});
+ r266Style(legend?.querySelector('.radar-compare-explanation'),{...auto,position:'static',flex:'0 0 100%',...wrap,margin:'0 0 6px'});
+ r266Style(pager,{...auto,position:'relative',inset:'auto',flex:'0 0 auto','min-height':'44px',margin:'0',transform:'none'});
+ const toggle=overlay.querySelector('#mc866InsightsToggle');if(toggle?.firstChild?.nodeType===3)r266Text(toggle.firstChild,'Destaques · todos os fundos');
+}
 function setupOverlay(){
  const overlay=$('comparOverlay'),insights=$('comparInsightsV728'),table=$('comparTable');
  if(!overlay||!insights||!table)return;
  const open=overlay.classList.contains('open');
  if(!resultMq.matches||!open){
-  r2652Restore();r263Restore();r254DocumentRestore(table);mc879RestoreLabels();mc878Clean(overlay);r262Restore();
+  r266Restore();r2652Restore();r263Restore();r254DocumentRestore(table);mc879RestoreLabels();mc878Clean(overlay);r262Restore();
   if(resultHistory){resultHistory=false;if(!resultBack&&!open)window.__mobileHistoryV932875?.close('compare-result');}
   resultBack=false;
   insights.querySelector('#mc866InsightsToggle')?.remove();
