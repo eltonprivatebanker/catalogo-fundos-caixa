@@ -1022,7 +1022,7 @@ function mc136ProductCode(row,card){
  const value=valid(raw.trim().replace(/^Cód\.\s*/i,''));
  return value?{value,label:'Código cadastral'}:null;
 }
-function mc161CodeText(code){return (code.label==='SIART'?'SIART':code.label==='SIICO'?'SIICO':'Cód.')+' '+(typeof radarCodeDisplay==='function'?radarCodeDisplay(code.value):String(code.value).replace(/^0+(?=\d)/,'').padStart(4,'0'));}
+function mc161CodeText(code){return (code.label==='SIICO'?'SIICO':'SIART')+' '+(typeof radarCodeDisplay==='function'?radarCodeDisplay(code.value):String(code.value).replace(/^0+(?=\d)/,'').padStart(4,'0'));}
 function mc120Row(card){
  const key=detailKey(card);if(!key)return;
  let b=card.querySelector(':scope > .mc120Row');
@@ -1052,7 +1052,7 @@ function mc120Row(card){
  const node=(tag,cls,text)=>{const n=document.createElement(tag);n.className=cls;if(text!==undefined)n.textContent=text;return n;};
  const name=node('span','mc120Identity'),meta=node('span','mc136Meta');
  meta.append(node('small','mc120Category',category+(selected?' · Selecionado':'')));
- if(productCode){const code=node('span','mc136Code',mc161CodeText(productCode));code.title=productCode.label;code.setAttribute('aria-label',productCode.label+' '+productCode.value);meta.append(code);}
+ if(productCode){const code=node('span','mc136Code',mc161CodeText(productCode));code.title=productCode.label==='SIICO'?'SIICO':'SIART';code.setAttribute('aria-label',code.title+' '+productCode.value);meta.append(code);}
  name.append(node('strong','mc120Name',short),meta);if(eligible)name.append(makeAutoMark(true));
  const cells=metrics.map(m=>{const n=node('span','mc120Metric');n.append(node('strong','mc120-'+m.sign,m.value));n.setAttribute('aria-label',m.label+': '+m.value);return n;});
  b.replaceChildren(name,...cells,node('span','mc120Chevron',expanded?'⌃':'⌄'));
@@ -1285,7 +1285,7 @@ function r248Facts(target,selectors){
   const map={'Conversão do resgate':'Cotização do resgate','Pagamento do resgate':'Liquidação do resgate','Adiantamento':'Antecipação de resgate','Referência':'Benchmark','Aplicação mínima':'Aplicação mínima inicial','Horário limite':'Horários-limite','Código do fundo':'Código do fundo','Captação':'Novas aplicações'};
   const item=r248El('div','r248-fact');
   const actualCode=label==='Código do fundo'?mc136ProductCode(r248Row,null):null;
-  const displayLabel=actualCode?actualCode.label:map[label]||label;
+  const displayLabel=actualCode?(actualCode.label==='SIICO'?'SIICO':'SIART'):map[label]||label;
   let displayValue=actualCode?mc161CodeText(actualCode).replace(/^(SIART|SIICO|Cód\.)\s+/,''):r248Prazos(value.replace(/^[●○]\s*/,''));
   if(label==='Taxa de administração'&&/^\d+(?:[.,]\d+)?\s*%$/.test(displayValue))displayValue+=' a.a.';
   if(['CNPJ','Estratégia','Horário limite','Adiantamento','Captação'].includes(label))item.classList.add('r248-wide');
