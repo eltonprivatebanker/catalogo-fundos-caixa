@@ -363,7 +363,11 @@ function mc242Cota(raw){
  if(!m&&!decimal)return null;
  const integer=(m?m[1]:decimal[1]).replace(/\./g,'').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
  const fraction=(m?m[2]:decimal[2])||'00';
- return 'R$ '+integer+','+fraction.padEnd(2,'0');
+ // R265.2: six decimal places in the commercial mobile UI, using decimal strings.
+ const digits=integer.replace(/\./g,'')+fraction.padEnd(7,'0').slice(0,7);
+ const rounded=BigInt(digits.slice(0,-1))+(Number(digits.slice(-1))>=5?1n:0n);
+ const result=rounded.toString().padStart(7,'0');
+ return 'R$ '+result.slice(0,-6).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+result.slice(-6);
 }
 // R244 — Boletim Comercial dentro dos documentos, sem alterar a base ou o desktop.
 // R246 — índice documental independente do filtro de documentos homologados.
@@ -519,8 +523,13 @@ function refineDetails(card){
   }else node?.remove();
   const summary=card.querySelector('.r256-commercial-summary');
   const summaryValue=summary?.querySelector('[data-r265-quote] strong')?.textContent.trim();
-  const same=!!(date&&rawCota&&summaryValue&&summaryValue===mc242Cota(rawCota)&&summary?.querySelector('.r265-reference')?.textContent.includes(date));
-  r265Duplicate(cotaMetric,same);
+  const metricValue=cotaMetric.querySelector('.fund-metric-value');
+  const metricRaw=copyOriginals.get(metricValue)?.original??metricValue?.textContent;
+  const same=!!(date&&rawCota&&summaryValue&&summaryValue===mc242Cota(rawCota)&&mc242Cota(metricRaw)===summaryValue&&summary?.querySelector('.r265-reference')?.textContent.includes(date));
+  // Also handle native formatting that uses a different decimal display for the same row.
+  const summaryMatchesRow=!!(date&&rawCota&&summaryValue&&summaryValue===mc242Cota(rawCota)&&summary?.querySelector('.r265-reference')?.textContent==='Data da cota: '+date);
+  const sameDisplay=!!(metricRaw&&mc242Cota(metricRaw)===summaryValue);
+  r265Duplicate(cotaMetric,same||summaryMatchesRow&&sameDisplay);
  }
  const factLabels={
   'referencia':['Benchmark / referência',24],'benchmark / referencia':['Benchmark / referência',24],'benchmark':['Benchmark / referência',24],
@@ -803,7 +812,7 @@ function r256Summary(card){
  const initial=r257Minimum(row,app?.querySelector('.mc864-app-value')?.textContent.trim());
  const point=left.querySelector('.v9352-quote[data-data-cota][data-data-serie]');
  const seriesDiff=!!(point?.dataset.dataCota&&point.dataset.dataSerie&&point.dataset.dataCota!==point.dataset.dataSerie);
- const sig=JSON.stringify([initial,cota,date,seriesDiff,'R265']);
+ const sig=JSON.stringify([initial,cota,date,seriesDiff,'R265.2']);
  let summary=left.querySelector('.r256-commercial-summary');
  if(!summary){summary=document.createElement('div');summary.className='r256-commercial-summary';if(app)app.after(summary);else left.append(summary);}
  if(summary.dataset.signature!==sig){
