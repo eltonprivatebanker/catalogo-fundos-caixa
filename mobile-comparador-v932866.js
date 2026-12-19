@@ -283,12 +283,32 @@ function r2652Presentation(overlay,table){
  const add=overlay.querySelector('#comparQuickAddV724'); // Native selection controls remain untouched.
 }
 
+
+const r263Copy=new Map();
+function r263Set(node,value){if(!node||node.nodeValue===value)return;const old=r263Copy.get(node);r263Copy.set(node,{raw:old&&node.nodeValue===old.applied?old.raw:node.nodeValue,applied:value});node.nodeValue=value;}
+function r263Restore(){for(const [node,v] of r263Copy)if(node.isConnected&&node.nodeValue===v.applied)node.nodeValue=v.raw;r263Copy.clear();}
+function r263Presentation(overlay,table){
+ for(const node of r263Copy.keys())if(!node.isConnected)r263Copy.delete(node);
+ const cats={'MM':'Multimercado','MULTIMERCADO':'Multimercado','RF':'Renda fixa','RENDA FIXA':'Renda fixa','RF CURTO PRAZO':'RF curto prazo','RF REFERENCIADO':'RF referenciado','RF SIMPLES':'RF simples','ACOES':'Ações','AÇÕES':'Ações','FMP / PRIVATIZAÇÃO':'FMP / Privatização'};
+ for(const el of table.querySelectorAll('thead .ct-fundo-cat'))for(const node of el.childNodes)if(node.nodeType===3){const value=cats[node.nodeValue.trim().toUpperCase()];if(value)r263Set(node,value);}
+ for(const tr of table.querySelectorAll('tbody tr')){
+  const label=tr.querySelector('.ct-indicator-label-v757');if(!label)continue;
+  const raw=Array.from(label.childNodes).filter(n=>n.nodeType===3).map(n=>n.nodeValue).join('').trim();
+  const next=({'Cotização':'Cotização do resgate','Pagamento':'Liquidação do resgate'})[raw];
+  if(next)for(const node of label.childNodes)if(node.nodeType===3&&node.nodeValue.trim()===raw)r263Set(node,next);
+  if(/^aplica[cç][aã]o m[ií]nima/i.test(raw))for(const el of tr.querySelectorAll('.ct-cell-text-v728'))if(!el.children.length&&el.firstChild?.nodeType===3){
+   const v=el.textContent.trim();if(/^R\$\s*(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d{1,2})?$/.test(v)){const [whole,decimal='']=v.split(',');r263Set(el.firstChild,whole+','+decimal.padEnd(2,'0'));}
+  }
+ }
+ const toggle=overlay.querySelector('#mc866InsightsToggle');if(toggle){const label='Destaques do comparativo · todos os fundos';if(toggle.textContent!==label)toggle.textContent=label;}
+}
+
 function setupOverlay(){
  const overlay=$('comparOverlay'),insights=$('comparInsightsV728'),table=$('comparTable');
  if(!overlay||!insights||!table)return;
  const open=overlay.classList.contains('open');
  if(!resultMq.matches||!open){
-  r2652Restore();r254DocumentRestore(table);mc879RestoreLabels();mc878Clean(overlay);r262Restore();
+  r2652Restore();r263Restore();r254DocumentRestore(table);mc879RestoreLabels();mc878Clean(overlay);r262Restore();
   if(resultHistory){resultHistory=false;if(!resultBack&&!open)window.__mobileHistoryV932875?.close('compare-result');}
   resultBack=false;
   insights.querySelector('#mc866InsightsToggle')?.remove();
@@ -327,7 +347,7 @@ function setupOverlay(){
   toggle.setAttribute('aria-controls',grid.id);toggle.setAttribute('aria-expanded',String(insightsOpen));
   insights.setAttribute('data-mc866-ready','');insights.toggleAttribute('data-mc866-expanded',insightsOpen);
  }
- mc878Result(overlay,table);mc879SyncLabels(table);r254DocumentSync(table);r2652Presentation(overlay,table);r262Result(overlay,table);
+ mc878Result(overlay,table);mc879SyncLabels(table);r254DocumentSync(table);if(mq.matches)r263Presentation(overlay,table);else r263Restore();r2652Presentation(overlay,table);r262Result(overlay,table);
  const scroller=overlay.querySelector('.compar-scroll');
  if(scroller){
   let hint=overlay.querySelector('#mc866ScrollHint');
