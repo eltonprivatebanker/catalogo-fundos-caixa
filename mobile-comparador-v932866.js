@@ -305,32 +305,6 @@ function r263Presentation(overlay,table){
  
 }
 
-// R266: apply reversible layout directly to the rendered mobile result.
-const r266Styles=new Map(),r266Texts=new Map();
-function r266Style(el,props){if(!el)return;let saved=r266Styles.get(el);if(!saved){saved=new Map();r266Styles.set(el,saved)}for(const [k,v] of Object.entries(props)){if(!saved.has(k))saved.set(k,[el.style.getPropertyValue(k),el.style.getPropertyPriority(k)]);if(el.style.getPropertyValue(k)!==v||el.style.getPropertyPriority(k)!=='important')el.style.setProperty(k,v,'important')}}
-function r266Text(node,value){if(!node||node.nodeValue===value)return;if(!r266Texts.has(node))r266Texts.set(node,node.nodeValue);node.nodeValue=value}
-function r266Restore(){for(const [el,props] of r266Styles)for(const [k,[v,p]] of props){if(v)el.style.setProperty(k,v,p);else el.style.removeProperty(k)}r266Styles.clear();for(const [n,v] of r266Texts)if(n.isConnected)n.nodeValue=v;r266Texts.clear()}
-function r266Layout(overlay,table){
- if(!mq.matches){r266Restore();return}
- for(const el of r266Styles.keys())if(!el.isConnected)r266Styles.delete(el);
- for(const el of r266Texts.keys())if(!el.isConnected)r266Texts.delete(el);
- const auto={height:'auto','min-height':'0','max-height':'none'};
- const wrap={'white-space':'normal','overflow-wrap':'anywhere','text-overflow':'clip','-webkit-line-clamp':'unset'};
- for(const th of table.querySelectorAll('thead th.ct-fundo')){
-  r266Style(th,{...auto,position:'relative','vertical-align':'top',padding:'7px 6px','box-sizing':'border-box'});
-  for(const el of th.querySelectorAll('.ct-fundo-nome,.ct-fundo-doc-v755,.ct-fundo-doc-label-v755,.r249-compare-commercial,.r254-bulletin'))r266Style(el,{...auto,...wrap,display:'block',position:'static',margin:'3px 0',padding:'0','max-width':'100%','align-self':'start'});
-  const name=th.querySelector('.ct-fundo-nome');r266Style(name,{'padding-right':'24px'});
-  for(const el of th.querySelectorAll('.ct-fundo-meta-v756,.ct-fundo-meta-left-v756'))r266Style(el,{...auto,display:'flex','flex-direction':'column','justify-content':'flex-start','align-items':'flex-start',position:'static',inset:'auto',gap:'2px',margin:'3px 0 0',padding:'0','min-width':'0','max-width':'100%','flex':'0 0 auto'});
-  for(const el of th.querySelectorAll('.ct-fundo-cat')){r266Style(el,{...auto,...wrap,'box-sizing':'border-box','max-width':'100%','min-width':'0',width:'auto','text-transform':'none',overflow:'visible','font-size':'10px'});const key=el.textContent.trim().toUpperCase();const label=r262Categories[key]||({'RF':'Renda fixa','RF REF.':'RF referenciado','RF CURTO':'RF curto prazo'})[key];if(label&&el.childNodes.length===1&&el.firstChild.nodeType===3)r266Text(el.firstChild,label)}
-  r266Style(th.querySelector('.ct-remove'),{position:'absolute',top:'2px',right:'2px',bottom:'auto',left:'auto',width:'24px','min-width':'24px',height:'32px','min-height':'32px',padding:'0',margin:'0','z-index':'3'});
- }
- const legend=overlay.querySelector('#radarCompareLegendR210'),pager=overlay.querySelector('#mc882Pager');
- r266Style(legend,{...auto,position:'relative',inset:'auto',display:'flex','flex-wrap':'wrap','flex':'0 0 auto','align-content':'start',gap:'0 5px',padding:'0 10px',margin:'0',overflow:'visible'});
- r266Style(legend?.querySelector('.radar-compare-explanation'),{...auto,position:'static',flex:'0 0 100%',...wrap,margin:'0 0 6px'});
- r266Style(pager,{...auto,position:'relative',inset:'auto',flex:'0 0 auto','min-height':'44px',margin:'0',transform:'none'});
- const toggle=overlay.querySelector('#mc866InsightsToggle');if(toggle?.firstChild?.nodeType===3)r266Text(toggle.firstChild,'Destaques · todos os fundos');
-}
-
 const r266Styles=new Map(),r266Text=new Map();
 function r266Style(el,props){if(!el)return;let saved=r266Styles.get(el);if(!saved){saved=new Map();r266Styles.set(el,saved)}for(const [key,value] of Object.entries(props)){if(!saved.has(key))saved.set(key,[el.style.getPropertyValue(key),el.style.getPropertyPriority(key)]);if(el.style.getPropertyValue(key)!==value||el.style.getPropertyPriority(key)!=='important')el.style.setProperty(key,value,'important')}}
 function r266Set(node,value){if(!node||node.nodeValue===value)return;if(!r266Text.has(node))r266Text.set(node,{raw:node.nodeValue,applied:value});else r266Text.get(node).applied=value;node.nodeValue=value}
@@ -340,7 +314,7 @@ function r266Presentation(overlay,table){
  for(const node of r266Text.keys())if(!node.isConnected)r266Text.delete(node);
  const cats={'MM':'Multimercado','MULTIMERCADO':'Multimercado','RF':'Renda fixa','RENDA FIXA':'Renda fixa','RF CURTO PRAZO':'RF curto prazo','RF REFERENCIADO':'RF referenciado','RF SIMPLES':'RF simples','RF LONGO PRAZO':'RF longo prazo','ACOES':'Ações','AÇÕES':'Ações','FMP / PRIVATIZAÇÃO':'FMP / Privatização'};
  for(const th of table.querySelectorAll('thead th.ct-fundo')){
-  r266Style(th,{'height':'auto','min-height':'0','max-height':'none','vertical-align':'top','padding':'6px','position':'relative'});
+  r266Style(th,{'height':'auto','min-height':'0','max-height':'none','vertical-align':'top','padding':'6px','position':'relative'});for(const child of th.children){if(child.matches('.ct-remove'))continue;r266Style(child,{'height':'auto','min-height':'0','max-height':'none','min-width':'0','max-width':'100%','justify-content':'flex-start','align-content':'start','flex':'0 0 auto'});}
   const meta=th.querySelector('.ct-fundo-meta-v756'),left=th.querySelector('.ct-fundo-meta-left-v756'),remove=th.querySelector('.ct-remove'),name=th.querySelector('.ct-fundo-nome'),cat=th.querySelector('.ct-fundo-cat');
   r266Style(name,{'display':'block','height':'auto','min-height':'0','max-height':'none','white-space':'normal','overflow':'visible','overflow-wrap':'anywhere','-webkit-line-clamp':'unset','padding-right':'0','margin':'0'});
   r266Style(meta,{'position':'static','display':'grid','grid-template-columns':remove&&meta?.contains(remove)?'minmax(0,1fr) 32px':'minmax(0,1fr)','align-items':'center','gap':'3px','height':'auto','min-height':'0','max-height':'none','margin':'4px 0 0','padding':'0','inset':'auto'});
@@ -351,8 +325,8 @@ function r266Presentation(overlay,table){
   for(const el of th.querySelectorAll('.r249-compare-commercial,.r254-bulletin,.ct-fundo-doc-label-v755'))r266Style(el,{'height':'auto','min-height':'0','max-height':'none','white-space':'normal','overflow-wrap':'anywhere','overflow':'visible','margin':'2px 0','padding':'0'});
  }
  const legend=overlay.querySelector('#radarCompareLegendR210'),pager=overlay.querySelector('#mc882Pager');
- r266Style(legend,{'position':'relative','height':'auto','min-height':'0','max-height':'none','flex':'0 0 auto','overflow':'visible','margin':'0','padding':'4px 10px'});
- r266Style(legend?.querySelector('.radar-compare-explanation'),{'position':'static','height':'auto','max-height':'none','margin':'4px 0','white-space':'normal','overflow-wrap':'anywhere'});
+ r266Style(legend,{'flex-wrap':'wrap','align-content':'start','align-items':'center','gap':'0 5px','position':'relative','height':'auto','min-height':'0','max-height':'none','flex':'0 0 auto','overflow':'visible','margin':'0','padding':'4px 10px'});
+ r266Style(legend?.querySelector('.radar-compare-explanation'),{'flex':'0 0 100%','position':'static','height':'auto','max-height':'none','margin':'4px 0','white-space':'normal','overflow-wrap':'anywhere'});
  r266Style(pager,{'position':'relative','inset':'auto','height':'auto','min-height':'44px','max-height':'none','flex':'0 0 auto','margin':'0','transform':'none'});
  for(const tr of table.querySelectorAll('tbody tr')){
   const label=tr.querySelector('.ct-indicator-label-v757');if(!label)continue;
@@ -367,7 +341,7 @@ function setupOverlay(){
  if(!overlay||!insights||!table)return;
  const open=overlay.classList.contains('open');
  if(!resultMq.matches||!open){
-  r266Restore();r266Restore();r2652Restore();r263Restore();r254DocumentRestore(table);mc879RestoreLabels();mc878Clean(overlay);r262Restore();
+  r266Restore();r2652Restore();r263Restore();r254DocumentRestore(table);mc879RestoreLabels();mc878Clean(overlay);r262Restore();
   if(resultHistory){resultHistory=false;if(!resultBack&&!open)window.__mobileHistoryV932875?.close('compare-result');}
   resultBack=false;
   insights.querySelector('#mc866InsightsToggle')?.remove();
@@ -406,7 +380,7 @@ function setupOverlay(){
   toggle.setAttribute('aria-controls',grid.id);toggle.setAttribute('aria-expanded',String(insightsOpen));
   insights.setAttribute('data-mc866-ready','');insights.toggleAttribute('data-mc866-expanded',insightsOpen);
  }
- mc878Result(overlay,table);mc879SyncLabels(table);r254DocumentSync(table);if(mq.matches){r263Presentation(overlay,table);r262Result(overlay,table);r266Presentation(overlay,table);}else{r266Restore();r263Restore();r262Restore();}
+ mc878Result(overlay,table);mc879SyncLabels(table);r254DocumentSync(table);if(mq.matches){r263Presentation(overlay,table);r266Presentation(overlay,table);}else{r266Restore();r263Restore();r262Restore();}
  const scroller=overlay.querySelector('.compar-scroll');
  if(scroller){
   let hint=overlay.querySelector('#mc866ScrollHint');
@@ -422,7 +396,7 @@ function init(){
  const workspace=$('comparWorkspaceV723'),overlay=$('comparOverlay'),insights=$('comparInsightsV728');
  const count=$('comparWorkspaceAsideCountV758');
  if(count)new MutationObserver(schedule).observe(count,{childList:true,subtree:true,characterData:true});
- if(overlay)new MutationObserver(schedule).observe(overlay,{attributes:true,attributeFilter:['class']});
+ if(overlay)new MutationObserver(schedule).observe(overlay,{attributes:true,attributeFilter:['class'],childList:true});
  if(insights)new MutationObserver(schedule).observe(insights,{childList:true,subtree:true});
  const table=$('comparTable');if(table)new MutationObserver(schedule).observe(table,{childList:true,subtree:true,characterData:true});
  if(workspace)new MutationObserver(schedule).observe(workspace,{childList:true,subtree:true});
