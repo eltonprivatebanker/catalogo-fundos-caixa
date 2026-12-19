@@ -361,7 +361,7 @@ document.documentElement.classList.add(
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
 <meta name="radar-app-release" content="1.0.0" data-revision="R269" data-date="2026-12-18"/>
-<meta name="radar-desktop-release" content="1.0.0" data-revision="D48.1" data-date="2026-12-19"/>
+<meta name="radar-desktop-release" content="1.0.0" data-revision="D49" data-date="2026-12-19"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -18907,13 +18907,73 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
       const page=Math.floor(index/Math.max(1,perPage))+1;if(currentPage!==page){currentPage=page;render();}
       button=by('tableBody')?.querySelector('.exp-btn[data-idx="'+index+'"]');
      }
-     if(button){if(typeof expandedRows==='undefined'||!expandedRows.has(index))button.click();return;}
+     if(button){if(typeof expandedRows==='undefined'||!expandedRows.has(index))button.click();else d49Record(results()[index]);return;}
     }
    }
    if(performance.now()-begin<1800)setTimeout(expand,60);
    else if(typeof showToast==='function')showToast('Não foi possível expandir este fundo. Confira os resultados da busca.');
   }
   setTimeout(expand,340);
+ }
+
+ // D49 — histórico local de aberturas reais, sem requisições e sem alterar filtros.
+ const d49StorageKey='radar_recentes_v1';
+ let d49StorageBlocked=false;
+ const d49Key=r=>{const c=code(r),n=cnpj(r);return c||n.length===14?JSON.stringify([c,n.length===14?n:'']):'';};
+ function d49Read(){
+  if(d49StorageBlocked)return [];
+  try{
+   const data=JSON.parse(localStorage.getItem(d49StorageKey)||'[]');
+   return Array.isArray(data)?[...new Set(data.filter(v=>typeof v==='string'&&v.length>0&&v.length<100))].slice(0,5):[];
+  }catch(_){d49StorageBlocked=true;return [];}
+ }
+ function d49Write(keys){
+  if(d49StorageBlocked)return false;
+  try{localStorage.setItem(d49StorageKey,JSON.stringify(keys.slice(0,5)));return true;}
+  catch(_){d49StorageBlocked=true;return false;}
+ }
+ function d49Resolve(keys){
+  const map=new Map();
+  for(const r of rows()){const key=d49Key(r);if(!key)continue;map.set(key,map.has(key)?null:r);}
+  return keys.map(key=>({key,row:map.get(key)})).filter(item=>item.row);
+ }
+ function d49Record(r){
+  if(!d48Desktop()||view()!=='catalogo'||!r||d49StorageBlocked)return;
+  const key=d49Key(r);if(!key||d49Resolve([key]).length!==1)return;
+  const previous=d49Read();if(d49StorageBlocked)return;
+  const next=[key,...previous.filter(v=>v!==key)].slice(0,5);
+  if(JSON.stringify(previous)!==JSON.stringify(next))d49Write(next);
+ }
+ // Captura somente o botão de expansão real: o motor legado detém toda a navegação/renderização.
+ // Verificar depois do evento porque o listener original altera expandedRows sincronicamente.
+ document.addEventListener('click',e=>{
+  if(!d48Desktop()||view()!=='catalogo'||!e.target?.closest)return;
+  const exp=e.target.closest('#tableBody .exp-btn[data-idx]');
+  if(!exp||typeof expandedRows==='undefined')return;
+  const index=Number(exp.dataset.idx);if(!Number.isInteger(index)||index<0||expandedRows.has(index))return;
+  const r=results()[index];if(!r)return;const key=identity(r);
+  setTimeout(()=>{if(d48Desktop()&&view()==='catalogo'&&expandedRows.has(index)&&results()[index]&&identity(results()[index])===key)d49Record(r);},0);
+ },true);
+ function d49SyncRecent(){
+  if(!d48Desktop()||view()!=='inicio')return;
+  const bar=by('d49HomeActions'),input=by('desktopHomeQueryD01');if(!bar||!input)return;
+  const stored=d49Read(),resolved=rows().length?d49Resolve(stored):[];
+  if(rows().length&&resolved.length!==stored.length&&!d49StorageBlocked)d49Write(resolved.map(item=>item.key));
+  const recent=d49StorageBlocked?[]:resolved;
+  const signature=JSON.stringify(recent.map(({key,row})=>[key,name(row),codeLabel(row)]));
+  if(bar.dataset.d49Signature===signature)return;bar.dataset.d49Signature=signature;
+  bar.replaceChildren();const label=el('span',recent.length?'Recentes:':'Exemplos:','d49-label');bar.append(label);
+  if(!recent.length){
+   ['Diamante','Unique','0088'].forEach(q=>examplesBtn(q));return;
+  }
+  function examplesBtn(q){bar.append(btn(q,()=>{if(!d48Desktop()||view()!=='inicio')return;const found=matches(q);if(found.length===1){d48OpenFund(found[0]);return;}input.value=q;input.focus();d48Wanted=true;d48Select(-1);syncHome();}));}
+  for(const {key,row} of recent){
+   const full=name(row),short=typeof catalogShortFundNameV594==='function'?catalogShortFundNameV594(full):full;
+   const chip=btn(short||full,()=>{if(!d48Desktop()||view()!=='inicio')return;const current=d49Resolve([key])[0]?.row;if(current)d48OpenFund(current);else d49SyncRecent();},'d49-recent-chip');
+   chip.title=[full,codeLabel(row)].filter(Boolean).join(' · ');chip.setAttribute('aria-label',chip.title);bar.append(chip);
+  }
+  const clear=btn('Limpar',()=>{if(!d48Desktop()||view()!=='inicio')return;try{localStorage.removeItem(d49StorageKey);}catch(_){d49StorageBlocked=true;}d49SyncRecent();},'d49-clear');
+  clear.title='Limpar histórico local de fundos recentes';clear.setAttribute('aria-label',clear.title);bar.append(clear);
  }
  function d48Mount(){
   const host=by('v875-home');if(!host)return;
@@ -18929,8 +18989,7 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
   const status=el('p');status.id='desktopHomeStatusD01';status.setAttribute('role','status');
   const list=el('div');list.id='desktopHomeResultsD01';list.setAttribute('role','listbox');list.setAttribute('aria-label','Sugestões de fundos');
   dropdown.append(status,list);field.append(input,shortcut,dropdown);const submit=el('button','Buscar');submit.type='submit';form.append(field,submit);
-  const examples=el('div','','d01-actions');examples.append(el('span','Exemplos:'));
-  ['Diamante','Unique','0088'].forEach(q=>examples.append(btn(q,()=>{if(!d48Desktop()||view()!=='inicio')return;const found=matches(q);if(found.length===1){d48OpenFund(found[0]);return;}input.value=q;input.focus();d48Wanted=true;d48Select(-1);syncHome();})));
+  const examples=el('div','','d01-actions');examples.id='d49HomeActions';
   form.addEventListener('submit',e=>{e.preventDefault();if(!d48Desktop()||view()!=='inicio')return;const q=input.value.trim();d48Close();if(q)open(q,true);else input.focus();});
   input.addEventListener('input',()=>{d48Wanted=!!input.value.trim();d48Select(-1);syncHome();});
   input.addEventListener('focus',()=>{if(input.value.trim()){d48Wanted=true;syncHome();}});
@@ -18952,7 +19011,7 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
    d48Cards(false);const old=by('desktopHomeSearchD01');if(old?.dataset.d48Search==='true'){old.remove();lastHome='';}
    syncHomeLegacy();return;
   }
-  d48Cards(true);d48Mount();
+  d48Cards(true);d48Mount();d49SyncRecent();
   const input=by('desktopHomeQueryD01'),status=by('desktopHomeStatusD01'),list=by('desktopHomeResultsD01'),dropdown=by('d48HomeDropdown');
   if(!input||!status||!list||!dropdown)return;
   const q=input.value.trim();if(!q||!d48Wanted){d48Close();return;}
@@ -21215,6 +21274,15 @@ html.v875-real[data-d06-desktop][data-v875-view="inicio"]:not([data-mobile-found
 html.v875-real[data-d06-desktop][data-v875-view="inicio"]:not([data-mobile-foundation-v932860]) body #v875-home .v875-bottom-note{display:none!important}
 }
 @media(min-width:821px) and (prefers-reduced-motion:reduce){html.v875-real[data-d06-desktop][data-v875-view="inicio"]:not([data-mobile-foundation-v932860]) body #v875-home .v875-workgrid > .v875-workcard{transition:none!important}}
+</style>
+<style id="desktop-d49-recentes-style">
+@media(min-width:821px){
+html.v875-real[data-d06-desktop][data-v875-view="inicio"]:not([data-mobile-foundation-v932860]) body #desktopHomeSearchD01[data-d48-search] #d49HomeActions{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;min-width:0!important;gap:6px!important}
+html.v875-real[data-d06-desktop][data-v875-view="inicio"]:not([data-mobile-foundation-v932860]) body #desktopHomeSearchD01[data-d48-search] #d49HomeActions .d49-label{flex:0 0 auto!important;white-space:nowrap!important}
+html.v875-real[data-d06-desktop][data-v875-view="inicio"]:not([data-mobile-foundation-v932860]) body #desktopHomeSearchD01[data-d48-search] #d49HomeActions .d49-recent-chip{flex:0 1 auto!important;min-width:0!important;max-width:210px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html.v875-real[data-d06-desktop][data-v875-view="inicio"]:not([data-mobile-foundation-v932860]) body #desktopHomeSearchD01[data-d48-search] #d49HomeActions .d49-clear{flex:0 0 auto!important;white-space:nowrap!important;margin-inline-start:auto!important;background:transparent!important;border-color:transparent!important;min-height:32px!important;color:var(--d08-muted,#aebbd0)!important;padding:6px 8px!important}
+html.v875-real[data-d06-desktop][data-v875-view="inicio"]:not([data-mobile-foundation-v932860]) body #desktopHomeSearchD01[data-d48-search] #d49HomeActions .d49-clear:hover{color:var(--d08-accent,#e5a93c)!important;border-color:#725b36!important}
+}
 </style>
 </body>
 </html>
