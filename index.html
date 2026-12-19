@@ -12371,11 +12371,27 @@ function organize(body,n){
  if(rows.length!==11||rows.some(r=>r.cells.length!==n+1)||rows.some(r=>!r.querySelector('.ct-indicator-label-v757')))return;
  const original=rows.map(r=>clean(Array.from(r.querySelector('.ct-indicator-label-v757').childNodes).filter(node=>node.nodeType===3).map(node=>node.textContent).join(' ')));
  if(!/^Perfil de risco$/i.test(original[0])||original[1]!=='CNPJ'||!/^Data de início/i.test(original[2])||!/^Taxa/i.test(original[3])||!/^Aplicação/i.test(original[4])||!/^Retorno/i.test(original[5])||!/^Pagamento/i.test(original[10]))return;
- const groups=[['Rentabilidade',rows.slice(5,9)],['Custos e acesso',rows.slice(3,5)],['Liquidez',rows.slice(9,11)],['Perfil de risco',[rows[0]]],['Informações cadastrais',rows.slice(1,3),true]];
+ const groups=[['Rentabilidade',rows.slice(5,9)],['Custos e acesso',rows.slice(3,5)],['Liquidez (resgate)',rows.slice(9,11)],['Perfil de risco',[rows[0]]],['Informações cadastrais',rows.slice(1,3),true]];
  const bands=[];state={body,rows,bands,cad:rows.slice(1,3)};
+ // R266.5: read only the SIART already present in the selected fund records.
+ const codes=Array.from(table.querySelectorAll('thead th.ct-fundo')).map(th=>{
+  const match=String(th.querySelector('.ct-remove')?.getAttribute('onclick')||'').match(/^comparRemover\((\d+)\)$/);
+  const record=match&&typeof allRows!=='undefined'?allRows[Number(match[1])]:null;
+  for(const raw of [record?.['Código SIART'],record?.['Codigo SIART'],record?.SIART,record?.codfundo,record?.__fundosMeta?.codfundo]){
+   const value=String(raw??'').trim();if(/^\d{1,12}$/.test(value))return value.padStart(4,'0');
+  }
+  return '';
+ });
+ let siartRow=null;
+ if(codes.some(Boolean)){
+  siartRow=element('tr');siartRow.setAttribute('data-r2665-siart','');siartRow.setAttribute('data-mc880-row','');
+  const td=element('td');td.className='ct-campo';const label=element('span','Código SIART');label.className='ct-indicator-label-v757';label.dataset.mc882Short='Código SIART';td.append(label);siartRow.append(td);
+  for(const code of codes){const cell=element('td');cell.className='ct-val';const wrap=element('span');wrap.className='ct-value-wrap-v757';const value=element('span',code||'—');value.className='ct-cell-text-v728';wrap.append(value);cell.append(wrap);siartRow.append(cell);}
+  state.cad.splice(1,0,siartRow);bands.push(siartRow);
+ }
  for(const [name,items,collapsible] of groups){
   const header=band(name,n+1,collapsible);bands.push(header);body.append(header);
-  for(const row of items){row.setAttribute('data-mc880-row','');if(collapsible)row.toggleAttribute('data-mc880-collapsed',!cadastro);body.append(row);}
+  for(const row of items){row.setAttribute('data-mc880-row','');if(collapsible)row.toggleAttribute('data-mc880-collapsed',!cadastro);body.append(row);if(collapsible&&row===rows[1]&&siartRow){siartRow.toggleAttribute('data-mc880-collapsed',!cadastro);body.append(siartRow);}}
  }
 }
 function extraCard(grid,key,label,value,detail){
@@ -12474,7 +12490,15 @@ html.v875-real[data-v875-view="comparador"] body #v877-stage #comparWorkspaceV72
 'use strict';
 const mq=matchMedia('(max-width:820px), (pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)'),wmq=matchMedia('(max-width:820px)');
 let overlay,table,scroll,workspace,pager,left,right,caption,frame=0,timer=0,header=null,layout=null,resize=null;
-const originals=new Map(), headerOriginals=new Map(), shortLabels=[['Perfil de risco','Classificação'],['CNPJ','CNPJ'],['Data de início','Início'],['Taxa','Taxa de adm.'],['Aplicação','Aplicação mínima'],['Retorno mês','Mês atual'],['Retorno no mês','Mês atual'],['Retorno ano','No ano'],['Retorno no ano','No ano'],['Retorno 12M','12 meses'],['Retorno em 12 meses','12 meses'],['% do CDI','% CDI · 12M'],['Conversão','Cotização'],['Pagamento','Pagamento']];
+const originals=new Map(), headerOriginals=new Map(), shortLabels=[['Perfil de risco','Grau de risco'],['CNPJ','CNPJ'],['Data de início','Início do fundo'],['Taxa','Taxa adm. (a.a.)'],['Aplicação','Aplicação mínima'],['Retorno mês','No mês'],['Retorno no mês','No mês'],['Retorno ano','No ano'],['Retorno no ano','No ano'],['Retorno 12M','Últimos 12M'],['Retorno em 12 meses','Últimos 12M'],['% do CDI','% do CDI (12M)'],['Conversão','Cotização (resgate)'],['Pagamento','Liquidação (crédito)']];
+const liquidityOriginals=new Map();let footerObserver=null,footerTarget=null;
+function liquidityCopy(){
+ for(const [node,entry] of liquidityOriginals)if(!node.isConnected||node.nodeValue!==entry.applied)liquidityOriginals.delete(node);
+ for(const el of table.querySelectorAll('tbody tr:has([data-mc882-short="Cotização (resgate)"]),tbody tr:has([data-mc882-short="Liquidação (crédito)"])'))for(const value of el.querySelectorAll('.ct-cell-text-v728'))for(const node of value.childNodes){if(node.nodeType!==3||liquidityOriginals.has(node))continue;const raw=node.nodeValue,applied=raw.replace(/(D\+\d+)\s*\(\s*d\.?\s*u\.?\s*\)/gi,'$1 d.u.');if(raw!==applied){liquidityOriginals.set(node,{raw,applied});node.nodeValue=applied;}}
+}
+function restoreLiquidity(){for(const [node,entry] of liquidityOriginals)if(node.isConnected&&node.nodeValue===entry.applied)node.nodeValue=entry.raw;liquidityOriginals.clear();}
+function footerSpace(){const target=overlay.querySelector('#mc866InsightsToggle');if(target!==footerTarget){footerObserver?.disconnect();footerTarget=target;if(target&&typeof ResizeObserver==='function'){footerObserver=new ResizeObserver(footerSpace);footerObserver.observe(target);}}const height=target?.getBoundingClientRect().height||0;const value=Math.ceil(height)+'px';if(scroll.style.getPropertyValue('--r2665-footer-height')!==value)scroll.style.setProperty('--r2665-footer-height',value);}
+
 function labels(){
  for(const el of table.querySelectorAll('.ct-indicator-label-v757')){
   const name=Array.from(el.childNodes).filter(n=>n.nodeType===3).map(n=>n.nodeValue).join(' ').trim();
@@ -12542,7 +12566,7 @@ function makePager(){
 }
 function reset(){
  if(!overlay.hasAttribute('data-mc882'))return;
- clearTimeout(timer);restoreHeaderCopy();overlay.removeAttribute('data-mc882');table.removeAttribute('data-mc882-sized');scroll.style.removeProperty('--mc882-label');
+ clearTimeout(timer);restoreHeaderCopy();restoreLiquidity();footerObserver?.disconnect();footerObserver=null;footerTarget=null;scroll.style.removeProperty('--r2665-footer-height');overlay.removeAttribute('data-mc882');table.removeAttribute('data-mc882-sized');scroll.style.removeProperty('--mc882-label');
  for(const k of ['--mc882-label','--mc882-fund','--mc882-total'])table.style.removeProperty(k);
  table.querySelectorAll('[data-mc882-short]').forEach(el=>el.removeAttribute('data-mc882-short'));
  pager?.remove();pager=null;layout=null;header=null;
@@ -12552,9 +12576,9 @@ function sync(){
  if(!mq.matches||!overlay.classList.contains('open')||overlay.dataset.v826Bound==='1'){reset();return;}
  const h=table.querySelector('thead tr'),n=h?.querySelectorAll('th.ct-fundo').length||0;if(!n)return;
  const width=scroll.clientWidth;if(width<=0)return;
- overlay.setAttribute('data-mc882','');labels();headerCopy();
+ overlay.setAttribute('data-mc882','');labels();headerCopy();liquidityCopy();footerSpace();
  if(!pager||!pager.isConnected)makePager();
- const label=Math.max(88,Math.min(112,Math.floor(width*.27))),visible=Math.min(n,width>=320?2:1),fund=(width-label)/visible,total=label+fund*n;
+ const label=134,fund=Math.max(140,(width-label)/Math.min(n,2)),visible=Math.max(1,Math.min(n,Math.floor((width-label)/fund+.001))),total=label+fund*n;
  const changed=header!==h||layout?.width!==width||layout?.n!==n;
  if(changed){
   const prior=header===h?current():0;
@@ -12565,7 +12589,7 @@ function sync(){
  pager.hidden=n<=visible;update();
 }
 function schedule(){if(!frame)frame=requestAnimationFrame(sync);}
-function onScroll(){update();clearTimeout(timer);if(!layout||layout.n<=layout.visible)return;timer=setTimeout(()=>{if(!layout||!mq.matches)return;const p=offsets(),target=p[current()];if(Number.isFinite(target)&&Math.abs(scroll.scrollLeft-target)>2)scroll.scrollTo({left:target,behavior:'instant'});},160);}
+function onScroll(){update();}
 function init(){
  overlay=document.getElementById('comparOverlay');table=document.getElementById('comparTable');workspace=document.getElementById('comparWorkspaceV723');scroll=overlay?.querySelector('.compar-scroll');if(!overlay||!table||!workspace||!scroll)return;
  new MutationObserver(schedule).observe(overlay,{attributes:true,attributeFilter:['class']});
@@ -18049,8 +18073,8 @@ html.v875-real[data-v875-view="mercado"][data-v875-market="comparar"] body #sec-
 <style id="radar-mobile-cdi-neutral-r207">
 /* R207 — CDI é referência comparativa, não sinal de qualidade. Somente mobile. */
 @media (max-width:820px), (pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px){
-html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc866-mobile] #comparTable#comparTable#comparTable#comparTable#comparTable#comparTable tbody tr:has(.ct-indicator-label-v757[data-mc882-short="% CDI · 12M"]) td.ct-val,
-html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc866-mobile] #comparTable#comparTable#comparTable#comparTable#comparTable#comparTable tbody tr:has(.ct-indicator-label-v757[data-mc882-short="% CDI · 12M"]) td.ct-val .ct-cell-text-v728{
+html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc866-mobile] #comparTable#comparTable#comparTable#comparTable#comparTable#comparTable tbody tr:has(.ct-indicator-label-v757[data-mc882-short="% do CDI (12M)"]) td.ct-val,
+html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc866-mobile] #comparTable#comparTable#comparTable#comparTable#comparTable#comparTable tbody tr:has(.ct-indicator-label-v757[data-mc882-short="% do CDI (12M)"]) td.ct-val .ct-cell-text-v728{
  color:var(--radar-text,#dce5f5)!important;
 }
 }
@@ -18174,7 +18198,7 @@ html[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay#comparOve
 html[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc866-mobile] #comparTable tbody .ct-best-trophy-v757 svg{display:none!important}
 html[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc866-mobile] #comparTable tbody .ct-best-trophy-v757::before{content:""!important;display:block!important;width:5px!important;height:5px!important;border-radius:50%!important;background:currentColor!important}
 html[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc866-mobile] #comparTable tbody td[data-mc880-tie] :is(.ct-best-trophy-v757,.ct-best-mark-v731,.comp-ux-best){display:none!important}
-html[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc866-mobile] #comparTable tbody tr:has(.ct-indicator-label-v757[data-mc882-short="% CDI · 12M"]) td.ct-val, html[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc866-mobile] #comparTable tbody tr:has(.ct-indicator-label-v757[data-mc882-short="% CDI · 12M"]) td.ct-val .ct-cell-text-v728{color:var(--radar-text,#e5edf8)!important}
+html[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc866-mobile] #comparTable tbody tr:has(.ct-indicator-label-v757[data-mc882-short="% do CDI (12M)"]) td.ct-val, html[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc866-mobile] #comparTable tbody tr:has(.ct-indicator-label-v757[data-mc882-short="% do CDI (12M)"]) td.ct-val .ct-cell-text-v728{color:var(--radar-text,#e5edf8)!important}
 html[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc866-mobile] #radarCompareLegendR210{display:block!important;box-sizing:border-box!important;padding:4px 10px!important;color:var(--radar-muted,#aebbd0)!important;background:var(--radar-surface,#131a28)!important;font:400 10px/1.35 Inter,system-ui,sans-serif!important;margin:0!important}
 html[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay.open[data-mc866-mobile] #radarCompareLegendR210 .radar-compare-dot{display:inline-block!important;width:5px!important;height:5px!important;border-radius:50%!important;background:var(--radar-accent,#82b8dc)!important;margin:0 4px 1px 0!important}
 
@@ -18267,7 +18291,7 @@ function init(){
  const scroll=overlay.querySelector('.compar-scroll');if(!scroll)return;
  legend=document.createElement('div');legend.id='radarCompareLegendR210';legend.hidden=true;
  const dot=document.createElement('span');dot.className='radar-compare-dot';dot.setAttribute('aria-hidden','true');
- const label=document.createElement('span');label.className='radar-compare-legend-text';label.textContent='Destaque entre os fundos comparados';
+ const label=document.createElement('span');label.className='radar-compare-legend-text';label.textContent='Melhor parâmetro destacado';
  const help=document.createElement('button');help.type='button';help.className='radar-compare-help';help.textContent='ⓘ';help.setAttribute('aria-label','Entenda os destaques do comparativo');help.setAttribute('aria-expanded','false');help.setAttribute('aria-controls','radarCompareExplanationR211');
  const explanation=document.createElement('span');explanation.id='radarCompareExplanationR211';explanation.className='radar-compare-explanation';explanation.hidden=true;explanation.textContent='O destaque identifica o melhor valor de um indicador entre os fundos selecionados. Não indica superioridade do fundo nem constitui recomendação de investimento.';
  help.addEventListener('click',()=>{explanation.hidden=!explanation.hidden;help.setAttribute('aria-expanded',String(!explanation.hidden));});
@@ -21457,7 +21481,34 @@ html[data-mobile-foundation-v932860] body #comparOverlay.open[data-mc866-mobile]
 html[data-mobile-foundation-v932860] body #comparOverlay.open[data-mc866-mobile] #comparTable thead th.ct-fundo{position:sticky!important;top:0!important;z-index:4!important;background:var(--radar-surface,#131a28)!important;background-image:none!important}
 html[data-mobile-foundation-v932860] body #comparOverlay.open[data-mc866-mobile] #comparTable tbody td.ct-campo{top:auto!important;bottom:auto!important;z-index:2!important}
 html[data-mobile-foundation-v932860] body #comparOverlay.open[data-mc866-mobile] #comparTable{border-collapse:separate!important;border-spacing:0!important}
-html[data-mobile-foundation-v932860] body #comparOverlay.open[data-mc866-mobile] #comparTable tbody .ct-indicator-label-v757[data-mc882-short="Taxa de adm."]::before{overflow-wrap:normal!important;word-break:normal!important}
+html[data-mobile-foundation-v932860] body #comparOverlay.open[data-mc866-mobile] #comparTable tbody .ct-indicator-label-v757[data-mc882-short="Taxa adm. (a.a.)"]::before{overflow-wrap:normal!important;word-break:normal!important}
+}
+</style>
+
+<style id="mobile-comparator-r2665-layout">
+/* R266.5: same early important layer, avoiding another legacy specificity escalation. */
+@layer mobile-compare-alignment-r2664 {
+@media (max-width:820px), (pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px){
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] .compar-scroll{min-height:0!important;overflow:auto!important;overscroll-behavior:contain!important;scroll-snap-type:x proximity!important;padding-bottom:calc(var(--r2665-footer-height,40px) + env(safe-area-inset-bottom,0px))!important;scroll-padding-bottom:calc(var(--r2665-footer-height,40px) + env(safe-area-inset-bottom,0px))!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparTable{border-collapse:separate!important;border-spacing:0!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparTable :is(thead,thead tr){position:static!important;top:auto!important;z-index:auto!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparTable thead th{position:sticky!important;top:0!important;bottom:auto!important;z-index:5!important;background:var(--radar-surface,#131a28)!important;background-image:none!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparTable thead th.ct-campo{left:0!important;z-index:7!important;background:var(--radar-control,#101724)!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparTable thead th.ct-fundo{left:auto!important;right:auto!important;z-index:5!important;padding:7px 6px!important;vertical-align:top!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparTable tbody td.ct-campo{position:sticky!important;left:0!important;top:auto!important;bottom:auto!important;z-index:2!important;background:var(--radar-control,#101724)!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparTable tbody tr[data-mc880-band]>th{z-index:1!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparTable :is(th,td).ct-campo{hyphens:none!important;word-break:normal!important;overflow-wrap:normal!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparTable tbody .ct-indicator-label-v757[data-mc882-short]{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:6px!important;width:100%!important;min-width:0!important;hyphens:none!important;word-break:normal!important;overflow-wrap:normal!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparTable tbody .ct-indicator-label-v757[data-mc882-short]::before{content:attr(data-mc882-short)!important;display:block!important;flex:1 1 0!important;min-width:0!important;hyphens:none!important;word-break:normal!important;overflow-wrap:normal!important;font:500 11px/1.35 Inter,system-ui,sans-serif!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparTable tbody .ct-indicator-label-v757 .ct-help-v757{flex:0 0 16px!important;flex-shrink:0!important;width:16px!important;min-width:16px!important;margin:0!important;align-self:center!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparTable tbody tr:has(:is([data-mc882-short="No mês"],[data-mc882-short="No ano"],[data-mc882-short="Últimos 12M"],[data-mc882-short="% do CDI (12M)"],[data-mc882-short="Taxa adm. (a.a.)"],[data-mc882-short="Aplicação mínima"],[data-mc882-short="Cotização (resgate)"],[data-mc882-short="Liquidação (crédito)"])) td.ct-val .ct-value-wrap-v757{position:relative!important;display:flex!important;width:100%!important;box-sizing:border-box!important;padding-right:11px!important;gap:0!important;justify-content:flex-end!important;align-items:center!important;text-align:right!important;font-variant-numeric:tabular-nums!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparTable tbody tr:has(:is([data-mc882-short="No mês"],[data-mc882-short="No ano"],[data-mc882-short="Últimos 12M"],[data-mc882-short="% do CDI (12M)"],[data-mc882-short="Taxa adm. (a.a.)"],[data-mc882-short="Aplicação mínima"],[data-mc882-short="Cotização (resgate)"],[data-mc882-short="Liquidação (crédito)"])) td.ct-val .ct-value-wrap-v757::after{content:none!important;display:none!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparTable tbody tr:has(:is([data-mc882-short="No mês"],[data-mc882-short="No ano"],[data-mc882-short="Últimos 12M"],[data-mc882-short="% do CDI (12M)"],[data-mc882-short="Taxa adm. (a.a.)"],[data-mc882-short="Aplicação mínima"],[data-mc882-short="Cotização (resgate)"],[data-mc882-short="Liquidação (crédito)"])) td.ct-val .ct-value-wrap-v757>.ct-best-trophy-v757{position:absolute!important;right:0!important;top:50%!important;transform:translateY(-50%)!important;width:7px!important;min-width:7px!important;margin:0!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparTable tbody td[data-mc880-tie] .ct-best-trophy-v757{display:none!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparTable tbody tr:has([data-mc882-short="CNPJ"]) .ct-cell-text-v728{font-size:10.5px!important;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #radarCompareLegendR210 .radar-compare-legend-text{white-space:nowrap!important;overflow-wrap:normal!important;font-size:11px!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #radarCompareLegendR210:not([hidden]){gap:4px 6px!important;padding:3px 8px!important}
+}
 }
 </style>
 </body>
