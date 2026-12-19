@@ -308,7 +308,7 @@ function r263Presentation(overlay,table){
 const r266Styles=new Map(),r266Text=new Map();
 function r266Style(el,props){if(!el)return;let saved=r266Styles.get(el);if(!saved){saved=new Map();r266Styles.set(el,saved)}for(const [key,value] of Object.entries(props)){if(!saved.has(key))saved.set(key,[el.style.getPropertyValue(key),el.style.getPropertyPriority(key)]);if(el.style.getPropertyValue(key)!==value||el.style.getPropertyPriority(key)!=='important')el.style.setProperty(key,value,'important')}}
 function r266Set(node,value){if(!node||node.nodeValue===value)return;if(!r266Text.has(node))r266Text.set(node,{raw:node.nodeValue,applied:value});else r266Text.get(node).applied=value;node.nodeValue=value}
-function r266Restore(){for(const [el,props] of r266Styles)if(el.isConnected)for(const [key,[value,priority]] of props){if(value)el.style.setProperty(key,value,priority);else el.style.removeProperty(key)}r266Styles.clear();for(const [node,v] of r266Text)if(node.isConnected&&node.nodeValue===v.applied)node.nodeValue=v.raw;r266Text.clear()}
+function r266Restore(){document.querySelectorAll('#comparTable [data-r2663-align]').forEach(el=>el.removeAttribute('data-r2663-align'));for(const [el,props] of r266Styles)if(el.isConnected)for(const [key,[value,priority]] of props){if(value)el.style.setProperty(key,value,priority);else el.style.removeProperty(key)}r266Styles.clear();for(const [node,v] of r266Text)if(node.isConnected&&node.nodeValue===v.applied)node.nodeValue=v.raw;r266Text.clear()}
 function r266Presentation(overlay,table){
  for(const el of r266Styles.keys())if(!el.isConnected)r266Styles.delete(el);
  for(const node of r266Text.keys())if(!node.isConnected)r266Text.delete(node);
@@ -323,6 +323,26 @@ function r266Presentation(overlay,table){
   if(cat)for(const node of cat.childNodes)if(node.nodeType===3){const label=cats[node.nodeValue.trim().toUpperCase()];if(label)r266Set(node,label)}
   r266Style(remove,{'position':'absolute','inset':'0 0 auto auto','width':'32px','min-width':'32px','height':'36px','min-height':'36px','margin':'0','padding':'0','float':'none','z-index':'4'});
   for(const el of th.querySelectorAll('.r249-compare-commercial,.r254-bulletin,.ct-fundo-doc-label-v755'))r266Style(el,{'height':'auto','min-height':'0','max-height':'none','white-space':'normal','overflow-wrap':'anywhere','overflow':'visible','margin':'2px 0','padding':'0'});
+ }
+ // R266.3: measure the natural content, then align metadata across all selected columns.
+ const headers=Array.from(table.querySelectorAll('thead th.ct-fundo'));
+ for(const selector of ['.ct-fundo-nome','.ct-fundo-cat']){
+  const nodes=headers.map(th=>th.querySelector(selector)).filter(Boolean);
+  for(const el of nodes)r266Style(el,{'min-height':'0'});
+  const height=Math.ceil(Math.max(0,...nodes.map(el=>el.getBoundingClientRect().height)));
+  if(height>0)for(const el of nodes)r266Style(el,{'min-height':height+'px'});
+ }
+ for(const th of headers){
+  const el=th.querySelector('.ct-fundo-doc-label-v755')||th.querySelector('.ct-fundo-nome');
+  if(el)for(const node of el.childNodes)if(node.nodeType===3)r266Set(node,node.nodeValue.replace(/\bInflacao\b/gi,'Inflação'));
+ }
+ for(const tr of table.querySelectorAll('tbody tr')){
+  const label=tr.querySelector('.ct-indicator-label-v757');if(!label)continue;
+  const labelText=Array.from(label.childNodes).filter(n=>n.nodeType===3).map(n=>n.nodeValue).join(' ').trim();
+  const next=/^(?:Cotização|Conversão)(?: do resgate)?$/i.test(labelText)?'Cotização do resgate':/^(?:Pagamento|Liquidação)(?: do resgate)?$/i.test(labelText)?'Liquidação do resgate':null;
+  if(next){for(const node of label.childNodes)if(node.nodeType===3&&node.nodeValue.trim())r266Set(node,next);if(label.hasAttribute('data-mc882-short'))label.dataset.mc882Short=next;}
+  const numeric=/^(?:Mês atual|Retorno|No ano|12 meses|%|Taxa|Aplicação|Cotização|Liquidação|Pagamento|Conversão)/i.test(labelText);
+  tr.toggleAttribute('data-r2663-align',numeric);
  }
  const legend=overlay.querySelector('#radarCompareLegendR210'),pager=overlay.querySelector('#mc882Pager');
  r266Style(legend,{'display':'flex','flex-wrap':'wrap','align-content':'start','align-items':'center','gap':'0 5px','position':'relative','height':'auto','min-height':'0','max-height':'none','flex':'0 0 auto','overflow':'visible','margin':'0','padding':'4px 10px'});
