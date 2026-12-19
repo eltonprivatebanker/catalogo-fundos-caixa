@@ -148,7 +148,7 @@ function r262Result(overlay,table){
  }
  const n=selectionCount()||table.querySelectorAll('thead th.ct-fundo').length;
  const title=overlay.querySelector('#mc866InsightsToggle');
- if(title&&n)r262Set(title,'Destaques · '+n+' fundos selecionados');
+ if(title&&n)r262Set(title,'Destaques · '+(selectionCount()||n)+' fundos selecionados');
 }
 function mc878Result(overlay,table){
  table.querySelectorAll('.ct-cell-text-v728').forEach(mc878Apply);
@@ -281,7 +281,7 @@ function r2652Presentation(overlay,table){
   }
   for(const node of label.childNodes){if(node.nodeType!==3)continue;const raw=node.nodeValue,clean=raw.trim();const next=clean==='Pagamento'?'Liquidação do resgate':clean==='Cotização'?'Cotização do resgate':null;if(next){const span=document.createElement('span');span.className='r2652-mobile-label';span.textContent=next;const orig=document.createElement('span');orig.className='r2652-original-label';orig.textContent=raw;node.replaceWith(orig,span);}}
  }
- const title=overlay.querySelector('#mc866InsightsToggle');if(title)r2652Set(title,'Destaques dos '+selectionCount()+' fundos selecionados');
+ 
  const add=overlay.querySelector('#comparQuickAddV724'); // Native selection controls remain untouched.
 }
 
@@ -302,7 +302,7 @@ function r263Presentation(overlay,table){
    const v=el.textContent.trim();if(/^R\$\s*(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d{1,2})?$/.test(v)){const [whole,decimal='']=v.split(',');r263Set(el.firstChild,whole+','+decimal.padEnd(2,'0'));}
   }
  }
- const toggle=overlay.querySelector('#mc866InsightsToggle');if(toggle){const label='Destaques do comparativo · todos os fundos';if(toggle.textContent!==label)toggle.textContent=label;}
+ 
 }
 
 function setupOverlay(){
@@ -349,7 +349,7 @@ function setupOverlay(){
   toggle.setAttribute('aria-controls',grid.id);toggle.setAttribute('aria-expanded',String(insightsOpen));
   insights.setAttribute('data-mc866-ready','');insights.toggleAttribute('data-mc866-expanded',insightsOpen);
  }
- mc878Result(overlay,table);mc879SyncLabels(table);r254DocumentSync(table);if(mq.matches)r263Presentation(overlay,table);else r263Restore();r2652Presentation(overlay,table);r262Result(overlay,table);
+ mc878Result(overlay,table);mc879SyncLabels(table);r254DocumentSync(table);if(mq.matches){r263Presentation(overlay,table);r262Result(overlay,table);}else{r263Restore();r262Restore();}
  const scroller=overlay.querySelector('.compar-scroll');
  if(scroller){
   let hint=overlay.querySelector('#mc866ScrollHint');
