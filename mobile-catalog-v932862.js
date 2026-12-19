@@ -652,7 +652,7 @@ function captureDetailIntent(event){
  const trigger=event.target?.closest?.('.fund-card-detail-btn');
  const card=trigger?.closest('.fund-card-mobile-v26');
  if(!card||!cards.contains(card))return;
- const state=detailState(card);if(state){state.open=!card.classList.contains('open');if(!state.open)mc123ReturnToFund(detailKey(card));}
+ const state=detailState(card);if(state){state.open=!card.classList.contains('open');if(mc120Mode==='lista')mc120Expanded=state.open?detailKey(card):null;if(!state.open)mc123ReturnToFund(detailKey(card));}
  schedule();
 }
 function restoreDetailState(card){
@@ -1019,7 +1019,7 @@ function mc136ProductCode(row,card){
  }
  const chip=card?.querySelector('.fund-code-chip');
  const raw=copyOriginals.get(chip)?.original??chip?.textContent??'';
- const value=valid(raw.trim().replace(/^Cód\.\s*/i,''));
+ const value=valid(raw.trim().replace(/^(?:Cód\.|SIART|SIICO)\s*/i,''));
  return value?{value,label:'Código cadastral'}:null;
 }
 function mc161CodeText(code){return (code.label==='SIICO'?'SIICO':'SIART')+' '+(typeof radarCodeDisplay==='function'?radarCodeDisplay(code.value):String(code.value).replace(/^0+(?=\d)/,'').padStart(4,'0'));}
@@ -1029,7 +1029,11 @@ function mc120Row(card){
  if(!b){b=document.createElement('button');b.type='button';b.className='mc120Row';card.prepend(b);
   b.addEventListener('click',()=>{
    if(!active()||mc120Mode!=='lista')return;
-   const collapsing=mc120Expanded===key;mc120Expanded=collapsing?null:key;sync();if(collapsing)mc123ReturnToFund(key);
+   const currentKey=detailKey(card);if(!currentKey)return;
+   const collapsing=mc120Expanded===currentKey&&card.classList.contains('open');
+   mc120Expanded=collapsing?null:currentKey;
+   const state=detailState(card);if(state){state.open=!collapsing;restoreDetailState(card);}
+   sync();if(collapsing)mc123ReturnToFund(currentKey);
   });
  }
  const full=card.querySelector('.fund-card-list-name')?.textContent.trim()||'Fundo';
@@ -1038,8 +1042,8 @@ function mc120Row(card){
  const category=mc121Category(card.querySelector('.fund-card-list-tags .cat-badge')?.textContent.trim()||'');
  const selected=!!(item&&typeof comparSet!=='undefined'&&comparSet.has(item.stable));
  const {primary:metrics,extra,appShown}=mc120Metrics(card);
- if(card.classList.contains('open')&&mc120Expanded!==key){const state=detailState(card);if(state){state.open=false;restoreDetailState(card);}}
  const expanded=mc120Expanded===key;
+ const state=detailState(card);if(state&&state.open!==expanded){state.open=expanded;restoreDetailState(card);}
  card.toggleAttribute('data-mc120-expanded',expanded);card.toggleAttribute('data-mc121-app-shown',appShown);
  let complement=card.querySelector(':scope > .mc121Complement');if(expanded){if(!complement){complement=document.createElement('div');complement.className='mc121Complement';card.querySelector('.fund-card-performance-v68')?.before(complement);}const sig=JSON.stringify(extra);if(complement.dataset.signature!==sig){complement.dataset.signature=sig;complement.replaceChildren(...extra.map(m=>{const cell=document.createElement('span'),label=document.createElement('small'),value=document.createElement('strong');label.textContent=m.label;value.textContent=m.value;value.className='mc120-'+m.sign;cell.append(label,value);return cell;}));}}else complement?.remove();
  const details=card.querySelector('.fund-card-list-expanded');if(details&&expanded&&card.classList.contains('open')){let n=details.querySelector(':scope > .mc123DetailContext');if(!n){n=document.createElement('div');n.className='mc123DetailContext';details.prepend(n);}const legal=String(item?.row?.['Razão Social']||item?.row?.Fundo||full).trim();if(n.textContent!==legal)n.textContent=legal;detailOrder(n,0,true);const head=details.querySelector('.fund-card-expanded-head');if(head)detailOrder(head,1,true);}
