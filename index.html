@@ -361,7 +361,7 @@ document.documentElement.classList.add(
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
 <meta name="radar-app-release" content="1.0.0" data-revision="R269" data-date="2026-12-18"/>
-<meta name="radar-desktop-release" content="1.0.0" data-revision="D48" data-date="2026-12-19"/>
+<meta name="radar-desktop-release" content="1.0.0" data-revision="D48.1" data-date="2026-12-19"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -18930,7 +18930,7 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
   const list=el('div');list.id='desktopHomeResultsD01';list.setAttribute('role','listbox');list.setAttribute('aria-label','Sugestões de fundos');
   dropdown.append(status,list);field.append(input,shortcut,dropdown);const submit=el('button','Buscar');submit.type='submit';form.append(field,submit);
   const examples=el('div','','d01-actions');examples.append(el('span','Exemplos:'));
-  ['Diamante','Unique','0088'].forEach(q=>examples.append(btn(q,()=>{if(!d48Desktop()||view()!=='inicio')return;input.value=q;input.focus();d48Wanted=true;d48Select(-1);syncHome();})));
+  ['Diamante','Unique','0088'].forEach(q=>examples.append(btn(q,()=>{if(!d48Desktop()||view()!=='inicio')return;const found=matches(q);if(found.length===1){d48OpenFund(found[0]);return;}input.value=q;input.focus();d48Wanted=true;d48Select(-1);syncHome();})));
   form.addEventListener('submit',e=>{e.preventDefault();if(!d48Desktop()||view()!=='inicio')return;const q=input.value.trim();d48Close();if(q)open(q,true);else input.focus();});
   input.addEventListener('input',()=>{d48Wanted=!!input.value.trim();d48Select(-1);syncHome();});
   input.addEventListener('focus',()=>{if(input.value.trim()){d48Wanted=true;syncHome();}});
