@@ -104,7 +104,7 @@ function mc878Format(raw){
 }
 function mc878Apply(el){
  if(!el||el.children.length)return;
- const raw=el.textContent,formatted=mc878Format(raw);
+ const raw=el.textContent,formatted=mc878Format(raw.replace(/\u00a0/g,' '));
  if(raw!==formatted){mc878Originals.set(el,{raw,formatted});el.textContent=formatted;}
 }
 function mc878Risk(el){
@@ -146,7 +146,7 @@ function r262Result(overlay,table){
   const category=r262Categories[el.textContent.trim().toUpperCase()];
   if(category)r262Set(el,category);
  }
- const n=table.querySelectorAll('thead th.ct-fundo').length;
+ const n=selectionCount()||table.querySelectorAll('thead th.ct-fundo').length;
  const title=overlay.querySelector('#mc866InsightsToggle');
  if(title&&n)r262Set(title,'Destaques · '+n+' fundos selecionados');
 }
@@ -237,7 +237,9 @@ const mc879ShortLabels=new Map([
  ['Retorno no mês','Retorno mês'],
  ['Retorno no ano','Retorno ano'],
  ['Retorno em 12 meses','Retorno 12M'],
- ['% do CDI em 12 meses','% do CDI em 12M']
+ ['% do CDI em 12 meses','% do CDI em 12M'],
+ ['Cotização','Cotização do resgate'],
+ ['Pagamento','Liquidação do resgate']
 ]);
 function mc879Shorten(raw){
  const short=mc879ShortLabels.get(raw.trim());
