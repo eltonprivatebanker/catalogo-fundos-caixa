@@ -12371,7 +12371,7 @@ function organize(body,n){
  if(rows.length!==11||rows.some(r=>r.cells.length!==n+1)||rows.some(r=>!r.querySelector('.ct-indicator-label-v757')))return;
  const original=rows.map(r=>clean(Array.from(r.querySelector('.ct-indicator-label-v757').childNodes).filter(node=>node.nodeType===3).map(node=>node.textContent).join(' ')));
  if(!/^Perfil de risco$/i.test(original[0])||original[1]!=='CNPJ'||!/^Data de início/i.test(original[2])||!/^Taxa/i.test(original[3])||!/^Aplicação/i.test(original[4])||!/^Retorno/i.test(original[5])||!/^Pagamento/i.test(original[10]))return;
- const groups=[['Rentabilidade',rows.slice(5,9)],['Custos e acesso',rows.slice(3,5)],['Prazos de resgate',rows.slice(9,11)],['Risco',[rows[0]]],['Informações cadastrais',rows.slice(1,3),true]];
+ const groups=[['Rentabilidade',rows.slice(5,9)],['Custos e acesso',rows.slice(3,5)],['Prazos de resgate',rows.slice(9,11)],['Risco',[rows[0]]],['Dados cadastrais',rows.slice(1,3),true]];
  const bands=[];state={body,rows,bands,cad:rows.slice(1,3)};
  // R266.5: read only the SIART already present in the selected fund records.
  const codes=Array.from(table.querySelectorAll('thead th.ct-fundo')).map(th=>{
@@ -17001,6 +17001,12 @@ window.addEventListener('resize',queue,{passive:true});window.visualViewport?.ad
  function el(tag,cls,value){const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;}
  function sync(){
   frame=0;const active=mq.matches&&overlay.classList.contains('open')&&overlay.hasAttribute('data-mc866-mobile')&&overlay.dataset.v826Bound!=='1';
+  // R278: simplify mobile accordion copy, preserving its icon, event handlers and desktop text.
+  const toggle=insights.querySelector('#mc866InsightsToggle')||overlay.querySelector('#mc866InsightsToggle');
+  if(toggle){
+   const walker=document.createTreeWalker(toggle,NodeFilter.SHOW_TEXT);
+   let node;while((node=walker.nextNode())){if(active&&/Destaques do comparativo/i.test(node.nodeValue)){node.nodeValue=node.nodeValue.replace(/Destaques do comparativo/i,'Destaques');}else if(!active&&/^\s*Destaques\s*$/i.test(node.nodeValue)){node.nodeValue=node.nodeValue.replace(/Destaques/i,'Destaques do comparativo');}}
+  }
   const old=insights.querySelector('#r150GroupedInsights');
   const grid=insights.querySelector('.compar-kpi-grid-v731');
   if(!active||!grid){insights.removeAttribute('data-r150-grouped');old?.remove();return;}
@@ -17030,7 +17036,7 @@ window.addEventListener('resize',queue,{passive:true});window.visualViewport?.ad
   for(const group of data){
    const block=el('section','r150-fund');block.append(el('h4','',group.name));
    for(const r of group.rows){
-    const line=el('div','r150-criterion'),label=r.neutral?r.fund:r.label.replace(/Maior retorno\s*·\s*12M/i,'Maior rentabilidade · 12 meses').replace(/Menor taxa adm\./i,'Menor taxa de administração').replace(/Menor aplica[cç][aã]o (?:inicial|m[ií]nima)/i,'Menor valor de aplicação').replace(/12M/g,'12 meses');
+    const line=el('div','r150-criterion'),label=r.neutral?r.fund:r.label.replace(/Maior retorno\s*·\s*12M/i,'Maior retorno em 12 meses').replace(/Menor taxa adm\./i,'Menor taxa de administração').replace(/Menor aplica[cç][aã]o (?:inicial|m[ií]nima)/i,'Menor aplicação mínima').replace(/12M/g,'12 meses');
     const tone=/retorno/i.test(r.label)?r.value.startsWith('+')?'r150-pos':r.value.startsWith('-')?'r150-neg':'':'';
     const shown=/taxa de administra[cç][aã]o/i.test(label)&&/^\d+(?:[.,]\d+)?\s*%$/.test(r.value)?r.value+' a.a.':r.value;
     line.append(el('span','',label),el('strong',tone,shown));
@@ -18318,7 +18324,7 @@ function restore(){
 }
 function sync(){
  frame=0;
- if(!mq.matches||!overlay.matches('.open[data-mc866-mobile]')){restore();return;}
+ if(!mq.matches||!overlay.matches('.open[data-mc866-mobile]')){restore();const explanation=legend?.querySelector('#radarCompareExplanationR211');if(explanation&&!explanation.hidden){explanation.hidden=true;legend.querySelector('.radar-compare-help')?.setAttribute('aria-expanded','false');}return;}
  for(const n of original.keys())if(!n.isConnected)original.delete(n);
  const indicator=table.querySelector('thead th.ct-campo');
  if(indicator&&indicator.childElementCount===0&&indicator.textContent.trim().toLocaleLowerCase('pt-BR')==='indicador'&&indicator.textContent!=='Indicador'){
@@ -18350,9 +18356,9 @@ function init(){
  const scroll=overlay.querySelector('.compar-scroll');if(!scroll)return;
  legend=document.createElement('div');legend.id='radarCompareLegendR210';legend.hidden=true;
  const dot=document.createElement('span');dot.className='radar-compare-dot';dot.setAttribute('aria-hidden','true');
- const label=document.createElement('span');label.className='radar-compare-legend-text';label.textContent='Destaque por critério';
+ const label=document.createElement('span');label.className='radar-compare-legend-text';label.textContent='Melhor por critério';
  const help=document.createElement('button');help.type='button';help.className='radar-compare-help';help.textContent='ⓘ';help.setAttribute('aria-label','Entenda os destaques do comparativo');help.setAttribute('aria-expanded','false');help.setAttribute('aria-controls','radarCompareExplanationR211');
- const explanation=document.createElement('span');explanation.id='radarCompareExplanationR211';explanation.className='radar-compare-explanation';explanation.hidden=true;explanation.textContent='O destaque identifica o melhor valor de um indicador entre os fundos selecionados. Não indica superioridade do fundo nem constitui recomendação de investimento.';
+ const explanation=document.createElement('span');explanation.id='radarCompareExplanationR211';explanation.className='radar-compare-explanation';explanation.hidden=true;explanation.textContent='Melhor valor entre os fundos selecionados, não uma recomendação de investimento.';
  help.addEventListener('click',()=>{explanation.hidden=!explanation.hidden;help.setAttribute('aria-expanded',String(!explanation.hidden));});
  legend.append(dot,label,help,explanation);
  scroll.before(legend);
@@ -21661,6 +21667,15 @@ html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data
 /* R277: remove row tooltip affordances from mobile sighted layout; retain their accessible text and the working legend help. */
 html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparTable tbody .ct-indicator-label-v757 .ct-help-v757{position:absolute!important;display:block!important;width:1px!important;min-width:0!important;max-width:1px!important;height:1px!important;min-height:0!important;max-height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;margin:0!important;padding:0!important;border:0!important;pointer-events:none!important}
 html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparTable tbody .ct-indicator-label-v757[data-mc882-short]{gap:0!important;justify-content:flex-start!important}
+
+/* R278: reduce visual noise without changing table widths, data or touch targets. */
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparTable thead th.ct-campo:not(:has(*)){color:transparent!important;text-shadow:none!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparTable thead th.ct-fundo{padding-block:4px!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparTable thead th.ct-fundo .ct-fundo-nome{margin-block:0 1px!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparTable thead th.ct-fundo .ct-fundo-meta-v756{margin-block:0!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparTable thead th.ct-fundo :is(.r249-compare-commercial,.r254-bulletin){margin-block:0!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparTable :is(thead th,tbody td).ct-campo,html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparTable :is(thead th.ct-fundo,tbody td.ct-val):not(:last-child){border-inline-end-color:color-mix(in srgb,var(--radar-divider,#293447) 50%,transparent)!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #radarCompareLegendR210 .radar-compare-explanation:not([hidden]){margin:0 0 4px!important;line-height:1.3!important}
 
 /* R276: keep the established metric key and fit the full period in two lines on standard phones. */
 }
