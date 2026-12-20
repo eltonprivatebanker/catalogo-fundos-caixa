@@ -395,7 +395,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R275" data-date="2026-12-20"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R276" data-date="2026-12-20"/>
 <meta name="radar-desktop-release" content="1.0.0" data-revision="D49.1" data-date="2026-12-19"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
@@ -17030,7 +17030,7 @@ window.addEventListener('resize',queue,{passive:true});window.visualViewport?.ad
   for(const group of data){
    const block=el('section','r150-fund');block.append(el('h4','',group.name));
    for(const r of group.rows){
-    const line=el('div','r150-criterion'),label=r.neutral?r.fund:r.label.replace(/Maior retorno\s*·\s*12M/i,'Maior rentabilidade · 12 meses').replace(/Menor taxa adm\./i,'Menor taxa de administração').replace(/Menor aplica[cç][aã]o inicial/i,'Menor aplicação mínima').replace(/12M/g,'12 meses');
+    const line=el('div','r150-criterion'),label=r.neutral?r.fund:r.label.replace(/Maior retorno\s*·\s*12M/i,'Maior rentabilidade · 12 meses').replace(/Menor taxa adm\./i,'Menor taxa de administração').replace(/Menor aplica[cç][aã]o (?:inicial|m[ií]nima)/i,'Menor valor de aplicação').replace(/12M/g,'12 meses');
     const tone=/retorno/i.test(r.label)?r.value.startsWith('+')?'r150-pos':r.value.startsWith('-')?'r150-neg':'':'';
     const shown=/taxa de administra[cç][aã]o/i.test(label)&&/^\d+(?:[.,]\d+)?\s*%$/.test(r.value)?r.value+' a.a.':r.value;
     line.append(el('span','',label),el('strong',tone,shown));
@@ -21658,6 +21658,10 @@ html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data
 html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparQuickAddV724 .mobile119-exclude.mc119-comparator{min-height:36px!important;height:auto!important;padding:0 4px!important;margin:0!important;gap:6px!important}
 html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparQuickAddV724[data-r275-idle] #comparQuickAddResultsV724{display:none!important}
 
+/* R276: keep the established metric key and fit the full period in two lines on standard phones. */
+}
+@media(min-width:360px) and (max-width:820px), (pointer:coarse) and (orientation:landscape) and (min-width:360px) and (max-width:1024px) and (max-height:600px){
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparTable tbody .ct-indicator-label-v757[data-mc882-short="% do CDI em 12M"]::before{content:"% do CDI\A em 12 meses"!important;white-space:pre-line!important;overflow-wrap:normal!important;word-break:normal!important}
 }
 @media(max-width:820px) and (orientation:portrait){
 /* R274: two natural rows with a fixed minimum, no inherited vertical gaps. */
