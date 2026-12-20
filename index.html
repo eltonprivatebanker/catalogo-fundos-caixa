@@ -395,7 +395,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R270" data-date="2026-12-19"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R272" data-date="2026-12-20"/>
 <meta name="radar-desktop-release" content="1.0.0" data-revision="D49.1" data-date="2026-12-19"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
@@ -16818,7 +16818,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(!overlay||!insights||!scroll||!table)return;
   const on=resultMq.matches&&overlay.classList.contains('open')&&overlay.hasAttribute('data-mc866-mobile')&&overlay.dataset.v826Bound!=='1';
   if(on){
-   if(insights.parentNode!==scroll){anchor=document.createComment('r148-insights-original');insights.before(anchor);scroll.append(insights);}
+   // R272: collapsed highlights occupy their own flex row, never covering the table.
+   if(!anchor){anchor=document.createComment('r148-insights-original');insights.before(anchor);}
+   const expanded=insights.hasAttribute('data-mc866-expanded');
+   const focused=insights.contains(document.activeElement)?document.activeElement:null;
+   if(expanded&&insights.parentNode!==scroll){
+    scroll.append(insights);
+    requestAnimationFrame(()=>{if(insights.parentNode===scroll&&insights.hasAttribute('data-mc866-expanded'))scroll.scrollTop+=insights.getBoundingClientRect().top-scroll.getBoundingClientRect().top;});
+   }else if(!expanded&&scroll.nextElementSibling!==insights){scroll.after(insights);}
+   if(focused&&document.activeElement!==focused)focused.focus({preventScroll:true});
    overlay.setAttribute('data-r148-scroll','');
    insights.querySelectorAll('.compar-kpi-v731,.comp-ux-card').forEach(card=>{
     const label=card.querySelector('span')?.textContent||'',v=card.querySelector('strong')?.textContent.trim()||'';
@@ -21553,8 +21561,26 @@ html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data
 html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #mc882Pager[hidden]{display:none!important}
 
 /* R266.7: display-only units; original text remains available to financial and accessibility readers. */
-html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparTable tbody .ct-cell-text-v728[data-r2667-copy]{font-size:0!important;white-space:nowrap!important}
-html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparTable tbody .ct-cell-text-v728[data-r2667-copy]::after{content:attr(data-r2667-copy)!important;font:inherit!important;font-size:11px!important;line-height:1.3!important;font-variant-numeric:tabular-nums!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparTable tbody td.ct-val .ct-cell-text-v728[data-r2667-copy]{font-size:0!important;line-height:0!important;white-space:nowrap!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparTable tbody td.ct-val .ct-cell-text-v728[data-r2667-copy]::after{content:attr(data-r2667-copy)!important;font-family:inherit!important;font-size:11px!important;line-height:1.3!important;font-variant-numeric:tabular-nums!important}
+
+/* R272: flat comparison surface, compact actions and stable row/column alignment. */
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] .compar-panel,html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] .compar-scroll,html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparTable{border:0!important;border-radius:0!important;box-shadow:none!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] .compar-scroll{flex:1 1 0!important;min-height:0!important;width:100%!important;margin:0!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] .compar-header{position:relative!important;padding:0 9px 2px!important;row-gap:0!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] .compar-header .compar-title{align-items:center!important;min-height:44px!important;margin:0!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] .compar-header #comparClose{position:absolute!important;top:0!important;right:5px!important;width:44px!important;height:44px!important;min-height:44px!important;display:grid!important;place-items:center!important;padding:0!important;margin:0!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] .compar-header-actions-v724{align-items:center!important;gap:4px!important;min-height:44px!important;margin:0!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] .compar-header-actions-v724 #comparAddFundBtnV724{box-sizing:border-box!important;height:44px!important;min-height:44px!important;max-height:44px!important;border:4px solid transparent!important;background-clip:padding-box!important;padding:0 8px!important;font-size:11px!important;line-height:1.2!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] .compar-header-actions-v724 #comparClearUx{font-size:11px!important;min-height:44px!important;padding:0 5px!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] .compar-header-actions-v724 #mc880Count{margin-left:auto!important;align-self:center!important;font-variant-numeric:tabular-nums!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparTable :is(thead th.ct-fundo,tbody td.ct-val):not(:last-child){border-inline-end:1px solid var(--radar-divider,#293447)!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparTable tbody tr:not([data-mc880-band])>:is(td,th){height:34px!important;padding-block:5px!important;border-bottom-color:color-mix(in srgb,var(--radar-divider,#293447) 70%,transparent)!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparTable tbody tr[data-mc880-band]>th:not(:has(>button)){padding:5px 7px!important;height:26px!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparTable tbody tr:has([data-mc882-short="Grau de risco"]) td.ct-val .ct-value-wrap-v757{justify-content:center!important;text-align:center!important;padding-inline:0!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] #comparTable tbody td.ct-val .ct-value-wrap-v757>.ct-best-trophy-v757{flex-shrink:0!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] .compar-panel>#comparInsightsV728:not([hidden]){position:static!important;flex:0 0 auto!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important;max-height:none!important;height:auto!important;min-height:0!important;margin:0!important;padding:0 10px!important;border:0!important;border-top:1px solid var(--radar-divider,#293447)!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;background:var(--radar-surface,#131a28)!important}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc882] .compar-scroll>#comparInsightsV728[data-mc866-expanded]{border:0!important;border-top:1px solid var(--radar-divider,#293447)!important;border-radius:0!important;box-shadow:none!important;scroll-snap-align:none!important}
 
 }
 }
