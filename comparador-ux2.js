@@ -329,7 +329,7 @@
         var code=comparCodeInfoV725(row);
         if(code?.value&&['SIART','SIICO'].includes(code.label)){
           var node=th.querySelector('.ct-fundo-code-v756');
-          if(node){set(node,code.label+' '+code.value);if(node.title!==code.label+' '+code.value)node.title=code.label+' '+code.value;}
+          if(node){var prefix=th.hasAttribute('data-ct-clean-header')?'Cód.':code.label;set(node,prefix+' '+code.value);if(node.title!==code.label+' '+code.value)node.title=code.label+' '+code.value;}
         }
       }
     });
@@ -472,12 +472,26 @@
     var headers=Array.from(header.querySelectorAll('th.ct-fundo'));
     var selected=ux2Selected();
     function doc(row){if(!row||typeof v9276DocumentInfo!=='function')return null;try{var d=v9276DocumentInfo(row).list;return d.find(x=>x.curto==='BC'&&['verified','registered'].includes(x.state))||d.find(x=>x.curto==='L'&&['verified','registered'].includes(x.state))||d.find(x=>x.curto==='BC'&&x.state==='candidate')||d.find(x=>x.curto==='L'&&x.state==='candidate')||null}catch(e){return null}}
+    // D50 — metadados sem duplicação no cabeçalho executivo desktop.
+    var desktopHeader=desktopD29Ux()&&!overlay.hasAttribute('data-mc866-mobile')&&new URLSearchParams(location.search).get('financeiro')!=='anterior';
     var docs=headers.map(function(th,i){
-      var remove=th.querySelector('.ct-remove');if(remove){th.append(remove);remove.title='Remover fundo';}
+      var remove=th.querySelector('.ct-remove');
+      if(remove){
+        if(!th.hasAttribute('data-ct-clean-header'))th.append(remove);
+        if(desktopHeader)remove.type='button';
+        remove.title='Remover fundo';
+      }
       var a=th.querySelector('a.ct-fundo-doc-v755'),d=doc(selected[i]);
       if(a&&d){a.href=d.url;a.title=d.label+(d.state==='candidate'?' · link ainda não conferido':'');}
       if(a&&!d&&selected[i]){var span=document.createElement('span');span.className='ct-fundo-nome';span.textContent=model.funds[i];a.replaceWith(span);}
-      if(selected[i]){var meta=ux2Meta(selected[i]);var line=document.createElement('small');line.className='comp-ux-ref';line.textContent='Cota: '+meta.date+' · '+meta.source;th.append(line);}
+      if(selected[i]){
+        var meta=ux2Meta(selected[i]),ref='Cota: '+meta.date+' · '+meta.source;
+        th.dataset.ctFullName=selected[i]['Fundo']||model.funds[i];
+        th.dataset.ctRef=ref;
+        if(!desktopHeader&&!th.querySelector('.comp-ux-ref')){
+          var line=document.createElement('small');line.className='comp-ux-ref';line.textContent=ref;th.append(line);
+        }
+      }
       return d||(!selected[i]&&a?{url:a.href,label:'Lâmina'}:null);
     });
     var body=table.tBodies[0],rows=Array.from(body.rows);
@@ -503,7 +517,7 @@
       var th=document.createElement('th');th.className='comp-ux-add-cell comp-ux-add-header';var btn=document.createElement('button');btn.type='button';btn.className='comp-ux-add-col';btn.innerHTML='<span aria-hidden="true">+</span><small>Adicionar</small>';btn.setAttribute('aria-label','Adicionar fundo');btn.addEventListener('click',function(){if(typeof comparQuickAddOpenV724==='function')comparQuickAddOpenV724();else document.getElementById('comparAddFundBtnV724')?.click();});th.append(btn);header.append(th);
     }
     var footer=table.createTFoot(),tr=footer.insertRow(),label=tr.insertCell();label.className='ct-campo';label.textContent='Documentos';
-    docs.forEach(function(d){var cell=tr.insertCell();if(d){var a=document.createElement('a');a.className='comp-ux-doc';a.href=d.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Abrir lâmina'+(d.state==='candidate'?'*':'');a.title=d.state==='candidate'?'Link ainda não conferido automaticamente':d.label;cell.append(a)}else{cell.textContent='—';}});
+    docs.forEach(function(d){var cell=tr.insertCell();if(d){var a=document.createElement('a');a.className='comp-ux-doc';a.href=d.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Abrir lâmina'+(!desktopHeader&&d.state==='candidate'?'*':'');a.title=d.state==='candidate'?'Link ainda não conferido automaticamente':d.label;cell.append(a)}else{cell.textContent='—';}});
     if(hasAddColumn){var empty=tr.insertCell();empty.className='comp-ux-add-cell';}
     var cols=document.createElement('colgroup');var indicator=document.createElement('col');indicator.style.width='220px';cols.append(indicator);for(var ci=0;ci<n;ci++)cols.append(document.createElement('col'));if(hasAddColumn){var addCol=document.createElement('col');addCol.style.width='108px';cols.append(addCol);}table.prepend(cols);
     table.classList.toggle('comp-ux-differences',differencesOnly);
