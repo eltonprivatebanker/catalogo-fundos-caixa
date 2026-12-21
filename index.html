@@ -396,7 +396,7 @@ document.documentElement.classList.add(
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
 <meta name="radar-app-release" content="1.0.0" data-revision="R292" data-date="2026-12-20"/>
-<meta name="radar-desktop-release" content="1.0.0" data-revision="D51" data-date="2026-12-20"/>
+<meta name="radar-desktop-release" content="1.0.0" data-revision="D52" data-date="2026-12-20"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -21098,13 +21098,20 @@ html[data-d30-catalog]:not([data-mobile-foundation-v932860]) body #sec-fundos #m
 </script>
 <style id="desktop-d34-comparador-executivo">
 @media(min-width:821px){
-html:not([data-mobile-foundation-v932860]) body > #comparOverlay#comparOverlay.open.comp-ux-modal[data-d34-executive]:not([data-mc866-mobile]) .compar-header{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;padding:7px 14px!important;gap:6px 12px!important}
+html:not([data-mobile-foundation-v932860]) body > #comparOverlay#comparOverlay.open.comp-ux-modal[data-d34-executive]:not([data-mc866-mobile]) .compar-header{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;padding:7px 14px!important;gap:6px 16px!important}
 html:not([data-mobile-foundation-v932860]) body > #comparOverlay#comparOverlay.open.comp-ux-modal[data-d34-executive]:not([data-mc866-mobile]) .compar-header > .compar-title{display:flex!important;flex:0 1 auto!important;width:auto!important;max-width:100%!important;min-width:0!important;margin:0!important;white-space:nowrap!important}
 html:not([data-mobile-foundation-v932860]) body > #comparOverlay#comparOverlay.open.comp-ux-modal[data-d34-executive]:not([data-mc866-mobile]) .compar-header > .compar-title .section-title-text-v302{width:auto!important;min-width:0!important;white-space:nowrap!important}
-html:not([data-mobile-foundation-v932860]) body > #comparOverlay#comparOverlay.open.comp-ux-modal[data-d34-executive]:not([data-mc866-mobile]) .compar-header > .compar-header-actions-v724{display:flex!important;flex:0 0 auto!important;width:auto!important;max-width:100%!important;min-width:0!important;margin:0 0 0 auto!important;align-items:center!important;justify-content:flex-end!important;flex-wrap:wrap!important}
+html:not([data-mobile-foundation-v932860]) body > #comparOverlay#comparOverlay.open.comp-ux-modal[data-d34-executive]:not([data-mc866-mobile]) .compar-header > .compar-header-actions-v724{display:flex!important;flex:1 1 auto!important;width:auto!important;max-width:100%!important;min-width:0!important;margin:0!important;align-items:center!important;justify-content:flex-start!important;flex-wrap:wrap!important}
 html:not([data-mobile-foundation-v932860]) body > #comparOverlay#comparOverlay.open.comp-ux-modal[data-d34-executive]:not([data-mc866-mobile]) .compar-title{font:700 19px/1.3 Inter,system-ui,sans-serif!important;gap:8px!important}
 html:not([data-mobile-foundation-v932860]) body > #comparOverlay#comparOverlay.open.comp-ux-modal[data-d34-executive]:not([data-mc866-mobile]) .compar-header-actions-v724{gap:6px!important}
-html:not([data-mobile-foundation-v932860]) body > #comparOverlay#comparOverlay.open.comp-ux-modal[data-d34-executive]:not([data-mc866-mobile]) .compar-header-actions-v724 button{min-height:31px!important;height:31px!important;padding-block:3px!important;font-size:11px!important}
+html:not([data-mobile-foundation-v932860]) body > #comparOverlay#comparOverlay.open.comp-ux-modal[data-d34-executive]:not([data-mc866-mobile]) .compar-header-actions-v724 button{box-sizing:border-box!important;min-height:30px!important;height:30px!important;padding-block:3px!important;font-size:11px!important}
+/* D52 — seleção e exportação em grupos, sem novo nível no cabeçalho. */
+html:not([data-mobile-foundation-v932860]) body > #comparOverlay#comparOverlay.open.comp-ux-modal[data-d34-executive]:not([data-mc866-mobile]) .compar-header-actions-v724>.compar-selected-count-v724{display:inline-flex!important;align-items:center!important;flex:0 0 auto!important;gap:3px!important;min-height:0!important;height:auto!important;padding:0 3px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#b9c6d8!important;font:500 12px/1.3 Inter,system-ui,sans-serif!important;white-space:nowrap!important;font-variant-numeric:tabular-nums!important}
+html:not([data-mobile-foundation-v932860]) body > #comparOverlay#comparOverlay.open.comp-ux-modal[data-d34-executive]:not([data-mc866-mobile]) .compar-header-actions-v724>.compar-selected-count-v724 b{color:#e2e8f0!important;font:600 12px/1.3 Inter,system-ui,sans-serif!important}
+html:not([data-mobile-foundation-v932860]) body > #comparOverlay#comparOverlay.open.comp-ux-modal[data-d34-executive]:not([data-mc866-mobile]) .compar-header-actions-v724>#comparAddFundBtnV724{flex:0 0 auto!important;min-width:0!important;padding-inline:10px!important;white-space:nowrap!important}
+html:not([data-mobile-foundation-v932860]) body > #comparOverlay#comparOverlay.open.comp-ux-modal[data-d34-executive]:not([data-mc866-mobile]) .compar-header-actions-v724>#comparClearUx{flex:0 0 auto!important;padding-inline:7px!important;font-weight:500!important;white-space:nowrap!important}
+html:not([data-mobile-foundation-v932860]) body > #comparOverlay#comparOverlay.open.comp-ux-modal[data-d34-executive]:not([data-mc866-mobile]) .compar-header-actions-v724>.compar-export-actions-v820{display:inline-flex!important;align-items:center!important;flex:0 0 auto!important;gap:6px!important;margin:0 0 0 auto!important;padding:0 0 0 10px!important;border-inline-start:1px solid #354052!important;white-space:nowrap!important}
+html:not([data-mobile-foundation-v932860]) body > #comparOverlay#comparOverlay.open.comp-ux-modal[data-d34-executive]:not([data-mc866-mobile]) .compar-header-actions-v724>#comparClose{flex:0 0 30px!important;width:30px!important;min-width:30px!important;padding:0!important}
 html:not([data-mobile-foundation-v932860]) body > #comparOverlay#comparOverlay.open.comp-ux-modal[data-d34-executive]:not([data-mc866-mobile]) #comparInsightsV728{padding:5px 14px!important;min-height:0!important;flex:none!important}
 html:not([data-mobile-foundation-v932860]) body > #comparOverlay#comparOverlay.open.comp-ux-modal[data-d34-executive]:not([data-mc866-mobile]) #comparInsightsV728 .comp-ux-grid,html:not([data-mobile-foundation-v932860]) body > #comparOverlay#comparOverlay.open.comp-ux-modal[data-d34-executive]:not([data-mc866-mobile]) #comparInsightsV728 .comp-ux-insights-top>strong{display:none!important}
 html:not([data-mobile-foundation-v932860]) body > #comparOverlay#comparOverlay.open.comp-ux-modal[data-d34-executive]:not([data-mc866-mobile]) #comparInsightsV728 .comp-ux-insights-top{justify-content:flex-start!important;align-items:center!important;flex-wrap:wrap!important;gap:4px 12px!important;min-height:23px!important}
@@ -21284,6 +21291,55 @@ function restoreFundHeaders(table){
   originalHeaders.delete(th);
  });
 }
+// D52 — corrige apenas o título do comparador que o normalizador V303 deixou com width:100% inline.
+let d52Toolbar=null;
+function d52SetStyle(el,property,value){
+ if(el.style.getPropertyValue(property)!==value||el.style.getPropertyPriority(property)!=='important')el.style.setProperty(property,value,'important');
+}
+function d52RestoreAttr(el,key,value,expected){
+ if(!el||el.getAttribute(key)!==expected)return;
+ if(value===null)el.removeAttribute(key);else el.setAttribute(key,value);
+}
+const d52TitleObserver=new MutationObserver(()=>{
+ const title=d52Toolbar?.title;
+ if(title&&(title.style.getPropertyValue('width')!=='auto'||title.style.getPropertyValue('margin')!=='0px'))schedule();
+});
+function restoreD52Toolbar(){
+ if(!d52Toolbar)return;
+ const state=d52Toolbar;d52Toolbar=null;d52TitleObserver.disconnect();
+ for(const [property,value,priority] of state.titleStyles){
+  if(state.title.style.getPropertyValue(property)===(property==='width'?'auto':'0px')){
+   if(value)state.title.style.setProperty(property,value,priority);else state.title.style.removeProperty(property);
+  }
+ }
+ if(state.countText?.nodeValue===' de 6 fundos')state.countText.nodeValue=state.originalCount;
+ if(state.clearText?.nodeValue==='Limpar')state.clearText.nodeValue=state.originalClear;
+ d52RestoreAttr(state.clear,'aria-label',state.clearAria,'Limpar seleção');
+ d52RestoreAttr(state.clear,'title',state.clearTitle,'Limpar seleção');
+ const exporter=state.actions.querySelector('.compar-export-actions-v820');
+ if(exporter&&state.clear?.parentNode===state.actions&&exporter.parentNode===state.actions&&exporter.nextElementSibling!==state.clear)exporter.after(state.clear);
+}
+function syncD52Toolbar(overlay){
+ const header=overlay.querySelector('.compar-header'),title=header?.querySelector(':scope > .compar-title'),actions=header?.querySelector(':scope > .compar-header-actions-v724');
+ if(!title||!actions)return;
+ const count=actions.querySelector('.compar-selected-count-v724'),clear=actions.querySelector('#comparClearUx'),exporter=actions.querySelector('.compar-export-actions-v820');
+ if(!d52Toolbar||d52Toolbar.title!==title||d52Toolbar.actions!==actions||d52Toolbar.clear!==clear||d52Toolbar.count!==count){
+  restoreD52Toolbar();
+  const countText=count&&Array.from(count.childNodes).find(n=>n.nodeType===3&&/\/6\s+selecionados/i.test(n.nodeValue));
+  const clearText=clear&&Array.from(clear.childNodes).find(n=>n.nodeType===3&&n.nodeValue.trim()==='Limpar seleção');
+  d52Toolbar={title,actions,count,clear,countText,clearText,originalCount:countText?.nodeValue,originalClear:clearText?.nodeValue,clearAria:clear?.getAttribute('aria-label')??null,clearTitle:clear?.getAttribute('title')??null,titleStyles:['width','margin'].map(p=>[p,title.style.getPropertyValue(p),title.style.getPropertyPriority(p)])};
+  d52TitleObserver.observe(title,{attributes:true,attributeFilter:['style']});
+ }
+ const state=d52Toolbar;
+ d52SetStyle(title,'width','auto');d52SetStyle(title,'margin','0px');
+ if(state.countText&&state.countText.nodeValue!==' de 6 fundos')state.countText.nodeValue=' de 6 fundos';
+ if(state.clearText&&state.clearText.nodeValue!=='Limpar')state.clearText.nodeValue='Limpar';
+ if(clear){
+  if(clear.getAttribute('aria-label')!=='Limpar seleção')clear.setAttribute('aria-label','Limpar seleção');
+  if(clear.getAttribute('title')!=='Limpar seleção')clear.setAttribute('title','Limpar seleção');
+  if(exporter&&clear.parentNode===actions&&exporter.parentNode===actions&&clear.nextElementSibling!==exporter)exporter.before(clear);
+ }
+}
 function sync(){
  frame=0;const overlay=document.getElementById('comparOverlay'),table=document.getElementById('comparTable'),insights=document.getElementById('comparInsightsV728');
  if(!overlay||!table||!insights)return;
@@ -21292,6 +21348,7 @@ function sync(){
  if(!active(overlay)){
   if(overlay.hasAttribute('data-d34-executive')){
    restoreFundHeaders(table);
+   restoreD52Toolbar();
    overlay.querySelectorAll('.comp-ux-toggle[data-d51-short-label]').forEach(label=>{
     const textNode=Array.from(label.childNodes).find(n=>n.nodeType===3&&n.nodeValue.trim()==='Apenas diferenças');
     if(textNode)textNode.nodeValue='Mostrar apenas diferenças';
@@ -21310,6 +21367,7 @@ function sync(){
  const top=insights.querySelector('.comp-ux-insights-top'),headers=[...table.querySelectorAll('thead th.ct-fundo')],rows=[...table.querySelectorAll('tbody tr[data-comp-ux-label]')];
  if(!top||!rows.length||headers.length<2)return;
  if(!overlay.hasAttribute('data-d34-executive'))overlay.setAttribute('data-d34-executive','');
+ syncD52Toolbar(overlay);
  for(const tr of rows){const is=/^(?:CNPJ|Data de in[ií]cio)$/i.test(tr.dataset.compUxLabel.trim());if(tr.hasAttribute('data-d34-cadastral')!==is)tr.toggleAttribute('data-d34-cadastral',is);}
  if(table.hasAttribute('data-d34-details')!==details)table.toggleAttribute('data-d34-details',details);
  syncD35(table,overlay,headers,rows);
