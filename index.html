@@ -395,7 +395,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R283" data-date="2026-12-20"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R284" data-date="2026-12-20"/>
 <meta name="radar-desktop-release" content="1.0.0" data-revision="D49.1" data-date="2026-12-19"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
@@ -12351,6 +12351,7 @@ html body #comparOverlay#comparOverlay#comparOverlay#comparOverlay#comparOverlay
 const mq=matchMedia('(max-width:820px), (pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)');
 let state=null,queued=false,cadastro=false,overlay,table,insights,count;
 const titles=new Map();
+const r284Labels=['Grau de risco','CNPJ','Início do fundo','Taxa de adm. (a.a.)','Aplicação mínima','No mês','No ano','Em 12 meses','% do CDI (12m)','Cotização (conversão)','Pagamento (crédito)'];
 const clean=s=>String(s||'').trim().replace(/\s+/g,' ').replace(/↓|ⓘ/g,'').trim();
 const val=td=>clean(td?.querySelector('.ct-cell-text-v728')?.textContent);
 const element=(tag,txt)=>{const el=document.createElement(tag);if(txt!==undefined)el.textContent=txt;return el;};
@@ -12361,14 +12362,14 @@ function restore(){
   if(body.isConnected&&table.tBodies[0]===body&&rows.every(r=>r.parentNode===body)){
    rows.forEach(r=>body.append(r));
   }
-  rows.forEach(r=>{r.removeAttribute('data-mc880-row');r.removeAttribute('data-mc880-collapsed');});
+  rows.forEach(r=>{r.removeAttribute('data-mc880-row');r.removeAttribute('data-mc880-collapsed');r.removeAttribute('data-r284-metric');r.querySelectorAll('[data-r284-positive],[data-r284-risk],[data-r284-label]').forEach(el=>{el.removeAttribute('data-r284-positive');el.removeAttribute('data-r284-risk');el.removeAttribute('data-r284-label');});});
   state=null;
  }
  for(const [td,title] of titles){if(td.isConnected){if(!td.hasAttribute('title')&&title!==null)td.setAttribute('title',title);td.removeAttribute('data-mc880-tie');}}
  titles.clear();
  insights?.querySelectorAll('[data-mc880-added],[data-mc880-note]').forEach(n=>n.remove());
  insights?.querySelectorAll('[data-mc880-hide]').forEach(n=>n.removeAttribute('data-mc880-hide'));
- count?.remove();count=null;overlay?.removeAttribute('data-mc880');overlay?.removeAttribute('data-mc880-count');cadastro=false;
+ count?.remove();count=null;overlay?.removeAttribute('data-r284-flat');overlay?.removeAttribute('data-mc880');overlay?.removeAttribute('data-mc880-count');cadastro=false;
 }
 function band(label,n,click){
  const tr=element('tr');tr.setAttribute('data-mc880-band','');const th=element('th');th.colSpan=n;th.scope='rowgroup';
@@ -12383,6 +12384,7 @@ function organize(body,n){
  if(!/^Perfil de risco$/i.test(original[0])||original[1]!=='CNPJ'||!/^Data de início/i.test(original[2])||!/^Taxa/i.test(original[3])||!/^Aplicação/i.test(original[4])||!/^Retorno/i.test(original[5])||!/^Pagamento/i.test(original[10]))return;
  const groups=[['Rentabilidade',rows.slice(5,9)],['Custos e acesso',rows.slice(3,5)],['Prazos de resgate',rows.slice(9,11)],['Risco',[rows[0]]],['Dados cadastrais',rows.slice(1,3),true]];
  const bands=[];state={body,rows,bands,cad:rows.slice(1,3)};
+ rows.forEach((r,i)=>{r.dataset.r284Metric=String(i);r.querySelector('.ct-indicator-label-v757').dataset.r284Label=r284Labels[i];});
  // R266.5: read only the SIART already present in the selected fund records.
  const codes=Array.from(table.querySelectorAll('thead th.ct-fundo')).map(th=>{
   const match=String(th.querySelector('.ct-remove')?.getAttribute('onclick')||'').match(/^comparRemover\((\d+)\)$/);
@@ -12400,9 +12402,34 @@ function organize(body,n){
   state.cad.splice(1,0,siartRow);bands.push(siartRow);
  }
  for(const [name,items,collapsible] of groups){
+  if(collapsible){const summary=element('tr');summary.dataset.r284Summary='';const cell=element('td');cell.colSpan=n+1;const panel=element('section');panel.className='r284-summary';panel.setAttribute('aria-label','Resumo das vantagens');cell.append(panel);summary.append(cell);bands.push(summary);body.append(summary);state.summary=panel;}
   const header=band(name,n+1,collapsible);bands.push(header);body.append(header);
   for(const row of items){row.setAttribute('data-mc880-row','');if(collapsible)row.toggleAttribute('data-mc880-collapsed',!cadastro);body.append(row);if(collapsible&&row===rows[1]&&siartRow){siartRow.toggleAttribute('data-mc880-collapsed',!cadastro);body.append(siartRow);}}
  }
+}
+function renderR284Summary(headers){
+ if(!state?.summary||!state.summary.isConnected)return;
+ const rows=state.rows,criteria=[3,4,5,6,7,8,9,10];
+ const valid=(cell)=>{const v=val(cell);return !!v&&v!=='—'&&v!=='-'&&!/sem (?:12m|dados|histórico)|indisponível|consultar/i.test(v)&&!cell?.querySelector('.ct-12m-incomplete-v782');};
+ const winners=criteria.map(i=>{const cells=Array.from(rows[i].cells).slice(1);if(cells.filter(valid).length<2)return -1;const found=cells.map((c,j)=>valid(c)&&c.querySelector('.ct-best-trophy-v757')&&!c.hasAttribute('data-mc880-tie')?j:-1).filter(j=>j>=0);return found.length===1?found[0]:-1;});
+ for(const i of [5,6,7,8])for(const cell of Array.from(rows[i].cells).slice(1)){const raw=val(cell).replace(/\s/g,'').replace('%','').replace(/\./g,'').replace(',','.').replace('−','-');cell.toggleAttribute('data-r284-positive',valid(cell)&&Number.isFinite(Number(raw))&&Number(raw)>0);}
+ for(const cell of Array.from(rows[0].cells).slice(1)){const value=cell.querySelector('.ct-cell-text-v728');if(value)value.toggleAttribute('data-r284-risk',/^(conservador|moderado|arrojado|agressivo)$/i.test(val(cell)));}
+ const has=(fund,criterion)=>winners[criteria.indexOf(criterion)]===fund;
+ const data=headers.map((header,j)=>{
+  const name=clean(header.querySelector('.ct-fundo-doc-label-v755,.ct-fundo-nome')?.textContent)||'Fundo '+(j+1),parts=[];
+  const returns=[5,6,7].filter(i=>has(j,i));if(returns.length===3)parts.push('Maior rentabilidade no mês, ano e 12M');else if(returns.length)parts.push('Maior retorno '+returns.map(i=>({5:'no mês',6:'no ano',7:'em 12 meses'})[i]).join(' e '));
+  if(has(j,8)&&!has(j,7))parts.push('maior % do CDI (12m)');
+  if(has(j,3))parts.push('menor taxa de administração');
+  if(has(j,4))parts.push('menor aplicação mínima');
+  if(has(j,9)&&has(j,10))parts.push('cotização e pagamento mais rápidos');else if(has(j,9))parts.push('cotização mais rápida');else if(has(j,10))parts.push('pagamento mais rápido');
+  const joined=parts.length?parts.join('; '):'Sem vantagem isolada nos critérios comparados';
+  return {name,win:parts.length>0,description:joined[0].toLocaleUpperCase('pt-BR')+joined.slice(1)+'.'};
+ });
+ const sig=JSON.stringify(data);if(state.summary.dataset.signature===sig)return;
+ state.summary.dataset.signature=sig;
+ const title=element('h3','RESUMO DAS VANTAGENS');const list=element('ul');
+ for(const item of data){const li=element('li');if(item.win){const trophy=document.createElementNS('http://www.w3.org/2000/svg','svg');trophy.setAttribute('viewBox','0 0 24 24');trophy.setAttribute('aria-hidden','true');trophy.setAttribute('class','r284-trophy');const path=document.createElementNS(trophy.namespaceURI,'path');path.setAttribute('d','M6 4h12v4a6 6 0 0 1-12 0V4ZM6 6H4.5A2.5 2.5 0 0 0 7 10M18 6h1.5A2.5 2.5 0 0 1 17 10M12 14v4M9 21h6M9.5 18h5');trophy.append(path);li.append(trophy);}else{const blank=element('span');blank.setAttribute('aria-hidden','true');li.append(blank);}const copy=element('div');copy.append(element('strong',item.name),element('p',item.description));li.append(copy);list.append(li);}
+ state.summary.replaceChildren(title,list);
 }
 function extraCard(grid,key,label,value,detail){
  if(grid.querySelector('[data-mc880-added="'+key+'"]'))return;
@@ -12417,7 +12444,7 @@ function sync(){
  if(!n)return;overlay.dataset.mc880Count=String(n);
  const actions=overlay.querySelector('.compar-header-actions-v724');
  if(actions&&(!count||!count.isConnected)){count=element('span');count.id='mc880Count';count.setAttribute('aria-live','polite');actions.append(count);}
- const summary=n+'/6';
+ const summary=n+' de 6 fundos';
  if(count&&count.textContent!==summary)count.textContent=summary;
  // The legacy premium desktop renderer owns its DOM and export model. Never reorder it.
  if(overlay.dataset.v826Bound==='1')return;
@@ -12425,6 +12452,7 @@ function sync(){
  if(state&&state.body!==body){state=null;for(const td of titles.keys())if(!td.isConnected)titles.delete(td);}
  organize(body,n);if(!state)return;
  if(count)count.title=n+' de 6 fundos selecionados';
+ if(!overlay.hasAttribute('data-r284-flat'))overlay.setAttribute('data-r284-flat','');
  let anyTie=false;
  for(const row of state.rows){
   const cells=Array.from(row.cells).slice(1),values=cells.map(val);
@@ -12438,6 +12466,7 @@ function sync(){
    }
   }
  }
+ renderR284Summary(headers);
  const grid=insights.querySelector('.compar-kpi-grid-v731');
  if(!grid)return;
  const names=headers.map(th=>clean(th.querySelector('.ct-fundo-doc-label-v755,.ct-fundo-nome')?.textContent));
@@ -12609,7 +12638,7 @@ function r274Geometry(){
 }
 function reset(){
  if(r274Head){resize?.unobserve(r274Head);r274Head=null;}
- overlay.removeAttribute('data-r274-tall-header');scroll.style.removeProperty('--r274-sticky-top');
+ overlay.removeAttribute('data-r274-tall-header');scroll.style.removeProperty('--r274-sticky-top');scroll.style.removeProperty('--r284-scroll-width');
  if(!overlay.hasAttribute('data-mc882'))return;
  clearTimeout(timer);restoreHeaderCopy();restoreLiquidity();footerObserver?.disconnect();footerObserver=null;footerTarget=null;scroll.style.removeProperty('--r2665-footer-height');overlay.removeAttribute('data-mc882');table.removeAttribute('data-mc882-sized');scroll.style.removeProperty('--mc882-label');
  for(const k of ['--mc882-label','--mc882-fund','--mc882-total'])table.style.removeProperty(k);
@@ -12620,7 +12649,7 @@ function sync(){
  frame=0;workspaceCopy();
  if(!mq.matches||!overlay.classList.contains('open')||overlay.dataset.v826Bound==='1'){reset();return;}
  const h=table.querySelector('thead tr'),n=h?.querySelectorAll('th.ct-fundo').length||0;if(!n)return;
- const width=scroll.clientWidth;if(width<=0)return;
+ const width=scroll.clientWidth;if(width<=0)return;if(scroll.style.getPropertyValue('--r284-scroll-width')!==width+'px')scroll.style.setProperty('--r284-scroll-width',width+'px');
  overlay.setAttribute('data-mc882','');labels();headerCopy();liquidityCopy();
  if(!pager||!pager.isConnected)makePager();
  const label=Math.max(92,Math.min(134,Math.round(width*.30))),visible=Math.min(n,width>=320?2:1),fund=(width-label)/visible,total=label+fund*n;
@@ -17048,7 +17077,7 @@ window.addEventListener('resize',queue,{passive:true});window.visualViewport?.ad
  function nice(s){if(s!==s.toLocaleUpperCase('pt-BR'))return s;return s.replace(/[A-ZÀ-Ý]+/g,w=>['RF','MM','LP','CP','DI','FIC','FIF','FIA','FII','FGTS','FMP','ETF','IPCA','CDI','PJ','PF','TP','USD','BRL','IMA','B','X'].includes(w)?w:['DE','DA','DO','DAS','DOS','E','EM'].includes(w)?w.toLowerCase():w[0]+w.slice(1).toLowerCase());}
  function el(tag,cls,value){const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;}
  function sync(){
-  frame=0;const active=mq.matches&&overlay.classList.contains('open')&&overlay.hasAttribute('data-mc866-mobile')&&overlay.dataset.v826Bound!=='1';
+  frame=0;const active=mq.matches&&overlay.classList.contains('open')&&overlay.hasAttribute('data-mc866-mobile')&&!overlay.hasAttribute('data-r284-flat')&&overlay.dataset.v826Bound!=='1';
   // R278: simplify mobile accordion copy, preserving its icon, event handlers and desktop text.
   const toggle=insights.querySelector('#mc866InsightsToggle')||overlay.querySelector('#mc866InsightsToggle');
   if(toggle){
@@ -21955,5 +21984,108 @@ html.v875-real[data-mobile-foundation-v932860][data-v875-view="mercado"][data-v8
 html.v875-real[data-mobile-foundation-v932860][data-v875-view="mercado"][data-v875-market="dolar"][data-fx-ready-v932853="true"] body #topo.page{padding-bottom:calc(var(--mf860-nav-height,56px) + env(safe-area-inset-bottom,0px) + 8px)!important;scroll-padding-bottom:calc(var(--mf860-nav-height,56px) + env(safe-area-inset-bottom,0px) + 8px)!important}
 }}
 </style>
+<style id="radar-mobile-r284-compare-flat">
+/* R284 — resultado móvel, preservando cálculos e controles. */
+@layer hub-e-semantic-r193 {@media(max-width:820px), (pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px){
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat]{--r284-bg:#10151e;--r284-line:#2b3038;--r284-muted:#a6a6ab;--r284-text:#f2f3f5;--r284-mint:#55d6a6;--r284-blue:#71baff;--r284-amber:#edb36c;background:var(--r284-bg)!important;color:var(--r284-text)!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] :is(.compar-panel,.compar-header,.compar-scroll,#radarCompareLegendR210,#mc882Pager,#comparQuickAddV724),html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable,html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable :is(thead,tbody,tr,th,td){background:var(--r284-bg)!important;background-image:none!important;box-shadow:none!important;border-radius:0!important;border:0!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] .compar-header{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;gap:0!important;padding:6px 10px 5px!important;align-items:start!important;border-bottom:1px solid var(--r284-line)!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] .compar-header>.compar-title{grid-column:1!important;grid-row:1!important;min-height:32px!important;height:auto!important;margin:0!important;padding:0 44px 0 0!important;color:var(--r284-text)!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] .compar-title .section-title-icon-v302{color:var(--r284-muted)!important;background:none!important;border:0!important;box-shadow:none!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] .compar-header>#mc880Count{grid-column:1!important;grid-row:2!important;display:block!important;margin:0 0 3px 31px!important;padding:0!important;font:500 11px/1.3 Inter,system-ui,sans-serif!important;color:var(--r284-muted)!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] .compar-header>.compar-header-actions-v724{grid-column:1!important;grid-row:3!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:5px!important;min-height:44px!important;height:auto!important;margin:0!important;padding:0!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] .compar-header-actions-v724>.compar-selected-count-v724{display:none!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparAddFundBtnV724{background:#3784c5!important;color:#fff!important;border:0!important;border-radius:5px!important;box-shadow:none!important;min-height:40px!important;height:40px!important;padding-inline:11px!important;font-weight:650!important;white-space:nowrap!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparClearUx{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;background:none!important;color:var(--r284-muted)!important;border:0!important;box-shadow:none!important;padding-inline:5px!important;font-weight:500!important;white-space:nowrap!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparClearUx .r284-trash{width:13px!important;height:13px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.7!important;flex:0 0 13px!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] :is(#comparClose,#comparQuickAddCloseV724,#mc882Pager button,.ct-remove,.radar-compare-help){background:none!important;color:var(--r284-muted)!important;border:0!important;box-shadow:none!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #radarCompareLegendR210:not([hidden]){min-height:34px!important;border-bottom:1px solid var(--r284-line)!important;padding:2px 10px!important;color:var(--r284-muted)!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #radarCompareLegendR210 .radar-compare-dot{background:var(--r284-mint)!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #radarCompareLegendR210 .radar-compare-legend-text{color:var(--r284-mint)!important;white-space:normal!important;font-size:11px!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #radarCompareLegendR210 .radar-compare-explanation{color:var(--r284-muted)!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #mc882Pager:not([hidden]){color:var(--r284-muted)!important;border-bottom:1px solid var(--r284-line)!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparInsightsV728{display:none!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] .compar-scroll{scroll-padding-bottom:8px!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable thead th{border-bottom:1px solid var(--r284-line)!important;vertical-align:top!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable thead th.ct-fundo .r284-header-text{display:block!important;width:100%!important;text-align:left!important;min-width:0!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable .r284-header-text .r284-fund-name{display:block!important;min-height:2.45em!important;padding-right:24px!important;font:650 11.5px/1.25 Inter,system-ui,sans-serif!important;color:var(--r284-text)!important;overflow-wrap:anywhere!important;text-align:left!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable .r284-header-text .r284-fund-meta{display:block!important;min-height:2.45em!important;margin-top:3px!important;font:400 10.5px/1.3 Inter,system-ui,sans-serif!important;color:var(--r284-muted)!important;white-space:normal!important;overflow-wrap:anywhere!important;text-align:left!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable thead th.ct-fundo[data-r284-header] .ct-fundo-meta-left-v756{position:absolute!important;visibility:hidden!important;clip-path:inset(50%)!important;pointer-events:none!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable thead th.ct-fundo[data-r284-header] .ct-fundo-cat{background:none!important;border:0!important;padding:0!important;color:var(--r284-muted)!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable thead th.ct-fundo[data-r284-header] .ct-fundo-nome:not(a){position:absolute!important;visibility:hidden!important;clip-path:inset(50%)!important;pointer-events:none!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable thead th.ct-fundo[data-r284-header] a.ct-fundo-doc-v755{position:relative!important;color:var(--r284-blue)!important;background:none!important;border:0!important;font-size:0!important;line-height:0!important;text-align:left!important;box-shadow:none!important;min-width:0!important;text-decoration:none!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable thead th.ct-fundo[data-r284-header] a.ct-fundo-doc-v755 :is(.ct-fundo-doc-label-v755,.ct-fundo-doc-open-v755){position:absolute!important;visibility:hidden!important;clip-path:inset(50%)!important;pointer-events:none!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable thead th.ct-fundo[data-r284-header] a.ct-fundo-doc-v755::after{content:attr(data-r284-doc-label)!important;display:block!important;font:500 10.5px/1.3 Inter,system-ui,sans-serif!important;color:var(--r284-blue)!important;text-align:left!important;white-space:normal!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable thead th.ct-fundo :is(.r249-compare-commercial,.r254-bulletin){color:var(--r284-blue)!important;background:none!important;border:0!important;box-shadow:none!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable tbody tr[data-mc880-band]>th{color:var(--r284-muted)!important;border-bottom:1px solid var(--r284-line)!important;padding:9px 7px 4px!important;font:650 10.5px/1.25 Inter,system-ui,sans-serif!important;letter-spacing:.045em!important;text-transform:uppercase!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable tbody tr[data-mc880-band]>th>span{color:var(--r284-muted)!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable tbody tr[data-r284-metric]>td{height:auto!important;min-height:0!important;padding-block:5px!important;border:0!important;vertical-align:middle!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable tbody tr[data-r284-metric] .ct-indicator-label-v757[data-r284-label]{font-size:0!important;line-height:0!important;color:var(--r284-muted)!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable tbody tr[data-r284-metric] .ct-indicator-label-v757[data-r284-label]::before{content:attr(data-r284-label)!important;display:block!important;color:var(--r284-muted)!important;font:500 11px/1.3 Inter,system-ui,sans-serif!important;white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable tbody tr[data-r284-metric] .ct-cell-text-v728{color:var(--r284-text)!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;font-variant-numeric:tabular-nums!important;padding:0!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable tbody tr[data-r284-metric] td[data-r284-positive] .ct-cell-text-v728{color:var(--r284-mint)!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable tbody tr[data-r284-metric="3"] .ct-cell-text-v728[data-r2667-copy]{font-size:12px!important;line-height:1.3!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable tbody tr[data-r284-metric="3"] .ct-cell-text-v728[data-r2667-copy]::after{content:none!important;display:none!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable tbody tr[data-r284-metric="0"] .ct-cell-text-v728[data-r284-risk]{color:var(--r284-amber)!important;font-weight:550!important;white-space:normal!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable tbody tr[data-r284-metric="0"] .ct-cell-text-v728[data-r284-risk]::before{content:"● "!important;color:var(--r284-amber)!important;font-size:9px!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable tbody td.ct-val .ct-best-trophy-v757{order:2!important;flex:0 0 6px!important;width:6px!important;height:6px!important;color:var(--r284-mint)!important;background:none!important;border:0!important;box-shadow:none!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable tbody td.ct-val .ct-best-trophy-v757::before{content:""!important;display:block!important;width:5px!important;height:5px!important;background:var(--r284-mint)!important;border-radius:50%!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable tbody td.ct-val .ct-best-trophy-v757 svg{display:none!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable tbody td[data-mc880-tie] .ct-best-trophy-v757{display:none!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable tbody tr[data-r284-summary]>td{box-sizing:border-box!important;padding:0!important;height:auto!important;vertical-align:top!important;border:0!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable tbody tr[data-r284-summary] .r284-summary{position:sticky!important;left:0!important;box-sizing:border-box!important;width:var(--r284-scroll-width,100%)!important;max-width:100%!important;padding:8px 8px 7px!important;background:var(--r284-bg)!important;text-align:left!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable .r284-summary h3{margin:0 0 6px!important;padding:0 0 5px!important;color:var(--r284-muted)!important;font:650 10.5px/1.25 Inter,system-ui,sans-serif!important;letter-spacing:.045em!important;border-bottom:1px solid var(--r284-line)!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable .r284-summary ul{list-style:none!important;margin:0!important;padding:0!important;display:grid!important;gap:7px!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable .r284-summary li{display:grid!important;grid-template-columns:15px minmax(0,1fr)!important;gap:6px!important;align-items:start!important;margin:0!important;padding:0!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable .r284-summary li strong{display:block!important;color:var(--r284-text)!important;font:600 11.5px/1.3 Inter,system-ui,sans-serif!important;overflow-wrap:anywhere!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable .r284-summary li p{margin:2px 0 0!important;color:var(--r284-muted)!important;font:400 10.5px/1.35 Inter,system-ui,sans-serif!important;overflow-wrap:anywhere!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable .r284-trophy{width:15px!important;height:15px!important;fill:none!important;stroke:var(--r284-mint)!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable tbody tr[data-mc880-band]>th:has(>button[data-mc885-cad-toggle]){padding:0!important;border-top:1px solid var(--r284-line)!important;border-bottom:0!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable tbody button[data-mc885-cad-toggle]{box-sizing:border-box!important;display:flex!important;justify-content:space-between!important;position:sticky!important;left:0!important;width:var(--r284-scroll-width,100%)!important;max-width:100%!important;min-height:44px!important;margin:0!important;padding:0 8px!important;background:none!important;box-shadow:none!important;color:var(--r284-muted)!important;text-transform:none!important;font:500 11.5px/1.3 Inter,system-ui,sans-serif!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable tbody button[data-mc885-cad-toggle]::after{color:var(--r284-muted)!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] :is(button,a):focus-visible{outline-color:var(--r284-blue)!important}
+
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable thead th.ct-fundo :is(.r249-compare-commercial,.r254-bulletin)[data-r284-doc-label]{font-size:0!important;line-height:0!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable thead th.ct-fundo :is(.r249-compare-commercial,.r254-bulletin)[data-r284-doc-label]::after{content:attr(data-r284-doc-label)!important;display:block!important;color:var(--r284-blue)!important;font:500 10.5px/1.3 Inter,system-ui,sans-serif!important}
+}}
+</style>
+<script id="radar-mobile-r284-compare-header">
+(function(){
+'use strict';
+const mq=matchMedia('(max-width:820px), (pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)');
+const overlay=document.getElementById('comparOverlay'),table=document.getElementById('comparTable');if(!overlay||!table)return;
+let frame=0,was=false;const clean=v=>String(v||'').replace(/\s+/g,' ').trim();
+const cats={'MM':'Multimercado','RF':'Renda fixa','RF CP':'RF curto prazo','RF REF.':'RF referenciado','RF SIMPLES':'RF simples','CAM':'Cambial','ETF':'Fundo de índice'};
+function sync(){
+ frame=0;const active=mq.matches&&overlay.classList.contains('open')&&overlay.hasAttribute('data-r284-flat')&&overlay.dataset.v826Bound!=='1';
+ const legend=overlay.querySelector('.radar-compare-legend-text'),explanation=overlay.querySelector('#radarCompareExplanationR211');
+ if(!active){
+  if(was){table.querySelectorAll('.r284-header-text').forEach(el=>el.remove());table.querySelectorAll('[data-r284-header],[data-r284-doc-label]').forEach(el=>{el.removeAttribute('data-r284-header');el.removeAttribute('data-r284-doc-label');});overlay.querySelector('.r284-trash')?.remove();if(legend)legend.textContent='Melhor por critério';if(explanation)explanation.textContent='Melhor valor entre os fundos selecionados, não uma recomendação de investimento.';const count=overlay.querySelector('#mc880Count'),actions=overlay.querySelector('.compar-header-actions-v724');if(count&&actions&&count.parentNode!==actions)actions.append(count);}
+  was=false;return;
+ }
+ was=true;
+ if(legend&&legend.textContent!=='Melhor indicador no critério')legend.textContent='Melhor indicador no critério';
+ const help='Melhor valor entre os fundos selecionados. Empates ou menos de dois valores válidos não recebem destaque. Não é recomendação de investimento.';if(explanation&&explanation.textContent!==help)explanation.textContent=help;
+ const count=overlay.querySelector('#mc880Count'),header=overlay.querySelector('.compar-header'),actions=header?.querySelector('.compar-header-actions-v724');if(count&&actions&&count.parentNode!==header)header.insertBefore(count,actions);
+ const clear=overlay.querySelector('#comparClearUx');if(clear&&!clear.querySelector('.r284-trash')){const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');icon.classList.add('r284-trash');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');const path=document.createElementNS(icon.namespaceURI,'path');path.setAttribute('d','M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7m4-7v7');icon.append(path);clear.prepend(icon);}
+ for(const th of table.querySelectorAll('thead th.ct-fundo')){
+  const native=th.querySelector('.ct-fundo-nome'),name=clean(th.querySelector('.ct-fundo-doc-label-v755,.ct-fundo-nome')?.textContent);
+  if(!native||!name)continue;
+  const raw=clean(th.querySelector('.ct-fundo-cat')?.textContent),category=cats[raw.toLocaleUpperCase('pt-BR')]||raw;
+  const codeNode=th.querySelector('.ct-fundo-code-v756'),codeRaw=clean(codeNode?.textContent),codeTitle=clean(codeNode?.title),code=/^SI(?:ART|ICO)\s/i.test(codeRaw)?codeRaw:/^SI(?:ART|ICO)\s/i.test(codeTitle)?codeTitle:codeRaw;
+  let wrap=th.querySelector('.r284-header-text');
+  if(!wrap){wrap=document.createElement('div');wrap.className='r284-header-text';const a=document.createElement('span'),b=document.createElement('span');a.className='r284-fund-name';b.className='r284-fund-meta';wrap.append(a,b);native.before(wrap);}
+  const next=[category,code].filter(Boolean).join(' · ');if(wrap.firstChild.textContent!==name)wrap.firstChild.textContent=name;if(wrap.lastChild.textContent!==next)wrap.lastChild.textContent=next;
+  if(!th.hasAttribute('data-r284-header'))th.setAttribute('data-r284-header','');
+  const other=Array.from(th.querySelectorAll('a.r249-compare-commercial,a.r254-bulletin,button.r254-bulletin')).filter(el=>el!==native);
+  const hasNative=native.matches('a.ct-fundo-doc-v755');
+  if(hasNative){const label=other.length?'Lâmina ↗':'Lâmina / Boletim ↗';if(native.dataset.r284DocLabel!==label)native.dataset.r284DocLabel=label;}
+  for(const link of other){const label=hasNative?'Boletim ↗':'Lâmina / Boletim ↗';if(link.dataset.r284DocLabel!==label)link.dataset.r284DocLabel=label;}
+ }
+}
+function schedule(){if(!frame)frame=requestAnimationFrame(sync);}
+new MutationObserver(schedule).observe(table,{childList:true,subtree:true,characterData:true});new MutationObserver(schedule).observe(overlay,{attributes:true,attributeFilter:['class','data-r284-flat','data-mc882']});mq.addEventListener('change',schedule);window.addEventListener('pageshow',schedule);schedule();
+})();
+</script>
 </body>
 </html>
