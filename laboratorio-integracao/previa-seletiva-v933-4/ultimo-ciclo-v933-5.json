@@ -1,20 +1,20 @@
 {
-  "sha256_payload_origem": "346fb237f76cfe8f0d066d5edda86a106787e2f51514fdbd9cf0b2ceae32edc6",
-  "sha256_payload_anterior": "e56e05a5f1dd4863e36aca36fbcedf2459245a2ea0f478496faf25fe9666c5ec",
+  "sha256_payload_origem": "e1289deca28f521380dfcef1cbaf6e7c41e5f42f210ce2a60dc41d42222124aa",
+  "sha256_payload_anterior": "4b15f1f0175bf74047f481fb32178e70311663cbb2a3d5bd93ae22f160feb0c4",
   "sha256_payload_candidato": "4b15f1f0175bf74047f481fb32178e70311663cbb2a3d5bd93ae22f160feb0c4",
   "verificacao_series": {
-    "executados": 2,
-    "aprovados": 2,
+    "executados": 0,
+    "aprovados": 0,
     "aliases_elegiveis": 13,
-    "aliases_executados": 1,
-    "aliases_aprovados": 1
+    "aliases_executados": 0,
+    "aliases_aprovados": 0
   },
   "versao": "933.5",
-  "run_origem": 50718110588,
+  "run_origem": 50924718111,
   "tentativa": 1,
-  "verificado_em": "2026-12-21T03:02:57.435145+00:00",
-  "atualizados": 2,
-  "preservados": 208,
+  "verificado_em": "2026-12-21T23:26:53.536967+00:00",
+  "atualizados": 0,
+  "preservados": 210,
   "lote_elegivel": 173,
   "datas_financeiras": {
     "2026-12-17": 173,
@@ -22,118 +22,11 @@
     "sem_cota": 6
   },
   "decisoes": {
-    "sem_avanco": 171,
-    "fora_lote_P3": 37,
-    "atualizado": 2
+    "sem_avanco": 173,
+    "fora_lote_P3": 37
   },
   "erro_fonte": null,
-  "evidencias": {
-    "calendario": {
-      "observadas": 280,
-      "esperadas_ajustadas": 280,
-      "extras_documentadas": [
-        "2025-12-24",
-        "2025-12-31"
-      ],
-      "fonte": "SGS 12 + calendario B3 de referencia",
-      "fonte_calendario_2027": "https://www.b3.com.br/data/files/30/44/54/98/ECAE1A108E6A2C1AAC094EA8/OC%20057-2026-VNC%20CALENDARIO%20DE%20FERIADOS%20EM%202027%20E%20FUNCIONAMENTO%20DA%20B3%20EM%2010022027%20QUARTAFEIRA%20DE%20CINZAS_PT.pdf"
-    },
-    "fonte_cdi": {
-      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?formato=json&dataInicial=04%2F11%2F2025&dataFinal=17%2F12%2F2026",
-      "sha256": "55946401b196fea35fc1e605944f386adb9292fd341c605f69a6df900a3826de",
-      "bytes": 11481,
-      "observacoes": 280,
-      "unidade": "% a.d."
-    },
-    "fontes_cvm": [
-      {
-        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202511.zip",
-        "sha256": "4b67be52107576e0d8c51bf5018264eb89e815b4c28207785b0c3254ec3b83cb",
-        "last_modified": "Sat, 31 Oct 2026 09:24:51 GMT",
-        "bytes": 10343806
-      },
-      {
-        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202512.zip",
-        "sha256": "415363652777dd833ac1060429b4ad8f8f25acff98013477764996ff2fa7012b",
-        "last_modified": "Sat, 28 Nov 2026 09:24:48 GMT",
-        "bytes": 11937340
-      },
-      {
-        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202601.zip",
-        "sha256": "c03e36ac8c6cb42d6e6a559043d90a72a5aaacf399e2a570b9a255ad1a949863",
-        "last_modified": "Sat, 19 Dec 2026 09:23:39 GMT",
-        "bytes": 11474197
-      },
-      {
-        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202602.zip",
-        "sha256": "7a7206877919c19abb9c4e64d0ea135c70117e16916c30ab4f6a67d8d1b7c763",
-        "last_modified": "Sat, 19 Dec 2026 09:21:06 GMT",
-        "bytes": 9941488
-      },
-      {
-        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202603.zip",
-        "sha256": "39d77a0c2dbf94c151a6df6c95fe864f7c9fe1404ec6b37c9be8e7bd1cfba8dd",
-        "last_modified": "Sat, 19 Dec 2026 09:18:56 GMT",
-        "bytes": 12156286
-      },
-      {
-        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202604.zip",
-        "sha256": "97cc4d4c6d52ab0b2dc8894e8b252589d3167d573724595b01b099e06ef4e2cc",
-        "last_modified": "Sat, 19 Dec 2026 09:16:20 GMT",
-        "bytes": 11063571
-      },
-      {
-        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202605.zip",
-        "sha256": "688a3e0861c5d2fd5d359fd9d46783a8c19a14d2e4e0ddca5018d9210099f726",
-        "last_modified": "Sat, 19 Dec 2026 09:14:00 GMT",
-        "bytes": 11073496
-      },
-      {
-        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202606.zip",
-        "sha256": "691506605f039da7ba76714fb5fbe9a23c82b0e71ef91adc804e3351bfc524fc",
-        "last_modified": "Sat, 19 Dec 2026 09:11:39 GMT",
-        "bytes": 11632655
-      },
-      {
-        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202607.zip",
-        "sha256": "aa299ef68ac32d714f02af9aef54ed559bdcc296182e8f11cf2552c331e95b02",
-        "last_modified": "Sat, 19 Dec 2026 09:09:25 GMT",
-        "bytes": 12657070
-      },
-      {
-        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202608.zip",
-        "sha256": "9d1c8d87404297cb0509bb269971f6b416b61a7a9e46e16e2c799e988fac5928",
-        "last_modified": "Sat, 19 Dec 2026 09:07:06 GMT",
-        "bytes": 11619162
-      },
-      {
-        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202609.zip",
-        "sha256": "54bee94351ba641bdac8ee561fc8a56cbfbb79db7b9ee4f28fc3b15047c4f4a0",
-        "last_modified": "Sat, 19 Dec 2026 09:04:45 GMT",
-        "bytes": 11639871
-      },
-      {
-        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202610.zip",
-        "sha256": "79b59070ef085c0db26119ebd50a57de9bf3db7fd22b7537a156d4f9c6ea03e4",
-        "last_modified": "Sat, 19 Dec 2026 09:02:21 GMT",
-        "bytes": 11798035
-      },
-      {
-        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202611.zip",
-        "sha256": "9c76ef442ccb89e0fe195cc02aa1b9d7b3988e099c1657ddb64328448e997d90",
-        "last_modified": "Sat, 19 Dec 2026 03:57:54 GMT",
-        "bytes": 10644025
-      },
-      {
-        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202612.zip",
-        "sha256": "3fb0866de4a714d10be6660a3452a32c9c5dd2fbb5551e6680e731376329a331",
-        "last_modified": "Sat, 19 Dec 2026 03:55:58 GMT",
-        "bytes": 7191265
-      }
-    ],
-    "inicio": "2025-11-04",
-    "fim": "2026-12-17"
-  },
+  "evidencias": {},
   "registros": [
     {
       "siico": "5395",
@@ -797,44 +690,22 @@
     },
     {
       "siico": "5490",
-      "resultado": "atualizado",
+      "resultado": "sem_avanco",
       "referencia": "2026-12-17",
       "candidata": "2026-12-17",
       "alias": false,
-      "reconciliacao_cadastral": {
-        "identidade_proposta": {
-          "id_registro_fundo": {
-            "anterior": "29881",
-            "atual": "29935"
-          }
-        }
-      },
+      "reconciliacao_cadastral": null,
       "autorizacao_v934_4": null,
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
-      "autorizacao_v934_9": {
-        "sha256_politica": "4483fdc07fb8bb0dfdf62718b3f2952f348d22088d1dd97a51f29b5c00dd5c21",
-        "tipo": "recorrente_ancora",
-        "sha256_linha_anterior": "f5580cb462baea58b72818ea8213a9e4eb590e44625c494ee218a8e527b9c82b",
-        "sha256_linha_candidata": "94784685156c102cb7c74a5ce7fe56796354bf64e5389e29a43bd2fa89409674",
-        "evidencia": {
-          "data": "2026-11-17",
-          "asset_original": "5.47629376",
-          "cvm": "5.482306520000",
-          "tabela_publica": "5.48230652",
-          "commit": "6ad58294c98574796b9b9e5b3d9b631020bfd851",
-          "blob": "61a7fd8f17c2a428b66d6fd10d71e1a9d9402a5a",
-          "arquivo": "sipii_caixa_20261118.csv",
-          "homologado": false
-        }
-      },
+      "autorizacao_v934_9": null,
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": true,
-        "aprovada": true,
-        "resultado": "ok"
+        "executada": false,
+        "aprovada": false,
+        "resultado": "nao_executada"
       }
     },
     {
@@ -1899,56 +1770,22 @@
     },
     {
       "siico": "7877",
-      "resultado": "atualizado",
+      "resultado": "sem_avanco",
       "referencia": "2026-12-17",
       "candidata": "2026-12-17",
       "alias": true,
-      "reconciliacao_cadastral": {
-        "identidade_proposta": {
-          "id_registro_fundo": {
-            "anterior": "77993",
-            "atual": "78047"
-          },
-          "id_registro_classe": {
-            "anterior": "17364",
-            "atual": "17336"
-          }
-        }
-      },
+      "reconciliacao_cadastral": null,
       "autorizacao_v934_4": null,
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
       "autorizacao_v934_9": null,
-      "autorizacao_v935": {
-        "sha256_politica": "513282ec28cf72bf3f419b8fc81fafef9333f9faa23b42fb0fb2d540a22d4d50",
-        "tipo": "recorrente_ancora",
-        "sha256_linha_anterior": "658534e50f456c9a09da96590721d52381e72efc2755ac26eef21e851f2cee99",
-        "sha256_linha_candidata": "b2182fb4fe653a4d097b13c46aef2cded70ed4a6f37f5db19aac814d312e4ceb",
-        "evidencia": {
-          "fonte": "ANBIMA Data - dados informados pelos responsaveis do fundo; nao verificados pela ANBIMA",
-          "url": "https://data.anbima.com.br/fundos/C0000713783/dados-periodicos",
-          "cnpj": "51408738000123",
-          "codigo_anbima": "C0000713783",
-          "consultado_em": "2026-12-17",
-          "atualizado_na_fonte": "2026-12-16 16:05",
-          "data": "2026-11-17",
-          "asset_original": "1.296548",
-          "cvm": "1.295924000000",
-          "cotas_anbima": {
-            "2026-11-16": "1.296628",
-            "2026-11-17": "1.295924",
-            "2026-12-08": "1.303721",
-            "2026-12-14": "1.308746"
-          },
-          "homologado": false
-        }
-      },
+      "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": true,
-        "aprovada": true,
-        "resultado": "ok"
+        "executada": false,
+        "aprovada": false,
+        "resultado": "nao_executada"
       }
     },
     {
