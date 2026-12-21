@@ -395,7 +395,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R290" data-date="2026-12-20"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R291" data-date="2026-12-20"/>
 <meta name="radar-desktop-release" content="1.0.0" data-revision="D49.1" data-date="2026-12-19"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
@@ -12376,6 +12376,12 @@ function band(label,n,click){
  if(click){const b=element('button');b.type='button';b.setAttribute('aria-expanded',String(cadastro));b.textContent=label;b.setAttribute('data-mc885-cad-toggle','');b.addEventListener('click',()=>{cadastro=!cadastro;b.setAttribute('aria-expanded',String(cadastro));for(const r of state?.cad||[])r.toggleAttribute('data-mc880-collapsed',!cadastro);});th.append(b);}else th.append(element('span',label));
  tr.append(th);return tr;
 }
+function r291Row(kind,label,headers){
+ const row=element('tr');row.dataset.r291Cad=kind;row.setAttribute('data-mc880-row','');
+ const field=element('td');field.className='ct-campo';const title=element('span',label);title.className='ct-indicator-label-v757';title.dataset.mc882Short=label;field.append(title);row.append(field);
+ for(const header of headers){const cell=element('td');cell.className='ct-val';const content=element('span',kind==='category'?'—':'');content.className=kind==='category'?'ct-cell-text-v728':'r291-doc-cell';cell.append(content);row.append(cell);}
+ return row;
+}
 function organize(body,n){
  if(state?.body===body)return;
  const rows=Array.from(body.rows);
@@ -12401,10 +12407,14 @@ function organize(body,n){
   for(const code of codes){const cell=element('td');cell.className='ct-val';const wrap=element('span');wrap.className='ct-value-wrap-v757';const value=element('span',code||'—');value.className='ct-cell-text-v728';wrap.append(value);cell.append(wrap);siartRow.append(cell);}
   state.cad.splice(1,0,siartRow);bands.push(siartRow);
  }
+ const currentHeaders=Array.from(table.querySelectorAll('thead th.ct-fundo'));
+ const categoryRow=r291Row('category','Categoria',currentHeaders),documentRow=r291Row('documents','Documentos',currentHeaders);
+ state.cad.push(categoryRow,documentRow);bands.push(categoryRow,documentRow);
  for(const [name,items,collapsible] of groups){
   if(collapsible){const summary=element('tr');summary.dataset.r284Summary='';const cell=element('td');cell.colSpan=n+1;const panel=element('section');panel.className='r284-summary';panel.setAttribute('aria-label','Resumo das vantagens');cell.append(panel);summary.append(cell);bands.push(summary);body.append(summary);state.summary=panel;}
   const header=band(name,n+1,collapsible);bands.push(header);body.append(header);
   for(const row of items){row.setAttribute('data-mc880-row','');if(collapsible)row.toggleAttribute('data-mc880-collapsed',!cadastro);body.append(row);if(collapsible&&row===rows[1]&&siartRow){siartRow.toggleAttribute('data-mc880-collapsed',!cadastro);body.append(siartRow);}}
+  if(collapsible)for(const row of [categoryRow,documentRow]){row.toggleAttribute('data-mc880-collapsed',!cadastro);body.append(row);}
  }
 }
 function renderR284Summary(headers){
@@ -22111,6 +22121,20 @@ html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay
 html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable tbody tr[data-r284-metric]>td.ct-val .ct-cell-text-v728{max-width:100%!important;min-width:0!important;overflow-wrap:normal!important;word-break:normal!important}
 html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable tbody tr[data-r284-metric]:not([data-r284-metric="0"])>td.ct-val .ct-cell-text-v728{white-space:nowrap!important}
 html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #radarCompareLegendR210 :is(.radar-compare-help,.radar-compare-explanation){display:none!important;visibility:hidden!important;pointer-events:none!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat][data-r291-compact] #comparTable thead{display:none!important;position:static!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat][data-r291-compact] #comparTable colgroup col:first-child{width:var(--mc882-label)!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat][data-r291-compact] #comparTable colgroup col:not(:first-child){width:var(--mc882-fund)!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat][data-r291-compact] #r291FundStrip{display:flex!important;flex:0 0 auto!important;align-items:stretch!important;width:var(--r291-width,100%)!important;max-width:100%!important;min-width:0!important;background:var(--r284-bg)!important;border-bottom:1px solid var(--r284-line)!important;box-sizing:border-box!important;padding:0!important;margin:0!important;position:relative!important;overflow:hidden!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat][data-r291-compact] #r291FundStrip .r291-spacer{flex:0 0 var(--r291-label)!important;min-width:0!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat][data-r291-compact] #r291FundStrip .r291-window{flex:1 1 0!important;min-width:0!important;overflow:hidden!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat][data-r291-compact] #r291FundStrip .r291-track{display:flex!important;align-items:stretch!important;width:max-content!important;max-width:none!important;gap:0!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat][data-r291-compact] #r291FundStrip .r291-fund{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:2px!important;flex:0 0 var(--r291-fund)!important;width:var(--r291-fund)!important;min-width:0!important;box-sizing:border-box!important;padding:5px 4px 6px 5px!important;color:var(--r284-text)!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat][data-r291-compact] #r291FundStrip .r291-name{display:block!important;flex:1 1 0!important;min-width:0!important;font:650 11.5px/1.24 Inter,system-ui,sans-serif!important;text-align:left!important;white-space:normal!important;overflow-wrap:anywhere!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat][data-r291-compact] #r291FundStrip button{flex:0 0 22px!important;width:22px!important;min-width:22px!important;min-height:30px!important;padding:0!important;margin:0!important;background:none!important;color:var(--r284-muted)!important;border:0!important;box-shadow:none!important;font:650 17px/1 Inter,system-ui,sans-serif!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat][data-r291-compact] #comparTable tbody tr[data-r291-cad] .ct-cell-text-v728{white-space:normal!important;overflow-wrap:anywhere!important;text-align:right!important;color:var(--r284-text)!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat][data-r291-compact] #comparTable tbody tr[data-r291-cad="documents"] td.ct-val .r291-doc-cell{display:flex!important;flex-direction:column!important;align-items:flex-end!important;gap:2px!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat][data-r291-compact] #comparTable tbody tr[data-r291-cad="documents"] .r291-doc-cell :is(a,button){display:inline-block!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important;text-align:right!important;color:var(--r284-blue)!important;background:none!important;border:0!important;box-shadow:none!important;padding:3px 0!important;margin:0!important;font:500 10.5px/1.3 Inter,system-ui,sans-serif!important;text-decoration:none!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat][data-r291-compact] #comparTable tbody tr[data-r291-cad]>td{padding:5px 6px!important;vertical-align:middle!important}
 }}
 </style>
 <script id="radar-mobile-r284-compare-header">
@@ -22118,7 +22142,9 @@ html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay
 'use strict';
 const mq=matchMedia('(max-width:820px), (pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)');
 const overlay=document.getElementById('comparOverlay'),table=document.getElementById('comparTable');if(!overlay||!table)return;
-let frame=0,was=false;const moved=new Map(),quickCopy=new Map();const clean=v=>String(v||'').replace(/\s+/g,' ').trim();
+let frame=0,was=false,strip=null,stripTrack=null,stripHeaders=[],stripSignature='',ownCols=null;
+const scroller=overlay.querySelector('.compar-scroll');
+const moved=new Map(),quickCopy=new Map();const clean=v=>String(v||'').replace(/\s+/g,' ').trim();
 const cats={'MM':'Multimercado','MULTIMERCADO':'Multimercado','RF':'Renda fixa','RENDA FIXA':'Renda fixa','RF CP':'RF curto prazo','RF CURTO PRAZO':'RF curto prazo','RF LONGO PRAZO':'RF longo prazo','RF REF.':'RF referenciado','RF REFERENCIADO':'RF referenciado','RF SIMPLES':'RF simples','CAM':'Cambial','CAMBIAL':'Cambial','ACOES':'Ações','AÇÕES':'Ações','ETF':'Fundo de índice','FUNDO DE ÍNDICE':'Fundo de índice'};
 function moveLink(link,group){if(link.parentNode===group)return;if(!moved.has(link)){const marker=document.createComment('r286-document-origin');link.before(marker);moved.set(link,marker);}group.append(link);}
 function restoreLinks(){for(const [link,marker] of moved){link.removeAttribute('data-r288-doc-duplicate');if(marker.isConnected)marker.replaceWith(link);else marker.remove();}moved.clear();}
@@ -22142,6 +22168,73 @@ function docKind(link){
  const key=docKey(link),hint=[link.getAttribute('title'),link.getAttribute('aria-label'),link.getAttribute('href'),link.className].join(' ');
  return key.startsWith('caixa-lac:')||/boletim|comercial|r249-compare-commercial|r254-bulletin/i.test(hint)?'Boletim comercial':'Lâmina';
 }
+function r291El(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
+function r291Remove(){
+ overlay.removeAttribute('data-r291-compact');strip?.remove();ownCols?.remove();strip=null;stripTrack=null;ownCols=null;stripHeaders=[];stripSignature='';
+}
+function r291Offset(){
+ if(!stripTrack||!scroller)return;
+ const x=scroller.scrollLeft;
+ stripTrack.style.transform='translate3d('+(-x)+'px,0,0)';
+ const fund=parseFloat(strip.style.getPropertyValue('--r291-fund')),label=parseFloat(strip.style.getPropertyValue('--r291-label'));
+ if(!fund||!label)return;
+ const viewport=scroller.clientWidth-label;
+ Array.from(stripTrack.children).forEach((el,i)=>{
+  const visible=(i+1)*fund-x>1&&i*fund-x<viewport-1;
+  const button=el.querySelector('button');if(button)button.tabIndex=visible?0:-1;
+  if(visible)el.removeAttribute('aria-hidden');else el.setAttribute('aria-hidden','true');
+ });
+}
+function r291DocumentCells(headers){
+ const category=table.querySelector('tr[data-r291-cad="category"]'),documents=table.querySelector('tr[data-r291-cad="documents"]');
+ if(!category||!documents)return false;
+ headers.forEach((th,i)=>{
+  const source=clean(th.querySelector('.ct-fundo-cat')?.textContent),kind=cats[source.toLocaleUpperCase('pt-BR')]||source||'—';
+  const cat=category.cells[i+1]?.querySelector('.ct-cell-text-v728');if(cat&&cat.textContent!==kind)cat.textContent=kind;
+  const box=documents.cells[i+1]?.querySelector('.r291-doc-cell');if(!box)return;
+  const links=Array.from(th.querySelectorAll('.r286-docs [data-r284-doc-label]:not([data-r288-doc-duplicate])'));
+  const sig=JSON.stringify(links.map(link=>[link.dataset.r284DocLabel,link.getAttribute('href'),link.getAttribute('target')]));
+  if(box.dataset.r291Signature===sig&&box._r291Sources?.every((link,j)=>link===links[j])&&box._r291Sources?.length===links.length)return;
+  box.dataset.r291Signature=sig;box._r291Sources=links;box.replaceChildren();
+  if(!links.length){box.textContent='—';return;}
+  for(const native of links){
+   const label=native.dataset.r284DocLabel,href=native.getAttribute('href');
+   if(native.matches('a')&&href&&href!=='#'&&!/^javascript:/i.test(href)){
+    const a=r291El('a','',label);a.href=href;a.target=native.getAttribute('target')||'_blank';a.rel='noopener noreferrer';box.append(a);
+   }else{const btn=r291El('button','',label);btn.type='button';btn.addEventListener('click',()=>{if(native.isConnected)native.click();});box.append(btn);}
+  }
+ });return true;
+}
+function r291Sync(){
+ if(!scroller||!table.hasAttribute('data-mc882-sized'))return;
+ const headers=Array.from(table.querySelectorAll('thead th.ct-fundo')),label=table.style.getPropertyValue('--mc882-label'),fund=table.style.getPropertyValue('--mc882-fund');
+ if(!headers.length||!label||!fund||!r291DocumentCells(headers))return;
+ if(!table.querySelector(':scope > colgroup')){
+  ownCols=r291El('colgroup');ownCols.setAttribute('data-r291-cols','');
+  for(let i=0;i<=headers.length;i++)ownCols.append(r291El('col'));
+  table.prepend(ownCols);
+ }else if(ownCols?.isConnected&&ownCols.children.length!==headers.length+1){
+  ownCols.replaceChildren(...Array.from({length:headers.length+1},()=>r291El('col')));
+ }
+ if(!strip){
+  strip=r291El('div');strip.id='r291FundStrip';strip.setAttribute('role','group');strip.setAttribute('aria-label','Fundos comparados');
+  const blank=r291El('div','r291-spacer');blank.setAttribute('aria-hidden','true');
+  const window=r291El('div','r291-window');stripTrack=r291El('div','r291-track');window.append(stripTrack);strip.append(blank,window);
+ }
+ if(strip.nextElementSibling!==scroller)scroller.before(strip);
+ strip.style.setProperty('--r291-label',label);strip.style.setProperty('--r291-fund',fund);strip.style.setProperty('--r291-width',scroller.clientWidth+'px');
+ const names=headers.map(th=>clean(th.querySelector('.r284-fund-name')?.textContent||th.querySelector('.ct-fundo-doc-label-v755,.ct-fundo-nome')?.textContent).replace(/\s*[↗→]\s*$/,'').trim());
+ const sig=JSON.stringify(names);
+ if(sig!==stripSignature||headers.some((th,i)=>th!==stripHeaders[i])||headers.length!==stripHeaders.length){
+  stripSignature=sig;stripHeaders=headers;stripTrack.replaceChildren();
+  headers.forEach((th,i)=>{
+   const item=r291El('div','r291-fund'),name=r291El('span','r291-name',names[i]),remove=r291El('button','','×');
+   remove.type='button';remove.setAttribute('aria-label','Remover '+names[i]+' da comparação');remove.addEventListener('click',()=>{if(th.isConnected)th.querySelector('.ct-remove')?.click();});
+   item.append(name,remove);stripTrack.append(item);
+  });
+ }
+ overlay.setAttribute('data-r291-compact','');r291Offset();
+}
 function alignHeaders(){
  const nameKey='--r286-name-height',metaKey='--r286-meta-height';table.style.removeProperty(nameKey);table.style.removeProperty(metaKey);
  for(const [key,selector] of [[nameKey,'.r284-fund-name'],[metaKey,'.r284-fund-meta']]){const nodes=Array.from(table.querySelectorAll(selector));const height=Math.ceil(Math.max(0,...nodes.map(n=>n.getBoundingClientRect().height)));if(height>0)table.style.setProperty(key,height+'px');}
@@ -22150,7 +22243,7 @@ function sync(){
  frame=0;const active=mq.matches&&overlay.classList.contains('open')&&overlay.hasAttribute('data-r284-flat')&&overlay.dataset.v826Bound!=='1';
  const legend=overlay.querySelector('.radar-compare-legend-text'),explanation=overlay.querySelector('#radarCompareExplanationR211');
  if(!active){
-  if(was){restoreLinks();restoreQuick();table.style.removeProperty('--r286-name-height');table.style.removeProperty('--r286-meta-height');table.querySelectorAll('.r284-header-text').forEach(el=>el.remove());table.querySelectorAll('[data-r284-header],[data-r284-doc-label]').forEach(el=>{el.removeAttribute('data-r284-header');el.removeAttribute('data-r284-doc-label');});overlay.querySelector('.r284-trash')?.remove();if(legend)legend.textContent='Melhor por critério';if(explanation)explanation.textContent='Melhor valor entre os fundos selecionados, não uma recomendação de investimento.';const count=overlay.querySelector('#mc880Count'),actions=overlay.querySelector('.compar-header-actions-v724');if(count&&actions&&count.parentNode!==actions)actions.append(count);}
+  if(was){r291Remove();restoreLinks();restoreQuick();table.style.removeProperty('--r286-name-height');table.style.removeProperty('--r286-meta-height');table.querySelectorAll('.r284-header-text').forEach(el=>el.remove());table.querySelectorAll('[data-r284-header],[data-r284-doc-label]').forEach(el=>{el.removeAttribute('data-r284-header');el.removeAttribute('data-r284-doc-label');});overlay.querySelector('.r284-trash')?.remove();if(legend)legend.textContent='Melhor por critério';if(explanation)explanation.textContent='Melhor valor entre os fundos selecionados, não uma recomendação de investimento.';const count=overlay.querySelector('#mc880Count'),actions=overlay.querySelector('.compar-header-actions-v724');if(count&&actions&&count.parentNode!==actions)actions.append(count);}
   was=false;return;
  }
  was=true;
@@ -22182,7 +22275,7 @@ function sync(){
    moveLink(link,docs);
   }
  }
- quickPresentation();alignHeaders();
+ quickPresentation();if(!overlay.hasAttribute('data-r291-compact'))alignHeaders();r291Sync();
 }
 document.addEventListener('click',function(e){
  const target=e.target?.closest?.('#comparClearUx');
@@ -22191,7 +22284,8 @@ document.addEventListener('click',function(e){
  e.preventDefault();e.stopImmediatePropagation();limparComparador();fecharComparador();
 },true);
 function schedule(){if(!frame)frame=requestAnimationFrame(sync);}
-new MutationObserver(schedule).observe(table,{childList:true,subtree:true,characterData:true});new MutationObserver(schedule).observe(overlay,{attributes:true,attributeFilter:['class','data-r284-flat','data-mc882']});const results=overlay.querySelector('#comparQuickAddResultsV724');if(results)new MutationObserver(schedule).observe(results,{childList:true,subtree:true,characterData:true});mq.addEventListener('change',schedule);window.addEventListener('pageshow',schedule);window.addEventListener('resize',schedule,{passive:true});schedule();
+scroller?.addEventListener('scroll',r291Offset,{passive:true});if(scroller&&typeof ResizeObserver==='function'){const r291Resize=new ResizeObserver(schedule);r291Resize.observe(scroller);}
+new MutationObserver(schedule).observe(table,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['data-mc882-sized','href','title']});new MutationObserver(schedule).observe(overlay,{attributes:true,attributeFilter:['class','data-r284-flat','data-mc882']});const results=overlay.querySelector('#comparQuickAddResultsV724');if(results)new MutationObserver(schedule).observe(results,{childList:true,subtree:true,characterData:true});mq.addEventListener('change',schedule);window.addEventListener('pageshow',schedule);window.addEventListener('resize',schedule,{passive:true});schedule();
 })();
 </script>
 </body>
