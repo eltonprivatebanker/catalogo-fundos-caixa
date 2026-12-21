@@ -313,7 +313,13 @@ function r266Presentation(overlay,table){
  for(const el of r266Styles.keys())if(!el.isConnected)r266Styles.delete(el);
  for(const node of r266Text.keys())if(!node.isConnected)r266Text.delete(node);
  const cats={'MM':'Multimercado','MULTIMERCADO':'Multimercado','RF':'Renda fixa','RENDA FIXA':'Renda fixa','RF CURTO PRAZO':'RF curto prazo','RF REFERENCIADO':'RF referenciado','RF SIMPLES':'RF simples','RF LONGO PRAZO':'RF longo prazo','RF REF.':'RF referenciado','RF CURTO':'RF curto prazo','FUNDO DE ÍNDICE':'Fundo de índice','INVESTIMENTO IMOBILIÁRIO':'Investimento imobiliário','ACOES':'Ações','AÇÕES':'Ações','FMP / PRIVATIZAÇÃO':'FMP / Privatização'};
- for(const th of table.querySelectorAll('thead th.ct-fundo')){
+ const headers=Array.from(table.querySelectorAll('thead th.ct-fundo'));
+ const flat=overlay.hasAttribute('data-r284-flat');
+ if(flat){
+  // R286: discard only legacy header geometry; the flat renderer owns the header.
+  for(const [el,props] of r266Styles)if(table.tHead?.contains(el)){for(const [key,[value,priority]] of props){if(value)el.style.setProperty(key,value,priority);else el.style.removeProperty(key);}r266Styles.delete(el);}
+ }else{
+ for(const th of headers){
   r266Style(th,{'height':'auto','min-height':'0','max-height':'none','vertical-align':'top','padding':'5px','position':'relative','z-index':'0','isolation':'isolate'});for(const child of th.children){if(child.matches('.ct-remove'))continue;r266Style(child,{'height':'auto','min-height':'0','max-height':'none','min-width':'0','max-width':'100%','justify-content':'flex-start','align-content':'start','flex':'0 0 auto'});}
   const meta=th.querySelector('.ct-fundo-meta-v756'),left=th.querySelector('.ct-fundo-meta-left-v756'),remove=th.querySelector('.ct-remove'),name=th.querySelector('.ct-fundo-nome'),cat=th.querySelector('.ct-fundo-cat');
   r266Style(name,{'display':'block','height':'auto','min-height':'0','max-height':'none','white-space':'normal','overflow':'visible','overflow-wrap':'anywhere','-webkit-line-clamp':'unset','padding-right':'24px','margin':'0'});
@@ -325,12 +331,12 @@ function r266Presentation(overlay,table){
   for(const el of th.querySelectorAll('.r249-compare-commercial,.r254-bulletin,.ct-fundo-doc-label-v755'))r266Style(el,{'height':'auto','min-height':'0','max-height':'none','white-space':'normal','overflow-wrap':'anywhere','overflow':'visible','margin':'0','padding':'0'});
  }
  // R266.3: measure the natural content, then align metadata across all selected columns.
- const headers=Array.from(table.querySelectorAll('thead th.ct-fundo'));
  for(const selector of ['.ct-fundo-nome','.ct-fundo-cat']){
   const nodes=headers.map(th=>th.querySelector(selector)).filter(Boolean);
   for(const el of nodes)r266Style(el,{'min-height':'0'});
   const height=Math.ceil(Math.max(0,...nodes.map(el=>el.getBoundingClientRect().height)));
   if(height>0)for(const el of nodes)r266Style(el,{'min-height':height+'px'});
+ }
  }
  for(const th of headers){
   const el=th.querySelector('.ct-fundo-doc-label-v755')||th.querySelector('.ct-fundo-nome');
