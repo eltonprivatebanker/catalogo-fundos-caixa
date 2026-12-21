@@ -1,9 +1,10 @@
 """Reconciliacao nominal de uma ancora. Sem substituir o valor Asset original."""
-import copy,csv,hashlib,io,json,re,subprocess
+import copy,csv,hashlib,io,json,re,subprocess,runpy
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
+IDS=runpy.run_path(str(ROOT/"reconciliacao-ids-ancoras-v935-1.py"))
 POLICY_SHA="4483fdc07fb8bb0dfdf62718b3f2952f348d22088d1dd97a51f29b5c00dd5c21"
 def need(ok,msg):
     if not ok:raise ValueError(msg)
@@ -26,7 +27,7 @@ def source_ok(run,attempt,source_hash):
 def valid(n):
     if not n or n.get("siico")!=S or n.get("reconciliacao_ancora_v934_9")!=E:return False
     z=n["registro_fonte"]
-    return (n["estado"]=="avanco_simulado" and z["cnpj_caixa"]=="03737200000110" and z["nome_caixa"]==POLICY["nome"] and z["candidato"]==POLICY["identidade_anterior"] and n["identidade_proposta"]==POLICY["identidade_proposta"] and z["asset"]["ancoras"]==POLICY["ancoras"] and n["data_referencia_financeira"]==n["data_snapshot_origem"]==z["financeiro"]["ultima_cota"]["data"] and z["financeiro"]["ultima_cota"]["cota"]==z["cota_data_comum"] and n["cota_publica_reproduzida"]==POLICY["cota_publica"] and all(x.get(k) is False for k in ("homologado","publicar","aplicar") for x in (n,z)))
+    return (n["estado"]=="avanco_simulado" and z["cnpj_caixa"]=="03737200000110" and z["nome_caixa"]==POLICY["nome"] and z["candidato"]==POLICY["identidade_anterior"] and IDS["compatible_proposal"](n["identidade_proposta"],POLICY["identidade_proposta"]) and z["asset"]["ancoras"]==POLICY["ancoras"] and n["data_referencia_financeira"]==n["data_snapshot_origem"]==z["financeiro"]["ultima_cota"]["data"] and z["financeiro"]["ultima_cota"]["cota"]==z["cota_data_comum"] and n["cota_publica_reproduzida"]==POLICY["cota_publica"] and all(x.get(k) is False for k in ("homologado","publicar","aplicar") for x in (n,z)))
 def candidate(old,preserved,source,run,attempt,source_hash):
     if old["siico"]!=S:return None
     try:
@@ -37,7 +38,11 @@ def candidate(old,preserved,source,run,attempt,source_hash):
         if len(zz)!=1 or len(rr)!=1:return None
         z=zz[0];r=rr[0];ref=raw["data_referencia"]
         if not all(x.get(k) is False for k in ("homologado","publicar","aplicar") for x in (raw,rec,r,z)):return None
-        if r["status"]!="revisao_financeira" or not r["evidencia_revalidada"] or r["ancoras_exatas_distintas"]!=4 or r["ancoras_divergentes"]!=1 or r["data_cota"]!=ref or r["identidade_anterior"]!=POLICY["identidade_anterior"] or r["identidade_proposta"]!=POLICY["identidade_proposta"]:return None
+        if r["status"]!="revisao_financeira" or not r["evidencia_revalidada"] or r["ancoras_exatas_distintas"]!=4 or r["ancoras_divergentes"]!=1 or r["data_cota"]!=ref or r["identidade_anterior"]!=POLICY["identidade_anterior"] or not IDS["compatible_proposal"](r["identidade_proposta"],POLICY["identidade_proposta"]):return None
+        # Entrada inicial continua vinculada aos hashes e IDs autorizados.
+        # Recorrencia: so renumerar IDs se o cadastro CVM atual comprovar a identidade.
+        if r["identidade_proposta"]!=POLICY["identidade_proposta"]:
+            if old["identidade_proposta"] is None or not IDS["confirmed_registration"](source,rec,r,POLICY["identidade_proposta"]):return None
         n={**preserved,"estado":"avanco_simulado","motivo":None,"data_snapshot_origem":ref,"data_referencia_financeira":ref,"cota_publica_reproduzida":POLICY["cota_publica"],"identidade_proposta":r["identidade_proposta"],"registro_fonte":z,"reconciliacao_ancora_v934_9":E}
         if not valid(n):return None
         if old["identidade_proposta"] is None and (h(r)!=POLICY["sha256_reconciliacao"] or h(n)!=POLICY["sha256_candidata"]):return None
