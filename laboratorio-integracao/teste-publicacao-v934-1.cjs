@@ -125,11 +125,12 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
    assert.ok(await p.evaluate(d=>{const r=v93295RankRows(allRows);return r.length>0&&r.every(x=>x["Data Rentabilidade Ref"]===d.split("-").reverse().join("/"));},dates[0]));
   }else{
    // MR131 hides the native select and forwards real menu clicks to its change event.
-   const native=p.locator('#v934Notice select[data-mr131-native]');
-   const trigger=p.locator('#v934Notice select[data-mr131-native] + button.mr131-date-trigger');
+   const native=p.locator('#rankingsSection :is(#v934Notice,#mr141RankRef) select[data-mr131-native]');
+   const trigger=p.locator('#mf860Header > button.mr131-date-trigger');
    const menu=p.locator('#mr131DateMenu[role="listbox"]');
    await trigger.waitFor({state:"visible",timeout:30000});
    assert.equal(await native.count(),1);
+   assert.equal(await p.locator("button.mr131-date-trigger").count(),1);
    assert.equal(await native.isVisible(),false);
    assert.equal(await trigger.getAttribute("aria-controls"),"mr131DateMenu");
    assert.equal(await p.locator("#v934Notice > span").isVisible(),false);
@@ -148,7 +149,7 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
     await option.click();
     await menu.waitFor({state:"hidden",timeout:30000});
     await p.waitForFunction(({d,label})=>{
-     const n=document.querySelector('#v934Notice select[data-mr131-native]'),b=n?.nextElementSibling;
+     const n=document.querySelector('#rankingsSection :is(#v934Notice,#mr141RankRef) select[data-mr131-native]'),b=document.querySelector('#mf860Header > button.mr131-date-trigger');
      return n?.value===d&&b?.getAttribute('aria-label')==='Data-base: '+label&&window.__v93295RankDate===d;
     },{d,label},{timeout:30000});
     assert.equal(await native.inputValue(),d);
