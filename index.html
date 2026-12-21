@@ -395,7 +395,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R288" data-date="2026-12-20"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R289" data-date="2026-12-20"/>
 <meta name="radar-desktop-release" content="1.0.0" data-revision="D49.1" data-date="2026-12-19"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
@@ -12362,7 +12362,7 @@ function restore(){
   if(body.isConnected&&table.tBodies[0]===body&&rows.every(r=>r.parentNode===body)){
    rows.forEach(r=>body.append(r));
   }
-  rows.forEach(r=>{r.removeAttribute('data-mc880-row');r.removeAttribute('data-mc880-collapsed');r.removeAttribute('data-r284-metric');r.querySelectorAll('[data-r284-positive],[data-r284-risk],[data-r284-label]').forEach(el=>{el.removeAttribute('data-r284-positive');el.removeAttribute('data-r284-risk');el.removeAttribute('data-r284-label');});});
+  rows.forEach(r=>{r.removeAttribute('data-mc880-row');r.removeAttribute('data-mc880-collapsed');r.removeAttribute('data-r284-metric');r.querySelectorAll('[data-r284-positive],[data-r289-negative],[data-r284-risk],[data-r284-label]').forEach(el=>{el.removeAttribute('data-r284-positive');el.removeAttribute('data-r289-negative');el.removeAttribute('data-r284-risk');el.removeAttribute('data-r284-label');});});
   state=null;
  }
  for(const [td,title] of titles){if(td.isConnected){if(!td.hasAttribute('title')&&title!==null)td.setAttribute('title',title);td.removeAttribute('data-mc880-tie');}}
@@ -12412,7 +12412,7 @@ function renderR284Summary(headers){
  const rows=state.rows,criteria=[3,4,5,6,7,8,9,10];
  const valid=(cell)=>{const v=val(cell);return !!v&&v!=='—'&&v!=='-'&&!/sem (?:12m|dados|histórico)|indisponível|consultar/i.test(v)&&!cell?.querySelector('.ct-12m-incomplete-v782');};
  const winners=criteria.map(i=>{const cells=Array.from(rows[i].cells).slice(1);if(cells.filter(valid).length<2)return -1;const found=cells.map((c,j)=>valid(c)&&c.querySelector('.ct-best-trophy-v757')&&!c.hasAttribute('data-mc880-tie')?j:-1).filter(j=>j>=0);return found.length===1?found[0]:-1;});
- for(const i of [5,6,7,8])for(const cell of Array.from(rows[i].cells).slice(1)){const raw=val(cell).replace(/\s/g,'').replace('%','').replace(/\./g,'').replace(',','.').replace('−','-');cell.toggleAttribute('data-r284-positive',valid(cell)&&Number.isFinite(Number(raw))&&Number(raw)>0);}
+ for(const i of [5,6,7,8])for(const cell of Array.from(rows[i].cells).slice(1)){const raw=val(cell).replace(/\s/g,'').replace('%','').replace(/\./g,'').replace(',','.').replace('−','-');const numeric=valid(cell)&&raw!==''&&Number.isFinite(Number(raw));cell.toggleAttribute('data-r284-positive',numeric&&Number(raw)>0);cell.toggleAttribute('data-r289-negative',numeric&&Number(raw)<0);}
  for(const cell of Array.from(rows[0].cells).slice(1)){const value=cell.querySelector('.ct-cell-text-v728');if(value){const kind=String(val(cell)).trim().toLowerCase();if(/^(conservador|moderado|arrojado|agressivo)$/.test(kind)){if(value.dataset.r284Risk!==kind)value.dataset.r284Risk=kind;}else value.removeAttribute('data-r284-risk');}}
  const has=(fund,criterion)=>winners[criteria.indexOf(criterion)]===fund;
  const data=headers.map((header,j)=>{
@@ -22099,6 +22099,16 @@ html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay
 html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable thead th.ct-fundo[data-r284-header] .r286-docs [data-r288-doc-duplicate]{display:none!important}
 html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparClearUx{pointer-events:auto!important;cursor:pointer!important;min-height:44px!important;position:relative!important;z-index:2!important}
 html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparClearUx:disabled{opacity:.5!important;cursor:default!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable tbody tr[data-r284-metric] td[data-r289-negative] .ct-cell-text-v728{color:#f18a99!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable thead th.ct-fundo[data-r284-header] .r286-docs :is(a,button)[data-r284-doc-label][data-r288-doc-duplicate]{display:none!important;visibility:hidden!important;pointer-events:none!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] .compar-scroll{scroll-snap-type:both proximity!important;scroll-padding-top:var(--r274-sticky-top,0px)!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable thead{position:sticky!important;top:0!important;z-index:6!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat][data-r274-tall-header] #comparTable thead{position:relative!important;top:auto!important;z-index:3!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable thead th.ct-fundo{position:relative!important;top:auto!important;scroll-snap-align:none start!important;scroll-snap-stop:normal!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable thead th.ct-campo{position:sticky!important;left:0!important;top:auto!important;z-index:3!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable tbody tr:is([data-r284-metric],[data-mc880-band]){scroll-snap-align:start none!important;scroll-snap-stop:normal!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable tbody tr[data-r284-metric]>td.ct-val .ct-cell-text-v728{max-width:100%!important;min-width:0!important;overflow-wrap:normal!important;word-break:normal!important}
+html.v875-real[data-mobile-foundation-v932860] body #comparOverlay#comparOverlay.open[data-mc866-mobile][data-mc882][data-r284-flat] #comparTable tbody tr[data-r284-metric]:not([data-r284-metric="0"])>td.ct-val .ct-cell-text-v728{white-space:nowrap!important}
 }}
 </style>
 <script id="radar-mobile-r284-compare-header">
@@ -22159,10 +22169,12 @@ function sync(){
   const other=Array.from(th.querySelectorAll('a.r249-compare-commercial,a.r254-bulletin,button.r254-bulletin')).filter(el=>el!==native);
   const hasNative=native.matches('a.ct-fundo-doc-v755');
   const docs=wrap.querySelector('.r286-docs');
-  const links=[...(hasNative?[native]:[]),...other],seen=new Set();let commercial=false;
-  for(const link of links){
-   const key=docKey(link),kind=docKind(link),duplicate=!!(key&&seen.has(key))||(!key&&kind==='Boletim comercial'&&commercial);
-   if(key)seen.add(key);if(kind==='Boletim comercial')commercial=true;
+  const links=[...(hasNative?[native]:[]),...other],seen=new Set(),kinds=new Set();
+  // Prefer an actual document URL; native commercial fallback is used only when needed.
+  const ordered=[...links].sort((x,y)=>Number(!!docKey(y))-Number(!!docKey(x))||Number(!!y.matches('.r249-compare-commercial,.r254-bulletin'))-Number(!!x.matches('.r249-compare-commercial,.r254-bulletin')));
+  for(const link of ordered){
+   const key=docKey(link),kind=docKind(link),duplicate=kinds.has(kind)||!!(key&&seen.has(key));
+   if(!duplicate){kinds.add(kind);if(key)seen.add(key);}
    link.toggleAttribute('data-r288-doc-duplicate',duplicate);
    const label=kind+' ↗';if(link.dataset.r284DocLabel!==label)link.dataset.r284DocLabel=label;
    moveLink(link,docs);
