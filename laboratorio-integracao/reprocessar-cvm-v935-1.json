@@ -1,0 +1,10 @@
+{
+  "versao": "935.1",
+  "motivo": "Nova coleta CVM apos correcao da reconciliacao recorrente de IDs dos fundos 5490 e 7877",
+  "run_auditado": 50451201621,
+  "commit_integrado": "aa95d105a7e6e4b0891ace6d246e446df78533b3",
+  "validacao": "Reproducao local com artefato original e testes negativos de identidade, hash e unicidade. Manter todas as verificacoes de serie e CDI.",
+  "homologado": false,
+  "aplicar": false,
+  "publicar": false
+}
