@@ -199,7 +199,8 @@ def main():
         return {"estado": "indisponivel", **status(e), "mensagem": str(e)[:250]}
     def bcb():
         try:
-            # O dia corrente ainda não é uma competência financeira encerrada.\n            rates, meta = R["official_cdi"](min(start, latest-timedelta(days=7)), today-timedelta(days=1))
+            # O dia corrente ainda não é uma competência financeira encerrada.
+            rates, meta = R["official_cdi"](min(start, latest-timedelta(days=7)), today-timedelta(days=1))
             return rates, {"estado": "consultado", "ultima_data": str(max(rates)), **meta}
         except Exception as e:
             return {}, fail(e)
