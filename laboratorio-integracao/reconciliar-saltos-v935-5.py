@@ -4,7 +4,7 @@ python laboratorio-integracao/reconciliar-saltos-v935-5.py --historico ZIP --cic
 Opcional: --asset JSON (captura exata de 28/10) --recoletar (CVM oficial).
 O relatório JSON vai para stdout; nenhum ponteiro ou publicação é alterado.
 """
-import argparse, hashlib, json, runpy, subprocess, sys, zipfile
+import argparse, contextlib, hashlib, json, runpy, subprocess, sys, zipfile
 from collections import Counter, defaultdict
 from datetime import date
 from decimal import Decimal
@@ -175,6 +175,9 @@ def main():
     p.add_argument("--asset",type=Path);p.add_argument("--recoletar",action="store_true");a=p.parse_args()
     asset=a.asset.read_bytes() if a.asset else subprocess.check_output(["git","show",ASSET_COMMIT+":fundos.json"],cwd=ROOT)
     report=audit(a.historico,a.ciclo,asset)
-    if a.recoletar:recollect(report)
+    if a.recoletar:
+        # O coletor existente registra tentativas em stdout; preserve o JSON puro.
+        with contextlib.redirect_stdout(sys.stderr):
+            recollect(report)
     print(json.dumps(report,ensure_ascii=False,indent=2))
 if __name__=="__main__":main()
