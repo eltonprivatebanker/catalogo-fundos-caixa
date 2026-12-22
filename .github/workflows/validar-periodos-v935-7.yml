@@ -18,6 +18,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Testes de isolamento
         run: python laboratorio-integracao/test-validar-periodos-v935-7.py
       - name: Recuperar artefato autenticado do snapshot
