@@ -6,6 +6,8 @@ on:
     paths: ['laboratorio-integracao/reprocessar-cvm-v934-6.json','laboratorio-integracao/reprocessar-cvm-v934-7.json','laboratorio-integracao/reprocessar-cvm-v934-8.json','laboratorio-integracao/reprocessar-cvm-v934-9.json','laboratorio-integracao/reprocessar-cvm-v935.json','laboratorio-integracao/reprocessar-cvm-v935-1.json']
   schedule:
     - cron: '0 10 * * 1-5'
+    # CVM publica o informe diário a partir das 08h de Brasília (segunda a sábado).
+    - cron: '15 11 * * 1-6'
     - cron: '0 17 * * 1-5'
     - cron: '0 1 * * 2-6'
   workflow_dispatch:
