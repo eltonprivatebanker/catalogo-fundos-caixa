@@ -1,0 +1,72 @@
+name: V935.8 - Simulacao de periodos independentes
+on:
+  push:
+    branches: [auditoria-simulacao-v935-8]
+    paths:
+      - 'laboratorio-integracao/simular-periodos-v935-8.py'
+      - 'laboratorio-integracao/test-simular-periodos-v935-8.py'
+      - 'laboratorio-integracao/modelo-periodos-v935-8.mjs'
+      - 'laboratorio-integracao/test-modelo-periodos-v935-8.mjs'
+      - '.github/workflows/simular-periodos-v935-8.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  monitor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Testes de isolamento
+        run: |
+          python laboratorio-integracao/test-simular-periodos-v935-8.py
+          node laboratorio-integracao/test-modelo-periodos-v935-8.mjs
+      - name: Recuperar artefato autenticado do snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/v9358
+          python laboratorio-integracao/auditar-defasagem-v935-4.py --json > /tmp/v9358/audit.json
+          run=$(jq -er '.run' /tmp/v9358/audit.json)
+          attempt=$(jq -er '.tentativa' /tmp/v9358/audit.json)
+          [[ "$run" =~ ^[0-9]+$ && "$attempt" =~ ^[0-9]+$ ]]
+          snap="conferencia-cvm-dados/run-$run-$attempt.json"
+          id=$(jq -er '.artefato' "$snap")
+          digest=$(jq -er '.sha256_artefato' "$snap")
+          [[ "$id" =~ ^[0-9]+$ && "$digest" =~ ^[a-f0-9]{64}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > /tmp/v9358/run.json
+          jq -e --arg repo "$GITHUB_REPOSITORY" --argjson attempt "$attempt" '.conclusion=="success" and .run_attempt==$attempt and .head_branch=="main" and .head_repository.full_name==$repo and .path==".github/workflows/atualizacao-v932-2.yml"' /tmp/v9358/run.json >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" > /tmp/v9358/artifact.json
+          jq -e --argjson run "$run" --arg digest "sha256:$digest" '.name=="auditoria-financeira-v932-5" and .expired==false and .workflow_run.id==$run and .digest==$digest' /tmp/v9358/artifact.json >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > /tmp/v9358/ciclo.zip
+          echo "$digest  /tmp/v9358/ciclo.zip" | sha256sum -c
+      - name: Compor simulacao e validar modelo
+        run: |
+          set -euo pipefail
+          python laboratorio-integracao/simular-periodos-v935-8.py --artefato /tmp/v9358/ciclo.zip --saida /tmp/v9358/simulacao-v935-8.json
+          python - <<'PY'
+          import json
+          d=json.load(open('/tmp/v9358/simulacao-v935-8.json'))
+          assert d['resumo']['total']==210 and d['resumo']['fundos_simulados']==26 and d['resumo']['periodos_simulados']==49
+          assert d['resumo']['promocoes']==0
+          assert d['resumo']['cotas_publicadas_alteradas']==0
+          assert d['modo']=='simulacao_por_periodo_nao_consumir'
+          assert all(d[k] is False for k in ('homologado','publicar','aplicar'))
+          PY
+          node laboratorio-integracao/test-modelo-periodos-v935-8.mjs /tmp/v9358/simulacao-v935-8.json | tee /tmp/v9358/testes-modelo.txt
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        with:
+          name: simulacao-periodos-v935-8
+          path: |
+            /tmp/v9358/simulacao-v935-8.json
+            /tmp/v9358/testes-modelo.txt
+          retention-days: 14
