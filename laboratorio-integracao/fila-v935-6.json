@@ -1,0 +1,2639 @@
+{
+  "versao": "935.6",
+  "modo": "fila_diagnostica_sem_publicacao",
+  "homologado": false,
+  "publicar": false,
+  "aplicar": false,
+  "run": 51178417662,
+  "tentativa": 1,
+  "referencia_cvm": "2026-12-18",
+  "sha256_cotas": "8f415d405cf5d255eab31e8372e5c0ff719124a1e12493b108902ea55f3e328a",
+  "sha256_financeiro_publicado": "21ad6d0fd81e91a798565f3267e795f003b3754ea220613d6553920bc548690f",
+  "inventario": {
+    "total": 210,
+    "alinhados": 173,
+    "defasados": 31,
+    "sem_cota": 6
+  },
+  "filtro_siart": null,
+  "resumo": {
+    "avaliados": 31,
+    "cotas_finais_confirmadas": 31,
+    "ancoras": {
+      "divergencia_confirmada": 26
+    },
+    "ancoras_por_data": {
+      "2026-11-17": 22,
+      "2026-11-16": 1,
+      "2026-11-13": 1,
+      "2026-11-12": 1,
+      "2026-10-30": 1
+    },
+    "periodos": {
+      "extremos_reproduzidos": 114,
+      "ausencia_preservada": 10
+    },
+    "estados": {
+      "aguardar_evidencia_complementar": 31
+    },
+    "promocoes": 0
+  },
+  "fontes_cvm": [
+    {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202512.zip",
+      "sha256": "415363652777dd833ac1060429b4ad8f8f25acff98013477764996ff2fa7012b",
+      "last_modified": "Sat, 28 Nov 2026 09:24:48 GMT",
+      "bytes": 11937340
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202610.zip",
+      "sha256": "79b59070ef085c0db26119ebd50a57de9bf3db7fd22b7537a156d4f9c6ea03e4",
+      "last_modified": "Sat, 19 Dec 2026 09:02:21 GMT",
+      "bytes": 11798035
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202611.zip",
+      "sha256": "aa1a4e191445b971d1c281281182f69bead6ce03c1a02c01b406ba43aecea1a2",
+      "last_modified": "Tue, 22 Dec 2026 03:54:48 GMT",
+      "bytes": 10643839
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202612.zip",
+      "sha256": "a5d9addac84a45aa726f47f045a6160ab5ec2b765a5d1ad81b82997bf7a03f1c",
+      "last_modified": "Tue, 22 Dec 2026 03:52:44 GMT",
+      "bytes": 7751829
+    }
+  ],
+  "registros": [
+    {
+      "siico": "5902",
+      "nome": "CAIXA FIF INDEXA OURO MULTIMERCADO LP - RESP LTDA",
+      "cnpj": "16916060000199",
+      "subclasse": "",
+      "data_cota": "2026-12-18",
+      "data_rentabilidade": "2026-12-08",
+      "grupo": "retorno_experimental_bloqueado",
+      "resultado_motor": "fora_lote_P3",
+      "pendencias_fila": [
+        "continuidade_historica_e_vinculo_comercial",
+        "documentos_comerciais",
+        "variacao_atipica"
+      ],
+      "cota_origem": "3.957030000000",
+      "historico_saltos": [
+        {
+          "base": "2026-01-29",
+          "fim": "2026-01-30",
+          "cota_cvm_base": "5.437663000000",
+          "cota_cvm_fim": "4.822081000000",
+          "variacao_pct": "-11.32070891484080569170983932",
+          "cota_asset_base": null,
+          "cota_asset_fim": null,
+          "cota_anbima_base": null,
+          "cota_anbima_fim": null,
+          "resultado": "falta_par_na_fonte_complementar"
+        }
+      ],
+      "documento": null,
+      "cota_recoletada": "3.957030000000",
+      "cota_confirmada": true,
+      "ancoras": [],
+      "periodos": {
+        "dia": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-12-17",
+          "fim": "2026-12-18",
+          "retorno_origem": "-1.437575736441542364459012960",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "4.014745000000",
+          "retorno_nominal_recalculado": "-1.437575736441542364459012963463432920400"
+        },
+        "mes": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-11-30",
+          "fim": "2026-12-18",
+          "retorno_origem": "1.088590947619799418457609800",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "3.914418000000",
+          "retorno_nominal_recalculado": "1.088590947619799418457609790267671975800"
+        },
+        "ano": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-31",
+          "fim": "2026-12-18",
+          "retorno_origem": "-10.94194885986528186985829817",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "4.443203000000",
+          "retorno_nominal_recalculado": "-10.94194885986528186985829816913609393944"
+        },
+        "12m": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-18",
+          "fim": "2026-12-18",
+          "retorno_origem": "-11.12313496445963073593394457",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "4.452261000000",
+          "retorno_nominal_recalculado": "-11.12313496445963073593394457333026972138"
+        }
+      },
+      "estado_fila": "aguardar_evidencia_complementar",
+      "pendencias": [
+        "saltos_historicos_pendentes",
+        "revalidacao_integral_serie_e_cdi",
+        "validacao_documental_e_politica_individual",
+        "fora_lote_autorizado"
+      ],
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "5563",
+      "nome": "CAIXA EXPERT VINCI VALOR RPPS FIC FIF ACOES - RESP LTDA",
+      "cnpj": "14507699000195",
+      "subclasse": "",
+      "data_cota": "2026-12-18",
+      "data_rentabilidade": "2026-12-08",
+      "grupo": "retorno_experimental_bloqueado",
+      "resultado_motor": "fora_lote_P3",
+      "pendencias_fila": [
+        "continuidade_historica_e_vinculo_comercial",
+        "documentos_comerciais",
+        "variacao_atipica"
+      ],
+      "cota_origem": "2.238787490000",
+      "historico_saltos": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_cvm_base": "2.979186270000",
+          "cota_cvm_fim": "2.384010980000",
+          "variacao_pct": "-19.97778037557886570147223456",
+          "cota_asset_base": "2.97918627",
+          "cota_asset_fim": "2.40235722",
+          "cota_anbima_base": null,
+          "cota_anbima_fim": null,
+          "resultado": "divergencia_asset"
+        }
+      ],
+      "documento": null,
+      "cota_recoletada": "2.238787490000",
+      "cota_confirmada": true,
+      "ancoras": [],
+      "periodos": {
+        "dia": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-12-17",
+          "fim": "2026-12-18",
+          "retorno_origem": "-0.2587615290921620074072673500",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "2.244595640000",
+          "retorno_nominal_recalculado": "-0.2587615290921620074072673508356275698700"
+        },
+        "mes": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-11-30",
+          "fim": "2026-12-18",
+          "retorno_origem": "-7.920080089084242064836536910",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "2.431352560000",
+          "retorno_nominal_recalculado": "-7.920080089084242064836536910961197663580"
+        },
+        "ano": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-31",
+          "fim": "2026-12-18",
+          "retorno_origem": "-5.279337334805858344102044390",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "2.363568230000",
+          "retorno_nominal_recalculado": "-5.279337334805858344102044390738827962670"
+        },
+        "12m": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-18",
+          "fim": "2026-12-18",
+          "retorno_origem": "-3.535210415859799700870443610",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "2.320833850000",
+          "retorno_nominal_recalculado": "-3.535210415859799700870443612324940882780"
+        }
+      },
+      "estado_fila": "aguardar_evidencia_complementar",
+      "pendencias": [
+        "saltos_historicos_pendentes",
+        "revalidacao_integral_serie_e_cdi",
+        "validacao_documental_e_politica_individual",
+        "fora_lote_autorizado"
+      ],
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "5567",
+      "nome": "CAIXA FIF ACOES CONSUMO RESP LTDA",
+      "cnpj": "10577512000179",
+      "subclasse": "",
+      "data_cota": "2026-12-18",
+      "data_rentabilidade": "2026-12-08",
+      "grupo": "retorno_experimental_bloqueado",
+      "resultado_motor": "fora_lote_P3",
+      "pendencias_fila": [
+        "continuidade_historica_e_vinculo_comercial",
+        "documentos_comerciais",
+        "variacao_atipica"
+      ],
+      "cota_origem": "0.991509000000",
+      "historico_saltos": [
+        {
+          "base": "2026-10-02",
+          "fim": "2026-10-05",
+          "cota_cvm_base": "1.139830000000",
+          "cota_cvm_fim": "1.257100000000",
+          "variacao_pct": "10.28837633682215769018186920",
+          "cota_asset_base": null,
+          "cota_asset_fim": null,
+          "cota_anbima_base": null,
+          "cota_anbima_fim": null,
+          "resultado": "falta_par_na_fonte_complementar"
+        },
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_cvm_base": "1.321970000000",
+          "cota_cvm_fim": "0.979560000000",
+          "variacao_pct": "-25.90149549535919877153036756",
+          "cota_asset_base": "1.32197",
+          "cota_asset_fim": "0.97956",
+          "cota_anbima_base": null,
+          "cota_anbima_fim": null,
+          "resultado": "coincide_asset"
+        }
+      ],
+      "documento": null,
+      "cota_recoletada": "0.991509000000",
+      "cota_confirmada": true,
+      "ancoras": [],
+      "periodos": {
+        "dia": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-12-17",
+          "fim": "2026-12-18",
+          "retorno_origem": "-0.1357698037078854255950252700",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "0.992857000000",
+          "retorno_nominal_recalculado": "-0.1357698037078854255950252654712612188900"
+        },
+        "mes": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-11-30",
+          "fim": "2026-12-18",
+          "retorno_origem": "-8.972820623459368645254281640",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.089245000000",
+          "retorno_nominal_recalculado": "-8.972820623459368645254281635444734655660"
+        },
+        "ano": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-31",
+          "fim": "2026-12-18",
+          "retorno_origem": "-14.81464298509463092264827401",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.163943000000",
+          "retorno_nominal_recalculado": "-14.81464298509463092264827401341818284916"
+        },
+        "12m": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-18",
+          "fim": "2026-12-18",
+          "retorno_origem": "-13.08072767821138154365122501",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.140724000000",
+          "retorno_nominal_recalculado": "-13.08072767821138154365122501148393476424"
+        }
+      },
+      "estado_fila": "aguardar_evidencia_complementar",
+      "pendencias": [
+        "saltos_historicos_pendentes",
+        "revalidacao_integral_serie_e_cdi",
+        "validacao_documental_e_politica_individual",
+        "fora_lote_autorizado"
+      ],
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "5911",
+      "nome": "CAIXA EXPERT BTG PACTUAL X 10 FIC FF MM LP - RESP LTDA",
+      "cnpj": "17433039000103",
+      "subclasse": "",
+      "data_cota": "2026-12-18",
+      "data_rentabilidade": "2026-12-08",
+      "grupo": "ancoras_asset_cvm_divergentes",
+      "resultado_motor": "fora_lote_P3",
+      "pendencias_fila": [
+        "continuidade_historica_e_vinculo_comercial",
+        "documentos_comerciais",
+        "ancora_asset"
+      ],
+      "cota_origem": "7.127990000000",
+      "historico_saltos": [],
+      "documento": null,
+      "cota_recoletada": "7.127990000000",
+      "cota_confirmada": true,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "7.078589",
+          "cvm": "7.079462000000",
+          "status": "divergente",
+          "recoleta_cvm": "7.079462000000",
+          "resultado": "divergencia_confirmada"
+        }
+      ],
+      "periodos": {
+        "dia": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-12-17",
+          "fim": "2026-12-18",
+          "retorno_origem": "0.056822472726476436781770500",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "7.123942000000",
+          "retorno_nominal_recalculado": "0.056822472726476436781770542208232464600"
+        },
+        "mes": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-11-30",
+          "fim": "2026-12-18",
+          "retorno_origem": "-0.0232550050156753881818569400",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "7.129648000000",
+          "retorno_nominal_recalculado": "-0.0232550050156753881818569444101588185000"
+        },
+        "ano": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-31",
+          "fim": "2026-12-18",
+          "retorno_origem": "10.83262974417342656472787040",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "6.431310000000",
+          "retorno_nominal_recalculado": "10.83262974417342656472787037166611467960"
+        },
+        "12m": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-18",
+          "fim": "2026-12-18",
+          "retorno_origem": "11.37433908502602097584245320",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "6.400029000000",
+          "retorno_nominal_recalculado": "11.37433908502602097584245321388387458870"
+        }
+      },
+      "estado_fila": "aguardar_evidencia_complementar",
+      "pendencias": [
+        "ancoras_a_reconciliar",
+        "revalidacao_integral_serie_e_cdi",
+        "validacao_documental_e_politica_individual",
+        "fora_lote_autorizado"
+      ],
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "5397",
+      "nome": "CAIXA FIF ACOES CONSTRUCAO CIVIL RESP LTDA",
+      "cnpj": "10551375000101",
+      "subclasse": "",
+      "data_cota": "2026-12-18",
+      "data_rentabilidade": "2026-12-08",
+      "grupo": "retorno_experimental_bloqueado",
+      "resultado_motor": "fora_lote_P3",
+      "pendencias_fila": [
+        "continuidade_historica_e_vinculo_comercial",
+        "documentos_comerciais",
+        "variacao_atipica"
+      ],
+      "cota_origem": "1.338163000000",
+      "historico_saltos": [
+        {
+          "base": "2026-10-02",
+          "fim": "2026-10-05",
+          "cota_cvm_base": "1.813039000000",
+          "cota_cvm_fim": "2.004035000000",
+          "variacao_pct": "10.53457757941224650986548000",
+          "cota_asset_base": null,
+          "cota_asset_fim": null,
+          "cota_anbima_base": null,
+          "cota_anbima_fim": null,
+          "resultado": "falta_par_na_fonte_complementar"
+        },
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_cvm_base": "2.159292000000",
+          "cota_cvm_fim": "1.455099000000",
+          "variacao_pct": "-32.61221733790520226074102067",
+          "cota_asset_base": "2.159292",
+          "cota_asset_fim": "1.455099",
+          "cota_anbima_base": null,
+          "cota_anbima_fim": null,
+          "resultado": "coincide_asset"
+        }
+      ],
+      "documento": null,
+      "cota_recoletada": "1.338163000000",
+      "cota_confirmada": true,
+      "ancoras": [],
+      "periodos": {
+        "dia": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-12-17",
+          "fim": "2026-12-18",
+          "retorno_origem": "-2.004130264439448419295072240",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.365530000000",
+          "retorno_nominal_recalculado": "-2.004130264439448419295072243011870848680"
+        },
+        "mes": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-11-30",
+          "fim": "2026-12-18",
+          "retorno_origem": "-11.98722194342480592520877469",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.520419000000",
+          "retorno_nominal_recalculado": "-11.98722194342480592520877468645156368080"
+        },
+        "ano": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-31",
+          "fim": "2026-12-18",
+          "retorno_origem": "-29.62292898093476503600731874",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.901419000000",
+          "retorno_nominal_recalculado": "-29.62292898093476503600731874457970599852"
+        },
+        "12m": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-18",
+          "fim": "2026-12-18",
+          "retorno_origem": "-27.51550941235672108841326510",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.846137000000",
+          "retorno_nominal_recalculado": "-27.51550941235672108841326510437741077721"
+        }
+      },
+      "estado_fila": "aguardar_evidencia_complementar",
+      "pendencias": [
+        "saltos_historicos_pendentes",
+        "revalidacao_integral_serie_e_cdi",
+        "validacao_documental_e_politica_individual",
+        "fora_lote_autorizado"
+      ],
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "6160",
+      "nome": "CAIXA EXPERT VINCI VALOR DIVIDENDOS RPPS FIC FIF ACOES - RESP LTDA",
+      "cnpj": "15154441000115",
+      "subclasse": "",
+      "data_cota": "2026-12-18",
+      "data_rentabilidade": "2026-12-08",
+      "grupo": "retorno_experimental_bloqueado",
+      "resultado_motor": "fora_lote_P3",
+      "pendencias_fila": [
+        "continuidade_historica_e_vinculo_comercial",
+        "documentos_comerciais",
+        "variacao_atipica"
+      ],
+      "cota_origem": "3.147800100000",
+      "historico_saltos": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_cvm_base": "4.054497700000",
+          "cota_cvm_fim": "3.326304390000",
+          "variacao_pct": "-17.96013622106629879207971927",
+          "cota_asset_base": "4.0544977",
+          "cota_asset_fim": "3.35155184",
+          "cota_anbima_base": null,
+          "cota_anbima_fim": null,
+          "resultado": "divergencia_asset"
+        }
+      ],
+      "documento": null,
+      "cota_recoletada": "3.147800100000",
+      "cota_confirmada": true,
+      "ancoras": [],
+      "periodos": {
+        "dia": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-12-17",
+          "fim": "2026-12-18",
+          "retorno_origem": "-0.4510177847391434087070714700",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "3.162061560000",
+          "retorno_nominal_recalculado": "-0.4510177847391434087070714714358691992100"
+        },
+        "mes": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-11-30",
+          "fim": "2026-12-18",
+          "retorno_origem": "-7.520846500991787329659503740",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "3.403794240000",
+          "retorno_nominal_recalculado": "-7.520846500991787329659503742505892483090"
+        },
+        "ano": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-31",
+          "fim": "2026-12-18",
+          "retorno_origem": "-3.242898469141512300600396880",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "3.253301360000",
+          "retorno_nominal_recalculado": "-3.242898469141512300600396884228394998730"
+        },
+        "12m": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-18",
+          "fim": "2026-12-18",
+          "retorno_origem": "-1.312571908569621521937227320",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "3.189666770000",
+          "retorno_nominal_recalculado": "-1.312571908569621521937227317322555296270"
+        }
+      },
+      "estado_fila": "aguardar_evidencia_complementar",
+      "pendencias": [
+        "saltos_historicos_pendentes",
+        "revalidacao_integral_serie_e_cdi",
+        "validacao_documental_e_politica_individual",
+        "fora_lote_autorizado"
+      ],
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "6530",
+      "nome": "CAIXA FIF ACOES INDEXA SETOR FINANCEIRO RESP LTDA",
+      "cnpj": "40209029000100",
+      "subclasse": "",
+      "data_cota": "2026-12-18",
+      "data_rentabilidade": "2026-12-08",
+      "grupo": "retorno_experimental_bloqueado",
+      "resultado_motor": "fora_lote_P3",
+      "pendencias_fila": [
+        "continuidade_historica_e_vinculo_comercial",
+        "documentos_comerciais",
+        "variacao_atipica",
+        "documento_prioritario"
+      ],
+      "cota_origem": "1390.554997000000",
+      "historico_saltos": [
+        {
+          "base": "2026-10-02",
+          "fim": "2026-10-05",
+          "cota_cvm_base": "1741.421269000000",
+          "cota_cvm_fim": "1986.446856000000",
+          "variacao_pct": "14.07043725500747860683215300",
+          "cota_asset_base": null,
+          "cota_asset_fim": null,
+          "cota_anbima_base": null,
+          "cota_anbima_fim": null,
+          "resultado": "falta_par_na_fonte_complementar"
+        },
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_cvm_base": "1952.430023000000",
+          "cota_cvm_fim": "1518.397499000000",
+          "variacao_pct": "-22.23037542380590610288930186",
+          "cota_asset_base": "1952.430023",
+          "cota_asset_fim": "1518.397499",
+          "cota_anbima_base": null,
+          "cota_anbima_fim": null,
+          "resultado": "coincide_asset"
+        }
+      ],
+      "documento": {
+        "url": "https://sistemas.cvm.gov.br/docsrecebidos/20261027174017UP2178081d15e4464fa382449888a4bc38.pdf",
+        "sha256_pdf": "a0bab2fff669e8fd6d5aeaa9ccddf9aa4c64ed8c2ca114ca1a3a9fef6dc93ab1",
+        "sha256_texto": "d19800a7e32f80a62cde8ce73f48d163486828f30ab90221394356e8ef95a119",
+        "avaliacao": "ata ordinária de 23/10: contas do exercício findo em 30/06/2026 consideradas aprovadas; não descreve ajuste de cotas.",
+        "estado": "revisado_sem_comprovar_salto"
+      },
+      "cota_recoletada": "1390.554997000000",
+      "cota_confirmada": true,
+      "ancoras": [],
+      "periodos": {
+        "dia": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-12-17",
+          "fim": "2026-12-18",
+          "retorno_origem": "0.272889754468857583444573700",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1386.770642000000",
+          "retorno_nominal_recalculado": "0.272889754468857583444573670171480310300"
+        },
+        "mes": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-11-30",
+          "fim": "2026-12-18",
+          "retorno_origem": "-10.88173796617385939184495048",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1560.347975000000",
+          "retorno_nominal_recalculado": "-10.88173796617385939184495048292032423088"
+        },
+        "ano": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-31",
+          "fim": "2026-12-18",
+          "retorno_origem": "-4.448674388422435417357025750",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1455.296395000000",
+          "retorno_nominal_recalculado": "-4.448674388422435417357025748696367793860"
+        },
+        "12m": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-18",
+          "fim": "2026-12-18",
+          "retorno_origem": "-2.103516647288740324098563720",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1420.434064000000",
+          "retorno_nominal_recalculado": "-2.103516647288740324098563719040745280240"
+        }
+      },
+      "estado_fila": "aguardar_evidencia_complementar",
+      "pendencias": [
+        "saltos_historicos_pendentes",
+        "revalidacao_integral_serie_e_cdi",
+        "validacao_documental_e_politica_individual",
+        "fora_lote_autorizado"
+      ],
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "7940",
+      "nome": "CAIXA EXPERT ABSOLUTE CRETA FIC FIF RF CRED PRIV LP - RESP LTDA",
+      "cnpj": "59861817000105",
+      "subclasse": "",
+      "data_cota": "2026-12-18",
+      "data_rentabilidade": "2026-12-08",
+      "grupo": "ancoras_asset_cvm_divergentes",
+      "resultado_motor": "fora_lote_P3",
+      "pendencias_fila": [
+        "continuidade_historica_e_vinculo_comercial",
+        "documentos_comerciais",
+        "ancora_asset"
+      ],
+      "cota_origem": "1.249670000000",
+      "historico_saltos": [],
+      "documento": null,
+      "cota_recoletada": "1.249670000000",
+      "cota_confirmada": true,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.234948",
+          "cvm": "1.235361000000",
+          "status": "divergente",
+          "recoleta_cvm": "1.235361000000",
+          "resultado": "divergencia_confirmada"
+        }
+      ],
+      "periodos": {
+        "dia": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-12-17",
+          "fim": "2026-12-18",
+          "retorno_origem": "0.054844533761414268385929400",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.248985000000",
+          "retorno_nominal_recalculado": "0.054844533761414268385929374652217600700"
+        },
+        "mes": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-11-30",
+          "fim": "2026-12-18",
+          "retorno_origem": "0.801787485984851540254732900",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.239730000000",
+          "retorno_nominal_recalculado": "0.801787485984851540254732885386334121100"
+        },
+        "ano": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-31",
+          "fim": "2026-12-18",
+          "retorno_origem": "12.53796908080829002479190740",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.110443000000",
+          "retorno_nominal_recalculado": "12.53796908080829002479190737390392843220"
+        },
+        "12m": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-18",
+          "fim": "2026-12-18",
+          "retorno_origem": "13.04340746717709443335823960",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.105478000000",
+          "retorno_nominal_recalculado": "13.04340746717709443335823960313999916780"
+        }
+      },
+      "estado_fila": "aguardar_evidencia_complementar",
+      "pendencias": [
+        "ancoras_a_reconciliar",
+        "revalidacao_integral_serie_e_cdi",
+        "validacao_documental_e_politica_individual",
+        "fora_lote_autorizado"
+      ],
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "6397",
+      "nome": "CAIXA EXPERT CLARITAS VALOR FIC FIF AÇÕES - RESP LTDA",
+      "cnpj": "30068060000107",
+      "subclasse": "",
+      "data_cota": "2026-12-18",
+      "data_rentabilidade": "2026-12-08",
+      "grupo": "ancoras_asset_cvm_divergentes",
+      "resultado_motor": "fora_lote_P3",
+      "pendencias_fila": [
+        "continuidade_historica_e_vinculo_comercial",
+        "documentos_comerciais",
+        "variacao_atipica",
+        "ancora_asset"
+      ],
+      "cota_origem": "1407.428560000000",
+      "historico_saltos": [],
+      "documento": null,
+      "cota_recoletada": "1407.428560000000",
+      "cota_confirmada": true,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1419.176089",
+          "cvm": "1425.583076000000",
+          "status": "divergente",
+          "recoleta_cvm": "1425.583076000000",
+          "resultado": "divergencia_confirmada"
+        }
+      ],
+      "periodos": {
+        "dia": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-12-17",
+          "fim": "2026-12-18",
+          "retorno_origem": "-0.6386776518599737700609670600",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1416.475271000000",
+          "retorno_nominal_recalculado": "-0.6386776518599737700609670579981484194900"
+        },
+        "mes": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-11-30",
+          "fim": "2026-12-18",
+          "retorno_origem": "-7.546654662733916660676053640",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1522.312205000000",
+          "retorno_nominal_recalculado": "-7.546654662733916660676053635134587914570"
+        },
+        "ano": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-31",
+          "fim": "2026-12-18",
+          "retorno_origem": "-5.907698020113910613391608670",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1495.795650000000",
+          "retorno_nominal_recalculado": "-5.907698020113910613391608673283680160460"
+        },
+        "12m": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-18",
+          "fim": "2026-12-18",
+          "retorno_origem": "-4.397400732599657709698660390",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1472.165580000000",
+          "retorno_nominal_recalculado": "-4.397400732599657709698660391176921824240"
+        }
+      },
+      "estado_fila": "aguardar_evidencia_complementar",
+      "pendencias": [
+        "ancoras_a_reconciliar",
+        "revalidacao_integral_serie_e_cdi",
+        "validacao_documental_e_politica_individual",
+        "fora_lote_autorizado"
+      ],
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "6475",
+      "nome": "CAIXA EXPERT SPX NIMITZ FIC FIF MM - RESP LTDA",
+      "cnpj": "34660453000166",
+      "subclasse": "",
+      "data_cota": "2026-12-18",
+      "data_rentabilidade": "2026-12-08",
+      "grupo": "ancoras_asset_cvm_divergentes",
+      "resultado_motor": "fora_lote_P3",
+      "pendencias_fila": [
+        "continuidade_historica_e_vinculo_comercial",
+        "documentos_comerciais",
+        "ancora_asset"
+      ],
+      "cota_origem": "1.937282000000",
+      "historico_saltos": [],
+      "documento": null,
+      "cota_recoletada": "1.937282000000",
+      "cota_confirmada": true,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.916076",
+          "cvm": "1.916428000000",
+          "status": "divergente",
+          "recoleta_cvm": "1.916428000000",
+          "resultado": "divergencia_confirmada"
+        }
+      ],
+      "periodos": {
+        "dia": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-12-17",
+          "fim": "2026-12-18",
+          "retorno_origem": "-0.0576764341725134131242261700",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.938400000000",
+          "retorno_nominal_recalculado": "-0.0576764341725134131242261659100288898100"
+        },
+        "mes": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-11-30",
+          "fim": "2026-12-18",
+          "retorno_origem": "0.338522001340414534071286400",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.930746000000",
+          "retorno_nominal_recalculado": "0.338522001340414534071286435398545432700"
+        },
+        "ano": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-31",
+          "fim": "2026-12-18",
+          "retorno_origem": "9.666203610929021140928579600",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.766526000000",
+          "retorno_nominal_recalculado": "9.666203610929021140928579596337670659800"
+        },
+        "12m": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-18",
+          "fim": "2026-12-18",
+          "retorno_origem": "10.34274176323336342587977980",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.755695000000",
+          "retorno_nominal_recalculado": "10.34274176323336342587977980230051347190"
+        }
+      },
+      "estado_fila": "aguardar_evidencia_complementar",
+      "pendencias": [
+        "ancoras_a_reconciliar",
+        "revalidacao_integral_serie_e_cdi",
+        "validacao_documental_e_politica_individual",
+        "fora_lote_autorizado"
+      ],
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "7987",
+      "nome": "CAIXA EXPERT VOX DESENV SUSTENTAVEL IS RF CRED PRIV LP - RESP LTDA",
+      "cnpj": "63455348000193",
+      "subclasse": "",
+      "data_cota": "2026-12-18",
+      "data_rentabilidade": "2026-12-08",
+      "grupo": "ancoras_asset_cvm_divergentes",
+      "resultado_motor": "fora_lote_P3",
+      "pendencias_fila": [
+        "continuidade_historica_e_vinculo_comercial",
+        "documentos_comerciais",
+        "ancora_asset"
+      ],
+      "cota_origem": "1.111492000000",
+      "historico_saltos": [],
+      "documento": null,
+      "cota_recoletada": "1.111492000000",
+      "cota_confirmada": true,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.098945",
+          "cvm": "1.099492000000",
+          "status": "divergente",
+          "recoleta_cvm": "1.099492000000",
+          "resultado": "divergencia_confirmada"
+        }
+      ],
+      "periodos": {
+        "dia": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-12-17",
+          "fim": "2026-12-18",
+          "retorno_origem": "0.044914774440523027597833600",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.110993000000",
+          "retorno_nominal_recalculado": "0.044914774440523027597833649716964913400"
+        },
+        "mes": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-11-30",
+          "fim": "2026-12-18",
+          "retorno_origem": "0.714019057422354958083094400",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.103612000000",
+          "retorno_nominal_recalculado": "0.714019057422354958083094420865304110500"
+        },
+        "ano": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-31",
+          "fim": "2026-12-18",
+          "retorno_origem": "13.35451203157427757012681720",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "0.980545000000",
+          "retorno_nominal_recalculado": "13.35451203157427757012681722919396866030"
+        },
+        "12m": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-18",
+          "fim": "2026-12-18",
+          "retorno_origem": "13.84388475208177562914178610",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "0.976330000000",
+          "retorno_nominal_recalculado": "13.84388475208177562914178607642907623450"
+        }
+      },
+      "estado_fila": "aguardar_evidencia_complementar",
+      "pendencias": [
+        "ancoras_a_reconciliar",
+        "revalidacao_integral_serie_e_cdi",
+        "validacao_documental_e_politica_individual",
+        "fora_lote_autorizado"
+      ],
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "6421",
+      "nome": "CAIXA FIC FIF ACOES ACOES MULTIGESTOR RESP LTDA",
+      "cnpj": "30068224000104",
+      "subclasse": "",
+      "data_cota": "2026-12-18",
+      "data_rentabilidade": "2026-12-08",
+      "grupo": "ancoras_asset_cvm_divergentes",
+      "resultado_motor": "fora_lote_P3",
+      "pendencias_fila": [
+        "continuidade_historica_e_vinculo_comercial",
+        "documentos_comerciais",
+        "variacao_atipica",
+        "ancora_asset"
+      ],
+      "cota_origem": "1.181323000000",
+      "historico_saltos": [],
+      "documento": null,
+      "cota_recoletada": "1.181323000000",
+      "cota_confirmada": true,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.191082",
+          "cvm": "1.196272000000",
+          "status": "divergente",
+          "recoleta_cvm": "1.196272000000",
+          "resultado": "divergencia_confirmada"
+        }
+      ],
+      "periodos": {
+        "dia": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-12-17",
+          "fim": "2026-12-18",
+          "retorno_origem": "-0.2287102280261243160018614400",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.184031000000",
+          "retorno_nominal_recalculado": "-0.2287102280261243160018614377495183825400"
+        },
+        "mes": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-11-30",
+          "fim": "2026-12-18",
+          "retorno_origem": "-8.830314082829824787515406240",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.295741000000",
+          "retorno_nominal_recalculado": "-8.830314082829824787515406242451230608590"
+        },
+        "ano": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-31",
+          "fim": "2026-12-18",
+          "retorno_origem": "-8.217672085600718518955909910",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.287092000000",
+          "retorno_nominal_recalculado": "-8.217672085600718518955909911645787558310"
+        },
+        "12m": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-18",
+          "fim": "2026-12-18",
+          "retorno_origem": "-6.515755820394726429577576250",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.263660000000",
+          "retorno_nominal_recalculado": "-6.515755820394726429577576246775240175360"
+        }
+      },
+      "estado_fila": "aguardar_evidencia_complementar",
+      "pendencias": [
+        "ancoras_a_reconciliar",
+        "revalidacao_integral_serie_e_cdi",
+        "validacao_documental_e_politica_individual",
+        "fora_lote_autorizado"
+      ],
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "6535",
+      "nome": "CAIXA EXPERT GIANT ZARATHUSTRA FIC FIF MM - RESP LTDA",
+      "cnpj": "40209061000188",
+      "subclasse": "",
+      "data_cota": "2026-12-18",
+      "data_rentabilidade": "2026-12-08",
+      "grupo": "ancoras_asset_cvm_divergentes",
+      "resultado_motor": "fora_lote_P3",
+      "pendencias_fila": [
+        "continuidade_historica_e_vinculo_comercial",
+        "documentos_comerciais",
+        "ancora_asset"
+      ],
+      "cota_origem": "1.390168000000",
+      "historico_saltos": [],
+      "documento": null,
+      "cota_recoletada": "1.390168000000",
+      "cota_confirmada": true,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.355006",
+          "cvm": "1.351681000000",
+          "status": "divergente",
+          "recoleta_cvm": "1.351681000000",
+          "resultado": "divergencia_confirmada"
+        }
+      ],
+      "periodos": {
+        "dia": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-12-17",
+          "fim": "2026-12-18",
+          "retorno_origem": "-0.1430870014940811400988392100",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.392160000000",
+          "retorno_nominal_recalculado": "-0.1430870014940811400988392138834616710700"
+        },
+        "mes": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-11-30",
+          "fim": "2026-12-18",
+          "retorno_origem": "0.612358481212008045120998900",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.381707000000",
+          "retorno_nominal_recalculado": "0.612358481212008045120998880370440332100"
+        },
+        "ano": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-31",
+          "fim": "2026-12-18",
+          "retorno_origem": "8.311050443476255477227821500",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.283496000000",
+          "retorno_nominal_recalculado": "8.311050443476255477227821512494000760400"
+        },
+        "12m": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-18",
+          "fim": "2026-12-18",
+          "retorno_origem": "9.179727382107997901489377100",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.273284000000",
+          "retorno_nominal_recalculado": "9.179727382107997901489377075342186032300"
+        }
+      },
+      "estado_fila": "aguardar_evidencia_complementar",
+      "pendencias": [
+        "ancoras_a_reconciliar",
+        "revalidacao_integral_serie_e_cdi",
+        "validacao_documental_e_politica_individual",
+        "fora_lote_autorizado"
+      ],
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "7874",
+      "nome": "CAIXA FIC FOF SMART MACRO MM LP RESP LTDA",
+      "cnpj": "51408514000111",
+      "subclasse": "",
+      "data_cota": "2026-12-18",
+      "data_rentabilidade": "2026-12-08",
+      "grupo": "ancoras_asset_cvm_divergentes",
+      "resultado_motor": "fora_lote_P3",
+      "pendencias_fila": [
+        "continuidade_historica_e_vinculo_comercial",
+        "documentos_comerciais",
+        "ancora_asset"
+      ],
+      "cota_origem": "1.351913000000",
+      "historico_saltos": [],
+      "documento": null,
+      "cota_recoletada": "1.351913000000",
+      "cota_confirmada": true,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.335027",
+          "cvm": "1.334330000000",
+          "status": "divergente",
+          "recoleta_cvm": "1.334330000000",
+          "resultado": "divergencia_confirmada"
+        }
+      ],
+      "periodos": {
+        "dia": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-12-17",
+          "fim": "2026-12-18",
+          "retorno_origem": "0.057803382645070947916265800",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.351132000000",
+          "retorno_nominal_recalculado": "0.057803382645070947916265768259503882700"
+        },
+        "mes": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-11-30",
+          "fim": "2026-12-18",
+          "retorno_origem": "0.650997752330496013532176500",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.343169000000",
+          "retorno_nominal_recalculado": "0.650997752330496013532176516879112010500"
+        },
+        "ano": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-31",
+          "fim": "2026-12-18",
+          "retorno_origem": "7.112166807828248215144511700",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.262147000000",
+          "retorno_nominal_recalculado": "7.112166807828248215144511693170446865500"
+        },
+        "12m": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-18",
+          "fim": "2026-12-18",
+          "retorno_origem": "8.227327237415762179159775300",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.249142000000",
+          "retorno_nominal_recalculado": "8.227327237415762179159775269745153073100"
+        }
+      },
+      "estado_fila": "aguardar_evidencia_complementar",
+      "pendencias": [
+        "ancoras_a_reconciliar",
+        "revalidacao_integral_serie_e_cdi",
+        "validacao_documental_e_politica_individual",
+        "fora_lote_autorizado"
+      ],
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "7992",
+      "nome": "CAIXA CARTEIRA QUANTITATIVA UNO FIC FIF MM LP - RESP LTDA",
+      "cnpj": "65794476000197",
+      "subclasse": "",
+      "data_cota": "2026-12-18",
+      "data_rentabilidade": "2026-12-08",
+      "grupo": "ancoras_asset_cvm_divergentes",
+      "resultado_motor": "fora_lote_P3",
+      "pendencias_fila": [
+        "continuidade_historica_e_vinculo_comercial",
+        "documentos_comerciais",
+        "ancora_asset",
+        "divergencia_previa"
+      ],
+      "cota_origem": "1.083784000000",
+      "historico_saltos": [],
+      "documento": null,
+      "cota_recoletada": "1.083784000000",
+      "cota_confirmada": true,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.070918",
+          "cvm": "1.071828000000",
+          "status": "divergente",
+          "recoleta_cvm": "1.071828000000",
+          "resultado": "divergencia_confirmada"
+        }
+      ],
+      "periodos": {
+        "dia": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-12-17",
+          "fim": "2026-12-18",
+          "retorno_origem": "0.073962379834217157610045600",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.082983000000",
+          "retorno_nominal_recalculado": "0.073962379834217157610045587049842887700"
+        },
+        "mes": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-11-30",
+          "fim": "2026-12-18",
+          "retorno_origem": "0.483697350280511085542205500",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.078567000000",
+          "retorno_nominal_recalculado": "0.483697350280511085542205537532670663900"
+        },
+        "ano": {
+          "status_origem": "historico_insuficiente",
+          "base": "2025-12-31",
+          "fim": "2026-12-18",
+          "retorno_origem": null,
+          "resultado": "ausencia_preservada"
+        },
+        "12m": {
+          "status_origem": "historico_insuficiente",
+          "base": "2025-12-18",
+          "fim": "2026-12-18",
+          "retorno_origem": null,
+          "resultado": "ausencia_preservada"
+        }
+      },
+      "estado_fila": "aguardar_evidencia_complementar",
+      "pendencias": [
+        "ancoras_a_reconciliar",
+        "revalidacao_integral_serie_e_cdi",
+        "validacao_documental_e_politica_individual",
+        "fora_lote_autorizado"
+      ],
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "6994",
+      "nome": "CAIXA EXPERT VERDE AM ACOES FIC FIF ACOES - RESP LTDA",
+      "cnpj": "30068071000197",
+      "subclasse": "",
+      "data_cota": "2026-12-18",
+      "data_rentabilidade": "2026-12-08",
+      "grupo": "ancoras_asset_cvm_divergentes",
+      "resultado_motor": "fora_lote_P3",
+      "pendencias_fila": [
+        "continuidade_historica_e_vinculo_comercial",
+        "documentos_comerciais",
+        "variacao_atipica",
+        "ancora_asset",
+        "documento_prioritario"
+      ],
+      "cota_origem": "965.483047000000",
+      "historico_saltos": [],
+      "documento": null,
+      "cota_recoletada": "965.483047000000",
+      "cota_confirmada": true,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "967.863335",
+          "cvm": "971.664495000000",
+          "status": "divergente",
+          "recoleta_cvm": "971.664495000000",
+          "resultado": "divergencia_confirmada"
+        }
+      ],
+      "periodos": {
+        "dia": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-12-17",
+          "fim": "2026-12-18",
+          "retorno_origem": "-0.4337662893631059729041107900",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "969.689232000000",
+          "retorno_nominal_recalculado": "-0.4337662893631059729041107883520356550700"
+        },
+        "mes": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-11-30",
+          "fim": "2026-12-18",
+          "retorno_origem": "-5.911074618065198702800933330",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1026.138882000000",
+          "retorno_nominal_recalculado": "-5.911074618065198702800933334090345871910"
+        },
+        "ano": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-31",
+          "fim": "2026-12-18",
+          "retorno_origem": "-1.516734909916484581971653760",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "980.352394000000",
+          "retorno_nominal_recalculado": "-1.516734909916484581971653756169641179050"
+        },
+        "12m": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-18",
+          "fim": "2026-12-18",
+          "retorno_origem": "-0.1563713116865167317540320700",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "966.995150000000",
+          "retorno_nominal_recalculado": "-0.1563713116865167317540320652073591062000"
+        }
+      },
+      "estado_fila": "aguardar_evidencia_complementar",
+      "pendencias": [
+        "ancoras_a_reconciliar",
+        "revalidacao_integral_serie_e_cdi",
+        "validacao_documental_e_politica_individual",
+        "fora_lote_autorizado"
+      ],
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "5954",
+      "nome": "CAIXA FIC FOF SMART MULTIESTRATEGIA MM RESP LTDA",
+      "cnpj": "18007710000109",
+      "subclasse": "",
+      "data_cota": "2026-12-18",
+      "data_rentabilidade": "2026-12-08",
+      "grupo": "ancoras_asset_cvm_divergentes",
+      "resultado_motor": "fora_lote_P3",
+      "pendencias_fila": [
+        "continuidade_historica_e_vinculo_comercial",
+        "documentos_comerciais",
+        "ancora_asset"
+      ],
+      "cota_origem": "2.968009000000",
+      "historico_saltos": [],
+      "documento": null,
+      "cota_recoletada": "2.968009000000",
+      "cota_confirmada": true,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "2.933201",
+          "cvm": "2.932439000000",
+          "status": "divergente",
+          "recoleta_cvm": "2.932439000000",
+          "resultado": "divergencia_confirmada"
+        }
+      ],
+      "periodos": {
+        "dia": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-12-17",
+          "fim": "2026-12-18",
+          "retorno_origem": "0.026388283197842024840709800",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "2.967226000000",
+          "retorno_nominal_recalculado": "0.026388283197842024840709807746359731300"
+        },
+        "mes": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-11-30",
+          "fim": "2026-12-18",
+          "retorno_origem": "0.244598781329297442183055900",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "2.960767000000",
+          "retorno_nominal_recalculado": "0.244598781329297442183055944625159629200"
+        },
+        "ano": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-31",
+          "fim": "2026-12-18",
+          "retorno_origem": "6.263893836677043595632739100",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "2.793055000000",
+          "retorno_nominal_recalculado": "6.263893836677043595632739061708416053400"
+        },
+        "12m": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-18",
+          "fim": "2026-12-18",
+          "retorno_origem": "7.332082576020031403941332100",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "2.765258000000",
+          "retorno_nominal_recalculado": "7.332082576020031403941332056538666554800"
+        }
+      },
+      "estado_fila": "aguardar_evidencia_complementar",
+      "pendencias": [
+        "ancoras_a_reconciliar",
+        "revalidacao_integral_serie_e_cdi",
+        "validacao_documental_e_politica_individual",
+        "fora_lote_autorizado"
+      ],
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "6518",
+      "nome": "CAIXA FIC FIF MULTIGESTOR GLOBAL EQUITIES IE MM RESP LTDA",
+      "cnpj": "39528038000177",
+      "subclasse": "",
+      "data_cota": "2026-12-18",
+      "data_rentabilidade": "2026-12-08",
+      "grupo": "ancoras_asset_cvm_divergentes",
+      "resultado_motor": "fora_lote_P3",
+      "pendencias_fila": [
+        "continuidade_historica_e_vinculo_comercial",
+        "documentos_comerciais",
+        "ancora_asset"
+      ],
+      "cota_origem": "1307.135198000000",
+      "historico_saltos": [],
+      "documento": null,
+      "cota_recoletada": "1307.135198000000",
+      "cota_confirmada": true,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1364.771703",
+          "cvm": "1365.068335000000",
+          "status": "divergente",
+          "recoleta_cvm": "1365.068335000000",
+          "resultado": "divergencia_confirmada"
+        },
+        {
+          "data": "2026-11-16",
+          "asset": "1369.701134",
+          "cvm": "1385.003893000000",
+          "status": "divergente",
+          "recoleta_cvm": "1385.003893000000",
+          "resultado": "divergencia_confirmada"
+        }
+      ],
+      "periodos": {
+        "dia": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-12-17",
+          "fim": "2026-12-18",
+          "retorno_origem": "0.827293706962918482524386500",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1296.410079000000",
+          "retorno_nominal_recalculado": "0.827293706962918482524386483113727782100"
+        },
+        "mes": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-11-30",
+          "fim": "2026-12-18",
+          "retorno_origem": "-0.0999646771822102945136756300",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1308.443179000000",
+          "retorno_nominal_recalculado": "-0.0999646771822102945136756297768127996000"
+        },
+        "ano": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-31",
+          "fim": "2026-12-18",
+          "retorno_origem": "4.171827905302138548836078800",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1254.787618000000",
+          "retorno_nominal_recalculado": "4.171827905302138548836078808039369735000"
+        },
+        "12m": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-18",
+          "fim": "2026-12-18",
+          "retorno_origem": "7.986627146173013821665755800",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1210.460251000000",
+          "retorno_nominal_recalculado": "7.986627146173013821665755796883246850200"
+        }
+      },
+      "estado_fila": "aguardar_evidencia_complementar",
+      "pendencias": [
+        "ancoras_a_reconciliar",
+        "revalidacao_integral_serie_e_cdi",
+        "validacao_documental_e_politica_individual",
+        "fora_lote_autorizado"
+      ],
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "7991",
+      "nome": "CAIXA CARTEIRA QUANTITATIVA QUALI FIC FIF MM LP - RESP LTDA",
+      "cnpj": "65795384000121",
+      "subclasse": "",
+      "data_cota": "2026-12-18",
+      "data_rentabilidade": "2026-12-08",
+      "grupo": "ancoras_asset_cvm_divergentes",
+      "resultado_motor": "fora_lote_P3",
+      "pendencias_fila": [
+        "continuidade_historica_e_vinculo_comercial",
+        "documentos_comerciais",
+        "ancora_asset",
+        "divergencia_previa"
+      ],
+      "cota_origem": "0.995015000000",
+      "historico_saltos": [],
+      "documento": null,
+      "cota_recoletada": "0.995015000000",
+      "cota_confirmada": true,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "0.985231",
+          "cvm": "0.986239000000",
+          "status": "divergente",
+          "recoleta_cvm": "0.986239000000",
+          "resultado": "divergencia_confirmada"
+        }
+      ],
+      "periodos": {
+        "dia": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-12-17",
+          "fim": "2026-12-18",
+          "retorno_origem": "0.099595080606624581876713400",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "0.994025000000",
+          "retorno_nominal_recalculado": "0.099595080606624581876713362339981388800"
+        },
+        "mes": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-11-30",
+          "fim": "2026-12-18",
+          "retorno_origem": "-0.4424490988426484110554242000",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "0.999437000000",
+          "retorno_nominal_recalculado": "-0.4424490988426484110554242038267544627600"
+        },
+        "ano": {
+          "status_origem": "historico_insuficiente",
+          "base": "2025-12-31",
+          "fim": "2026-12-18",
+          "retorno_origem": null,
+          "resultado": "ausencia_preservada"
+        },
+        "12m": {
+          "status_origem": "historico_insuficiente",
+          "base": "2025-12-18",
+          "fim": "2026-12-18",
+          "retorno_origem": null,
+          "resultado": "ausencia_preservada"
+        }
+      },
+      "estado_fila": "aguardar_evidencia_complementar",
+      "pendencias": [
+        "ancoras_a_reconciliar",
+        "revalidacao_integral_serie_e_cdi",
+        "validacao_documental_e_politica_individual",
+        "fora_lote_autorizado"
+      ],
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "7876",
+      "nome": "CAIXA FIC FOF SMART LONG BIAS MM RESP LTDA",
+      "cnpj": "51408950000190",
+      "subclasse": "",
+      "data_cota": "2026-12-18",
+      "data_rentabilidade": "2026-12-08",
+      "grupo": "ancoras_asset_cvm_divergentes",
+      "resultado_motor": "fora_lote_P3",
+      "pendencias_fila": [
+        "continuidade_historica_e_vinculo_comercial",
+        "documentos_comerciais",
+        "variacao_atipica",
+        "ancora_asset",
+        "documento_prioritario"
+      ],
+      "cota_origem": "1.377990000000",
+      "historico_saltos": [],
+      "documento": null,
+      "cota_recoletada": "1.377990000000",
+      "cota_confirmada": true,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.363139",
+          "cvm": "1.366200000000",
+          "status": "divergente",
+          "recoleta_cvm": "1.366200000000",
+          "resultado": "divergencia_confirmada"
+        }
+      ],
+      "periodos": {
+        "dia": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-12-17",
+          "fim": "2026-12-18",
+          "retorno_origem": "-0.1853610411510203549457498400",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.380549000000",
+          "retorno_nominal_recalculado": "-0.1853610411510203549457498429972424013900"
+        },
+        "mes": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-11-30",
+          "fim": "2026-12-18",
+          "retorno_origem": "-2.801632775132273266234467020",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.417709000000",
+          "retorno_nominal_recalculado": "-2.801632775132273266234467016856068487960"
+        },
+        "ano": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-31",
+          "fim": "2026-12-18",
+          "retorno_origem": "0.947506915467204275868535800",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.365056000000",
+          "retorno_nominal_recalculado": "0.947506915467204275868535796333630268600"
+        },
+        "12m": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-18",
+          "fim": "2026-12-18",
+          "retorno_origem": "2.225004951791435737616626700",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.347997000000",
+          "retorno_nominal_recalculado": "2.225004951791435737616626743234591768400"
+        }
+      },
+      "estado_fila": "aguardar_evidencia_complementar",
+      "pendencias": [
+        "ancoras_a_reconciliar",
+        "revalidacao_integral_serie_e_cdi",
+        "validacao_documental_e_politica_individual",
+        "fora_lote_autorizado"
+      ],
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "7980",
+      "nome": "CAIXA EXPERT HASHDEX NASDAQ CRYPTO INDEX FIC FIF MM - RESP LTDA",
+      "cnpj": "62769135000173",
+      "subclasse": "",
+      "data_cota": "2026-12-18",
+      "data_rentabilidade": "2026-12-08",
+      "grupo": "ancoras_asset_cvm_divergentes",
+      "resultado_motor": "fora_lote_P3",
+      "pendencias_fila": [
+        "continuidade_historica_e_vinculo_comercial",
+        "documentos_comerciais",
+        "variacao_atipica",
+        "ancora_asset",
+        "documento_prioritario"
+      ],
+      "cota_origem": "0.372934450000",
+      "historico_saltos": [],
+      "documento": null,
+      "cota_recoletada": "0.372934450000",
+      "cota_confirmada": true,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "0.52156693",
+          "cvm": "0.512307110000",
+          "status": "divergente",
+          "recoleta_cvm": "0.512307110000",
+          "resultado": "divergencia_confirmada"
+        }
+      ],
+      "periodos": {
+        "dia": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-12-17",
+          "fim": "2026-12-18",
+          "retorno_origem": "-1.767034371012946983569057940",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "0.379642870000",
+          "retorno_nominal_recalculado": "-1.767034371012946983569057941217228707600"
+        },
+        "mes": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-11-30",
+          "fim": "2026-12-18",
+          "retorno_origem": "-18.04863769489585985638235233",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "0.455068030000",
+          "retorno_nominal_recalculado": "-18.04863769489585985638235232653016736860"
+        },
+        "ano": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-31",
+          "fim": "2026-12-18",
+          "retorno_origem": "-48.35358002651131868896740217",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "0.722091580000",
+          "retorno_nominal_recalculado": "-48.35358002651131868896740216801863276124"
+        },
+        "12m": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-18",
+          "fim": "2026-12-18",
+          "retorno_origem": "-46.56571964097085345447003163",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "0.697931080000",
+          "retorno_nominal_recalculado": "-46.56571964097085345447003162547224576960"
+        }
+      },
+      "estado_fila": "aguardar_evidencia_complementar",
+      "pendencias": [
+        "ancoras_a_reconciliar",
+        "revalidacao_integral_serie_e_cdi",
+        "validacao_documental_e_politica_individual",
+        "fora_lote_autorizado"
+      ],
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "6447",
+      "nome": "CAIXA FIF ACOES BANCO DO BRASIL PLUS RESP LTDA",
+      "cnpj": "30068271000140",
+      "subclasse": "",
+      "data_cota": "2026-12-18",
+      "data_rentabilidade": "2026-12-08",
+      "grupo": "retorno_experimental_bloqueado",
+      "resultado_motor": "fora_lote_P3",
+      "pendencias_fila": [
+        "continuidade_historica_e_vinculo_comercial",
+        "documentos_comerciais",
+        "variacao_atipica"
+      ],
+      "cota_origem": "956.808610000000",
+      "historico_saltos": [
+        {
+          "base": "2026-10-02",
+          "fim": "2026-10-05",
+          "cota_cvm_base": "1499.755988000000",
+          "cota_cvm_fim": "1663.980511000000",
+          "variacao_pct": "10.95008283440839310721258480",
+          "cota_asset_base": null,
+          "cota_asset_fim": null,
+          "cota_anbima_base": null,
+          "cota_anbima_fim": null,
+          "resultado": "falta_par_na_fonte_complementar"
+        },
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_cvm_base": "1561.372314000000",
+          "cota_cvm_fim": "1105.437534000000",
+          "variacao_pct": "-29.20090076606802187732400128",
+          "cota_asset_base": "1561.372314",
+          "cota_asset_fim": "1105.437534",
+          "cota_anbima_base": null,
+          "cota_anbima_fim": null,
+          "resultado": "coincide_asset"
+        },
+        {
+          "base": "2026-11-25",
+          "fim": "2026-11-26",
+          "cota_cvm_base": "930.037054000000",
+          "cota_cvm_fim": "1046.691190000000",
+          "variacao_pct": "12.54295573475075757572988050",
+          "cota_asset_base": null,
+          "cota_asset_fim": null,
+          "cota_anbima_base": "930.037054",
+          "cota_anbima_fim": "1046.691190",
+          "resultado": "coincide_anbima_observado"
+        }
+      ],
+      "documento": null,
+      "cota_recoletada": "956.808610000000",
+      "cota_confirmada": true,
+      "ancoras": [],
+      "periodos": {
+        "dia": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-12-17",
+          "fim": "2026-12-18",
+          "retorno_origem": "-0.2687304088267533277460003800",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "959.386774000000",
+          "retorno_nominal_recalculado": "-0.2687304088267533277460003841995845567100"
+        },
+        "mes": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-11-30",
+          "fim": "2026-12-18",
+          "retorno_origem": "-9.340689145818255918201811340",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1055.389238000000",
+          "retorno_nominal_recalculado": "-9.340689145818255918201811339675608858160"
+        },
+        "ano": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-31",
+          "fim": "2026-12-18",
+          "retorno_origem": "-30.00684821377434411950259261",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1367.003179000000",
+          "retorno_nominal_recalculado": "-30.00684821377434411950259261247848202700"
+        },
+        "12m": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-18",
+          "fim": "2026-12-18",
+          "retorno_origem": "-28.97413384605747924642940825",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1347.126986000000",
+          "retorno_nominal_recalculado": "-28.97413384605747924642940825179193611670"
+        }
+      },
+      "estado_fila": "aguardar_evidencia_complementar",
+      "pendencias": [
+        "saltos_historicos_pendentes",
+        "revalidacao_integral_serie_e_cdi",
+        "validacao_documental_e_politica_individual",
+        "fora_lote_autorizado"
+      ],
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "7875",
+      "nome": "CAIXA EXPERT PIMCO INCOME IE FIC FIF MM LP - RESP LTDA",
+      "cnpj": "51659921000100",
+      "subclasse": "",
+      "data_cota": "2026-12-18",
+      "data_rentabilidade": "2026-12-08",
+      "grupo": "ancoras_asset_cvm_divergentes",
+      "resultado_motor": "fora_lote_P3",
+      "pendencias_fila": [
+        "continuidade_historica_e_vinculo_comercial",
+        "documentos_comerciais",
+        "ancora_asset"
+      ],
+      "cota_origem": "1.464603000000",
+      "historico_saltos": [],
+      "documento": null,
+      "cota_recoletada": "1.464603000000",
+      "cota_confirmada": true,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.435909",
+          "cvm": "1.437301000000",
+          "status": "divergente",
+          "recoleta_cvm": "1.437301000000",
+          "resultado": "divergencia_confirmada"
+        }
+      ],
+      "periodos": {
+        "dia": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-12-17",
+          "fim": "2026-12-18",
+          "retorno_origem": "0.224316972610473371768771500",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.461325000000",
+          "retorno_nominal_recalculado": "0.224316972610473371768771491625750603000"
+        },
+        "mes": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-11-30",
+          "fim": "2026-12-18",
+          "retorno_origem": "0.532175584308611044376565900",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.456850000000",
+          "retorno_nominal_recalculado": "0.532175584308611044376565878436352404200"
+        },
+        "ano": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-31",
+          "fim": "2026-12-18",
+          "retorno_origem": "6.308603531999216079088909700",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.377690000000",
+          "retorno_nominal_recalculado": "6.308603531999216079088909696666158569800"
+        },
+        "12m": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-18",
+          "fim": "2026-12-18",
+          "retorno_origem": "7.127167718845521711749074500",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.367163000000",
+          "retorno_nominal_recalculado": "7.127167718845521711749074543415818011500"
+        }
+      },
+      "estado_fila": "aguardar_evidencia_complementar",
+      "pendencias": [
+        "ancoras_a_reconciliar",
+        "revalidacao_integral_serie_e_cdi",
+        "validacao_documental_e_politica_individual",
+        "fora_lote_autorizado"
+      ],
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "7990",
+      "nome": "CAIXA CARTEIRA QUANTITATIVA DUO FIC FIF MM LP - RESP LTDA",
+      "cnpj": "65795043000156",
+      "subclasse": "",
+      "data_cota": "2026-12-18",
+      "data_rentabilidade": "2026-12-08",
+      "grupo": "ancoras_asset_cvm_divergentes",
+      "resultado_motor": "fora_lote_P3",
+      "pendencias_fila": [
+        "continuidade_historica_e_vinculo_comercial",
+        "documentos_comerciais",
+        "ancora_asset",
+        "divergencia_previa"
+      ],
+      "cota_origem": "1.051778000000",
+      "historico_saltos": [],
+      "documento": null,
+      "cota_recoletada": "1.051778000000",
+      "cota_confirmada": true,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.043366",
+          "cvm": "1.044241000000",
+          "status": "divergente",
+          "recoleta_cvm": "1.044241000000",
+          "resultado": "divergencia_confirmada"
+        }
+      ],
+      "periodos": {
+        "dia": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-12-17",
+          "fim": "2026-12-18",
+          "retorno_origem": "0.090690647824328503794637500",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.050825000000",
+          "retorno_nominal_recalculado": "0.090690647824328503794637546689505864400"
+        },
+        "mes": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-11-30",
+          "fim": "2026-12-18",
+          "retorno_origem": "-0.2082596043731670545640163500",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.053973000000",
+          "retorno_nominal_recalculado": "-0.2082596043731670545640163457697682957700"
+        },
+        "ano": {
+          "status_origem": "historico_insuficiente",
+          "base": "2025-12-31",
+          "fim": "2026-12-18",
+          "retorno_origem": null,
+          "resultado": "ausencia_preservada"
+        },
+        "12m": {
+          "status_origem": "historico_insuficiente",
+          "base": "2025-12-18",
+          "fim": "2026-12-18",
+          "retorno_origem": null,
+          "resultado": "ausencia_preservada"
+        }
+      },
+      "estado_fila": "aguardar_evidencia_complementar",
+      "pendencias": [
+        "ancoras_a_reconciliar",
+        "revalidacao_integral_serie_e_cdi",
+        "validacao_documental_e_politica_individual",
+        "fora_lote_autorizado"
+      ],
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "7999",
+      "nome": "CAIXA EXPERT VINLAND DEB INCENT FIC FIF RF CRED PRIV - RESP LTDA",
+      "cnpj": "65789297000161",
+      "subclasse": "",
+      "data_cota": "2026-12-18",
+      "data_rentabilidade": "2026-12-08",
+      "grupo": "ancoras_asset_cvm_divergentes",
+      "resultado_motor": "fora_lote_P3",
+      "pendencias_fila": [
+        "continuidade_historica_e_vinculo_comercial",
+        "documentos_comerciais",
+        "ancora_asset"
+      ],
+      "cota_origem": "1.002981330000",
+      "historico_saltos": [],
+      "documento": null,
+      "cota_recoletada": "1.002981330000",
+      "cota_confirmada": true,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.01110959",
+          "cvm": "1.010239130000",
+          "status": "divergente",
+          "recoleta_cvm": "1.010239130000",
+          "resultado": "divergencia_confirmada"
+        }
+      ],
+      "periodos": {
+        "dia": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-12-17",
+          "fim": "2026-12-18",
+          "retorno_origem": "0.162918068753086770514144400",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.001349950000",
+          "retorno_nominal_recalculado": "0.162918068753086770514144430725741784900"
+        },
+        "mes": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-11-30",
+          "fim": "2026-12-18",
+          "retorno_origem": "-0.2070369417342915042331012800",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.005062180000",
+          "retorno_nominal_recalculado": "-0.2070369417342915042331012793656209409800"
+        },
+        "ano": {
+          "status_origem": "historico_insuficiente",
+          "base": "2025-12-31",
+          "fim": "2026-12-18",
+          "retorno_origem": null,
+          "resultado": "ausencia_preservada"
+        },
+        "12m": {
+          "status_origem": "historico_insuficiente",
+          "base": "2025-12-18",
+          "fim": "2026-12-18",
+          "retorno_origem": null,
+          "resultado": "ausencia_preservada"
+        }
+      },
+      "estado_fila": "aguardar_evidencia_complementar",
+      "pendencias": [
+        "ancoras_a_reconciliar",
+        "revalidacao_integral_serie_e_cdi",
+        "validacao_documental_e_politica_individual",
+        "fora_lote_autorizado"
+      ],
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "7931",
+      "nome": "CAIXA FIF FIC EXPERT SULAMERICA RF CRED PRI LP - RESP LTDA",
+      "cnpj": "58113332000162",
+      "subclasse": "",
+      "data_cota": "2026-12-18",
+      "data_rentabilidade": "2026-12-08",
+      "grupo": "ancoras_asset_cvm_divergentes",
+      "resultado_motor": "fora_lote_P3",
+      "pendencias_fila": [
+        "continuidade_historica_e_vinculo_comercial",
+        "documentos_comerciais",
+        "ancora_asset"
+      ],
+      "cota_origem": "1.325479000000",
+      "historico_saltos": [],
+      "documento": null,
+      "cota_recoletada": "1.325479000000",
+      "cota_confirmada": true,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.309917",
+          "cvm": "1.310570000000",
+          "status": "divergente",
+          "recoleta_cvm": "1.310570000000",
+          "resultado": "divergencia_confirmada"
+        }
+      ],
+      "periodos": {
+        "dia": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-12-17",
+          "fim": "2026-12-18",
+          "retorno_origem": "0.056237705078906406871115300",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.324734000000",
+          "retorno_nominal_recalculado": "0.056237705078906406871115257855539300700"
+        },
+        "mes": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-11-30",
+          "fim": "2026-12-18",
+          "retorno_origem": "0.736440265118495442658359400",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.315789000000",
+          "retorno_nominal_recalculado": "0.736440265118495442658359357009368523400"
+        },
+        "ano": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-31",
+          "fim": "2026-12-18",
+          "retorno_origem": "13.17205242113477805375138640",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.171207000000",
+          "retorno_nominal_recalculado": "13.17205242113477805375138639027942968240"
+        },
+        "12m": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-18",
+          "fim": "2026-12-18",
+          "retorno_origem": "13.65765651434613013343303010",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.166203000000",
+          "retorno_nominal_recalculado": "13.65765651434613013343303009853344572090"
+        }
+      },
+      "estado_fila": "aguardar_evidencia_complementar",
+      "pendencias": [
+        "ancoras_a_reconciliar",
+        "revalidacao_integral_serie_e_cdi",
+        "validacao_documental_e_politica_individual",
+        "fora_lote_autorizado"
+      ],
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "6479",
+      "nome": "CAIXA FIC FIF FUNCIONARIOS ESTRATEGIA LIVRE MM LP RESP LTDA",
+      "cnpj": "35536472000148",
+      "subclasse": "",
+      "data_cota": "2026-12-18",
+      "data_rentabilidade": "2026-12-08",
+      "grupo": "ancoras_asset_cvm_divergentes",
+      "resultado_motor": "fora_lote_P3",
+      "pendencias_fila": [
+        "continuidade_historica_e_vinculo_comercial",
+        "documentos_comerciais",
+        "ancora_asset"
+      ],
+      "cota_origem": "1750.456315000000",
+      "historico_saltos": [],
+      "documento": null,
+      "cota_recoletada": "1750.456315000000",
+      "cota_confirmada": true,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1716.348972",
+          "cvm": "1716.134938000000",
+          "status": "divergente",
+          "recoleta_cvm": "1716.134938000000",
+          "resultado": "divergencia_confirmada"
+        }
+      ],
+      "periodos": {
+        "dia": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-12-17",
+          "fim": "2026-12-18",
+          "retorno_origem": "0.350044883702390911840158800",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1744.350306000000",
+          "retorno_nominal_recalculado": "0.350044883702390911840158785170070076500"
+        },
+        "mes": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-11-30",
+          "fim": "2026-12-18",
+          "retorno_origem": "0.611178011279193991526378900",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1739.822900000000",
+          "retorno_nominal_recalculado": "0.611178011279193991526378920521163389700"
+        },
+        "ano": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-31",
+          "fim": "2026-12-18",
+          "retorno_origem": "10.68436217035531134768649010",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1581.484756000000",
+          "retorno_nominal_recalculado": "10.68436217035531134768649012510620747330"
+        },
+        "12m": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-18",
+          "fim": "2026-12-18",
+          "retorno_origem": "11.43989636560574508832664910",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1570.762691000000",
+          "retorno_nominal_recalculado": "11.43989636560574508832664908260161878270"
+        }
+      },
+      "estado_fila": "aguardar_evidencia_complementar",
+      "pendencias": [
+        "ancoras_a_reconciliar",
+        "revalidacao_integral_serie_e_cdi",
+        "validacao_documental_e_politica_individual",
+        "fora_lote_autorizado"
+      ],
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "7880",
+      "nome": "CAIXA FIC FIF FOF SMART CRED PRIV MM LP RESP LTDA",
+      "cnpj": "51943346000164",
+      "subclasse": "",
+      "data_cota": "2026-12-18",
+      "data_rentabilidade": "2026-12-08",
+      "grupo": "ancoras_asset_cvm_divergentes",
+      "resultado_motor": "fora_lote_P3",
+      "pendencias_fila": [
+        "continuidade_historica_e_vinculo_comercial",
+        "documentos_comerciais",
+        "ancora_asset"
+      ],
+      "cota_origem": "1.508532000000",
+      "historico_saltos": [],
+      "documento": null,
+      "cota_recoletada": "1.508532000000",
+      "cota_confirmada": true,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.490937",
+          "cvm": "1.491489000000",
+          "status": "divergente",
+          "recoleta_cvm": "1.491489000000",
+          "resultado": "divergencia_confirmada"
+        }
+      ],
+      "periodos": {
+        "dia": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-12-17",
+          "fim": "2026-12-18",
+          "retorno_origem": "0.069320664125130100624416700",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.507487000000",
+          "retorno_nominal_recalculado": "0.069320664125130100624416661636219748500"
+        },
+        "mes": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-11-30",
+          "fim": "2026-12-18",
+          "retorno_origem": "0.728757266539264351790643500",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.497618000000",
+          "retorno_nominal_recalculado": "0.728757266539264351790643541944608037600"
+        },
+        "ano": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-31",
+          "fim": "2026-12-18",
+          "retorno_origem": "12.67371251447137468723157930",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.338850000000",
+          "retorno_nominal_recalculado": "12.67371251447137468723157934047876909290"
+        },
+        "12m": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-18",
+          "fim": "2026-12-18",
+          "retorno_origem": "13.23020108536557904929181020",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.332270000000",
+          "retorno_nominal_recalculado": "13.23020108536557904929181021864937287490"
+        }
+      },
+      "estado_fila": "aguardar_evidencia_complementar",
+      "pendencias": [
+        "ancoras_a_reconciliar",
+        "revalidacao_integral_serie_e_cdi",
+        "validacao_documental_e_politica_individual",
+        "fora_lote_autorizado"
+      ],
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "7978",
+      "nome": "CAIXA EXPERT RB ASSET CDI DEB INC FIC FIF RF CRED PRIV - RESP LTDA",
+      "cnpj": "62890286000185",
+      "subclasse": "",
+      "data_cota": "2026-12-18",
+      "data_rentabilidade": "2026-12-08",
+      "grupo": "ancoras_asset_cvm_divergentes",
+      "resultado_motor": "fora_lote_P3",
+      "pendencias_fila": [
+        "continuidade_historica_e_vinculo_comercial",
+        "documentos_comerciais",
+        "ancora_asset"
+      ],
+      "cota_origem": "1.062751360000",
+      "historico_saltos": [],
+      "documento": null,
+      "cota_recoletada": "1.062751360000",
+      "cota_confirmada": true,
+      "ancoras": [
+        {
+          "data": "2026-11-17",
+          "asset": "1.07636424",
+          "cvm": "1.074736650000",
+          "status": "divergente",
+          "recoleta_cvm": "1.074736650000",
+          "resultado": "divergencia_confirmada"
+        }
+      ],
+      "periodos": {
+        "dia": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-12-17",
+          "fim": "2026-12-18",
+          "retorno_origem": "0.023937949491848927726874900",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.062497020000",
+          "retorno_nominal_recalculado": "0.023937949491848927726874942199837887500"
+        },
+        "mes": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-11-30",
+          "fim": "2026-12-18",
+          "retorno_origem": "-0.6734587895806063547894837100",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.069957080000",
+          "retorno_nominal_recalculado": "-0.6734587895806063547894837052716170633700"
+        },
+        "ano": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-31",
+          "fim": "2026-12-18",
+          "retorno_origem": "2.849003262576212925219720100",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.033312260000",
+          "retorno_nominal_recalculado": "2.849003262576212925219720126034312222300"
+        },
+        "12m": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-18",
+          "fim": "2026-12-18",
+          "retorno_origem": "3.334187166107760126455408300",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.028460560000",
+          "retorno_nominal_recalculado": "3.334187166107760126455408265728731493600"
+        }
+      },
+      "estado_fila": "aguardar_evidencia_complementar",
+      "pendencias": [
+        "ancoras_a_reconciliar",
+        "revalidacao_integral_serie_e_cdi",
+        "validacao_documental_e_politica_individual",
+        "fora_lote_autorizado"
+      ],
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "5842",
+      "nome": "CAIXA BRASIL ETF IBOVESPA FIF ACOES - RESP LTDA",
+      "cnpj": "15154236000150",
+      "subclasse": "",
+      "data_cota": "2026-12-18",
+      "data_rentabilidade": "2026-12-08",
+      "grupo": "retorno_experimental_bloqueado",
+      "resultado_motor": "fora_lote_P3",
+      "pendencias_fila": [
+        "continuidade_historica_e_vinculo_comercial",
+        "documentos_comerciais",
+        "variacao_atipica",
+        "documento_prioritario"
+      ],
+      "cota_origem": "3.403938000000",
+      "historico_saltos": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_cvm_base": "4.201781000000",
+          "cota_cvm_fim": "3.633638000000",
+          "variacao_pct": "-13.52148053408780705134322803",
+          "cota_asset_base": "4.201781",
+          "cota_asset_fim": "3.633638",
+          "cota_anbima_base": null,
+          "cota_anbima_fim": null,
+          "resultado": "coincide_asset"
+        }
+      ],
+      "documento": {
+        "url": "https://sistemas.cvm.gov.br/docsrecebidos/20261203144914UP7a0ddb828922497f9471dfeff874a790.pdf",
+        "sha256_pdf": "f64c4a11645cbe768ce52dc8bbf41d9e3d7bc88291c7f5bbb5ee51ff8211a85d",
+        "sha256_texto": "f53189ca600d1fac735d195484af0f371a34d98230f1a9f4492b9fd5cb867149",
+        "avaliacao": "fato relevante datado de 03/12/2026 informa abertura para aplicações em 04/12/2025; inconsistência documental pendente de esclarecimento.",
+        "estado": "inconsistencia_data_pendente"
+      },
+      "cota_recoletada": "3.403938000000",
+      "cota_confirmada": true,
+      "ancoras": [],
+      "periodos": {
+        "dia": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-12-17",
+          "fim": "2026-12-18",
+          "retorno_origem": "0.085650649436566917326394200",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "3.401025000000",
+          "retorno_nominal_recalculado": "0.085650649436566917326394248792643394300"
+        },
+        "mes": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-11-30",
+          "fim": "2026-12-18",
+          "retorno_origem": "-7.200413952579202099860607250",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "3.668053000000",
+          "retorno_nominal_recalculado": "-7.200413952579202099860607248586648011900"
+        },
+        "ano": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-31",
+          "fim": "2026-12-18",
+          "retorno_origem": "2.096036208160933157971299200",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "3.334055000000",
+          "retorno_nominal_recalculado": "2.096036208160933157971299213720229570300"
+        },
+        "12m": {
+          "status_origem": "calculado_preliminar",
+          "base": "2025-12-18",
+          "fim": "2026-12-18",
+          "retorno_origem": "4.172388244464363917136761800",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "3.267601000000",
+          "retorno_nominal_recalculado": "4.172388244464363917136761801701003274300"
+        }
+      },
+      "estado_fila": "aguardar_evidencia_complementar",
+      "pendencias": [
+        "documento_a_esclarecer",
+        "revalidacao_integral_serie_e_cdi",
+        "validacao_documental_e_politica_individual",
+        "fora_lote_autorizado"
+      ],
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "8515",
+      "nome": "CAIXA IMPULSO DEBENT INCENT FIF RF LP - SINGULAR",
+      "cnpj": "68258527000154",
+      "subclasse": "7TMPF1787344237",
+      "data_cota": "2026-12-18",
+      "data_rentabilidade": "2026-12-08",
+      "grupo": "ancoras_asset_cvm_divergentes",
+      "resultado_motor": "fora_lote_P3",
+      "pendencias_fila": [
+        "continuidade_historica_e_vinculo_comercial",
+        "documentos_comerciais",
+        "ancora_asset"
+      ],
+      "cota_origem": "1.040335900000",
+      "historico_saltos": [],
+      "documento": null,
+      "cota_recoletada": "1.040335900000",
+      "cota_confirmada": true,
+      "ancoras": [
+        {
+          "data": "2026-11-13",
+          "asset": "1.00656064",
+          "cvm": "1.025251850000",
+          "status": "divergente",
+          "recoleta_cvm": "1.025251850000",
+          "resultado": "divergencia_confirmada"
+        },
+        {
+          "data": "2026-11-12",
+          "asset": "1.00619762",
+          "cvm": "1.024864030000",
+          "status": "divergente",
+          "recoleta_cvm": "1.024864030000",
+          "resultado": "divergencia_confirmada"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.00358505",
+          "cvm": "1.021823810000",
+          "status": "divergente",
+          "recoleta_cvm": "1.021823810000",
+          "resultado": "divergencia_confirmada"
+        }
+      ],
+      "periodos": {
+        "dia": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-12-17",
+          "fim": "2026-12-18",
+          "retorno_origem": "0.084599016372526901149007200",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.039456530000",
+          "retorno_nominal_recalculado": "0.084599016372526901149007164349624125200"
+        },
+        "mes": {
+          "status_origem": "calculado_preliminar",
+          "base": "2026-11-30",
+          "fim": "2026-12-18",
+          "retorno_origem": "1.014980549388537699518214100",
+          "resultado": "extremos_reproduzidos",
+          "cota_base_recoletada": "1.029882790000",
+          "retorno_nominal_recalculado": "1.014980549388537699518214106675187765800"
+        },
+        "ano": {
+          "status_origem": "historico_insuficiente",
+          "base": "2025-12-31",
+          "fim": "2026-12-18",
+          "retorno_origem": null,
+          "resultado": "ausencia_preservada"
+        },
+        "12m": {
+          "status_origem": "historico_insuficiente",
+          "base": "2025-12-18",
+          "fim": "2026-12-18",
+          "retorno_origem": null,
+          "resultado": "ausencia_preservada"
+        }
+      },
+      "estado_fila": "aguardar_evidencia_complementar",
+      "pendencias": [
+        "ancoras_a_reconciliar",
+        "revalidacao_integral_serie_e_cdi",
+        "validacao_documental_e_politica_individual",
+        "fora_lote_autorizado"
+      ],
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    }
+  ]
+}

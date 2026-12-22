@@ -13,3 +13,12 @@ A auditoria V935.4 e o ciclo CVM autenticado mostram 210 produtos, 204 cotas, 17
 Para um único fundo, acrescentar `--siart 5397`. Um novo artefato deve corresponder integralmente ao snapshot de entrada, ou a execução falha fechada.
 ## Evidência pendente
 A lista precisa dos sete fundos e das datas dos saltos permanece na V935.5. Para os 23 restantes, a fila JSON identifica nominalmente cada âncora com as duas cotas e o resultado da recoleta.
+
+## Resultado real de 22/12/2026
+[Execução 51197630134](https://github.com/eltonprivatebanker/catalogo-fundos-caixa/actions/runs/51197630134) concluída com sucesso; nove testes negativos/isolamento locais e no runner. Artefato 17605704399, ZIP SHA-256 `46c3cfe34ac94efb6c86cb14ce4482f13606ec3463d686631975615b265a1c5a`. Cópia permanente: `fila-v935-6.json`.
+- 171 observações alvo por CNPJ/subclasse/data em quatro arquivos oficiais CVM (dez/2025, out/nov/dez/2026).
+- 31/31 cotas finais confirmadas.
+- 114/114 retornos nominais com extremos reproduzidos; 10 períodos permanecem indisponíveis sem imputação. Não equivale à aprovação integral de continuidade e CDI.
+- 26/26 âncoras divergentes da Asset continuam divergentes na CVM; 22 em 17/11/2026.
+- 31/31 encaminhados para evidência complementar; zero promoções. Nenhum ponteiro, dado publicado ou componente de interface foi alterado.
+- Pedido de evidência consolidado em `SOLICITACAO-ASSET-V935-6.md` (não enviado).
