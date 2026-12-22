@@ -78,3 +78,13 @@ A [API oficial ANBIMA de série histórica](https://developers.anbima.com.br/pt/
 Rotina isolada `reconciliar-saltos-v935-5.py` verifica hashes e identidade, reproduz os 13 saltos dos artefatos e consulta opcionalmente os três meses pertinentes da fonte CVM. O relatório JSON contém os valores exatos, a comparação Asset e a observação ANBIMA. A recoleta não transforma evidência complementar ausente em aprovação.
 
 **Resultado da validação local:** 8 fundos/13 pares; cinco coincidências Asset, uma coincidência ANBIMA observada, duas divergências Asset e cinco pares sem confirmação complementar. Nenhum fundo promovido.
+
+## Recoleta oficial concluída em 22/12/2026
+
+A [execução 51195007808](https://github.com/eltonprivatebanker/catalogo-fundos-caixa/actions/runs/51195007808) concluiu com sucesso. Foram baixados novamente os informes diários CVM de janeiro, outubro e novembro de 2026: **26/26 valores pontuais exatos**, sem ausência, duplicidade ou divergência em relação aos 13 pares arquivados.
+
+O artefato 17605171321 (SHA-256 `452236be8321a78013ddd8229ab0cc3e841d4ab145f6f49885fceb1be476375c`) contém o relatório de recoleta com os hashes dos três arquivos de origem, datas, CNPJ/subclasse e valores observados. Cópia de evidência: `relatorio-saltos-v935-5-recoleta.json`.
+
+A primeira execução falhou na interpretação do JSON porque a rotina de coleta existente também registrava mensagens em stdout; a correção restringiu-se a encaminhar esses logs para stderr, preservando a lógica de comparação. A segunda execução foi bem-sucedida.
+
+A recoleta confirma os valores da CVM novamente, mas **não resolve a ausência ou divergência das fontes complementares, nem a inconsistência documental**. Não houve promoção de fundo nem alteração dos ponteiros, do catálogo ou do motor de publicação.
