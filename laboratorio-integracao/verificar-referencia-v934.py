@@ -120,12 +120,13 @@ def valid(values):
 def summarize(targets, missing, obs, total, rates, start, today, sources):
     both = all(sources[k]["estado"] == "consultado" for k in ("CVM", "BCB"))
     cvm_ok = sources["CVM"]["estado"] == "consultado"
+    bcb_ok = sources["BCB"]["estado"] == "consultado"
     dates = {}
     for d in sorted({d for d in rates if start <= d <= today} | set(total)):
         vals = obs.get(d, {})
         usable = {k for k, v in vals.items() if valid(v)}
         newer = {k for k in usable if d > day(targets[k]["data_cota"])}
-        dates[str(d)] = {"cdi_disponivel": d in rates,
+        dates[str(d)] = {"cdi_disponivel": (d in rates) if bcb_ok else None,
                          "registros_mercado_cvm": total[d] if cvm_ok else None,
                          "cotas_validas_lote": len(usable) if cvm_ok else None,
                          "cotas_novas": len(newer) if cvm_ok else None,
@@ -198,7 +199,7 @@ def main():
         return {"estado": "indisponivel", **status(e), "mensagem": str(e)[:250]}
     def bcb():
         try:
-            rates, meta = R["official_cdi"](min(start, latest-timedelta(days=7)), today)
+            # O dia corrente ainda não é uma competência financeira encerrada.\n            rates, meta = R["official_cdi"](min(start, latest-timedelta(days=7)), today-timedelta(days=1))
             return rates, {"estado": "consultado", "ultima_data": str(max(rates)), **meta}
         except Exception as e:
             return {}, fail(e)
