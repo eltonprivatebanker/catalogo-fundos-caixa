@@ -1,0 +1,49 @@
+name: V935.5 - Recoleta isolada dos oito fundos
+on:
+  push:
+    branches: [auditoria-saltos-v935-5]
+    paths:
+      - 'laboratorio-integracao/reconciliar-saltos-v935-5.py'
+      - '.github/workflows/auditoria-saltos-v935-5.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  auditar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verificar origem dos artefatos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/v9355
+          gh api repos/$GITHUB_REPOSITORY/actions/artifacts/17066264737/zip > /tmp/v9355/historico.zip
+          gh api repos/$GITHUB_REPOSITORY/actions/artifacts/17597213177/zip > /tmp/v9355/ciclo.zip
+          echo 'bdcb7488d91ab17c598fb43ef85a59c141c78df32317bde5fdaaa5415ce57159  /tmp/v9355/historico.zip' | sha256sum -c
+          echo 'c94d78b2195cc975fabea91bf132b89e31f11e165c422e9ed18d85d4bef2a199  /tmp/v9355/ciclo.zip' | sha256sum -c
+      - name: Recalcular pares e recoletar dados oficiais CVM
+        run: |
+          set -euo pipefail
+          python -m py_compile laboratorio-integracao/reconciliar-saltos-v935-5.py
+          python laboratorio-integracao/reconciliar-saltos-v935-5.py --historico /tmp/v9355/historico.zip --ciclo /tmp/v9355/ciclo.zip --recoletar > /tmp/v9355/relatorio-saltos-v935-5-recoleta.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('/tmp/v9355/relatorio-saltos-v935-5-recoleta.json').read_text())
+          assert d['resumo']['fundos']==8 and d['resumo']['pares']==13 and d['resumo']['promocoes']==0
+          assert all(d[k] is False for k in ('homologado','publicar','aplicar'))
+          print('V935.5',d['resumo'],d['recoleta_cvm']['resumo'])
+          PY
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        with:
+          name: auditoria-saltos-v935-5-recoleta
+          path: /tmp/v9355/relatorio-saltos-v935-5-recoleta.json
+          retention-days: 14

@@ -1,0 +1,394 @@
+{
+  "versao": "935.5",
+  "modo": "auditoria_sem_publicacao",
+  "homologado": false,
+  "publicar": false,
+  "aplicar": false,
+  "origem": {
+    "historico_artefato": 17066264737,
+    "sha256_historico": "bdcb7488d91ab17c598fb43ef85a59c141c78df32317bde5fdaaa5415ce57159",
+    "ciclo_artefato": 17597213177,
+    "sha256_ciclo": "c94d78b2195cc975fabea91bf132b89e31f11e165c422e9ed18d85d4bef2a199",
+    "asset_commit": "42795cdaefb6e254ec088eff9fb9161c29f0f0e4",
+    "asset_blob": "de8e54839d7d3626777c372166a0f10931da1a6d"
+  },
+  "observacao_anbima": {
+    "siico": "6447",
+    "cnpj": "30068271000140",
+    "codigo_anbima": "C0000511099",
+    "url": "https://data.anbima.com.br/fundos/C0000511099/dados-periodicos",
+    "observado_em": "2026-12-22",
+    "atualizacao_exibida": "22/12/2026, 15h49",
+    "cotas": {
+      "2026-11-25": "930.037054",
+      "2026-11-26": "1046.691190",
+      "2026-12-18": "956.808610"
+    },
+    "observacao": "Valores exibidos pelo portal, fornecidos pelos responsáveis pelo fundo e não verificados pela ANBIMA."
+  },
+  "resumo": {
+    "fundos": 8,
+    "pares": 13,
+    "resultados": {
+      "falta_par_na_fonte_complementar": 5,
+      "coincide_asset": 5,
+      "divergencia_asset": 2,
+      "coincide_anbima_observado": 1
+    },
+    "promocoes": 0
+  },
+  "registros": [
+    {
+      "siico": "5397",
+      "nome": "CAIXA FIF ACOES CONSTRUCAO CIVIL RESP LTDA",
+      "cnpj": "10551375000101",
+      "subclasse": "",
+      "referencia_publicada": "2026-12-08",
+      "referencia_experimental": "2026-12-18",
+      "cota_candidata": "1.338163000000",
+      "periodos_reproduzidos": [
+        "12m",
+        "ano",
+        "dia",
+        "mes"
+      ],
+      "ancoras_exatas": 5,
+      "pares": [
+        {
+          "base": "2026-10-02",
+          "fim": "2026-10-05",
+          "cota_cvm_base": "1.813039000000",
+          "cota_cvm_fim": "2.004035000000",
+          "variacao_pct": "10.53457757941224650986548000",
+          "cota_asset_base": null,
+          "cota_asset_fim": null,
+          "cota_anbima_base": null,
+          "cota_anbima_fim": null,
+          "resultado": "falta_par_na_fonte_complementar"
+        },
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_cvm_base": "2.159292000000",
+          "cota_cvm_fim": "1.455099000000",
+          "variacao_pct": "-32.61221733790520226074102067",
+          "cota_asset_base": "2.159292",
+          "cota_asset_fim": "1.455099",
+          "cota_anbima_base": null,
+          "cota_anbima_fim": null,
+          "resultado": "coincide_asset"
+        }
+      ],
+      "documento": null,
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "5563",
+      "nome": "CAIXA EXPERT VINCI VALOR RPPS FIC FIF ACOES - RESP LTDA",
+      "cnpj": "14507699000195",
+      "subclasse": "",
+      "referencia_publicada": "2026-12-08",
+      "referencia_experimental": "2026-12-18",
+      "cota_candidata": "2.238787490000",
+      "periodos_reproduzidos": [
+        "12m",
+        "ano",
+        "dia",
+        "mes"
+      ],
+      "ancoras_exatas": 5,
+      "pares": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_cvm_base": "2.979186270000",
+          "cota_cvm_fim": "2.384010980000",
+          "variacao_pct": "-19.97778037557886570147223456",
+          "cota_asset_base": "2.97918627",
+          "cota_asset_fim": "2.40235722",
+          "cota_anbima_base": null,
+          "cota_anbima_fim": null,
+          "resultado": "divergencia_asset"
+        }
+      ],
+      "documento": null,
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "5567",
+      "nome": "CAIXA FIF ACOES CONSUMO RESP LTDA",
+      "cnpj": "10577512000179",
+      "subclasse": "",
+      "referencia_publicada": "2026-12-08",
+      "referencia_experimental": "2026-12-18",
+      "cota_candidata": "0.991509000000",
+      "periodos_reproduzidos": [
+        "12m",
+        "ano",
+        "dia",
+        "mes"
+      ],
+      "ancoras_exatas": 5,
+      "pares": [
+        {
+          "base": "2026-10-02",
+          "fim": "2026-10-05",
+          "cota_cvm_base": "1.139830000000",
+          "cota_cvm_fim": "1.257100000000",
+          "variacao_pct": "10.28837633682215769018186920",
+          "cota_asset_base": null,
+          "cota_asset_fim": null,
+          "cota_anbima_base": null,
+          "cota_anbima_fim": null,
+          "resultado": "falta_par_na_fonte_complementar"
+        },
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_cvm_base": "1.321970000000",
+          "cota_cvm_fim": "0.979560000000",
+          "variacao_pct": "-25.90149549535919877153036756",
+          "cota_asset_base": "1.32197",
+          "cota_asset_fim": "0.97956",
+          "cota_anbima_base": null,
+          "cota_anbima_fim": null,
+          "resultado": "coincide_asset"
+        }
+      ],
+      "documento": null,
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "5842",
+      "nome": "CAIXA BRASIL ETF IBOVESPA FIF ACOES - RESP LTDA",
+      "cnpj": "15154236000150",
+      "subclasse": "",
+      "referencia_publicada": "2026-12-08",
+      "referencia_experimental": "2026-12-18",
+      "cota_candidata": "3.403938000000",
+      "periodos_reproduzidos": [
+        "12m",
+        "ano",
+        "dia",
+        "mes"
+      ],
+      "ancoras_exatas": 5,
+      "pares": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_cvm_base": "4.201781000000",
+          "cota_cvm_fim": "3.633638000000",
+          "variacao_pct": "-13.52148053408780705134322803",
+          "cota_asset_base": "4.201781",
+          "cota_asset_fim": "3.633638",
+          "cota_anbima_base": null,
+          "cota_anbima_fim": null,
+          "resultado": "coincide_asset"
+        }
+      ],
+      "documento": {
+        "url": "https://sistemas.cvm.gov.br/docsrecebidos/20261203144914UP7a0ddb828922497f9471dfeff874a790.pdf",
+        "sha256_pdf": "f64c4a11645cbe768ce52dc8bbf41d9e3d7bc88291c7f5bbb5ee51ff8211a85d",
+        "sha256_texto": "f53189ca600d1fac735d195484af0f371a34d98230f1a9f4492b9fd5cb867149",
+        "avaliacao": "fato relevante datado de 03/12/2026 informa abertura para aplicações em 04/12/2025; inconsistência documental pendente de esclarecimento.",
+        "estado": "inconsistencia_data_pendente"
+      },
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "5902",
+      "nome": "CAIXA FIF INDEXA OURO MULTIMERCADO LP - RESP LTDA",
+      "cnpj": "16916060000199",
+      "subclasse": "",
+      "referencia_publicada": "2026-12-08",
+      "referencia_experimental": "2026-12-18",
+      "cota_candidata": "3.957030000000",
+      "periodos_reproduzidos": [
+        "12m",
+        "ano",
+        "dia",
+        "mes"
+      ],
+      "ancoras_exatas": 5,
+      "pares": [
+        {
+          "base": "2026-01-29",
+          "fim": "2026-01-30",
+          "cota_cvm_base": "5.437663000000",
+          "cota_cvm_fim": "4.822081000000",
+          "variacao_pct": "-11.32070891484080569170983932",
+          "cota_asset_base": null,
+          "cota_asset_fim": null,
+          "cota_anbima_base": null,
+          "cota_anbima_fim": null,
+          "resultado": "falta_par_na_fonte_complementar"
+        }
+      ],
+      "documento": null,
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "6160",
+      "nome": "CAIXA EXPERT VINCI VALOR DIVIDENDOS RPPS FIC FIF ACOES - RESP LTDA",
+      "cnpj": "15154441000115",
+      "subclasse": "",
+      "referencia_publicada": "2026-12-08",
+      "referencia_experimental": "2026-12-18",
+      "cota_candidata": "3.147800100000",
+      "periodos_reproduzidos": [
+        "12m",
+        "ano",
+        "dia",
+        "mes"
+      ],
+      "ancoras_exatas": 5,
+      "pares": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_cvm_base": "4.054497700000",
+          "cota_cvm_fim": "3.326304390000",
+          "variacao_pct": "-17.96013622106629879207971927",
+          "cota_asset_base": "4.0544977",
+          "cota_asset_fim": "3.35155184",
+          "cota_anbima_base": null,
+          "cota_anbima_fim": null,
+          "resultado": "divergencia_asset"
+        }
+      ],
+      "documento": null,
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "6447",
+      "nome": "CAIXA FIF ACOES BANCO DO BRASIL PLUS RESP LTDA",
+      "cnpj": "30068271000140",
+      "subclasse": "",
+      "referencia_publicada": "2026-12-08",
+      "referencia_experimental": "2026-12-18",
+      "cota_candidata": "956.808610000000",
+      "periodos_reproduzidos": [
+        "12m",
+        "ano",
+        "dia",
+        "mes"
+      ],
+      "ancoras_exatas": 5,
+      "pares": [
+        {
+          "base": "2026-10-02",
+          "fim": "2026-10-05",
+          "cota_cvm_base": "1499.755988000000",
+          "cota_cvm_fim": "1663.980511000000",
+          "variacao_pct": "10.95008283440839310721258480",
+          "cota_asset_base": null,
+          "cota_asset_fim": null,
+          "cota_anbima_base": null,
+          "cota_anbima_fim": null,
+          "resultado": "falta_par_na_fonte_complementar"
+        },
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_cvm_base": "1561.372314000000",
+          "cota_cvm_fim": "1105.437534000000",
+          "variacao_pct": "-29.20090076606802187732400128",
+          "cota_asset_base": "1561.372314",
+          "cota_asset_fim": "1105.437534",
+          "cota_anbima_base": null,
+          "cota_anbima_fim": null,
+          "resultado": "coincide_asset"
+        },
+        {
+          "base": "2026-11-25",
+          "fim": "2026-11-26",
+          "cota_cvm_base": "930.037054000000",
+          "cota_cvm_fim": "1046.691190000000",
+          "variacao_pct": "12.54295573475075757572988050",
+          "cota_asset_base": null,
+          "cota_asset_fim": null,
+          "cota_anbima_base": "930.037054",
+          "cota_anbima_fim": "1046.691190",
+          "resultado": "coincide_anbima_observado"
+        }
+      ],
+      "documento": null,
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siico": "6530",
+      "nome": "CAIXA FIF ACOES INDEXA SETOR FINANCEIRO RESP LTDA",
+      "cnpj": "40209029000100",
+      "subclasse": "",
+      "referencia_publicada": "2026-12-08",
+      "referencia_experimental": "2026-12-18",
+      "cota_candidata": "1390.554997000000",
+      "periodos_reproduzidos": [
+        "12m",
+        "ano",
+        "dia",
+        "mes"
+      ],
+      "ancoras_exatas": 5,
+      "pares": [
+        {
+          "base": "2026-10-02",
+          "fim": "2026-10-05",
+          "cota_cvm_base": "1741.421269000000",
+          "cota_cvm_fim": "1986.446856000000",
+          "variacao_pct": "14.07043725500747860683215300",
+          "cota_asset_base": null,
+          "cota_asset_fim": null,
+          "cota_anbima_base": null,
+          "cota_anbima_fim": null,
+          "resultado": "falta_par_na_fonte_complementar"
+        },
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_cvm_base": "1952.430023000000",
+          "cota_cvm_fim": "1518.397499000000",
+          "variacao_pct": "-22.23037542380590610288930186",
+          "cota_asset_base": "1952.430023",
+          "cota_asset_fim": "1518.397499",
+          "cota_anbima_base": null,
+          "cota_anbima_fim": null,
+          "resultado": "coincide_asset"
+        }
+      ],
+      "documento": {
+        "url": "https://sistemas.cvm.gov.br/docsrecebidos/20261027174017UP2178081d15e4464fa382449888a4bc38.pdf",
+        "sha256_pdf": "a0bab2fff669e8fd6d5aeaa9ccddf9aa4c64ed8c2ca114ca1a3a9fef6dc93ab1",
+        "sha256_texto": "d19800a7e32f80a62cde8ce73f48d163486828f30ab90221394356e8ef95a119",
+        "avaliacao": "ata ordinária de 23/10: contas do exercício findo em 30/06/2026 consideradas aprovadas; não descreve ajuste de cotas.",
+        "estado": "revisado_sem_comprovar_salto"
+      },
+      "decisao": "preservar_referencia_publicada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    }
+  ]
+}
