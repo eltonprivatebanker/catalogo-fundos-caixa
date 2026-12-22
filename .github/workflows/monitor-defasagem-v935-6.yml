@@ -1,0 +1,60 @@
+name: V935.6 - Fila de reavaliacao financeira
+on:
+  push:
+    branches: [auditoria-fila-v935-6]
+    paths:
+      - 'laboratorio-integracao/monitor-defasagem-v935-6.py'
+      - 'laboratorio-integracao/test-monitor-defasagem-v935-6.py'
+      - '.github/workflows/monitor-defasagem-v935-6.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  monitor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Testes de isolamento
+        run: python laboratorio-integracao/test-monitor-defasagem-v935-6.py
+      - name: Recuperar artefato autenticado do snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/v9356
+          python laboratorio-integracao/auditar-defasagem-v935-4.py --json > /tmp/v9356/audit.json
+          run=$(jq -er '.run' /tmp/v9356/audit.json)
+          attempt=$(jq -er '.tentativa' /tmp/v9356/audit.json)
+          [[ "$run" =~ ^[0-9]+$ && "$attempt" =~ ^[0-9]+$ ]]
+          snap="conferencia-cvm-dados/run-$run-$attempt.json"
+          id=$(jq -er '.artefato' "$snap")
+          digest=$(jq -er '.sha256_artefato' "$snap")
+          [[ "$id" =~ ^[0-9]+$ && "$digest" =~ ^[a-f0-9]{64}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > /tmp/v9356/run.json
+          jq -e --arg repo "$GITHUB_REPOSITORY" --argjson attempt "$attempt" '.conclusion=="success" and .run_attempt==$attempt and .head_branch=="main" and .head_repository.full_name==$repo and .path==".github/workflows/atualizacao-v932-2.yml"' /tmp/v9356/run.json >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" > /tmp/v9356/artifact.json
+          jq -e --argjson run "$run" --arg digest "sha256:$digest" '.name=="auditoria-financeira-v932-5" and .expired==false and .workflow_run.id==$run and .digest==$digest' /tmp/v9356/artifact.json >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > /tmp/v9356/ciclo.zip
+          echo "$digest  /tmp/v9356/ciclo.zip" | sha256sum -c
+      - name: Reavaliar os fundos defasados
+        run: |
+          set -euo pipefail
+          python laboratorio-integracao/monitor-defasagem-v935-6.py --artefato /tmp/v9356/ciclo.zip --saida /tmp/v9356/fila-v935-6.json
+          python - <<'PY'
+          import json
+          d=json.load(open('/tmp/v9356/fila-v935-6.json'))
+          assert d['resumo']['avaliados']==d['inventario']['defasados']
+          assert d['resumo']['promocoes']==0
+          assert all(r['decisao']=='preservar_referencia_publicada' for r in d['registros'])
+          assert all(d[k] is False for k in ('homologado','publicar','aplicar'))
+          PY
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fila-defasagem-v935-6
+          path: /tmp/v9356/fila-v935-6.json
+          retention-days: 14
