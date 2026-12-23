@@ -47,6 +47,7 @@ async function testViewport(browser,w,h){
  await search.fill('5395');card=host.locator(w<800?'[data-card="5395"]':'[data-row="5395"]');await card.locator('[data-toggle="5395"]').click();
  await route(page,'comparador');
  assert.equal(await host.locator('[data-comparison="mes"]').getAttribute('data-compatible'),'true');
+ if(w<800){assert.equal(await page.locator('#v936CompareCount').innerText(),'2 de 6');assert.equal(await page.locator('#r271CompareCount').isVisible(),false);}
  assert.equal(await host.locator('[data-comparison="ano"]').getAttribute('data-compatible'),'false');
  assert.equal(await host.locator('[data-comparison="ano"] .metric-value').count(),0);
  await inspect(page,w+'-comparador');
@@ -55,7 +56,8 @@ async function testViewport(browser,w,h){
   await host.locator('#compare-pick').selectOption(code);
   await host.locator('#compare-add').click();
  }
- assert.match(await host.locator('#compare-count').innerText(),/6 de 6/);
+ assert.match(await host.locator('#compare-count').textContent(),/6 de 6/);
+ if(w<800)assert.equal(await page.locator('#v936CompareCount').innerText(),'6 de 6');
  assert.equal(await host.locator('.compare-table th').count(),7);
  if(w<800){
   const sc=host.locator('.compare-scroll');assert.equal(await sc.evaluate(e=>e.scrollWidth>e.clientWidth),true);
@@ -64,7 +66,8 @@ async function testViewport(browser,w,h){
   assert.ok(Math.abs(await sc.locator('thead th').first().evaluate(e=>e.getBoundingClientRect().left)-left)<2,'Coluna fixa se moveu');
  }
  await inspect(page,w+'-comparador-6');
- await host.locator('#compare-clear').click();assert.match(await host.locator('#compare-count').innerText(),/0 de 6/);
+ await host.locator('#compare-clear').click();assert.match(await host.locator('#compare-count').textContent(),/0 de 6/);
+ if(w<800)assert.equal(await page.locator('#v936CompareCount').innerText(),'0 de 6');
 
  await route(page,'rankings');
  await host.locator('#rank-period').selectOption('mes');

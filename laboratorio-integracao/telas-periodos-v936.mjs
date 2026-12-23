@@ -13,6 +13,25 @@ const displayName=f=>esc(f.nome);
 const shortName=f=>esc(f.nome.replace(/^CAIXA\s+/i,"").replace(/\s+(?:-\s*)?RESP(?:ONSABILIDADE)?\s+LTDA\.?$/i,""));
 let view,all,selected=[],page=0,active="catalogo",rankLimit=30;
 let pageSize=12;
+const mobile=matchMedia("(max-width:820px)");
+let countedHeader=null,headerObserver=null;
+function syncHeaderCount(){
+ const hdr=document.getElementById("mf860Header");
+ if(hdr!==countedHeader){
+  headerObserver?.disconnect();countedHeader=hdr;
+  if(hdr){headerObserver=new MutationObserver(syncHeaderCount);headerObserver.observe(hdr,{childList:true,subtree:true});}
+ }
+ const on=mobile.matches&&document.documentElement.dataset.v875View==="comparador"&&!!hdr;
+ let count=document.getElementById("v936CompareCount");
+ if(!on){count?.remove();host.removeAttribute("data-native-count");return;}
+ const old=hdr.querySelector("#r271CompareCount");
+ if(old&&old.style.getPropertyValue("display")!=="none")old.style.setProperty("display","none","important");
+ if(!count){count=document.createElement("span");count.id="v936CompareCount";count.setAttribute("aria-live","polite");count.style.cssText="grid-area:meta;justify-self:end;align-self:center;color:var(--radar-accent,#82b8dc);font:650 12px/1.2 system-ui,sans-serif;white-space:nowrap";hdr.append(count);}
+ const value=selected.length+" de 6";
+ if(count.textContent!==value)count.textContent=value;
+ host.setAttribute("data-native-count","");
+}
+mobile.addEventListener("change",syncHeaderCount);
 function options(element,list,selectedValue){
  const previous=selectedValue??element.value;element.replaceChildren();
  list.forEach(([value,label])=>{const op=document.createElement("option");op.value=value;op.textContent=label;element.append(op);});
@@ -56,7 +75,7 @@ function renderPicker(){
  $("compare-add").disabled=selected.length>=6||!$("compare-pick").value;
 }
 function renderCompare(){
- $("compare-count").innerHTML="<strong>"+selected.length+"</strong> de 6 fundos";
+ syncHeaderCount();$("compare-count").innerHTML="<strong>"+selected.length+"</strong> de 6 fundos";
  renderPicker();$("compare-clear").disabled=!selected.length;
  if(selected.length<2){$("compare-notice").textContent="Selecione de 2 a 6 fundos."; $("compare-content").innerHTML='<div class="empty">Adicione '+(selected.length?"mais um fundo":"fundos")+' para comparar.</div>';return;}
  const funds=selected.map(x=>view.getFund(x));
@@ -150,6 +169,7 @@ async function start(){
 function syncRoute(){
  const route=document.documentElement.dataset.v875View;
  if(!view)return;
+ syncHeaderCount();
  const id=["comparador","rankings"].includes(route)?route:"catalogo";
  if($("details").open)$("details").close();
  selectTab(id,false);
