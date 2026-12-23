@@ -1,9 +1,10 @@
-import {connectPeriods,fetchVerifiedPayload} from './ponte-periodos-v936.mjs';
+import {connectPeriods,fetchVerifiedPayload} from './ponte-periodos-v936-2.mjs';
+import {CYCLE} from './ciclo-periodos-v936-2.mjs';
 import {buildCommercial,verifiedJSON,parseLimit} from './comercial-v936-1.mjs';
 import {exportRows,csv,xlsx,printHtml} from './exportar-periodos-v936-1.mjs';
 export function mountPeriodWorkspace(host,shadow) {
 const $=id=>shadow.getElementById(id), P=["dia","mes","ano","12m"], N={dia:"No dia",mes:"No mês",ano:"No ano","12m":"12 meses"};
-const REF="2026-12-18";
+const REF=CYCLE.referencia_cvm;
 const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtDate=x=>x?x.split("-").reverse().join("/"):"—";
 const nf=new Intl.NumberFormat("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -225,7 +226,7 @@ function wire(){
 async function start(){
  try{
   if(!window.__v93295Input)throw Error("Carregador da base original indisponível.");
-  const [payload,legacy]=await Promise.all([fetchVerifiedPayload(new URL('./dados-periodos-v936.b64',import.meta.url)),window.__v93295Input]);
+  const [payload,legacy]=await Promise.all([fetchVerifiedPayload(new URL('./dados-periodos-v936-2.b64',import.meta.url)),window.__v93295Input]);
   const connected=connectPeriods(payload,legacy,{hash:window.__v93295PayloadHash,reserve:!!window.__v934Reserva});
   view=connected.view;all=view.catalog();
   const [asset,oldDocs,docAudit]=await Promise.all([
@@ -235,6 +236,8 @@ async function start(){
   ]);
   commercial=buildCommercial(asset,all,oldDocs,docAudit);initCommercial();
   window.__V936_AUDIT__=connected.summary;
+  $("cycle-date").textContent=fmtDate(REF);$("cycle-funds").textContent=connected.summary.fundos;$("cycle-simulated").textContent=connected.summary.periodos_simulados;
+  $("cycle-footer").textContent="CVM e BCB · Ciclo de "+fmtDate(REF)+" comprovado. Cadastro comercial histórico: confirme as condições vigentes. Não utilizar para contratação.";
   const cats=[...new Set(all.map(x=>x.categoria))].filter(Boolean).sort((a,b)=>a.localeCompare(b,"pt-BR"));
   ["catalog-category","rank-category"].forEach(id=>options($(id),[["","Todas"],...cats.map(c=>[c,c])]));
   renderDates();renderRankGroups();wire();syncRoute();

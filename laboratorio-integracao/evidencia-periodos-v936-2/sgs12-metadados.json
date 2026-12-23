@@ -1,0 +1,13 @@
+{
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?formato=json&dataInicial=01%2F11%2F2025&dataFinal=23%2F12%2F2026",
+  "sha256": "afe6a9deee849ff45f252be3ffe2104c9d517b897be7b1f3bcd314512a523cb2",
+  "bytes": 11604,
+  "observacoes": 282,
+  "observacoes_resposta": 283,
+  "unidade": "% a.d.",
+  "serie": 12,
+  "inicio_consulta": "2025-11-01",
+  "fim_consulta": "2026-12-23",
+  "inicio_recorte": "2025-11-04",
+  "fim_recorte": "2026-12-21"
+}

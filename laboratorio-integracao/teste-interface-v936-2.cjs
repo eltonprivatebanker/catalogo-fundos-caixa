@@ -1,0 +1,147 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const base=process.argv[2]||'http://127.0.0.1:8765/',out=process.argv[3]||'/tmp/v936/screens';
+fs.mkdirSync(out,{recursive:true});
+const url=(flag,route)=>base+'?financeiro='+flag+'#'+route;
+async function ready(page){
+ await page.locator('#v936-host[data-ready]').waitFor({timeout:60000});
+ const state=await page.locator('#v936-host').getAttribute('data-ready');
+ if(state!=='true')throw Error('Falha no host: '+await page.locator('#v936-host #load-status').textContent().catch(()=>'(sem status)'));
+}
+async function route(page,id){
+ // Exercitar os links reais do Radar Fundos, e não somente mudar a hash.
+ const nav=page.locator(page.viewportSize().width<800?'#mf860Nav':'#desktopAnchorNavV131');
+ await nav.locator('a[href="#'+id+'"]').first().click();
+
+ await page.waitForFunction(id=>document.documentElement.dataset.v875View===id,id,{timeout:15000});
+ await page.locator('#v936-host #'+id).waitFor({state:'visible',timeout:15000});
+}
+async function visibleLegacy(page){
+ const ids=['#sec-fundos','#comparWorkspaceV723','#rankingsSection','#comparOverlay','#comparBar','#v875-home'];
+ return await page.evaluate(ids=>ids.filter(id=>{const e=document.querySelector(id);return e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden'}),ids);
+}
+async function inspect(page,name){
+ await page.screenshot({path:path.join(out,name+'.png'),fullPage:false});
+}
+async function testViewport(browser,w,h){
+ const page=await browser.newPage({viewport:{width:w,height:h},deviceScaleFactor:1,isMobile:w<800,hasTouch:w<800});
+ const errors=[];page.on('pageerror',e=>errors.push(String(e.message)));
+ await page.goto(url('periodos','catalogo'),{waitUntil:'domcontentloaded',timeout:60000});
+ await ready(page);
+ const host=page.locator('#v936-host');assert.equal(await host.evaluate(e=>e.parentElement.id),'v877-stage');
+ if(w<800){
+  const header=page.locator('#mf860Header');await header.waitFor({state:'visible',timeout:15000});
+  assert.equal(await host.evaluate(e=>{const h=document.getElementById('mf860Header');return !!(h.compareDocumentPosition(e)&Node.DOCUMENT_POSITION_FOLLOWING)}),true,'Header nativo precisa preceder o módulo.');
+ }
+ assert.equal(await page.evaluate(()=>window.__V936_AUDIT__.referencia_cvm),"2026-12-21");
+ assert.match(await host.locator("#cycle-date").innerText(),/21\/12\/2026/);
+ assert.equal(await page.evaluate(()=>window.__V936_AUDIT__.periodos_preservados),791);
+ assert.equal(await page.evaluate(()=>window.__V936_AUDIT__.periodos_simulados),49);
+ assert.deepEqual(await visibleLegacy(page),[]);
+ const search=host.locator('#catalog-search');await search.fill('5397');
+ assert.match(await host.locator('#catalog-results').innerText(),/1 fundo encontrado/);
+ await host.locator('#catalog-commercial summary').click();
+ await host.locator('#catalog-risco').selectOption('Conservador');
+ assert.match(await host.locator('#catalog-results').innerText(),/0 fundos encontrados/);
+ await host.locator('#catalog-risco').selectOption('Arrojado');
+ await host.locator('#catalog-maxTaxa').fill('1,99');
+ assert.match(await host.locator('#catalog-results').innerText(),/0 fundos encontrados/);
+ await host.locator('#catalog-maxTaxa').fill('2');
+ assert.match(await host.locator('#catalog-results').innerText(),/1 fundo encontrado/);
+ await inspect(page,w+'-filtros-comerciais');
+ await host.locator('#catalog-commercial-reset').click();
+ await host.locator('#catalog-commercial summary').click();
+
+ let card=host.locator(w<800?'[data-card="5397"]':'[data-row="5397"]');
+ assert.match(await card.locator('[data-period="mes"]').innerText(),/21\/12\/2026/);
+ assert.match(await card.locator('[data-period="ano"]').innerText(),/08\/12\/2026/);
+ await card.locator('[data-detail="5397"]').click();
+ assert.equal(await host.locator('#details').evaluate(e=>e.open),true);
+ assert.match(await host.locator('.commercial-detail').innerText(),/Arrojado/);
+ assert.equal(await host.locator('.document-list a[href*="RG_5397.pdf"]').count(),1);
+ if(w===1440){
+  await host.locator('.document-list').scrollIntoViewIfNeeded();
+  await inspect(page,w+'-documentos');
+  const dialogBox=await host.locator('#details').boundingBox(),closeBox=await host.locator('#detail-close').boundingBox();
+  assert.ok(closeBox.y>=dialogBox.y-1&&closeBox.y+closeBox.height<=dialogBox.y+dialogBox.height,'Fechar deve ficar visível no scroll do modal');
+ }
+ await inspect(page,w+'-detalhes');await host.locator('#detail-close').click();
+ await card.locator('[data-toggle="5397"]').click();
+ await search.fill('5395');card=host.locator(w<800?'[data-card="5395"]':'[data-row="5395"]');await card.locator('[data-toggle="5395"]').click();
+ await route(page,'comparador');
+ assert.equal(await host.locator('[data-comparison="mes"]').getAttribute('data-compatible'),'true');
+ if(w<800){assert.equal(await page.locator('#v936CompareCount').innerText(),'2 de 6');assert.equal(await page.locator('#r271CompareCount').isVisible(),false);}
+ assert.equal(await host.locator('[data-comparison="ano"]').getAttribute('data-compatible'),'false');
+ assert.equal(await host.locator('[data-comparison="ano"] .metric-value').count(),0);
+ assert.match(await host.locator('.compare-commercial').first().innerText(),/Arrojado/);
+ if(w===1440){
+  for(const format of ['csv','xlsx']){
+   const [download]=await Promise.all([page.waitForEvent('download'),host.locator('[data-export="compare:'+format+'"]').click()]);
+   const where=path.join(out,'comparador.'+format);await download.saveAs(where);assert.ok(fs.statSync(where).size>200);
+   if(format==='csv'){assert.match(fs.readFileSync(where,'utf8'),/HOMOLOGAÇÃO/);assert.match(fs.readFileSync(where,'utf8'),/"Não"/);}
+  }
+  const [popup]=await Promise.all([page.waitForEvent('popup'),host.locator('[data-export="compare:print"]').click()]);
+  assert.match(await popup.locator('body').innerText(),/HOMOLOGAÇÃO/);await popup.close();
+ }
+ await host.locator('#compare-commercial summary').click();
+ await host.locator('#compare-risco').selectOption('Conservador');
+ assert.match(await host.locator('#compare-count').textContent(),/2 de 6/);
+ await host.locator('#compare-commercial-reset').click();
+ await host.locator('#compare-commercial summary').click();
+ await inspect(page,w+'-comparador');
+ for(const code of ['6160','6447','5902','6397']){
+  await host.locator('#compare-search').fill(code);
+  await host.locator('#compare-pick').selectOption(code);
+  await host.locator('#compare-add').click();
+ }
+ assert.match(await host.locator('#compare-count').textContent(),/6 de 6/);
+ if(w<800)assert.equal(await page.locator('#v936CompareCount').innerText(),'6 de 6');
+ assert.equal(await host.locator('.compare-table th').count(),7);
+ if(w<800){
+  const sc=host.locator('.compare-scroll');assert.equal(await sc.evaluate(e=>e.scrollWidth>e.clientWidth),true);
+  const left=await sc.locator('thead th').first().evaluate(e=>e.getBoundingClientRect().left);
+  await sc.evaluate(e=>{e.scrollLeft=e.scrollWidth});
+  assert.ok(Math.abs(await sc.locator('thead th').first().evaluate(e=>e.getBoundingClientRect().left)-left)<2,'Coluna fixa se moveu');
+ }
+ await inspect(page,w+'-comparador-6');
+ await host.locator('#compare-clear').click();assert.match(await host.locator('#compare-count').textContent(),/0 de 6/);
+ if(w<800)assert.equal(await page.locator('#v936CompareCount').innerText(),'0 de 6');
+
+ await route(page,'rankings');
+ await host.locator('#rank-period').selectOption('mes');
+ const group=host.locator('#rank-group');assert.equal(await group.locator('option').count(),2);
+ await group.selectOption({index:0});assert.match(await host.locator('#rank-count').innerText(),/199/);
+ await host.locator('#rank-commercial summary').click();await host.locator('#rank-risco').selectOption('Moderado');
+ assert.match(await host.locator('#rank-count').innerText(),/98 fundos/);
+ assert.equal(await host.locator(w<800?'.rank-pos':'.rank-table tbody tr td:first-child').first().innerText(),'1');
+ await host.locator('#rank-commercial-reset').click();await host.locator('#rank-commercial summary').click();
+ await inspect(page,w+'-rankings');
+ await group.selectOption({index:1});assert.match(await host.locator('#rank-count').innerText(),/5 fundos/);
+ await route(page,'catalogo');await search.fill('');await inspect(page,w+'-catalogo');
+ assert.deepEqual(await visibleLegacy(page),[]);
+ const box=await host.boundingBox();assert.ok(box&&box.width<=w+1,'Host transborda');
+ // Mercado nativo não foi substituído.
+ await page.evaluate(()=>{location.hash='indicadores'});
+ await page.waitForFunction(()=>document.documentElement.dataset.v875View==='mercado',null,{timeout:15000});
+ assert.equal(await host.isVisible(),false);
+ console.log('OK interface Radar original',w+'x'+h,'catálogo, comparador, ranking, Mercado, bloqueio legado; erros nativos:',JSON.stringify(errors.slice(0,5)));
+ await page.close();
+}
+(async()=>{
+ const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+ try{
+  for(const [w,h] of [[1440,900],[390,844],[360,800]])await testViewport(browser,w,h);
+  const legacy=await browser.newPage({viewport:{width:1440,height:900}});
+  await legacy.goto(url('atual','catalogo'),{waitUntil:'domcontentloaded',timeout:60000});
+  await legacy.waitForFunction(()=>!document.documentElement.classList.contains('v93286-boot'),null,{timeout:60000});
+  assert.equal(await legacy.locator('#v936-host').count(),0);assert.equal(await legacy.evaluate(()=>document.documentElement.hasAttribute('data-v936')),false);
+  assert.equal(await legacy.locator('#sec-fundos').isVisible(),true);await legacy.close();
+  const blocked=await browser.newPage({viewport:{width:390,height:844}});
+  await blocked.route('**/dados-periodos-v936-2.b64',r=>r.fulfill({body:'aW52YWxpZA==',contentType:'text/plain'}));
+  await blocked.goto(url('periodos','catalogo'),{waitUntil:'domcontentloaded',timeout:60000});
+  await blocked.locator('#v936-host[data-ready="false"]').waitFor({timeout:60000});
+  assert.equal(await blocked.locator('#v936-host #workspace').isVisible(),false);
+  assert.deepEqual(await visibleLegacy(blocked),[]);
+  assert.match(await blocked.locator('#v936-host #load-status').innerText(),/Integração indisponível/);await inspect(blocked,'blocked-tamper');await blocked.close();
+  console.log('PASSOU: modo padrão preservado; adulteração bloqueada sem fallback silencioso.');
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
