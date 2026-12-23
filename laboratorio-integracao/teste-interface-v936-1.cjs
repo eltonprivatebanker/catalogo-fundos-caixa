@@ -59,6 +59,8 @@ async function testViewport(browser,w,h){
  if(w===1440){
   await host.locator('.document-list').scrollIntoViewIfNeeded();
   await inspect(page,w+'-documentos');
+  const dialogBox=await host.locator('#details').boundingBox(),closeBox=await host.locator('#detail-close').boundingBox();
+  assert.ok(closeBox.y>=dialogBox.y-1&&closeBox.y+closeBox.height<=dialogBox.y+dialogBox.height,'Fechar deve ficar visível no scroll do modal');
  }
  await inspect(page,w+'-detalhes');await host.locator('#detail-close').click();
  await card.locator('[data-toggle="5397"]').click();
