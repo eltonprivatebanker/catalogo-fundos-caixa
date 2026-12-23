@@ -1,0 +1,293 @@
+{
+  "versao": "936.3",
+  "modo": "retificacao_historica_nominal_simulada",
+  "run": 51269828033,
+  "tentativa": 1,
+  "referencia_cvm": "2026-12-21",
+  "artefato_origem": 17636156494,
+  "sha256_zip_origem": "4c98724c1ea37b4b5eb57d71be5a5aa4fa827c1b03451df14e23679f36a76790",
+  "sha256_fontes": {
+    "anterior": "a0572049bb1a8bdd0f3b4e0c06b82020622db406cdd93ed4c39d84d2a6cda7f9",
+    "prova": "1a1322de83e159dae4917eecd17f899d951fd876cccd9def0dcbafaec16b0d9f",
+    "cdi": "afe6a9deee849ff45f252be3ffe2104c9d517b897be7b1f3bcd314512a523cb2",
+    "publicada": "39c4be004b3cb5d80298ed91e2619d7c62228fc8e6e1057e398c176ca9a80d02",
+    "snapshot07": "0fc6b25e309c891b3d1c3936cba619551dcc21353df513a10777038f8dfc5e64",
+    "snapshot08": "e53bd45e643ccc934b3393753a67f4fe78ff9739e6612fa0640a26ececb99267",
+    "candidato": "114c905960323b48935debc0d729cb42e0a055c3506a638168a7562b04a09479"
+  },
+  "registros": [
+    {
+      "siart": "7990",
+      "cnpj": "65795043000156",
+      "nome": "CAIXA CARTEIRA QUANTITATIVA DUO FIC FIF MM LP - RESP LTDA",
+      "identidade": {
+        "cnpj_financeiro": "65795043000156",
+        "id_registro_fundo": "87628",
+        "id_registro_classe": "24749",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "ancoras_exatas": [
+        {
+          "data": "2026-11-16",
+          "asset": "1.043452",
+          "cvm": "1.043452000000",
+          "status": "exata",
+          "recoleta": "1.043452000000",
+          "resultado": "exata"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.036812",
+          "cvm": "1.036812000000",
+          "status": "exata",
+          "recoleta": "1.036812000000",
+          "resultado": "exata"
+        }
+      ],
+      "periodo_anterior": {
+        "estado": "preservado",
+        "referencia": "2026-12-08",
+        "avaliacao": "bloqueado",
+        "motivos": [
+          "retorno_publicado_nao_reproduzido"
+        ],
+        "valor": {
+          "fim": "2026-12-08",
+          "alvo_base": "2026-12-07",
+          "base": "2026-12-07",
+          "retorno_pct": "-0.0337288051618410973104612700",
+          "cdi_pct": "0.05078800",
+          "percentual_cdi": "-66.41097338316353727349230133",
+          "status": "calculado_preliminar",
+          "dias_cdi": 1
+        },
+        "homologado": false,
+        "publicar": false,
+        "aplicar": false
+      },
+      "recalculo_08": {
+        "status": "calculado_preliminar",
+        "alvo_base": "2026-12-07",
+        "base": "2026-12-07",
+        "fim": "2026-12-08",
+        "cota_base": "1.049689000000",
+        "cota_fim": "1.049194000000",
+        "retorno_pct": "-0.0471568245451748089195942798295495141900",
+        "cdi_pct": "0.05078800",
+        "percentual_cdi": "-92.85032792229426029690926957066534258092",
+        "dias_cdi": 1
+      },
+      "candidato_21": {
+        "fim": "2026-12-21",
+        "alvo_base": "2026-12-20",
+        "base": "2026-12-18",
+        "retorno_pct": "0.146513808046945267917754500",
+        "cdi_pct": "0.05078800",
+        "percentual_cdi": "288.4811531207081749975476491",
+        "status": "calculado_preliminar",
+        "dias_cdi": 1
+      },
+      "prova_candidato": {
+        "status": "calculado_preliminar",
+        "alvo_base": "2026-12-18",
+        "base": "2026-12-18",
+        "fim": "2026-12-21",
+        "cota_base": "1.051778000000",
+        "cota_fim": "1.053319000000",
+        "retorno_pct": "0.146513808046945267917754507129831580400",
+        "cdi_pct": "0.05078800",
+        "percentual_cdi": "288.4811531207081749975476630893746168386",
+        "dias_cdi": 1
+      },
+      "causa_historica": "nao_determinada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siart": "7991",
+      "cnpj": "65795384000121",
+      "nome": "CAIXA CARTEIRA QUANTITATIVA QUALI FIC FIF MM LP - RESP LTDA",
+      "identidade": {
+        "cnpj_financeiro": "65795384000121",
+        "id_registro_fundo": "87630",
+        "id_registro_classe": "24751",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "ancoras_exatas": [
+        {
+          "data": "2026-11-16",
+          "asset": "0.985352",
+          "cvm": "0.985352000000",
+          "status": "exata",
+          "recoleta": "0.985352000000",
+          "resultado": "exata"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "0.980322",
+          "cvm": "0.980322000000",
+          "status": "exata",
+          "recoleta": "0.980322000000",
+          "resultado": "exata"
+        }
+      ],
+      "periodo_anterior": {
+        "estado": "preservado",
+        "referencia": "2026-12-08",
+        "avaliacao": "bloqueado",
+        "motivos": [
+          "retorno_publicado_nao_reproduzido"
+        ],
+        "valor": {
+          "fim": "2026-12-08",
+          "alvo_base": "2026-12-07",
+          "base": "2026-12-07",
+          "retorno_pct": "-0.0885071591115049237771109800",
+          "cdi_pct": "0.05078800",
+          "percentual_cdi": "-174.2678567998443013647140663",
+          "status": "calculado_preliminar",
+          "dias_cdi": 1
+        },
+        "homologado": false,
+        "publicar": false,
+        "aplicar": false
+      },
+      "recalculo_08": {
+        "status": "calculado_preliminar",
+        "alvo_base": "2026-12-07",
+        "base": "2026-12-07",
+        "fim": "2026-12-08",
+        "cota_base": "0.993234000000",
+        "cota_fim": "0.992261000000",
+        "retorno_pct": "-0.0979628164158697748969527825265748051300",
+        "cdi_pct": "0.05078800",
+        "percentual_cdi": "-192.8857533588047863608584361002102959951",
+        "dias_cdi": 1
+      },
+      "candidato_21": {
+        "fim": "2026-12-21",
+        "alvo_base": "2026-12-20",
+        "base": "2026-12-18",
+        "retorno_pct": "0.189444380235473837077833000",
+        "cdi_pct": "0.05078800",
+        "percentual_cdi": "373.0101209645464225364909034",
+        "status": "calculado_preliminar",
+        "dias_cdi": 1
+      },
+      "prova_candidato": {
+        "status": "calculado_preliminar",
+        "alvo_base": "2026-12-18",
+        "base": "2026-12-18",
+        "fim": "2026-12-21",
+        "cota_base": "0.995015000000",
+        "cota_fim": "0.996900000000",
+        "retorno_pct": "0.189444380235473837077832997492500113100",
+        "cdi_pct": "0.05078800",
+        "percentual_cdi": "373.0101209645464225364908984258094689690",
+        "dias_cdi": 1
+      },
+      "causa_historica": "nao_determinada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    },
+    {
+      "siart": "7992",
+      "cnpj": "65794476000197",
+      "nome": "CAIXA CARTEIRA QUANTITATIVA UNO FIC FIF MM LP - RESP LTDA",
+      "identidade": {
+        "cnpj_financeiro": "65794476000197",
+        "id_registro_fundo": "87626",
+        "id_registro_classe": "24747",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "ancoras_exatas": [
+        {
+          "data": "2026-11-16",
+          "asset": "1.070953",
+          "cvm": "1.070953000000",
+          "status": "exata",
+          "recoleta": "1.070953000000",
+          "resultado": "exata"
+        },
+        {
+          "data": "2026-10-30",
+          "asset": "1.06438",
+          "cvm": "1.064380000000",
+          "status": "exata",
+          "recoleta": "1.064380000000",
+          "resultado": "exata"
+        }
+      ],
+      "periodo_anterior": {
+        "estado": "preservado",
+        "referencia": "2026-12-08",
+        "avaliacao": "bloqueado",
+        "motivos": [
+          "retorno_publicado_nao_reproduzido"
+        ],
+        "valor": {
+          "fim": "2026-12-08",
+          "alvo_base": "2026-12-07",
+          "base": "2026-12-07",
+          "retorno_pct": "0.026417409907362949258180600",
+          "cdi_pct": "0.05078800",
+          "percentual_cdi": "52.01506243081623465814877530",
+          "status": "calculado_preliminar",
+          "dias_cdi": 1
+        },
+        "homologado": false,
+        "publicar": false,
+        "aplicar": false
+      },
+      "recalculo_08": {
+        "status": "calculado_preliminar",
+        "alvo_base": "2026-12-07",
+        "base": "2026-12-07",
+        "fim": "2026-12-08",
+        "cota_base": "1.078848000000",
+        "cota_fim": "1.079119000000",
+        "retorno_pct": "0.025119386604971228569733641810523818000",
+        "cdi_pct": "0.05078800",
+        "percentual_cdi": "49.45929472507527087054745571891749625896",
+        "dias_cdi": 1
+      },
+      "candidato_21": {
+        "fim": "2026-12-21",
+        "alvo_base": "2026-12-20",
+        "base": "2026-12-18",
+        "retorno_pct": "0.083872801222383796033157900",
+        "cdi_pct": "0.05078800",
+        "percentual_cdi": "165.1429495597066158012875089",
+        "status": "calculado_preliminar",
+        "dias_cdi": 1
+      },
+      "prova_candidato": {
+        "status": "calculado_preliminar",
+        "alvo_base": "2026-12-18",
+        "base": "2026-12-18",
+        "fim": "2026-12-21",
+        "cota_base": "1.083784000000",
+        "cota_fim": "1.084693000000",
+        "retorno_pct": "0.083872801222383796033157898621865611600",
+        "cdi_pct": "0.05078800",
+        "percentual_cdi": "165.1429495597066158012875061468567606521",
+        "dias_cdi": 1
+      },
+      "causa_historica": "nao_determinada",
+      "homologado": false,
+      "publicar": false,
+      "aplicar": false
+    }
+  ],
+  "homologado": false,
+  "publicar": false,
+  "aplicar": false
+}

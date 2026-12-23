@@ -4894,6 +4894,34 @@ html body #sec-fundos #mainTable#mainTable td.col-fundo a.fundo-cell-name .deskt
 @media (max-width:820px){#desktopAutoFilterV9343,.desktop-auto-mark-v9343{display:none!important}}
 </style>
 <style id="hub-e-launch-r213">html.v93286-boot #v93286Loading{background:var(--radar-custom-bg,#0a0e17)!important}#v93286Loading .pwa129-brand img{border:0!important}#v93286Loading .hub-e-loading-indicator{display:flex;justify-content:center;gap:5px;margin-top:7px}#v93286Loading .hub-e-loading-indicator span{width:5px;height:5px;border-radius:50%;background:#8dbcd7;animation:hubELoad 1.2s ease-in-out infinite}#v93286Loading .hub-e-loading-indicator span:nth-child(2){animation-delay:.15s}#v93286Loading .hub-e-loading-indicator span:nth-child(3){animation-delay:.3s}@keyframes hubELoad{0%,80%,100%{opacity:.35}40%{opacity:1}}@media(prefers-reduced-motion:reduce){#v93286Loading .hub-e-loading-indicator span{animation:none}}</style>
+<!-- V936.3: publicacao parcial autorizada. Financeiro=atual preserva a visão anterior. -->
+<script id="periodos-v936-flag">
+(function(){
+ const mode=new URLSearchParams(location.search).get('financeiro');
+ if(mode===null||mode==='periodos'){
+  document.documentElement.setAttribute('data-v936','');
+  window.__V936_HOME_QUERY__=function(q,id,cnpj){
+   if(!document.documentElement.hasAttribute('data-v936')||!String(q||'').trim())return false;
+   window.__V936_HOME_PENDING__={q:String(q),id:id==null?null:String(id),cnpj:cnpj==null?null:String(cnpj)};
+   if(document.documentElement.dataset.v875View!=='catalogo')location.hash='catalogo';
+   window.dispatchEvent(new Event('radar-v936-home-query'));return true;
+  };
+  import('./laboratorio-integracao/integracao-v936.mjs').catch(function(e){
+   console.error('[V936]',e);
+   const fail=()=>{const s=document.createElement('section');s.id='v936-host';s.setAttribute('role','alert');s.textContent='Integração indisponível. ';const a=document.createElement('a');a.href='?financeiro=atual#catalogo';a.textContent='Visão anterior';s.append(a);(document.getElementById('v877-stage')||document.body).prepend(s);};
+   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fail,{once:true});else fail();
+  });
+ }else if(mode==='atual'&&new URLSearchParams(location.search).get('aviso')==='ciclo-posterior'){
+  const note=()=>{const n=document.createElement('aside');n.id='v936-ciclo-posterior';n.setAttribute('role','status');n.textContent='Ciclo financeiro posterior validado. Exibindo a atualização mais recente, sem misturar períodos da V936.3.';n.style.cssText='margin:8px;padding:10px 12px;border:1px solid currentColor;border-radius:8px;font:13px system-ui';(document.getElementById('v877-stage')||document.body).prepend(n)};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',note,{once:true});else note();
+ }
+})();
+</script>
+<style id="periodos-v936-isolamento">
+html[data-v936] body #v936-host#v936-host{display:block!important;box-sizing:border-box!important;min-width:0!important;width:100%!important;max-width:100%!important;position:relative!important;clear:both!important}
+html[data-v936]:not([data-v875-view="catalogo"]):not([data-v875-view="comparador"]):not([data-v875-view="rankings"]) body #v936-host#v936-host{display:none!important}
+html[data-v936]:is([data-v875-view="catalogo"],[data-v875-view="comparador"],[data-v875-view="rankings"]) body :is(#v934Notice,#v9352Coverage,#r256CriticalStatus,#comparBar,#comparOverlay,#v93285MobileNotice,#comparNavCountV723,.desktop-nav-quick-v730){display:none!important}
+</style>
 </head>
 <body><div id="v93286Loading" role="status" aria-live="polite"><span class="pwa129-legacy">Preparando catálogo…</span><small class="pwa129-legacy">Organizando a área de trabalho</small><div class="pwa129-brand"><img src="./pwa/hub-e-r213.svg" alt="" width="76" height="76"><strong>Radar <span class="hub-e-word">Fundos</span></strong><span class="pwa129-tag">Ferramenta independente</span><small class="hub-e-loading-indicator" aria-label="Carregando aplicativo"><span></span><span></span><span></span></small></div></div><div id="v921Status" role="status" style="position:sticky;top:0;z-index:1000;background:#382713;color:#ffe3ac;padding:10px 18px;font:600 12px/1.5 system-ui;text-align:center">LABORATÓRIO V932.8 · verificando snapshot CVM/BCB · não utilizar para contratação</div><style>#auditV922 td{padding:7px;border-bottom:1px solid rgba(128,128,128,.35);vertical-align:top}#auditV922 th{position:sticky;top:0;background:#222;color:#fff}</style>
 <div class="page" id="topo">
@@ -8041,6 +8069,7 @@ html body #sec-fundos #mainTable#mainTable td.col-fundo a.fundo-cell-name .deskt
    for(var i=0;i<allIds.length;i++){
     var id=allIds[i],def=modules[id];
     var show=def.page===current&&(!def.sub||def.sub===sub);
+    if(document.documentElement.hasAttribute('data-v936')&&['sec-fundos','comparWorkspaceV723','rankingsSection'].includes(id))show=false;
     if(id==='sec-mercado'&&current==='mercado'&&['comparar','selic','poupanca','dolar'].includes(sub))show=sub!=='dolar'||document.documentElement.dataset.fxReadyV932853!=='true';
     if(id==='sec-graficos'&&current==='mercado'&&['selic','curva'].includes(sub))show=true;
     var el=by(id);
@@ -19046,6 +19075,7 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
  function reset(){if(window.__favListMode&&typeof window.toggleFavList==='function')window.toggleFavList(false);(by('clearFiltersTop')||by('clearAllV903'))?.click();}
  function open(q,clear){
   if(!mq.matches)return;
+  if(window.__V936_HOME_QUERY__?.(q))return;
   if(view()!=='catalogo')(document.querySelector('#v875-home [data-v875-go="catalogo"]')||document.querySelector('#desktopAnchorNavV131 [data-anchor-target="sec-fundos"]'))?.click();
   if(clear)reset();setQuery(q);by('searchInput')?.focus({preventScroll:true});
  }
@@ -19127,7 +19157,7 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
   if(!d48Desktop()||view()!=='inicio')return;
   const key=identity(r),candidates=[code(r),cnpj(r).length===14?cnpj(r):'',name(r)].filter(Boolean);
   const q=candidates.find(v=>{const found=matches(v);return found.length===1&&identity(found[0])===key;})||candidates[0];
-  if(!q)return;d48Close();const request=++d48Opening;open(q,true);
+  if(!q)return;d48Close();if(window.__V936_HOME_QUERY__?.(q,code(r),cnpj(r)))return;const request=++d48Opening;open(q,true);
   // Reusar debounce nativo de 280ms e localizar pela identidade exata, não pela primeira linha.
   const begin=performance.now();
   function expand(){
