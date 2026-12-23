@@ -1,7 +1,7 @@
-import {connectPeriods,fetchVerifiedPayload} from './ponte-periodos-v936-2.mjs';
-import {CYCLE} from './ciclo-periodos-v936-2.mjs';
+import {connectPeriods,fetchVerifiedPayload} from './ponte-periodos-v936-3.mjs';
+import {CYCLE} from './ciclo-periodos-v936-3.mjs';
 import {buildCommercial,verifiedJSON,parseLimit} from './comercial-v936-1.mjs';
-import {exportRows,csv,xlsx,printHtml} from './exportar-periodos-v936-1.mjs';
+import {exportRows,csv,xlsx,printHtml} from './exportar-periodos-v936-3.mjs';
 export function mountPeriodWorkspace(host,shadow) {
 const $=id=>shadow.getElementById(id), P=["dia","mes","ano","12m"], N={dia:"No dia",mes:"No mês",ano:"No ano","12m":"12 meses"};
 const REF=CYCLE.referencia_cvm;
@@ -105,7 +105,7 @@ function runExport(prefix,format){
 function dateClass(t){return t.estado==="simulado"?"sim":t.referencia&&t.referencia<REF?"stale":"";}
 function metric(t){
  if(t.estado==="indisponivel")return '<span class="metric-value value-empty">—</span><span class="period-date">Indisponível</span>';
- return '<span class="metric-value '+tone(t.valor.retorno_pct)+'">'+pct(t.valor.retorno_pct)+'</span><span class="period-date '+dateClass(t)+'">'+fmtDate(t.referencia)+(t.estado==="simulado"?' · sim.':'')+'</span>';
+ return '<span class="metric-value '+tone(t.valor.retorno_pct)+'">'+pct(t.valor.retorno_pct)+'</span><span class="period-date '+dateClass(t)+'">'+fmtDate(t.referencia)+(t.retificacao_historica?' · retif. sim.':t.estado==="simulado"?' · sim.':'')+'</span>';
 }
 function quoteCell(c){return c&&c.data?'<span class="quote-val">'+quote(c.valor)+'</span><span class="quote-date">'+fmtDate(c.data)+'</span>':'<span class="value-empty">—</span><span class="quote-date">Sem cota</span>';}
 function fundButton(f,short=false){return '<button class="fund-name" data-detail="'+esc(f.siico)+'" title="'+displayName(f)+'">'+(short?shortName(f):displayName(f))+'</button>';}
@@ -179,7 +179,7 @@ const reasons={ancora_pendente_no_intervalo:"Âncora histórica pendente no inte
 function detail(id){
  const f=view.getFund(id);if(!f)return;
  $("detail-title").textContent=f.nome;
- $("detail-content").innerHTML=meta(f)+'<div class="meta">CNPJ '+esc(f.cnpj)+'</div>'+'<div class="detail-quotes"><div class="detail-quote"><label>Cota publicada</label>'+quoteCell(f.cota_publicada)+'</div><div class="detail-quote"><label>Cota observada CVM</label>'+quoteCell(f.cota_cvm_observada)+'</div></div>'+P.map(p=>{const t=f.periodos[p];return '<div class="detail-period"><div><strong>'+N[p]+'</strong><small>'+(t.referencia?fmtDate(t.valor.base)+" a "+fmtDate(t.referencia):"Sem rentabilidade disponível")+' · '+(t.estado==="simulado"?"Simulado":t.estado==="preservado"?"Preservado":"Indisponível")+'</small>'+t.motivos.map(x=>'<div class="detail-reason">'+esc(reasons[x]||x.replaceAll("_"," "))+'</div>').join("")+'</div><div class="detail-value">'+metric(t)+'</div></div>';}).join("");
+ $("detail-content").innerHTML=meta(f)+'<div class="meta">CNPJ '+esc(f.cnpj)+'</div>'+'<div class="detail-quotes"><div class="detail-quote"><label>Cota publicada</label>'+quoteCell(f.cota_publicada)+'</div><div class="detail-quote"><label>Cota observada CVM</label>'+quoteCell(f.cota_cvm_observada)+'</div></div>'+P.map(p=>{const t=f.periodos[p];return '<div class="detail-period"><div><strong>'+N[p]+'</strong><small>'+(t.referencia?fmtDate(t.valor.base)+" a "+fmtDate(t.referencia):"Sem rentabilidade disponível")+' · '+(t.estado==="simulado"?"Simulado":t.estado==="preservado"?"Preservado":"Indisponível")+'</small>'+(t.retificacao_historica?'<div class="detail-reason">Retificação histórica simulada; registro de 08/12 preservado para auditoria.</div>':'')+t.motivos.map(x=>'<div class="detail-reason">'+esc(reasons[x]||x.replaceAll("_"," "))+'</div>').join("")+'</div><div class="detail-value">'+metric(t)+'</div></div>';}).join("");
  $("detail-content").insertAdjacentHTML("beforeend",commercialDetail(f));
  $("details").showModal();
 }
@@ -226,7 +226,7 @@ function wire(){
 async function start(){
  try{
   if(!window.__v93295Input)throw Error("Carregador da base original indisponível.");
-  const [payload,legacy]=await Promise.all([fetchVerifiedPayload(new URL('./dados-periodos-v936-2.b64',import.meta.url)),window.__v93295Input]);
+  const [payload,legacy]=await Promise.all([fetchVerifiedPayload(new URL('./dados-periodos-v936-3.b64',import.meta.url)),window.__v93295Input]);
   const connected=connectPeriods(payload,legacy,{hash:window.__v93295PayloadHash,reserve:!!window.__v934Reserva});
   view=connected.view;all=view.catalog();
   const [asset,oldDocs,docAudit]=await Promise.all([
