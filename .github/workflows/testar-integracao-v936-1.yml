@@ -1,0 +1,46 @@
+name: V936.1 - Integracao no Radar original em homologacao
+on:
+  push:
+    branches: [homologacao-integracao-v936-1]
+    paths:
+      - 'index.html'
+      - 'laboratorio-integracao/*v936*'
+      - '.github/workflows/testar-integracao-v936-1.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validar a ponte financeira
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/v936/screens
+          node laboratorio-integracao/teste-ponte-periodos-v936.mjs | tee /tmp/v936/ponte.txt
+          V9361_OUT=/tmp/v936/exporte.xlsx node laboratorio-integracao/teste-comercial-v936-1.mjs | tee /tmp/v936/comercial.txt
+          python -c 'import zipfile,xml.etree.ElementTree as E;z=zipfile.ZipFile("/tmp/v936/exporte.xlsx");assert z.testzip() is None;[E.fromstring(z.read(n)) for n in z.namelist()]'
+      - name: Testes do aplicativo original
+        env:
+          NODE_PATH: /tmp/v936-browser/node_modules
+        run: |
+          set -euo pipefail
+          npm install --prefix /tmp/v936-browser playwright@1.58.2
+          /tmp/v936-browser/node_modules/.bin/playwright install --with-deps chromium
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/v936/server.log 2>&1 &
+          trap 'kill $! || true' EXIT
+          node laboratorio-integracao/teste-interface-v936-1.cjs http://127.0.0.1:8765/ /tmp/v936/screens | tee /tmp/v936/interface.txt
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: homologacao-integracao-v936-1
+          path: /tmp/v936/
+          retention-days: 14

@@ -1,4 +1,6 @@
 import {connectPeriods,fetchVerifiedPayload} from './ponte-periodos-v936.mjs';
+import {buildCommercial,verifiedJSON,parseLimit} from './comercial-v936-1.mjs';
+import {exportRows,csv,xlsx,printHtml} from './exportar-periodos-v936-1.mjs';
 export function mountPeriodWorkspace(host,shadow) {
 const $=id=>shadow.getElementById(id), P=["dia","mes","ano","12m"], N={dia:"No dia",mes:"No mês",ano:"No ano","12m":"12 meses"};
 const REF="2026-12-18";
@@ -11,7 +13,7 @@ const quote=x=>x==null?"—":cf.format(Number(x));
 const tone=x=>x==null?"value-empty":Number(x)<0?"value-down":Number(x)>0?"value-up":"value-zero";
 const displayName=f=>esc(f.nome);
 const shortName=f=>esc(f.nome.replace(/^CAIXA\s+/i,"").replace(/\s+(?:-\s*)?RESP(?:ONSABILIDADE)?\s+LTDA\.?$/i,""));
-let view,all,selected=[],page=0,active="catalogo",rankLimit=30;
+let view,commercial,all,selected=[],page=0,active="catalogo",rankLimit=30;
 let pageSize=12;
 const mobile=matchMedia("(max-width:820px)");
 let countedHeader=null,headerObserver=null;
@@ -37,6 +39,68 @@ function options(element,list,selectedValue){
  list.forEach(([value,label])=>{const op=document.createElement("option");op.value=value;op.textContent=label;element.append(op);});
  if(list.some(([v])=>v===previous))element.value=previous;
 }
+const brl=x=>x==null?'—':new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(x);
+const selectFields=[['risco','Perfil de risco'],['benchmark','Benchmark'],['estrategia','Estratégia'],['publico','Segmento / público'],['investidor','Classificação do investidor'],['captacao','Captação']];
+const limits=[['maxMinimo','Aplicação inicial até (R$)'],['maxTaxa','Taxa adm. até (% a.a.)'],['maxDias','Pagamento resgate até (dias úteis)']];
+const filterFields=[...selectFields,...limits];
+const docState={verified:'Conferido',registered:'Cadastrado no Asset',candidate:'Pendente de conferência',missing:'Não localizado',mismatch:'Divergência documental'};
+const riskClass=x=>({'Conservador':'risk-low','Moderado':'risk-mid','Arrojado':'risk-high','Agressivo':'risk-max'}[x]||'');
+function risk(m){return '<span class="'+riskClass(m.risco)+'">'+esc(m.risco||'Risco não informado')+'</span>';}
+function commercialMeta(f){const m=commercial.get(f.siico);return '<div class="meta commercial-meta">'+risk(m)+' · '+brl(m.minimo)+' · '+pct(m.taxa)+' a.a.</div>';}
+function docLinks(m,compact=false){
+ const list=compact?m.docs.filter(d=>['boletim','lamina'].includes(d.type)&&d.url):m.docs;
+ return list.map(d=>'<div class="doc-line">'+(d.url?'<a href="'+esc(d.url)+'" target="_blank" rel="noopener noreferrer">'+esc(d.label)+' ↗</a>':'<span>'+esc(d.label)+'</span>')+(compact?'':'<small>'+esc(docState[d.state])+(d.checked_at?' · '+fmtDate(d.checked_at.slice(0,10)):'')+'</small>')+'</div>').join('')||'<span class="value-empty">—</span>';
+}
+function commercialDetail(f){
+ const m=commercial.get(f.siico);
+ const fields=[['Perfil de risco',m.risco],['Benchmark',m.benchmark],['Estratégia',m.estrategia],['Público',m.publico.join(', ')],['Investidor',m.investidor],['Captação',m.captacao],['Aplicação inicial',brl(m.minimo)],['Aplicação adicional',brl(m.adicional)],['Resgate mínimo',brl(m.resgateMin)],['Saldo mínimo',brl(m.saldoMin)],['Taxa de administração',m.taxa==null?'—':pct(m.taxa)+' a.a.'],['Conversão da aplicação',m.conversaoApp],['Conversão do resgate',m.conversaoResgate],['Pagamento do resgate',m.pagamento],['Carência',m.carencia],['Classificação tributária',m.tributacao],['Horário de aplicação',m.horarioApp],['Horário de resgate',m.horarioResgate]];
+ return '<h3>Cadastro comercial</h3><p class="data-note">Fotografia cadastral histórica. Consulte a CAIXA para condições vigentes.</p><dl class="commercial-detail">'+fields.map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v||'—')+'</dd></div>').join('')+'</dl><h3>Documentos</h3><div class="document-list">'+docLinks(m)+(m.pagina?'<a href="'+esc(m.pagina)+'" target="_blank" rel="noopener noreferrer">Página oficial ↗</a>':'')+'</div>';
+}
+function readFilters(prefix){
+ const filter=Object.fromEntries(selectFields.map(([k])=>[k,$(prefix+'-'+k).value]));
+ for(const [k] of limits)filter[k]=parseLimit($(prefix+'-'+k).value);
+ const invalid=limits.some(([k])=>Number.isNaN(filter[k])||(k==='maxDias'&&filter[k]!=null&&!Number.isInteger(filter[k])));
+ const count=filterFields.filter(([k])=>$(prefix+'-'+k).value.trim()).length;
+ $(prefix+'-filter-count').textContent=count?'('+count+')':'';
+ $(prefix+'-filter-error').textContent=invalid?'Informe limites válidos. Dias úteis devem ser inteiros.':'';
+ return invalid?null:filter;
+}
+function resetCommercial(prefix){for(const [k] of filterFields)$(prefix+'-'+k).value='';}
+function filtered(prefix,list){
+ const f=readFilters(prefix);return f?list.filter(x=>commercial.filter(x,f)):[];
+}
+function initCommercial(){
+ const opts=commercial.options();
+ for(const prefix of ['catalog','compare','rank']){
+  const block=$(prefix+'-commercial-fields');
+  for(const [k,label] of filterFields){
+   const l=document.createElement('label');const t=document.createElement('span');t.textContent=label;l.append(t);
+   const select=selectFields.some(([key])=>key===k);
+   const e=document.createElement(select?'select':'input');e.id=prefix+'-'+k;
+   if(select)options(e,[['','Todos'],...opts[k].map(v=>[v,v])]);else{e.type='text';e.inputMode=k==='maxDias'?'numeric':'decimal';e.placeholder=k==='maxDias'?'Ex.: 5':k==='maxTaxa'?'Ex.: 1,00':'Ex.: 1.000,00';}
+   l.append(e);block.append(l);
+   const rerender=()=>{if(prefix==='catalog'){page=0;renderCatalog();}else if(prefix==='compare')renderPicker();else{rankLimit=30;renderRank();}};
+   e.addEventListener(select?'change':'input',rerender);
+  }
+  $(prefix+'-commercial-reset').onclick=()=>{resetCommercial(prefix);if(prefix==='catalog'){page=0;renderCatalog();}else if(prefix==='compare')renderPicker();else{rankLimit=30;renderRank();}};
+ }
+}
+let catalogRows=[],rankRows=[];
+function runExport(prefix,format){
+ const ids=prefix==='catalog'?catalogRows.map(f=>f.siico):prefix==='compare'?[...selected]:rankRows.map(f=>f.siico);
+ const status=$(prefix+'-export-status');status.textContent='';
+ if(!ids.length||(prefix==='compare'&&ids.length<2)){status.textContent='Nenhum resultado para exportar.';return;}
+ try{
+  const rows=exportRows(view,commercial,{mode:{catalog:'Catálogo',compare:'Comparador',rank:'Rankings'}[prefix],ids,period:$('rank-period').value,group:$('rank-group').value,cycle:REF});
+  if(format==='print'){
+   const win=window.open('','_blank');if(!win)throw Error('Permita pop-ups para imprimir.');win.opener=null;win.document.open();win.document.write(printHtml(rows));win.document.close();return;
+  }
+  const data=format==='xlsx'?xlsx(rows):csv(rows);
+  const blob=new Blob([data],{type:format==='xlsx'?'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='radar-fundos-homologacao-'+prefix+'-'+REF+'.'+format;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+  status.textContent=ids.length+' fundos exportados.';
+ }catch(e){status.textContent=e.message;}
+}
 function dateClass(t){return t.estado==="simulado"?"sim":t.referencia&&t.referencia<REF?"stale":"";}
 function metric(t){
  if(t.estado==="indisponivel")return '<span class="metric-value value-empty">—</span><span class="period-date">Indisponível</span>';
@@ -44,7 +108,7 @@ function metric(t){
 }
 function quoteCell(c){return c&&c.data?'<span class="quote-val">'+quote(c.valor)+'</span><span class="quote-date">'+fmtDate(c.data)+'</span>':'<span class="value-empty">—</span><span class="quote-date">Sem cota</span>';}
 function fundButton(f,short=false){return '<button class="fund-name" data-detail="'+esc(f.siico)+'" title="'+displayName(f)+'">'+(short?shortName(f):displayName(f))+'</button>';}
-function meta(f){return '<div class="meta">'+esc(f.categoria)+' · SIART '+esc(f.siico)+(f.estado==="simulacao_parcial"?' <span class="sim-marker">· Simulação parcial</span>':'')+'</div>';}
+function meta(f){return '<div class="meta">'+esc(f.categoria)+' · SIART '+esc(f.siico)+(f.estado==="simulacao_parcial"?' <span class="sim-marker">· Simulação parcial</span>':'')+'</div>'+commercialMeta(f);}
 function addButton(f,mobile=false){
  const on=selected.includes(f.siico);
  return '<button class="row-add '+(on?'selected':'')+'" data-toggle="'+esc(f.siico)+'" aria-label="'+(on?'Remover ':'Adicionar ')+esc(f.nome)+' '+(on?'da':'à')+' comparação" '+(!on&&selected.length===6?'disabled':'')+'>'+(on?(mobile?'✓':'✓ Selecionado'):(mobile?'+':'+ Comparar'))+'</button>';
@@ -56,8 +120,10 @@ function renderDates(){
  options($("catalog-date"),[["","Todas as datas"],...refs.map(x=>[x,fmtDate(x)]),["indisponivel","Indisponíveis"]]);
 }
 function renderCatalog(){
- const list=view.catalog({search:$("catalog-search").value,category:$("catalog-category").value,periodo:$("catalog-period").value,reference:$("catalog-date").value||null}).filter(r=>!$("catalog-state").value||r.estado===$("catalog-state").value);
- list.sort((a,b)=>(b.estado==="simulacao_parcial")-(a.estado==="simulacao_parcial")||a.nome.localeCompare(b.nome,"pt-BR")||a.siico.localeCompare(b.siico));
+ const list=filtered("catalog",view.catalog({search:"",category:$("catalog-category").value,periodo:$("catalog-period").value,reference:$("catalog-date").value||null}).filter(r=>!$("catalog-state").value||r.estado===$("catalog-state").value).filter(r=>commercial.search(r,$("catalog-search").value)));
+ const sort=$("catalog-sort").value;
+ list.sort((a,b)=>{if(sort.startsWith('min-')){const x=commercial.get(a.siico).minimo,y=commercial.get(b.siico).minimo;const n=x==null?(y==null?0:1):y==null?-1:(x-y)*(sort==='min-asc'?1:-1);if(n)return n;}else if(sort==='default'){const n=(b.estado==="simulacao_parcial")-(a.estado==="simulacao_parcial");if(n)return n;}return a.nome.localeCompare(b.nome,"pt-BR")||a.siico.localeCompare(b.siico);});
+ catalogRows=list;
  const pages=Math.max(1,Math.ceil(list.length/pageSize));page=Math.min(page,pages-1);
  const items=list.slice(page*pageSize,(page+1)*pageSize);
  $("catalog-results").textContent=list.length+" "+(list.length===1?"fundo encontrado":"fundos encontrados");
@@ -70,7 +136,7 @@ function renderCatalog(){
 }
 function renderPicker(){
  const q=$("compare-search").value.trim().toLocaleLowerCase("pt-BR");
- const available=all.filter(f=>!selected.includes(f.siico)&&(!q||[f.nome,f.siico,f.cnpj].join(" ").toLocaleLowerCase("pt-BR").includes(q))).sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR"));
+ const available=filtered("compare",all.filter(f=>!selected.includes(f.siico)&&commercial.search(f,q))).sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR"));
  options($("compare-pick"),[["","Selecione um fundo"],...available.map(f=>[f.siico,f.nome+" · "+f.siico])]);
  $("compare-add").disabled=selected.length>=6||!$("compare-pick").value;
 }
@@ -84,11 +150,12 @@ function renderCompare(){
  $("compare-notice").textContent=ok+" de 4 períodos comparáveis. Intervalos incompatíveis não exibem valores lado a lado.";
  const header=funds.map(f=>'<th scope="col"><div class="compare-fund-head"><div>'+fundButton(f,true)+'<div class="meta">'+esc(f.categoria)+' · SIART '+esc(f.siico)+'</div></div><button class="remove-btn" data-remove="'+f.siico+'" aria-label="Remover '+displayName(f)+'">×</button></div></th>').join("");
  const quotesRows=[["Cota publicada","cota_publicada"],["Cota CVM","cota_cvm_observada"]].map(([label,key])=>'<tr><td class="period-label">'+label+'</td>'+funds.map(f=>'<td>'+quoteCell(f[key])+'</td>').join("")+'</tr>').join("");
+ const commercialRows=[['Perfil de risco',m=>risk(m)],['Benchmark',m=>esc(m.benchmark||'—')],['Aplicação inicial',m=>brl(m.minimo)],['Taxa adm.',m=>m.taxa==null?'—':pct(m.taxa)+' a.a.'],['Pagamento de resgate',m=>esc(m.pagamento||'—')],['Captação',m=>esc(m.captacao||'—')],['Documentos',m=>docLinks(m,true)]].map(([label,fn])=>'<tr class="compare-commercial"><td class="period-label">'+label+'</td>'+funds.map(f=>'<td>'+fn(commercial.get(f.siico))+'</td>').join('')+'</tr>').join('');
  const rows=P.map(p=>{
   const c=comparisons[p];
   return '<tr data-comparison="'+p+'" data-compatible="'+c.comparavel+'"><td class="period-label">'+N[p]+'<span class="comparison-state '+(c.comparavel?'yes':'no')+'">'+(c.comparavel?'Comparável':'Não comparável')+'</span></td>'+funds.map(f=>{const t=f.periodos[p];return '<td>'+ (c.comparavel?metric(t):'<span class="incompatible">'+(t.referencia?fmtDate(t.referencia):"Indisponível")+'</span><span class="period-date">'+(t.referencia?'Intervalo não comparado':'Sem dados')+'</span>')+'</td>';}).join("")+'</tr>';
  }).join("");
- $("compare-content").innerHTML='<div class="table-shell compare-scroll"><table class="compare-table" style="--n:'+funds.length+'"><thead><tr><th>Indicador</th>'+header+'</tr></thead><tbody>'+quotesRows+rows+'</tbody></table></div>';
+ $("compare-content").innerHTML='<div class="table-shell compare-scroll"><table class="compare-table" style="--n:'+funds.length+'"><thead><tr><th>Indicador</th>'+header+'</tr></thead><tbody>'+quotesRows+rows+commercialRows+'</tbody></table></div>';
 }
 function renderRankGroups(){
  const p=$("rank-period").value;
@@ -97,8 +164,8 @@ function renderRankGroups(){
 }
 function renderRank(){
  const p=$("rank-period").value,k=$("rank-group").value;
- if(!k){$("rank-summary").textContent="Nenhum período comparável."; $("rank-content").innerHTML='<div class="empty">Sem dados.</div>';return;}
- const result=view.ranking(p,k,{category:$("rank-category").value}),g=result.grupo,rs=result.fundos;
+ if(!k){rankRows=[];$("rank-summary").textContent="Nenhum período comparável."; $("rank-content").innerHTML='<div class="empty">Sem dados.</div>';return;}
+ const result=view.ranking(p,k,{category:$("rank-category").value}),g=result.grupo,rs=filtered("rank",result.fundos).map((r,i)=>({...r,posicao:i+1}));rankRows=rs;
  $("rank-count").innerHTML="<strong>"+rs.length+"</strong> fundos";
  $("rank-summary").innerHTML="<span>CDI do intervalo: <strong>"+pct(g.cdi_pct)+"</strong> · "+g.dias_cdi+" dias úteis</span><span>"+fmtDate(g.fim)+"</span>";
  if(!rs.length){$("rank-content").innerHTML='<div class="empty">Nenhum fundo nesta categoria e intervalo.</div>';return;}
@@ -112,6 +179,7 @@ function detail(id){
  const f=view.getFund(id);if(!f)return;
  $("detail-title").textContent=f.nome;
  $("detail-content").innerHTML=meta(f)+'<div class="meta">CNPJ '+esc(f.cnpj)+'</div>'+'<div class="detail-quotes"><div class="detail-quote"><label>Cota publicada</label>'+quoteCell(f.cota_publicada)+'</div><div class="detail-quote"><label>Cota observada CVM</label>'+quoteCell(f.cota_cvm_observada)+'</div></div>'+P.map(p=>{const t=f.periodos[p];return '<div class="detail-period"><div><strong>'+N[p]+'</strong><small>'+(t.referencia?fmtDate(t.valor.base)+" a "+fmtDate(t.referencia):"Sem rentabilidade disponível")+' · '+(t.estado==="simulado"?"Simulado":t.estado==="preservado"?"Preservado":"Indisponível")+'</small>'+t.motivos.map(x=>'<div class="detail-reason">'+esc(reasons[x]||x.replaceAll("_"," "))+'</div>').join("")+'</div><div class="detail-value">'+metric(t)+'</div></div>';}).join("");
+ $("detail-content").insertAdjacentHTML("beforeend",commercialDetail(f));
  $("details").showModal();
 }
 function changeSelected(id){
@@ -131,6 +199,7 @@ function selectTab(id,scroll=true){
 function wire(){
  shadow.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.export)runExport(...b.dataset.export.split(":"));
   if(b.dataset.tab)selectTab(b.dataset.tab);
   if(b.dataset.detail)detail(b.dataset.detail);
   if(b.dataset.toggle)changeSelected(b.dataset.toggle);
@@ -140,9 +209,9 @@ function wire(){
 
  $("detail-close").onclick=()=>$("details").close();
  $("catalog-search").oninput=()=>{page=0;renderCatalog();};
- ["catalog-category","catalog-state","catalog-date"].forEach(id=>$(id).onchange=()=>{page=0;renderCatalog();});
+ ["catalog-category","catalog-state","catalog-date","catalog-sort"].forEach(id=>$(id).onchange=()=>{page=0;renderCatalog();});
  $("catalog-period").onchange=()=>{page=0;renderDates();renderCatalog();};
- $("catalog-reset").onclick=()=>{$("catalog-search").value="";$("catalog-category").value="";$("catalog-state").value="";$("catalog-period").value="dia";$("catalog-date").value="";page=0;renderDates();renderCatalog();};
+ $("catalog-reset").onclick=()=>{resetCommercial("catalog");$("catalog-sort").value="default";$("catalog-search").value="";$("catalog-category").value="";$("catalog-state").value="";$("catalog-period").value="dia";$("catalog-date").value="";page=0;renderDates();renderCatalog();};
  $("previous").onclick=()=>{page--;renderCatalog();window.scrollTo({top:0,behavior:"instant"});};
  $("next").onclick=()=>{page++;renderCatalog();window.scrollTo({top:0,behavior:"instant"});};
  $("compare-search").oninput=renderPicker;
@@ -159,6 +228,12 @@ async function start(){
   const [payload,legacy]=await Promise.all([fetchVerifiedPayload(new URL('./dados-periodos-v936.b64',import.meta.url)),window.__v93295Input]);
   const connected=connectPeriods(payload,legacy,{hash:window.__v93295PayloadHash,reserve:!!window.__v934Reserva});
   view=connected.view;all=view.catalog();
+  const [asset,oldDocs,docAudit]=await Promise.all([
+   verifiedJSON(new URL('./base-comercial-v932-2/fundos.json',import.meta.url),'62b374977d3899ef64726eaefebb28cded24d244631ab880b623cfc9ad871bd9'),
+   verifiedJSON(new URL('../fundos_caixa.json',import.meta.url),'98154eaf929a17df52ed9aee7092db9bbf1d7877576d5a6ea1c845845a956843'),
+   verifiedJSON(new URL('./auditoria_documentos_v9276.json',import.meta.url),'695a1676c4e92dd1050d4ffb8f91dda1dc521b0edab553c5781d54b28157b94a')
+  ]);
+  commercial=buildCommercial(asset,all,oldDocs,docAudit);initCommercial();
   window.__V936_AUDIT__=connected.summary;
   const cats=[...new Set(all.map(x=>x.categoria))].filter(Boolean).sort((a,b)=>a.localeCompare(b,"pt-BR"));
   ["catalog-category","rank-category"].forEach(id=>options($(id),[["","Todas"],...cats.map(c=>[c,c])]));
