@@ -1,0 +1,71 @@
+name: V936.1 - Candidato recorrente por periodo (sem publicacao)
+on:
+  push:
+    branches: [homologacao-integracao-v936-1]
+    paths:
+      - 'laboratorio-integracao/gerar-ciclo-periodos-v936-1.py'
+      - '.github/workflows/gerar-ciclo-periodos-v936-1.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/checkout@v6
+        with:
+          ref: 'Testes-da-versão-01'
+          path: .v9361-live
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Preparar copia isolada do ciclo corrente
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/v9361/source /tmp/v9361/out
+          cp -a laboratorio-integracao /tmp/v9361/source/
+          cp -a .v9361-live/conferencia-cvm-dados /tmp/v9361/source/
+          for d in previa-seletiva-v933-4 publicacao-v934 base-comercial-v932-2; do
+            rm -rf "/tmp/v9361/source/laboratorio-integracao/$d"
+            cp -a ".v9361-live/laboratorio-integracao/$d" /tmp/v9361/source/laboratorio-integracao/
+          done
+          git -C .v9361-live rev-parse HEAD > /tmp/v9361/source-sha.txt
+          python /tmp/v9361/source/laboratorio-integracao/auditar-defasagem-v935-4.py --repo /tmp/v9361/source --json > /tmp/v9361/audit.json
+      - name: Autenticar artefato CVM de origem
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          run=$(jq -er '.run' /tmp/v9361/audit.json)
+          attempt=$(jq -er '.tentativa' /tmp/v9361/audit.json)
+          [[ "$run" =~ ^[0-9]+$ && "$attempt" =~ ^[0-9]+$ ]]
+          snap="/tmp/v9361/source/conferencia-cvm-dados/run-$run-$attempt.json"
+          id=$(jq -er '.artefato' "$snap")
+          digest=$(jq -er '.sha256_artefato' "$snap")
+          [[ "$id" =~ ^[0-9]+$ && "$digest" =~ ^[a-f0-9]{64}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > /tmp/v9361/run.json
+          jq -e --arg repo "$GITHUB_REPOSITORY" --argjson attempt "$attempt" '.conclusion=="success" and .run_attempt==$attempt and .head_branch=="main" and .head_repository.full_name==$repo and .path==".github/workflows/atualizacao-v932-2.yml"' /tmp/v9361/run.json >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" > /tmp/v9361/artifact.json
+          jq -e --argjson run "$run" --arg digest "sha256:$digest" '.name=="auditoria-financeira-v932-5" and .expired==false and .workflow_run.id==$run and .digest==$digest' /tmp/v9361/artifact.json >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > /tmp/v9361/ciclo.zip
+          echo "$digest  /tmp/v9361/ciclo.zip" | sha256sum -c
+      - name: Recalcular prova e compor candidato
+        run: |
+          set -euo pipefail
+          python /tmp/v9361/source/laboratorio-integracao/gerar-ciclo-periodos-v936-1.py --repo /tmp/v9361/source --artefato /tmp/v9361/ciclo.zip --saida /tmp/v9361/out --source-sha "$(cat /tmp/v9361/source-sha.txt)"
+          node --input-type=module -e 'import fs from "node:fs";import {buildPeriodView} from "./laboratorio-integracao/modelo-periodos-v935-8.mjs";const x=JSON.parse(fs.readFileSync("/tmp/v9361/out/simulacao-periodos.json"));const v=buildPeriodView(x);console.log(v.control());if(v.catalog().length!==x.resumo.total)throw Error("Universo divergente");'
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: candidato-periodos-v936-1
+          path: /tmp/v9361/out/
+          retention-days: 14
