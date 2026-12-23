@@ -17,20 +17,11 @@ def iso(s): return date.fromisoformat(s)
 def s(d): return d.isoformat()
 from rede_financeira_resiliente import retry_source
 
+from fonte_cdi_v936_2 import collect_cdi
+
 @retry_source("BCB/SGS12/auditoria")
 def official_cdi(start,end):
-    url="https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?"+urllib.parse.urlencode({"formato":"json","dataInicial":start.strftime("%d/%m/%Y"),"dataFinal":end.strftime("%d/%m/%Y")})
-    with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Catalogo-auditoria/933.2"}),timeout=120) as r:
-        check(urllib.parse.urlparse(r.geturl()).hostname=="api.bcb.gov.br","Origem BCB inválida")
-        raw=r.read(5*1024*1024+1)
-    check(len(raw)<=5*1024*1024,"Resposta BCB excessiva")
-    rates={}
-    for x in json.loads(raw):
-        d=datetime.strptime(x["data"],"%d/%m/%Y").date();v=decimal(x["valor"])
-        check(start<=d<=end and d not in rates and v is not None and 0<=v<1,"CDI inválido ou duplicado")
-        rates[d]=v
-    check(bool(rates) and max(rates)>=end-timedelta(days=3),"CDI sem cobertura final")
-    return rates,{"url":url,"sha256":hashlib.sha256(raw).hexdigest(),"bytes":len(raw),"observacoes":len(rates),"unidade":"% a.d."}
+    return collect_cdi(start,end)
 def months(start,end):
     d=start.replace(day=1)
     while d<=end:
@@ -130,3 +121,4 @@ def main():
     result={"versao":"933.2","modo":"reconstrucao_isolada","origem":ev["origem"],"coletado_em":datetime.now(timezone.utc).isoformat(),"referencia_comum":s(end),"inicio_janela":s(start),"fontes_cvm":sources,"fontes_conferencia_cadastral":ev["fontes"],"fonte_cdi":bcmeta,"cdi_diario":[[s(d),str(v)] for d,v in sorted(rate.items())],"resumo":summary,"registros":out,"gate":{"liberar":False,"motivo":"Vínculos e diferenças históricas pendentes; não constitui homologação"},**FLAGS}
     print(json.dumps(result,ensure_ascii=False,indent=2))
 if __name__=="__main__":main()
+
