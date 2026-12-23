@@ -10,8 +10,7 @@ async function ready(page){
 async function route(page,id){
  // Exercitar os links reais do Radar Fundos, e não somente mudar a hash.
  const nav=page.locator(page.viewportSize().width<800?'#mf860Nav':'#desktopAnchorNavV131');
- const label={catalogo:'Catálogo',comparador:page.viewportSize().width<800?'Comparar':'Comparador',rankings:'Rankings'}[id];
- await nav.getByText(label,{exact:true}).first().click();
+ await nav.locator('a[href="#'+id+'"]').first().click();
 
  await page.waitForFunction(id=>document.documentElement.dataset.v875View===id,id,{timeout:15000});
  await page.locator('#v936-host #'+id).waitFor({state:'visible',timeout:15000});
