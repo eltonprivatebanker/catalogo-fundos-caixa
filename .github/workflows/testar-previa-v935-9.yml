@@ -1,0 +1,46 @@
+name: V935.9 - Previa visual isolada
+on:
+  push:
+    branches: [auditoria-visual-v935-9]
+    paths:
+      - 'laboratorio-integracao/*v935-9*'
+      - '.github/workflows/testar-previa-v935-9.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Gerar e verificar a previa autonoma
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/v9359
+          python laboratorio-integracao/gerar-previa-v935-9.py --saida /tmp/v9359/previa-radar-fundos-v935-9.html
+          cmp /tmp/v9359/previa-radar-fundos-v935-9.html laboratorio-integracao/previa-radar-fundos-v935-9.html
+          node --check laboratorio-integracao/previa-periodos-v935-9.js
+      - name: Testes de navegador desktop e mobile
+        env:
+          NODE_PATH: /tmp/v9359-browser/node_modules
+        run: |
+          set -euo pipefail
+          npm install --prefix /tmp/v9359-browser playwright@1.58.2
+          /tmp/v9359-browser/node_modules/.bin/playwright install --with-deps chromium
+          node laboratorio-integracao/teste-previa-v935-9.cjs /tmp/v9359/previa-radar-fundos-v935-9.html /tmp/v9359/screens | tee /tmp/v9359/testes.txt
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: previa-radar-fundos-v935-9
+          path: /tmp/v9359/
+          retention-days: 14

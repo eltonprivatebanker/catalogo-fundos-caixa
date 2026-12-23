@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="referrer" content="no-referrer">
+<title>Radar Fundos · Prévia V935.9</title>
+<style>/*__STYLE__*/</style>
+</head>
+<body>
+<header class="header">
+ <div class="header-inner">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">R</span><div><strong>Radar Fundos</strong><span class="preview-label">Prévia V935.9 · não publicada</span></div></div>
+  <nav class="nav" aria-label="Navegação principal">
+   <button data-tab="catalogo" aria-selected="true">Catálogo</button><button data-tab="comparador" aria-selected="false">Comparador<span id="nav-count" class="nav-count">2</span></button><button data-tab="rankings" aria-selected="false">Rankings</button>
+  </nav>
+  <button id="theme" class="theme" aria-label="Alternar tema" title="Alternar tema">☀</button>
+ </div>
+</header>
+<main class="container">
+ <div id="load-status" role="status" class="load-status">Verificando integridade da prévia…</div>
+ <div id="workspace" hidden>
+  <section id="catalogo" class="screen" aria-labelledby="catalog-title">
+   <div class="page-heading"><div><h1 id="catalog-title">Catálogo de fundos</h1><p>Referência CVM: <strong>18/12/2026</strong></p></div><div class="head-count"><strong>210</strong> fundos <span>·</span> <strong>49</strong> períodos simulados</div></div>
+   <div class="toolbar catalog-tools">
+    <label class="search-label"><span>Buscar fundo</span><input type="search" id="catalog-search" placeholder="Nome, SIART ou CNPJ" autocomplete="off"></label>
+    <label><span>Categoria</span><select id="catalog-category"><option value="">Todas</option></select></label>
+    <label><span>Atualização</span><select id="catalog-state"><option value="">Todos</option><option value="simulacao_parcial">Com simulação</option><option value="origem_preservada">Preservados</option></select></label>
+    <label><span>Período da referência</span><select id="catalog-period"><option value="dia">No dia</option><option value="mes">No mês</option><option value="ano">No ano</option><option value="12m">12 meses</option></select></label>
+    <label><span>Data da rentabilidade</span><select id="catalog-date"></select></label>
+   </div>
+   <div class="results-line"><span id="catalog-results" aria-live="polite"></span><button class="link-btn" id="catalog-reset">Limpar filtros</button></div>
+   <div id="catalog-list"></div>
+   <div class="paging"><button id="previous">Anterior</button><span id="page-info"></span><button id="next">Próxima</button></div>
+  </section>
+  <section id="comparador" class="screen" aria-labelledby="compare-title" hidden>
+   <div class="page-heading"><div><h1 id="compare-title">Comparador de fundos</h1><p>Comparação por intervalo de rentabilidade</p></div><div class="head-count" id="compare-count"></div></div>
+   <div class="toolbar compare-tools">
+    <label class="search-label"><span>Localizar fundo</span><input type="search" id="compare-search" placeholder="Nome ou SIART" autocomplete="off"></label>
+    <label class="picker"><span>Selecionar fundo</span><select id="compare-pick"></select></label>
+    <button id="compare-add" class="primary">+ Adicionar fundo</button><button id="compare-clear" class="link-btn">Limpar seleção</button>
+   </div>
+   <div id="compare-notice" class="compare-notice" role="status" aria-live="polite"></div>
+   <div id="compare-content"></div>
+  </section>
+  <section id="rankings" class="screen" aria-labelledby="rank-title" hidden>
+   <div class="page-heading"><div><h1 id="rank-title">Rankings</h1><p>Fundos com intervalos equivalentes</p></div><div class="head-count" id="rank-count"></div></div>
+   <div class="toolbar rank-tools">
+    <label><span>Período</span><select id="rank-period"><option value="dia">No dia</option><option value="mes">No mês</option><option value="ano">No ano</option><option value="12m">12 meses</option></select></label>
+    <label class="group-picker"><span>Intervalo de referência</span><select id="rank-group"></select></label>
+    <label><span>Categoria</span><select id="rank-category"><option value="">Todas</option></select></label>
+   </div>
+   <div id="rank-summary" class="results-line"></div>
+   <div id="rank-content"></div>
+  </section>
+  <footer class="footer">Fonte financeira: CVM e BCB · Simulação isolada · Nenhuma rentabilidade publicada foi alterada.</footer>
+ </div>
+</main>
+<dialog id="details" aria-labelledby="detail-title"><div class="dialog-heading"><h2 id="detail-title">Detalhes do fundo</h2><button id="detail-close" aria-label="Fechar detalhes">×</button></div><div id="detail-content"></div></dialog>
+<script id="data-compressed" type="application/octet-stream">__DATA__</script>
+<script>/*__MODEL__*/</script>
+<script>/*__APP__*/</script>
+</body>
+</html>
