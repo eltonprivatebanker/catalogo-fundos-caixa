@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-          fetch-depth: 1
+          fetch-depth: 0
       - uses: actions/checkout@v6
         with:
           ref: 'Testes-da-versão-01'
@@ -30,8 +30,9 @@ jobs:
       - name: Preparar copia isolada do ciclo corrente
         run: |
           set -euo pipefail
-          mkdir -p /tmp/v9361/source /tmp/v9361/out
-          cp -a laboratorio-integracao /tmp/v9361/source/
+          mkdir -p /tmp/v9361/out
+          git worktree add --detach /tmp/v9361/source HEAD
+          rm -rf /tmp/v9361/source/conferencia-cvm-dados
           cp -a .v9361-live/conferencia-cvm-dados /tmp/v9361/source/
           for d in previa-seletiva-v933-4 publicacao-v934 base-comercial-v932-2; do
             rm -rf "/tmp/v9361/source/laboratorio-integracao/$d"
