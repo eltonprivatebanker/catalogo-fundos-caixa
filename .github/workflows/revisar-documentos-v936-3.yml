@@ -1,0 +1,30 @@
+name: V936.3 - Recoleta documental nominal sem liberacao
+on:
+  push:
+    branches: [homologacao-integracao-v936-3]
+    paths:
+      - 'laboratorio-integracao/revisar-documentos-v936-3.py'
+      - '.github/workflows/revisar-documentos-v936-3.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  documentos:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Extrair documentos originais da CVM
+        run: |
+          set -euo pipefail
+          command -v pdftotext || { sudo apt-get update && sudo apt-get install -y poppler-utils; }
+          python laboratorio-integracao/revisar-documentos-v936-3.py --saida /tmp/v9363-documentos
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: documentos-v936-3
+          path: /tmp/v9363-documentos/
+          retention-days: 14
