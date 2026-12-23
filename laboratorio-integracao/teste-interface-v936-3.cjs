@@ -128,18 +128,21 @@ async function testViewport(browser,w,h){
  await route(page,'catalogo');await search.fill('');await inspect(page,w+'-catalogo');
  assert.deepEqual(await visibleLegacy(page),[]);
  const box=await host.boundingBox();assert.ok(box&&box.width<=w+1,'Host transborda');
- // Início nativo e a busca de desktop continuam acessíveis.
+ // Início separado existe no desktop; o roteador nativo mobile remapeia início para catálogo.
  await page.evaluate(()=>{location.hash='inicio'});
- await page.waitForFunction(()=>document.documentElement.dataset.v875View==='inicio',null,{timeout:15000});
- assert.equal(await host.isVisible(),false);
- await page.locator('#v875-home').waitFor({state:'visible',timeout:15000});
  if(w===1440){
+  await page.waitForFunction(()=>document.documentElement.dataset.v875View==='inicio',null,{timeout:15000});
+  assert.equal(await host.isVisible(),false);
+  await page.locator('#v875-home').waitFor({state:'visible',timeout:15000});
   const query=page.locator('#desktopHomeQueryD01');await query.waitFor({state:'visible',timeout:15000});await query.fill('7990');
   await page.locator('#d48HomeOption0').waitFor({state:'visible',timeout:15000});await page.locator('#d48HomeOption0').click();
   await page.waitForFunction(()=>document.documentElement.dataset.v875View==='catalogo');
   await host.locator('#details').waitFor({state:'visible',timeout:15000});
   assert.match(await host.locator('#detail-content').innerText(),/Retificação histórica conferida/);
   await host.locator('#detail-close').click();
+ }else{
+  await page.waitForFunction(()=>document.documentElement.dataset.v875View==='catalogo',null,{timeout:15000});
+  assert.equal(await host.isVisible(),true);
  }
  // Mercado nativo não foi substituído.
  await page.evaluate(()=>{location.hash='indicadores'});
