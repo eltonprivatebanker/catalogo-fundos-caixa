@@ -30,11 +30,11 @@ export function connectPeriods(payload,legacy,{hash,reserve=false}={}){
 }
 export async function fetchVerifiedPayload(url,fetcher=fetch){
  assert(globalThis.crypto?.subtle&&globalThis.DecompressionStream,'Navegador sem verificação de integridade.');
- const res=await fetcher(url,{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(20000)});
+ let res;try{res=await fetcher(url,{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(20000)});}catch{throw Error('Base de períodos indisponível.');}
  assert(res.ok,'Base de períodos indisponível.');
  const s=(await res.text()).trim();assert(s.length<300000&&/^[A-Za-z0-9+/]+=*$/.test(s),'Conteúdo de períodos inválido.');
  const bytes=Uint8Array.from(atob(s),c=>c.charCodeAt(0));
- const decoded=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+ let decoded;try{decoded=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();}catch{throw Error('Conteúdo de períodos corrompido.');}
  assert(decoded.byteLength<=1000000,'Base de períodos excessiva.');
  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',decoded)),x=>x.toString(16).padStart(2,'0')).join('');
  assert(digest===HASH_PAYLOAD,'Integridade da base de períodos divergente.');

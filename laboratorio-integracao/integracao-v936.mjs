@@ -13,9 +13,9 @@ function place(){
  let host=document.getElementById('v936-host');
  if(!host){
   host=document.createElement('section');host.id='v936-host';host.setAttribute('aria-label','Rentabilidades por período — homologação V936');
-  host.textContent='Carregando integração por período…';stage.prepend(host);
+  host.textContent='Carregando integração por período…';stage.append(host);
   launch(host);
- }else if(host.parentElement!==stage)stage.prepend(host);
+ }else if(host.parentElement!==stage)stage.append(host);
  return true;
 }
 async function launch(host){

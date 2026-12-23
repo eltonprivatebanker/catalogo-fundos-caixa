@@ -8,8 +8,11 @@ async function ready(page){
  if(state!=='true')throw Error('Falha no host: '+await page.locator('#v936-host #load-status').textContent().catch(()=>'(sem status)'));
 }
 async function route(page,id){
- // A navegação continua pertencendo ao aplicativo original.
- await page.evaluate(id=>{location.hash=id},id);
+ // Exercitar os links reais do Radar Fundos, e não somente mudar a hash.
+ const nav=page.locator(page.viewportSize().width<800?'#mf860Nav':'#desktopAnchorNavV131');
+ const label={catalogo:'Catálogo',comparador:page.viewportSize().width<800?'Comparar':'Comparador',rankings:'Rankings'}[id];
+ await nav.getByText(label,{exact:true}).first().click();
+
  await page.waitForFunction(id=>document.documentElement.dataset.v875View===id,id,{timeout:15000});
  await page.locator('#v936-host #'+id).waitFor({state:'visible',timeout:15000});
 }
@@ -26,6 +29,10 @@ async function testViewport(browser,w,h){
  await page.goto(url('periodos','catalogo'),{waitUntil:'domcontentloaded',timeout:60000});
  await ready(page);
  const host=page.locator('#v936-host');assert.equal(await host.evaluate(e=>e.parentElement.id),'v877-stage');
+ if(w<800){
+  const header=page.locator('#mf860Header');await header.waitFor({state:'visible',timeout:15000});
+  assert.equal(await host.evaluate(e=>{const h=document.getElementById('mf860Header');return !!(h.compareDocumentPosition(e)&Node.DOCUMENT_POSITION_FOLLOWING)}),true,'Header nativo precisa preceder o módulo.');
+ }
  assert.equal(await page.evaluate(()=>window.__V936_AUDIT__.periodos_preservados),791);
  assert.equal(await page.evaluate(()=>window.__V936_AUDIT__.periodos_simulados),49);
  assert.deepEqual(await visibleLegacy(page),[]);
@@ -44,6 +51,22 @@ async function testViewport(browser,w,h){
  assert.equal(await host.locator('[data-comparison="ano"]').getAttribute('data-compatible'),'false');
  assert.equal(await host.locator('[data-comparison="ano"] .metric-value').count(),0);
  await inspect(page,w+'-comparador');
+ for(const code of ['6160','6447','5902','6397']){
+  await host.locator('#compare-search').fill(code);
+  await host.locator('#compare-pick').selectOption(code);
+  await host.locator('#compare-add').click();
+ }
+ assert.match(await host.locator('#compare-count').innerText(),/6 de 6/);
+ assert.equal(await host.locator('.compare-table th').count(),7);
+ if(w<800){
+  const sc=host.locator('.compare-scroll');assert.equal(await sc.evaluate(e=>e.scrollWidth>e.clientWidth),true);
+  const left=await sc.locator('thead th').first().evaluate(e=>e.getBoundingClientRect().left);
+  await sc.evaluate(e=>{e.scrollLeft=e.scrollWidth});
+  assert.ok(Math.abs(await sc.locator('thead th').first().evaluate(e=>e.getBoundingClientRect().left)-left)<2,'Coluna fixa se moveu');
+ }
+ await inspect(page,w+'-comparador-6');
+ await host.locator('#compare-clear').click();assert.match(await host.locator('#compare-count').innerText(),/0 de 6/);
+
  await route(page,'rankings');
  await host.locator('#rank-period').selectOption('mes');
  const group=host.locator('#rank-group');assert.equal(await group.locator('option').count(),2);
@@ -75,7 +98,7 @@ async function testViewport(browser,w,h){
   await blocked.locator('#v936-host[data-ready="false"]').waitFor({timeout:60000});
   assert.equal(await blocked.locator('#v936-host #workspace').isVisible(),false);
   assert.deepEqual(await visibleLegacy(blocked),[]);
-  await inspect(blocked,'blocked-tamper');await blocked.close();
+  assert.match(await blocked.locator('#v936-host #load-status').innerText(),/Integração indisponível/);await inspect(blocked,'blocked-tamper');await blocked.close();
   console.log('PASSOU: modo padrão preservado; adulteração bloqueada sem fallback silencioso.');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,7 +1,7 @@
 import {connectPeriods,fetchVerifiedPayload} from './ponte-periodos-v936.mjs';
 export function mountPeriodWorkspace(host,shadow) {
 const $=id=>shadow.getElementById(id), P=["dia","mes","ano","12m"], N={dia:"No dia",mes:"No mês",ano:"No ano","12m":"12 meses"};
-const REF="2026-12-18",EXPECTED="4d77d4b241ecad46d3b636f9e608ec2a9abddf1ec0de8e9186e2510566941d57";
+const REF="2026-12-18";
 const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtDate=x=>x?x.split("-").reverse().join("/"):"—";
 const nf=new Intl.NumberFormat("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -28,7 +28,7 @@ function fundButton(f,short=false){return '<button class="fund-name" data-detail
 function meta(f){return '<div class="meta">'+esc(f.categoria)+' · SIART '+esc(f.siico)+(f.estado==="simulacao_parcial"?' <span class="sim-marker">· Simulação parcial</span>':'')+'</div>';}
 function addButton(f,mobile=false){
  const on=selected.includes(f.siico);
- return '<button class="row-add '+(on?'selected':'')+'" data-toggle="'+esc(f.siico)+'" aria-label="'+(on?'Remover ':'Adicionar ')+esc(f.nome)+' '+(on?'da':'ao')+' comparação" '+(!on&&selected.length===6?'disabled':'')+'>'+(on?(mobile?'✓':'✓ Selecionado'):(mobile?'+':'+ Comparar'))+'</button>';
+ return '<button class="row-add '+(on?'selected':'')+'" data-toggle="'+esc(f.siico)+'" aria-label="'+(on?'Remover ':'Adicionar ')+esc(f.nome)+' '+(on?'da':'à')+' comparação" '+(!on&&selected.length===6?'disabled':'')+'>'+(on?(mobile?'✓':'✓ Selecionado'):(mobile?'+':'+ Comparar'))+'</button>';
 }
 function renderDates(){
  const p=$("catalog-period").value;
