@@ -4,6 +4,23 @@
   "execucoes": [
     {
       "versao": "932.5",
+      "run_id": 51388938376,
+      "numero": 53,
+      "tentativa": 1,
+      "origem": "schedule",
+      "rotina": "indicadores",
+      "registrado_em": "2026-12-23T17:03:08.905297+00:00",
+      "workflow_sha": "d0623756b8395f0cc1344c4c553b2c5e05d8f7df",
+      "resultado_tecnico": "success",
+      "publicou": true,
+      "coleta": "success",
+      "etapa_publicacao": "success",
+      "indicadores_gerados_em": "23/12/2026 14:03:06",
+      "decisao": "indicadores_publicados",
+      "indicadores_publicados_em": "23/12/2026 14:03:06"
+    },
+    {
+      "versao": "932.5",
       "run_id": 51269828033,
       "numero": 52,
       "tentativa": 1,
