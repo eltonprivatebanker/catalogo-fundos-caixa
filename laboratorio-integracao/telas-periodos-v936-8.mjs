@@ -16,7 +16,29 @@ const pct=x=>x==null?"—":nf.format(Number(x))+"%";
 const quote=x=>x==null?"—":cf.format(Number(x));
 const tone=x=>x==null?"value-empty":Number(x)<0?"value-down":Number(x)>0?"value-up":"value-zero";
 const displayName=f=>esc(f.nome);
-const shortName=f=>esc(f.nome.replace(/^CAIXA\s+/i,"").replace(/\s+(?:-\s*)?RESP(?:ONSABILIDADE)?\s+LTDA\.?$/i,""));
+// Identidade visual do Catálogo anterior: abreviação de termos jurídicos,
+ // sem importar flags de experimento nem truncar nomes de produtos distintos.
+function visualName(raw){
+ const original=String(raw||'').replace(/\s+/g,' ').trim();
+ let name=original.replace(/^CAIXA\s+/i,'')
+  .replace(/\s*(?:-\s*)?RESP(?:ONSABILIDADE)?\s+(?:LTDA\.?|LIMITADA)\s*$/i,'')
+  .replace(/\s+-\s*RL\s*$/i,'')
+  .replace(/\b(?:FIC|FIF|FI|FUNDO DE INVESTIMENTO|COTAS DE|COTAS)\b\s*/gi,'')
+  .replace(/\bFMP[-\s]+FGTS\b/gi,'FMP-FGTS')
+  .replace(/\bMULTIMERCADO\b/gi,'MM').replace(/\bACOES\b/gi,'Ações')
+  .replace(/\bDOLAR\b/gi,'Dólar').replace(/\bRENDA FIXA\b/gi,'RF')
+  .replace(/\bREFERENCIADO\b/gi,'Ref.').replace(/\bCURTO PRAZO\b/gi,'CP')
+  .replace(/\bCREDITO\b/gi,'Crédito').replace(/\bCRED\b/gi,'Créd.')
+  .replace(/\bPRIV\b/gi,'Priv.').replace(/\bMIGRACAO\b/gi,'Migração')
+  .replace(/\bAUTOMATICO\b/gi,'Automático').replace(/\bCONSTRUCAO\b/gi,'Construção')
+  .replace(/\bINFLACAO\b/gi,'Inflação').replace(/\bPATRIMONIO\b/gi,'Patrimônio')
+  .replace(/\bINDICE\b/gi,'Índice').replace(/\bPRECOS\b/gi,'Preços')
+  .replace(/\s+/g,' ').replace(/[\s–—-]+$/,'').trim();
+ const keep=new Set(['RF','DI','CDI','IPCA','IMA-B','IRF-M','FMP-FGTS','ETF','BDR','MM','LP','CP','PJ','PF','RPPS','FOF','ISE-IS','IDKA','BTG','SPX','PIMCO','ARX','SEBRAE','RB','PREV','ESG','IE','FIAGRO','FII','KISU']);
+ const words=name.split(' ').map(w=>{const up=w.toUpperCase();return keep.has(up)||/^(?:[IVX]+|[A-Z]*[0-9][A-Z0-9]*)$/.test(up)?up:w.slice(0,1).toUpperCase()+w.slice(1).toLowerCase()});
+ return words.join(' ')||original||'—';
+}
+const shortName=f=>esc(visualName(f.nome));
 let view,commercial,all,monthlyFii=new Map(),selected=[],page=0,active="catalogo",rankLimit=30;
 let pageSize=10;
 const quick={catalog:{auto:false,mono:false,fmp:false},rank:{mono:false,fmp:false}};
@@ -57,7 +79,7 @@ const filterFields=[...selectFields,...limits];
 const docState={verified:'Conferido',registered:'Cadastrado no Asset',candidate:'Pendente de conferência',missing:'Não localizado',mismatch:'Divergência documental'};
 const riskClass=x=>({'Conservador':'risk-low','Moderado':'risk-mid','Arrojado':'risk-high','Agressivo':'risk-max'}[x]||'');
 function risk(m){return '<span class="'+riskClass(m.risco)+'">'+esc(m.risco||'Risco não informado')+'</span>';}
-function commercialMeta(f){const m=commercial.get(f.siico);return '<div class="meta commercial-meta">'+risk(m)+' · '+brl(m.minimo)+' · '+pct(m.taxa)+' a.a.</div>';}
+function commercialMeta(f){const m=commercial.get(f.siico);return '<div class="meta commercial-meta">'+risk(m)+' · '+brl(m.minimo)+' · '+(m.taxa==null?'Taxa —':pct(m.taxa)+' a.a.')+(m.captacao==='Fechado'?' · <span class="closed-label">Fechado para captação</span>':'')+'</div>';}
 function docLinks(m,compact=false){
  const list=compact?m.docs.filter(d=>['boletim','lamina'].includes(d.type)&&d.url):m.docs;
  return list.map(d=>'<div class="doc-line">'+(d.url?'<a href="'+esc(d.url)+'" target="_blank" rel="noopener noreferrer">'+esc(d.label)+' ↗</a>':'<span>'+esc(d.label)+'</span>')+(compact?'':'<small>'+esc(docState[d.state])+(d.checked_at?' · '+fmtDate(d.checked_at.slice(0,10)):'')+'</small>')+'</div>').join('')||'<span class="value-empty">—</span>';
@@ -131,7 +153,7 @@ function monthlyDetail(r){
  return '<section class="fii-detail" aria-labelledby="fii-detail-heading"><h3 id="fii-detail-heading">Informe mensal CVM</h3><div class="fii-detail-main"><div><span class="fii-label">Cota patrimonial</span><strong data-fii-quote>'+brl(Number(u.valor_patrimonial_cota))+'</strong></div><span class="fii-competence">'+esc(monthLabel(u.competencia))+'</span></div><dl class="fii-detail-stats"><div><dt>Patrimônio líquido</dt><dd>'+brl(Number(u.patrimonio_liquido))+'</dd></div><div><dt>Cotas emitidas</dt><dd>'+count+'</dd></div></dl><details class="fii-history"><summary>Histórico de cotas patrimoniais ('+r.informes.length+' meses)</summary><table><thead><tr><th>Competência</th><th>Valor por cota</th></tr></thead><tbody>'+rows+'</tbody></table></details><p class="fii-source-note">Valor patrimonial mensal, não cotação diária · <a href="'+FII_SOURCE+'" target="_blank" rel="noopener noreferrer">Fonte CVM ↗</a></p></section>';
 }
 function fundButton(f,short=false){return '<button class="fund-name" data-detail="'+esc(f.siico)+'" title="'+displayName(f)+'">'+(short?shortName(f):displayName(f))+'</button>';}
-function meta(f){return '<div class="meta"><span class="category-tag">'+esc(f.categoria)+'</span> <span class="fund-code">SIART '+esc(f.siico)+'</span></div>'+commercialMeta(f);}
+function meta(f,compact=false){const m=commercial.get(f.siico);return '<div class="meta"><span class="category-tag">'+esc(f.categoria)+'</span> <span class="fund-code">SIART '+esc(f.siico)+'</span></div>'+(compact?'<div class="meta commercial-meta">'+risk(m)+(m.captacao==='Fechado'?' · <span class="closed-label">Fechado para captação</span>':'')+'</div>':commercialMeta(f));}
 function cnpjLabel(f){return f.cnpj.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, "$1.$2.$3/$4-$5");}
 function equalQuote(f){return !!f.cota_publicada?.data&&f.cota_publicada.data===f.cota_cvm_observada?.data&&String(f.cota_publicada.valor)===String(f.cota_cvm_observada.valor);}
 function compactQuotes(f){return equalQuote(f)?'<div class="quote-stack">'+quoteCell(f.cota_publicada)+'</div>':'<div class="quote-stack"><small>Publicada</small>'+quoteCell(f.cota_publicada)+'<small>CVM observada</small>'+quoteCell(f.cota_cvm_observada)+'</div>';}
@@ -147,7 +169,7 @@ function renderDates(){
  options($("catalog-date"),[["","Todas as datas"],...refs.map(x=>[x,fmtDate(x)]),["indisponivel","Indisponíveis"]]);
 }
 function renderCatalog(){
- renderCategories();renderQuick("catalog");
+ syncCompareShortcut("catalog");renderCategories();renderQuick("catalog");
  const list=filtered("catalog",view.catalog({search:"",category:$("catalog-category").value,periodo:$("catalog-period").value,reference:$("catalog-date").value||null}).filter(r=>commercial.search(r,$("catalog-search").value)));
  const sort=$("catalog-sort").value;
  list.sort((a,b)=>{if(sort.startsWith('min-')){const x=commercial.get(a.siico).minimo,y=commercial.get(b.siico).minimo;const n=x==null?(y==null?0:1):y==null?-1:(x-y)*(sort==='min-asc'?1:-1);if(n)return n;}else if(sort==='default'){const period=$("catalog-period").value;const n=(b.periodos[period].referencia||"").localeCompare(a.periodos[period].referencia||"");if(n)return n;}return a.nome.localeCompare(b.nome,"pt-BR")||a.siico.localeCompare(b.siico);});
@@ -161,7 +183,7 @@ function renderCatalog(){
  const body=items.map(f=>{
   const m=monthlyFor(f),monthlyOnly=m&&!hasDaily(f);
   const values=monthlyOnly?'<td colspan="6" class="fii-monthly-cell">'+monthlySummary(m)+'</td>':'<td>'+compactCommercial(f)+'</td><td>'+compactQuotes(f)+'</td>'+P.map(p=>'<td data-period="'+p+'">'+metric(f.periodos[p])+'</td>').join("");
-  return '<tr data-row="'+esc(f.siico)+'"><td class="fund-col">'+fundButton(f,true)+meta(f)+'<div class="meta fund-cnpj">'+esc(cnpjLabel(f))+'</div></td>'+values+'<td class="catalog-docs">'+docLinks(commercial.get(f.siico),true)+'</td><td>'+addButton(f)+'</td></tr>';
+  return '<tr data-row="'+esc(f.siico)+'"><td class="fund-col">'+fundButton(f,true)+meta(f,!monthlyOnly)+'<div class="meta fund-cnpj">'+esc(cnpjLabel(f))+'</div></td>'+values+'<td class="catalog-docs">'+docLinks(commercial.get(f.siico),true)+'</td><td>'+addButton(f)+'</td></tr>';
  }).join("");
  const cards=items.map(f=>{
   const m=monthlyFor(f),monthlyOnly=m&&!hasDaily(f);
@@ -176,30 +198,47 @@ function renderPicker(){
  options($("compare-pick"),[["","Selecione um fundo"],...available.map(f=>[f.siico,f.nome+" · "+f.siico])]);
  $("compare-add").disabled=selected.length>=6||!$("compare-pick").value;
 }
+function compareFundHeader(f){
+ const m=commercial.get(f.siico),docs=m.docs.filter(d=>['boletim','lamina'].includes(d.type)&&d.url);
+ const links=docs.map(d=>'<a href="'+esc(d.url)+'" target="_blank" rel="noopener noreferrer">'+esc(d.label)+' ↗</a>').join('');
+ return '<div class="compare-fund-head"><div class="compare-head-meta"><span class="category-tag">'+esc(f.categoria)+'</span> <span class="fund-code">Cód. '+esc(f.siico)+'</span></div><button class="remove-btn" data-remove="'+esc(f.siico)+'" aria-label="Remover '+displayName(f)+'">×</button><div class="compare-head-name" title="'+displayName(f)+'">'+shortName(f)+'</div>'+(links?'<div class="compare-head-docs">'+links+'</div>':'')+'</div>';
+}
 function renderCompare(){
  syncHeaderCount();$("compare-count").innerHTML="<strong>"+selected.length+"</strong> de 6 fundos";
  renderPicker();$("compare-clear").disabled=!selected.length;
- if(selected.length<2){$("compare-notice").textContent=""; $("compare-content").innerHTML='<div class="empty">Adicione '+(selected.length?"mais um fundo":"fundos")+' para comparar.</div>';return;}
+ if(selected.length<2){
+  $("compare-notice").textContent="";
+  $("compare-content").innerHTML=selected.length?'<div class="compare-single">'+compareFundHeader(view.getFund(selected[0]))+'<p>Adicione mais um fundo para comparar.</p></div>':'<div class="empty">Adicione fundos para comparar.</div>';return;
+ }
  const funds=selected.map(x=>view.getFund(x));
  const comparisons=Object.fromEntries(P.map(p=>[p,view.compare(selected,p)]));
  const ok=P.filter(p=>comparisons[p].comparavel).length;
- $("compare-notice").textContent=ok+" de 4 períodos comparáveis. Intervalos incompatíveis não exibem valores lado a lado.";
- const header=funds.map(f=>'<th scope="col"><div class="compare-fund-head"><div><div class="meta">'+esc(f.categoria)+' · SIART '+esc(f.siico)+'</div>'+fundButton(f,true)+'</div><button class="remove-btn" data-remove="'+f.siico+'" aria-label="Remover '+displayName(f)+'">×</button></div></th>').join("");
- const quotesRows=[["Cota publicada","cota_publicada"],["Cota CVM","cota_cvm_observada"]].map(([label,key])=>'<tr><td class="period-label">'+label+'</td>'+funds.map(f=>'<td>'+quoteCell(f[key])+'</td>').join("")+'</tr>').join("");
- const commercialRows=[['Perfil de risco',m=>risk(m)],['Benchmark',m=>esc(m.benchmark||'—')],['Aplicação inicial',m=>brl(m.minimo)],['Taxa adm.',m=>m.taxa==null?'—':pct(m.taxa)+' a.a.'],['Pagamento de resgate',m=>esc(m.pagamento||'—')],['Captação',m=>esc(m.captacao||'—')],['Documentos',m=>docLinks(m,true)]].map(([label,fn])=>'<tr class="compare-commercial"><td class="period-label">'+label+'</td>'+funds.map(f=>'<td>'+fn(commercial.get(f.siico))+'</td>').join('')+'</tr>').join('');
+ $("compare-notice").textContent=ok+" de 4 períodos comparáveis."+(ok<4?" Datas diferentes ou dados indisponíveis não são comparados.":"");
+ const header=funds.map(f=>'<th scope="col" data-compare-fund="'+esc(f.siico)+'">'+compareFundHeader(f)+'</th>').join("");
+ // Quotes are displayed in one cell; differing sources remain explicit and separate.
+ const quotesRows='<tr class="compare-quote"><td class="period-label">Cota</td>'+funds.map(f=>'<td>'+compactQuotes(f)+'</td>').join("")+'</tr>';
+ const commercialRows=[['Perfil de risco',m=>risk(m)],['Benchmark',m=>esc(m.benchmark||'—')],['Aplicação inicial',m=>brl(m.minimo)],['Taxa adm.',m=>m.taxa==null?'—':pct(m.taxa)+' a.a.'],['Pagamento de resgate',m=>esc(m.pagamento||'—')],['Captação',m=>esc(m.captacao||'—')]].map(([label,fn])=>'<tr class="compare-commercial"><td class="period-label">'+label+'</td>'+funds.map(f=>'<td>'+fn(commercial.get(f.siico))+'</td>').join('')+'</tr>').join('');
  const rows=P.map(p=>{
   const c=comparisons[p];
-  return '<tr data-comparison="'+p+'" data-compatible="'+c.comparavel+'"><td class="period-label">'+N[p]+'<span class="comparison-state '+(c.comparavel?'yes':'no')+'">'+(c.comparavel?'Comparável':'Não comparável')+'</span></td>'+funds.map(f=>{const t=f.periodos[p];return '<td>'+ (c.comparavel?metric(t):'<span class="incompatible">'+(t.referencia?fmtDate(t.referencia):"Indisponível")+'</span><span class="period-date">'+(t.referencia?'Intervalo não comparado':'Sem dados')+'</span>')+'</td>';}).join("")+'</tr>';
+  return '<tr data-comparison="'+p+'" data-compatible="'+c.comparavel+'"><td class="period-label">'+N[p]+'<span class="comparison-state '+(c.comparavel?'yes':'no')+'">'+(c.comparavel?'Comparável':'Não comparável')+'</span></td>'+funds.map(f=>{const t=f.periodos[p];const ratio=t.valor.percentual_cdi;return '<td>'+ (c.comparavel?metric(t)+(ratio==null?'':'<span class="period-cdi">'+pct(ratio)+' do CDI</span>'):'<span class="incompatible">'+(t.referencia?fmtDate(t.referencia):"Indisponível")+'</span><span class="period-date">'+(t.referencia?'Intervalo distinto':'Sem dados')+'</span>')+'</td>';}).join("")+'</tr>';
  }).join("");
- $("compare-content").innerHTML='<div class="table-shell compare-scroll"><table class="compare-table" style="--n:'+funds.length+'"><thead><tr><th>Indicador</th>'+header+'</tr></thead><tbody>'+quotesRows+rows+commercialRows+'</tbody></table></div>';
+ const section=label=>'<tr class="compare-section"><td>'+label+'</td>'+funds.map(()=>'<td></td>').join('')+'</tr>';
+ const knownMin=funds.map(f=>commercial.get(f.siico).minimo).filter(v=>v!=null),min=knownMin.length?Math.min(...knownMin):null;
+ const knownFee=funds.map(f=>commercial.get(f.siico).taxa).filter(v=>v!=null),fee=knownFee.length?Math.min(...knownFee):null;
+ const stats='<div class="compare-summary">'+(min==null?'':'<div><span>Menor aplicação inicial</span><strong>'+brl(min)+'</strong></div>')+(fee==null?'':'<div><span>Menor taxa de adm.</span><strong>'+pct(fee)+' a.a.</strong></div>')+'</div>';
+ $("compare-content").innerHTML=stats+'<p class="compare-scroll-hint" hidden>Deslize para comparar os fundos →</p><div class="table-shell compare-scroll" role="region" aria-label="Tabela comparativa de fundos" tabindex="0"><table class="compare-table" style="--n:'+funds.length+'"><thead><tr><th scope="col">Indicador</th>'+header+'</tr></thead><tbody>'+section('Rentabilidade')+rows+quotesRows+section('Comercial')+commercialRows+'</tbody></table></div>';
+ const sc=$("compare-content").querySelector(".compare-scroll"),hint=$("compare-content").querySelector(".compare-scroll-hint");
+ function syncOverflow(){hint.hidden=sc.scrollWidth<=sc.clientWidth+2;}
+ syncOverflow();requestAnimationFrame(syncOverflow);
 }
+
 function renderRankGroups(){
  const p=$("rank-period").value;
  options($("rank-group"),view.groups(p).map(g=>[g.key,fmtDate(g.base)+" a "+fmtDate(g.fim)+" · "+g.total+" fundos"]),"");
  rankLimit=30;renderRank();
 }
 function renderRank(){
- renderQuick("rank");
+ syncCompareShortcut("rank");renderQuick("rank");
  const p=$("rank-period").value,k=$("rank-group").value;
  if(!k){rankRows=[];$("rank-summary").textContent="Nenhum período comparável."; $("rank-content").innerHTML='<div class="empty">Sem dados.</div>';return;}
  const result=view.ranking(p,k,{category:$("rank-category").value}),g=result.grupo,rs=filtered("rank",result.fundos).map((r,i)=>({...r,posicao:i+1}));rankRows=rs;
@@ -207,8 +246,8 @@ function renderRank(){
  $("rank-summary").innerHTML="<span>CDI do intervalo: <strong>"+pct(g.cdi_pct)+"</strong> · "+g.dias_cdi+(g.dias_cdi===1?" dia útil":" dias úteis")+"</span><span>"+fmtDate(g.fim)+"</span>";
  if(!rs.length){$("rank-content").innerHTML='<div class="empty">Nenhum fundo nesta categoria e intervalo.</div>';return;}
  const items=rs.slice(0,rankLimit);
- const tr=items.map(r=>{const f=view.getFund(r.siico);return '<tr data-rank="'+esc(r.siico)+'"><td>'+r.posicao+'</td><td>'+fundButton(f)+meta(f)+'</td><td class="rank-metric"><span class="metric-value '+tone(r.retorno)+'">'+pct(r.retorno)+'</span></td><td class="rank-metric">'+pct(r.percentual_cdi)+'</td><td>'+fmtDate(r.referencia)+'</td><td>'+addButton(f)+'</td></tr>';}).join("");
- const cards=items.map(r=>{const f=view.getFund(r.siico);return '<article class="rank-card" data-rank-card="'+esc(r.siico)+'"><span class="rank-pos">'+r.posicao+'</span><div>'+fundButton(f)+meta(f)+'<div class="meta">'+fmtDate(r.referencia)+' · '+pct(r.percentual_cdi)+' CDI</div></div><div class="rank-right"><span class="metric-value '+tone(r.retorno)+'">'+pct(r.retorno)+'</span><div>'+addButton(f,true)+'</div></div></article>';}).join("");
+ const tr=items.map(r=>{const f=view.getFund(r.siico);return '<tr data-rank="'+esc(r.siico)+'"><td>'+r.posicao+'</td><td>'+fundButton(f,true)+meta(f)+'</td><td class="rank-metric"><span class="metric-value '+tone(r.retorno)+'">'+pct(r.retorno)+'</span></td><td class="rank-metric">'+pct(r.percentual_cdi)+'</td><td>'+fmtDate(r.referencia)+'</td><td>'+addButton(f)+'</td></tr>';}).join("");
+ const cards=items.map(r=>{const f=view.getFund(r.siico);return '<article class="rank-card" data-rank-card="'+esc(r.siico)+'"><span class="rank-pos">'+r.posicao+'</span><div>'+fundButton(f,true)+meta(f)+'<div class="meta">'+fmtDate(r.referencia)+' · '+pct(r.percentual_cdi)+' CDI</div></div><div class="rank-right"><span class="metric-value '+tone(r.retorno)+'">'+pct(r.retorno)+'</span><div>'+addButton(f,true)+'</div></div></article>';}).join("");
  $("rank-content").innerHTML='<div class="table-shell rank-desktop"><table class="rank-table"><thead><tr><th>Posição</th><th>Fundo</th><th>Rentabilidade</th><th>% do CDI</th><th>Referência</th><th>Comparar</th></tr></thead><tbody>'+tr+'</tbody></table></div><div class="rank-cards">'+cards+'</div>'+(rs.length>rankLimit?'<div class="paging"><button id="rank-more">Ver mais fundos ('+(rs.length-rankLimit)+')</button></div>':'');
 }
 function detail(id){
@@ -219,6 +258,7 @@ function detail(id){
  $("detail-content").insertAdjacentHTML("beforeend",commercialDetail(f));
  $("details").showModal();rememberFund(f);
 }
+function syncCompareShortcut(prefix){const box=$(prefix+"-compare-shortcut");box.hidden=!selected.length;box.textContent=selected.length+" selecionado"+(selected.length===1?"":"s")+" · Comparar →";}
 function changeSelected(id){
  if(selected.includes(id))selected=selected.filter(x=>x!==id);
  else if(selected.length<6&&view.getFund(id))selected.push(id);
@@ -238,6 +278,7 @@ function wire(){
   const b=e.target.closest("button");if(!b)return;
   if(b.dataset.export)runExport(...b.dataset.export.split(":"));
   if(b.dataset.tab)selectTab(b.dataset.tab);
+  if(b.hasAttribute("data-go-compare"))location.hash="comparador";
   if(b.dataset.detail)detail(b.dataset.detail);
   if(b.dataset.toggle)changeSelected(b.dataset.toggle);
   if(b.hasAttribute("data-category")){$("catalog-category").value=b.dataset.category;page=0;renderCatalog();}

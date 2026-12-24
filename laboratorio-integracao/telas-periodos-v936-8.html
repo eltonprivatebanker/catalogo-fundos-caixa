@@ -14,7 +14,7 @@
    <details class="commercial-filters" id="catalog-commercial"><summary>Filtros avançados <span class="filter-count" id="catalog-filter-count"></span></summary><div class="commercial-grid" id="catalog-commercial-fields"></div><div class="filter-footer"><span id="catalog-filter-error" role="status"></span><button class="link-btn" id="catalog-commercial-reset">Limpar filtros comerciais</button></div></details>
    <div class="export-actions" aria-label="Exportar catalog"><button data-export="catalog:csv">CSV</button><button data-export="catalog:xlsx">Excel</button><button data-export="catalog:print">Imprimir / PDF</button><span id="catalog-export-status" role="status"></span></div>
    <div class="catalog-actions"><div class="results-line"><span id="catalog-results" aria-live="polite"></span><button class="link-btn" id="catalog-reset">Limpar filtros</button></div><div class="sort-row"><label for="catalog-sort">Ordenar por</label><select id="catalog-sort"><option value="default">Referência mais recente</option><option value="name">Nome A–Z</option><option value="min-asc">Menor aplicação inicial</option><option value="min-desc">Maior aplicação inicial</option></select><label for="catalog-size" class="size-label">Exibir</label><select id="catalog-size" aria-label="Quantidade por página"><option value="5">5</option><option value="10" selected>10</option><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></div></div>
-   <div id="catalog-list"></div>
+   <button class="compare-shortcut" id="catalog-compare-shortcut" data-go-compare hidden></button><div id="catalog-list"></div>
    <div class="paging"><button id="previous">Anterior</button><span id="page-info"></span><button id="next">Próxima</button></div>
   </section>
   <section id="comparador" class="screen" aria-labelledby="compare-title" hidden>
@@ -40,7 +40,7 @@
    <details class="commercial-filters" id="rank-commercial"><summary>Filtros comerciais <span class="filter-count" id="rank-filter-count"></span></summary><div class="commercial-grid" id="rank-commercial-fields"></div><div class="filter-footer"><span id="rank-filter-error" role="status"></span><button class="link-btn" id="rank-commercial-reset">Limpar filtros comerciais</button></div></details>
    <div class="export-actions" aria-label="Exportar rank"><button data-export="rank:csv">CSV</button><button data-export="rank:xlsx">Excel</button><button data-export="rank:print">Imprimir / PDF</button><span id="rank-export-status" role="status"></span></div>
    <div id="rank-summary" class="results-line"></div>
-   <div id="rank-content"></div>
+   <button class="compare-shortcut" id="rank-compare-shortcut" data-go-compare hidden></button><div id="rank-content"></div>
   </section>
   <footer class="footer" id="cycle-footer"></footer>
  </div>
