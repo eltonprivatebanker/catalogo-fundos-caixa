@@ -7855,6 +7855,11 @@ async function carregarDados(){
   try{applied=v93295Apply(built.rows,asset,metaFile.hash,v93295Preview);window.__v93295RankDate=applied.dates[0];window.__v93295Ready(v93295Preview,applied.dates);conferencia=false;v9328Meta=new Map([...merged.meta].filter(([,x])=>x.tipo!=='diario'));}
   catch(e){throw e;}
   allRows=built.rows;
+  // V936.9 — conexão diagnóstica da estrutura nativa. Não altera a exibição pública.
+  if(new URLSearchParams(location.search).get('layout')==='validacao-nativa'){
+   const mod=await import('./laboratorio-integracao/ponte-layout-nativo-v936-9.mjs');
+   window.__radarNativeBridgeV9369=await mod.loadNativeBridge(allRows,{legacy:v93295Preview,hash:window.__v93295PayloadHash,run:window.__v93295Run,reserve:!!window.__v934Reserva});
+  }
   for(const r of allRows){const x=v9328Info(r);if(x?.tipo==='diario')r['Alerta Rentabilidade Defasada']=v9328Line(r)+' · não homologado.';else if(x)r['Alerta Rentabilidade Defasada']=v9328Line(r)+' · sem retorno diário.';}
   if(conferencia){for(const r of allRows){const x=applied.byCode.get(v921Code(r.codfundo));const anchors=x?.asset?.ancoras||[];if(x?.cota_data_comum!=null&&(!anchors.some(a=>a.status==='exata')||anchors.some(a=>a.status==='divergente'))){r['Alerta Rentabilidade Defasada']='CVM · prévia não homologada · ressalva histórica: revisar antes de usar.';}}}
   window.__V932_AUDIT__={asof:applied.asof,generated:applied.generated,financial:applied.financial,cdi:applied.counts,total:allRows.length,snapshotHash:window.__v93295PayloadHash,dates:applied.dates,experimental:true};
