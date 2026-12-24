@@ -806,7 +806,15 @@ function r257Minimum(row,display){
 }
 function r256Summary(card){
  const row=rowFor(card)?.row,left=card.querySelector('.fund-card-list-left'),app=left?.querySelector('.application-min-v902'),name=left?.querySelector('.fund-card-list-name');
- if(!row||!left)return;
+ if(!left)return;
+ if(name){
+  const full=name.textContent.trim();
+  const short=row?mc297DisplayName(full,row):(mc297Names.get(mc297Key(full))||full);
+  let n=left.querySelector('.r256-short-name');
+  if(short&&short!==full){if(!n){n=document.createElement('div');n.className='r256-short-name';name.after(n);}if(n.textContent!==short)n.textContent=short;card.setAttribute('data-r256-short','');}
+  else{n?.remove();card.removeAttribute('data-r256-short');}
+ }
+ if(!row)return;
  const cota=mc242Cota(String(row['Cota (R$)']??'').trim()),rawDate=String(row['Data Rentabilidade Ref']??'').trim();
  const date=/^\d{2}\/\d{2}\/\d{4}$/.test(rawDate)?rawDate:/^\d{4}-\d{2}-\d{2}$/.test(rawDate)?rawDate.split('-').reverse().join('/'):'';
  const initial=r257Minimum(row,app?.querySelector('.mc864-app-value')?.textContent.trim());
@@ -823,13 +831,7 @@ function r256Summary(card){
   summary.replaceChildren(initialField,quoteField,reference);summary.dataset.signature=sig;
  }
  card.setAttribute('data-r256-summary','');if(app)mobileStyle(app,'display','none');card.toggleAttribute('data-r256-cota',!!(cota&&date));
- if(name){
-  const full=name.textContent.trim();let short=full;
-  try{if(typeof catalogShortFundNameV594==='function')short=mc121Name(catalogShortFundNameV594(row.Fundo)||full);}catch(e){}
-  let n=left.querySelector('.r256-short-name');
-  if(short&&short!==full){if(!n){n=document.createElement('div');n.className='r256-short-name';name.after(n);}if(n.textContent!==short)n.textContent=short;card.setAttribute('data-r256-short','');}
-  else{n?.remove();card.removeAttribute('data-r256-short');}
- }
+
 }
 function r256Legal(card){
  const row=rowFor(card)?.row,panel=card.querySelector('.fund-card-list-expanded'),full=String(row?.['Razão Social']||row?.Fundo||card.querySelector('.fund-card-list-name')?.textContent||'').trim();
@@ -984,8 +986,87 @@ function mc120Mount(){
 }
 function mc121Keys(){const [metric,dir]=mc868Mode(sort?.value);const keys={dia:['dia','mes'],mes:['mes','ano'],ano:['ano','m12'],m12:['m12','cdi'],cdi:['m12','cdi'],app:['app','m12'],base:['m12','cdi']}[metric]||['m12','cdi'];return {metric,dir,keys};}
 const mc121Labels={dia:'Dia',mes:'Mês',ano:'Ano',m12:'12M',cdi:'% CDI 12M',app:'Aplic. inicial'};
+// R297 — aliases exclusivamente de exibição, identificados pela denominação do produto.
+// Não altera a linha de dados, a razão social, os códigos nem a busca.
+const mc297Names=new Map([
+ [
+  "CAIXA FMP FGTS CL ABSOLUTO",
+  "FMP-FGTS CL Absoluto"
+ ],
+ [
+  "CAIXA FMP FGTS PETROBRAS III",
+  "FMP-FGTS Petrobras III"
+ ],
+ [
+  "CAIXA FIF ACOES PETROBRAS PRE SAL",
+  "Petrobras Pré-Sal Ações"
+ ],
+ [
+  "CAIXA FMP FGTS VALE DO RIO DOCE II",
+  "FMP-FGTS Vale do Rio Doce II"
+ ],
+ [
+  "CAIXA FMP FGTS PETROBRAS II",
+  "FMP-FGTS Petrobras II"
+ ],
+ [
+  "CAIXA FMP FGTS ELETROBRAS MIGRACAO",
+  "FMP-FGTS Eletrobras Migração"
+ ],
+ [
+  "CAIXA FIF ACOES VALE DO RIO DOCE",
+  "Vale do Rio Doce Ações"
+ ],
+ [
+  "CAIXA FIF ACOES PETROBRAS",
+  "Petrobras Ações"
+ ],
+ [
+  "CAIXA FMP FGTS VALE DO RIO DOCE I",
+  "FMP-FGTS Vale do Rio Doce I"
+ ],
+ [
+  "CAIXA FMP FGTS PETROBRAS IV",
+  "FMP-FGTS Petrobras IV"
+ ],
+ [
+  "CAIXA FMP FGTS VALE DO RIO DOCE MIGRACAO",
+  "FMP-FGTS Vale do Rio Doce Migração"
+ ],
+ [
+  "CAIXA SEGURIDADE II FIF ACOES",
+  "Seguridade II Ações"
+ ],
+ [
+  "CAIXA FIF ACOES ELETROBRAS",
+  "Eletrobras Ações"
+ ],
+ [
+  "CAIXA FMP FGTS ELETROBRAS",
+  "FMP-FGTS Eletrobras"
+ ],
+ [
+  "CAIXA FIF ACOES PETROBRAS PLUS",
+  "Petrobras Plus Ações"
+ ],
+ [
+  "CAIXA FIF ACOES BANCO DO BRASIL PLUS",
+  "Banco do Brasil Plus Ações"
+ ],
+ [
+  "CAIXA FIF ACOES CAIXA SEGURIDADE",
+  "Ações Seguridade"
+ ]
+]);
+function mc297Key(raw){return String(raw??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim().replace(/\s+(?:RESP LTDA|RESPONSABILIDADE LIMITADA)$/,'').trim();}
+function mc297DisplayName(full,row){
+ const alias=mc297Names.get(mc297Key(row?.Fundo))||mc297Names.get(mc297Key(full));
+ if(alias)return alias;
+ try{if(row&&typeof catalogShortFundNameV594==='function')return mc121Name(catalogShortFundNameV594(row.Fundo)||full);}catch(e){}
+ return mc121Name(full);
+}
 function mc121Name(value){return String(value||'').replace(/\bMercurio\b/gi,'Mercúrio').replace(/\bOab\b/gi,'OAB').replace(/\bSenar\b/gi,'SENAR').replace(/\bPetrobr[aá]s\b/gi,'Petrobras').replace(/\bRef\s+(?=DI\b)/gi,'Ref. ').replace(/\bFunc\s+(?=RF\b)/gi,'Func. ').replace(/\s*[-–—]+\s*$/,'').replace(/\bInflacao\b/gi,'Inflação').replace(/\bPatrimonio\b/gi,'Patrimônio').replace(/\bNivel\b/gi,'Nível').replace(/\bInd\.?\s*de\s*Precos\b/gi,'Índ. de Preços').replace(/\bPrecos\b/gi,'Preços').replace(/\bAcao\b/gi,'Ação').replace(/\bAcoes\b/gi,'Ações').replace(/\bCredito\b/gi,'Crédito').replace(/\bDolar\b/gi,'Dólar').replace(/\bTp\b/g,'TP').replace(/\bIdka\b/gi,'IDKA').replace(/\bCred\.?\s*Priv\.?/gi,'Créd. Priv.').replace(/\s+/g,' ').trim();}
-function mc121Category(value){const raw=String(value||'');const n=raw.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();const labels={'ACOES':'Ações','RENDA FIXA':'Renda fixa','RENDA FIXA SIMPLES':'RF simples','RENDA FIXA REFERENCIADO':'RF referenciado','RENDA FIXA CURTO PRAZO':'RF curto prazo','MULTIMERCADO':'Multimercado','CAMBIAL':'Cambial','FUNDO DE INDICE':'Fundo de índice','FUNDOS MUTUOS DE PRIVATIZACAO':'FMP / Privatização'};return labels[n]||raw;}
+function mc121Category(value){const raw=String(value||'');const n=raw.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();const labels={'ACOES':'Ações','RENDA FIXA':'Renda fixa','RENDA FIXA SIMPLES':'RF simples','RENDA FIXA REFERENCIADO':'RF referenciado','RENDA FIXA CURTO PRAZO':'RF curto prazo','MULTIMERCADO':'Multimercado','CAMBIAL':'Cambial','FUNDO DE INDICE':'Fundo de índice','FUNDOS MUTUOS DE PRIVATIZACAO':'FMP','FMP / PRIVATIZACAO':'FMP','PRIVATIZACAO':'FMP'};return labels[n]||raw;}
 function mc121Header(){
  if(!mc121Head||!mc121Head.isConnected){mc121Head=document.createElement('div');mc121Head.id='mc121ListHead';mc121Head.setAttribute('role','group');mc121Head.setAttribute('aria-label','Ordenação das colunas da lista');cards.before(mc121Head);mc122Shift=0;}
  const {metric,dir,keys}=mc121Keys(),sig=JSON.stringify([metric,dir,keys]);
@@ -1047,7 +1128,7 @@ function mc120Row(card){
  }
  const full=card.querySelector('.fund-card-list-name')?.textContent.trim()||'Fundo';
  const item=rowFor(card);
- const short=mc121Name(typeof catalogShortFundNameV594==='function'&&item?catalogShortFundNameV594(item.row.Fundo):full);
+ const short=mc297DisplayName(full,item?.row);
  const category=mc121Category(card.querySelector('.fund-card-list-tags .cat-badge')?.textContent.trim()||'');
  const selected=!!(item&&typeof comparSet!=='undefined'&&comparSet.has(item.stable));
  const {primary:metrics,extra,appShown}=mc120Metrics(card);
