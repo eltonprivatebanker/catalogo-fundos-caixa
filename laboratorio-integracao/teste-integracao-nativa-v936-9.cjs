@@ -32,6 +32,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  if(!mobile){
  await p.locator('#searchInput').fill('7990');
  await p.waitForFunction(()=>filtered.length===1&&String(filtered[0].codfundo).endsWith('7990'));
+ await p.waitForFunction(()=>document.querySelector('#tableBody')?.innerText.includes('Cota publicada 08/12'));
  await inspect('busca');
  assert.ok(!(await p.locator('#tableBody').innerText()).includes('Rentab. 08/12'));
  assert.ok((await p.locator('#tableBody').innerText()).includes('Cota publicada 08/12'));
