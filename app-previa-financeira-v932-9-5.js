@@ -3806,7 +3806,9 @@ function updateKPIs(){
   allRows.forEach(r=>{
     const p=toNum(r['PL (milhoes R$)']);
     if(p!==null) pl+=p;
-    const m=fundoSem12MCompleto(r) ? null : toNum(r['Acum. 12M (%)']);
+    const native=window.__radarNativeBridgeV9369;
+    const latest=native?.groups('12m')[0];
+    const m=fundoSem12MCompleto(r)||latest&&!latest.siicos.includes(v921Code(r.codfundo)) ? null : toNum(r['Acum. 12M (%)']);
     if(m!==null){
       if(m>best){best=m;bestName=r['Fundo']||'';bestVal=r['Acum. 12M (%)'];}
       if(m<worst){worst=m;worstName=r['Fundo']||'';worstVal=r['Acum. 12M (%)'];}
@@ -5124,8 +5126,8 @@ function setCdiSort(dir){
   // V932.8.87: read-only mobile adapter. Desktop render and default predicates remain unchanged.
   window.__rankingMobileSnapshotV932887 = function(state){
     if(!window.matchMedia('(max-width:820px)').matches) return null;
-    const source=typeof allRows!=='undefined'&&Array.isArray(allRows)?v93295RankRows(allRows):[];
     const period=['mes','ano','12m'].includes(state.period)?state.period:'12m';
+    const source=typeof allRows!=='undefined'&&Array.isArray(allRows)?v93295RankRows(allRows,period):[];
     const campo=campoPorPeriodo(period);
     const limit=rankAmountV932815(state.amount),feeLimit=rankFeeV932815(state.fee);
     const f={strategies:new Set(state.strategies||[]),limit,feeLimit,days:state.liquidity?Number(state.liquidity):null,invalid:!!(String(state.amount||'').trim()&&limit===null||String(state.fee||'').trim()&&feeLimit===null)};
@@ -7798,10 +7800,10 @@ function radarNativeDate(row,p){
  const t=b.financial(v921Code(row.codfundo)).periodos[p];
  return t?.referenciaBR?'<span class="radar-ref" data-period="'+p+'">'+t.referenciaBR+'</span>':'';
 }
-function v93295RankRows(rows){
+function v93295RankRows(rows,period){
  const b=window.__radarNativeBridgeV9369;
  if(b){
-  const p=document.getElementById('rankingPeriodSelectV136')?.value||'12m';
+  const p=period||document.getElementById('rankingPeriodSelectV136')?.value||'12m';
   const group=b.groups(['dia','mes','ano','12m'].includes(p)?p:'12m').find(g=>g.fim===window.__v93295RankDate);
   if(!group)return [];
   const ids=new Set(group.siicos);
@@ -7870,7 +7872,7 @@ async function carregarDados(){
   try{applied=v93295Apply(built.rows,asset,metaFile.hash,v93295Preview);window.__v93295RankDate=applied.dates[0];window.__v93295Ready(v93295Preview,applied.dates);conferencia=false;v9328Meta=new Map([...merged.meta].filter(([,x])=>x.tipo!=='diario'));}
   catch(e){throw e;}
   allRows=built.rows;
-  // V936.9 — conexão diagnóstica da estrutura nativa. Não altera a exibição pública.
+  // V937.0 — integração da estrutura nativa com o modelo validado por período.
   if(document.documentElement.hasAttribute('data-radar-native')){
    const mod=await import('./laboratorio-integracao/ponte-layout-nativo-v936-9.mjs');
    const bridge=await mod.loadNativeBridge(allRows,{legacy:v93295Preview,hash:window.__v93295PayloadHash,run:window.__v93295Run,reserve:!!window.__v934Reserva});
@@ -7889,6 +7891,10 @@ async function carregarDados(){
    }
    applied.counts=counts;
    window.__radarNativeBridgeV9369=bridge;
+   const dates=[...new Set(Object.keys(v927Periods).flatMap(p=>bridge.groups(p).map(g=>g.fim)))].sort().reverse();
+   applied.dates=dates;applied.asof=dates[0];
+   window.__v93295RankDate=dates[0];
+   window.__v93295Ready(v93295Preview,dates);
   }
   for(const r of allRows){const x=v9328Info(r);if(x?.tipo==='diario')r['Alerta Rentabilidade Defasada']=v9328Line(r)+' · não homologado.';else if(x)r['Alerta Rentabilidade Defasada']=v9328Line(r)+' · sem retorno diário.';}
   if(conferencia){for(const r of allRows){const x=applied.byCode.get(v921Code(r.codfundo));const anchors=x?.asset?.ancoras||[];if(x?.cota_data_comum!=null&&(!anchors.some(a=>a.status==='exata')||anchors.some(a=>a.status==='divergente'))){r['Alerta Rentabilidade Defasada']='CVM · prévia não homologada · ressalva histórica: revisar antes de usar.';}}}
@@ -7909,7 +7915,7 @@ async function carregarDados(){
  }catch(err){
   allRows=[];v927CdiMap.clear();console.error('[V932 LAB]',err);const message=String(err?.message||err);
   v9275AdminReport({ok:false,error:message});const status=$('v921Status');if(status)status.textContent='Laboratório V932.8 · dados indisponíveis · '+message+' · sem fallback';
-  const msg=$('loadMsg');if(msg){msg.style.display='block';msg.textContent='Não foi possível carregar o catálogo CVM-first: '+message;msg.style.color='var(--red)';}
+  const msg=$('loadMsg');if(msg){msg.style.display='block';msg.textContent=document.documentElement.hasAttribute('data-radar-native')?'Dados financeiros indisponíveis no momento. Atualize a página para tentar novamente.':'Não foi possível carregar o catálogo CVM-first: '+message;msg.style.color='var(--red)';}
  }
 }
 
@@ -11450,6 +11456,8 @@ document.addEventListener('DOMContentLoaded', function(){
     let chosen=null;
     let chosenVal = kind==='best' ? -Infinity : Infinity;
     rows.forEach(r=>{
+      const latest=window.__radarNativeBridgeV9369?.groups('12m')[0];
+      if(latest&&!latest.siicos.includes(v921Code(r.codfundo)))return;
       const n=numKpi(r && r['Acum. 12M (%)']);
       if(n===null) return;
       if(kind==='best' ? n>chosenVal : n<chosenVal){
@@ -11892,6 +11900,7 @@ document.addEventListener('DOMContentLoaded', function(){
         <div class="fspot-metric-item ${m.note?'ranking-v793-incomplete':''} ${criterion?'ranking-v794-criterion':''}">
           <span class="fspot-metric-label">${m.label}</span>
           <span class="fspot-metric-val ${m.cls}">${m.val}</span>
+          ${radarNativeDate(row,m.key==='cdi12'?'12m':m.key)}
           ${criterion?'<small class="ranking-v794-criterion-note">critério do ranking</small>':''}
           ${m.note?`<small class="ranking-v793-metric-note">${m.note}</small>`:''}
         </div>`;

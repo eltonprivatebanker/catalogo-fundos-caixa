@@ -13,8 +13,14 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
   const p=await c.newPage();
   const scripts=[];
   p.on("request",r=>{if(r.resourceType()==="script")scripts.push(new URL(r.url()).pathname.split("/").pop());});
-  // Primeiro valida o catálogo efetivamente público, com continuidade por período.
+  // O endereço público usa os renderizadores nativos, com a mesma ponte verificada.
   await p.goto(root+"#catalogo",{waitUntil:"domcontentloaded"});
+  await p.waitForFunction(()=>window.__radarNativeBridgeV9369?.total===210,{},{timeout:90000});
+  assert.equal(await p.locator("#sec-fundos").isVisible(),true);
+  assert.equal(await p.locator("#v936-host").count(),0);
+  assert.equal(await p.evaluate(()=>String(window.__v93295Run)),String(ptr.run_id));
+  // A apresentação de continuidade independente permanece na rota explícita.
+  await p.goto(root+"?layout=periodos#catalogo",{waitUntil:"domcontentloaded"});
   const host=p.locator("#v936-host");
   await host.locator('#workspace').waitFor({state:"visible",timeout:60000});
   assert.equal(await host.getAttribute("data-ready"),"true");
