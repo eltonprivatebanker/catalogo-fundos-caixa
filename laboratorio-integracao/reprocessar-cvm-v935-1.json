@@ -6,5 +6,13 @@
   "validacao": "Reproducao local com artefato original e testes negativos de identidade, hash e unicidade. Manter todas as verificacoes de serie e CDI.",
   "homologado": false,
   "aplicar": false,
-  "publicar": false
+  "publicar": false,
+  "recoleta_v936_5": {
+    "motivo": "Rever disponibilidade oficial de informe diário CVM após a referência validada de 21/12/2026; não alterar critérios de promoção ou autorização.",
+    "referencia_anterior": "2026-12-21",
+    "run_anterior": 51445837825,
+    "homologado": false,
+    "aplicar": false,
+    "publicar": false
+  }
 }
