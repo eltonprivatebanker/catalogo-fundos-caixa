@@ -582,6 +582,20 @@ html.desktop-ranking-stable-v566 body #rankingsSection .ranking-toolbar-v136{wid
 }
 </style>
 <script id="v933-release-selector">
+// V936.7: todos os links públicos usam o catálogo por período.
+// A contingência explícita é reservada à recuperação e aos testes técnicos.
+(function(){
+ const u=new URL(location.href);
+ const legacy=['atual','anterior','previa'].includes(u.searchParams.get('financeiro'));
+ if(legacy&&u.searchParams.get('contingencia')==='tecnica')return;
+ if(!u.searchParams.has('financeiro')&&!u.searchParams.has('contingencia')&&u.searchParams.get('aviso')!=='ciclo-posterior'&&u.searchParams.get('teste')!=='reserva')return;
+ const before=u.href;
+ u.searchParams.delete('financeiro');
+ u.searchParams.delete('contingencia');
+ if(u.searchParams.get('aviso')==='ciclo-posterior')u.searchParams.delete('aviso');
+ if(u.searchParams.get('teste')==='reserva')u.searchParams.delete('teste');
+ if(u.href!==before)history.replaceState(history.state,'',u.href);
+})();
 const modoFinanceiroV934=new URLSearchParams(location.search).get('financeiro');
 const desktopCoreRevisionD05=matchMedia('(min-width:821px)').matches&&!matchMedia('(pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)').matches?'D08':'R237';
 document.documentElement.toggleAttribute('data-d30-catalog',desktopCoreRevisionD05==='D08'&&modoFinanceiroV934!=='anterior');
@@ -4894,7 +4908,7 @@ html body #sec-fundos #mainTable#mainTable td.col-fundo a.fundo-cell-name .deskt
 @media (max-width:820px){#desktopAutoFilterV9343,.desktop-auto-mark-v9343{display:none!important}}
 </style>
 <style id="hub-e-launch-r213">html.v93286-boot #v93286Loading{background:var(--radar-custom-bg,#0a0e17)!important}#v93286Loading .pwa129-brand img{border:0!important}#v93286Loading .hub-e-loading-indicator{display:flex;justify-content:center;gap:5px;margin-top:7px}#v93286Loading .hub-e-loading-indicator span{width:5px;height:5px;border-radius:50%;background:#8dbcd7;animation:hubELoad 1.2s ease-in-out infinite}#v93286Loading .hub-e-loading-indicator span:nth-child(2){animation-delay:.15s}#v93286Loading .hub-e-loading-indicator span:nth-child(3){animation-delay:.3s}@keyframes hubELoad{0%,80%,100%{opacity:.35}40%{opacity:1}}@media(prefers-reduced-motion:reduce){#v93286Loading .hub-e-loading-indicator span{animation:none}}</style>
-<!-- V936.3: publicacao parcial autorizada. Financeiro=atual preserva a visão anterior. -->
+<!-- V936.7: catálogo público unificado; contingência técnica explícita. -->
 <script id="periodos-v936-flag">
 (function(){
  const mode=new URLSearchParams(location.search).get('financeiro');
@@ -4906,14 +4920,12 @@ html body #sec-fundos #mainTable#mainTable td.col-fundo a.fundo-cell-name .deskt
    if(document.documentElement.dataset.v875View!=='catalogo')location.hash='catalogo';
    window.dispatchEvent(new Event('radar-v936-home-query'));return true;
   };
-  import('./laboratorio-integracao/integracao-v936-4.mjs').catch(function(e){
+  import('./laboratorio-integracao/integracao-v936-7.mjs').catch(function(e){
    console.error('[V936]',e);
-   const fail=()=>{const s=document.createElement('section');s.id='v936-host';s.setAttribute('role','alert');s.textContent='Dados indisponíveis no momento. ';const a=document.createElement('a');a.href='?financeiro=atual#catalogo';a.textContent='Consultar a base anterior';s.append(a);(document.getElementById('v877-stage')||document.body).prepend(s);};
+   const fail=()=>{const s=document.createElement('section');s.id='v936-host';s.setAttribute('role','alert');s.textContent='Dados indisponíveis no momento. ';const a=document.createElement('button');a.type='button';a.textContent='Tentar novamente';a.addEventListener('click',()=>location.reload());s.append(a);(document.getElementById('v877-stage')||document.body).prepend(s);};
    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fail,{once:true});else fail();
   });
- }else if(mode==='atual'&&new URLSearchParams(location.search).get('aviso')==='ciclo-posterior'){
-  const note=()=>{const n=document.createElement('aside');n.id='v936-ciclo-posterior';n.setAttribute('role','status');n.textContent='Exibindo a referência financeira mais recente.';n.style.cssText='margin:8px;padding:10px 12px;border:1px solid currentColor;border-radius:8px;font:13px system-ui';(document.getElementById('v877-stage')||document.body).prepend(n)};
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',note,{once:true});else note();
+
  }
 })();
 </script>

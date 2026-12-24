@@ -2,7 +2,7 @@ const crypto=require('node:crypto');
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const base=process.argv[2]||'http://127.0.0.1:8765/',out=process.argv[3]||'/tmp/v936/screens';
 fs.mkdirSync(out,{recursive:true});
-const url=(flag,route)=>base+'?financeiro='+flag+'#'+route;
+const url=(flag,route)=>base+'?financeiro='+flag+(flag==='atual'?'&contingencia=tecnica':'')+'#'+route;
 async function ready(page){
  await page.locator('#v936-host[data-ready]').waitFor({timeout:60000});
  const state=await page.locator('#v936-host').getAttribute('data-ready');
@@ -179,7 +179,7 @@ async function testViewport(browser,w,h){
   await blocked.locator('#v936-host[data-ready="false"]').waitFor({timeout:60000});
   assert.equal(await blocked.locator('#v936-host #workspace').isVisible(),false);
   assert.deepEqual(await visibleLegacy(blocked),[]);
-  assert.match(await blocked.locator('#v936-host #load-status').innerText(),/Dados indisponíveis no momento/);assert.equal(await blocked.locator('#v936-host #load-status a').innerText(),'Consultar a base anterior');await inspect(blocked,'blocked-tamper');await blocked.close();
+  assert.match(await blocked.locator('#v936-host #load-status').innerText(),/Dados indisponíveis no momento/);assert.equal(await blocked.locator('#v936-host #load-status button').innerText(),'Tentar novamente');assert.equal(await blocked.locator('#v936-host #load-status a').count(),0);await inspect(blocked,'blocked-tamper');await blocked.close();
   // Simulação de transporte, com JSON válido e hashes recompostos, sem inventar cotas.
   // Exercita a rejeição de uma publicação com run posterior, porém sem avanço financeiro.
   const p=JSON.parse(fs.readFileSync('laboratorio-integracao/publicacao-v934/atual.json'));

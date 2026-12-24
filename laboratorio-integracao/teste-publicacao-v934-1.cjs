@@ -24,7 +24,7 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
   assert.equal(await p.evaluate(()=>window.__V936_AUDIT__.referencia_cvm),dates[0]);
   // Os seletores abaixo pertencem à interface legada e são exercitados no modo explícito.
   scripts.length=0;
-  await p.goto(root+"?financeiro=atual#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
+  await p.goto(root+"?financeiro=atual&contingencia=tecnica#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
   assert.equal(scripts.filter(s=>s==="publicacao-seletiva-v934-1.js").length,1);
   assert.ok(!scripts.includes("previa-v933-bootstrap.js"));
   const s=await p.evaluate(()=>{
@@ -41,17 +41,17 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
   // The financial modes must run independently of layout regression checks.
   if(process.argv.includes("--finance-only")){
    scripts.length=0;
-   await p.goto(root+"?financeiro=previa#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
+   await p.goto(root+"?financeiro=previa&contingencia=tecnica#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
    assert.equal(scripts.filter(s=>s==="previa-v933-bootstrap.js").length,1);
    assert.ok(!scripts.includes("publicacao-seletiva-v934-1.js"));
    assert.equal(await p.evaluate(()=>window.__v933Load?.mode),"atual");
    assert.equal(await p.evaluate(()=>window.__V932_AUDIT__.snapshotHash),preview.sha256_payload);
    await p.route("**/publicacao-v934/atual.json",r=>r.fulfill({status:503,body:"teste"}));
-   await p.goto(root+"?financeiro=atual&teste=reserva#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
+   await p.goto(root+"?financeiro=atual&contingencia=tecnica&teste=reserva#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
    assert.equal(await p.evaluate(()=>window.__v934Reserva),true);
    assert.equal(await p.evaluate(()=>window.__V932_AUDIT__.snapshotHash),reserve.sha256_payload);
    scripts.length=0;
-   await p.goto(root+"?financeiro=anterior#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
+   await p.goto(root+"?financeiro=anterior&contingencia=tecnica#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
    assert.equal(await p.evaluate(()=>window.__V932_AUDIT__.asof),"2026-12-08");
    assert.ok(scripts.includes("app-v932-8-31-executive.js"));
    assert.ok(!scripts.includes("publicacao-seletiva-v934-1.js")&&!scripts.includes("previa-v933-bootstrap.js"));
@@ -239,18 +239,18 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
   }
 
   scripts.length=0;
-  await p.goto(root+"?financeiro=previa#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
+  await p.goto(root+"?financeiro=previa&contingencia=tecnica#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
   assert.equal(scripts.filter(s=>s==="previa-v933-bootstrap.js").length,1);
   assert.ok(!scripts.includes("publicacao-seletiva-v934-1.js"));
   assert.equal(await p.evaluate(()=>window.__v933Load?.mode),"atual");
   assert.equal(await p.evaluate(()=>window.__V932_AUDIT__.snapshotHash),preview.sha256_payload);
   await p.route("**/publicacao-v934/atual.json",r=>r.fulfill({status:503,body:"teste"}));
-  await p.goto(root+"?financeiro=atual&teste=reserva#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
+  await p.goto(root+"?financeiro=atual&contingencia=tecnica&teste=reserva#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
   assert.equal(await p.evaluate(()=>window.__v934Reserva),true);assert.equal(await p.evaluate(()=>window.__V932_AUDIT__.snapshotHash),reserve.sha256_payload);
   assert.ok((await p.locator("#v934Notice span").textContent()).includes("Base de reserva"));
   assert.equal(await p.locator("#v934Notice span").isVisible(),true);
   scripts.length=0;
-  await p.goto(root+"?financeiro=anterior#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
+  await p.goto(root+"?financeiro=anterior&contingencia=tecnica#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
   assert.equal(await p.evaluate(()=>window.__V932_AUDIT__.asof),"2026-12-08");
   assert.ok(scripts.includes("app-v932-8-31-executive.js"));
   assert.ok(!scripts.includes("publicacao-seletiva-v934-1.js")&&!scripts.includes("previa-v933-bootstrap.js"));
