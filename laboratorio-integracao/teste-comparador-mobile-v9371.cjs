@@ -12,7 +12,7 @@ const [root,out]=process.argv.slice(2);
   const chip=p.locator('#radarQuickCompareR229 .r241-leader-chip').first();
   const style=await chip.evaluate(e=>{const s=getComputedStyle(e);return [s.borderRadius,s.borderTopWidth,s.borderBottomWidth,s.minHeight]});console.log('lista',width,style);
   assert.equal(style[0],'0px');assert.equal(style[1],'0px');assert.equal(style[2],'1px');assert.ok(parseFloat(style[3])>=44);
-  const empty=await p.locator('#comparWorkspaceSelectionStripV765').evaluate(e=>getComputedStyle(e).borderTopWidth);assert.equal(empty,'0px');
+  assert.equal(await p.locator('#comparWorkspaceSelectionStripV765').isVisible(),false);
   await p.screenshot({path:out+'/'+width+'-v9371-selecao.png'});
   for(const id of ['6446','5187']){
    await p.locator('#radarQuickCompareR229 button.r241-leader-chip[aria-label*="SIART '+id+'"]').click();
@@ -38,6 +38,7 @@ const [root,out]=process.argv.slice(2);
  assert.equal(state.cells[1].positive,true);assert.equal(state.cells[1].color,'rgb(85, 214, 166)');
  assert.ok(state.scrollWidth<=width+1);
  await p.screenshot({path:out+'/'+width+'-v9371-comparacao.png'});
+ await p.locator('#comparTable button[data-mc885-cad-toggle]').click();
  const reg=await p.evaluate(async()=>{
   const s=document.querySelector('#comparOverlay .compar-scroll'),strip=document.querySelector('#r291FundStrip');
   const r=strip.getBoundingClientRect();s.scrollTop=s.scrollHeight;await new Promise(r=>setTimeout(r,200));

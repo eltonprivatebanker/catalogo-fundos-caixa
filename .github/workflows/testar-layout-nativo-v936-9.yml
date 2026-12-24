@@ -34,8 +34,8 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/v9369/server.log 2>&1 &
           trap 'kill $! || true' EXIT
           for i in {1..20}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
-          node laboratorio-integracao/teste-integracao-nativa-v936-9.cjs http://127.0.0.1:8765/ /tmp/v9369/screens | tee /tmp/v9369/interface.txt
           node laboratorio-integracao/teste-comparador-mobile-v9371.cjs http://127.0.0.1:8765/ /tmp/v9369/screens | tee /tmp/v9369/mobile.txt
+          node laboratorio-integracao/teste-integracao-nativa-v936-9.cjs http://127.0.0.1:8765/ /tmp/v9369/screens | tee /tmp/v9369/interface.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
