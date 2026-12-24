@@ -34,7 +34,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  await p.locator('#searchInput').fill('');
  }
  for(const [route,id] of [['comparador','comparWorkspaceV723'],['rankings','rankingsSection']]){
- await p.evaluate(r=>location.hash=r,route);await p.locator('#'+id).waitFor();await p.waitForTimeout(450);await inspect(route);
+ await p.evaluate(r=>location.hash=r,route);await p.locator(mobile&&route==='rankings'?'#mr887:visible, #rankingsSection:visible':'#'+id).first().waitFor();await p.waitForTimeout(450);await inspect(route);
  if(route==='comparador'){
  await p.evaluate(()=>{for(const id of ['5395','5397']){const i=allRows.findIndex(r=>String(r.codfundo)===id);comparToggle(i,allRows[i],null)}abrirComparador()});
  await p.waitForTimeout(450);
@@ -42,11 +42,13 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  const body=await p.locator('#comparTable').evaluate(t=>t.textContent);
  console.log('comparacao',body.slice(0,700));
  assert.equal(await p.evaluate(()=>comparSet.size),2);
- await p.evaluate(()=>{if(typeof fecharComparador==='function')fecharComparador()});
+ assert.match(body,/21\/12\/2026/);
+ assert.equal(await p.locator('#comparTable [data-period="ano"]').count(),0);
+ await p.evaluate(()=>{fecharComparador();limparComparador()});await p.waitForTimeout(950);
  }
  }
  const check=await p.evaluate(()=>{const b=window.__radarNativeBridgeV9369,rs=['5395','5397'].map(id=>allRows.find(r=>String(r.codfundo)===id));return [b.compare(rs,'mes').comparavel,b.compare(rs,'ano').comparavel,b.groups('dia')[0].total]});
- assert.deepEqual(check,[true,false,199]);await p.close();
+ assert.deepEqual(check,[true,false,199]);await p.goto(process.argv[2]+'#catalogo',{waitUntil:'domcontentloaded'});await p.locator('#v936-host[data-ready="true"]').waitFor();assert.equal(await p.locator('#sec-fundos').isVisible(),false);await p.close();
  }
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
