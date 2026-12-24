@@ -1,0 +1,48 @@
+name: V936.3.1 - Validacao da interface publica
+on:
+  push:
+    branches: [validacao-interface-v936-3-1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verificar que os dados e a autorizacao permanecem intactos
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/v936-clean/screens
+          cd laboratorio-integracao
+          sha256sum -c <<'HASHES'
+          1b36326d9bb9a10861a14ad1da36b6403576fdd1cd39baf23275d39824ca2902  dados-periodos-v936-3.b64
+          b42f3a032facc733c480a557ef270eafe5e0936960a93f5b640c7ff765717b47  ciclo-periodos-v936-3.mjs
+          d236fecc87cff0969f47577c4ed80b09df1ba31ffee1928be0e11a77a565173e  autorizacao-publicacao-v936-3.mjs
+          HASHES
+          cd ..
+          node laboratorio-integracao/teste-ponte-periodos-v936-3.mjs | tee /tmp/v936-clean/ponte.txt
+          V9361_OUT=/tmp/v936-clean/exporte.xlsx node laboratorio-integracao/teste-comercial-v936-3.mjs | tee /tmp/v936-clean/comercial.txt
+      - name: Testar desktop, mobile, filtros, comparador, rankings e protecoes
+        env:
+          NODE_PATH: /tmp/v936-clean-browser/node_modules
+        run: |
+          set -euo pipefail
+          npm install --prefix /tmp/v936-clean-browser playwright@1.58.2
+          /tmp/v936-clean-browser/node_modules/.bin/playwright install --with-deps chromium
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/v936-clean/server.log 2>&1 &
+          trap 'kill $! || true' EXIT
+          node laboratorio-integracao/teste-interface-limpa-v936-3-1.cjs http://127.0.0.1:8765/ /tmp/v936-clean/screens | tee /tmp/v936-clean/interface.txt
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: validacao-interface-limpa-v936-3-1
+          path: /tmp/v936-clean/
+          retention-days: 14
