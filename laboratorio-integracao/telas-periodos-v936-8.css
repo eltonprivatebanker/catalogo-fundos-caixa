@@ -210,3 +210,10 @@ button,input,select{min-height:36px;border-radius:7px}
  .compare-scroll{max-height:min(58dvh,540px)}
  .compare-shortcut{width:100%;min-height:36px}
 }
+
+@media(max-width:370px){
+ .compare-table{--indicator-width:82px}
+ .compare-table th,.compare-table td{padding:5px}
+ .compare-head-name{font-size:11px;letter-spacing:-.15px;overflow-wrap:break-word}
+ .compare-table thead th:first-child{font-size:10px;letter-spacing:0}
+}

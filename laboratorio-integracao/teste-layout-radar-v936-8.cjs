@@ -43,6 +43,7 @@ fs.mkdirSync(out,{recursive:true});
    if(mobile&&width<=390){assert.ok(await sc.evaluate(e=>e.scrollWidth<=e.clientWidth+2),'Dois fundos devem caber sem rolagem horizontal');}
    assert.equal(await h.locator('.compare-table thead th').count(),3);
    assert.match(await h.locator('[data-compare-fund="5395"] .compare-head-name').innerText(),/Sustentabilidade Empresarial/);
+   if(width<=390)assert.ok(await h.locator('[data-compare-fund="5395"] .compare-head-name').evaluate(e=>{const node=e.firstChild,t=node.textContent,i=t.indexOf('Sustentabilidade'),r=document.createRange();r.setStart(node,i);r.setEnd(node,i+'Sustentabilidade'.length);return r.getClientRects().length===1;}),'O nome não pode quebrar uma palavra no meio');
    assert.ok(await h.locator('.compare-summary').innerText().then(t=>t.includes('Menor aplicação inicial')));
    assert.equal(await h.locator('.compare-quote').count(),1);
    const equalQuote=h.locator('.compare-quote td').nth(1);

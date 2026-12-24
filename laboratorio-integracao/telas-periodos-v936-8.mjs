@@ -29,7 +29,7 @@ function visualName(raw){
   .replace(/\bDOLAR\b/gi,'Dólar').replace(/\bRENDA FIXA\b/gi,'RF')
   .replace(/\bREFERENCIADO\b/gi,'Ref.').replace(/\bCURTO PRAZO\b/gi,'CP')
   .replace(/\bCREDITO\b/gi,'Crédito').replace(/\bCRED\b/gi,'Créd.')
-  .replace(/\bPRIV\b/gi,'Priv.').replace(/\bMIGRACAO\b/gi,'Migração')
+  .replace(/\bFUNCIONARIOS\b/gi,'Funcionários').replace(/\bMOVIMENTACOES\b/gi,'Mov.').replace(/\bPRIV\b/gi,'Priv.').replace(/\bMIGRACAO\b/gi,'Migração')
   .replace(/\bAUTOMATICO\b/gi,'Automático').replace(/\bCONSTRUCAO\b/gi,'Construção')
   .replace(/\bINFLACAO\b/gi,'Inflação').replace(/\bPATRIMONIO\b/gi,'Patrimônio')
   .replace(/\bINDICE\b/gi,'Índice').replace(/\bPRECOS\b/gi,'Preços')
@@ -226,7 +226,7 @@ function renderCompare(){
  const knownMin=funds.map(f=>commercial.get(f.siico).minimo).filter(v=>v!=null),min=knownMin.length?Math.min(...knownMin):null;
  const knownFee=funds.map(f=>commercial.get(f.siico).taxa).filter(v=>v!=null),fee=knownFee.length?Math.min(...knownFee):null;
  const stats='<div class="compare-summary">'+(min==null?'':'<div><span>Menor aplicação inicial</span><strong>'+brl(min)+'</strong></div>')+(fee==null?'':'<div><span>Menor taxa de adm.</span><strong>'+pct(fee)+' a.a.</strong></div>')+'</div>';
- $("compare-content").innerHTML=stats+'<p class="compare-scroll-hint" hidden>Deslize para comparar os fundos →</p><div class="table-shell compare-scroll" role="region" aria-label="Tabela comparativa de fundos" tabindex="0"><table class="compare-table" style="--n:'+funds.length+'"><thead><tr><th scope="col">Indicador</th>'+header+'</tr></thead><tbody>'+section('Rentabilidade')+rows+quotesRows+section('Comercial')+commercialRows+'</tbody></table></div>';
+ $("compare-content").innerHTML=stats+'<p class="compare-scroll-hint" hidden>Deslize para comparar os fundos →</p><div class="table-shell compare-scroll" role="region" aria-label="Tabela comparativa de fundos" tabindex="0"><table class="compare-table" style="--n:'+funds.length+'"><thead><tr><th scope="col">Indicador</th>'+header+'</tr></thead><tbody>'+section('Retorno')+rows+quotesRows+section('Comercial')+commercialRows+'</tbody></table></div>';
  const sc=$("compare-content").querySelector(".compare-scroll"),hint=$("compare-content").querySelector(".compare-scroll-hint");
  function syncOverflow(){hint.hidden=sc.scrollWidth<=sc.clientWidth+2;}
  syncOverflow();requestAnimationFrame(syncOverflow);
