@@ -1,0 +1,9 @@
+# V936.6 — Cota patrimonial mensal dos três FII
+A publicação apresenta exclusivamente os valores nominais da auditoria V936.5, sem usar preço de mercado, sem calcular rentabilidade e sem alterar cota diária, calendário CDI, série financeira, grupos de comparação, filtros por data ou ranking. São 33 informes mensais de janeiro a novembro de 2026. O pacote de exibição exclui os campos percentuais de unidade não homologada.
+- SIART 5859: CNPJ 17.098.794/0001-70; R$ 77,7321434672793.
+- SIART 6360: CNPJ 31.887.401/0001-39; R$ 78,2143787316677.
+- SIART 6589: CNPJ 42.066.916/0001-94; R$ 72,6311268458483.
+Competência: novembro/2026, entrega 15/12/2026. Na interface, os valores são arredondados a centavos; os dados mantêm a precisão original. Fonte: [Informe Mensal Estruturado de FII — CVM](https://dados.cvm.gov.br/dataset/fii-doc-inf_mensal).
+O pacote mensal tem hash fixo, valida os três pares SIART/CNPJ e classe do catálogo, 11 competências únicas para cada fundo, versão, data de entrega e equivalência do PL/cotas. Qualquer divergência bloqueia somente o módulo mensal. O catálogo original permanece disponível. Se uma série diária válida passar a existir para algum dos três, a cota mensal não substitui a série.
+No desktop a linha de FII com série diária indisponível apresenta uma área mensal própria. No mobile, o cartão exibe apenas valor patrimonial, competência e natureza mensal. O detalhe do fundo tem patrimônio líquido, cotas emitidas, histórico expansível e link oficial. O comparador diário e rankings não exibem nem comparam a cota mensal; a exportação diária permanece inalterada. 
+A atualização dos informes mensais é um pacote estático auditado; não tem agendamento próprio. As rotinas automáticas existentes da CVM/BCB permanecem inalteradas. A identificação do arquivo de entrada já existente é mantida para evitar reescrever o HTML principal; os recursos novos usam versão própria.

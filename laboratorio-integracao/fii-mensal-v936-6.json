@@ -1,0 +1,291 @@
+{
+  "tipo": "cota_patrimonial_mensal_fii",
+  "periodicidade": "mensal",
+  "fonte": "https://dados.cvm.gov.br/dados/FII/DOC/INF_MENSAL/DADOS/inf_mensal_fii_2026.zip",
+  "sha256_zip": "6889119068d1aad456fa695670df54b037e479802cf36a604fb1f8c4c7652dbb",
+  "sha256_evidencia": "37bbd17741b7fa92c196e804fdb3930055f3ae7dc9ef6b9fb744b865d087d5aa",
+  "fundos": [
+    {
+      "siico": "5859",
+      "cnpj": "17098794000170",
+      "informes": [
+        {
+          "competencia": "2026-01",
+          "entrega": "2026-02-12",
+          "versao": 1,
+          "patrimonio_liquido": "137430479.15",
+          "cotas_emitidas": "1575760",
+          "valor_patrimonial_cota": "87.2153622061735"
+        },
+        {
+          "competencia": "2026-02",
+          "entrega": "2026-03-12",
+          "versao": 1,
+          "patrimonio_liquido": "138762603.49",
+          "cotas_emitidas": "1575760",
+          "valor_patrimonial_cota": "88.0607475059654"
+        },
+        {
+          "competencia": "2026-03",
+          "entrega": "2026-04-08",
+          "versao": 1,
+          "patrimonio_liquido": "136681731.29",
+          "cotas_emitidas": "1575760",
+          "valor_patrimonial_cota": "86.7401960260446"
+        },
+        {
+          "competencia": "2026-04",
+          "entrega": "2026-05-14",
+          "versao": 1,
+          "patrimonio_liquido": "136963646.99",
+          "cotas_emitidas": "1575760",
+          "valor_patrimonial_cota": "86.9191037911865"
+        },
+        {
+          "competencia": "2026-05",
+          "entrega": "2026-06-15",
+          "versao": 1,
+          "patrimonio_liquido": "134096301.65",
+          "cotas_emitidas": "1575760",
+          "valor_patrimonial_cota": "85.0994451248921"
+        },
+        {
+          "competencia": "2026-06",
+          "entrega": "2026-07-15",
+          "versao": 1,
+          "patrimonio_liquido": "130088054.97",
+          "cotas_emitidas": "1575760",
+          "valor_patrimonial_cota": "82.5557540298015"
+        },
+        {
+          "competencia": "2026-07",
+          "entrega": "2026-08-13",
+          "versao": 1,
+          "patrimonio_liquido": "129171961.58",
+          "cotas_emitidas": "1575760",
+          "valor_patrimonial_cota": "81.9743879651724"
+        },
+        {
+          "competencia": "2026-08",
+          "entrega": "2026-09-15",
+          "versao": 1,
+          "patrimonio_liquido": "127263324.61",
+          "cotas_emitidas": "1575760",
+          "valor_patrimonial_cota": "80.7631394438239"
+        },
+        {
+          "competencia": "2026-09",
+          "entrega": "2026-10-14",
+          "versao": 1,
+          "patrimonio_liquido": "126431792.11",
+          "cotas_emitidas": "1575760",
+          "valor_patrimonial_cota": "80.2354369383662"
+        },
+        {
+          "competencia": "2026-10",
+          "entrega": "2026-11-13",
+          "versao": 1,
+          "patrimonio_liquido": "121157050.62",
+          "cotas_emitidas": "1575760",
+          "valor_patrimonial_cota": "76.8880099888308"
+        },
+        {
+          "competencia": "2026-11",
+          "entrega": "2026-12-15",
+          "versao": 1,
+          "patrimonio_liquido": "122487202.39",
+          "cotas_emitidas": "1575760",
+          "valor_patrimonial_cota": "77.7321434672793"
+        }
+      ]
+    },
+    {
+      "siico": "6360",
+      "cnpj": "31887401000139",
+      "informes": [
+        {
+          "competencia": "2026-01",
+          "entrega": "2026-02-12",
+          "versao": 1,
+          "patrimonio_liquido": "60138241.01",
+          "cotas_emitidas": "690040",
+          "valor_patrimonial_cota": "87.1518187496377"
+        },
+        {
+          "competencia": "2026-02",
+          "entrega": "2026-03-12",
+          "versao": 1,
+          "patrimonio_liquido": "60330551.47",
+          "cotas_emitidas": "690040",
+          "valor_patrimonial_cota": "87.43051340502"
+        },
+        {
+          "competencia": "2026-03",
+          "entrega": "2026-04-08",
+          "versao": 1,
+          "patrimonio_liquido": "59138382.01",
+          "cotas_emitidas": "690040",
+          "valor_patrimonial_cota": "85.7028317343922"
+        },
+        {
+          "competencia": "2026-04",
+          "entrega": "2026-05-14",
+          "versao": 1,
+          "patrimonio_liquido": "59631896.97",
+          "cotas_emitidas": "690040",
+          "valor_patrimonial_cota": "86.4180293461249"
+        },
+        {
+          "competencia": "2026-05",
+          "entrega": "2026-06-15",
+          "versao": 1,
+          "patrimonio_liquido": "58358289.75",
+          "cotas_emitidas": "690040",
+          "valor_patrimonial_cota": "84.5723287780419"
+        },
+        {
+          "competencia": "2026-06",
+          "entrega": "2026-07-15",
+          "versao": 1,
+          "patrimonio_liquido": "56882901.75",
+          "cotas_emitidas": "690040",
+          "valor_patrimonial_cota": "82.4342092487392"
+        },
+        {
+          "competencia": "2026-07",
+          "entrega": "2026-08-13",
+          "versao": 1,
+          "patrimonio_liquido": "56609417.52",
+          "cotas_emitidas": "690040",
+          "valor_patrimonial_cota": "82.0378782679265"
+        },
+        {
+          "competencia": "2026-08",
+          "entrega": "2026-09-15",
+          "versao": 1,
+          "patrimonio_liquido": "55821999.92",
+          "cotas_emitidas": "690040",
+          "valor_patrimonial_cota": "80.8967594922034"
+        },
+        {
+          "competencia": "2026-09",
+          "entrega": "2026-10-14",
+          "versao": 1,
+          "patrimonio_liquido": "55149529.21",
+          "cotas_emitidas": "690040",
+          "valor_patrimonial_cota": "79.9222207553185"
+        },
+        {
+          "competencia": "2026-10",
+          "entrega": "2026-11-13",
+          "versao": 1,
+          "patrimonio_liquido": "53103504.49",
+          "cotas_emitidas": "690040",
+          "valor_patrimonial_cota": "76.9571394266999"
+        },
+        {
+          "competencia": "2026-11",
+          "entrega": "2026-12-15",
+          "versao": 1,
+          "patrimonio_liquido": "53971049.9",
+          "cotas_emitidas": "690040",
+          "valor_patrimonial_cota": "78.2143787316677"
+        }
+      ]
+    },
+    {
+      "siico": "6589",
+      "cnpj": "42066916000194",
+      "informes": [
+        {
+          "competencia": "2026-01",
+          "entrega": "2026-02-13",
+          "versao": 2,
+          "patrimonio_liquido": "181146099.51",
+          "cotas_emitidas": "2057726",
+          "valor_patrimonial_cota": "88.0321770294004"
+        },
+        {
+          "competencia": "2026-02",
+          "entrega": "2026-03-13",
+          "versao": 1,
+          "patrimonio_liquido": "181098668.76",
+          "cotas_emitidas": "2057726",
+          "valor_patrimonial_cota": "88.0091269488746"
+        },
+        {
+          "competencia": "2026-03",
+          "entrega": "2026-04-15",
+          "versao": 1,
+          "patrimonio_liquido": "177418144.18",
+          "cotas_emitidas": "2057726",
+          "valor_patrimonial_cota": "86.2204900846857"
+        },
+        {
+          "competencia": "2026-04",
+          "entrega": "2026-05-15",
+          "versao": 2,
+          "patrimonio_liquido": "177398158.18",
+          "cotas_emitidas": "2057726",
+          "valor_patrimonial_cota": "86.2107774212893"
+        },
+        {
+          "competencia": "2026-05",
+          "entrega": "2026-06-15",
+          "versao": 1,
+          "patrimonio_liquido": "171101290.36",
+          "cotas_emitidas": "2057726",
+          "valor_patrimonial_cota": "83.1506674649589"
+        },
+        {
+          "competencia": "2026-06",
+          "entrega": "2026-07-15",
+          "versao": 1,
+          "patrimonio_liquido": "165148639.6",
+          "cotas_emitidas": "2057726",
+          "valor_patrimonial_cota": "80.2578378268049"
+        },
+        {
+          "competencia": "2026-07",
+          "entrega": "2026-08-14",
+          "versao": 2,
+          "patrimonio_liquido": "161887542.95",
+          "cotas_emitidas": "2057726",
+          "valor_patrimonial_cota": "78.6730317593304"
+        },
+        {
+          "competencia": "2026-08",
+          "entrega": "2026-09-15",
+          "versao": 1,
+          "patrimonio_liquido": "158757649.02",
+          "cotas_emitidas": "2057726",
+          "valor_patrimonial_cota": "77.1519867173764"
+        },
+        {
+          "competencia": "2026-09",
+          "entrega": "2026-10-15",
+          "versao": 1,
+          "patrimonio_liquido": "156677845.71",
+          "cotas_emitidas": "2057726",
+          "valor_patrimonial_cota": "76.1412577330509"
+        },
+        {
+          "competencia": "2026-10",
+          "entrega": "2026-11-13",
+          "versao": 1,
+          "patrimonio_liquido": "149067847.78",
+          "cotas_emitidas": "2057726",
+          "valor_patrimonial_cota": "72.4430015366477"
+        },
+        {
+          "competencia": "2026-11",
+          "entrega": "2026-12-15",
+          "versao": 1,
+          "patrimonio_liquido": "149454958.12",
+          "cotas_emitidas": "2057726",
+          "valor_patrimonial_cota": "72.6311268458483"
+        }
+      ]
+    }
+  ]
+}

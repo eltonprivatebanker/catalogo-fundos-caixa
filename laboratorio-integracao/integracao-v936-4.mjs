@@ -1,5 +1,5 @@
 // V936.3: publicação parcial controlada, sem modificar as linhas financeiras legadas.
-import {mountPeriodWorkspace} from './telas-periodos-v936-4.mjs';
+import {mountPeriodWorkspace} from './telas-periodos-v936-6.mjs';
 const root=document.documentElement;
 const mode=new URLSearchParams(location.search).get('financeiro');
 const active=mode===null||mode==='periodos';
@@ -21,7 +21,7 @@ function place(){
 }
 async function launch(host){
  try{
-  const [css,html]=await Promise.all([sameOrigin('./telas-periodos-v936-3-1.css'),sameOrigin('./telas-periodos-v936-3-1.html')]);
+  const [css,html]=await Promise.all([sameOrigin('./telas-periodos-v936-6.css'),sameOrigin('./telas-periodos-v936-3-1.html')]);
   const shadow=host.attachShadow({mode:'open'}),style=document.createElement('style');
   style.textContent=css;shadow.append(style);
   const template=document.createElement('template');template.innerHTML=html;shadow.append(template.content);
