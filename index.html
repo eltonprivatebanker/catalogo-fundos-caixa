@@ -13,8 +13,9 @@
  #comparOverlay.open[data-r284-flat] #comparTable .r295-value[data-tone="positive"]{color:var(--r284-mint,#55d6a6)!important}
  #comparOverlay.open[data-r284-flat] #comparTable .r295-value[data-tone="negative"]{color:#f18a99!important}
  #comparOverlay.open[data-r284-flat] #comparTable .r295-name{font:550 11.5px/1.35 Inter,system-ui,sans-serif!important;color:var(--r284-text)!important;overflow-wrap:anywhere!important;white-space:normal!important;min-width:0!important}
- #comparOverlay.open[data-r284-flat] #comparTable .r295-delta{font:500 10.5px/1.35 Inter,system-ui,sans-serif!important;color:var(--r284-muted)!important;text-align:right!important;white-space:nowrap!important;font-variant-numeric:tabular-nums!important}
  #comparOverlay.open[data-r284-flat] #comparTable .r295-no-delta{grid-column:1/-1!important}
+ #comparOverlay.open[data-r284-flat] #comparTable .r296-detail{grid-column:1/-1!important;font:500 11px/1.3 Inter,system-ui,sans-serif!important;color:var(--r284-muted)!important;white-space:normal!important;text-align:left!important}
+ #comparOverlay.open[data-r284-flat] #comparTable .r296-risk{border-top:1px solid var(--r284-line)!important;padding:8px 0 2px!important;margin:0!important;font:500 11px/1.4 Inter,system-ui,sans-serif!important;color:var(--r284-muted)!important;white-space:normal!important;text-align:left!important}
 }}
 </style>
 
@@ -12579,7 +12580,7 @@ function organize(body,n){
  const categoryRow=r291Row('category','Categoria',currentHeaders),documentRow=r291Row('documents','Documentos',currentHeaders);
  state.cad.push(categoryRow,documentRow);bands.push(categoryRow,documentRow);state.cad.forEach(row=>row.setAttribute('data-r294-cad-source',''));
  for(const [name,items,collapsible] of groups){
-  if(collapsible){const summary=element('tr');summary.dataset.r284Summary='';const cell=element('td');cell.colSpan=n+1;const panel=element('section');panel.className='r284-summary';panel.setAttribute('aria-label','Destaques por critério');cell.append(panel);summary.append(cell);bands.push(summary);body.append(summary);state.summary=panel;}
+  if(collapsible){const summary=element('tr');summary.dataset.r284Summary='';const cell=element('td');cell.colSpan=n+1;const panel=element('section');panel.className='r284-summary';panel.setAttribute('aria-label','Principais destaques');cell.append(panel);summary.append(cell);bands.push(summary);body.append(summary);state.summary=panel;}
   const header=band(name,n+1,collapsible);bands.push(header);body.append(header);
   for(const row of items){row.setAttribute('data-mc880-row','');if(collapsible)row.toggleAttribute('data-mc880-collapsed',!cadastro);body.append(row);if(collapsible&&row===rows[1]&&siartRow){siartRow.toggleAttribute('data-mc880-collapsed',!cadastro);body.append(siartRow);}}
   if(collapsible){
@@ -12605,52 +12606,84 @@ function renderR284Summary(headers){
  const winners=criteria.map(i=>{const cells=Array.from(rows[i].cells).slice(1);if(cells.filter(valid).length<2)return -1;const found=cells.map((c,j)=>valid(c)&&c.querySelector('.ct-best-trophy-v757')&&!c.hasAttribute('data-mc880-tie')?j:-1).filter(j=>j>=0);return found.length===1?found[0]:-1;});
  for(const i of [5,6,7])for(const cell of Array.from(rows[i].cells).slice(1)){const raw=val(cell).replace(/\s/g,'').replace('%','').replace(/\./g,'').replace(',','.').replace('−','-');const numeric=valid(cell)&&raw!==''&&Number.isFinite(Number(raw));cell.toggleAttribute('data-r284-positive',numeric&&Number(raw)>0);cell.toggleAttribute('data-r289-negative',numeric&&Number(raw)<0);}
  for(const cell of Array.from(rows[0].cells).slice(1)){const value=cell.querySelector('.ct-cell-text-v728');if(value){const kind=String(val(cell)).trim().toLowerCase();if(/^(conservador|moderado|arrojado|agressivo)$/.test(kind)){if(value.dataset.r284Risk!==kind)value.dataset.r284Risk=kind;}else value.removeAttribute('data-r284-risk');}}
- // R295: scan the leading indicator, not a paragraph per fund. Keep the existing winner rules.
- const labels={7:'Maior retorno · 12M',8:'Maior % CDI · 12M',6:'Maior retorno · ano',5:'Maior retorno · mês',3:'Menor taxa adm. (a.a.)',4:'Menor aplicação',9:'Cotização mais rápida',10:'Pagamento mais rápido'};
- const numberFormat=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
- const currencyFormat=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
- const numeric=(raw,i)=>{
-  const t=String(raw||'').trim().replace(/\u2212/g,'-').replace(/\s/g,'');
-  const m=i===4?t.match(/^R\$([+-]?\d+(?:\.\d{3})*(?:,\d+)?)$/i):i===9||i===10?t.match(/^D\+(\d+)$/i):t.match(/^([+-]?\d+(?:\.\d{3})*(?:,\d+)?)%(?:a\.a\.)?$/i);
-  if(!m)return NaN;return Number(m[1].replace(/\./g,'').replace(',','.'));
+ // R296: three decision-oriented highlights, plus neutral risk classification.
+ const cells=i=>Array.from(rows[i].cells).slice(1);
+ const names=headers.map((header,j)=>clean(header.querySelector('.ct-fundo-doc-label-v755,.ct-fundo-nome')?.textContent).replace(/\s*[↗→]\s*$/,'').trim()||'Fundo '+(j+1));
+ const shown=cell=>val(cell).replace(/\s+%/g,'%').replace(/\s*a\.a\.$/i,'');
+ const percent=raw=>{
+  const t=String(raw||'').replace(/\u2212/g,'-').replace(/\s/g,'');
+  const m=t.match(/^([+-]?\d+(?:\.\d{3})*(?:,\d+)?)%(?:a\.a\.)?$/i);
+  return m?Number(m[1].replace(/\./g,'').replace(',','.')):NaN;
  };
- const data=[7,8,6,5,3,4,9,10].flatMap(i=>{
-  const j=winners[criteria.indexOf(i)];if(j<0||!headers[j])return [];
-  const cells=Array.from(rows[i].cells).slice(1),winner=cells[j];
-  const value=val(winner).replace(/\s+%/g,'%').replace(/\s*a\.a\.$/i,'');
-  const name=clean(headers[j].querySelector('.ct-fundo-doc-label-v755,.ct-fundo-nome')?.textContent).replace(/\s*[↗→]\s*$/,'').trim()||'Fundo '+(j+1);
-  const leader=numeric(value,i),others=cells.flatMap((cell,k)=>k!==j&&valid(cell)?[{number:numeric(val(cell),i),cell}]:[]);
-  const isLower=[3,4,9,10].includes(i);
-  let delta='';
-  if(Number.isFinite(leader)&&others.length&&others.every(item=>Number.isFinite(item.number))){
-   const runner=others.reduce((best,item)=>isLower?(item.number<best.number?item:best):(item.number>best.number?item:best));
-   const gap=isLower?runner.number-leader:leader-runner.number;
-   // Distinct displayed dates cannot be presented as a like-for-like performance gap.
-   const sameRef=![5,6,7,8].includes(i)||String(winner.querySelector('.radar-ref')?.textContent||'').trim()===String(runner.cell.querySelector('.radar-ref')?.textContent||'').trim();
-   if(gap>0.000001&&sameRef){
-    if(i===4)delta='−'+currencyFormat.format(gap)+' vs 2º';
-    else if(i===9||i===10)delta='−'+gap+' '+(gap===1?'dia':'dias')+' vs 2º';
-    else if(gap>=0.005)delta=(isLower?'−':'+')+numberFormat.format(gap)+' p.p. vs 2º';
-   }
+ const term=raw=>{
+  const m=String(raw||'').trim().match(/^D\s*\+\s*(\d+)\s*(?:\((du|dc)\))?$/i);
+  return m?{days:Number(m[1]),unit:(m[2]||'').toLowerCase()}:null;
+ };
+ const termDisplay=raw=>{const t=term(raw);return t&&t.days===0?'D+0':raw;};
+ const lead=i=>{
+  const entries=cells(i).flatMap((cell,j)=>valid(cell)?[{cell,j,raw:shown(cell)}]:[]);
+  if(entries.length<2)return null;
+  const isTerm=i===9||i===10,parsed=entries.map(e=>isTerm?term(e.raw):percent(e.raw));
+  const allNumeric=parsed.every(x=>isTerm?x!==null:Number.isFinite(x));
+  const units=isTerm&&allNumeric?new Set(parsed.filter(x=>x.days!==0).map(x=>x.unit)):new Set();
+  if(isTerm&&(!allNumeric||units.size>1))return null;
+  const j=winners[criteria.indexOf(i)];
+  if(allNumeric){
+   const nums=parsed.map(x=>isTerm?x.days:x),best=i===7?Math.max(...nums):Math.min(...nums);
+   const bestEntries=entries.filter((e,k)=>nums[k]===best);
+   // Prefer the original unique winner; resolve genuine equal displayed values without inventing a sole leader.
+   if(bestEntries.length===1&&j!==bestEntries[0].j)return null;
+   const matched=bestEntries.map(e=>e.j);
+   return {indices:matched,value:isTerm?termDisplay(bestEntries[0].raw):bestEntries[0].raw,count:entries.length};
   }
-  const tone=[5,6,7].includes(i)&&Number.isFinite(leader)?leader<0?'negative':leader>0?'positive':'neutral':'neutral';
-  return [{label:labels[i],value,name,delta,tone}];
- });
- const sig=JSON.stringify(data);if(state.summary.dataset.signature===sig)return;
+  if(j<0)return null;
+  return {indices:[j],value:shown(cells(i)[j]),count:entries.length};
+ };
+ const nameFor=indices=>indices.length===1?names[indices[0]]:indices.length===headers.length?'Todos os fundos':'Empate · '+indices.length+' fundos';
+ const shared=(i,indices)=>{
+  const group=indices.map(j=>cells(i)[j]);
+  if(!group.every(valid))return '';
+  const values=group.map(c=>i===9||i===10?termDisplay(shown(c)):shown(c));
+  return values.every(v=>v===values[0])?values[0]:'';
+ };
+ const data=[];
+ const returns=lead(7);
+ if(returns){
+  const cdi=shared(8,returns.indices),num=percent(returns.value);
+  const refs=Array.from(new Set(cells(7).filter(valid).map(c=>String(c.querySelector('.radar-ref')?.textContent||'').trim()).filter(Boolean)));
+  const cdiDatesAgree=returns.indices.every(j=>String(cells(7)[j].querySelector('.radar-ref')?.textContent||'').trim()===String(cells(8)[j].querySelector('.radar-ref')?.textContent||'').trim());
+  const ratio=cdi&&cdiDatesAgree?cdi+' do CDI':'';
+  const details=[ratio,refs.length>1?'Referências distintas':'',returns.count<headers.length?returns.count+' de '+headers.length+' com dados':''].filter(Boolean).join(' · ');
+  data.push({label:'Maior retorno · 12M',value:returns.value,name:nameFor(returns.indices),detail:details,tone:num<0?'negative':num>0?'positive':'neutral'});
+ }
+ const fee=lead(3);
+ if(fee)data.push({label:'Menor taxa de administração',value:fee.value+' a.a.',name:nameFor(fee.indices),detail:fee.count<headers.length?fee.count+' de '+headers.length+' com dados':'',tone:'neutral'});
+ const payment=lead(10),quote=lead(9);
+ if(payment){
+  // Payment is the key liquidity indicator; never add or conflate different settlement periods.
+  const q=shared(9,payment.indices),both=!!q&&q===payment.value&&!!quote&&payment.indices.every(j=>quote.indices.includes(j));
+  data.push({label:both?'Resgate mais rápido':'Pagamento mais rápido',value:payment.value,name:nameFor(payment.indices),detail:[both?'Cotização e pagamento':q?'Cotização: '+q:'',payment.count<headers.length?payment.count+' de '+headers.length+' com dados':''].filter(Boolean).join(' · '),tone:'neutral'});
+ }else if(quote)data.push({label:'Cotização mais rápida',value:quote.value,name:nameFor(quote.indices),detail:'Pagamento: consulte a tabela',tone:'neutral'});
+ const riskCounts=new Map();
+ for(const cell of cells(0)){const raw=clean(val(cell));const label=/^(conservador|moderado|arrojado|agressivo|baixo|médio|medio|alto|muito alto)$/i.test(raw)?raw[0].toLocaleUpperCase('pt-BR')+raw.slice(1).toLocaleLowerCase('pt-BR'):'Não informado';riskCounts.set(label,(riskCounts.get(label)||0)+1);}
+ const risks=Array.from(riskCounts);
+ const riskText=risks.length===1?risks[0][0]==='Não informado'?'Risco: não informado':'Risco: '+risks[0][0]+' em todos os fundos':risks.length?'Risco: '+risks.map(([label,count])=>label+' ('+count+')').join(' · '):'';
+ const sig=JSON.stringify([data,riskText]);if(state.summary.dataset.signature===sig)return;
  state.summary.dataset.signature=sig;
- const title=element('h3','DESTAQUES POR CRITÉRIO');
- if(!data.length){const note=element('p','Nenhum líder isolado entre os fundos selecionados.');note.className='r294-no-winners';state.summary.replaceChildren(title,note);return;}
+ const title=element('h3','PRINCIPAIS DESTAQUES');
  const list=element('div');list.className='r295-highlights';list.setAttribute('role','list');
  for(const item of data){
   const row=element('div');row.className='r295-highlight';row.setAttribute('role','listitem');
   const metric=element('span',item.label);metric.className='r295-metric';
   const value=element('strong',item.value);value.className='r295-value';value.dataset.tone=item.tone;
-  const name=element('span',item.name);name.className='r295-name'+(item.delta?'':' r295-no-delta');
-  row.append(metric,value,name);
-  if(item.delta){const delta=element('span',item.delta);delta.className='r295-delta';delta.title='Diferença em relação ao segundo melhor valor do critério entre os selecionados';row.append(delta);}
-  list.append(row);
+  const name=element('span',item.name);name.className='r295-name r295-no-delta';
+  row.append(metric,value);
+  if(item.detail){const detail=element('span',item.detail);detail.className='r296-detail';row.append(detail);}
+  row.append(name);list.append(row);
  }
- state.summary.replaceChildren(title,list);
+ if(!data.length){const note=element('p','Dados insuficientes para destacar diferenças.');note.className='r294-no-winners';list.append(note);}
+ const risk=element('p',riskText);risk.className='r296-risk';
+ state.summary.replaceChildren(title,list,...(riskText?[risk]:[]));
 }
 function extraCard(grid,key,label,value,detail){
  if(grid.querySelector('[data-mc880-added="'+key+'"]'))return;
