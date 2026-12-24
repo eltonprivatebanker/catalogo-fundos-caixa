@@ -1060,6 +1060,7 @@ const mc297Names=new Map([
 ]);
 function mc297Key(raw){return String(raw??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim().replace(/\s+(?:RESP LTDA|RESPONSABILIDADE LIMITADA)$/,'').trim();}
 function mc297DisplayName(full,row){
+ if(typeof window.__radarMobileFundNameR300==='function')return window.__radarMobileFundNameR300(full,row);
  const alias=mc297Names.get(mc297Key(row?.Fundo))||mc297Names.get(mc297Key(full));
  if(alias)return alias;
  try{if(row&&typeof catalogShortFundNameV594==='function')return mc121Name(catalogShortFundNameV594(row.Fundo)||full);}catch(e){}
