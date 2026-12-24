@@ -7796,7 +7796,7 @@ function radarNativeDate(row,p){
  const b=window.__radarNativeBridgeV9369;
  if(!b)return '';
  const t=b.financial(v921Code(row.codfundo)).periodos[p];
- return t?.referenciaBR?'<small class="radar-ref" data-period="'+p+'">'+t.referenciaBR+'</small>':'';
+ return t?.referenciaBR?'<span class="radar-ref" data-period="'+p+'">'+t.referenciaBR+'</span>':'';
 }
 function v93295RankRows(rows){
  const b=window.__radarNativeBridgeV9369;

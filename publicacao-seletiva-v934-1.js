@@ -135,6 +135,14 @@ function note(parent,q,cls=""){
  el.dataset.signature=signature;el.dataset.siico=q.siico;el.dataset.dataCota=q.data;el.dataset.dataSerie=q.serie;
  const strong=document.createElement("strong");strong.textContent="Cota CVM "+short(q.data)+": "+money(q.cota);
  const small=document.createElement("span");small.textContent="Rentab. "+short(q.serie)+" · em conferência";
+ const native=window.__radarNativeBridgeV9369;
+ if(native){
+  const f=native.financial(q.siico);
+  small.textContent="Cota publicada "+short(q.serie)+" · "+money(String(f.cotaPublicada.valor));
+  el.replaceChildren(strong,small);
+  el.title="Cota observada em "+br(q.data)+" · Cota publicada em "+br(q.serie)+". Consulte a data de cada retorno.";
+  return;
+ }
  el.replaceChildren(strong,small);
  el.title="Cota pontual CVM de "+br(q.data)+" · "+q.cota.replace(".",",")+" · "+(q.subclasse?"subclasse "+q.subclasse+" · ":"")+"Rentabilidades e CDI da série de "+br(q.serie)+" · prévia não homologada; não usar para contratação.";
 }

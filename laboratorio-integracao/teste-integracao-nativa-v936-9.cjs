@@ -17,10 +17,17 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  await p.screenshot({path:process.argv[3]+'/'+width+'-'+name+'.png'});
  };
  await inspect('catalogo');
+ if(mobile){
+ const card=p.locator('#mobileFundCards .fund-card-mobile').first();
+ await card.waitFor();
+ assert.equal(await card.locator('[data-period="12m"]').first().textContent(),'21/12/2026');
+ }
  if(!mobile){
  await p.locator('#searchInput').fill('7990');
  await p.waitForFunction(()=>filtered.length===1&&String(filtered[0].codfundo).endsWith('7990'));
  await inspect('busca');
+ assert.ok(!(await p.locator('#tableBody').innerText()).includes('Rentab. 08/12'));
+ assert.ok((await p.locator('#tableBody').innerText()).includes('Cota publicada 08/12'));
  const row=p.locator('#tableBody tr[data-idx]').first();
  assert.equal(await row.locator('[data-period="dia"]').first().textContent(),'21/12/2026');
  assert.equal(await row.locator('[data-period="ano"]').count(),0);
@@ -28,6 +35,15 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  }
  for(const [route,id] of [['comparador','comparWorkspaceV723'],['rankings','rankingsSection']]){
  await p.evaluate(r=>location.hash=r,route);await p.locator('#'+id).waitFor();await p.waitForTimeout(450);await inspect(route);
+ if(route==='comparador'){
+ await p.evaluate(()=>{for(const id of ['5395','5397']){const i=allRows.findIndex(r=>String(r.codfundo)===id);comparToggle(i,allRows[i],null)}abrirComparador()});
+ await p.waitForTimeout(450);
+ await inspect('comparacao');
+ const body=await p.locator('#comparTable').evaluate(t=>t.textContent);
+ console.log('comparacao',body.slice(0,700));
+ assert.equal(await p.evaluate(()=>comparSet.size),2);
+ await p.evaluate(()=>{if(typeof fecharComparador==='function')fecharComparador()});
+ }
  }
  const check=await p.evaluate(()=>{const b=window.__radarNativeBridgeV9369,rs=['5395','5397'].map(id=>allRows.find(r=>String(r.codfundo)===id));return [b.compare(rs,'mes').comparavel,b.compare(rs,'ano').comparavel,b.groups('dia')[0].total]});
  assert.deepEqual(check,[true,false,199]);await p.close();
