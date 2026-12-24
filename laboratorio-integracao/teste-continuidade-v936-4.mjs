@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {gunzipSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
+import {CYCLE} from './ciclo-periodos-v936-3.mjs';
+import {connectPeriods} from './ponte-periodos-v936-3.mjs';
+import {verifyPublication} from './autorizacao-publicacao-v936-3.mjs';
+import {buildPeriodView} from './modelo-periodos-v935-8.mjs';
+import {composePeriodPayload,mergeVerifiedPeriods,rowFromVerifiedLegacy} from './continuidade-periodos-v936-4.mjs';
+const lab=new URL('./',import.meta.url),P=['dia','mes','ano','12m'];
+const raw=path=>readFileSync(new URL(path,lab));
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const pkg=raw('dados-periodos-v936-3.b64');
+assert.equal(sha(pkg),CYCLE.sha256_b64);
+const decoded=gunzipSync(Buffer.from(pkg.toString().trim(),'base64'));
+assert.equal(sha(decoded),CYCLE.sha256_payload);
+const approved=JSON.parse(decoded);
+const currentRaw=raw('previa-seletiva-v933-4/run-51269828033-1/previa-dinamica-v932-9-5.json');
+assert.equal(sha(currentRaw),CYCLE.sha256_financeiro_publicado);
+const current=JSON.parse(currentRaw);
+const priorRaw=raw('previa-seletiva-v933-4/run-50998299860-1/previa-dinamica-v932-9-5.json');
+assert.equal(sha(priorRaw),'21ad6d0fd81e91a798565f3267e795f003b3754ea220613d6553920bc548690f');
+const prior=JSON.parse(priorRaw);
+const connected=connectPeriods(approved,current,{hash:CYCLE.sha256_financeiro_publicado});
+verifyPublication(CYCLE,connected.summary);
+assert.throws(()=>mergeVerifiedPeriods(approved,current,current),/sem avanço/);
+const olds=new Map(prior.registros.map(r=>[r.siico,r]));
+// Cenário de teste: utiliza apenas valores reais de 18/12 e as 26 referências
+// independentes de 21/12 já aprovadas. Nenhuma cotação é inventada ou publicada.
+const start=composePeriodPayload(approved,approved.registros.map(r=>{
+ const old=olds.get(r.siico);
+ return old.data_referencia_financeira===r.cota_publicada.data?structuredClone(r):rowFromVerifiedLegacy(r,old);
+}));
+const result=mergeVerifiedPeriods(start,prior,current);
+assert.equal(result.summary.fundos,210);
+assert.equal(result.summary.fundos_avancados,173);
+assert.equal(result.summary.referencia_cvm,'2026-12-21');
+const expectedAdvances=current.registros.filter(r=>r.data_referencia_financeira>(olds.get(r.siico).data_referencia_financeira||'')).reduce((n,r)=>n+P.filter(p=>r.registro_fonte.rentabilidades[p].status==='calculado_preliminar').length,0);
+assert.equal(result.summary.periodos_avancados,expectedAdvances);
+assert.deepEqual(result.payload.resumo.referencias_por_periodo,approved.resumo.referencias_por_periodo);
+for(const row of approved.registros.filter(r=>r.estado==='simulacao_parcial'))assert.deepEqual(result.view.getFund(row.siico),row);
+assert.throws(()=>mergeVerifiedPeriods(approved,current,prior),/Avanço sem nova referência/);
+const corrupted=structuredClone(current);corrupted.registros[0].registro_fonte.cnpj_caixa='00000000000000';
+assert.throws(()=>mergeVerifiedPeriods(start,prior,corrupted),/Identidade divergente/);
+const lost=structuredClone(current);const x=lost.registros.find(r=>r.siico==='5395');
+Object.assign(x.registro_fonte.rentabilidades.dia,{status:'indisponivel',retorno_pct:null,percentual_cdi:null,cdi_pct:null});
+assert.throws(()=>mergeVerifiedPeriods(start,prior,lost),/perda do período/);
+console.log('CONTINUIDADE: avanço real 18/12 → 21/12, 26 fundos com períodos independentes intactos, perdas e identidade divergente bloqueadas.',JSON.stringify(result.summary),JSON.stringify(result.payload.resumo.referencias_por_periodo));

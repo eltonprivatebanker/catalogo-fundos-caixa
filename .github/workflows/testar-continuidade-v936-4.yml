@@ -1,0 +1,45 @@
+name: V936.4 - Continuidade financeira sem regressao
+on:
+  push:
+    branches: [validacao-continuidade-v936-4]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validar transicao com evidencias reais e integridade nominal
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/v9364/screens
+          node laboratorio-integracao/teste-continuidade-v936-4.mjs | tee /tmp/v9364/continuidade.txt
+          node laboratorio-integracao/teste-ponte-periodos-v936-3.mjs
+          V9361_OUT=/tmp/v9364/exporte.xlsx node laboratorio-integracao/teste-comercial-v936-3.mjs
+      - name: Reproduzir pipeline existente e validar interface nova e legado
+        env:
+          NODE_PATH: /tmp/v9364-browser/node_modules
+        run: |
+          set -euo pipefail
+          python laboratorio-integracao/preparar-publicacao-v934-1.py | tee /tmp/v9364/publicacao.txt
+          npm install --prefix /tmp/v9364-browser playwright@1.58.2
+          /tmp/v9364-browser/node_modules/.bin/playwright install --with-deps chromium
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/v9364/server.log 2>&1 &
+          trap 'kill $! || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
+          node laboratorio-integracao/teste-publicacao-v934-1.cjs | tee /tmp/v9364/publicacao-browser.txt
+          node laboratorio-integracao/teste-interface-continuidade-v936-4.cjs http://127.0.0.1:8765/ /tmp/v9364/screens | tee /tmp/v9364/interface.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: validacao-continuidade-v936-4
+          path: /tmp/v9364
+          retention-days: 14

@@ -13,7 +13,18 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
   const p=await c.newPage();
   const scripts=[];
   p.on("request",r=>{if(r.resourceType()==="script")scripts.push(new URL(r.url()).pathname.split("/").pop());});
-  await p.goto(root+"#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
+  // Primeiro valida o catálogo efetivamente público, com continuidade por período.
+  await p.goto(root+"#catalogo",{waitUntil:"domcontentloaded"});
+  const host=p.locator("#v936-host");
+  await host.locator('#workspace').waitFor({state:"visible",timeout:60000});
+  assert.equal(await host.getAttribute("data-ready"),"true");
+  assert.equal(await host.locator(".version-bar").count(),0);
+  assert.match(await host.locator("#catalog-results").innerText(),/210 fundos/);
+  assert.equal(await p.evaluate(()=>window.__V936_AUDIT__.hash),ptr.sha256_payload);
+  assert.equal(await p.evaluate(()=>window.__V936_AUDIT__.referencia_cvm),dates[0]);
+  // Os seletores abaixo pertencem à interface legada e são exercitados no modo explícito.
+  scripts.length=0;
+  await p.goto(root+"?financeiro=atual#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
   assert.equal(scripts.filter(s=>s==="publicacao-seletiva-v934-1.js").length,1);
   assert.ok(!scripts.includes("previa-v933-bootstrap.js"));
   const s=await p.evaluate(()=>{
@@ -36,7 +47,7 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
    assert.equal(await p.evaluate(()=>window.__v933Load?.mode),"atual");
    assert.equal(await p.evaluate(()=>window.__V932_AUDIT__.snapshotHash),preview.sha256_payload);
    await p.route("**/publicacao-v934/atual.json",r=>r.fulfill({status:503,body:"teste"}));
-   await p.goto(root+"?teste=reserva#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
+   await p.goto(root+"?financeiro=atual&teste=reserva#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
    assert.equal(await p.evaluate(()=>window.__v934Reserva),true);
    assert.equal(await p.evaluate(()=>window.__V932_AUDIT__.snapshotHash),reserve.sha256_payload);
    scripts.length=0;
@@ -234,7 +245,7 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
   assert.equal(await p.evaluate(()=>window.__v933Load?.mode),"atual");
   assert.equal(await p.evaluate(()=>window.__V932_AUDIT__.snapshotHash),preview.sha256_payload);
   await p.route("**/publicacao-v934/atual.json",r=>r.fulfill({status:503,body:"teste"}));
-  await p.goto(root+"?teste=reserva#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
+  await p.goto(root+"?financeiro=atual&teste=reserva#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
   assert.equal(await p.evaluate(()=>window.__v934Reserva),true);assert.equal(await p.evaluate(()=>window.__V932_AUDIT__.snapshotHash),reserve.sha256_payload);
   assert.ok((await p.locator("#v934Notice span").textContent()).includes("Base de reserva"));
   assert.equal(await p.locator("#v934Notice span").isVisible(),true);
@@ -247,4 +258,5 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
  }
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});
+
 

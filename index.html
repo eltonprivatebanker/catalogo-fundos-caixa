@@ -4906,7 +4906,7 @@ html body #sec-fundos #mainTable#mainTable td.col-fundo a.fundo-cell-name .deskt
    if(document.documentElement.dataset.v875View!=='catalogo')location.hash='catalogo';
    window.dispatchEvent(new Event('radar-v936-home-query'));return true;
   };
-  import('./laboratorio-integracao/integracao-v936-3-1.mjs').catch(function(e){
+  import('./laboratorio-integracao/integracao-v936-4.mjs').catch(function(e){
    console.error('[V936]',e);
    const fail=()=>{const s=document.createElement('section');s.id='v936-host';s.setAttribute('role','alert');s.textContent='Dados indisponíveis no momento. ';const a=document.createElement('a');a.href='?financeiro=atual#catalogo';a.textContent='Consultar a base anterior';s.append(a);(document.getElementById('v877-stage')||document.body).prepend(s);};
    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fail,{once:true});else fail();
