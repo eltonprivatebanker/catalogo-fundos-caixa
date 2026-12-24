@@ -1,0 +1,48 @@
+<div class="container">
+ <div id="load-status" role="status" class="load-status">Carregando dados dos fundos…</div>
+ <div id="workspace" hidden>
+  <section id="catalogo" class="screen" aria-labelledby="catalog-title">
+   <div class="page-heading"><div><h1 id="catalog-title">Catálogo de fundos</h1><p>Referência mais recente: <strong id="cycle-date">—</strong></p></div></div>
+   <div class="toolbar catalog-tools">
+    <label class="search-label"><span>Buscar fundo</span><input type="search" id="catalog-search" placeholder="Nome, SIART, CNPJ ou benchmark" autocomplete="off"></label>
+    <label class="catalog-category-label"><span>Categoria</span><select id="catalog-category"><option value="">Todas</option></select></label>
+    <label><span>Período da referência</span><select id="catalog-period"><option value="dia">No dia</option><option value="mes">No mês</option><option value="ano">No ano</option><option value="12m">12 meses</option></select></label>
+    <label><span>Data da rentabilidade</span><select id="catalog-date"></select></label>
+   </div>
+   <div class="category-chips" id="catalog-category-chips" role="group" aria-label="Categorias"></div>
+   <div class="quick-filters" id="catalog-quick" role="group" aria-label="Filtros rápidos"></div>
+   <details class="commercial-filters" id="catalog-commercial"><summary>Filtros avançados <span class="filter-count" id="catalog-filter-count"></span></summary><div class="commercial-grid" id="catalog-commercial-fields"></div><div class="filter-footer"><span id="catalog-filter-error" role="status"></span><button class="link-btn" id="catalog-commercial-reset">Limpar filtros comerciais</button></div></details>
+   <div class="export-actions" aria-label="Exportar catalog"><button data-export="catalog:csv">CSV</button><button data-export="catalog:xlsx">Excel</button><button data-export="catalog:print">Imprimir / PDF</button><span id="catalog-export-status" role="status"></span></div>
+   <div class="catalog-actions"><div class="results-line"><span id="catalog-results" aria-live="polite"></span><button class="link-btn" id="catalog-reset">Limpar filtros</button></div><div class="sort-row"><label for="catalog-sort">Ordenar por</label><select id="catalog-sort"><option value="default">Referência mais recente</option><option value="name">Nome A–Z</option><option value="min-asc">Menor aplicação inicial</option><option value="min-desc">Maior aplicação inicial</option></select><label for="catalog-size" class="size-label">Exibir</label><select id="catalog-size" aria-label="Quantidade por página"><option value="5">5</option><option value="10" selected>10</option><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></div></div>
+   <div id="catalog-list"></div>
+   <div class="paging"><button id="previous">Anterior</button><span id="page-info"></span><button id="next">Próxima</button></div>
+  </section>
+  <section id="comparador" class="screen" aria-labelledby="compare-title" hidden>
+   <div class="page-heading"><div><h1 id="compare-title">Comparador de fundos</h1><p>Comparação por intervalo de rentabilidade</p></div><div class="head-count" id="compare-count"></div></div>
+   <div class="toolbar compare-tools">
+    <label class="search-label"><span>Localizar fundo</span><input type="search" id="compare-search" placeholder="Nome ou SIART" autocomplete="off"></label>
+    <label class="picker"><span>Selecionar fundo</span><select id="compare-pick"></select></label>
+    <button id="compare-add" class="primary">+ Adicionar fundo</button><button id="compare-clear" class="link-btn">Limpar seleção</button>
+   </div>
+   <details class="commercial-filters" id="compare-commercial"><summary>Filtros comerciais <span class="filter-count" id="compare-filter-count"></span></summary><div class="commercial-grid" id="compare-commercial-fields"></div><div class="filter-footer"><span id="compare-filter-error" role="status"></span><button class="link-btn" id="compare-commercial-reset">Limpar filtros comerciais</button></div></details>
+   <div class="export-actions" aria-label="Exportar compare"><button data-export="compare:csv">CSV</button><button data-export="compare:xlsx">Excel</button><button data-export="compare:print">Imprimir / PDF</button><span id="compare-export-status" role="status"></span></div>
+   <div id="compare-notice" class="compare-notice" role="status" aria-live="polite"></div>
+   <div id="compare-content"></div>
+  </section>
+  <section id="rankings" class="screen" aria-labelledby="rank-title" hidden>
+   <div class="page-heading"><div><h1 id="rank-title">Rankings</h1><p>Fundos com intervalos equivalentes</p></div><div class="head-count" id="rank-count"></div></div>
+   <div class="toolbar rank-tools">
+    <label><span>Período</span><select id="rank-period"><option value="dia">No dia</option><option value="mes">No mês</option><option value="ano">No ano</option><option value="12m">12 meses</option></select></label>
+    <label class="group-picker"><span>Intervalo de referência</span><select id="rank-group"></select></label>
+    <label><span>Categoria</span><select id="rank-category"><option value="">Todas</option></select></label>
+   </div>
+   <div class="quick-filters" id="rank-quick" role="group" aria-label="Filtros rápidos"></div>
+   <details class="commercial-filters" id="rank-commercial"><summary>Filtros comerciais <span class="filter-count" id="rank-filter-count"></span></summary><div class="commercial-grid" id="rank-commercial-fields"></div><div class="filter-footer"><span id="rank-filter-error" role="status"></span><button class="link-btn" id="rank-commercial-reset">Limpar filtros comerciais</button></div></details>
+   <div class="export-actions" aria-label="Exportar rank"><button data-export="rank:csv">CSV</button><button data-export="rank:xlsx">Excel</button><button data-export="rank:print">Imprimir / PDF</button><span id="rank-export-status" role="status"></span></div>
+   <div id="rank-summary" class="results-line"></div>
+   <div id="rank-content"></div>
+  </section>
+  <footer class="footer" id="cycle-footer"></footer>
+ </div>
+</div>
+<dialog id="details" aria-labelledby="detail-title"><div class="dialog-heading"><h2 id="detail-title">Detalhes do fundo</h2><button id="detail-close" aria-label="Fechar detalhes">×</button></div><div id="detail-content"></div></dialog>

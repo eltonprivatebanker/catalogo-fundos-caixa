@@ -25884,7 +25884,8 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
   }
 
   function isDesktopMonthlyV576(){
-    return !window.matchMedia || window.matchMedia('(min-width: 769px)').matches;
+    // Same boundary as the app shell and the mobile monthly-history renderer.
+    return !window.matchMedia || window.matchMedia('(min-width: 821px)').matches;
   }
 
   function getIndexObjectV576(dados, key){
