@@ -7185,8 +7185,8 @@ function buildRowHTML(r,idx){
       const cnpjStr=cnpjFormatado ? `<span class="fundo-cnpj-sub">CNPJ ${htmlAttr(cnpjFormatado)}</span>` : '';
       html+=`<td class="col-fundo"><a href="${url}" target="_blank" rel="noopener" class="fundo-cell-name fundo-cell-name-short-v594" title="${htmlAttr(fullFundName)}" aria-label="${htmlAttr(fullFundName)}">${htmlAttr(displayFundName)}${fbLabel}<svg class="link-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a><div class="fundo-cell-meta"><span class="fundo-cat-badge cat-${catCls}">${catLabel}</span>${cnpjStr}${plStr?`<span class="fundo-pl-sub">${plStr}</span>`:''}</div><small class="v923-fund-source" style="display:block;font-size:10px;opacity:.8;margin-top:3px" title="${htmlAttr(r['Alerta Rentabilidade Defasada']||'Data de referência financeira')}">${htmlAttr(r['Data Rentabilidade Ref']?'Cota: '+r['Data Rentabilidade Ref']+' · '+(r['Fonte Financeira']||'').replace('CAIXA ','').replace(' histórica',''):'Sem cota confirmada')}</small></td>`;return;
     }
-    if(['Variacao Dia (%)','Acum. Mes (%)','Acum. Ano (%)'].includes(h)){html+=pctCell(val,h==='Variacao Dia (%)'?3:2);return;}
-    if(h==='Acum. 12M (%)'){html+=pct12mCell(val,r);return;}
+    if(['Variacao Dia (%)','Acum. Mes (%)','Acum. Ano (%)'].includes(h)){html+=pctCell(val,h==='Variacao Dia (%)'?3:2).replace('</td>',radarNativeDate(r,h==='Variacao Dia (%)'?'dia':h==='Acum. Mes (%)'?'mes':'ano')+'</td>');return;}
+    if(h==='Acum. 12M (%)'){html+=pct12mCell(val,r).replace('</td>',radarNativeDate(r,'12m')+'</td>');return;}
     if(h==='% CDI 12M'){html+=pctCdiCell(r);return;}
     if(h==='Documentos'){
       html+=`<td class="col-docs">${buildDocsCompactos(r)}</td>`;return;
@@ -7792,11 +7792,26 @@ function v932ApplySnapshot(rows,asset,assetHash,snapshot){
 }
 
 let v93295Preview=null;
+function radarNativeDate(row,p){
+ const b=window.__radarNativeBridgeV9369;
+ if(!b)return '';
+ const t=b.financial(v921Code(row.codfundo)).periodos[p];
+ return t?.referenciaBR?'<small class="radar-ref" data-period="'+p+'">'+t.referenciaBR+'</small>':'';
+}
 function v93295RankRows(rows){
+ const b=window.__radarNativeBridgeV9369;
+ if(b){
+  const p=document.getElementById('rankingPeriodSelectV136')?.value||'12m';
+  const group=b.groups(['dia','mes','ano','12m'].includes(p)?p:'12m').find(g=>g.fim===window.__v93295RankDate);
+  if(!group)return [];
+  const ids=new Set(group.siicos);
+  return rows.filter(r=>ids.has(v921Code(r.codfundo)));
+ }
  if(!v93295Preview)return rows;
  return rows.filter(r=>r['Data Rentabilidade Ref']===window.__v93295RankDate.split('-').reverse().join('/'));
 }
 function v93295CompareOK(row){
+ if(window.__radarNativeBridgeV9369)return allRows.includes(row);
  if(!v93295Preview)return true;
  const key=r=>r['Data Rentabilidade Ref'];if(!key(row))return false;
  const ids=[...comparSet.values()].filter(x=>x!==row);
@@ -7856,9 +7871,24 @@ async function carregarDados(){
   catch(e){throw e;}
   allRows=built.rows;
   // V936.9 — conexão diagnóstica da estrutura nativa. Não altera a exibição pública.
-  if(new URLSearchParams(location.search).get('layout')==='validacao-nativa'){
+  if(document.documentElement.hasAttribute('data-radar-native')){
    const mod=await import('./laboratorio-integracao/ponte-layout-nativo-v936-9.mjs');
-   window.__radarNativeBridgeV9369=await mod.loadNativeBridge(allRows,{legacy:v93295Preview,hash:window.__v93295PayloadHash,run:window.__v93295Run,reserve:!!window.__v934Reserva});
+   const bridge=await mod.loadNativeBridge(allRows,{legacy:v93295Preview,hash:window.__v93295PayloadHash,run:window.__v93295Run,reserve:!!window.__v934Reserva});
+   const counts={dia:0,mes:0,ano:0,'12m':0};
+   for(const row of allRows){
+    const info={date:bridge.quotes(row).publicada?.data,periods:{}};
+    for(const [p,[field]] of Object.entries(v927Periods)){
+     const t=bridge.period(row,p);
+     row[field]=t.disponivel?Number(t.valor).toLocaleString('pt-BR',{useGrouping:false,maximumFractionDigits:20}):'';
+     if(t.disponivel){
+      counts[p]++;
+      info.periods[p]={base:t.base,fim:t.referencia,retorno:Number(t.valor),cdi:Number(t.cdi),ratio:Number(t.percentualCDI),dias:t.diasCDI};
+     }
+    }
+    if(info.date)v927CdiMap.set(v927CdiKey(row),info);
+   }
+   applied.counts=counts;
+   window.__radarNativeBridgeV9369=bridge;
   }
   for(const r of allRows){const x=v9328Info(r);if(x?.tipo==='diario')r['Alerta Rentabilidade Defasada']=v9328Line(r)+' · não homologado.';else if(x)r['Alerta Rentabilidade Defasada']=v9328Line(r)+' · sem retorno diário.';}
   if(conferencia){for(const r of allRows){const x=applied.byCode.get(v921Code(r.codfundo));const anchors=x?.asset?.ancoras||[];if(x?.cota_data_comum!=null&&(!anchors.some(a=>a.status==='exata')||anchors.some(a=>a.status==='divergente'))){r['Alerta Rentabilidade Defasada']='CVM · prévia não homologada · ressalva histórica: revisar antes de usar.';}}}
@@ -10545,12 +10575,12 @@ document.addEventListener('DOMContentLoaded', function(){
       <div class="fund-card-performance-v68" aria-label="Rentabilidade do fundo">
         <div class="fund-card-performance-title-v68">Desempenho</div>
         <div class="fund-card-perf-short-v68">
-          <span class="fund-card-perf-chip-v68"><small>Dia</small><strong class="${diaInfo.cls}">${diaInfo.txt}</strong></span>
-          <span class="fund-card-perf-chip-v68"><small>Mês</small><strong class="${mesInfo.cls}">${mesInfo.txt}</strong></span>
-          <span class="fund-card-perf-chip-v68"><small>Ano</small><strong class="${anoInfo.cls}">${anoInfo.txt}</strong></span>
+          <span class="fund-card-perf-chip-v68"><small>Dia</small><strong class="${diaInfo.cls}">${diaInfo.txt}</strong>${radarNativeDate(r,"dia")}</span>
+          <span class="fund-card-perf-chip-v68"><small>Mês</small><strong class="${mesInfo.cls}">${mesInfo.txt}</strong>${radarNativeDate(r,"mes")}</span>
+          <span class="fund-card-perf-chip-v68"><small>Ano</small><strong class="${anoInfo.cls}">${anoInfo.txt}</strong>${radarNativeDate(r,"ano")}</span>
         </div>
         <div class="fund-card-perf-highlight-v68">
-          <span class="fund-card-perf-main-v68"><small>12 meses</small><strong class="${m12Info.cls}">${m12Info.txt}</strong></span>
+          <span class="fund-card-perf-main-v68"><small>12 meses</small><strong class="${m12Info.cls}">${m12Info.txt}</strong>${radarNativeDate(r,"12m")}</span>
           <span class="fund-card-perf-main-v68 cdi"><small>% CDI 12M</small><strong class="${ratioCdi.cls}">${ratioCdi.txt}</strong></span>
         </div>
       </div>
@@ -12655,7 +12685,11 @@ function abrirComparador(){
   thead += '</tr></thead>';
 
   let tbody = '<tbody>';
+  const nativeBridge=window.__radarNativeBridgeV9369;
+  const nativeCompatible=p=>!nativeBridge||nativeBridge.compare(fundos,p).comparavel;
   campos.forEach(campo=>{
+    const period=Object.keys(v927Periods).find(p=>v927Periods[p][0]===campo.perfKey)||(campo.tipo.includes('cdi')?'12m':null);
+    const compatible=!period||nativeCompatible(period);
     const vals = fundos.map(r=>campo.val ? campo.val(r) : NaN);
     const validos = vals.filter(v=>!isNaN(v));
     const best = validos.length && campo.better ? (campo.better==='min' ? Math.min(...validos) : Math.max(...validos)) : NaN;
@@ -12671,9 +12705,9 @@ function abrirComparador(){
 
     tbody += `<tr${rowClass}><td class="ct-campo">${groupV757}<span class="ct-indicator-label-v757">${campo.label}${helpV757}</span></td>`;
     fundos.forEach((r,i)=>{
-      const txt  = campo.key(r);
+      const txt  = compatible?campo.key(r)+(period?radarNativeDate(r,period):''):'<span title="Períodos diferentes ou indisponíveis">—</span>';
       const vn   = vals[i];
-      const isBest = !isNaN(vn) && vn===best && bestCount===1;
+      const isBest = compatible && !isNaN(vn) && vn===best && bestCount===1;
       let valCls = campo.tipo.includes('pct') ? cls(r[campo.perfKey||'Acum. 12M (%)']) : (campo.tipo==='cdi'?(vn>=100?'pos':vn>=80?'':vn>0?'neg':''):'');
       const destCls = campo.tipo.includes('dest') ? ' dest' : '';
       const bestCls = isBest ? ' ct-best-v731' : '';
@@ -12714,12 +12748,12 @@ function abrirComparador(){
     });
     const ha12MCompletoV782 = fundosCom12MCompletoV782.length > 0;
 
-    const idx12 = winnerIndex(r=>{
+    const idx12 = !nativeCompatible('12m')?-1:winnerIndex(r=>{
       if(sem12MComparV782(r)) return NaN;
       return pctNum(r['Acum. 12M (%)']);
     }, 'max');
     const idxFee = winnerIndex(r=>pctNum(r['Taxa Adm (%)']), 'min');
-    const idxCdi = winnerIndex(r=>{
+    const idxCdi = !nativeCompatible('12m')?-1:winnerIndex(r=>{
       if(sem12MComparV782(r)) return NaN;
       return v927CdiRatio(r)??NaN;
     }, 'max');
