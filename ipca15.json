@@ -13,24 +13,18 @@
     }
   },
   "atual": {
+    "competencia": "202612",
+    "mensal": 0.67,
+    "acumulado_ano": 5.08,
+    "acumulado_12m": 5.08
+  },
+  "anterior": {
     "competencia": "202611",
     "mensal": 0.22,
     "acumulado_ano": 4.38,
     "acumulado_12m": 4.64
   },
-  "anterior": {
-    "competencia": "202610",
-    "mensal": 0.32,
-    "acumulado_ano": 4.15,
-    "acumulado_12m": 4.62
-  },
   "historico": [
-    {
-      "competencia": "202412",
-      "mensal": 0.34,
-      "acumulado_ano": 4.71,
-      "acumulado_12m": 4.71
-    },
     {
       "competencia": "202501",
       "mensal": 0.11,
@@ -168,7 +162,13 @@
       "mensal": 0.22,
       "acumulado_ano": 4.38,
       "acumulado_12m": 4.64
+    },
+    {
+      "competencia": "202612",
+      "mensal": 0.67,
+      "acumulado_ano": 5.08,
+      "acumulado_12m": 5.08
     }
   ],
-  "gerado_em_utc": "2026-11-26T22:37:45.841486Z"
+  "gerado_em_utc": "2026-12-24T19:37:03.003023Z"
 }
