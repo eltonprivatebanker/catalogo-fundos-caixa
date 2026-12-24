@@ -1,0 +1,1502 @@
+{
+  "versao": "936.5",
+  "modo": "triagem_interna_sem_publicacao",
+  "referencia": "2026-12-21",
+  "coleta_posterior_run": 51488028066,
+  "origem_sha256": {
+    "base_periodos_codificada": "1b36326d9bb9a10861a14ad1da36b6403576fdd1cd39baf23275d39824ca2902",
+    "prova_periodos": "1a1322de83e159dae4917eecd17f899d951fd876cccd9def0dcbafaec16b0d9f",
+    "candidato_oficial": "114c905960323b48935debc0d729cb42e0a055c3506a638168a7562b04a09479",
+    "triagem_documental": "527e55535bdbf978096210644c7d7b8b2375b68e03083995f3f670d0ee19f2ea"
+  },
+  "cobertura": {
+    "dia": {
+      "2026-12-21": 199,
+      "2026-12-08": 5,
+      "indisponivel": 6
+    },
+    "mes": {
+      "2026-12-21": 199,
+      "2026-12-08": 5,
+      "indisponivel": 6
+    },
+    "ano": {
+      "2026-12-21": 157,
+      "2026-12-08": 26,
+      "indisponivel": 27
+    },
+    "12m": {
+      "2026-12-21": 157,
+      "2026-12-08": 26,
+      "indisponivel": 27
+    }
+  },
+  "prioridades": {
+    "P1_ciclo_curto_bloqueado": 5,
+    "P2_apenas_ancoras": 13,
+    "P3_eventos_historicos": 9,
+    "P4_identidade": 3,
+    "P5_fonte_FII": 3,
+    "P6_historico_insuficiente": 20
+  },
+  "indisponiveis_ano_12m": {
+    "cotas_localizadas_experimental": 21,
+    "identidade_pendente": 3,
+    "fonte_especifica_necessaria_FII": 3
+  },
+  "registros": [
+    {
+      "siico": "5842",
+      "nome": "CAIXA BRASIL ETF IBOVESPA FIF ACOES - RESP LTDA",
+      "cnpj_financeiro": "15154236000150",
+      "subclasse": "",
+      "periodos_defasados": [
+        "dia",
+        "mes",
+        "ano",
+        "12m"
+      ],
+      "periodos_indisponiveis": [],
+      "primeira_cota_observada": "2025-11-03",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivos_periodos_defasados": {
+        "dia": [
+          "documento_prioritario_pendente"
+        ],
+        "mes": [
+          "documento_prioritario_pendente"
+        ],
+        "ano": [
+          "documento_prioritario_pendente",
+          "salto_historico_no_intervalo_sem_autorizacao"
+        ],
+        "12m": [
+          "documento_prioritario_pendente",
+          "salto_historico_no_intervalo_sem_autorizacao"
+        ]
+      },
+      "ancoras_para_conciliar": [],
+      "pares_para_revisar": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "evidencia": "coincide_asset"
+        }
+      ],
+      "documentos": [
+        {
+          "data": "2026-12-03",
+          "tipo": "FATO RELEV",
+          "estado": "acesso_ou_extracao_indisponivel"
+        }
+      ],
+      "prioridade": "P1_ciclo_curto_bloqueado"
+    },
+    {
+      "siico": "6994",
+      "nome": "CAIXA EXPERT VERDE AM ACOES FIC FIF ACOES - RESP LTDA",
+      "cnpj_financeiro": "30068071000197",
+      "subclasse": "",
+      "periodos_defasados": [
+        "dia",
+        "mes",
+        "ano",
+        "12m"
+      ],
+      "periodos_indisponiveis": [],
+      "primeira_cota_observada": "2025-11-03",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivos_periodos_defasados": {
+        "dia": [
+          "documento_prioritario_pendente"
+        ],
+        "mes": [
+          "documento_prioritario_pendente"
+        ],
+        "ano": [
+          "documento_prioritario_pendente",
+          "ancora_pendente_no_intervalo",
+          "salto_historico_no_intervalo_sem_autorizacao"
+        ],
+        "12m": [
+          "documento_prioritario_pendente",
+          "ancora_pendente_no_intervalo",
+          "salto_historico_no_intervalo_sem_autorizacao"
+        ]
+      },
+      "ancoras_para_conciliar": [
+        "2026-11-17"
+      ],
+      "pares_para_revisar": [
+        {
+          "base": "2026-10-02",
+          "fim": "2026-10-05",
+          "evidencia": "nao_reconciliado"
+        },
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "evidencia": "nao_reconciliado"
+        }
+      ],
+      "documentos": [
+        {
+          "data": "2025-12-02",
+          "tipo": "FATO RELEV",
+          "estado": "acesso_ou_extracao_indisponivel"
+        }
+      ],
+      "prioridade": "P1_ciclo_curto_bloqueado"
+    },
+    {
+      "siico": "7876",
+      "nome": "CAIXA FIC FOF SMART LONG BIAS MM RESP LTDA",
+      "cnpj_financeiro": "51408950000190",
+      "subclasse": "",
+      "periodos_defasados": [
+        "dia",
+        "mes",
+        "ano",
+        "12m"
+      ],
+      "periodos_indisponiveis": [],
+      "primeira_cota_observada": "2025-11-03",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivos_periodos_defasados": {
+        "dia": [
+          "documento_prioritario_pendente"
+        ],
+        "mes": [
+          "documento_prioritario_pendente"
+        ],
+        "ano": [
+          "documento_prioritario_pendente",
+          "ancora_pendente_no_intervalo",
+          "salto_historico_no_intervalo_sem_autorizacao"
+        ],
+        "12m": [
+          "documento_prioritario_pendente",
+          "ancora_pendente_no_intervalo",
+          "salto_historico_no_intervalo_sem_autorizacao"
+        ]
+      },
+      "ancoras_para_conciliar": [
+        "2026-11-17"
+      ],
+      "pares_para_revisar": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "evidencia": "nao_reconciliado"
+        }
+      ],
+      "documentos": [
+        {
+          "data": "2026-10-23",
+          "tipo": "AGO",
+          "estado": "acesso_ou_extracao_indisponivel"
+        }
+      ],
+      "prioridade": "P1_ciclo_curto_bloqueado"
+    },
+    {
+      "siico": "7980",
+      "nome": "CAIXA EXPERT HASHDEX NASDAQ CRYPTO INDEX FIC FIF MM - RESP LTDA",
+      "cnpj_financeiro": "62769135000173",
+      "subclasse": "",
+      "periodos_defasados": [
+        "dia",
+        "mes",
+        "ano",
+        "12m"
+      ],
+      "periodos_indisponiveis": [],
+      "primeira_cota_observada": "2025-11-03",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivos_periodos_defasados": {
+        "dia": [
+          "documento_prioritario_pendente"
+        ],
+        "mes": [
+          "documento_prioritario_pendente"
+        ],
+        "ano": [
+          "documento_prioritario_pendente",
+          "ancora_pendente_no_intervalo",
+          "salto_historico_no_intervalo_sem_autorizacao"
+        ],
+        "12m": [
+          "documento_prioritario_pendente",
+          "ancora_pendente_no_intervalo",
+          "salto_historico_no_intervalo_sem_autorizacao"
+        ]
+      },
+      "ancoras_para_conciliar": [
+        "2026-11-17"
+      ],
+      "pares_para_revisar": [
+        {
+          "base": "2026-02-04",
+          "fim": "2026-02-05",
+          "evidencia": "nao_reconciliado"
+        }
+      ],
+      "documentos": [
+        {
+          "data": "2025-11-26",
+          "tipo": "FATO RELEV",
+          "estado": "acesso_ou_extracao_indisponivel"
+        },
+        {
+          "data": "2025-12-23",
+          "tipo": "FATO RELEV",
+          "estado": "acesso_ou_extracao_indisponivel"
+        },
+        {
+          "data": "2026-01-16",
+          "tipo": "FATO RELEV",
+          "estado": "acesso_ou_extracao_indisponivel"
+        },
+        {
+          "data": "2026-05-22",
+          "tipo": "FATO RELEV",
+          "estado": "acesso_ou_extracao_indisponivel"
+        },
+        {
+          "data": "2026-06-18",
+          "tipo": "FATO RELEV",
+          "estado": "acesso_ou_extracao_indisponivel"
+        },
+        {
+          "data": "2026-07-01",
+          "tipo": "FATO RELEV",
+          "estado": "acesso_ou_extracao_indisponivel"
+        },
+        {
+          "data": "2026-11-24",
+          "tipo": "FATO RELEV",
+          "estado": "acesso_ou_extracao_indisponivel"
+        }
+      ],
+      "prioridade": "P1_ciclo_curto_bloqueado"
+    },
+    {
+      "siico": "8515",
+      "nome": "CAIXA IMPULSO DEBENT INCENT FIF RF LP - SINGULAR",
+      "cnpj_financeiro": "68258527000154",
+      "subclasse": "7TMPF1787344237",
+      "periodos_defasados": [
+        "dia",
+        "mes"
+      ],
+      "periodos_indisponiveis": [
+        "ano",
+        "12m"
+      ],
+      "primeira_cota_observada": "2026-08-26",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivo_indisponibilidade": {
+        "ano": "historico_insuficiente",
+        "12m": "historico_insuficiente"
+      },
+      "motivos_periodos_defasados": {
+        "dia": [
+          "menos_de_duas_ancoras_exatas"
+        ],
+        "mes": [
+          "menos_de_duas_ancoras_exatas"
+        ]
+      },
+      "ancoras_para_conciliar": [
+        "2026-11-13",
+        "2026-11-12",
+        "2026-10-30"
+      ],
+      "pares_para_revisar": [],
+      "documentos": [
+        {
+          "data": "2026-08-21",
+          "tipo": "SGF APENDICE",
+          "estado": "texto_extraido_pendente_parecer"
+        }
+      ],
+      "prioridade": "P1_ciclo_curto_bloqueado"
+    },
+    {
+      "siico": "5911",
+      "nome": "CAIXA EXPERT BTG PACTUAL X 10 FIC FF MM LP - RESP LTDA",
+      "cnpj_financeiro": "17433039000103",
+      "subclasse": "",
+      "periodos_defasados": [
+        "ano",
+        "12m"
+      ],
+      "periodos_indisponiveis": [],
+      "primeira_cota_observada": "2025-11-03",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivos_periodos_defasados": {
+        "ano": [
+          "ancora_pendente_no_intervalo"
+        ],
+        "12m": [
+          "ancora_pendente_no_intervalo"
+        ]
+      },
+      "ancoras_para_conciliar": [
+        "2026-11-17"
+      ],
+      "pares_para_revisar": [],
+      "documentos": [],
+      "prioridade": "P2_apenas_ancoras"
+    },
+    {
+      "siico": "5954",
+      "nome": "CAIXA FIC FOF SMART MULTIESTRATEGIA MM RESP LTDA",
+      "cnpj_financeiro": "18007710000109",
+      "subclasse": "",
+      "periodos_defasados": [
+        "ano",
+        "12m"
+      ],
+      "periodos_indisponiveis": [],
+      "primeira_cota_observada": "2025-11-03",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivos_periodos_defasados": {
+        "ano": [
+          "ancora_pendente_no_intervalo"
+        ],
+        "12m": [
+          "ancora_pendente_no_intervalo"
+        ]
+      },
+      "ancoras_para_conciliar": [
+        "2026-11-17"
+      ],
+      "pares_para_revisar": [],
+      "documentos": [],
+      "prioridade": "P2_apenas_ancoras"
+    },
+    {
+      "siico": "6475",
+      "nome": "CAIXA EXPERT SPX NIMITZ FIC FIF MM - RESP LTDA",
+      "cnpj_financeiro": "34660453000166",
+      "subclasse": "",
+      "periodos_defasados": [
+        "ano",
+        "12m"
+      ],
+      "periodos_indisponiveis": [],
+      "primeira_cota_observada": "2025-11-03",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivos_periodos_defasados": {
+        "ano": [
+          "ancora_pendente_no_intervalo"
+        ],
+        "12m": [
+          "ancora_pendente_no_intervalo"
+        ]
+      },
+      "ancoras_para_conciliar": [
+        "2026-11-17"
+      ],
+      "pares_para_revisar": [],
+      "documentos": [],
+      "prioridade": "P2_apenas_ancoras"
+    },
+    {
+      "siico": "6479",
+      "nome": "CAIXA FIC FIF FUNCIONARIOS ESTRATEGIA LIVRE MM LP RESP LTDA",
+      "cnpj_financeiro": "35536472000148",
+      "subclasse": "",
+      "periodos_defasados": [
+        "ano",
+        "12m"
+      ],
+      "periodos_indisponiveis": [],
+      "primeira_cota_observada": "2025-11-03",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivos_periodos_defasados": {
+        "ano": [
+          "ancora_pendente_no_intervalo"
+        ],
+        "12m": [
+          "ancora_pendente_no_intervalo"
+        ]
+      },
+      "ancoras_para_conciliar": [
+        "2026-11-17"
+      ],
+      "pares_para_revisar": [],
+      "documentos": [],
+      "prioridade": "P2_apenas_ancoras"
+    },
+    {
+      "siico": "6518",
+      "nome": "CAIXA FIC FIF MULTIGESTOR GLOBAL EQUITIES IE MM RESP LTDA",
+      "cnpj_financeiro": "39528038000177",
+      "subclasse": "",
+      "periodos_defasados": [
+        "ano",
+        "12m"
+      ],
+      "periodos_indisponiveis": [],
+      "primeira_cota_observada": "2025-11-03",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivos_periodos_defasados": {
+        "ano": [
+          "ancora_pendente_no_intervalo"
+        ],
+        "12m": [
+          "ancora_pendente_no_intervalo"
+        ]
+      },
+      "ancoras_para_conciliar": [
+        "2026-11-17",
+        "2026-11-16"
+      ],
+      "pares_para_revisar": [],
+      "documentos": [],
+      "prioridade": "P2_apenas_ancoras"
+    },
+    {
+      "siico": "6535",
+      "nome": "CAIXA EXPERT GIANT ZARATHUSTRA FIC FIF MM - RESP LTDA",
+      "cnpj_financeiro": "40209061000188",
+      "subclasse": "",
+      "periodos_defasados": [
+        "ano",
+        "12m"
+      ],
+      "periodos_indisponiveis": [],
+      "primeira_cota_observada": "2025-11-03",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivos_periodos_defasados": {
+        "ano": [
+          "ancora_pendente_no_intervalo"
+        ],
+        "12m": [
+          "ancora_pendente_no_intervalo"
+        ]
+      },
+      "ancoras_para_conciliar": [
+        "2026-11-17"
+      ],
+      "pares_para_revisar": [],
+      "documentos": [],
+      "prioridade": "P2_apenas_ancoras"
+    },
+    {
+      "siico": "7874",
+      "nome": "CAIXA FIC FOF SMART MACRO MM LP RESP LTDA",
+      "cnpj_financeiro": "51408514000111",
+      "subclasse": "",
+      "periodos_defasados": [
+        "ano",
+        "12m"
+      ],
+      "periodos_indisponiveis": [],
+      "primeira_cota_observada": "2025-11-03",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivos_periodos_defasados": {
+        "ano": [
+          "ancora_pendente_no_intervalo"
+        ],
+        "12m": [
+          "ancora_pendente_no_intervalo"
+        ]
+      },
+      "ancoras_para_conciliar": [
+        "2026-11-17"
+      ],
+      "pares_para_revisar": [],
+      "documentos": [],
+      "prioridade": "P2_apenas_ancoras"
+    },
+    {
+      "siico": "7875",
+      "nome": "CAIXA EXPERT PIMCO INCOME IE FIC FIF MM LP - RESP LTDA",
+      "cnpj_financeiro": "51659921000100",
+      "subclasse": "",
+      "periodos_defasados": [
+        "ano",
+        "12m"
+      ],
+      "periodos_indisponiveis": [],
+      "primeira_cota_observada": "2025-11-03",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivos_periodos_defasados": {
+        "ano": [
+          "ancora_pendente_no_intervalo"
+        ],
+        "12m": [
+          "ancora_pendente_no_intervalo"
+        ]
+      },
+      "ancoras_para_conciliar": [
+        "2026-11-17"
+      ],
+      "pares_para_revisar": [],
+      "documentos": [],
+      "prioridade": "P2_apenas_ancoras"
+    },
+    {
+      "siico": "7880",
+      "nome": "CAIXA FIC FIF FOF SMART CRED PRIV MM LP RESP LTDA",
+      "cnpj_financeiro": "51943346000164",
+      "subclasse": "",
+      "periodos_defasados": [
+        "ano",
+        "12m"
+      ],
+      "periodos_indisponiveis": [],
+      "primeira_cota_observada": "2025-11-03",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivos_periodos_defasados": {
+        "ano": [
+          "ancora_pendente_no_intervalo"
+        ],
+        "12m": [
+          "ancora_pendente_no_intervalo"
+        ]
+      },
+      "ancoras_para_conciliar": [
+        "2026-11-17"
+      ],
+      "pares_para_revisar": [],
+      "documentos": [],
+      "prioridade": "P2_apenas_ancoras"
+    },
+    {
+      "siico": "7931",
+      "nome": "CAIXA FIF FIC EXPERT SULAMERICA RF CRED PRI LP - RESP LTDA",
+      "cnpj_financeiro": "58113332000162",
+      "subclasse": "",
+      "periodos_defasados": [
+        "ano",
+        "12m"
+      ],
+      "periodos_indisponiveis": [],
+      "primeira_cota_observada": "2025-11-03",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivos_periodos_defasados": {
+        "ano": [
+          "ancora_pendente_no_intervalo"
+        ],
+        "12m": [
+          "ancora_pendente_no_intervalo"
+        ]
+      },
+      "ancoras_para_conciliar": [
+        "2026-11-17"
+      ],
+      "pares_para_revisar": [],
+      "documentos": [],
+      "prioridade": "P2_apenas_ancoras"
+    },
+    {
+      "siico": "7940",
+      "nome": "CAIXA EXPERT ABSOLUTE CRETA FIC FIF RF CRED PRIV LP - RESP LTDA",
+      "cnpj_financeiro": "59861817000105",
+      "subclasse": "",
+      "periodos_defasados": [
+        "ano",
+        "12m"
+      ],
+      "periodos_indisponiveis": [],
+      "primeira_cota_observada": "2025-11-03",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivos_periodos_defasados": {
+        "ano": [
+          "ancora_pendente_no_intervalo"
+        ],
+        "12m": [
+          "ancora_pendente_no_intervalo"
+        ]
+      },
+      "ancoras_para_conciliar": [
+        "2026-11-17"
+      ],
+      "pares_para_revisar": [],
+      "documentos": [],
+      "prioridade": "P2_apenas_ancoras"
+    },
+    {
+      "siico": "7978",
+      "nome": "CAIXA EXPERT RB ASSET CDI DEB INC FIC FIF RF CRED PRIV - RESP LTDA",
+      "cnpj_financeiro": "62890286000185",
+      "subclasse": "",
+      "periodos_defasados": [
+        "ano",
+        "12m"
+      ],
+      "periodos_indisponiveis": [],
+      "primeira_cota_observada": "2025-11-03",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivos_periodos_defasados": {
+        "ano": [
+          "ancora_pendente_no_intervalo"
+        ],
+        "12m": [
+          "ancora_pendente_no_intervalo"
+        ]
+      },
+      "ancoras_para_conciliar": [
+        "2026-11-17"
+      ],
+      "pares_para_revisar": [],
+      "documentos": [],
+      "prioridade": "P2_apenas_ancoras"
+    },
+    {
+      "siico": "7987",
+      "nome": "CAIXA EXPERT VOX DESENV SUSTENTAVEL IS RF CRED PRIV LP - RESP LTDA",
+      "cnpj_financeiro": "63455348000193",
+      "subclasse": "",
+      "periodos_defasados": [
+        "ano",
+        "12m"
+      ],
+      "periodos_indisponiveis": [],
+      "primeira_cota_observada": "2025-11-14",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivos_periodos_defasados": {
+        "ano": [
+          "ancora_pendente_no_intervalo"
+        ],
+        "12m": [
+          "ancora_pendente_no_intervalo"
+        ]
+      },
+      "ancoras_para_conciliar": [
+        "2026-11-17"
+      ],
+      "pares_para_revisar": [],
+      "documentos": [],
+      "prioridade": "P2_apenas_ancoras"
+    },
+    {
+      "siico": "5397",
+      "nome": "CAIXA FIF ACOES CONSTRUCAO CIVIL RESP LTDA",
+      "cnpj_financeiro": "10551375000101",
+      "subclasse": "",
+      "periodos_defasados": [
+        "ano",
+        "12m"
+      ],
+      "periodos_indisponiveis": [],
+      "primeira_cota_observada": "2025-11-03",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivos_periodos_defasados": {
+        "ano": [
+          "salto_historico_no_intervalo_sem_autorizacao"
+        ],
+        "12m": [
+          "salto_historico_no_intervalo_sem_autorizacao"
+        ]
+      },
+      "ancoras_para_conciliar": [],
+      "pares_para_revisar": [
+        {
+          "base": "2026-10-02",
+          "fim": "2026-10-05",
+          "evidencia": "falta_par_na_fonte_complementar"
+        },
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "evidencia": "coincide_asset"
+        }
+      ],
+      "documentos": [],
+      "prioridade": "P3_eventos_historicos"
+    },
+    {
+      "siico": "5563",
+      "nome": "CAIXA EXPERT VINCI VALOR RPPS FIC FIF ACOES - RESP LTDA",
+      "cnpj_financeiro": "14507699000195",
+      "subclasse": "",
+      "periodos_defasados": [
+        "ano",
+        "12m"
+      ],
+      "periodos_indisponiveis": [],
+      "primeira_cota_observada": "2025-11-03",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivos_periodos_defasados": {
+        "ano": [
+          "salto_historico_no_intervalo_sem_autorizacao"
+        ],
+        "12m": [
+          "salto_historico_no_intervalo_sem_autorizacao"
+        ]
+      },
+      "ancoras_para_conciliar": [],
+      "pares_para_revisar": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "evidencia": "divergencia_asset"
+        }
+      ],
+      "documentos": [],
+      "prioridade": "P3_eventos_historicos"
+    },
+    {
+      "siico": "5567",
+      "nome": "CAIXA FIF ACOES CONSUMO RESP LTDA",
+      "cnpj_financeiro": "10577512000179",
+      "subclasse": "",
+      "periodos_defasados": [
+        "ano",
+        "12m"
+      ],
+      "periodos_indisponiveis": [],
+      "primeira_cota_observada": "2025-11-03",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivos_periodos_defasados": {
+        "ano": [
+          "salto_historico_no_intervalo_sem_autorizacao"
+        ],
+        "12m": [
+          "salto_historico_no_intervalo_sem_autorizacao"
+        ]
+      },
+      "ancoras_para_conciliar": [],
+      "pares_para_revisar": [
+        {
+          "base": "2026-10-02",
+          "fim": "2026-10-05",
+          "evidencia": "falta_par_na_fonte_complementar"
+        },
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "evidencia": "coincide_asset"
+        }
+      ],
+      "documentos": [],
+      "prioridade": "P3_eventos_historicos"
+    },
+    {
+      "siico": "5902",
+      "nome": "CAIXA FIF INDEXA OURO MULTIMERCADO LP - RESP LTDA",
+      "cnpj_financeiro": "16916060000199",
+      "subclasse": "",
+      "periodos_defasados": [
+        "ano",
+        "12m"
+      ],
+      "periodos_indisponiveis": [],
+      "primeira_cota_observada": "2025-11-03",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivos_periodos_defasados": {
+        "ano": [
+          "salto_historico_no_intervalo_sem_autorizacao"
+        ],
+        "12m": [
+          "salto_historico_no_intervalo_sem_autorizacao"
+        ]
+      },
+      "ancoras_para_conciliar": [],
+      "pares_para_revisar": [
+        {
+          "base": "2026-01-29",
+          "fim": "2026-01-30",
+          "evidencia": "falta_par_na_fonte_complementar"
+        }
+      ],
+      "documentos": [],
+      "prioridade": "P3_eventos_historicos"
+    },
+    {
+      "siico": "6160",
+      "nome": "CAIXA EXPERT VINCI VALOR DIVIDENDOS RPPS FIC FIF ACOES - RESP LTDA",
+      "cnpj_financeiro": "15154441000115",
+      "subclasse": "",
+      "periodos_defasados": [
+        "ano",
+        "12m"
+      ],
+      "periodos_indisponiveis": [],
+      "primeira_cota_observada": "2025-11-03",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivos_periodos_defasados": {
+        "ano": [
+          "salto_historico_no_intervalo_sem_autorizacao"
+        ],
+        "12m": [
+          "salto_historico_no_intervalo_sem_autorizacao"
+        ]
+      },
+      "ancoras_para_conciliar": [],
+      "pares_para_revisar": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "evidencia": "divergencia_asset"
+        }
+      ],
+      "documentos": [],
+      "prioridade": "P3_eventos_historicos"
+    },
+    {
+      "siico": "6397",
+      "nome": "CAIXA EXPERT CLARITAS VALOR FIC FIF AÇÕES - RESP LTDA",
+      "cnpj_financeiro": "30068060000107",
+      "subclasse": "",
+      "periodos_defasados": [
+        "ano",
+        "12m"
+      ],
+      "periodos_indisponiveis": [],
+      "primeira_cota_observada": "2025-11-03",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivos_periodos_defasados": {
+        "ano": [
+          "ancora_pendente_no_intervalo",
+          "salto_historico_no_intervalo_sem_autorizacao"
+        ],
+        "12m": [
+          "ancora_pendente_no_intervalo",
+          "salto_historico_no_intervalo_sem_autorizacao"
+        ]
+      },
+      "ancoras_para_conciliar": [
+        "2026-11-17"
+      ],
+      "pares_para_revisar": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "evidencia": "nao_reconciliado"
+        }
+      ],
+      "documentos": [],
+      "prioridade": "P3_eventos_historicos"
+    },
+    {
+      "siico": "6421",
+      "nome": "CAIXA FIC FIF ACOES ACOES MULTIGESTOR RESP LTDA",
+      "cnpj_financeiro": "30068224000104",
+      "subclasse": "",
+      "periodos_defasados": [
+        "ano",
+        "12m"
+      ],
+      "periodos_indisponiveis": [],
+      "primeira_cota_observada": "2025-11-03",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivos_periodos_defasados": {
+        "ano": [
+          "ancora_pendente_no_intervalo",
+          "salto_historico_no_intervalo_sem_autorizacao"
+        ],
+        "12m": [
+          "ancora_pendente_no_intervalo",
+          "salto_historico_no_intervalo_sem_autorizacao"
+        ]
+      },
+      "ancoras_para_conciliar": [
+        "2026-11-17"
+      ],
+      "pares_para_revisar": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "evidencia": "nao_reconciliado"
+        }
+      ],
+      "documentos": [],
+      "prioridade": "P3_eventos_historicos"
+    },
+    {
+      "siico": "6447",
+      "nome": "CAIXA FIF ACOES BANCO DO BRASIL PLUS RESP LTDA",
+      "cnpj_financeiro": "30068271000140",
+      "subclasse": "",
+      "periodos_defasados": [
+        "ano",
+        "12m"
+      ],
+      "periodos_indisponiveis": [],
+      "primeira_cota_observada": "2025-11-03",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivos_periodos_defasados": {
+        "ano": [
+          "salto_historico_no_intervalo_sem_autorizacao"
+        ],
+        "12m": [
+          "salto_historico_no_intervalo_sem_autorizacao"
+        ]
+      },
+      "ancoras_para_conciliar": [],
+      "pares_para_revisar": [
+        {
+          "base": "2026-10-02",
+          "fim": "2026-10-05",
+          "evidencia": "falta_par_na_fonte_complementar"
+        },
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "evidencia": "coincide_asset"
+        },
+        {
+          "base": "2026-11-25",
+          "fim": "2026-11-26",
+          "evidencia": "coincide_anbima_observado"
+        }
+      ],
+      "documentos": [],
+      "prioridade": "P3_eventos_historicos"
+    },
+    {
+      "siico": "6530",
+      "nome": "CAIXA FIF ACOES INDEXA SETOR FINANCEIRO RESP LTDA",
+      "cnpj_financeiro": "40209029000100",
+      "subclasse": "",
+      "periodos_defasados": [
+        "ano",
+        "12m"
+      ],
+      "periodos_indisponiveis": [],
+      "primeira_cota_observada": "2025-11-03",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivos_periodos_defasados": {
+        "ano": [
+          "salto_historico_no_intervalo_sem_autorizacao"
+        ],
+        "12m": [
+          "salto_historico_no_intervalo_sem_autorizacao"
+        ]
+      },
+      "ancoras_para_conciliar": [],
+      "pares_para_revisar": [
+        {
+          "base": "2026-10-02",
+          "fim": "2026-10-05",
+          "evidencia": "falta_par_na_fonte_complementar"
+        },
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "evidencia": "coincide_asset"
+        }
+      ],
+      "documentos": [],
+      "prioridade": "P3_eventos_historicos"
+    },
+    {
+      "siico": "5053",
+      "nome": "CAIXA FIF SEBRAE RF LP - RESP LTDA",
+      "cnpj_financeiro": "03737227000102",
+      "subclasse": "",
+      "periodos_defasados": [],
+      "periodos_indisponiveis": [
+        "dia",
+        "mes",
+        "ano",
+        "12m"
+      ],
+      "primeira_cota_observada": null,
+      "status_financeiro_candidato": "identidade_pendente",
+      "motivo_indisponibilidade": {
+        "dia": "nao_calculado",
+        "mes": "nao_calculado",
+        "ano": "nao_calculado",
+        "12m": "nao_calculado"
+      },
+      "prioridade": "P4_identidade"
+    },
+    {
+      "siico": "7938",
+      "nome": "CAIXA EXPERT ARX IPCA DEB INCENT FIC FIF RF CRED PRIV - RESP LTDA",
+      "cnpj_financeiro": "60138811000185",
+      "subclasse": "",
+      "periodos_defasados": [],
+      "periodos_indisponiveis": [
+        "dia",
+        "mes",
+        "ano",
+        "12m"
+      ],
+      "primeira_cota_observada": null,
+      "status_financeiro_candidato": "identidade_pendente",
+      "motivo_indisponibilidade": {
+        "dia": "nao_calculado",
+        "mes": "nao_calculado",
+        "ano": "nao_calculado",
+        "12m": "nao_calculado"
+      },
+      "prioridade": "P4_identidade"
+    },
+    {
+      "siico": "8512",
+      "nome": "CAIXA EXPERT ARX INCOME FIC ACOES - RESP LTDA",
+      "cnpj_financeiro": "68100663000111",
+      "subclasse": "",
+      "periodos_defasados": [],
+      "periodos_indisponiveis": [
+        "dia",
+        "mes",
+        "ano",
+        "12m"
+      ],
+      "primeira_cota_observada": null,
+      "status_financeiro_candidato": "identidade_pendente",
+      "motivo_indisponibilidade": {
+        "dia": "nao_calculado",
+        "mes": "nao_calculado",
+        "ano": "nao_calculado",
+        "12m": "nao_calculado"
+      },
+      "prioridade": "P4_identidade"
+    },
+    {
+      "siico": "5859",
+      "nome": "CAIXA RIO BRAVO FUNDO DE FII",
+      "cnpj_financeiro": "17098794000170",
+      "subclasse": "",
+      "periodos_defasados": [],
+      "periodos_indisponiveis": [
+        "dia",
+        "mes",
+        "ano",
+        "12m"
+      ],
+      "primeira_cota_observada": null,
+      "status_financeiro_candidato": "fonte_especifica_necessaria_FII",
+      "motivo_indisponibilidade": {
+        "dia": "nao_calculado",
+        "mes": "nao_calculado",
+        "ano": "nao_calculado",
+        "12m": "nao_calculado"
+      },
+      "prioridade": "P5_fonte_FII",
+      "evidencia_nova": "evidencia-fii-mensal-v936-5.json",
+      "competencia_mensal_localizada": "2026-11"
+    },
+    {
+      "siico": "6360",
+      "nome": "CAIXA RIO BRAVO FUNDO DE FII II",
+      "cnpj_financeiro": "31887401000139",
+      "subclasse": "",
+      "periodos_defasados": [],
+      "periodos_indisponiveis": [
+        "dia",
+        "mes",
+        "ano",
+        "12m"
+      ],
+      "primeira_cota_observada": null,
+      "status_financeiro_candidato": "fonte_especifica_necessaria_FII",
+      "motivo_indisponibilidade": {
+        "dia": "nao_calculado",
+        "mes": "nao_calculado",
+        "ano": "nao_calculado",
+        "12m": "nao_calculado"
+      },
+      "prioridade": "P5_fonte_FII",
+      "evidencia_nova": "evidencia-fii-mensal-v936-5.json",
+      "competencia_mensal_localizada": "2026-11"
+    },
+    {
+      "siico": "6589",
+      "nome": "FII CAIXA CARTEIRA IMOBILIÁRIA",
+      "cnpj_financeiro": "42066916000194",
+      "subclasse": "",
+      "periodos_defasados": [],
+      "periodos_indisponiveis": [
+        "dia",
+        "mes",
+        "ano",
+        "12m"
+      ],
+      "primeira_cota_observada": null,
+      "status_financeiro_candidato": "fonte_especifica_necessaria_FII",
+      "motivo_indisponibilidade": {
+        "dia": "nao_calculado",
+        "mes": "nao_calculado",
+        "ano": "nao_calculado",
+        "12m": "nao_calculado"
+      },
+      "prioridade": "P5_fonte_FII",
+      "evidencia_nova": "evidencia-fii-mensal-v936-5.json",
+      "competencia_mensal_localizada": "2026-11"
+    },
+    {
+      "siico": "7928",
+      "nome": "CAIXA BRASIL 2033 SEM CUPOM TP FIF RF - RESP LTDA",
+      "cnpj_financeiro": "68785726000110",
+      "subclasse": "",
+      "periodos_defasados": [],
+      "periodos_indisponiveis": [
+        "ano",
+        "12m"
+      ],
+      "primeira_cota_observada": "2026-08-28",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivo_indisponibilidade": {
+        "ano": "historico_insuficiente",
+        "12m": "historico_insuficiente"
+      },
+      "prioridade": "P6_historico_insuficiente"
+    },
+    {
+      "siico": "7932",
+      "nome": "CAIXA BRASIL 2037 SEM CUPOM TP FIF RF - RESP LTDA",
+      "cnpj_financeiro": "68786122000199",
+      "subclasse": "",
+      "periodos_defasados": [],
+      "periodos_indisponiveis": [
+        "ano",
+        "12m"
+      ],
+      "primeira_cota_observada": "2026-09-08",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivo_indisponibilidade": {
+        "ano": "historico_insuficiente",
+        "12m": "historico_insuficiente"
+      },
+      "prioridade": "P6_historico_insuficiente"
+    },
+    {
+      "siico": "7989",
+      "nome": "CAIXA SIGMA FIC FIF RF REF DI LONGO PRAZO - RESP LTDA",
+      "cnpj_financeiro": "69516203000131",
+      "subclasse": "",
+      "periodos_defasados": [],
+      "periodos_indisponiveis": [
+        "ano",
+        "12m"
+      ],
+      "primeira_cota_observada": "2026-10-15",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivo_indisponibilidade": {
+        "ano": "historico_insuficiente",
+        "12m": "historico_insuficiente"
+      },
+      "prioridade": "P6_historico_insuficiente"
+    },
+    {
+      "siico": "7990",
+      "nome": "CAIXA CARTEIRA QUANTITATIVA DUO FIC FIF MM LP - RESP LTDA",
+      "cnpj_financeiro": "65795043000156",
+      "subclasse": "",
+      "periodos_defasados": [],
+      "periodos_indisponiveis": [
+        "ano",
+        "12m"
+      ],
+      "primeira_cota_observada": "2026-04-07",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivo_indisponibilidade": {
+        "ano": "historico_insuficiente",
+        "12m": "historico_insuficiente"
+      },
+      "prioridade": "P6_historico_insuficiente"
+    },
+    {
+      "siico": "7991",
+      "nome": "CAIXA CARTEIRA QUANTITATIVA QUALI FIC FIF MM LP - RESP LTDA",
+      "cnpj_financeiro": "65795384000121",
+      "subclasse": "",
+      "periodos_defasados": [],
+      "periodos_indisponiveis": [
+        "ano",
+        "12m"
+      ],
+      "primeira_cota_observada": "2026-04-07",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivo_indisponibilidade": {
+        "ano": "historico_insuficiente",
+        "12m": "historico_insuficiente"
+      },
+      "prioridade": "P6_historico_insuficiente"
+    },
+    {
+      "siico": "7992",
+      "nome": "CAIXA CARTEIRA QUANTITATIVA UNO FIC FIF MM LP - RESP LTDA",
+      "cnpj_financeiro": "65794476000197",
+      "subclasse": "",
+      "periodos_defasados": [],
+      "periodos_indisponiveis": [
+        "ano",
+        "12m"
+      ],
+      "primeira_cota_observada": "2026-04-07",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivo_indisponibilidade": {
+        "ano": "historico_insuficiente",
+        "12m": "historico_insuficiente"
+      },
+      "prioridade": "P6_historico_insuficiente"
+    },
+    {
+      "siico": "7999",
+      "nome": "CAIXA EXPERT VINLAND DEB INCENT FIC FIF RF CRED PRIV - RESP LTDA",
+      "cnpj_financeiro": "65789297000161",
+      "subclasse": "",
+      "periodos_defasados": [],
+      "periodos_indisponiveis": [
+        "ano",
+        "12m"
+      ],
+      "primeira_cota_observada": "2026-04-08",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivo_indisponibilidade": {
+        "ano": "historico_insuficiente",
+        "12m": "historico_insuficiente"
+      },
+      "prioridade": "P6_historico_insuficiente"
+    },
+    {
+      "siico": "8500",
+      "nome": "CAIXA SIGMA FUNCIONARIOS FIC FIF RF REF DI LP - RESP LTDA",
+      "cnpj_financeiro": "66034762000117",
+      "subclasse": "",
+      "periodos_defasados": [],
+      "periodos_indisponiveis": [
+        "ano",
+        "12m"
+      ],
+      "primeira_cota_observada": "2026-04-08",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivo_indisponibilidade": {
+        "ano": "historico_insuficiente",
+        "12m": "historico_insuficiente"
+      },
+      "prioridade": "P6_historico_insuficiente"
+    },
+    {
+      "siico": "8503",
+      "nome": "CAIXA FOF SMART DEBENTURES INCENTIVADAS CDI RF CRED PRIV LP - RESP LTD",
+      "cnpj_financeiro": "67702501000190",
+      "subclasse": "YET8D1782492083",
+      "periodos_defasados": [],
+      "periodos_indisponiveis": [
+        "ano",
+        "12m"
+      ],
+      "primeira_cota_observada": "2026-08-03",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivo_indisponibilidade": {
+        "ano": "historico_insuficiente",
+        "12m": "historico_insuficiente"
+      },
+      "prioridade": "P6_historico_insuficiente"
+    },
+    {
+      "siico": "8516",
+      "nome": "CAIXA IMPULSO DEBENTURES INCENTIVADAS FIF RF LP - GERAL",
+      "cnpj_financeiro": "68258527000154",
+      "subclasse": "E5NM31787344975",
+      "periodos_defasados": [],
+      "periodos_indisponiveis": [
+        "ano",
+        "12m"
+      ],
+      "primeira_cota_observada": "2026-10-20",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivo_indisponibilidade": {
+        "ano": "historico_insuficiente",
+        "12m": "historico_insuficiente"
+      },
+      "prioridade": "P6_historico_insuficiente"
+    },
+    {
+      "siico": "8517",
+      "nome": "CAIXA BRASIL ESMERALDA FIC FIF RF REF DI CRED PRIV LP - RL",
+      "cnpj_financeiro": "68375792000112",
+      "subclasse": "",
+      "periodos_defasados": [],
+      "periodos_indisponiveis": [
+        "ano",
+        "12m"
+      ],
+      "primeira_cota_observada": "2026-08-10",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivo_indisponibilidade": {
+        "ano": "historico_insuficiente",
+        "12m": "historico_insuficiente"
+      },
+      "prioridade": "P6_historico_insuficiente"
+    },
+    {
+      "siico": "8520",
+      "nome": "CAIXA BRASIL 2029 CUPOM RESG TP FIF RF",
+      "cnpj_financeiro": "68538613000110",
+      "subclasse": "",
+      "periodos_defasados": [],
+      "periodos_indisponiveis": [
+        "ano",
+        "12m"
+      ],
+      "primeira_cota_observada": "2026-08-20",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivo_indisponibilidade": {
+        "ano": "historico_insuficiente",
+        "12m": "historico_insuficiente"
+      },
+      "prioridade": "P6_historico_insuficiente"
+    },
+    {
+      "siico": "8521",
+      "nome": "CAIXA BRASIL 2028 CUPOM RESG TP FIF RF",
+      "cnpj_financeiro": "68538922000190",
+      "subclasse": "",
+      "periodos_defasados": [],
+      "periodos_indisponiveis": [
+        "ano",
+        "12m"
+      ],
+      "primeira_cota_observada": "2026-08-20",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivo_indisponibilidade": {
+        "ano": "historico_insuficiente",
+        "12m": "historico_insuficiente"
+      },
+      "prioridade": "P6_historico_insuficiente"
+    },
+    {
+      "siico": "8522",
+      "nome": "CAIXA BRASIL 2030 SEM CUPOM TP FIF RF - RESP LTDA",
+      "cnpj_financeiro": "68693139000100",
+      "subclasse": "",
+      "periodos_defasados": [],
+      "periodos_indisponiveis": [
+        "ano",
+        "12m"
+      ],
+      "primeira_cota_observada": "2026-08-25",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivo_indisponibilidade": {
+        "ano": "historico_insuficiente",
+        "12m": "historico_insuficiente"
+      },
+      "prioridade": "P6_historico_insuficiente"
+    },
+    {
+      "siico": "8523",
+      "nome": "CAIXA BRASIL ESPECIAL 2031 TP FIF RF - RESP LTDA",
+      "cnpj_financeiro": "68691547000114",
+      "subclasse": "",
+      "periodos_defasados": [],
+      "periodos_indisponiveis": [
+        "ano",
+        "12m"
+      ],
+      "primeira_cota_observada": "2026-09-03",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivo_indisponibilidade": {
+        "ano": "historico_insuficiente",
+        "12m": "historico_insuficiente"
+      },
+      "prioridade": "P6_historico_insuficiente"
+    },
+    {
+      "siico": "8524",
+      "nome": "CAIXA BRASIL ESPECIAL 2029 TP FIF RF - RESP LTDA",
+      "cnpj_financeiro": "68692031000194",
+      "subclasse": "",
+      "periodos_defasados": [],
+      "periodos_indisponiveis": [
+        "ano",
+        "12m"
+      ],
+      "primeira_cota_observada": "2026-08-27",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivo_indisponibilidade": {
+        "ano": "historico_insuficiente",
+        "12m": "historico_insuficiente"
+      },
+      "prioridade": "P6_historico_insuficiente"
+    },
+    {
+      "siico": "8526",
+      "nome": "CAIXA BRASIL 2028 SEM CUPOM TP FIF RF - RESP LTDA",
+      "cnpj_financeiro": "68692457000148",
+      "subclasse": "",
+      "periodos_defasados": [],
+      "periodos_indisponiveis": [
+        "ano",
+        "12m"
+      ],
+      "primeira_cota_observada": "2026-08-25",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivo_indisponibilidade": {
+        "ano": "historico_insuficiente",
+        "12m": "historico_insuficiente"
+      },
+      "prioridade": "P6_historico_insuficiente"
+    },
+    {
+      "siico": "8527",
+      "nome": "CAIXA BRASIL 2029 SEM CUPOM TP FIF RF - RESP LTDA",
+      "cnpj_financeiro": "68692739000145",
+      "subclasse": "",
+      "periodos_defasados": [],
+      "periodos_indisponiveis": [
+        "ano",
+        "12m"
+      ],
+      "primeira_cota_observada": "2026-08-26",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivo_indisponibilidade": {
+        "ano": "historico_insuficiente",
+        "12m": "historico_insuficiente"
+      },
+      "prioridade": "P6_historico_insuficiente"
+    },
+    {
+      "siico": "8528",
+      "nome": "CAIXA BRASIL 2031 SEM CUPOM TP FIF RF - RESP LTDA",
+      "cnpj_financeiro": "68693513000169",
+      "subclasse": "",
+      "periodos_defasados": [],
+      "periodos_indisponiveis": [
+        "ano",
+        "12m"
+      ],
+      "primeira_cota_observada": "2026-08-25",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivo_indisponibilidade": {
+        "ano": "historico_insuficiente",
+        "12m": "historico_insuficiente"
+      },
+      "prioridade": "P6_historico_insuficiente"
+    },
+    {
+      "siico": "8530",
+      "nome": "CAIXA ESMERALDA PJ FIC FIF RF REF DI CRED PRIV LONGO PRAZO - RESP LTDA",
+      "cnpj_financeiro": "68801932000177",
+      "subclasse": "",
+      "periodos_defasados": [],
+      "periodos_indisponiveis": [
+        "ano",
+        "12m"
+      ],
+      "primeira_cota_observada": "2026-11-16",
+      "status_financeiro_candidato": "cotas_localizadas_experimental",
+      "motivo_indisponibilidade": {
+        "ano": "historico_insuficiente",
+        "12m": "historico_insuficiente"
+      },
+      "prioridade": "P6_historico_insuficiente"
+    }
+  ],
+  "homologado": false,
+  "aplicar": false,
+  "publicar": false,
+  "recoleta_resultado": {
+    "run": 51488028066,
+    "resultado": "success",
+    "referencia_cvm": "2026-12-21",
+    "ultima_data_cdi": "2026-12-22",
+    "cotas": 204,
+    "run_ciclo_seletivo": 51488309720,
+    "atualizados": 0,
+    "preservados": 210,
+    "ponteiro_ativo": "run-51269828033-1"
+  }
+}

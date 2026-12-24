@@ -1,0 +1,608 @@
+{
+  "versao": "936.5",
+  "modo": "evidencia_mensal_separada_nao_publicar",
+  "fonte": "https://dados.cvm.gov.br/dados/FII/DOC/INF_MENSAL/DADOS/inf_mensal_fii_2026.zip",
+  "sha256_zip": "6889119068d1aad456fa695670df54b037e479802cf36a604fb1f8c4c7652dbb",
+  "bytes_zip": 1542243,
+  "tipo_metrica": "valor_patrimonial_por_cota_mensal",
+  "periodicidade": "mensal",
+  "registros": [
+    {
+      "siico": "5859",
+      "cnpj": "17098794000170",
+      "informes": [
+        {
+          "competencia": "2026-01",
+          "data_arquivo": "2026-01-01",
+          "versao": 1,
+          "entrega": "2026-02-12",
+          "nome_cvm": "CAIXA RIO BRAVO FUNDO DE FUNDOS DE INVESTIMENTO IMOBILIARIO",
+          "patrimonio_liquido": "137430479.15",
+          "cotas_emitidas": "1575760",
+          "valor_patrimonial_cota": "87.2153622061735",
+          "campos_percentuais_brutos": {
+            "Percentual_Rentabilidade_Efetiva_Mes": "0.011466",
+            "Percentual_Rentabilidade_Patrimonial_Mes": "0.004326",
+            "Percentual_Dividend_Yield_Mes": "0.00714",
+            "Percentual_Amortizacao_Cotas_Mes": "0"
+          }
+        },
+        {
+          "competencia": "2026-02",
+          "data_arquivo": "2026-02-01",
+          "versao": 1,
+          "entrega": "2026-03-12",
+          "nome_cvm": "CAIXA RIO BRAVO FUNDO DE FUNDOS DE INVESTIMENTO IMOBILIARIO",
+          "patrimonio_liquido": "138762603.49",
+          "cotas_emitidas": "1575760",
+          "valor_patrimonial_cota": "88.0607475059654",
+          "campos_percentuais_brutos": {
+            "Percentual_Rentabilidade_Efetiva_Mes": "0.016916",
+            "Percentual_Rentabilidade_Patrimonial_Mes": "0.009693",
+            "Percentual_Dividend_Yield_Mes": "0.007223",
+            "Percentual_Amortizacao_Cotas_Mes": "0"
+          }
+        },
+        {
+          "competencia": "2026-03",
+          "data_arquivo": "2026-03-01",
+          "versao": 1,
+          "entrega": "2026-04-08",
+          "nome_cvm": "CAIXA RIO BRAVO FUNDO DE FUNDOS DE INVESTIMENTO IMOBILIARIO",
+          "patrimonio_liquido": "136681731.29",
+          "cotas_emitidas": "1575760",
+          "valor_patrimonial_cota": "86.7401960260446",
+          "campos_percentuais_brutos": {
+            "Percentual_Rentabilidade_Efetiva_Mes": "-0.007842",
+            "Percentual_Rentabilidade_Patrimonial_Mes": "-0.014996",
+            "Percentual_Dividend_Yield_Mes": "0.007154",
+            "Percentual_Amortizacao_Cotas_Mes": "0"
+          }
+        },
+        {
+          "competencia": "2026-04",
+          "data_arquivo": "2026-04-01",
+          "versao": 1,
+          "entrega": "2026-05-14",
+          "nome_cvm": "CAIXA RIO BRAVO FUNDO DE FUNDOS DE INVESTIMENTO IMOBILIARIO",
+          "patrimonio_liquido": "136963646.99",
+          "cotas_emitidas": "1575760",
+          "valor_patrimonial_cota": "86.9191037911865",
+          "campos_percentuais_brutos": {
+            "Percentual_Rentabilidade_Efetiva_Mes": "0.009326",
+            "Percentual_Rentabilidade_Patrimonial_Mes": "0.002063",
+            "Percentual_Dividend_Yield_Mes": "0.007263",
+            "Percentual_Amortizacao_Cotas_Mes": "0"
+          }
+        },
+        {
+          "competencia": "2026-05",
+          "data_arquivo": "2026-05-01",
+          "versao": 1,
+          "entrega": "2026-06-15",
+          "nome_cvm": "CAIXA RIO BRAVO FUNDO DE FUNDOS DE INVESTIMENTO IMOBILIARIO",
+          "patrimonio_liquido": "134096301.65",
+          "cotas_emitidas": "1575760",
+          "valor_patrimonial_cota": "85.0994451248921",
+          "campos_percentuais_brutos": {
+            "Percentual_Rentabilidade_Efetiva_Mes": "-0.013687",
+            "Percentual_Rentabilidade_Patrimonial_Mes": "-0.020935",
+            "Percentual_Dividend_Yield_Mes": "0.007248",
+            "Percentual_Amortizacao_Cotas_Mes": "0"
+          }
+        },
+        {
+          "competencia": "2026-06",
+          "data_arquivo": "2026-06-01",
+          "versao": 1,
+          "entrega": "2026-07-15",
+          "nome_cvm": "CAIXA RIO BRAVO FUNDO DE FUNDOS DE INVESTIMENTO IMOBILIARIO",
+          "patrimonio_liquido": "130088054.97",
+          "cotas_emitidas": "1575760",
+          "valor_patrimonial_cota": "82.5557540298015",
+          "campos_percentuais_brutos": {
+            "Percentual_Rentabilidade_Efetiva_Mes": "-0.022488",
+            "Percentual_Rentabilidade_Patrimonial_Mes": "-0.029891",
+            "Percentual_Dividend_Yield_Mes": "0.007403",
+            "Percentual_Amortizacao_Cotas_Mes": "0"
+          }
+        },
+        {
+          "competencia": "2026-07",
+          "data_arquivo": "2026-07-01",
+          "versao": 1,
+          "entrega": "2026-08-13",
+          "nome_cvm": "CAIXA RIO BRAVO FUNDO DE FUNDOS DE INVESTIMENTO IMOBILIARIO",
+          "patrimonio_liquido": "129171961.58",
+          "cotas_emitidas": "1575760",
+          "valor_patrimonial_cota": "81.9743879651724",
+          "campos_percentuais_brutos": {
+            "Percentual_Rentabilidade_Efetiva_Mes": "0.000831",
+            "Percentual_Rentabilidade_Patrimonial_Mes": "-0.007042",
+            "Percentual_Dividend_Yield_Mes": "0.007873",
+            "Percentual_Amortizacao_Cotas_Mes": "0"
+          }
+        },
+        {
+          "competencia": "2026-08",
+          "data_arquivo": "2026-08-01",
+          "versao": 1,
+          "entrega": "2026-09-15",
+          "nome_cvm": "CAIXA RIO BRAVO FUNDO DE FUNDOS DE INVESTIMENTO IMOBILIARIO",
+          "patrimonio_liquido": "127263324.61",
+          "cotas_emitidas": "1575760",
+          "valor_patrimonial_cota": "80.7631394438239",
+          "campos_percentuais_brutos": {
+            "Percentual_Rentabilidade_Efetiva_Mes": "-0.006847",
+            "Percentual_Rentabilidade_Patrimonial_Mes": "-0.014776",
+            "Percentual_Dividend_Yield_Mes": "0.007929",
+            "Percentual_Amortizacao_Cotas_Mes": "0"
+          }
+        },
+        {
+          "competencia": "2026-09",
+          "data_arquivo": "2026-09-01",
+          "versao": 1,
+          "entrega": "2026-10-14",
+          "nome_cvm": "CAIXA RIO BRAVO FUNDO DE FUNDOS DE INVESTIMENTO IMOBILIARIO",
+          "patrimonio_liquido": "126431792.11",
+          "cotas_emitidas": "1575760",
+          "valor_patrimonial_cota": "80.2354369383662",
+          "campos_percentuais_brutos": {
+            "Percentual_Rentabilidade_Efetiva_Mes": "0.001514",
+            "Percentual_Rentabilidade_Patrimonial_Mes": "-0.006534",
+            "Percentual_Dividend_Yield_Mes": "0.008048",
+            "Percentual_Amortizacao_Cotas_Mes": "0"
+          }
+        },
+        {
+          "competencia": "2026-10",
+          "data_arquivo": "2026-10-01",
+          "versao": 1,
+          "entrega": "2026-11-13",
+          "nome_cvm": "CAIXA RIO BRAVO FUNDO DE FUNDOS DE INVESTIMENTO IMOBILIARIO",
+          "patrimonio_liquido": "121157050.62",
+          "cotas_emitidas": "1575760",
+          "valor_patrimonial_cota": "76.8880099888308",
+          "campos_percentuais_brutos": {
+            "Percentual_Rentabilidade_Efetiva_Mes": "-0.033619",
+            "Percentual_Rentabilidade_Patrimonial_Mes": "-0.04172",
+            "Percentual_Dividend_Yield_Mes": "0.008101",
+            "Percentual_Amortizacao_Cotas_Mes": "0"
+          }
+        },
+        {
+          "competencia": "2026-11",
+          "data_arquivo": "2026-11-01",
+          "versao": 1,
+          "entrega": "2026-12-15",
+          "nome_cvm": "CAIXA RIO BRAVO FUNDO DE FUNDOS DE INVESTIMENTO IMOBILIARIO",
+          "patrimonio_liquido": "122487202.39",
+          "cotas_emitidas": "1575760",
+          "valor_patrimonial_cota": "77.7321434672793",
+          "campos_percentuais_brutos": {
+            "Percentual_Rentabilidade_Efetiva_Mes": "0.019433",
+            "Percentual_Rentabilidade_Patrimonial_Mes": "0.010979",
+            "Percentual_Dividend_Yield_Mes": "0.008454",
+            "Percentual_Amortizacao_Cotas_Mes": "0"
+          }
+        }
+      ],
+      "ultimo": {
+        "competencia": "2026-11",
+        "data_arquivo": "2026-11-01",
+        "versao": 1,
+        "entrega": "2026-12-15",
+        "nome_cvm": "CAIXA RIO BRAVO FUNDO DE FUNDOS DE INVESTIMENTO IMOBILIARIO",
+        "patrimonio_liquido": "122487202.39",
+        "cotas_emitidas": "1575760",
+        "valor_patrimonial_cota": "77.7321434672793",
+        "campos_percentuais_brutos": {
+          "Percentual_Rentabilidade_Efetiva_Mes": "0.019433",
+          "Percentual_Rentabilidade_Patrimonial_Mes": "0.010979",
+          "Percentual_Dividend_Yield_Mes": "0.008454",
+          "Percentual_Amortizacao_Cotas_Mes": "0"
+        }
+      }
+    },
+    {
+      "siico": "6360",
+      "cnpj": "31887401000139",
+      "informes": [
+        {
+          "competencia": "2026-01",
+          "data_arquivo": "2026-01-01",
+          "versao": 1,
+          "entrega": "2026-02-12",
+          "nome_cvm": "CX RIO BRAVO FUNDO DE FUNDOS DE INVESTIMENTO IMOBILIÁRIO II",
+          "patrimonio_liquido": "60138241.01",
+          "cotas_emitidas": "690040",
+          "valor_patrimonial_cota": "87.1518187496377",
+          "campos_percentuais_brutos": {
+            "Percentual_Rentabilidade_Efetiva_Mes": "0.018769",
+            "Percentual_Rentabilidade_Patrimonial_Mes": "0.011457",
+            "Percentual_Dividend_Yield_Mes": "0.007312",
+            "Percentual_Amortizacao_Cotas_Mes": "0"
+          }
+        },
+        {
+          "competencia": "2026-02",
+          "data_arquivo": "2026-02-01",
+          "versao": 1,
+          "entrega": "2026-03-12",
+          "nome_cvm": "CX RIO BRAVO FUNDO DE FUNDOS DE INVESTIMENTO IMOBILIÁRIO II",
+          "patrimonio_liquido": "60330551.47",
+          "cotas_emitidas": "690040",
+          "valor_patrimonial_cota": "87.43051340502",
+          "campos_percentuais_brutos": {
+            "Percentual_Rentabilidade_Efetiva_Mes": "0.010656",
+            "Percentual_Rentabilidade_Patrimonial_Mes": "0.003198",
+            "Percentual_Dividend_Yield_Mes": "0.007458",
+            "Percentual_Amortizacao_Cotas_Mes": "0"
+          }
+        },
+        {
+          "competencia": "2026-03",
+          "data_arquivo": "2026-03-01",
+          "versao": 1,
+          "entrega": "2026-04-08",
+          "nome_cvm": "CX RIO BRAVO FUNDO DE FUNDOS DE INVESTIMENTO IMOBILIÁRIO II",
+          "patrimonio_liquido": "59138382.01",
+          "cotas_emitidas": "690040",
+          "valor_patrimonial_cota": "85.7028317343922",
+          "campos_percentuais_brutos": {
+            "Percentual_Rentabilidade_Efetiva_Mes": "-0.012327",
+            "Percentual_Rentabilidade_Patrimonial_Mes": "-0.019761",
+            "Percentual_Dividend_Yield_Mes": "0.007434",
+            "Percentual_Amortizacao_Cotas_Mes": "0"
+          }
+        },
+        {
+          "competencia": "2026-04",
+          "data_arquivo": "2026-04-01",
+          "versao": 1,
+          "entrega": "2026-05-14",
+          "nome_cvm": "CX RIO BRAVO FUNDO DE FUNDOS DE INVESTIMENTO IMOBILIÁRIO II",
+          "patrimonio_liquido": "59631896.97",
+          "cotas_emitidas": "690040",
+          "valor_patrimonial_cota": "86.4180293461249",
+          "campos_percentuais_brutos": {
+            "Percentual_Rentabilidade_Efetiva_Mes": "0.015929",
+            "Percentual_Rentabilidade_Patrimonial_Mes": "0.008345",
+            "Percentual_Dividend_Yield_Mes": "0.007584",
+            "Percentual_Amortizacao_Cotas_Mes": "0"
+          }
+        },
+        {
+          "competencia": "2026-05",
+          "data_arquivo": "2026-05-01",
+          "versao": 1,
+          "entrega": "2026-06-15",
+          "nome_cvm": "CX RIO BRAVO FUNDO DE FUNDOS DE INVESTIMENTO IMOBILIÁRIO II",
+          "patrimonio_liquido": "58358289.75",
+          "cotas_emitidas": "690040",
+          "valor_patrimonial_cota": "84.5723287780419",
+          "campos_percentuais_brutos": {
+            "Percentual_Rentabilidade_Efetiva_Mes": "-0.013836",
+            "Percentual_Rentabilidade_Patrimonial_Mes": "-0.021358",
+            "Percentual_Dividend_Yield_Mes": "0.007522",
+            "Percentual_Amortizacao_Cotas_Mes": "0"
+          }
+        },
+        {
+          "competencia": "2026-06",
+          "data_arquivo": "2026-06-01",
+          "versao": 1,
+          "entrega": "2026-07-15",
+          "nome_cvm": "CX RIO BRAVO FUNDO DE FUNDOS DE INVESTIMENTO IMOBILIÁRIO II",
+          "patrimonio_liquido": "56882901.75",
+          "cotas_emitidas": "690040",
+          "valor_patrimonial_cota": "82.4342092487392",
+          "campos_percentuais_brutos": {
+            "Percentual_Rentabilidade_Efetiva_Mes": "-0.017596",
+            "Percentual_Rentabilidade_Patrimonial_Mes": "-0.025282",
+            "Percentual_Dividend_Yield_Mes": "0.007686",
+            "Percentual_Amortizacao_Cotas_Mes": "0"
+          }
+        },
+        {
+          "competencia": "2026-07",
+          "data_arquivo": "2026-07-01",
+          "versao": 1,
+          "entrega": "2026-08-13",
+          "nome_cvm": "CX RIO BRAVO FUNDO DE FUNDOS DE INVESTIMENTO IMOBILIÁRIO II",
+          "patrimonio_liquido": "56609417.52",
+          "cotas_emitidas": "690040",
+          "valor_patrimonial_cota": "82.0378782679265",
+          "campos_percentuais_brutos": {
+            "Percentual_Rentabilidade_Efetiva_Mes": "0.003077",
+            "Percentual_Rentabilidade_Patrimonial_Mes": "-0.004808",
+            "Percentual_Dividend_Yield_Mes": "0.007885",
+            "Percentual_Amortizacao_Cotas_Mes": "0"
+          }
+        },
+        {
+          "competencia": "2026-08",
+          "data_arquivo": "2026-08-01",
+          "versao": 1,
+          "entrega": "2026-09-15",
+          "nome_cvm": "CX RIO BRAVO FUNDO DE FUNDOS DE INVESTIMENTO IMOBILIÁRIO II",
+          "patrimonio_liquido": "55821999.92",
+          "cotas_emitidas": "690040",
+          "valor_patrimonial_cota": "80.8967594922034",
+          "campos_percentuais_brutos": {
+            "Percentual_Rentabilidade_Efetiva_Mes": "-0.005987",
+            "Percentual_Rentabilidade_Patrimonial_Mes": "-0.01391",
+            "Percentual_Dividend_Yield_Mes": "0.007923",
+            "Percentual_Amortizacao_Cotas_Mes": "0"
+          }
+        },
+        {
+          "competencia": "2026-09",
+          "data_arquivo": "2026-09-01",
+          "versao": 1,
+          "entrega": "2026-10-14",
+          "nome_cvm": "CX RIO BRAVO FUNDO DE FUNDOS DE INVESTIMENTO IMOBILIÁRIO II",
+          "patrimonio_liquido": "55149529.21",
+          "cotas_emitidas": "690040",
+          "valor_patrimonial_cota": "79.9222207553185",
+          "campos_percentuais_brutos": {
+            "Percentual_Rentabilidade_Efetiva_Mes": "-0.004012",
+            "Percentual_Rentabilidade_Patrimonial_Mes": "-0.012047",
+            "Percentual_Dividend_Yield_Mes": "0.008035",
+            "Percentual_Amortizacao_Cotas_Mes": "0"
+          }
+        },
+        {
+          "competencia": "2026-10",
+          "data_arquivo": "2026-10-01",
+          "versao": 1,
+          "entrega": "2026-11-13",
+          "nome_cvm": "CX RIO BRAVO FUNDO DE FUNDOS DE INVESTIMENTO IMOBILIÁRIO II",
+          "patrimonio_liquido": "53103504.49",
+          "cotas_emitidas": "690040",
+          "valor_patrimonial_cota": "76.9571394266999",
+          "campos_percentuais_brutos": {
+            "Percentual_Rentabilidade_Efetiva_Mes": "-0.028967",
+            "Percentual_Rentabilidade_Patrimonial_Mes": "-0.0371",
+            "Percentual_Dividend_Yield_Mes": "0.008133",
+            "Percentual_Amortizacao_Cotas_Mes": "0"
+          }
+        },
+        {
+          "competencia": "2026-11",
+          "data_arquivo": "2026-11-01",
+          "versao": 1,
+          "entrega": "2026-12-15",
+          "nome_cvm": "CX RIO BRAVO FUNDO DE FUNDOS DE INVESTIMENTO IMOBILIÁRIO II",
+          "patrimonio_liquido": "53971049.9",
+          "cotas_emitidas": "690040",
+          "valor_patrimonial_cota": "78.2143787316677",
+          "campos_percentuais_brutos": {
+            "Percentual_Rentabilidade_Efetiva_Mes": "0.024783",
+            "Percentual_Rentabilidade_Patrimonial_Mes": "0.016337",
+            "Percentual_Dividend_Yield_Mes": "0.008446",
+            "Percentual_Amortizacao_Cotas_Mes": "0"
+          }
+        }
+      ],
+      "ultimo": {
+        "competencia": "2026-11",
+        "data_arquivo": "2026-11-01",
+        "versao": 1,
+        "entrega": "2026-12-15",
+        "nome_cvm": "CX RIO BRAVO FUNDO DE FUNDOS DE INVESTIMENTO IMOBILIÁRIO II",
+        "patrimonio_liquido": "53971049.9",
+        "cotas_emitidas": "690040",
+        "valor_patrimonial_cota": "78.2143787316677",
+        "campos_percentuais_brutos": {
+          "Percentual_Rentabilidade_Efetiva_Mes": "0.024783",
+          "Percentual_Rentabilidade_Patrimonial_Mes": "0.016337",
+          "Percentual_Dividend_Yield_Mes": "0.008446",
+          "Percentual_Amortizacao_Cotas_Mes": "0"
+        }
+      }
+    },
+    {
+      "siico": "6589",
+      "cnpj": "42066916000194",
+      "informes": [
+        {
+          "competencia": "2026-01",
+          "data_arquivo": "2026-01-01",
+          "versao": 2,
+          "entrega": "2026-02-13",
+          "nome_cvm": "FUNDO DE INVESTIMENTO IMOBILIÁRIO CAIXA CARTEIRA IMOBILIÁRIA",
+          "patrimonio_liquido": "181146099.51",
+          "cotas_emitidas": "2057726",
+          "valor_patrimonial_cota": "88.0321770294004",
+          "campos_percentuais_brutos": {
+            "Percentual_Rentabilidade_Efetiva_Mes": "0.022367",
+            "Percentual_Rentabilidade_Patrimonial_Mes": "0.01373",
+            "Percentual_Dividend_Yield_Mes": "0.008637",
+            "Percentual_Amortizacao_Cotas_Mes": "0"
+          }
+        },
+        {
+          "competencia": "2026-02",
+          "data_arquivo": "2026-02-01",
+          "versao": 1,
+          "entrega": "2026-03-13",
+          "nome_cvm": "FUNDO DE INVESTIMENTO IMOBILIÁRIO CAIXA CARTEIRA IMOBILIÁRIA",
+          "patrimonio_liquido": "181098668.76",
+          "cotas_emitidas": "2057726",
+          "valor_patrimonial_cota": "88.0091269488746",
+          "campos_percentuais_brutos": {
+            "Percentual_Rentabilidade_Efetiva_Mes": "-0.01768",
+            "Percentual_Rentabilidade_Patrimonial_Mes": "-0.0262",
+            "Percentual_Dividend_Yield_Mes": "0.00852",
+            "Percentual_Amortizacao_Cotas_Mes": "0"
+          }
+        },
+        {
+          "competencia": "2026-03",
+          "data_arquivo": "2026-03-01",
+          "versao": 1,
+          "entrega": "2026-04-15",
+          "nome_cvm": "FUNDO DE INVESTIMENTO IMOBILIÁRIO CAIXA CARTEIRA IMOBILIÁRIA",
+          "patrimonio_liquido": "177418144.18",
+          "cotas_emitidas": "2057726",
+          "valor_patrimonial_cota": "86.2204900846857",
+          "campos_percentuais_brutos": {
+            "Percentual_Rentabilidade_Efetiva_Mes": "-0.0118",
+            "Percentual_Rentabilidade_Patrimonial_Mes": "-0.0203",
+            "Percentual_Dividend_Yield_Mes": "0.0085",
+            "Percentual_Amortizacao_Cotas_Mes": "0"
+          }
+        },
+        {
+          "competencia": "2026-04",
+          "data_arquivo": "2026-04-01",
+          "versao": 2,
+          "entrega": "2026-05-15",
+          "nome_cvm": "FUNDO DE INVESTIMENTO IMOBILIÁRIO CAIXA CARTEIRA IMOBILIÁRIA",
+          "patrimonio_liquido": "177398158.18",
+          "cotas_emitidas": "2057726",
+          "valor_patrimonial_cota": "86.2107774212893",
+          "campos_percentuais_brutos": {
+            "Percentual_Rentabilidade_Efetiva_Mes": "-0.000226",
+            "Percentual_Rentabilidade_Patrimonial_Mes": "-0.000113",
+            "Percentual_Dividend_Yield_Mes": "-0.000113",
+            "Percentual_Amortizacao_Cotas_Mes": "0"
+          }
+        },
+        {
+          "competencia": "2026-05",
+          "data_arquivo": "2026-05-01",
+          "versao": 1,
+          "entrega": "2026-06-15",
+          "nome_cvm": "FUNDO DE INVESTIMENTO IMOBILIÁRIO CAIXA CARTEIRA IMOBILIÁRIA",
+          "patrimonio_liquido": "171101290.36",
+          "cotas_emitidas": "2057726",
+          "valor_patrimonial_cota": "83.1506674649589",
+          "campos_percentuais_brutos": {
+            "Percentual_Rentabilidade_Efetiva_Mes": "-0.026796",
+            "Percentual_Rentabilidade_Patrimonial_Mes": "-0.035496",
+            "Percentual_Dividend_Yield_Mes": "0.0087",
+            "Percentual_Amortizacao_Cotas_Mes": "0"
+          }
+        },
+        {
+          "competencia": "2026-06",
+          "data_arquivo": "2026-06-01",
+          "versao": 1,
+          "entrega": "2026-07-15",
+          "nome_cvm": "FUNDO DE INVESTIMENTO IMOBILIÁRIO CAIXA CARTEIRA IMOBILIÁRIA",
+          "patrimonio_liquido": "165148639.6",
+          "cotas_emitidas": "2057726",
+          "valor_patrimonial_cota": "80.2578378268049",
+          "campos_percentuais_brutos": {
+            "Percentual_Rentabilidade_Efetiva_Mes": "-0.02577",
+            "Percentual_Rentabilidade_Patrimonial_Mes": "-0.03479",
+            "Percentual_Dividend_Yield_Mes": "0.00902",
+            "Percentual_Amortizacao_Cotas_Mes": "0"
+          }
+        },
+        {
+          "competencia": "2026-07",
+          "data_arquivo": "2026-07-01",
+          "versao": 2,
+          "entrega": "2026-08-14",
+          "nome_cvm": "FUNDO DE INVESTIMENTO IMOBILIÁRIO CAIXA CARTEIRA IMOBILIÁRIA",
+          "patrimonio_liquido": "161887542.95",
+          "cotas_emitidas": "2057726",
+          "valor_patrimonial_cota": "78.6730317593304",
+          "campos_percentuais_brutos": {
+            "Percentual_Rentabilidade_Efetiva_Mes": "-0.010428",
+            "Percentual_Rentabilidade_Patrimonial_Mes": "-0.019773",
+            "Percentual_Dividend_Yield_Mes": "0.009345",
+            "Percentual_Amortizacao_Cotas_Mes": "0"
+          }
+        },
+        {
+          "competencia": "2026-08",
+          "data_arquivo": "2026-08-01",
+          "versao": 1,
+          "entrega": "2026-09-15",
+          "nome_cvm": "FUNDO DE INVESTIMENTO IMOBILIÁRIO CAIXA CARTEIRA IMOBILIÁRIA",
+          "patrimonio_liquido": "158757649.02",
+          "cotas_emitidas": "2057726",
+          "valor_patrimonial_cota": "77.1519867173764",
+          "campos_percentuais_brutos": {
+            "Percentual_Rentabilidade_Efetiva_Mes": "-0.0098",
+            "Percentual_Rentabilidade_Patrimonial_Mes": "-0.0193",
+            "Percentual_Dividend_Yield_Mes": "0.0095",
+            "Percentual_Amortizacao_Cotas_Mes": "0"
+          }
+        },
+        {
+          "competencia": "2026-09",
+          "data_arquivo": "2026-09-01",
+          "versao": 1,
+          "entrega": "2026-10-15",
+          "nome_cvm": "FUNDO DE INVESTIMENTO IMOBILIÁRIO CAIXA CARTEIRA IMOBILIÁRIA",
+          "patrimonio_liquido": "156677845.71",
+          "cotas_emitidas": "2057726",
+          "valor_patrimonial_cota": "76.1412577330509",
+          "campos_percentuais_brutos": {
+            "Percentual_Rentabilidade_Efetiva_Mes": "-0.003379",
+            "Percentual_Rentabilidade_Patrimonial_Mes": "-0.0131",
+            "Percentual_Dividend_Yield_Mes": "0.009721",
+            "Percentual_Amortizacao_Cotas_Mes": "0"
+          }
+        },
+        {
+          "competencia": "2026-10",
+          "data_arquivo": "2026-10-01",
+          "versao": 1,
+          "entrega": "2026-11-13",
+          "nome_cvm": "FUNDO DE INVESTIMENTO IMOBILIÁRIO CAIXA CARTEIRA IMOBILIÁRIA",
+          "patrimonio_liquido": "149067847.78",
+          "cotas_emitidas": "2057726",
+          "valor_patrimonial_cota": "72.4430015366477",
+          "campos_percentuais_brutos": {
+            "Percentual_Rentabilidade_Efetiva_Mes": "-0.003379",
+            "Percentual_Rentabilidade_Patrimonial_Mes": "-0.0131",
+            "Percentual_Dividend_Yield_Mes": "0.009721",
+            "Percentual_Amortizacao_Cotas_Mes": "0"
+          }
+        },
+        {
+          "competencia": "2026-11",
+          "data_arquivo": "2026-11-01",
+          "versao": 1,
+          "entrega": "2026-12-15",
+          "nome_cvm": "FUNDO DE INVESTIMENTO IMOBILIÁRIO CAIXA CARTEIRA IMOBILIÁRIA",
+          "patrimonio_liquido": "149454958.12",
+          "cotas_emitidas": "2057726",
+          "valor_patrimonial_cota": "72.6311268458483",
+          "campos_percentuais_brutos": {
+            "Percentual_Rentabilidade_Efetiva_Mes": "0.01295",
+            "Percentual_Rentabilidade_Patrimonial_Mes": "0.002597",
+            "Percentual_Dividend_Yield_Mes": "0.010353",
+            "Percentual_Amortizacao_Cotas_Mes": "0"
+          }
+        }
+      ],
+      "ultimo": {
+        "competencia": "2026-11",
+        "data_arquivo": "2026-11-01",
+        "versao": 1,
+        "entrega": "2026-12-15",
+        "nome_cvm": "FUNDO DE INVESTIMENTO IMOBILIÁRIO CAIXA CARTEIRA IMOBILIÁRIA",
+        "patrimonio_liquido": "149454958.12",
+        "cotas_emitidas": "2057726",
+        "valor_patrimonial_cota": "72.6311268458483",
+        "campos_percentuais_brutos": {
+          "Percentual_Rentabilidade_Efetiva_Mes": "0.01295",
+          "Percentual_Rentabilidade_Patrimonial_Mes": "0.002597",
+          "Percentual_Dividend_Yield_Mes": "0.010353",
+          "Percentual_Amortizacao_Cotas_Mes": "0"
+        }
+      }
+    }
+  ],
+  "homologado": false,
+  "aplicar": false,
+  "publicar": false
+}
