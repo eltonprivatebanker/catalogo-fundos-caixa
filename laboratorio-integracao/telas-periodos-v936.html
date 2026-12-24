@@ -1,17 +1,18 @@
-<div class="container">
- <div id="load-status" role="status" class="load-status">Carregando dados dos fundos…</div>
+<div class="container"><div class="version-bar"><span>V936.3 · publicação parcial</span><a id="legacy-link" href="?financeiro=atual#catalogo">Visão anterior</a></div>
+ <div id="load-status" role="status" class="load-status">Conferindo a base publicada e a evidência por período…</div>
  <div id="workspace" hidden>
   <section id="catalogo" class="screen" aria-labelledby="catalog-title">
-   <div class="page-heading"><div><h1 id="catalog-title">Catálogo de fundos</h1><p>Referência mais recente: <strong id="cycle-date">—</strong></p></div></div>
+   <div class="page-heading"><div><h1 id="catalog-title">Catálogo de fundos</h1><p>Último ciclo financeiro comprovado: <strong id="cycle-date">—</strong></p></div><div class="head-count"><strong id="cycle-funds">—</strong> fundos <span>·</span> <strong id="cycle-simulated">—</strong> períodos atualizados</div></div>
    <div class="toolbar catalog-tools">
     <label class="search-label"><span>Buscar fundo</span><input type="search" id="catalog-search" placeholder="Nome, SIART, CNPJ ou benchmark" autocomplete="off"></label>
-    <label class="catalog-category-label"><span>Categoria</span><select id="catalog-category"><option value="">Todas</option></select></label>
+    <label><span>Categoria</span><select id="catalog-category"><option value="">Todas</option></select></label>
+    <label><span>Atualização</span><select id="catalog-state"><option value="">Todos</option><option value="simulacao_parcial">Atualização parcial</option><option value="origem_preservada">Preservados</option></select></label>
     <label><span>Período da referência</span><select id="catalog-period"><option value="dia">No dia</option><option value="mes">No mês</option><option value="ano">No ano</option><option value="12m">12 meses</option></select></label>
     <label><span>Data da rentabilidade</span><select id="catalog-date"></select></label>
    </div>
    <details class="commercial-filters" id="catalog-commercial"><summary>Filtros comerciais <span class="filter-count" id="catalog-filter-count"></span></summary><div class="commercial-grid" id="catalog-commercial-fields"></div><div class="filter-footer"><span id="catalog-filter-error" role="status"></span><button class="link-btn" id="catalog-commercial-reset">Limpar filtros comerciais</button></div></details>
    <div class="export-actions" aria-label="Exportar catalog"><button data-export="catalog:csv">CSV</button><button data-export="catalog:xlsx">Excel</button><button data-export="catalog:print">Imprimir / PDF</button><span id="catalog-export-status" role="status"></span></div>
-   <div class="sort-row"><label for="catalog-sort">Ordenar por</label><select id="catalog-sort"><option value="default">Referência mais recente</option><option value="name">Nome A–Z</option><option value="min-asc">Menor aplicação inicial</option><option value="min-desc">Maior aplicação inicial</option></select></div><div class="results-line"><span id="catalog-results" aria-live="polite"></span><button class="link-btn" id="catalog-reset">Limpar filtros</button></div>
+   <div class="sort-row"><label for="catalog-sort">Ordenar por</label><select id="catalog-sort"><option value="default">Atualização e nome</option><option value="name">Nome A–Z</option><option value="min-asc">Menor aplicação inicial</option><option value="min-desc">Maior aplicação inicial</option></select></div><div class="results-line"><span id="catalog-results" aria-live="polite"></span><button class="link-btn" id="catalog-reset">Limpar filtros</button></div>
    <div id="catalog-list"></div>
    <div class="paging"><button id="previous">Anterior</button><span id="page-info"></span><button id="next">Próxima</button></div>
   </section>

@@ -14,8 +14,8 @@ function place(){
  if(!stage)return false;
  let host=document.getElementById('v936-host');
  if(!host){
-  host=document.createElement('section');host.id='v936-host';host.setAttribute('aria-label','Rentabilidades por período');
-  host.textContent='Carregando dados dos fundos…';stage.append(host);
+  host=document.createElement('section');host.id='v936-host';host.setAttribute('aria-label','Rentabilidades por período — publicação parcial V936.3');
+  host.textContent='Carregando integração por período…';stage.append(host);
   launch(host);
  }else if(host.parentElement!==stage)stage.append(host);
  return true;
@@ -35,8 +35,8 @@ async function launch(host){
   const template=document.createElement('template');template.innerHTML=html;shadow.append(template.content);
   host.textContent='';mountPeriodWorkspace(host,shadow);
  }catch(e){
-  host.dataset.ready='false';host.setAttribute('role','alert');console.warn('[Radar Fundos] Falha ao carregar a interface',e);host.textContent='Dados indisponíveis no momento. ';
-  const a=document.createElement('a');a.href=location.pathname+'?financeiro=atual#catalogo';a.textContent=' Consultar a base anterior.';host.append(a);
+  host.dataset.ready='false';host.setAttribute('role','alert');host.textContent='Integração indisponível. '+String(e?.message||e);
+  const a=document.createElement('a');a.href=location.pathname+'?financeiro=atual#catalogo';a.textContent=' Voltar à base anterior.';host.append(a);
  }
 }
 if(active){
@@ -45,7 +45,7 @@ if(active){
   if(place())return;
   const mo=new MutationObserver(()=>{if(place())mo.disconnect()});
   mo.observe(document.body,{childList:true,subtree:true});
-  setTimeout(()=>{mo.disconnect();if(!document.getElementById('v936-host')){const alert=document.createElement('section');alert.id='v936-host';alert.setAttribute('role','alert');alert.textContent='Não foi possível abrir a estrutura do Radar Fundos. ';const a=document.createElement('a');a.href=location.pathname+'?financeiro=atual#catalogo';a.textContent='Consultar a base anterior.';alert.append(a);document.body.prepend(alert);}},25000);
+  setTimeout(()=>{mo.disconnect();if(!document.getElementById('v936-host')){const alert=document.createElement('section');alert.id='v936-host';alert.setAttribute('role','alert');alert.textContent='Não foi possível abrir a estrutura do Radar Fundos. ';const a=document.createElement('a');a.href=location.pathname+'?financeiro=atual#catalogo';a.textContent='Voltar à base anterior.';alert.append(a);document.body.prepend(alert);}},25000);
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 }

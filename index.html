@@ -4906,13 +4906,13 @@ html body #sec-fundos #mainTable#mainTable td.col-fundo a.fundo-cell-name .deskt
    if(document.documentElement.dataset.v875View!=='catalogo')location.hash='catalogo';
    window.dispatchEvent(new Event('radar-v936-home-query'));return true;
   };
-  import('./laboratorio-integracao/integracao-v936.mjs').catch(function(e){
+  import('./laboratorio-integracao/integracao-v936-3-1.mjs').catch(function(e){
    console.error('[V936]',e);
-   const fail=()=>{const s=document.createElement('section');s.id='v936-host';s.setAttribute('role','alert');s.textContent='Integração indisponível. ';const a=document.createElement('a');a.href='?financeiro=atual#catalogo';a.textContent='Visão anterior';s.append(a);(document.getElementById('v877-stage')||document.body).prepend(s);};
+   const fail=()=>{const s=document.createElement('section');s.id='v936-host';s.setAttribute('role','alert');s.textContent='Dados indisponíveis no momento. ';const a=document.createElement('a');a.href='?financeiro=atual#catalogo';a.textContent='Consultar a base anterior';s.append(a);(document.getElementById('v877-stage')||document.body).prepend(s);};
    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fail,{once:true});else fail();
   });
  }else if(mode==='atual'&&new URLSearchParams(location.search).get('aviso')==='ciclo-posterior'){
-  const note=()=>{const n=document.createElement('aside');n.id='v936-ciclo-posterior';n.setAttribute('role','status');n.textContent='Ciclo financeiro posterior validado. Exibindo a atualização mais recente, sem misturar períodos da V936.3.';n.style.cssText='margin:8px;padding:10px 12px;border:1px solid currentColor;border-radius:8px;font:13px system-ui';(document.getElementById('v877-stage')||document.body).prepend(n)};
+  const note=()=>{const n=document.createElement('aside');n.id='v936-ciclo-posterior';n.setAttribute('role','status');n.textContent='Exibindo a referência financeira mais recente.';n.style.cssText='margin:8px;padding:10px 12px;border:1px solid currentColor;border-radius:8px;font:13px system-ui';(document.getElementById('v877-stage')||document.body).prepend(n)};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',note,{once:true});else note();
  }
 })();
