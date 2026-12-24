@@ -1,5 +1,5 @@
 {
-  "sha256_payload_origem": "15ebd56d108ecf68e98d986f46a3d1a7bd7cf3323a31e6837f85b33fbe3602e9",
+  "sha256_payload_origem": "ad7be9bad784bf206d5da6a5e4061803fef0975dc7642ef200bb7b49b2b6e857",
   "sha256_payload_anterior": "036dfb107b4da207bad5f4882d6a1986f1adae93e4f4b4f405c3725aa2563e22",
   "sha256_payload_candidato": "036dfb107b4da207bad5f4882d6a1986f1adae93e4f4b4f405c3725aa2563e22",
   "verificacao_series": {
@@ -10,9 +10,9 @@
     "aliases_aprovados": 0
   },
   "versao": "933.5",
-  "run_origem": 51636647169,
+  "run_origem": 51672771460,
   "tentativa": 1,
-  "verificado_em": "2026-12-24T17:44:16.453741+00:00",
+  "verificado_em": "2026-12-24T21:49:46.558550+00:00",
   "atualizados": 0,
   "preservados": 210,
   "lote_elegivel": 173,
