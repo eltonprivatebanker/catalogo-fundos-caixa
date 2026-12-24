@@ -31,8 +31,8 @@ async function inspect(browser,width,height){
   assert.match(await d.locator('[data-fii-quote]').innerText(),new RegExp(value));
   assert.equal(await d.locator('.detail-period').count(),0);
   assert.equal(await d.locator('.fii-history tbody tr').count(),11);
-  assert.match(await d.locator('.fii-history tbody tr').first().innerText(),/nov\/2026/);
-  assert.match(await d.locator('.fii-history tbody tr').last().innerText(),/jan\/2026/);
+  assert.match(await d.locator('.fii-history tbody tr').first().textContent(),/nov\/2026/);
+  assert.match(await d.locator('.fii-history tbody tr').last().textContent(),/jan\/2026/);
   assert.match(await d.locator('.fii-detail-stats').innerText(),/Patrimônio líquido/);
   assert.equal(await d.locator('.fii-source-note a').getAttribute('href'),'https://dados.cvm.gov.br/dataset/fii-doc-inf_mensal');
   if(id==='5859'){
