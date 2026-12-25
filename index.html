@@ -15445,7 +15445,7 @@ window.addEventListener('beforeinstallprompt',e=>{if(!mobile.matches||installed(
 window.addEventListener('appinstalled',()=>{accepted=true;promptEvent=null;schedule();});
 // R217: suporte PWA mobile; não armazenar cotações, rentabilidades ou páginas em cache próprio.
 function registerRadarWorker(){
- if(!mobile.matches||!window.isSecureContext||!('serviceWorker' in navigator))return;
+ if(!window.isSecureContext||!('serviceWorker' in navigator))return;
  const url=new URL('./radar-sw.js',document.baseURI);
  navigator.serviceWorker.register(url,{scope:'./',updateViaCache:'none'}).catch(()=>{});
 }
@@ -22909,6 +22909,24 @@ document.addEventListener('click',function(e){
 function schedule(){r293Begin();if(!frame)frame=requestAnimationFrame(sync);}
 scroller?.addEventListener('scroll',r291Offset,{passive:true});if(scroller&&typeof ResizeObserver==='function'){const r291Resize=new ResizeObserver(schedule);r291Resize.observe(scroller);}
 new MutationObserver(schedule).observe(table,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['data-mc882-sized','href','title']});new MutationObserver(schedule).observe(overlay,{attributes:true,attributeFilter:['class','data-r284-flat','data-mc882','data-v826-bound']});const results=overlay.querySelector('#comparQuickAddResultsV724');if(results)new MutationObserver(schedule).observe(results,{childList:true,subtree:true,characterData:true});mq.addEventListener('change',schedule);window.addEventListener('pageshow',schedule);window.addEventListener('resize',schedule,{passive:true});schedule();
+})();
+</script>
+<script>
+(function(){
+'use strict';
+let banner, wasOffline=false;
+function sync(){
+ const offline=!navigator.onLine||!!window.__radarOfflineSnapshot;
+ if(!offline){if(banner)banner.hidden=true;return;}
+ wasOffline=true;
+ if(!banner){
+ banner=document.createElement('aside');banner.id='radarOfflineR294';banner.setAttribute('role','status');
+ banner.style.cssText='position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#392b16;color:#ffe0a0;padding:8px 12px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font:600 12px system-ui;box-shadow:0 2px 8px #0003';
+ const msg=document.createElement('span');msg.textContent='⚠ Modo offline · Dados salvos; confira a data de referência.';
+ const retry=document.createElement('button');retry.type='button';retry.textContent='Tentar novamente';retry.style.cssText='background:transparent;color:inherit;border:1px solid currentColor;border-radius:6px;padding:4px 8px;cursor:pointer;font:inherit';retry.onclick=()=>location.reload();banner.append(msg,retry);document.body.append(banner);
+ }banner.hidden=false;banner.style.display='flex';
+}
+addEventListener('offline',sync);addEventListener('online',()=>{if(wasOffline)location.reload();});addEventListener('pageshow',sync);sync();
 })();
 </script>
 </body>
