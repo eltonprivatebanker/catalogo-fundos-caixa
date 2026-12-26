@@ -908,6 +908,16 @@ function present(card){
  }
  const category=card.querySelector('.fund-card-list-tags .cat-badge');
  if(category&&/^ACOES$/i.test(category.textContent.trim()))mobileCopy(category,'AÇÕES');
+ // R315: presentation only; normalization still resolves the canonical FMP category.
+ if(category?.classList.contains('cat-FMP')){
+  const original=copyOriginals.get(category);
+  if(root.dataset.radarPreset==='classic'&&root.hasAttribute('data-mobile-foundation-v932860')){
+   if(norm(original?.original??category.textContent)===norm('FUNDOS MUTUOS DE PRIVATIZACAO'))mobileCopy(category,'Fundos Mútuos de Privatização');
+  }else if(original&&original.applied==='Fundos Mútuos de Privatização'){
+   if(category.textContent===original.applied)category.textContent=original.original;
+   copyOriginals.delete(category);
+  }
+ }
  const page=card.querySelector('.fund-card-list-actions .fund-card-page-btn');
  if(page){let isOfficial=false;try{isOfficial=/(?:^|\.)caixa\.gov\.br$|(?:^|\.)caixaasset\.com\.br$/.test(new URL(page.href).hostname.toLowerCase());}catch(_){}if(/^Página(?:\s+oficial)?\s*[↗↑]?$/i.test(page.textContent.trim())){mobileCopy(page,isOfficial?'Página oficial':'Página');}}
  card.querySelectorAll('.fund-card-performance-v68 strong').forEach(el=>{
@@ -1562,7 +1572,7 @@ function init(){
  window.addEventListener('mobile-auto-r135',schedule);
  window.addEventListener('mobile-exclusions-v9328119',()=>{if(mq.matches){window.applyFilter?.();refreshComparatorExclusions();schedule();}});
  syncComparatorExclusions();
- routeObserver=new MutationObserver(()=>{enable();syncCompareCount();syncSearchJump();syncComparatorExclusions();});routeObserver.observe(root,{attributes:true,attributeFilter:['data-v875-view','data-mobile-foundation-v932860','data-mf860-keyboard']});
+ routeObserver=new MutationObserver(records=>{if(records.every(r=>r.attributeName==='data-radar-preset'&&r.oldValue!=='classic'&&root.dataset.radarPreset!=='classic'))return;enable();syncCompareCount();syncSearchJump();syncComparatorExclusions();});routeObserver.observe(root,{attributes:true,attributeOldValue:true,attributeFilter:['data-v875-view','data-mobile-foundation-v932860','data-mf860-keyboard','data-radar-preset']});
  const count=$('comparNavCountV723');if(count){countObserver=new MutationObserver(syncCompareCount);countObserver.observe(count,{subtree:true,childList:true,characterData:true});}
  window.addEventListener('scroll',syncSearchJump,{passive:true,capture:true});window.visualViewport?.addEventListener('scroll',syncSearchJump,{passive:true});window.visualViewport?.addEventListener('resize',syncSearchJump,{passive:true});
  mq.addEventListener('change',()=>{enable();mc121RestoreDesktop();mc122RestoreSort();syncComparatorExclusions();if(exclusionState.mono||exclusionState.fmp){window.applyFilter?.();if(root.dataset.v875View==='comparador'&&typeof comparWorkspaceRenderV723==='function')comparWorkspaceRenderV723({preserveScroll:true});}});

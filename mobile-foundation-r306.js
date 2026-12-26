@@ -192,7 +192,7 @@ function scheduleClassicColors(){
  if(classicJob||root.dataset.radarColorMode!=='light'||!mq.matches)return;
  const run=deadline=>{
   classicJob=0;if(root.dataset.radarColorMode!=='light'||!mq.matches)return;
-  const sheets=Array.from(document.styleSheets).filter(s=>s.ownerNode?.isConnected&&!s.ownerNode.hasAttribute('data-r305-classic-clone')&&s.ownerNode.id!=='radar-caixa-r305'&&s.ownerNode.id!=='radar-mobile-design-r309'&&!classicMapped.has(s));
+  const sheets=Array.from(document.styleSheets).filter(s=>s.ownerNode?.isConnected&&!s.ownerNode.hasAttribute('data-r305-classic-clone')&&s.ownerNode.id!=='radar-caixa-r305'&&s.ownerNode.id!=='radar-mobile-design-r309'&&s.ownerNode.id!=='radar-mobile-classic-r315'&&!classicMapped.has(s));
   let count=0;
   for(const sheet of sheets){
    classicMapped.add(sheet);try{const rules=sheet.cssRules;if(rules?.length){const css=classicRules(rules);if(css){const clone=document.createElement('style');clone.setAttribute('data-r305-classic-clone','');clone.media='(max-width:820px)';clone.textContent=css;sheet.ownerNode.after(clone);}}}catch(_){}
@@ -513,6 +513,8 @@ function installSemanticStyles(){
  const style=document.createElement('style');style.id='radar-mobile-design-r309';
  style.textContent=`/* R309: contracts for component roles, independent of the selected preset.
    Keep selectors scoped to mobile. No geometry, financial values or desktop styles. */
+/* Declare Classic first even when this sheet is prepended before all head styles. */
+@layer radarClassicR315, radarMobileDesignR309;
 @layer radarMobileDesignR309 {
 @media(max-width:820px){
 html[data-radar-custom-theme] #v93286Loading .pwa129-brand strong{color:var(--radar-text)!important;opacity:1!important}
