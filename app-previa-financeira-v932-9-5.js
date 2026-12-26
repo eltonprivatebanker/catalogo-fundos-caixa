@@ -9296,14 +9296,20 @@ function econSelicVisibleRowsV381(rows, range){
   return withPreviousContext(startDate, endDate);
 }
 
+// D55: presentation-only guard for the native desktop Selic workspace.
+function selicDesktopPresentationD55(){
+  const r=document.documentElement;
+  return r.hasAttribute('data-d06-desktop')&&!r.hasAttribute('data-mobile-foundation-v932860')&&r.dataset.v875View==='mercado'&&r.dataset.v875Market==='selic'&&matchMedia('(min-width:821px) and (pointer:fine)').matches;
+}
 function econAtualizarSelicKpiLabelsV381(range){
   const maxLabel = document.getElementById('selicMaxLabelV381');
   const minLabel = document.getElementById('selicMinLabelV381');
   const currentLabel = document.querySelector('#mobileSelicV400 .selic-kpi-focus-card-v415.is-current span');
 
-  if(maxLabel) maxLabel.textContent = 'Máxima no recorte';
-  if(minLabel) minLabel.textContent = 'Mínima no recorte';
-  if(currentLabel) currentLabel.textContent = 'Selic vigente';
+  const dense=selicDesktopPresentationD55();
+  if(maxLabel) maxLabel.textContent = dense?'MÁXIMA NO PERÍODO':'Máxima no recorte';
+  if(minLabel) minLabel.textContent = dense?'MÍNIMA NO PERÍODO':'Mínima no recorte';
+  if(currentLabel) currentLabel.textContent = dense?'ATUAL':'Selic vigente';
 }
 
 function econAtualizarSelicPeriodoTextoV381(range){
@@ -9362,7 +9368,8 @@ function econRenderSelicLegacyV380(containerId, rows, range){
   const height = desktop ? Math.round(Math.max(260,Math.min(540,window.innerHeight*.48))) : 350;
   const left = 58;
   const right = 22;
-  const topPad = 16;
+  const d55=selicDesktopPresentationD55()&&['ytd','36','60','120','all'].includes(String(range));
+  const topPad = d55 ? 39 : 16;
   const bottomPad = 30;
   el.dataset.selicGeometryV932831 = width+'x'+height;
   const plotW = width - left - right;
@@ -9374,14 +9381,18 @@ function econRenderSelicLegacyV380(containerId, rows, range){
   const minValue = Math.min(...values);
   const amplitude = maxValue - minValue;
   const useDynamicScale = range !== 'all' && amplitude > 0 && amplitude < 3;
-  const top = useDynamicScale ? Math.ceil((maxValue + 0.35) * 4) / 4 : Math.max(16, Math.ceil(Math.max(maxValue, 15) / 5) * 5);
-  const lo = useDynamicScale ? Math.max(0, Math.floor((minValue - 0.35) * 4) / 4) : 0;
+  const annualD55=d55&&range==='ytd';
+  const annualStep=amplitude<=4?0.5:amplitude<=10?1:amplitude<=25?2.5:5;
+  const top = annualD55?Math.ceil((maxValue+annualStep/2)/annualStep)*annualStep:d55?Math.max(15,Math.ceil(maxValue/5)*5):useDynamicScale ? Math.ceil((maxValue + 0.35) * 4) / 4 : Math.max(16, Math.ceil(Math.max(maxValue, 15) / 5) * 5);
+  const lo = annualD55?Math.max(0,Math.floor((minValue-annualStep/2)/annualStep)*annualStep):d55?0:useDynamicScale ? Math.max(0, Math.floor((minValue - 0.35) * 4) / 4) : 0;
 
   const yFor = v => topPad + ((top - v) / (top - lo || 1)) * plotH;
   const xFor = i => left + (i / (data.length - 1)) * plotW;
 
   const ticks = [];
-  if(useDynamicScale){
+  if(annualD55){
+    for(let v=lo;v<=top+0.001;v+=annualStep)ticks.push(v);
+  }else if(useDynamicScale&&!d55){
     const mid = (top + lo) / 2;
     [lo, mid, top].forEach(v => ticks.push(v));
   }else{
@@ -32084,7 +32095,7 @@ function buildDetailPanel(r,colspan){
     if(!isDesktop()) return;
     document.documentElement.classList.add(PATCH_CLASS);
     var selicTitle=document.querySelector('#mobileSelicV400 .econ-dash-card-head-v378 h3');
-    if(selicTitle && !selicTitle.querySelector('.d54-selic-bank'))selicTitle.innerHTML='<span class="d54-selic-bank" aria-hidden="true">🏦</span> Trajetória da Selic meta';
+    if(selicTitle && !selicTitle.querySelector('.d55-selic-title'))selicTitle.innerHTML='<span class="d54-selic-bank" aria-hidden="true">🏦</span><svg class="d55-selic-bank" hidden aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9 12 4l9 5H3Zm2 11h14M3 22h18M6 11v7m6-7v7m6-7v7"/></svg> <span class="d55-selic-title"><span class="d55-long-title">Trajetória da Selic meta</span><span class="d55-short-title" hidden>Selic</span></span>';
     setText('#mobileSelicV400 .econ-dash-card-head-v378 p', 'Histórico da taxa básica de juros para contextualizar o nível atual.');
     var buttons = document.querySelectorAll('#mobileSelicV400 [data-dash-range-target="selic"]');
     buttons.forEach(function(btn){
@@ -32096,7 +32107,7 @@ function buildDetailPanel(r,colspan){
       if(r === 'all') btn.textContent = 'Histórico';
     });
     var current = document.querySelector('#mobileSelicV400 .selic-kpi-focus-card-v415.is-current span');
-    if(current) current.textContent = 'Selic vigente';
+    if(current) current.textContent = selicDesktopPresentationD55()?'ATUAL':'Selic vigente';
     var active = document.querySelector('#mobileSelicV400 [data-dash-range-target="selic"].active');
     if(active && typeof econAtualizarSelicKpiLabelsV381 === 'function') econAtualizarSelicKpiLabelsV381(active.dataset.dashRange || 'all');
     var meta = document.querySelector('meta[name="app-build"]');
