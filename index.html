@@ -19515,7 +19515,7 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
   if(!q)return;d48Close();if(window.__V936_HOME_QUERY__?.(q,code(r),cnpj(r)))return;const request=++d48Opening;open(q,true);
   // Reusar debounce nativo de 280ms e localizar pela identidade exata, não pela primeira linha.
   const begin=performance.now();
-  function expand(){
+  function locate(){
    if(request!==d48Opening||!d48Desktop()||view()!=='catalogo'||by('searchInput')?.value.trim()!==q)return;
    if(query()===q){
     const index=results().findIndex(item=>identity(item)===key);
@@ -19525,13 +19525,14 @@ html.v875-real[data-v875-view="catalogo"] #desktopOutsideD01:not([hidden]){borde
       const page=Math.floor(index/Math.max(1,perPage))+1;if(currentPage!==page){currentPage=page;render();}
       button=by('tableBody')?.querySelector('.exp-btn[data-idx="'+index+'"]');
      }
-     if(button){if(typeof expandedRows==='undefined'||!expandedRows.has(index))button.click();else d49Record(results()[index]);return;}
+     // Localizar o fundo sem disparar a expansão: detalhes somente por ação explícita.
+     if(button){d49Record(results()[index]);return;}
     }
    }
-   if(performance.now()-begin<1800)setTimeout(expand,60);
-   else if(typeof showToast==='function')showToast('Não foi possível expandir este fundo. Confira os resultados da busca.');
+   if(performance.now()-begin<1800)setTimeout(locate,60);
+   else if(typeof showToast==='function')showToast('Não foi possível localizar este fundo. Confira os resultados da busca.');
   }
-  setTimeout(expand,340);
+  setTimeout(locate,340);
  }
 
  // D49 — histórico local de aberturas reais, sem requisições e sem alterar filtros.
