@@ -1,0 +1,27 @@
+name: Design System Mobile - regressao
+on:
+  push:
+    branches: [Testes-da-versão-01]
+    paths:
+      - 'index.html'
+      - 'mobile-*.js'
+      - 'mobile-*.css'
+      - 'conferencia-cvm.html'
+      - 'laboratorio-integracao/teste-design-system-mobile.cjs'
+      - '.github/workflows/testar-design-system-mobile.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Contraste, persistencia e referencias financeiras
+        run: node laboratorio-integracao/teste-design-system-mobile.cjs
