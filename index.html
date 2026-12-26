@@ -484,7 +484,7 @@ function begin(){
   const fontsReady=!document.fonts||document.fonts.status==='loaded'||now-start>=180;
   if(matchMedia('(max-width:820px)').matches&&!root.hasAttribute('data-mobile-foundation-v932860')){frame=requestAnimationFrame(tick);return;}
   if(now-start>=900){release('limite-local');return}
-  if(nodes[0]&&stable>=2&&fontsReady&&(financial||now-start>=550)){release('geometria-estavel');return}
+  if(nodes[0]&&stable>=2&&fontsReady&&(desktopPerfHomeD1||financial||now-start>=550)){release('geometria-estavel');return}
   frame=requestAnimationFrame(tick);
  }
  frame=requestAnimationFrame(tick);
@@ -810,9 +810,9 @@ const modoFinanceiroV934=new URLSearchParams(location.search).get('financeiro');
 const desktopCoreRevisionD05=matchMedia('(min-width:821px)').matches&&!matchMedia('(pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)').matches?'D08':'R237';
 document.documentElement.toggleAttribute('data-d30-catalog',desktopCoreRevisionD05==='D08'&&modoFinanceiroV934!=='anterior');
 if(modoFinanceiroV934==='previa'){
- document.write('<script src="previa-v933-bootstrap.js?v='+ (desktopCoreRevisionD05==='D08'?'D07':'1') +'"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v='+ (desktopCoreRevisionD05==='D08'?'D30.3c':'R263c') +'"><\/script>');
+ document.write('<script src="previa-v933-bootstrap.js?v='+ (desktopCoreRevisionD05==='D08'?'D07':'1') +'"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v='+ (desktopCoreRevisionD05==='D08'?'D30.3c-DPERF1':'R263c') +'"><\/script>');
 }else if(modoFinanceiroV934!=='anterior'){
- document.write('<script src="publicacao-seletiva-v934-1.js?v=9370"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v='+ (desktopCoreRevisionD05==='D08'?'D30.3c':'R263c') +'"><\/script>');
+ document.write('<script src="publicacao-seletiva-v934-1.js?v=9370"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v='+ (desktopCoreRevisionD05==='D08'?'D30.3c-DPERF1':'R263c') +'"><\/script>');
 }else{
  document.write('<script defer src="app-v932-8-31-executive.js?v='+ (desktopCoreRevisionD05==='D08'?'D28':'R262') +'"><\/script>');
 }
@@ -7959,6 +7959,7 @@ html[data-radar-native] .radar-ref{display:block!important;white-space:nowrap;fo
  'use strict';
  var root=document.documentElement;
  var done=false, observer=null, debounce=null, watchdog=null, started=0;
+ var desktopPerfTableD1=matchMedia('(min-width:821px)').matches&&!matchMedia('(pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)').matches;
  function release(){
    if(done)return;
    done=true;
@@ -7979,6 +7980,7 @@ html[data-radar-native] .radar-ref{display:block!important;white-space:nowrap;fo
  function verify(){
    if(done||!hasData())return;
    var table=document.getElementById('mainTable');
+   if(desktopPerfTableD1&&root.classList.contains('catalog-table-ready-v692')){release();return;}
    var h=table.getBoundingClientRect().height;
    window.setTimeout(function(){
      if(done)return;
@@ -7991,7 +7993,7 @@ html[data-radar-native] .radar-ref{display:block!important;white-space:nowrap;fo
  function schedule(){
    if(done)return;
    clearTimeout(debounce);
-   debounce=window.setTimeout(verify,440);
+   debounce=window.setTimeout(verify,desktopPerfTableD1?80:440);
  }
  function init(){
    if(window.matchMedia && window.matchMedia('(max-width:768px)').matches){release();return;}
