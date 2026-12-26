@@ -1,0 +1,2176 @@
+/* Radar Fundos — temas desktop | ETAPA 1.1 • refinamento de contraste (somente CSS)
+ * Base auditada: Testes-da-versão-01 / 6aba09f40b
+ * Revisão visual real no Chromium: superfícies legadas, filtros e contraste.
+ * Private Ouro = ausência de data-desktop-theme; nenhum reset é aplicado.
+ * Sem JS, persistência, mudanças de layout, Chart.js, canvas ou iframes.
+ * Toda regra visual exige um tema conhecido, data-d06-desktop e ausência
+ * da fundação mobile. O recorte de mídia replica __desktopD06Active().
+ *
+ * A camada de prioridade ao final contém APENAS propriedades que disputam
+ * declarações !important legadas. Em CSS, importante em camada tem
+ * precedência sobre importante sem camada; isso evita repetir IDs 5–8x.
+ * A camada usa :where() para que os estados sigam a ordem das regras,
+ * e as demais regras usam a cascata normal. Os nomes --dt-* são exclusivos.
+ */
+@media (min-width: 821px) and (not ((pointer: coarse) and (orientation: landscape) and (max-width: 1024px) and (max-height: 600px))) {
+  /* CAIXA Noturno */
+  html[data-d06-desktop][data-desktop-theme="caixa-dark"]:not([data-mobile-foundation-v932860]) {
+    --dt-scheme: dark;
+    --dt-search-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%239BAAD1' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m16 16 4.5 4.5'/%3E%3C/svg%3E");
+    --dt-app: #040B24;
+    --dt-surface: #0A1438;
+    --dt-surface-warm: #2D273E;
+    --dt-sidebar: #071030;
+    --dt-hover: #101E52;
+    --dt-border: #1C2F70;
+    --dt-border-strong: #3452A4;
+    --dt-control-border: #647AB8;
+    --dt-brand: #003BFF;
+    --dt-brand-hover: #0028B8;
+    --dt-link: #4D8DFF;
+    --dt-link-hover: #82B0FF;
+    --dt-on-brand: #FFFFFF;
+    --dt-accent: #FF7A00;
+    --dt-accent-ink: #FF9433;
+    --dt-accent-soft: rgba(255, 122, 0, 0.14);
+    --dt-text: #F3F6FF;
+    --dt-muted: #9BAAD1;
+    --dt-positive: #22D3A0;
+    --dt-negative: #FB7185;
+    --dt-positive-soft: #153D36;
+    --dt-negative-soft: #40253A;
+    --dt-active-bg: rgba(255, 122, 0, 0.14);
+    --dt-active-ink: #FF9433;
+    --dt-active-border: #FF7A00;
+    --dt-side-text: #F3F6FF;
+    --dt-side-muted: #9BAAD1;
+    --dt-side-icon: #4D8DFF;
+    --dt-side-border: #1C2F70;
+    --dt-side-hover: #101E52;
+    --dt-side-active-bg: rgba(255, 122, 0, 0.14);
+    --dt-side-active-ink: #FF9433;
+    --dt-side-active-border: #FF7A00;
+    --dt-zebra: #0D1A43;
+    --dt-shadow: rgba(0, 0, 0, 0.28);
+    --dt-backdrop: rgba(4, 11, 36, 0.72);
+    --dt-scroll-thumb: #3452A4;
+    --dt-cat-rf-bg: #153D36;
+    --dt-cat-rf-ink: #A2E7D0;
+    --dt-cat-rfref-bg: #1A355B;
+    --dt-cat-rfref-ink: #A7CEFF;
+    --dt-cat-rfsimples-bg: #154139;
+    --dt-cat-rfsimples-ink: #A8E0CE;
+    --dt-cat-rfcurto-bg: #233D42;
+    --dt-cat-rfcurto-ink: #B5E0DF;
+    --dt-cat-mm-bg: #32274D;
+    --dt-cat-mm-ink: #DCC5FF;
+    --dt-cat-acoes-bg: #483224;
+    --dt-cat-acoes-ink: #F7CC9F;
+    --dt-cat-cambial-bg: #22365C;
+    --dt-cat-cambial-ink: #AFD1FF;
+    --dt-cat-fmp-bg: #443421;
+    --dt-cat-fmp-ink: #EAC995;
+    --dt-cat-etf-bg: #153D46;
+    --dt-cat-etf-ink: #9CE5EB;
+  }
+
+  /* CAIXA Digital Claro. Alternativa mais sóbria da sidebar, NÃO aplicada: #00145C. */
+  html[data-d06-desktop][data-desktop-theme="caixa-light"]:not([data-mobile-foundation-v932860]) {
+    --dt-scheme: light;
+    --dt-search-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%234E5D78' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m16 16 4.5 4.5'/%3E%3C/svg%3E");
+    --dt-app: #F4F7FA;
+    --dt-surface: #FFFFFF;
+    --dt-surface-warm: #FFF0DE;
+    --dt-sidebar: #003BFF;
+    --dt-hover: #EDF2FA;
+    --dt-border: #DCE4F0;
+    --dt-border-strong: #B0C1D8;
+    --dt-control-border: #7789A4;
+    --dt-brand: #003BFF;
+    --dt-brand-hover: #0028B8;
+    --dt-link: #003BFF;
+    --dt-link-hover: #0028B8;
+    --dt-on-brand: #FFFFFF;
+    --dt-accent: #FF7300;
+    --dt-accent-ink: #A83D00; /* 4,5:1 também sobre superfícies quentes. */
+    --dt-accent-soft: rgba(255, 115, 0, 0.14);
+    --dt-text: #0F172A;
+    --dt-muted: #4E5D78;
+    --dt-positive: #086D4D;
+    --dt-negative: #B51B3F;
+    --dt-positive-soft: #E0F3EB;
+    --dt-negative-soft: #FDE8EC;
+    --dt-active-bg: #003BFF;
+    --dt-active-ink: #FFFFFF;
+    --dt-active-border: #003BFF;
+    --dt-side-text: #FFFFFF;
+    --dt-side-muted: #D9E2FF; /* 5,30:1 sobre o azul CAIXA; branco pleno reservado aos links. */
+    --dt-side-icon: #FFFFFF;
+    --dt-side-border: rgba(255, 255, 255, 0.28);
+    --dt-side-hover: rgba(255, 255, 255, 0.15);
+    --dt-side-active-bg: #FFFFFF;
+    --dt-side-active-ink: #003BFF;
+    --dt-side-active-border: #FFFFFF;
+    --dt-zebra: #F7F9FC;
+    --dt-shadow: rgba(15, 23, 42, 0.13);
+    --dt-backdrop: rgba(15, 23, 42, 0.52);
+    --dt-scroll-thumb: #B0C1D8;
+    --dt-cat-rf-bg: #E0F3EA;
+    --dt-cat-rf-ink: #145D43;
+    --dt-cat-rfref-bg: #E5EFFD;
+    --dt-cat-rfref-ink: #214D90;
+    --dt-cat-rfsimples-bg: #DDF4EB;
+    --dt-cat-rfsimples-ink: #14624B;
+    --dt-cat-rfcurto-bg: #E0F1F2;
+    --dt-cat-rfcurto-ink: #205B63;
+    --dt-cat-mm-bg: #EFE8FC;
+    --dt-cat-mm-ink: #5E3D98;
+    --dt-cat-acoes-bg: #FFF0DE;
+    --dt-cat-acoes-ink: #81430C;
+    --dt-cat-cambial-bg: #E5EFFB;
+    --dt-cat-cambial-ink: #284D83;
+    --dt-cat-fmp-bg: #F7ECD8;
+    --dt-cat-fmp-ink: #79551B;
+    --dt-cat-etf-bg: #DFF2F4;
+    --dt-cat-etf-ink: #235F68;
+  }
+
+  /* Compatibilidade: tokens D08/D11/D37 são de apresentação desktop. Nenhum token de geometria é alterado. */
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) {
+    --d11-filter-border: var(--dt-border-strong);
+    --d11-filter-bg: var(--dt-surface);
+    --d11-action-bg: var(--dt-hover);
+    --d11-filter-ink: var(--dt-text);
+    --d11-active-bg: var(--dt-active-bg);
+    --d11-active-ink: var(--dt-active-ink);
+    --d11-active-border: var(--dt-active-border);
+    --d11-muted: var(--dt-muted);
+    --d08-ink: var(--dt-text);
+    --d08-muted: var(--dt-muted);
+    --d08-border: var(--dt-border);
+    --d08-accent: var(--dt-link);
+    --d08-positive: var(--dt-positive);
+    --d08-negative: var(--dt-negative);
+    --d37-active-bg: var(--dt-active-bg);
+    --d37-active-border: var(--dt-active-border);
+    --d37-active-ink: var(--dt-active-ink);
+    --shell-border-v932847: var(--dt-border);
+    --v929-gold: var(--dt-accent-ink);
+    color-scheme: var(--dt-scheme);
+    background-color: var(--dt-app);
+    color: var(--dt-text);
+  }
+
+  /* Aliases legados somente nas subárvores de UI. Não redefinir --radar-* no html, nem a paleta original da marca E ou dos gráficos. */
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#desktopAnchorNavV131, #v875-home, #desktopHomeSearchD01, #desktopOutsideD01, #sec-fundos, #rankingsSection, #comparWorkspaceV723, #comparOverlay, #siteSources, #d05About, #v875-market-menu, .monthly-indicators-table-v445, #fxReturnsV932853) {
+    --bg: var(--dt-app);
+    --ds-bg-base: var(--dt-app);
+    --ds-bg-page: var(--dt-app);
+    --surface-0: var(--dt-app);
+    --bg2: var(--dt-surface);
+    --bg3: var(--dt-surface);
+    --ds-bg-surface: var(--dt-surface);
+    --ds-bg-card: var(--dt-surface);
+    --ds-bg-panel: var(--dt-surface);
+    --surface-1: var(--dt-surface);
+    --surface-2: var(--dt-surface);
+    --premium-panel: var(--dt-surface);
+    --ui-surface: var(--dt-surface);
+    --radar-custom-surface: var(--dt-surface);
+    --radar-custom-control: var(--dt-surface);
+    --v915-control: var(--dt-surface);
+    --bg4: var(--dt-hover);
+    --ds-bg-raised: var(--dt-hover);
+    --ds-bg-card-soft: var(--dt-hover);
+    --ds-bg-panel-strong: var(--dt-hover);
+    --surface-3: var(--dt-hover);
+    --premium-panel-soft: var(--dt-hover);
+    --ui-surface-2: var(--dt-hover);
+    --ui-elevated: var(--dt-hover);
+    --text: var(--dt-text);
+    --text-main: var(--dt-text);
+    --text-soft: var(--dt-text);
+    --ds-text-primary: var(--dt-text);
+    --ds-text-soft: var(--dt-text);
+    --premium-text: var(--dt-text);
+    --readable: var(--dt-text);
+    --readable-strong: var(--dt-text);
+    --v915-text: var(--dt-text);
+    --title-v302-color: var(--dt-text);
+    --card-title-color-v304: var(--dt-text);
+    --section-title-color-v300: var(--dt-text);
+    --muted: var(--dt-muted);
+    --muted2: var(--dt-muted);
+    --text-muted: var(--dt-muted);
+    --ds-text-secondary: var(--dt-muted);
+    --ds-text-muted: var(--dt-muted);
+    --premium-muted: var(--dt-muted);
+    --premium-dim: var(--dt-muted);
+    --readable-muted: var(--dt-muted);
+    --title-v302-muted: var(--dt-muted);
+    --card-title-muted-v304: var(--dt-muted);
+    --section-title-muted-v300: var(--dt-muted);
+    --color-neutral: var(--dt-muted);
+    --border: var(--dt-border);
+    --border2: var(--dt-border);
+    --border3: var(--dt-border);
+    --ds-border: var(--dt-border);
+    --ds-border-soft: var(--dt-border);
+    --ds-border-medium: var(--dt-border);
+    --line-soft: var(--dt-border);
+    --line-softer: var(--dt-border);
+    --premium-line: var(--dt-border);
+    --ui-border: var(--dt-border);
+    --radar-custom-border: var(--dt-border);
+    --v915-border: var(--dt-border);
+    --ui-border-strong: var(--dt-border-strong);
+    --filter-hover-border: var(--dt-border-strong);
+    --ds-border-blue: var(--dt-border-strong);
+    --gold: var(--dt-link);
+    --gold2: var(--dt-link);
+    --gold3: var(--dt-link);
+    --ds-brand: var(--dt-link);
+    --ds-brand-light: var(--dt-link);
+    --ds-accent: var(--dt-link);
+    --ds-accent-strong: var(--dt-link);
+    --brand-bronze: var(--dt-link);
+    --brand-bronze-2: var(--dt-link);
+    --premium-gold: var(--dt-link);
+    --blue: var(--dt-link);
+    --ds-blue: var(--dt-link);
+    --filter-accent: var(--dt-accent);
+    --filter-selected-border: var(--dt-accent);
+    --ds-border-brand: var(--dt-accent);
+    --ds-border-gold: var(--dt-accent);
+    --ui-gold-border: var(--dt-accent);
+    --brand-bronze-line: var(--dt-accent);
+    --card-title-border-v304: var(--dt-accent);
+    --title-v302-icon-border: var(--dt-accent);
+    --ds-warning: var(--dt-accent-ink);
+    --section-title-accent-v300: var(--dt-accent-ink);
+    --card-title-kicker-v304: var(--dt-accent-ink);
+    --gold-dim: var(--dt-accent-soft);
+    --gold-glow: var(--dt-accent-soft);
+    --ds-brand-dim: var(--dt-accent-soft);
+    --brand-bronze-dim: var(--dt-accent-soft);
+    --blue-dim: var(--dt-accent-soft);
+    --green: var(--dt-positive);
+    --color-up: var(--dt-positive);
+    --ds-positive: var(--dt-positive);
+    --premium-green: var(--dt-positive);
+    --finance-number-positive-v231: var(--dt-positive);
+    --red: var(--dt-negative);
+    --color-down: var(--dt-negative);
+    --ds-negative: var(--dt-negative);
+    --premium-red: var(--dt-negative);
+    --finance-number-negative-v231: var(--dt-negative);
+    --green-dim: var(--dt-positive-soft);
+    --color-up-dim: var(--dt-positive-soft);
+    --red-dim: var(--dt-negative-soft);
+    --color-down-dim: var(--dt-negative-soft);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) body {
+    background-color: var(--dt-app);
+    color: var(--dt-text);
+  }
+
+  /* Retira a trama dourada decorativa somente no tema alternativo. */
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) body::after {
+    background-image: none;
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#topo, #v877-stage, #v875-home, #sec-fundos, #rankingsSection, #comparWorkspaceV723, #siteSources) {
+    color: var(--dt-text);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#desktopCatalogTitleD021, #v932848MarketHeading, #v875-home, #siteSources, #rankingsSection, #comparWorkspaceV723) :is(h1,h2,h3,h4) {
+    color: var(--dt-text);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#v875-home, #desktopHomeSearchD01, #desktopOutsideD01, #desktopSearchHelpD01, #siteSources, #comparWorkspaceV723, #rankingsSection) :is(p, small, .v875-market-caption) {
+    color: var(--dt-muted);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#desktopCatalogTitleD021 > span, .section-title-icon-v302, .v875-icon, .d02-search-icon):not(.brand-logo) {
+    color: var(--dt-link);
+    border-color: var(--dt-border);
+    background-color: var(--dt-hover);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#d20CvmContext, #v932836DataNote, #desktopSearchHelpD01, #desktopCatalogTitleD021 .d03-scope-popup) {
+    color: var(--dt-muted);
+    border-color: var(--dt-border);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #d20CvmContext[data-tone="confirmed"] {
+    color: var(--dt-positive);
+    border-color: var(--dt-positive);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #d20CvmContext[data-tone="warn"] {
+    color: var(--dt-accent-ink);
+    border-color: var(--dt-accent);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #d20CvmContext[data-tone="error"] {
+    color: var(--dt-negative);
+    border-color: var(--dt-negative);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #d20CvmContext:hover {
+    background-color: var(--dt-hover);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#desktopHomeSearchD01, #desktopOutsideD01, #d08HomeMarket, #desktopCatalogTitleD021 .d03-scope-popup, #desktopSearchHelpD01 .d03-scope-popup, #d48HomeDropdown, #v844IdleGuidance, #siteSources .src-card, #siteSources #d38Coverage, #siteSources .src-three article) {
+    background-color: var(--dt-surface);
+    border-color: var(--dt-border);
+    color: var(--dt-text);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#desktopHomeSearchD01,#desktopOutsideD01) :is(.d01-row strong, label, h3) {
+    color: var(--dt-text);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#desktopHomeSearchD01,#desktopOutsideD01) :is(.d01-row small, .d01-actions, kbd) {
+    color: var(--dt-muted);
+    border-color: var(--dt-border);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#desktopHomeSearchD01,#desktopOutsideD01) .d02-row-cta {
+    color: var(--dt-link);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #d48HomeDropdown {
+    box-shadow: 0 10px 25px var(--dt-shadow);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#desktopHomeSearchD01, #desktopOutsideD01, #desktopSearchHelpD01) :is(button:not(.d01-row):not([type="submit"]), kbd) {
+    background-color: var(--dt-hover);
+    border-color: var(--dt-border);
+    color: var(--dt-text);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#desktopHomeSearchD01,#desktopOutsideD01) :is(button[type="submit"],.d01-primary) {
+    background-color: var(--dt-brand);
+    border-color: var(--dt-brand);
+    color: var(--dt-on-brand);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#desktopHomeSearchD01,#desktopOutsideD01) :is(button[type="submit"],.d01-primary):hover {
+    background-color: var(--dt-brand-hover);
+    border-color: var(--dt-brand-hover);
+    color: var(--dt-on-brand);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#v875-home .v875-intro,#v875-home .v875-workcard) {
+    background: var(--dt-surface);
+    border-color: var(--dt-border);
+    color: var(--dt-text);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #v875-home .v875-workcard .v875-icon {
+    background-color: var(--dt-hover);
+    color: var(--dt-link);
+    border-color: var(--dt-border);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #v875-home .v875-workcard .v875-icon svg {
+    color: var(--dt-link);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #d08HomeMarket :is(h2, article strong) {
+    color: var(--dt-text);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #d08HomeMarket :is(small, footer) {
+    color: var(--dt-muted);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #d08HomeMarket article {
+    background-color: var(--dt-surface);
+    border-color: var(--dt-border);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #d08HomeMarket article strong[data-sign="positive"] {
+    color: var(--dt-positive);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #d08HomeMarket article strong[data-sign="negative"] {
+    color: var(--dt-negative);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #d08HomeMarket footer button {
+    color: var(--dt-link);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#desktopAnchorNavV131 .desktop-nav-group-label-v730,#desktopAnchorNavV131 .desktop-anchor-kicker-v131,#desktopAnchorNavV131 #d05AboutLink .d19-about-label) {
+    color: var(--dt-side-muted);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #desktopAnchorNavV131 #d05AboutLink .d19-about-icon {
+    color: var(--dt-side-icon);
+  }
+
+  /* Texto expandido herda a cor temática do link, não a cor padrão de a:link. */
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #desktopAnchorNavV131 .desktop-anchor-link-v131 strong {
+    color: inherit;
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #desktopAnchorNavV131 .desktop-anchor-link-v131:focus-visible {
+    outline-color: var(--dt-side-icon);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#desktopAnchorNavV131 #desktopNavUpdateBoxV730,#desktopAnchorNavV131 .desktop-nav-update-v730) {
+    background-color: var(--dt-side-hover);
+    color: var(--dt-side-text);
+    border-color: var(--dt-side-border);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #desktopAnchorNavV131 .desktop-compar-nav-v723 em {
+    background-color: var(--dt-side-active-bg);
+    color: var(--dt-side-active-ink);
+    border-color: var(--dt-side-active-border);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#desktopHomeSearchD01, #desktopOutsideD01, #fundFilterShell, #rankingsSection, #comparWorkspaceV723, #comparOverlay, #v875-market-menu, #sec-mercado, #sec-focus, #sec-dolar, #sec-graficos, #d05About) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]), select, textarea, .d12-select, .d12-picker > summary) {
+    background-color: var(--dt-surface);
+    border-color: var(--dt-border-strong);
+    color: var(--dt-text);
+    color-scheme: var(--dt-scheme);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#desktopHomeSearchD01, #desktopOutsideD01, #fundFilterShell, #rankingsSection, #comparWorkspaceV723, #comparOverlay, #v875-market-menu, #sec-mercado, #sec-focus, #sec-dolar, #sec-graficos, #d05About) :is(input, textarea)::placeholder {
+    color: var(--dt-muted);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#desktopHomeSearchD01, #desktopOutsideD01, #fundFilterShell, #rankingsSection, #comparWorkspaceV723, #comparOverlay, #v875-market-menu, #sec-mercado, #sec-focus, #sec-dolar, #sec-graficos, #d05About) :is(input[type="checkbox"], input[type="radio"], input[type="range"]) {
+    accent-color: var(--dt-brand);
+    color-scheme: var(--dt-scheme);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#desktopHomeSearchD01, #desktopOutsideD01, #fundFilterShell, #rankingsSection, #comparWorkspaceV723, #comparOverlay, #v875-market-menu, #sec-mercado, #sec-focus, #sec-dolar, #sec-graficos, #d05About) :is(select, input, textarea, button, summary, a):focus-visible {
+    outline-color: var(--dt-link);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#fundFilterShell, #rankingsSection, #comparWorkspaceV723) :is(.d12-menu,.d12-picker[open] .d12-menu) {
+    background-color: var(--dt-surface);
+    border-color: var(--dt-border-strong);
+    color: var(--dt-text);
+    box-shadow: 0 10px 30px var(--dt-shadow);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#fundFilterShell,#rankingsSection) :is(.d12-field,.d12-menu small,.d42-audience-prefix,.d42-audience-icon) {
+    color: var(--dt-muted);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#fundFilterShell,#rankingsSection) .d12-menu button {
+    color: var(--dt-text);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#fundFilterShell,#rankingsSection) .d12-menu button:hover {
+    background-color: var(--dt-hover);
+    color: var(--dt-text);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#fundFilterShell,#rankingsSection) :is(.d12-menu button[aria-pressed="true"], .d12-select.d12-selected, .d12-picker.d12-selected>summary, .d12-tag) {
+    background-color: var(--dt-active-bg);
+    border-color: var(--dt-active-border);
+    color: var(--dt-active-ink);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#fundFilterShell,#rankingsSection) :is(#d12CatalogAuto,#d12RankExclusion, .d15-quick-mark) {
+    color: var(--dt-link);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#fundFilterShell,#rankingsSection) :is(.d11-code-label,.d11-cota-ref,.d11-capture) {
+    color: var(--dt-muted);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#fundFilterShell,#rankingsSection,#comparWorkspaceV723) :is(.d12-tag, .filter-chip, .active-filter-chip) {
+    background-color: var(--dt-active-bg);
+    border-color: var(--dt-active-border);
+    color: var(--dt-active-ink);
+  }
+
+  /* Categoria rf; a cor continua identificando a classe, não a rentabilidade. */
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#mainTable,#rankingGrid,#comparTable,#comparWorkspaceV723) :is([data-d30-category="rf"],[data-d29-category="rf"],.cat-RF) {
+    --dt-category-bg: var(--dt-cat-rf-bg);
+    --dt-category-ink: var(--dt-cat-rf-ink);
+  }
+
+  /* Categoria rfref; a cor continua identificando a classe, não a rentabilidade. */
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#mainTable,#rankingGrid,#comparTable,#comparWorkspaceV723) :is([data-d30-category="rfref"],[data-d29-category="rfref"],.cat-RF-R) {
+    --dt-category-bg: var(--dt-cat-rfref-bg);
+    --dt-category-ink: var(--dt-cat-rfref-ink);
+  }
+
+  /* Categoria rfsimples; a cor continua identificando a classe, não a rentabilidade. */
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#mainTable,#rankingGrid,#comparTable,#comparWorkspaceV723) :is([data-d30-category="rfsimples"],[data-d29-category="rfsimples"],.cat-RF-S) {
+    --dt-category-bg: var(--dt-cat-rfsimples-bg);
+    --dt-category-ink: var(--dt-cat-rfsimples-ink);
+  }
+
+  /* Categoria rfcurto; a cor continua identificando a classe, não a rentabilidade. */
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#mainTable,#rankingGrid,#comparTable,#comparWorkspaceV723) :is([data-d30-category="rfcurto"],[data-d29-category="rfcurto"],.cat-RF-CP) {
+    --dt-category-bg: var(--dt-cat-rfcurto-bg);
+    --dt-category-ink: var(--dt-cat-rfcurto-ink);
+  }
+
+  /* Categoria mm; a cor continua identificando a classe, não a rentabilidade. */
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#mainTable,#rankingGrid,#comparTable,#comparWorkspaceV723) :is([data-d30-category="mm"],[data-d29-category="mm"],.cat-MM) {
+    --dt-category-bg: var(--dt-cat-mm-bg);
+    --dt-category-ink: var(--dt-cat-mm-ink);
+  }
+
+  /* Categoria acoes; a cor continua identificando a classe, não a rentabilidade. */
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#mainTable,#rankingGrid,#comparTable,#comparWorkspaceV723) :is([data-d30-category="acoes"],[data-d29-category="acoes"],.cat-AC) {
+    --dt-category-bg: var(--dt-cat-acoes-bg);
+    --dt-category-ink: var(--dt-cat-acoes-ink);
+  }
+
+  /* Categoria cambial; a cor continua identificando a classe, não a rentabilidade. */
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#mainTable,#rankingGrid,#comparTable,#comparWorkspaceV723) :is([data-d30-category="cambial"],[data-d29-category="cambial"],.cat-CAM) {
+    --dt-category-bg: var(--dt-cat-cambial-bg);
+    --dt-category-ink: var(--dt-cat-cambial-ink);
+  }
+
+  /* Categoria fmp; a cor continua identificando a classe, não a rentabilidade. */
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#mainTable,#rankingGrid,#comparTable,#comparWorkspaceV723) :is([data-d30-category="fmp"],[data-d29-category="fmp"],.cat-FMP) {
+    --dt-category-bg: var(--dt-cat-fmp-bg);
+    --dt-category-ink: var(--dt-cat-fmp-ink);
+  }
+
+  /* Categoria etf; a cor continua identificando a classe, não a rentabilidade. */
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#mainTable,#rankingGrid,#comparTable,#comparWorkspaceV723) :is([data-d30-category="etf"],[data-d29-category="etf"],.cat-ETF) {
+    --dt-category-bg: var(--dt-cat-etf-bg);
+    --dt-category-ink: var(--dt-cat-etf-ink);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#sec-mercado,#sec-dolar,#sec-focus,#sec-graficos) :is(table, .indic-table, .market-table-v814) {
+    color: var(--dt-text);
+    border-color: var(--dt-border);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#v875-market-menu, #monthlyIndicatorsV445) :is(.v875-market-caption, #v932836DataNote, .monthly-indicators-picker-v446) {
+    color: var(--dt-muted);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #v932836DataNote[open] > .v875-market-caption {
+    background-color: var(--dt-surface);
+    border-color: var(--dt-border);
+    color: var(--dt-text);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#v875-market-menu,#sec-mercado,#sec-dolar,#sec-focus,#sec-graficos) :is(a[href], .v932836-curve-link) {
+    color: var(--dt-link);
+  }
+
+  /* V844 declara #86a9ff em comparador-v844-guidance.css:92; D38 clona o link de conferência. Estilizar também o estado visited, sem mudar href. */
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #v844IdleGuidance a.v844-guidance-link:link,
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #v844IdleGuidance a.v844-guidance-link:visited,
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #siteSources .sources-v932825 a[href]:link,
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #siteSources .sources-v932825 a[href]:visited,
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #d38Coverage a[href]:link,
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #d38Coverage a[href]:visited {
+    color: var(--dt-link);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #v844IdleGuidance .v844-guidance-link:hover,
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #v844IdleGuidance .v844-guidance-link:focus-visible,
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #siteSources .sources-v932825 a[href]:hover,
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #siteSources .sources-v932825 a[href]:focus-visible,
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #d38Coverage a[href]:hover {
+    color: var(--dt-link-hover);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #siteSources :is(.src-heading h1,.src-card h2,.src-static-summary,.src-sources article h3,.d38-head strong,.d38-metrics strong) {
+    color: var(--dt-text);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #siteSources :is(.src-heading p,.sources-v932825 p,.d38-metrics span,.d38-legend,.d38-note,#d38Disclaimer,.src-about-v932828 summary) {
+    color: var(--dt-muted);
+    border-color: var(--dt-border);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #siteSources .src-three h3,
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #siteSources .src-methods summary::after,
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #siteSources .src-about-v932828 summary::after {
+    color: var(--dt-link);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#fundFilterShell,#rankingsSection) .d12-picker>summary::after {
+    color: var(--dt-muted);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #siteSources :is(.d38-status,.src-audit-v932848 > div > span) {
+    color: var(--dt-accent-ink);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #siteSources .d38-track {
+    background-color: var(--dt-hover);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #siteSources .src-sources article {
+    border-color: var(--dt-border);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) body > #d05About[open] {
+    background-color: var(--dt-surface);
+    color: var(--dt-text);
+    border-color: var(--dt-border);
+    color-scheme: var(--dt-scheme);
+    box-shadow: 0 20px 70px var(--dt-shadow);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #d05About::backdrop {
+    background-color: var(--dt-backdrop);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #d05About :is(.d05-muted, small, .d19-release-label, #d05CheckStatus, .d19-disclaimer) {
+    color: var(--dt-muted);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #d05About :is(.d05-line,.d19-release,details,.d05-credit) {
+    border-color: var(--dt-border);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #d05About :is(#d05Version,#d05Reload) {
+    color: var(--dt-link);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #d05About :is(button,summary) {
+    color: var(--dt-text);
+    border-color: var(--dt-border);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #d05About button {
+    background-color: var(--dt-hover);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #d05About #d05Close {
+    background-color: transparent;
+    color: var(--dt-muted);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #d05About #d05Close:hover {
+    background-color: var(--dt-hover);
+    color: var(--dt-text);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #d05About :is(#d05Check,#d05Reload):focus-visible {
+    outline-color: var(--dt-link);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(.d03-scope-popup,.d12-menu,.doc-menu-v9273,.doc-menu-v768,.d48-home-dropdown,.v875-market-caption) {
+    color: var(--dt-text);
+    border-color: var(--dt-border);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#mainTable,#rankingGrid,#comparTable) .tag-risco-alto {
+    color: var(--dt-negative);
+    background-color: var(--dt-negative-soft);
+    border-color: var(--dt-negative);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#mainTable,#rankingGrid,#comparTable) .tag-risco-mod {
+    color: var(--dt-accent-ink);
+    background-color: var(--dt-accent-soft);
+    border-color: var(--dt-accent);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#mainTable,#rankingGrid,#comparTable) .tag-risco-baixo {
+    color: var(--dt-positive);
+    background-color: var(--dt-positive-soft);
+    border-color: var(--dt-positive);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :is(#mainTable,#rankingGrid,#comparTable) .tag-liquidez {
+    color: var(--dt-link);
+    background-color: var(--dt-hover);
+    border-color: var(--dt-border-strong);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #desktopAnchorNavV131 .desktop-nav-update-v730 :is(strong, small, .desktop-nav-update-label-v730) {
+    color: var(--dt-side-text);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #comparWorkspaceV723 :is(.compar-workspace-shell-v723,.compar-workspace-head-v723,.compar-workspace-grid-v723,.compar-workspace-list-v723) {
+    background-color: var(--dt-surface);
+    border-color: var(--dt-border);
+    color: var(--dt-text);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #v844IdleGuidance :is(strong,.v844-guidance-icon) {
+    color: var(--dt-text);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #v844IdleGuidance p {
+    color: var(--dt-muted);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #comparWorkspaceV723 .compar-workspace-list-v723::-webkit-scrollbar-thumb {
+    background-color: var(--dt-scroll-thumb);
+    border-color: var(--dt-surface);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #comparWorkspaceV723 .compar-workspace-list-v723::-webkit-scrollbar-track {
+    background-color: var(--dt-app);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #siteSources #d38Coverage {
+    background-color: var(--dt-surface);
+    border-color: var(--dt-border);
+    color: var(--dt-text);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #v875-home .v875-workcard .v93283-card-cta:focus-visible {
+    outline-color: var(--dt-link);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #sec-mercado #monthlyIndicatorsSummaryV445 > article {
+    background-color: var(--dt-surface);
+    border-color: var(--dt-border);
+    color: var(--dt-text);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #sec-mercado #monthlyIndicatorsSummaryV445 > article small {
+    color: var(--dt-muted);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #sec-mercado #monthlyIndicatorsSummaryV445 > article strong {
+    color: var(--dt-text);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #sec-mercado #monthlyIndicatorsSummaryV445 > article strong:is(.pos,.positive,.gold-pos-v865,.gold-summary-pos-v871) {
+    color: var(--dt-positive);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #sec-mercado #monthlyIndicatorsSummaryV445 > article strong:is(.neg,.negative,.gold-neg-v865,.gold-summary-neg-v871) {
+    color: var(--dt-negative);
+  }
+
+  html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #comparOverlay .d34-toggle[aria-expanded="true"] {
+    color: var(--dt-active-ink);
+    background-color: var(--dt-active-bg);
+    border-color: var(--dt-active-border);
+  }
+
+  /* Conflitos comprovados com !important anteriores. Propriedades apenas
+   * cromáticas; nenhuma geometria, visibilidade ou lógica é sobrescrita. */
+  @layer radarDesktopThemePriority {
+
+    /* Critical CSS v50, shell v9328 e tokens-caixa forçam fundo/texto em regras !important. O fundo da página não é o canvas. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(body),
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(body .page),
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(body #topo.page),
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(body #v877-stage) {
+      background: var(--dt-app) !important;
+      color: var(--dt-text) !important;
+    }
+
+    /* tokens-caixa.css 656–659 força o gradiente de decoração com !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) body::before {
+      background-image: none !important;
+    }
+
+    /* style-v767.css v585 sidebar: gradiente e borda !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(body #desktopAnchorNavV131) {
+      background: var(--dt-sidebar) !important;
+      border-color: var(--dt-side-border) !important;
+    }
+
+    /* v767 e D19: links e controles com color/background/border !important; não mexe em dimensões. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#desktopAnchorNavV131 :is(.desktop-anchor-link-v131, .desktop-anchor-link-v131:link, .desktop-anchor-link-v131:visited, #sidebarToggleV932838, #d05AboutLink)) {
+      color: var(--dt-side-text) !important;
+      background: transparent !important;
+      border-color: transparent !important;
+    }
+
+    /* v730 e v875: textos ativos e rótulos recebem !important. Cor explícita evita azul de a:link/visited. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#desktopAnchorNavV131 :is(.desktop-anchor-link-v131 strong)) {
+      color: var(--dt-side-text) !important;
+    }
+
+    /* v767 e D19 hover dourado com !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#desktopAnchorNavV131 :is(.desktop-anchor-link-v131:hover,#sidebarToggleV932838:hover,#d05AboutLink:hover)) {
+      color: var(--dt-side-text) !important;
+      background-color: var(--dt-side-hover) !important;
+      border-color: var(--dt-side-border) !important;
+    }
+
+    /* v875-isolator aplica fundo, cor, borda e box-shadow !important na rota atual. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#desktopAnchorNavV131 .desktop-anchor-link-v131[data-v875-current="true"]) {
+      background: var(--dt-side-active-bg) !important;
+      color: var(--dt-side-active-ink) !important;
+      border-color: var(--dt-side-active-border) !important;
+      box-shadow: inset 3px 0 0 var(--dt-accent) !important;
+    }
+
+    /* v875 strong e v929 ícone ativo com color !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#desktopAnchorNavV131 .desktop-anchor-link-v131[data-v875-current="true"] :is(strong,.nav-icon-v929,span,svg)) {
+      color: var(--dt-side-active-ink) !important;
+    }
+
+    /* visual-semantics-v929 .nav-icon-v929 força --v929-gold !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#desktopAnchorNavV131 .desktop-anchor-link-v131:not([data-v875-current="true"]) :is(.nav-icon-v929,svg)) {
+      color: var(--dt-side-icon) !important;
+    }
+
+    /* D19 rodapé aplica border-top !important no menu lateral; só muda a cor. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#desktopAnchorNavV131 #d05AboutLink) {
+      border-top-color: var(--dt-side-border) !important;
+    }
+
+    /* D45 cabeçalhos e tokens de título têm cores !important. Não seleciona .brand-logo. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(:is(#topo > header .brand-text h1,#desktopCatalogTitleD021 h1,#v932848MarketHeading :is(h1,h2),#rankingsSection .section-title,#comparWorkspaceV723 .section-title,#siteSources .src-heading h1)) {
+      color: var(--dt-text) !important;
+    }
+
+    /* D37/Home define color !important nos três níveis do card. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(:is(#v875-home .v875-workcard strong,#v875-home .v875-workcard .v93283-card-desc,#v875-home .v875-workcard .v93283-card-cta)) {
+      color: var(--dt-text) !important;
+    }
+
+    /* D37 define descrição com color !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#v875-home .v875-workcard .v93283-card-desc) {
+      color: var(--dt-muted) !important;
+    }
+
+    /* D37 define CTA e separador com !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#v875-home .v875-workcard .v93283-card-cta) {
+      color: var(--dt-link) !important;
+      border-color: var(--dt-border) !important;
+    }
+
+    /* Home v93283 hover tem background e border-color !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#v875-home .v875-workcard:hover) {
+      background: var(--dt-hover) !important;
+      border-color: var(--dt-link) !important;
+    }
+
+    /* D48 botão Buscar usa três cores !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#desktopHomeSearchD01 button[type="submit"]) {
+      color: var(--dt-on-brand) !important;
+      background-color: var(--dt-brand) !important;
+      border-color: var(--dt-brand) !important;
+    }
+
+    /* D48 hover usa fundo e borda !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#desktopHomeSearchD01 button[type="submit"]:hover) {
+      background-color: var(--dt-brand-hover) !important;
+      border-color: var(--dt-brand-hover) !important;
+    }
+
+    /* D48 borda de busca fixa !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#desktopHomeSearchD01 #desktopHomeQueryD01) {
+      border-color: var(--dt-border-strong) !important;
+    }
+
+    /* D48 foco força borda dourada !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#desktopHomeSearchD01 #desktopHomeQueryD01:focus) {
+      border-color: var(--dt-link) !important;
+    }
+
+    /* D48 resultados selecionados têm fundo e borda !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#desktopHomeSearchD01 #desktopHomeResultsD01 .d01-row:is(:hover,[aria-selected="true"])) {
+      background-color: var(--dt-hover) !important;
+      border-color: var(--dt-link) !important;
+    }
+
+    /* v747/tokens-caixa aplicam cores fixas !important às superfícies da barra de filtros. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#fundFilterShell :is(.fund-primary-toolbar-v217,.catalog-shortcuts-premium-v69,.fund-secondary-controls-v217,.active-filter-strip)) {
+      background-color: var(--dt-surface) !important;
+      border-color: var(--dt-border) !important;
+      color: var(--dt-text) !important;
+    }
+
+    /* Ranking v930 toolbar e cartões-resumo usam fundo e borda !important (linhas 10300–10309 do index atual). */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#rankingsSection :is(.ranking-toolbar-v136,.ranking-v682-summary-card,.ranking-v682-table-shell)) {
+      background: var(--dt-surface) !important;
+      color: var(--dt-text) !important;
+      border-color: var(--dt-border) !important;
+    }
+
+    /* tokens-caixa 824–828 aplica color !important aos nomes de fundos do ranking. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#rankingsSection :is(.ranking-fund strong,.attention-row-v136 .fund)) {
+      color: var(--dt-text) !important;
+    }
+
+    /* tokens-caixa e D11 têm color !important nos metadados do ranking. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#rankingsSection :is(.ranking-fund span,.ranking-cat-mini small,.attention-row-v136 .reason,.ranking-v682-cdi strong)) {
+      color: var(--dt-muted) !important;
+    }
+
+    /* tokens-caixa.css 788–794, D11/D12 e Comparador: fundo, texto e borda com !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(:is(#fundFilterShell,#rankingsSection,#comparWorkspaceV723,#comparOverlay) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]), select, .d12-select, .d12-picker > summary)) {
+      background-color: var(--dt-surface) !important;
+      border-color: var(--dt-border-strong) !important;
+      color: var(--dt-text) !important;
+    }
+
+    /* D30 e patches legados dão fundo/borda da caixa de busca com !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#fundFilterShell .fund-search-main) {
+      background-color: var(--dt-surface) !important;
+      border-color: var(--dt-border-strong) !important;
+    }
+
+    /* D30 foco da busca tem border-color !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#fundFilterShell .fund-search-main:focus-within) {
+      border-color: var(--dt-link) !important;
+    }
+
+    /* D01 define placeholder !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) #fundFilterShell #searchInput::placeholder {
+      color: var(--dt-muted) !important;
+    }
+
+    /* D11/D12/D41/D42: botões e menus usam cores !important, inclusive com IDs repetidos. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(:is(#fundFilterShell,#rankingsSection,#comparWorkspaceV723) :is(.d17-filter,.r932815-buttons button,.r930-views button,.r930-period button,.ranking-action-btn,.d12-picker>summary,.d13-option,.d12-select)) {
+      background-color: var(--dt-surface) !important;
+      border-color: var(--dt-border-strong) !important;
+      color: var(--dt-text) !important;
+    }
+
+    /* D11/D12/D41/D42 têm estados ativos !important; restaura seleção contrastante após regra de repouso. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(:is(#fundFilterShell,#rankingsSection,#comparWorkspaceV723) :is(.d17-filter[aria-pressed="true"],.r932815-buttons button[aria-pressed="true"],.r930-views button[aria-pressed="true"],.r930-period button[aria-pressed="true"],.d12-select.d12-selected,.d12-picker.d12-selected>summary,.d13-option[aria-pressed="true"],#r932815AdvancedToggle[data-d12-active],#r932815AdvancedToggle.d11-active,#d05RankQuick[aria-pressed="true"],#d05CatalogQuick[aria-pressed="true"])) {
+      background-color: var(--dt-active-bg) !important;
+      border-color: var(--dt-active-border) !important;
+      color: var(--dt-active-ink) !important;
+    }
+
+    /* D42 força fundo de hover !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(:is(#fundFilterShell,#rankingsSection) .d12-menu button.d13-option:hover) {
+      background-color: var(--dt-hover) !important;
+      color: var(--dt-text) !important;
+    }
+
+    /* D42 hover e seleção têm !important; seleção continua identificável. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(:is(#fundFilterShell,#rankingsSection) .d12-menu button.d13-option[aria-pressed="true"]:hover) {
+      background-color: var(--dt-active-bg) !important;
+      color: var(--dt-active-ink) !important;
+    }
+
+    /* Cor de texto/ícones dos controles ativos acompanha o estado, não o dourado legado !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(:is(#fundFilterShell,#rankingsSection) :is(.d42-audience-prefix,.d42-audience-icon,.d15-quick-mark):is(button[aria-pressed="true"] *, .d12-selected *)) {
+      color: var(--dt-active-ink) !important;
+    }
+
+    /* tokens-caixa/indicadores e comparador aplicam background, color e border-color de cabeçalho !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(:is(#mainTable,#rankingGrid table,#sec-mercado table,#sec-dolar table,#sec-focus table,#sec-graficos table,#comparTable) thead :is(th,td)) {
+      background: var(--dt-hover) !important;
+      color: var(--dt-text) !important;
+      border-color: var(--dt-border) !important;
+    }
+
+    /* Catálogo v767/tokens v552 e Comparador UX2 possuem cores de células !important. Apenas células, não containers de plot. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(:is(#mainTable,#rankingGrid table,#sec-mercado table,#sec-dolar table,#sec-focus table,#sec-graficos table,#comparTable) tbody tr:not(.detail-row) > :is(td,th)) {
+      background-color: var(--dt-surface) !important;
+      color: var(--dt-text) !important;
+      border-color: var(--dt-border) !important;
+    }
+
+    /* D50 e tabelas legadas declaram zebra !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(:is(#mainTable,#rankingGrid table,#sec-mercado table,#sec-dolar table,#sec-focus table,#sec-graficos table,#comparTable) tbody tr:not(.detail-row):nth-of-type(even) > :is(td,th)) {
+      background-color: var(--dt-zebra) !important;
+    }
+
+    /* tokens-caixa e patches de tabela têm hover !important; colore as células também quando elas mascaram o fundo da linha. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(:is(#mainTable,#rankingGrid table,#sec-mercado table,#sec-dolar table,#sec-focus table,#sec-graficos table,#comparTable) tbody tr:not(.detail-row):hover > :is(td,th)) {
+      background-color: var(--dt-hover) !important;
+    }
+
+    /* v929-ui força fundo e box-shadow da coluna ordenada com !important; acento de ordenação preservado. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(:is(#mainTable,#rankingGrid table,#sec-mercado table,#sec-dolar table,#sec-focus table,#sec-graficos table,#comparTable) th:is(.sa,.sd,[data-sort-active-v929="true"],[aria-sort="ascending"],[aria-sort="descending"])) {
+      background-color: var(--dt-hover) !important;
+      color: var(--dt-link) !important;
+      box-shadow: inset 0 2px 0 var(--dt-accent) !important;
+    }
+
+    /* v929 aplica background-color !important na coluna ordenada. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#mainTable td[data-sort-active-v929="true"]) {
+      background-color: var(--dt-accent-soft) !important;
+    }
+
+    /* tokens-caixa e D30 definem nome e dados cadastrais com !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#mainTable :is(.fundo-cell-name,.fundo-cell-name-short-v594,.detail-compact-head-v559 strong,.detail-field-v559>strong)) {
+      color: var(--dt-text) !important;
+    }
+
+    /* tokens-caixa 832–839 e D30 dados secundários têm color !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#mainTable :is(.fundo-cell-meta,.fundo-cell-meta small,.detail-field-v559>span,.detail-field-v559[data-d30-empty]>strong)) {
+      color: var(--dt-muted) !important;
+    }
+
+    /* D30 detalhes operacionais e tokens-caixa aplicam superfícies/bordas !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#mainTable :is(.detail-panel-v559,.detail-oper-card-v559)) {
+      background-color: var(--dt-surface) !important;
+      border-color: var(--dt-border) !important;
+      color: var(--dt-text) !important;
+    }
+
+    /* D30 títulos operacionais têm color !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#mainTable .detail-oper-card-v559 h4) {
+      color: var(--dt-text) !important;
+    }
+
+    /* D30 link de documentos tem três cores !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#mainTable .detail-panel-v559 .d30-page-link) {
+      color: var(--dt-link) !important;
+      background-color: var(--dt-hover) !important;
+      border-color: var(--dt-border-strong) !important;
+    }
+
+    /* Cores semânticas de rentabilidade definidas !important em CSS base/UX2; reestabelece após cor neutra da tabela. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(:is(#mainTable,#rankingGrid,#sec-mercado,#sec-dolar,#sec-focus,#sec-graficos,#comparTable) :is(.pos,.positive,.gold-pos-v865,[data-sign="positive"],.ct-val.pos):not(.cat-badge):not(.fundo-cat-badge)) {
+      color: var(--dt-positive) !important;
+    }
+
+    /* Mesma precedência para queda/perda, nunca torna uma perda em positivo. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(:is(#mainTable,#rankingGrid,#sec-mercado,#sec-dolar,#sec-focus,#sec-graficos,#comparTable) :is(.neg,.negative,.gold-neg-v865,[data-sign="negative"],.ct-val.neg,.comp-ux-negative):not(.cat-badge):not(.fundo-cat-badge)) {
+      color: var(--dt-negative) !important;
+    }
+
+    /* D29/D30 (index original 21140 e 21607) e UX2 definem background/color/border !important. Categoria usa variáveis por atributo, sem repetir 5–7 IDs. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(:is(#mainTable,#rankingGrid,#comparTable,#comparWorkspaceV723) :is(.cat-badge,.fundo-cat-badge,.ct-fundo-cat,.r932814-category>span)) {
+      background-color: var(--dt-category-bg, var(--dt-hover)) !important;
+      color: var(--dt-category-ink, var(--dt-muted)) !important;
+      border-color: color-mix(in srgb, var(--dt-category-ink, var(--dt-muted)) 27%, transparent) !important;
+    }
+
+    /* comparador-v783.css e v767 CTA com background/color !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#comparWorkspaceV723 .compar-workspace-primary-action-v767) {
+      background-color: var(--dt-brand) !important;
+      border-color: var(--dt-brand) !important;
+      color: var(--dt-on-brand) !important;
+    }
+
+    /* CTA hover legado !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#comparWorkspaceV723 .compar-workspace-primary-action-v767:hover) {
+      background-color: var(--dt-brand-hover) !important;
+      border-color: var(--dt-brand-hover) !important;
+      color: var(--dt-on-brand) !important;
+    }
+
+    /* comparador-ux2.css: painel, cabeçalho, cards e caixas usam cores fixas !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#comparOverlay.open.comp-ux-modal:not([data-mc866-mobile]) :is(.compar-panel,.compar-header,#comparInsightsV728,.comp-ux-card,.compar-quick-add-v724,.compar-quick-add-search-v724)) {
+      background: var(--dt-surface) !important;
+      color: var(--dt-text) !important;
+      border-color: var(--dt-border) !important;
+    }
+
+    /* UX2 e D50 título e nome de fundo recebem color !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#comparOverlay.open.comp-ux-modal:not([data-mc866-mobile]) :is(.compar-title,.ct-fundo-nome,.comp-ux-card > strong)) {
+      color: var(--dt-text) !important;
+    }
+
+    /* D34 e UX2 rótulos/contexto recebem color !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#comparOverlay.open.comp-ux-modal:not([data-mc866-mobile]) :is(.compar-selected-count-v724,.compar-selected-count-v724 b,.comp-ux-card-label,.comp-ux-ref,.comp-ux-card-detail,.ct-fundo-code-v756,.comp-ux-toggle,.d34-cota,.d34-legend)) {
+      color: var(--dt-muted) !important;
+    }
+
+    /* UX2 e D34 seções/cabeçalhos fixam fundo e texto !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#comparOverlay.open.comp-ux-modal:not([data-mc866-mobile]) #comparTable :is(th.ct-campo,tr.comp-ux-section>th,td.ct-campo)) {
+      background-color: var(--dt-hover) !important;
+      color: var(--dt-muted) !important;
+      border-color: var(--dt-border) !important;
+    }
+
+    /* UX2 winning e v728 melhor valor têm fundo !important; preserva o realce âmbar, sem confundir melhor valor com rentabilidade positiva. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#comparOverlay.open.comp-ux-modal:not([data-mc866-mobile]) #comparTable :is(.comp-ux-winning,.ct-has-best-v728,.ct-best)) {
+      background-color: var(--dt-accent-soft) !important;
+    }
+
+    /* v728 pior valor tem fundo !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#comparOverlay.open.comp-ux-modal:not([data-mc866-mobile]) #comparTable :is(.ct-worst)) {
+      background-color: var(--dt-negative-soft) !important;
+    }
+
+    /* UX2 e D50 definem links de documentos dourados !important; não altera link ou texto. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#comparOverlay.open.comp-ux-modal:not([data-mc866-mobile]) #comparTable :is(.ct-fundo-lamina,.ct-fundo-doc-open-v755,.ct-fundo-doc-label-v755,.comp-ux-doc)) {
+      color: var(--dt-link) !important;
+    }
+
+    /* UX2 bloco de documentos tem background/border-color !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#comparOverlay.open.comp-ux-modal:not([data-mc866-mobile]) #comparTable .comp-ux-doc) {
+      background-color: var(--dt-hover) !important;
+      border-color: var(--dt-border-strong) !important;
+    }
+
+    /* UX2 aplica background/color/border !important à ação de remover e demais controles. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#comparOverlay.open.comp-ux-modal:not([data-mc866-mobile]) :is(.ct-remove,.d34-toggle,.comp-ux-add-col)) {
+      background-color: var(--dt-hover) !important;
+      border-color: var(--dt-border-strong) !important;
+      color: var(--dt-text) !important;
+    }
+
+    /* UX2 remover no hover tem color e border-color !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#comparOverlay.open.comp-ux-modal:not([data-mc866-mobile]) .ct-remove:hover) {
+      color: var(--dt-negative) !important;
+      border-color: var(--dt-negative) !important;
+    }
+
+    /* UX2 define cores das colunas adicionar e seção com !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#comparOverlay.open.comp-ux-modal:not([data-mc866-mobile]) #comparTable :is(.comp-ux-add-cell,.comp-ux-add-header)) {
+      background-color: var(--dt-hover) !important;
+      color: var(--dt-link) !important;
+      border-color: var(--dt-border) !important;
+    }
+
+    /* UX2/D34 aplicação de color !important nos ícones e destaques. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#comparOverlay.open.comp-ux-modal:not([data-mc866-mobile]) :is(.section-title-icon-v302,.section-title-icon-v302 svg,.comp-ux-best)) {
+      color: var(--dt-accent-ink) !important;
+    }
+
+    /* UX2 define stroke do ícone como #E5A93C !important; não seleciona SVGs de gráfico. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#comparOverlay.open.comp-ux-modal:not([data-mc866-mobile]) .section-title-icon-v302 svg) {
+      stroke: var(--dt-accent-ink) !important;
+    }
+
+    /* UX2 tem color !important em .ct-val.pos; restaura semântica após cabeçalhos. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#comparOverlay.open.comp-ux-modal:not([data-mc866-mobile]) :is(.ct-val.pos,.comp-ux-card > strong.pos,.comp-ux-card > strong.positive)) {
+      color: var(--dt-positive) !important;
+    }
+
+    /* UX2 tem color !important em .ct-val.neg; preserva perdas após cabeçalhos. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#comparOverlay.open.comp-ux-modal:not([data-mc866-mobile]) :is(.ct-val.neg,.comp-ux-card > strong.comp-ux-negative)) {
+      color: var(--dt-negative) !important;
+    }
+
+    /* gold-v865 subtítulo de cabeçalho tem color !important (index atual, linha 4094). */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#sec-mercado .monthly-indicators-table-v445 th.gold-th-v865 small) {
+      color: var(--dt-muted) !important;
+    }
+
+    /* Rótulos de grupo com color !important; preserva a hierarquia. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#sec-mercado .monthly-indicators-table-v445 .market-group-v932843) {
+      color: var(--dt-muted) !important;
+    }
+
+    /* style-v767.css 74442 aplica color-scheme:dark !important neste input; não modifica o gráfico. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#sec-graficos .selic-custom-range-v596 input) {
+      color-scheme: var(--dt-scheme) !important;
+    }
+
+    /* D30 usa borda esquerda verde !important na aplicação. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#mainTable .detail-oper-card-v559.application) {
+      border-left-color: var(--dt-positive) !important;
+    }
+
+    /* D30 usa borda esquerda azul !important no resgate. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#mainTable .detail-oper-card-v559.redemption) {
+      border-left-color: var(--dt-link) !important;
+    }
+
+    /* D30 usa verde fixo !important no título de aplicação. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#mainTable .detail-oper-card-v559.application h4) {
+      color: var(--dt-positive) !important;
+    }
+
+    /* D30 status tem fundo e cor !important por tokens; aberto permanece verde. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#mainTable .detail-field-v559[data-d30-tone="open"] > strong) {
+      background-color: var(--dt-positive-soft) !important;
+      color: var(--dt-positive) !important;
+    }
+
+    /* D30 status tem fundo e cor !important por tokens; fechado permanece distinto. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#mainTable .detail-field-v559[data-d30-tone="closed"] > strong) {
+      background-color: var(--dt-negative-soft) !important;
+      color: var(--dt-negative) !important;
+    }
+
+    /* v932825 e patches de Fontes têm fundo/borda !important nos details e cards. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#siteSources :is(.src-card,.src-methods details,.src-three article)) {
+      background-color: var(--dt-surface) !important;
+      border-color: var(--dt-border) !important;
+      color: var(--dt-text) !important;
+    }
+
+    /* Fontes v932825/D38 e patches tardios declaram color !important nos textos. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#siteSources :is(.src-heading p,.src-audit-v932848 > div > p,.src-methods summary,.src-sources article h3)) {
+      color: var(--dt-text) !important;
+    }
+
+    /* v932825/Fontes regra posterior fixa texto secundário !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#siteSources .src-heading p) {
+      color: var(--dt-muted) !important;
+    }
+
+    /* Mercado v9328 e D45 tabs com cores !important. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#v875-market-menu .v875-market-bar > button) {
+      background-color: var(--dt-surface) !important;
+      color: var(--dt-text) !important;
+      border-color: var(--dt-border) !important;
+    }
+
+    /* Mercado v9328 tabs ativas com !important, sem alterar conteúdo dos gráficos. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#v875-market-menu .v875-market-bar > button[aria-pressed="true"]) {
+      background-color: var(--dt-active-bg) !important;
+      color: var(--dt-active-ink) !important;
+      border-color: var(--dt-active-border) !important;
+    }
+
+    /* Tooltip CSS v596 (style-v767.css 74474–74478), menus de documentos e popups com cores !important. Não altera tooltip de Chart.js. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(:is(.selic-tooltip-v596,.doc-menu-v9273,.doc-menu-v768,.d03-scope-popup,.d12-menu)) {
+      background-color: var(--dt-surface) !important;
+      color: var(--dt-text) !important;
+      border-color: var(--dt-border-strong) !important;
+    }
+
+    /* UX2/v932838/D05 impõem contorno dourado !important; troca só a cor, não largura ou geometria. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(:is(#comparOverlay,#fundFilterShell,#rankingsSection,#desktopAnchorNavV131,#d05About) :is(button,a,input,select,summary):focus-visible) {
+      outline-color: var(--dt-link) !important;
+    }
+
+    /* v932838 e D19 usam outline !important; o branco contrasta com a sidebar azul. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#desktopAnchorNavV131 :is(button,a):focus-visible) {
+      outline-color: var(--dt-side-text) !important;
+    }
+
+
+    /* === ETAPA 1.1 / R2: correções observadas no Chromium em elementos desktop reais === */
+
+    /* Rodapé D19 e títulos v730: não igualar textos secundários aos links. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#desktopAnchorNavV131 :is(.desktop-nav-group-label-v730,.desktop-anchor-kicker-v131,#d05AboutLink .d19-about-label)) {
+      color: var(--dt-side-muted) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    /* Contador selecionado: evitar texto dourado sobre o fundo claro. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#desktopAnchorNavV131 #comparNavCountV723.has-selection) {
+      background: var(--dt-side-active-bg) !important;
+      color: var(--dt-side-active-ink) !important;
+      border-color: var(--dt-side-active-border) !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#desktopAnchorNavV131 .desktop-anchor-link-v131[data-v875-current="true"] #comparNavCountV723.has-selection) {
+      background: var(--dt-brand) !important;
+      color: var(--dt-on-brand) !important;
+      border-color: var(--dt-brand) !important;
+    }
+
+    /* Ícones dos títulos (não seleciona .brand-logo). */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(:is(#desktopCatalogTitleD021,#rankingsSection,#comparWorkspaceV723,#v932848MarketHeading,#siteSources) .section-title-icon-v302:not(.brand-logo)) {
+      background: var(--dt-hover) !important;
+      color: var(--dt-link) !important;
+      border-color: var(--dt-border) !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(:is(#desktopCatalogTitleD021,#rankingsSection,#comparWorkspaceV723,#v932848MarketHeading,#siteSources) .section-title-icon-v302:not(.brand-logo) svg) {
+      color: var(--dt-link) !important;
+      stroke: var(--dt-link) !important;
+    }
+
+    /* Título real D29/Comparador: color, fill, opacidade e gradiente de texto. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(:is(#rankingsSection,#comparWorkspaceV723,#comparOverlay) .section-title-text-v302, #comparWorkspaceTitleV723, #comparOverlay .compar-title) {
+      color: var(--dt-text) !important;
+      -webkit-text-fill-color: currentColor !important;
+      opacity: 1 !important;
+      background-image: none !important;
+      text-shadow: none !important;
+    }
+
+    /* Pílula CVM: fundo sólido e texto/borda por estado. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#d20CvmContext) {
+      background: var(--dt-hover) !important;
+      color: var(--dt-muted) !important;
+      border-color: var(--dt-control-border) !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#d20CvmContext[data-tone="warn"]) {
+      background: var(--dt-surface-warm) !important;
+      color: var(--dt-accent-ink) !important;
+      border-color: var(--dt-accent-ink) !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#d20CvmContext[data-tone="confirmed"]) {
+      background: var(--dt-positive-soft) !important;
+      color: var(--dt-positive) !important;
+      border-color: var(--dt-positive) !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#d20CvmContext[data-tone="error"]) {
+      background: var(--dt-negative-soft) !important;
+      color: var(--dt-negative) !important;
+      border-color: var(--dt-negative) !important;
+    }
+
+    /* D48: fundo rgba escuro e ícone embutido são propriedades distintas; restaura ícone original com o tom de cada tema. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#desktopHomeSearchD01 #desktopHomeQueryD01) {
+      background-color: var(--dt-surface) !important;
+      background-image: var(--dt-search-glyph) !important;
+      border-color: var(--dt-control-border) !important;
+      color: var(--dt-text) !important;
+      -webkit-text-fill-color: currentColor !important;
+      opacity: 1 !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#desktopHomeSearchD01 #desktopHomeQueryD01:focus) {
+      border-color: var(--dt-link) !important;
+    }
+
+    /* Dropdown D48: fundo sólido #131c2b vencia a cascata normal. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#desktopHomeSearchD01 #d48HomeDropdown) {
+      background: var(--dt-surface) !important;
+      color: var(--dt-text) !important;
+      border-color: var(--dt-control-border) !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#desktopHomeSearchD01 #d48HomeDropdown :is(.d01-row,button.d01-row)) {
+      background: var(--dt-surface) !important;
+      color: var(--dt-text) !important;
+      border-color: var(--dt-border) !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#desktopHomeSearchD01 #d48HomeDropdown :is(.d01-row:hover,.d01-row[aria-selected="true"])) {
+      background: var(--dt-hover) !important;
+      color: var(--dt-text) !important;
+      border-color: var(--dt-link) !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#d48HomeDropdown .d01-row strong) {
+      color: var(--dt-text) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#d48HomeDropdown :is(.d01-row small,#desktopHomeStatusD01)) {
+      color: var(--dt-muted) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    /* Legado tokens-caixa força placeholder translúcido; cor opaca garante leitura. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#desktopHomeSearchD01,#fundFilterShell,#rankingsSection,#comparWorkspaceV723,#comparOverlay) :where(input,textarea)::placeholder {
+      color: var(--dt-muted) !important;
+      -webkit-text-fill-color: var(--dt-muted) !important;
+      opacity: 1 !important;
+    }
+
+    /* Coluna ordenada translúcida deixava aparecer fundo escuro legado da tabela. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#sec-fundos :is(.table-wrap,#mainTable, #tableBody)) {
+      background: var(--dt-surface) !important;
+      border-color: var(--dt-border) !important;
+    }
+
+    /* Realce opaco evita vazamento escuro. Sem alterar a ordenação. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#mainTable td[data-sort-active-v929="true"], #mainTable td.col-pct-12m[data-sort-active-v929="true"]) {
+      background: var(--dt-surface-warm) !important;
+      box-shadow: none !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#mainTable th[data-sort-active-v929="true"], #mainTable th:is(.sa,.sd,[aria-sort="ascending"],[aria-sort="descending"])) {
+      background: var(--dt-hover) !important;
+      color: var(--dt-link) !important;
+      box-shadow: inset 0 2px 0 var(--dt-accent) !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#mainTable th[data-sort-active-v929="true"] :is(button,span), #mainTable th:is(.sa,.sd,[aria-sort="ascending"],[aria-sort="descending"]) :is(button,span)) {
+      color: var(--dt-link) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#mainTable :is(.pct12m-sub,.radar-ref,.fundo-cell-meta small,.liq-unified-cell small)) {
+      color: var(--dt-muted) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    /* SIART/CNPJ: superfície e texto como chips neutros, não confundir com badges de categoria. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#mainTable :is(.d04-fund-code,.fundo-cnpj-sub,.fundo-cnpj-sub-v558)) {
+      background: var(--dt-hover) !important;
+      color: var(--dt-muted) !important;
+      border-color: var(--dt-border) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#mainTable :is(.cnpj-copy-btn-v558,.v845-copy-cnpj)) {
+      color: var(--dt-link) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    /* Lâmina e menu ⋯: eliminar herança dourada e fundo escuro. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#mainTable :is(.doc-mini-primary,.doc-more-button-v559)) {
+      background: var(--dt-surface) !important;
+      color: var(--dt-link) !important;
+      border-color: var(--dt-control-border) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#mainTable :is(.doc-mini-primary,.doc-more-button-v559):hover) {
+      background: var(--dt-hover) !important;
+      color: var(--dt-link) !important;
+      border-color: var(--dt-link) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#mainTable :is(.doc-mini-primary,.doc-more-button-v559) :is(span,svg)) {
+      color: var(--dt-link) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    /* Filtros avançados: estado de repouso. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#sec-fundos #filtersAdvancedV9278, #rankingsSection #r932815AdvancedToggle) {
+      background: var(--dt-surface) !important;
+      color: var(--dt-text) !important;
+      border-color: var(--dt-control-border) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    /* Estado selecionado/aberto mantém distinção. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#sec-fundos #filtersAdvancedV9278:is([aria-expanded="true"],.has-active), #rankingsSection #r932815AdvancedToggle:is([aria-expanded="true"],[data-d12-active],.d11-active)) {
+      background: var(--dt-active-bg) !important;
+      color: var(--dt-active-ink) !important;
+      border-color: var(--dt-active-border) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#filtersAdvancedV9278 :is(span,svg), #r932815AdvancedToggle :is(span,svg)) {
+      color: inherit !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    /* Contagem, ordenação, rótulos de filtros, ajuda e exibição: cor fixada no legado. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#sec-fundos :is(#strategyCountV901,.control-caption-v217,.exhibition-control>span,.strategy-label,#applicationFilterV902>label,.catalog-risk-filter-v198 label,.catalog-risk-filter-v198 label>span,.d03-scope-info summary)) {
+      color: var(--dt-muted) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#strategyCountV901 strong) {
+      color: var(--dt-text) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#sec-fundos :is(#strategyToggleV901,#applicationLimitV902,#perPage,#applicationOrderV902)) {
+      background: var(--dt-surface) !important;
+      color: var(--dt-text) !important;
+      border-color: var(--dt-control-border) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(body #sec-fundos #pageBtns .page-btn:not(.active)) {
+      background: var(--dt-surface) !important;
+      color: var(--dt-muted) !important;
+      border-color: var(--dt-control-border) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(body #sec-fundos #pageBtns .page-btn.active) {
+      background: var(--dt-active-bg) !important;
+      color: var(--dt-active-ink) !important;
+      border-color: var(--dt-active-border) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(body #sec-fundos #pageBtns .page-btn:disabled) {
+      opacity: 0.65 !important;
+      color: var(--dt-muted) !important;
+      background: var(--dt-hover) !important;
+      border-color: var(--dt-border) !important;
+    }
+
+    /* Painel D30/V845: background shorthand neutraliza gradiente escuro; aplica só no painel operacional. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#mainTable tr.detail-row > td, #mainTable :is(.detail-panel-v559,.v845-fund-detail-panel,.detail-oper-card-v559)) {
+      background: var(--dt-surface) !important;
+      color: var(--dt-text) !important;
+      border-color: var(--dt-border) !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#mainTable :is(.detail-field-v559,.v845-detail-card,.detail-oper-card-v559) :is(.v845-label,.detail-field-v559>span)) {
+      color: var(--dt-muted) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#mainTable :is(.detail-field-v559[data-d30-tone="arrojado"],.detail-field-v559[data-d30-tone="agressivo"]) > strong) {
+      background: var(--dt-surface-warm) !important;
+      color: var(--dt-accent-ink) !important;
+      border-color: var(--dt-border) !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#mainTable .detail-field-v559[data-d30-tone="moderado"] > strong) {
+      background: var(--dt-hover) !important;
+      color: var(--dt-link) !important;
+      border-color: var(--dt-border) !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#mainTable .detail-field-v559[data-d30-tone="conservador"] > strong) {
+      background: var(--dt-positive-soft) !important;
+      color: var(--dt-positive) !important;
+      border-color: var(--dt-border) !important;
+    }
+
+    /* D29/Ranking: nome renderizado em .ranking-v682-fund-copy > strong. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#rankingsSection :is(.ranking-v682-fund-cell strong,.ranking-v682-fund-copy strong)) {
+      color: var(--dt-text) !important;
+      -webkit-text-fill-color: currentColor !important;
+      opacity: 1 !important;
+      background-image: none !important;
+      text-shadow: none !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#rankingGrid .ranking-v682-return.pos strong) {
+      color: var(--dt-positive) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#rankingGrid .ranking-v682-return.neg strong) {
+      color: var(--dt-negative) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#rankingsSection :is(.ranking-v682-risk,.ranking-v683-fund-meta,.d11-results-line>span,.ranking-title-info-v790,.r932815-line>span,.r932816-label,#r932815Extra p,.r932816-field small,.d42-audience-prefix,.d42-audience-icon)) {
+      color: var(--dt-muted) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#rankingsSection #rankingGrid :is(.r932817-copy,.ranking-action-btn)) {
+      background: var(--dt-hover) !important;
+      color: var(--dt-muted) !important;
+      border-color: var(--dt-control-border) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#rankingsSection #rankingGrid .r932817-copy :is(span,svg)) {
+      color: var(--dt-muted) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#rankingsSection #rankingGrid .r932817-copy[data-copied="true"]) {
+      color: var(--dt-positive) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#rankingsSection #rankingGrid .r932817-copy[data-copied="true"] :is(span,svg)) {
+      color: var(--dt-positive) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#rankingGrid th .d16-sort) {
+      color: inherit !important;
+      -webkit-text-fill-color: currentColor !important;
+      background: transparent !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#rankingGrid th .d16-sort span) {
+      color: inherit !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#rankingsSection #r932816StrategyPicker > summary) {
+      background: var(--dt-surface) !important;
+      color: var(--dt-text) !important;
+      border-color: var(--dt-control-border) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#rankingsSection #r932816StrategyOptions) {
+      background: var(--dt-surface) !important;
+      color: var(--dt-text) !important;
+      border-color: var(--dt-control-border) !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#rankingsSection #r932816StrategyOptions button) {
+      background: var(--dt-surface) !important;
+      color: var(--dt-text) !important;
+      border-color: var(--dt-control-border) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#rankingsSection #r932816StrategyOptions button[aria-pressed="true"]) {
+      background: var(--dt-active-bg) !important;
+      color: var(--dt-active-ink) !important;
+      border-color: var(--dt-active-border) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(body :is(#rankingsSection,#fundFilterShell) :is(.d15-quick-filter,.d17-filter) .d15-quick-mark) {
+      color: var(--dt-link) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(body #rankingsSection .d15-quick-filter[aria-pressed="true"]) {
+      background: var(--dt-active-bg) !important;
+      color: var(--dt-active-ink) !important;
+      border-color: var(--dt-active-border) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(body #rankingsSection .d15-quick-filter[aria-pressed="true"] .d15-quick-mark) {
+      color: var(--dt-active-ink) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(body #fundFilterShell .d42-audience-prefix, body #rankingsSection .d42-audience-prefix) {
+      color: var(--dt-muted) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(body :is(#fundFilterShell,#rankingsSection) .d12-picker.d12-selected>summary :is(.d42-audience-prefix,.d42-audience-icon)) {
+      color: var(--dt-active-ink) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    /* V723 selecionados, filtros e estado vazio. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#comparWorkspaceV723 :is(.compar-workspace-search-v723>span,.compar-workspace-filters-v723 label>span,.compar-workspace-grid-v723 label>span,.r147-desktop-label,#comparWorkspaceResultV723)) {
+      color: var(--dt-muted) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#comparWorkspaceV723 #comparWorkspaceAsideCountV758) {
+      color: var(--dt-link) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#comparWorkspaceV723 :is(#comparWorkspaceSelectionStripV765,.compar-workspace-selected-card-v723,.compar-workspace-empty-v723,.compar-workspace-empty-v779)) {
+      background: var(--dt-surface) !important;
+      color: var(--dt-text) !important;
+      border-color: var(--dt-border) !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#comparWorkspaceV723 :is(.compar-workspace-selected-card-v723 strong,.compar-workspace-empty-v723 strong,.v841-ready-title)) {
+      color: var(--dt-text) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#comparWorkspaceV723 :is(.compar-workspace-empty-v723>span,#comparWorkspaceClearV723,.compar-workspace-selected-card-v723 button)) {
+      color: var(--dt-muted) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#comparWorkspaceV723 .compar-workspace-order-v723) {
+      background: var(--dt-hover) !important;
+      color: var(--dt-link) !important;
+      border-color: var(--dt-border) !important;
+    }
+
+    /* Wrapper de CTA era confundido com o botão e preservava gradiente escuro. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#comparWorkspaceV723 #comparWorkspacePrimaryActionV767) {
+      background: var(--dt-surface) !important;
+      color: var(--dt-text) !important;
+      box-shadow: none !important;
+      border-color: var(--dt-border) !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#comparWorkspaceV723 #comparWorkspaceCompareV723) {
+      background: var(--dt-brand) !important;
+      color: var(--dt-on-brand) !important;
+      border-color: var(--dt-brand) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#comparWorkspaceV723 #comparWorkspaceCompareV723:not(:disabled):hover) {
+      background: var(--dt-brand-hover) !important;
+      color: var(--dt-on-brand) !important;
+      border-color: var(--dt-brand-hover) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#comparWorkspaceV723 #comparWorkspaceCompareV723:disabled) {
+      background: var(--dt-hover) !important;
+      color: var(--dt-muted) !important;
+      border-color: var(--dt-border) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    /* Modal: superfícies/cabeçalho opacos, sem gradientes do legado. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#comparOverlay.open:not([data-mc866-mobile]) :is(.compar-header,.compar-panel,.comp-ux-card,#comparInsightsV728)) {
+      background: var(--dt-surface) !important;
+      color: var(--dt-text) !important;
+      border-color: var(--dt-border) !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#comparOverlay.open:not([data-mc866-mobile]) #comparTable) {
+      background: var(--dt-surface) !important;
+      border-color: var(--dt-border) !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#comparOverlay.open:not([data-mc866-mobile]) #comparTable :is(.comp-ux-winning,.ct-has-best-v728,.ct-best)) {
+      background: var(--dt-surface-warm) !important;
+      box-shadow: none !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#comparOverlay.open:not([data-mc866-mobile]) #comparTable .ct-worst) {
+      background: var(--dt-negative-soft) !important;
+      box-shadow: none !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#comparOverlay.open:not([data-mc866-mobile]) :is(.ct-indicator-label-v757,.ct-help-v757,#comparClearUx)) {
+      color: var(--dt-muted) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#comparOverlay.open:not([data-mc866-mobile]) :is(.compar-export-btn-v820,.compar-header-actions-v724 button:not(#comparClearUx):not(.compar-close))) {
+      background: var(--dt-surface) !important;
+      color: var(--dt-link) !important;
+      border-color: var(--dt-control-border) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#comparOverlay.open:not([data-mc866-mobile]) :is(.compar-add-inline-v724,.compar-quick-add-btn-v724,.compar-header-add-v724,#comparQuickAddBtnV724)) {
+      background: var(--dt-brand) !important;
+      color: var(--dt-on-brand) !important;
+      border-color: var(--dt-brand) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    /* D45 barra de mercado ainda usava #101827. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#v875-market-menu) {
+      background: var(--dt-surface) !important;
+      color: var(--dt-text) !important;
+      border-color: var(--dt-border) !important;
+    }
+
+    /* Painel Resumo preservava linear-gradient escuro apesar de cor de fundo. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#monthlyIndicatorsV445) {
+      background: var(--dt-surface) !important;
+      color: var(--dt-text) !important;
+      border-color: var(--dt-border) !important;
+    }
+
+    /* Header usa linear-gradient: shorthand desativa a imagem. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#monthlyIndicatorsV445 > .monthly-indicators-head-v445) {
+      background: var(--dt-surface) !important;
+      color: var(--dt-text) !important;
+      border-color: var(--dt-border) !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#monthlyIndicatorsV445 :is(#monthlyIndicatorsTitleV445,.monthly-indicators-kicker-v445)) {
+      color: var(--dt-text) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#monthlyIndicatorsV445 #monthlyPeriodCaptionV932842) {
+      color: var(--dt-muted) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#monthlyIndicatorsV445 :is(.monthly-indicators-tabs-v445,.monthly-us-currency-toggle-v578)) {
+      background: var(--dt-hover) !important;
+      color: var(--dt-muted) !important;
+      border-color: var(--dt-border) !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#monthlyIndicatorsV445 :is(.monthly-indicators-tabs-v445,.monthly-us-currency-toggle-v578)>span) {
+      color: var(--dt-muted) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#monthlyIndicatorsV445 :is(.monthly-indicators-tabs-v445,.monthly-us-currency-toggle-v578,.monthly-indicators-picker-v446)>button) {
+      background: var(--dt-surface) !important;
+      color: var(--dt-text) !important;
+      border-color: var(--dt-control-border) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#monthlyIndicatorsV445 :is(.monthly-indicators-tabs-v445,.monthly-us-currency-toggle-v578,.monthly-indicators-picker-v446)>button:is(.active,[aria-pressed="true"])) {
+      background: var(--dt-active-bg) !important;
+      color: var(--dt-active-ink) !important;
+      border-color: var(--dt-active-border) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#monthlyIndicatorsSummaryV445 > article) {
+      background: var(--dt-hover) !important;
+      color: var(--dt-text) !important;
+      border-color: var(--dt-border) !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#monthlyIndicatorsSummaryV445 :is(article>span,article small,.market-kpi-group-v932843)) {
+      color: var(--dt-muted) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#monthlyIndicatorsSummaryV445 article strong:not(.pos):not(.positive):not(.neg):not(.negative):not(.gold-pos-v865):not(.gold-neg-v865):not(.gold-summary-pos-v871):not(.gold-summary-neg-v871)) {
+      color: var(--dt-text) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#monthlyIndicatorsSummaryV445 article strong:is(.pos,.positive,.gold-pos-v865,.gold-summary-pos-v871)) {
+      color: var(--dt-positive) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#monthlyIndicatorsSummaryV445 article strong:is(.neg,.negative,.gold-neg-v865,.gold-summary-neg-v871)) {
+      color: var(--dt-negative) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#monthlyIndicatorsV445 .monthly-indicators-table-shell-v445) {
+      background: var(--dt-surface) !important;
+      color: var(--dt-text) !important;
+      border-color: var(--dt-border) !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#monthlyIndicatorsV445 .monthly-indicators-table-v445 :is(th small,.market-group-v932843,.monthly-us-unit-v799,.monthly-kpi-unit-v932842)) {
+      color: var(--dt-muted) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#v932836DataNote summary) {
+      color: var(--dt-muted) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    /* Tooltip de datas dos dados (não conteúdo de gráfico). */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#v932836DataNote > :not(summary)) {
+      background: var(--dt-surface) !important;
+      color: var(--dt-muted) !important;
+      border-color: var(--dt-control-border) !important;
+    }
+
+    /* D38 tinha fundo sólido #0f1524, não era só um gradiente. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#siteSources #d38Coverage) {
+      background: var(--dt-surface) !important;
+      color: var(--dt-text) !important;
+      border-color: var(--dt-border) !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#siteSources #d38Coverage :is(.d38-head strong,.d38-metrics strong)) {
+      color: var(--dt-text) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#siteSources :is(#d38Coverage .d38-metrics span,#d38Coverage .d38-note,#d38Coverage .d38-legend,#d38Disclaimer)) {
+      color: var(--dt-muted) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#d38Coverage .d38-status) {
+      color: var(--dt-accent-ink) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#siteSources #d38Coverage a[href], #siteSources .src-sources a[href], #v844IdleGuidance .v844-guidance-link) {
+      color: var(--dt-link) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#siteSources :is(#d38Coverage a[href],.src-sources a[href]):hover, #v844IdleGuidance .v844-guidance-link:hover) {
+      color: var(--dt-link-hover) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    /* D19 cabeçalho com gradiente linear escuro: neutraliza a imagem do fundo. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#d05About .d19-about-head) {
+      background: var(--dt-surface) !important;
+      color: var(--dt-text) !important;
+      border-color: var(--dt-border) !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#d05About #d05Title) {
+      color: var(--dt-text) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#d05About :is(#d05Check,#d05Close,#d05Reload)) {
+      background: var(--dt-hover) !important;
+      color: var(--dt-link) !important;
+      border-color: var(--dt-control-border) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#d05About :is(.d19-release,.d05-line,details,.d05-credit,.d19-disclaimer)) {
+      border-color: var(--dt-border) !important;
+    }
+
+    /* Bordas de controles funcionais: contraste independente de divisórias decorativas. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(:is(#fundFilterShell,#rankingsSection,#comparWorkspaceV723,#comparOverlay) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]),select,.d12-picker:not(.d12-selected)>summary,.d12-select:not(.d12-selected),.d17-filter:not([aria-pressed="true"]),.r930-views button:not([aria-pressed="true"]),.r930-period button:not([aria-pressed="true"]),.r932815-buttons button:not([aria-pressed="true"]))) {
+      border-color: var(--dt-control-border) !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(:is(#fundFilterShell,#rankingsSection,#comparWorkspaceV723,#comparOverlay) :is(input,select,.d12-picker>summary):focus-visible) {
+      border-color: var(--dt-link) !important;
+      outline-color: var(--dt-link) !important;
+    }
+
+    /* R2: acabamento de opacidade e texto inline v303. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#comparOverlay.open:not([data-mc866-mobile]) .compar-title .section-title-text-v302) {
+      -webkit-text-fill-color: var(--dt-text) !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#comparOverlay.open:not([data-mc866-mobile]) .ct-fundo-cat, #mainTable .pct-val.pos, #mainTable .pct-val.neg) {
+      opacity: 1 !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#rankingsSection .d15-quick-filter[aria-pressed="true"] .d18-exclusion-count) {
+      color: var(--dt-active-ink) !important;
+      -webkit-text-fill-color: var(--dt-active-ink) !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(#monthlyIndicatorsV445 :is(.monthly-us-group-toggle-v800>span,.gold-th-v865 small)) {
+      color: var(--dt-muted) !important;
+      -webkit-text-fill-color: var(--dt-muted) !important;
+      opacity: 1 !important;
+    }
+
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-dark"], [data-desktop-theme="caixa-light"]):not([data-mobile-foundation-v932860]) :where(body #sec-fundos #pageBtns .page-btn:disabled) {
+      opacity: 1 !important;
+      color: var(--dt-muted) !important;
+      -webkit-text-fill-color: var(--dt-muted) !important;
+    }
+
+  }
+}
+
+/* Fim da Etapa 1.1. Private Ouro: remover data-desktop-theme. */
+
+/* === ETAPA 2 / R1 — UI isolada do seletor desktop ============================
+ * A camada acima permanece byte a byte igual ao R2. Os fallbacks abaixo são
+ * locais aos dois novos nós: Private Ouro não precisa de data-desktop-theme.
+ * O intervalo 821–900 mantém a paleta salva, mas não exibe o seletor.
+ */
+#radarDesktopAppearanceButton,
+#radarDesktopAppearancePopover {
+  display: none !important;
+}
+@media (min-width: 901px) and (not ((pointer: coarse) and (orientation: landscape) and (max-width: 1024px) and (max-height: 600px))) {
+  @layer radarDesktopThemePriority {
+    html[data-d06-desktop]:not([data-mobile-foundation-v932860]) #desktopAnchorNavV131 #radarDesktopAppearanceButton {
+      --dsw-side-text: var(--dt-side-text, #E5EDF8);
+      --dsw-side-icon: var(--dt-side-icon, #E5A93C);
+      --dsw-side-hover: var(--dt-side-hover, #151F2F);
+      --dsw-side-border: var(--dt-side-border, #39465A);
+      --dsw-side-focus: var(--dt-side-icon, #E5A93C);
+      appearance: none !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      gap: 7px !important;
+      flex: 0 0 auto !important;
+      box-sizing: border-box !important;
+      min-height: 34px !important;
+      min-width: 0 !important;
+      width: auto !important;
+      padding: 6px 7px !important;
+      margin: 0 !important;
+      border: 1px solid transparent !important;
+      border-radius: 7px !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      color: var(--dsw-side-text) !important;
+      font: 600 11px/1.3 Inter, system-ui, sans-serif !important;
+      text-align: left !important;
+      white-space: nowrap !important;
+      cursor: pointer !important;
+    }
+    html[data-d06-desktop]:not([data-mobile-foundation-v932860]) #desktopAnchorNavV131 #radarDesktopAppearanceButton:is(:hover, [aria-expanded="true"]) {
+      background: var(--dsw-side-hover) !important;
+      border-color: var(--dsw-side-border) !important;
+    }
+    html[data-d06-desktop]:not([data-mobile-foundation-v932860]) #desktopAnchorNavV131 #radarDesktopAppearanceButton:focus-visible {
+      outline: 2px solid var(--dsw-side-focus) !important;
+      outline-offset: -2px !important;
+    }
+    html[data-d06-desktop]:not([data-mobile-foundation-v932860]) #desktopAnchorNavV131 #radarDesktopAppearanceButton > svg {
+      width: 17px !important;
+      height: 17px !important;
+      flex: 0 0 17px !important;
+      color: var(--dsw-side-icon) !important;
+    }
+
+    html[data-d06-desktop]:not([data-mobile-foundation-v932860]) #radarDesktopAppearancePopover:not([hidden]) {
+      --dsw-panel: var(--dt-surface, #111827);
+      --dsw-hover: var(--dt-hover, #1C2639);
+      --dsw-ink: var(--dt-text, #E5EDF8);
+      --dsw-muted: var(--dt-muted, #AEBBD0);
+      --dsw-border: var(--dt-border, #39465A);
+      --dsw-control: var(--dt-control-border, #69778E);
+      --dsw-mark: var(--dt-link, #E5A93C);
+      --dsw-active-ink: var(--dt-text, #F1C46E);
+      --dsw-shadow: var(--dt-shadow, rgba(0, 0, 0, .45));
+      display: block !important;
+      position: fixed !important;
+      z-index: 100000 !important;
+      box-sizing: border-box !important;
+      width: 318px !important;
+      max-width: calc(100vw - 24px) !important;
+      max-height: calc(100vh - 24px);
+      margin: 0 !important;
+      padding: 14px !important;
+      border-radius: 13px !important;
+      border: 1px solid var(--dsw-control) !important;
+      background: var(--dsw-panel) !important;
+      color: var(--dsw-ink) !important;
+      box-shadow: 0 15px 45px var(--dsw-shadow) !important;
+      font: 500 13px/1.4 Inter, system-ui, sans-serif !important;
+      overflow: auto !important;
+      overscroll-behavior: contain;
+    }
+    html[data-d06-desktop]:not([data-mobile-foundation-v932860]) #radarDesktopAppearancePopover .dsw-header {
+      display: flex !important;
+      align-items: flex-start !important;
+      justify-content: space-between !important;
+      gap: 10px !important;
+      padding: 0 0 11px !important;
+      margin: 0 0 10px !important;
+      border-bottom: 1px solid var(--dsw-border) !important;
+      background: transparent !important;
+      color: var(--dsw-ink) !important;
+    }
+    html[data-d06-desktop]:not([data-mobile-foundation-v932860]) #radarDesktopAppearancePopover .dsw-heading {
+      min-width: 0 !important;
+    }
+    html[data-d06-desktop]:not([data-mobile-foundation-v932860]) #radarDesktopAppearancePopover .dsw-title {
+      display: block !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      color: var(--dsw-ink) !important;
+      -webkit-text-fill-color: var(--dsw-ink) !important;
+      font: 700 15px/1.35 Inter, system-ui, sans-serif !important;
+      letter-spacing: -.025em !important;
+      background: none !important;
+      text-shadow: none !important;
+    }
+    html[data-d06-desktop]:not([data-mobile-foundation-v932860]) #radarDesktopAppearancePopover .dsw-subtitle {
+      margin: 3px 0 0 !important;
+      padding: 0 !important;
+      font: 500 12px/1.4 Inter, system-ui, sans-serif !important;
+      color: var(--dsw-muted) !important;
+    }
+    html[data-d06-desktop]:not([data-mobile-foundation-v932860]) #radarDesktopAppearancePopover .dsw-close {
+      display: grid !important;
+      place-items: center !important;
+      flex: 0 0 30px !important;
+      width: 30px !important;
+      height: 30px !important;
+      min-height: 0 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      appearance: none !important;
+      background: transparent !important;
+      border: 1px solid var(--dsw-border) !important;
+      border-radius: 7px !important;
+      box-shadow: none !important;
+      color: var(--dsw-muted) !important;
+      font: 500 21px/1 Inter, system-ui, sans-serif !important;
+      cursor: pointer;
+    }
+    html[data-d06-desktop]:not([data-mobile-foundation-v932860]) #radarDesktopAppearancePopover .dsw-group {
+      display: grid !important;
+      gap: 5px !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border: 0 !important;
+      background: none !important;
+    }
+    html[data-d06-desktop]:not([data-mobile-foundation-v932860]) #radarDesktopAppearancePopover .dsw-group + .dsw-group {
+      margin-top: 11px !important;
+    }
+    html[data-d06-desktop]:not([data-mobile-foundation-v932860]) #radarDesktopAppearancePopover .dsw-group-title {
+      margin: 0 0 2px !important;
+      padding: 0 !important;
+      color: var(--dsw-muted) !important;
+      -webkit-text-fill-color: var(--dsw-muted) !important;
+      font: 650 10px/1.4 Inter, system-ui, sans-serif !important;
+      letter-spacing: .075em !important;
+      background: none !important;
+      opacity: 1 !important;
+    }
+    html[data-d06-desktop]:not([data-mobile-foundation-v932860]) #radarDesktopAppearancePopover .dsw-option {
+      display: flex !important;
+      align-items: center !important;
+      gap: 9px !important;
+      box-sizing: border-box !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      min-height: 44px !important;
+      margin: 0 !important;
+      padding: 7px 8px !important;
+      border: 1px solid transparent !important;
+      border-radius: 8px !important;
+      appearance: none !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      color: var(--dsw-ink) !important;
+      font: 550 12px/1.35 Inter, system-ui, sans-serif !important;
+      text-align: left !important;
+      white-space: normal !important;
+      cursor: pointer;
+    }
+    html[data-d06-desktop]:not([data-mobile-foundation-v932860]) #radarDesktopAppearancePopover :is(.dsw-option:hover, .dsw-close:hover) {
+      background: var(--dsw-hover) !important;
+      border-color: var(--dsw-control) !important;
+    }
+    html[data-d06-desktop]:not([data-mobile-foundation-v932860]) #radarDesktopAppearancePopover .dsw-option[aria-pressed="true"] {
+      background: var(--dsw-hover) !important;
+      border-color: var(--dsw-mark) !important;
+      color: var(--dsw-ink) !important;
+    }
+    html[data-d06-desktop]:not([data-mobile-foundation-v932860]) #radarDesktopAppearancePopover :is(.dsw-option, .dsw-close):focus-visible {
+      outline: 2px solid var(--dsw-mark) !important;
+      outline-offset: -2px !important;
+    }
+    html[data-d06-desktop]:not([data-mobile-foundation-v932860]) #radarDesktopAppearancePopover .dsw-swatches {
+      display: inline-flex !important;
+      align-items: center !important;
+      flex: 0 0 auto !important;
+      gap: 3px !important;
+    }
+    html[data-d06-desktop]:not([data-mobile-foundation-v932860]) #radarDesktopAppearancePopover .dsw-swatch {
+      display: block !important;
+      box-sizing: border-box !important;
+      width: 14px !important;
+      height: 14px !important;
+      border: 1px solid var(--dsw-control) !important;
+      border-radius: 4px !important;
+      background: var(--dsw-swatch) !important;
+    }
+    html[data-d06-desktop]:not([data-mobile-foundation-v932860]) #radarDesktopAppearancePopover .dsw-name {
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      color: var(--dsw-ink) !important;
+      -webkit-text-fill-color: var(--dsw-ink) !important;
+    }
+    html[data-d06-desktop]:not([data-mobile-foundation-v932860]) #radarDesktopAppearancePopover .dsw-current {
+      display: none !important;
+      align-items: center !important;
+      gap: 3px !important;
+      flex: 0 0 auto !important;
+      color: var(--dsw-active-ink) !important;
+      font: 650 10px/1.3 Inter, system-ui, sans-serif !important;
+    }
+    html[data-d06-desktop]:not([data-mobile-foundation-v932860]) #radarDesktopAppearancePopover [aria-pressed="true"] .dsw-current {
+      display: inline-flex !important;
+    }
+    html[data-d06-desktop]:not([data-mobile-foundation-v932860]) #radarDesktopAppearancePopover .dsw-current svg {
+      width: 13px !important;
+      height: 13px !important;
+    }
+  }
+}
+@media (min-width: 1180px) {
+  @layer radarDesktopThemePriority {
+    html[data-d06-desktop]:not([data-mobile-foundation-v932860]) #desktopAnchorNavV131 #radarDesktopAppearanceButton {
+      width: 100% !important;
+    }
+    html[data-d06-desktop].v932838-sidebar-collapsed:not([data-mobile-foundation-v932860]) #desktopAnchorNavV131 #radarDesktopAppearanceButton {
+      justify-content: center !important;
+      gap: 0 !important;
+      padding-inline: 0 !important;
+    }
+    html[data-d06-desktop].v932838-sidebar-collapsed:not([data-mobile-foundation-v932860]) #desktopAnchorNavV131 #radarDesktopAppearanceButton .dsw-trigger-label {
+      display: none !important;
+    }
+  }
+}
+
+/* Encaixe do controle na menor largura da barra horizontal. Não altera o
+ * recorte desktop/mobile: apenas compacta o utilitário sem criar nova linha.
+ * O título/aria-label preservam o nome Aparência como na sidebar recolhida.
+ */
+@media (min-width: 901px) and (max-width: 1023px) and (not ((pointer: coarse) and (orientation: landscape) and (max-width: 1024px) and (max-height: 600px))) {
+  @layer radarDesktopThemePriority {
+    html[data-d06-desktop]:not([data-mobile-foundation-v932860]) #desktopAnchorNavV131 .desktop-anchor-nav-inner-v131:has(> #radarDesktopAppearanceButton) {
+      gap: 0 !important;
+    }
+    html[data-d06-desktop]:not([data-mobile-foundation-v932860]) #desktopAnchorNavV131 .desktop-anchor-nav-inner-v131:has(> #radarDesktopAppearanceButton) .desktop-nav-group-label-v730 {
+      white-space: nowrap !important;
+    }
+    html[data-d06-desktop]:not([data-mobile-foundation-v932860]) #desktopAnchorNavV131 #radarDesktopAppearanceButton {
+      width: 34px !important;
+      padding-inline: 0 !important;
+      justify-content: center !important;
+      gap: 0 !important;
+    }
+    html[data-d06-desktop]:not([data-mobile-foundation-v932860]) #desktopAnchorNavV131 #radarDesktopAppearanceButton .dsw-trigger-label {
+      display: none !important;
+    }
+  }
+}
