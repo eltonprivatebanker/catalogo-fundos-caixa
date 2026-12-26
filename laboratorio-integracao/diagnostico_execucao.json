@@ -1,17 +1,17 @@
 {
   "versao": 1,
-  "inicio": "2026-12-25T05:06:35.138986-03:00",
-  "fim": "2026-12-25T05:06:57.099927-03:00",
+  "inicio": "2026-12-26T04:49:28.848851-03:00",
+  "fim": "2026-12-26T04:49:42.725361-03:00",
   "estado": "ok",
   "homologado": false,
   "publicar": false,
   "etapas": [
     {
       "nome": "Coleta CVM",
-      "inicio": "2026-12-25T05:06:35.160137-03:00",
+      "inicio": "2026-12-26T04:49:28.855467-03:00",
       "estado": "ok",
       "resumo": {
-        "gerado_em": "2026-12-25T05:06:49.220524-03:00",
+        "gerado_em": "2026-12-26T04:49:37.336347-03:00",
         "homologado": false,
         "cnpjs_lista": 166,
         "situacoes": {
@@ -65,11 +65,11 @@
         "falhas": {},
         "metodologia": "Variação de cota. Mês e ano: encerramento anterior; 12m: aniversário de 12 meses. Datas efetivas explícitas. Sem %CDI; sem publicação."
       },
-      "fim": "2026-12-25T05:06:49.222454-03:00"
+      "fim": "2026-12-26T04:49:37.337876-03:00"
     },
     {
       "nome": "Auditoria mesma data",
-      "inicio": "2026-12-25T05:06:49.222464-03:00",
+      "inicio": "2026-12-26T04:49:37.337882-03:00",
       "estado": "ok",
       "resumo": {
         "registros": 184,
@@ -84,11 +84,11 @@
         "tolerancia_pct": "0.01",
         "homologado": false
       },
-      "fim": "2026-12-25T05:06:51.375382-03:00"
+      "fim": "2026-12-26T04:49:38.556878-03:00"
     },
     {
       "nome": "Investigacao de divergencias",
-      "inicio": "2026-12-25T05:06:51.375396-03:00",
+      "inicio": "2026-12-26T04:49:38.556893-03:00",
       "estado": "ok",
       "resumo": {
         "registros": 22,
@@ -101,17 +101,17 @@
         "falhas": {},
         "homologado": false
       },
-      "fim": "2026-12-25T05:06:55.392725-03:00"
+      "fim": "2026-12-26T04:49:40.790479-03:00"
     },
     {
       "nome": "Consolidacao",
-      "inicio": "2026-12-25T05:06:55.392737-03:00",
+      "inicio": "2026-12-26T04:49:40.790493-03:00",
       "estado": "ok",
       "resumo": {
         "versao": 1,
         "homologado": false,
         "publicacao_habilitada": false,
-        "coleta_cvm_em": "2026-12-25T05:06:49.220524-03:00",
+        "coleta_cvm_em": "2026-12-26T04:49:37.336347-03:00",
         "registros_caixa": 184,
         "grupos": {
           "prioridade_exata": 122,
@@ -138,20 +138,20 @@
           "cvm_candidatos.csv": "6bf8a651f7ecc72e8527cf2e8722aa1fc86434883592ee3214368851b479f3db",
           "auditoria_mesma_data.csv": "b3ab2a9db5e417b8ef4396c2fec2f26220cb679782b8018f852ab18a7882fa70",
           "investigacao_divergencias.csv": "21fd4b330b70e4a4ec8597ab5ce8c327a060c2012c30e9a95e7d5dd2b1f56611",
-          "diagnostico_cvm.json": "2cab8a9be8763f50800048f5b0b852dda417a0fe5eacbfa79a662d16f6c6d676",
+          "diagnostico_cvm.json": "df7e33aeb1c743e62620688ad825d9bfdba48dc89b1159329bd70112899b909f",
           "diagnostico_mesma_data.json": "0b7e2f32ab43125f2b50be05bca825ea084afee1251051365ce402102cccf111",
           "diagnostico_divergencias.json": "2c61dd2a8f299a32c81e80cc2378c82dc0f550eb8041c6ab3ff63d41253be5dc"
         },
         "observacao": "Triagem de laboratorio. Correspondencia de cota nao confirma identidade nem homologa rentabilidades. Percentuais do CDI nao calculados. Nenhum registro autorizado para publicacao."
       },
-      "fim": "2026-12-25T05:06:55.399464-03:00"
+      "fim": "2026-12-26T04:49:40.794369-03:00"
     },
     {
       "nome": "Calculo CDI",
-      "inicio": "2026-12-25T05:06:55.399474-03:00",
+      "inicio": "2026-12-26T04:49:40.794375-03:00",
       "estado": "ok",
       "resumo": {
-        "gerado_em": "2026-12-25T05:06:57.091954-03:00",
+        "gerado_em": "2026-12-26T04:49:42.718623-03:00",
         "fonte": "BCB SGS 12 (% ao dia); SGS 11 apenas para conferencia de datas",
         "inicio_consulta": "2025-12-23",
         "fim_consulta": "2026-12-23",
@@ -179,10 +179,10 @@
         "publicar": false,
         "convencao": "base exclusiva, data final inclusiva; capitalizacao composta; percentual CDI = retorno fundo / retorno CDI x 100. Calendario conferido com SGS 11, nao substitui calendario oficial B3 nem homologacao da convencao."
       },
-      "fim": "2026-12-25T05:06:57.095908-03:00"
+      "fim": "2026-12-26T04:49:42.721120-03:00"
     }
   ],
-  "run_id": "51752444438",
+  "run_id": "51917723483",
   "commit_origem": "504dc2e096aae65f2b141ab76f974e2e14296808",
   "sha256_caixa": "66d789ce812ebbbf33930cdde637527410f9430aae69abea16c86d7d19e0181f",
   "registros_caixa": 184,
@@ -202,5 +202,5 @@
   "calculos_cdi": 486,
   "downloads_cvm_distintos": 6,
   "sha256_triagem": "cd152d8431d268308a78049607955aad64a8ed8a735512c422ed79bd88bd0c5c",
-  "duracao_segundos": 21.96
+  "duracao_segundos": 13.88
 }
