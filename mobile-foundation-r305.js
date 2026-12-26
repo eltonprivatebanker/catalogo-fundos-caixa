@@ -1,0 +1,448 @@
+/* R305 — CAIXA Dark e CAIXA Classic; camada de cores exclusiva do mobile. R223 — temas personalizados. R198 — painel técnico com acionamento explícito; acesso também por cinco toques. Somente mobile. */
+(function(){
+'use strict';
+const mq=window.matchMedia('(max-width:820px)');
+const root=document.documentElement;
+let nav,header,observer,sourceObserver,queued=false,aboutDialog=null,aboutRequest=null;
+let marketDates=null,marketDatesRoute='',originalDocNote=null;
+
+/* R199: preferences stored locally; no data or financial calculation changes. */
+const appearanceKey='radar-mobile-appearance-v1',catalogViewKey='catalogo-caixa-mobile-view-v1';
+const palettes={radar:['Azul Gelo','#82b8dc'],sapphire:['Azul Safira','#739aff'],gold:['Dourado','#d5ae62'],petrol:['Turquesa','#48b8c5'],titanium:['Titânio','#b8c7d9'],violet:['Violeta','#b5a9ee'],copper:['Cobre','#d69a77'],royal:['Azul Royal','#8caaf8'],emerald:['Jade','#68cbb8'],caixaOrange:['Laranja CAIXA','#F39200'],caixaBlue:['Azul CAIXA (escuro)','#86C5F6'],classicBlue:['Azul CAIXA','#006BB6'],privateGold:['Dourado Private','#D4B36A']};
+const backgrounds={original:['Marinho','#0a0e17'],sapphire:['Safira','#0a1224'],night:['Noturno','#0b0f1a'],graphite:['Grafite','#101216'],petrol:['Petróleo','#09191f'],black:['Preto','#08090c'],caixa:['Azul profundo','#0B1C30'],classic:['Branco suave','#F4F7FA'],private:['Grafite profundo','#131519']};
+const surfaces={original:['Azulado','#131a28'],sapphire:['Safira','#142441'],navy:['Marinho','#1a2235'],graphite:['Grafite','#24252a'],petrol:['Petróleo','#142d36'],slate:['Ardósia','#303b4b'],caixa:['Azul CAIXA escuro','#112D49'],classic:['Branco','#FFFFFF'],private:['Grafite Private','#202327']};
+const presets={original:{base:'original',surface:'original',accent:'radar'},modern:{base:'sapphire',surface:'sapphire',accent:'sapphire'},private:{base:'private',surface:'private',accent:'privateGold'},caixa:{base:'caixa',surface:'caixa',accent:'caixaBlue'},classic:{base:'classic',surface:'classic',accent:'classicBlue'}};
+const densities=['compact','balanced','wide'];
+let appearance={...presets.original,density:'balanced'},appearanceDialog=null;
+const owns=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+try{const p=JSON.parse(localStorage.getItem(appearanceKey)||'null');if(p){for(const [key,options] of [['base',backgrounds],['surface',surfaces],['accent',palettes]])if(owns(options,p[key]))appearance[key]=p[key];if(densities.includes(p.density))appearance.density=p.density;if((p.base==='night'&&p.surface==='navy'&&p.accent==='gold')||(p.base==='graphite'&&p.surface==='graphite'&&p.accent==='gold'))Object.assign(appearance,presets.private);if(p.base==='caixa'&&p.surface==='caixa'&&p.accent==='caixaOrange')Object.assign(appearance,presets.caixa);if((appearance.base==='classic')!==(appearance.surface==='classic'))Object.assign(appearance,presets.classic);}}catch(e){}
+function rgb(hex){return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));}
+function mix(a,b,t){const x=rgb(a),y=rgb(b);return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('');}
+function luminance(hex){return rgb(hex).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;}).reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);}
+function contrast(a,b){const x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
+const themeVars=['--radar-custom-bg','--radar-custom-surface','--radar-custom-control','--radar-custom-border','--radar-accent','--radar-accent-ink','--radar-accent-soft','--radar-accent-border','--radar-surface','--radar-control','--radar-border','--radar-info','--radar-divider','--radar-row','--radar-row-pad','--radar-group-br','--radar-group-fx','--radar-group-us','--radar-text','--radar-muted','--radar-positive','--radar-negative','--radar-warning','--radar-primary','--radar-primary-ink','--radar-brand-orange','--radar-bg'];
+function clearAppearanceVars(){themeVars.forEach(k=>root.style.removeProperty(k));delete root.dataset.radarCustomTheme;delete root.dataset.radarColorMode;delete root.dataset.radarPreset;}
+function activePreset(){return Object.keys(presets).find(k=>['base','surface','accent'].every(x=>presets[k][x]===appearance[x]))||'custom';}
+function applyAppearance(){
+ if(!mq.matches)return;
+ clearAppearanceVars();
+ root.dataset.radarAccent=appearance.accent;root.dataset.radarDensity=appearance.density;
+ const base=backgrounds[appearance.base][1],surface=surfaces[appearance.surface][1],light=appearance.base==='classic'&&appearance.surface==='classic',preset=activePreset(),control=light?'#EDF3F8':preset==='caixa'?'#102840':mix(base,surface,.64);
+ let accent=palettes[appearance.accent][1];
+ for(let i=0;i<30&&Math.min(contrast(accent,base),contrast(accent,surface))<4.5;i++)accent=mix(accent,light?'#000000':'#ffffff',.18);
+ const ink=contrast(accent,'#101216')>=contrast(accent,'#ffffff')?'#101216':'#ffffff';
+ const soft=light?mix(surface,accent,.09):preset==='caixa'?'#163D61':mix(surface,accent,.18),border=light?'#C6D5E3':mix(surface,'#aebbd0',.27),divider=light?'#DCE5EE':mix(surface,'#aebbd0',.16);
+ const info=light?'#00639E':preset==='caixa'?'#A7CAE8':mix(accent,'#e5edf8',.25),density={compact:['48px','5px'],balanced:['56px','7px'],wide:['68px','10px']}[appearance.density];
+ const groupIcon=p=>'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="'+info+'" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>')+'")';
+ const values={'--radar-accent':accent,'--radar-accent-ink':ink,'--radar-accent-soft':soft,'--radar-accent-border':mix(surface,accent,.72),'--radar-info':info,'--radar-divider':divider,'--radar-row':density[0],'--radar-row-pad':density[1],
+ '--radar-custom-bg':base,'--radar-custom-surface':surface,'--radar-custom-control':control,'--radar-custom-border':border,'--radar-surface':surface,'--radar-control':control,'--radar-border':border,
+ '--radar-group-br':groupIcon('<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m12 7.5 6 4.5-6 4.5-6-4.5Z"/><circle cx="12" cy="12" r="1.8"/>'),
+ '--radar-group-fx':groupIcon('<path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/>'),
+ '--radar-group-us':groupIcon('<path d="M3 3v18h18M6 16l5-6 4 3 6-7m-5 0h5v5"/>')};
+ if(preset==='private'){values['--radar-text']='#E8EDF4';values['--radar-muted']='#A3ADBC';}
+ if(light){Object.assign(values,{'--radar-text':'#1F2F46','--radar-muted':'#52627A','--radar-positive':'#007B57','--radar-negative':'#B52C45','--radar-warning':'#895000','--radar-bg':'#F4F7FA','--radar-primary':'#006BB6','--radar-primary-ink':'#FFFFFF','--radar-brand-orange':'#AD5800'});}
+ if(preset==='caixa'){Object.assign(values,{'--radar-text':'#F1F5F9','--radar-muted':'#A9BFD2','--radar-bg':base,'--radar-primary':'#006BB6','--radar-primary-ink':'#FFFFFF','--radar-brand-orange':'#F39200'});}
+ root.dataset.radarPreset=preset;
+ if(light)root.dataset.radarColorMode='light';
+ root.dataset.radarCustomTheme='true';
+ for(const [k,v] of Object.entries(values))root.style.setProperty(k,v,'important');
+ if(light)scheduleClassicColors();
+}
+/* R305: translate legacy literal UI colors only in Classic. Scoped clones preserve the source cascade;
+   no mutation of original rules, financial values, charts' series colors or desktop styles. */
+const classicMapped=new WeakSet();let classicJob=0;
+function readClassicColor(value){
+ const v=String(value).trim().toLowerCase();let a=1,r,g,b;
+ if(v==='white')return {hex:'#ffffff',a:1,r:255,g:255,b:255};
+ if(v==='black')return {hex:'#000000',a:1,r:0,g:0,b:0};
+ let m=v.match(/^#([0-9a-f]{3,8})$/i);
+ if(m){let h=m[1];if(h.length===3||h.length===4)h=[...h].map(c=>c+c).join('');if(h.length!==6&&h.length!==8)return null;r=parseInt(h.slice(0,2),16);g=parseInt(h.slice(2,4),16);b=parseInt(h.slice(4,6),16);if(h.length===8)a=parseInt(h.slice(6,8),16)/255;}
+ else {m=v.match(/^rgba?\(\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)(?:\s*,\s*(\d*\.?\d+))?\s*\)$/);if(!m)return null;[r,g,b]=m.slice(1,4).map(Number);if(m[4])a=Number(m[4]);}
+ if([r,g,b].some(n=>n<0||n>255))return null;
+ return {r,g,b,a,hex:'#'+[r,g,b].map(n=>Math.round(n).toString(16).padStart(2,'0')).join('')};
+}
+function classicColor(value,role){
+ const c=readClassicColor(value);if(!c||c.a===0)return null;
+ const {r,g,b,a,hex}=c,l=luminance(hex),sat=Math.max(r,g,b)-Math.min(r,g,b);
+ let target=null;
+ if(role==='border'){if(a<.45){target='#52627A';}else if(l<.38||l>.73)target='#C6D5E3';}
+ else if(role==='bg'){
+  if(l<.19){
+   if(sat>22&&g>r*1.16&&g>b*1.07)target='#E6F5EF';
+   else if(sat>25&&r>g*1.3&&r>b*1.1)target='#FCECF0';
+   else if(sat>25&&r>g&&g>b*1.25)target='#FFF2DF';
+   else target=l<.008?'#F4F7FA':l<.045?'#FFFFFF':'#EDF3F8';
+  }else if(a<.4&&l>.65&&sat<50)target='#52627A';
+ }
+ else {
+  if(l>.20){
+   if(sat<55)target=l>.65?'#1F2F46':'#52627A';
+   else if(g>r*1.13&&g>b*.90)target='#007B57';
+   else if(r>g*1.14&&b>g*.70)target='#B52C45';
+   else if(r>g*1.10&&g>b*1.1)target='#895000';
+   else if(b>r*1.15)target='#00639E';
+   else {target=hex;for(let i=0;i<20&&contrast(target,'#F4F7FA')<4.5;i++)target=mix(target,'#000000',.12);}
+  }
+ }
+ if(!target||target.toLowerCase()===hex.toLowerCase())return null;
+ return a<.999?'rgba('+rgb(target).join(',')+','+Math.max(0,Math.min(1,a)).toFixed(3)+')':target;
+}
+function classicSelectors(selector){
+ let list=[],depth=0,quote='',start=0;
+ for(let i=0;i<selector.length;i++){const ch=selector[i];if(ch==='\\'){i++;continue;}if(quote){if(ch===quote)quote='';continue;}if(ch==='"'||ch==="'"){quote=ch;continue;}if(ch==='('||ch==='[')depth++;if(ch===')'||ch===']')depth--;if(ch===','&&depth===0){list.push(selector.slice(start,i));start=i+1;}}
+ list.push(selector.slice(start));
+ return list.map(s=>s.trim()).filter(s=>s&&!s.includes('::backdrop')&&!s.includes('data-radar-color-mode')&&!s.includes('radarOffline')).map(s=>/^html(?=[.#:[\s>+~]|$)/i.test(s)?s.replace(/^html/i,'html:where([data-radar-color-mode="light"])'):s.startsWith(':root')?s.replace(/^:root/,':root:where([data-radar-color-mode="light"])'):':where(html[data-radar-color-mode="light"]) '+s).join(',');
+}
+function classicDeclarations(rule){
+ const st=rule.style,out=[];
+ function add(prop,role){const value=st.getPropertyValue(prop);const next=classicColor(value,role);if(next)out.push(prop+':'+next+(st.getPropertyPriority(prop)?'!important':'')+';');}
+ add('color','text');add('background-color','bg');
+ for(const p of ['border-top-color','border-right-color','border-bottom-color','border-left-color','outline-color','text-decoration-color'])add(p,'border');
+ if(/(?:\btext\b|axis|tick|label)/i.test(rule.selectorText)&&!/(series|legend.*marker|bar-fill|line-series)/i.test(rule.selectorText))add('fill','text');
+ for(let i=0;i<st.length;i++){const p=st.item(i);if(!p.startsWith('--')||/series|chart|gradient|plot|shadow|rgb|graph|risk|medal|radar-/.test(p))continue;
+ const role=/(?:border|divider|line|outline)/.test(p)?'border':/(?:bg|surface|panel|card|control|paper|canvas|background)/.test(p)?'bg':/(?:text|muted|secondary|label|ink|fg|positive|negative|warning|accent)/.test(p)?'text':null;
+ if(role)add(p,role);
+ }
+ const img=st.getPropertyValue('background-image');
+ if(/gradient\(/i.test(img)&&!/\burl\(/i.test(img)){const next=img.replace(/#[0-9a-f]{3,8}\b|rgba?\([^()]+\)/gi,v=>classicColor(v,'bg')||v);if(next!==img)out.push('background-image:'+next+(st.getPropertyPriority('background-image')?'!important':'')+';');}
+ return out.join('');
+}
+function classicRules(rules){
+ let out='';
+ for(const r of rules){
+  if(r.selectorText&&r.style){const sels=classicSelectors(r.selectorText);if(!sels)continue;const decl=classicDeclarations(r);if(decl)out+=sels+'{'+decl+'}';}
+  else if(r.cssRules){const header=r.cssText.slice(0,r.cssText.indexOf('{')).trim();if(!/^@(media|supports|layer|container)\b/i.test(header))continue;const inner=classicRules(r.cssRules);if(inner)out+=header+'{'+inner+'}';}
+ }
+ return out;
+}
+function scheduleClassicColors(){
+ if(classicJob||root.dataset.radarColorMode!=='light'||!mq.matches)return;
+ const run=deadline=>{
+  classicJob=0;if(root.dataset.radarColorMode!=='light'||!mq.matches)return;
+  const sheets=Array.from(document.styleSheets).filter(s=>s.ownerNode?.isConnected&&!s.ownerNode.hasAttribute('data-r305-classic-clone')&&s.ownerNode.id!=='radar-caixa-r305'&&!classicMapped.has(s));
+  let count=0;
+  for(const sheet of sheets){
+   classicMapped.add(sheet);try{const rules=sheet.cssRules;if(rules?.length){const css=classicRules(rules);if(css){const clone=document.createElement('style');clone.setAttribute('data-r305-classic-clone','');clone.media='(max-width:820px)';clone.textContent=css;sheet.ownerNode.after(clone);}}}catch(_){}
+   if(++count>=3||(deadline&&deadline.timeRemaining()<3))break;
+  }
+  if(sheets.length>count)scheduleClassicColors();
+ };
+ classicJob=typeof requestIdleCallback==='function'?requestIdleCallback(run,{timeout:120}):setTimeout(()=>run(null),16);
+}
+window.addEventListener('load',scheduleClassicColors,{once:true});
+const classicRouteWatch=new MutationObserver(scheduleClassicColors);
+classicRouteWatch.observe(root,{attributes:true,attributeFilter:['data-v875-view','data-v875-market']});
+if(document.head)new MutationObserver(records=>{if(records.some(r=>Array.from(r.addedNodes).some(n=>n.nodeType===1&&(['STYLE','LINK'].includes(n.tagName))&&!n.hasAttribute('data-r305-classic-clone'))))scheduleClassicColors();}).observe(document.head,{childList:true});
+
+function saveAppearance(){try{localStorage.setItem(appearanceKey,JSON.stringify(appearance));}catch(e){}applyAppearance();}
+function catalogPreference(){try{return localStorage.getItem(catalogViewKey)==='lista'?'lista':'cards';}catch(e){return 'cards';}}
+function setCatalogPreference(v){
+ if(!['lista','cards'].includes(v))return;
+ try{localStorage.setItem(catalogViewKey,v);}catch(e){}
+ const b=document.querySelector('#mc120View button[data-mode="'+v+'"]');if(b&&b.getAttribute('aria-pressed')!=='true')b.click();
+}
+function openAppearance(){
+ if(!mq.matches||appearanceDialog?.open)return;
+ const d=document.createElement('dialog');d.id='radarAppearanceR199';d.setAttribute('aria-labelledby','radarAppearanceTitle');d.setAttribute('aria-modal','true');
+ const opts=o=>Object.entries(o).map(([k,v])=>'<option value="'+k+'">'+v[0]+'</option>').join('');
+ const labels={original:'Original · Azul Gelo',modern:'Modern · Azul Safira',private:'Private · Grafite e dourado',caixa:'CAIXA Dark · Azul, branco e laranja',classic:'CAIXA Classic · Branco e azul'};
+ const cards=Object.entries(presets).map(([k,v])=>{const colors=['caixa','classic'].includes(k)?[backgrounds[v.base][1],surfaces[v.surface][1],'#006BB6','#F39200','#FFFFFF']:[backgrounds[v.base][1],surfaces[v.surface][1],palettes[v.accent][1]];return '<button type="button" data-theme-preset="'+k+'" aria-pressed="false"><span class="radar-theme-swatches" aria-hidden="true">'+colors.map(color=>'<i style="background:'+color+'"></i>').join('')+'</span>'+labels[k].split(' · ')[0]+'<small>'+labels[k].split(' · ')[1]+'</small></button>';}).join('');
+ d.innerHTML='<header><h2 id="radarAppearanceTitle">Aparência</h2><button type="button" data-close aria-label="Fechar preferências">×</button></header><p>Escolha sua aparência. As preferências ficam neste aparelho.</p><strong>Temas disponíveis</strong><div class="radar-theme-presets">'+cards+'</div><details class="radar-theme-custom"><summary>Personalizar cores</summary><label>Fundo principal<select data-pref="base">'+opts(backgrounds)+'</select></label><label>Superfícies e cartões<select data-pref="surface">'+opts(surfaces)+'</select></label><label>Cor de destaque<select data-pref="accent">'+opts(palettes)+'</select></label></details><div class="radar-appearance-preview"><small>Prévia demonstrativa · <span data-theme-name></span></small><div class="radar-preview-card"><small>Rentabilidade mensal</small><div class="radar-preview-numbers"><strong>+1,25%</strong><span class="radar-preview-negative">−0,30%</span></div><div class="radar-preview-cdi"><span>% do CDI</span><b>95,00%</b></div></div><button type="button" data-preview disabled>Comparar fundos</button></div><section class="radar-pref-section"><strong>Preferências de visualização</strong><span id="radarDensityLabel">Densidade</span><div class="radar-pref-segment" role="group" aria-labelledby="radarDensityLabel"><button type="button" data-density="compact">Compacta</button><button type="button" data-density="balanced">Equilibrada</button><button type="button" data-density="wide">Ampla</button></div><span id="radarCatalogLabel">Visualização do catálogo</span><div class="radar-pref-segment" role="group" aria-labelledby="radarCatalogLabel"><button type="button" data-catalog="lista">Lista</button><button type="button" data-catalog="cards">Cartões</button></div></section><button type="button" data-reset>Restaurar padrão</button><small>Rentabilidade, risco, alertas e logotipo mantêm suas cores próprias.</small>';
+ const skin=document.createElement('style');skin.textContent=`@media(max-width:820px){html[data-mobile-foundation-v932860] #radarAppearanceR199{padding:0 14px 14px!important;gap:10px!important;max-height:calc(100dvh - 32px);overscroll-behavior:contain;scroll-padding-top:55px}#radarAppearanceR199>header{position:sticky!important;top:0;z-index:2;background:var(--radar-surface)!important;margin:0 -14px!important;padding:4px 14px!important;min-height:52px!important;border-bottom:1px solid var(--radar-border)!important}#radarAppearanceR199>p{font-size:12px!important;line-height:1.4!important}#radarAppearanceR199 .radar-theme-presets{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}#radarAppearanceR199 .radar-theme-presets button{gap:3px!important;padding:6px 4px!important;line-height:1.25!important;min-height:72px!important;font-size:12px!important}#radarAppearanceR199 .radar-theme-presets small{font:400 10px/1.25 Inter,system-ui,sans-serif!important}#radarAppearanceR199 .radar-theme-presets button[aria-pressed=true] small{color:var(--radar-accent)!important}#radarAppearanceR199 .radar-theme-custom summary{display:flex!important;justify-content:space-between;align-items:center;list-style:none;font-size:13px!important}#radarAppearanceR199 .radar-theme-custom summary::-webkit-details-marker{display:none}#radarAppearanceR199 .radar-theme-custom summary::after{content:'⌄';font-size:17px}#radarAppearanceR199 .radar-theme-custom[open] summary::after{transform:rotate(180deg)}#radarAppearanceR199 .radar-theme-custom select{font:550 13px/1.3 Inter,system-ui,sans-serif!important}#radarAppearanceR199 .radar-appearance-preview{gap:7px!important;padding:7px!important;background:var(--radar-custom-bg,#0a0e17)!important}#radarAppearanceR199 .radar-preview-card{display:grid;gap:6px;border:1px solid var(--radar-border);border-radius:8px;background:var(--radar-surface);padding:8px}#radarAppearanceR199 :is(.radar-preview-numbers,.radar-preview-cdi){display:flex;justify-content:space-between;align-items:center;font-variant-numeric:tabular-nums}#radarAppearanceR199 .radar-preview-numbers strong{font-size:19px;color:var(--radar-positive)!important}#radarAppearanceR199 .radar-preview-negative{color:var(--radar-negative)!important}#radarAppearanceR199 .radar-preview-cdi{border-top:1px solid var(--radar-border);padding-top:5px;font-size:12px;color:var(--radar-text)!important}#radarAppearanceR199 .radar-pref-section{display:grid;gap:6px}#radarAppearanceR199 .radar-pref-section>span{font-size:12px;color:var(--radar-muted)}#radarAppearanceR199 .radar-pref-segment{display:flex;gap:4px}#radarAppearanceR199 .radar-pref-segment button{flex:1;min-width:0;padding:5px 2px!important;font:600 11px/1.3 Inter,system-ui,sans-serif!important}#radarAppearanceR199 .radar-pref-segment button[aria-pressed=true]{background:var(--radar-accent-soft)!important;color:var(--radar-accent)!important;border-color:var(--radar-accent)!important}#radarAppearanceR199 button[data-reset]{background:transparent!important;border-color:transparent!important;font-size:12px!important}}`;d.append(skin);
+ document.body.append(d);appearanceDialog=d;
+ const q=k=>d.querySelector('[data-pref="'+k+'"]');
+ function syncPrefs(){
+  for(const k of ['base','surface','accent'])q(k).value=appearance[k];
+  d.querySelectorAll('[data-density]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.density===appearance.density)));
+  d.querySelectorAll('[data-catalog]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.catalog===catalogPreference())));
+  const active=activePreset();d.querySelectorAll('[data-theme-preset]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.themePreset===active)));
+  d.querySelector('[data-theme-name]').textContent=labels[active]||'Personalizado';
+ }
+ syncPrefs();
+ for(const k of ['base','surface','accent'])q(k).addEventListener('change',()=>{appearance[k]=q(k).value;if(k==='base'||k==='surface'){const other=k==='base'?'surface':'base';if(appearance[k]==='classic')appearance[other]='classic';else if(appearance[other]==='classic')appearance[other]='original';}saveAppearance();syncPrefs();});
+ d.querySelectorAll('[data-density]').forEach(b=>b.addEventListener('click',()=>{appearance.density=b.dataset.density;saveAppearance();syncPrefs();}));
+ d.querySelectorAll('[data-theme-preset]').forEach(btn=>btn.addEventListener('click',()=>{Object.assign(appearance,presets[btn.dataset.themePreset]);saveAppearance();syncPrefs();}));
+ d.querySelectorAll('[data-catalog]').forEach(b=>b.addEventListener('click',()=>{setCatalogPreference(b.dataset.catalog);syncPrefs();}));
+ d.querySelector('[data-reset]').addEventListener('click',()=>{Object.assign(appearance,presets.original,{density:'balanced'});setCatalogPreference('cards');saveAppearance();syncPrefs();});
+ d.querySelector('[data-close]').addEventListener('click',()=>d.close());
+ d.addEventListener('close',()=>{d.remove();if(appearanceDialog===d)appearanceDialog=null;});
+ d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});
+ if(typeof d.showModal==='function')d.showModal();else{d.remove();appearanceDialog=null;}
+}
+
+const icon=p=>'<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
+const items=[
+ ['inicio','inicio','Início','<path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/>'],
+ ['catalogo','catalogo','Catálogo','<path d="M3 6h7l2 2h9v12H3z"/>'],
+ ['comparador','comparador','Comparar','<path d="M12 3v17M5 21h14M4 6h16M6 6l-4 8h8zM18 6l-4 8h8z"/>'],
+ ['rankings','rankings','Rankings','<path d="M8 3h8v7a4 4 0 0 1-8 0zM8 5H4v3a4 4 0 0 0 4 4M16 5h4v3a4 4 0 0 1-4 4M12 14v5M7 21h10"/>'],
+ ['mercado','indicadores','Mercado','<path d="M3 3v18h18M6 15l5-5 4 3 6-7"/>']
+];
+// V932.8.61: textos compactos apenas no celular; restauração integral ao sair do breakpoint.
+const homeOriginal=new Map();
+const homeCopy={
+ catalogo:['Explorar fundos','Rentabilidade, risco e liquidez'],
+ comparador:['Comparar fundos','Compare de 2 a 6 fundos'],
+ rankings:['Rankings','Destaques de rentabilidade'],
+ mercado:['Indicadores','Juros, inflação e mercado']
+};
+function compactHome(){
+ if(!mq.matches)return;
+ document.querySelectorAll('#v875-home .v875-workcard[data-v875-go]').forEach(card=>{
+  const copy=homeCopy[card.dataset.v875Go];if(!copy)return;
+  [card.querySelector('strong'),card.querySelector('.v93283-card-desc')].forEach((el,i)=>{
+   if(!el)return;
+   if(!homeOriginal.has(el))homeOriginal.set(el,el.textContent);
+   if(el.textContent!==copy[i])el.textContent=copy[i];
+  });
+ });
+}
+function restoreHome(){
+ for(const [el,value] of homeOriginal)el.textContent=value;
+ homeOriginal.clear();
+}
+function sync(){
+ queued=false;if(!mq.matches||!nav||!header)return;
+ compactHome();
+ const active=root.dataset.v875View||'inicio';
+ const status=header.querySelector('.mf860-status');
+ if(status){
+  // R256 — cabeçalho uniforme; a referência financeira fica junto ao conteúdo.
+  status.hidden=true;
+  if(status.style.getPropertyValue('display')!=='none'||status.style.getPropertyPriority('display')!=='important')status.style.setProperty('display','none','important');
+ }
+ if(marketDates){
+  const route=active==='mercado'?'mercado/'+(root.dataset.v875Market||'indicadores'):active;
+  if(route!==marketDatesRoute){marketDates.open=false;marketDatesRoute=route;}
+  marketDates.hidden=active!=='mercado';
+ }
+ nav.querySelectorAll('[data-v875-go]').forEach(a=>{
+   if(a.dataset.v875Go===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ });
+ const source=document.getElementById('v93283HomeDate')||document.getElementById('cvmBaseDateV929');
+ const date=source?.textContent.trim()||'—';
+ const out=header.querySelector('[data-mf860-date]');
+ if(out.textContent!==date)out.textContent=date;
+}
+function schedule(){if(!queued){queued=true;requestAnimationFrame(sync);}}
+function keyboard(){
+ if(!mq.matches||!nav)return;
+ const focus=document.activeElement;
+ const typing=!!focus?.matches('input:not([type=button]):not([type=checkbox]):not([type=radio]),textarea,[contenteditable=true]');
+ const reduced=window.visualViewport&&window.innerHeight-window.visualViewport.height>140;
+ root.toggleAttribute('data-mf860-keyboard',!!(typing&&reduced));
+}
+function disable(){
+ if(originalDocNote!==null){const note=document.getElementById('mc871DocNote');if(note)note.textContent=originalDocNote;originalDocNote=null;}
+ if(appearanceDialog){appearanceDialog.close();appearanceDialog.remove();appearanceDialog=null;}
+ clearAppearanceVars();delete root.dataset.radarAccent;delete root.dataset.radarDensity;
+ aboutRequest?.abort();aboutRequest=null;
+ if(aboutDialog){aboutDialog.close();aboutDialog.remove();aboutDialog=null;}
+ restoreHome();
+ observer?.disconnect();sourceObserver?.disconnect();observer=sourceObserver=null;
+ marketDates?.remove();marketDates=null;marketDatesRoute='';
+ nav?.remove();header?.remove();nav=header=null;
+ root.removeAttribute('data-mobile-foundation-v932860');root.removeAttribute('data-mf860-keyboard');
+}
+function enable(){
+ if(!mq.matches){disable();return;}
+ if(nav){sync();return;}
+ const stage=document.getElementById('v877-stage');
+ if(!stage||!document.body)return;
+ // R251 — comunicação documental simples no mobile; auditoria permanece interna.
+ const docNote=document.getElementById('mc871DocNote');if(docNote){originalDocNote=docNote.textContent;docNote.textContent='Os documentos dos fundos são provenientes de fontes oficiais e estão sujeitos à disponibilidade na instituição de origem.';}
+ nav=document.createElement('nav');nav.id='mf860Nav';nav.setAttribute('aria-label','Navegação principal no celular');
+ nav.innerHTML=items.map(([page,hash,label,paths])=>'<a href="#'+hash+'" data-v875-go="'+page+'">'+icon(paths)+'<span>'+label+'</span></a>').join('');
+ header=document.createElement('div');header.id='mf860Header';
+ header.classList.add('mf138-header','mf139-header');
+ header.innerHTML='<div class="mf860-brand"><span class="mf860-logo" aria-hidden="true"><img src="./pwa/hub-e-r213.svg" width="32" height="32" alt=""></span><span class="mf138-brand-copy"><span class="mf860-title">Radar <span class="hub-e-word">Fundos</span></span><span class="mf134-independent">Inteligência financeira independente</span></span></div><a class="mf138-info" href="#sobre-app" aria-label="Sobre o aplicativo" title="Sobre o aplicativo" aria-haspopup="dialog">'+icon('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>')+'</a><div class="mf860-status"><div class="mf138-data"><i class="mf860-dot" aria-hidden="true"></i><span class="mf860-ref">CVM · <strong data-mf860-date>—</strong></span><span class="mf138-separator" aria-hidden="true">·</span><span class="mf860-state" title="Cotas em conferência">Em conferência</span></div><div class="mf139-ranking"><i class="mf860-dot" aria-hidden="true"></i><span>CVM · Em conferência</span></div></div>';
+ header.querySelector('.mf138-info').addEventListener('click',e=>{e.preventDefault();openAboutR182();});
+ const settings=document.createElement('button');settings.type='button';settings.className='radar-settings-r199';settings.setAttribute('aria-label','Preferências de aparência');settings.setAttribute('aria-haspopup','dialog');settings.innerHTML=icon('<path d="M12 3a9 9 0 1 0 0 18h1.5a2 2 0 0 0 1.2-3.6 1.5 1.5 0 0 1 1-2.7H18a3 3 0 0 0 3-3C21 7 17 3 12 3Z"/><path d="M7.5 10h.01M11 7h.01M15.5 8h.01M7.5 15h.01" stroke-width="2.6"/>');settings.addEventListener('click',openAppearance);header.insertBefore(settings,header.querySelector('.mf138-info'));
+ stage.prepend(header);document.body.appendChild(nav);
+ // R243: nota metodológica no fim do conteúdo de Mercado, nunca no cabeçalho.
+ marketDates=document.createElement('details');marketDates.id='radarMarketDatesR243';marketDates.hidden=true;
+ marketDates.innerHTML='<summary>Datas e fontes</summary><p>Cada indicador possui sua própria data de referência. Consulte a data e a fonte no respectivo painel, quando disponíveis. A atualização do aplicativo não altera essas referências.</p>';
+ stage.appendChild(marketDates);
+ root.setAttribute('data-mobile-foundation-v932860','');applyAppearance();
+ observer=new MutationObserver(schedule);
+ observer.observe(root,{attributes:true,attributeFilter:['data-v875-view','data-v875-market']});
+ sourceObserver=new MutationObserver(schedule);
+ ['v93283HomeDate','cvmBaseDateV929'].forEach(id=>{const n=document.getElementById(id);if(n)sourceObserver.observe(n,{childList:true,subtree:true,characterData:true});});
+ sync();
+}
+
+
+// R182 — Central de informações mobile. A revisão é diagnóstica, não a versão pública.
+function readReleaseR182(doc){
+ const m=doc.querySelector('meta[name="radar-app-release"]');
+ if(!m)return null;
+ const version=m.getAttribute('content'),revision=m.getAttribute('data-revision'),date=m.getAttribute('data-date');
+ if(!/^\d+\.\d+\.\d+$/.test(version||'')||!/^R\d+$/.test(revision||'')||!/^\d{4}-\d{2}-\d{2}$/.test(date||''))return null;
+ return {version,revision,date};
+}
+function openAboutR182(){
+ if(!mq.matches)return;
+ if(aboutDialog?.open)return;
+ if(!aboutDialog){
+  const d=document.createElement('dialog');d.id='radarAboutR182';d.setAttribute('aria-labelledby','radarAboutTitleR182');d.setAttribute('aria-modal','true');
+  d.innerHTML='<div class="ra182-head"><h2 id="radarAboutTitleR182">Sobre o aplicativo</h2><button type="button" class="ra182-close" aria-label="Fechar informações">×</button></div><div class="ra182-brand"><img src="./pwa/hub-e-r213.svg" alt="" width="48" height="48"><div><strong>Radar <span class="hub-e-word">Fundos</span></strong><small>Inteligência financeira independente</small></div></div><div class="ra182-release"><div><span>Versão</span><button type="button" class="ra182-version" aria-controls="radarTechnicalValuesR198">—</button></div><div><span>Publicação</span><strong class="ra182-date">—</strong></div></div><section class="ra182-check" aria-label="Atualizações do aplicativo"><p class="ra182-state" role="status" aria-live="polite">Verifique se há uma versão mais recente.</p><button type="button" class="ra182-check-btn">Verificar atualizações</button><button type="button" class="ra182-update" hidden>Atualizar aplicativo</button></section><a class="ra182-sources" href="#sobre-fontes">Fontes e metodologia <span aria-hidden="true">›</span></a><section class="ra196-technical" id="radarTechnicalR198"><button type="button" class="ra198-technical-toggle" aria-expanded="false" aria-controls="radarTechnicalValuesR198">Informações técnicas</button><div class="ra196-tech-values" id="radarTechnicalValuesR198" hidden><div class="ra182-tech"><span>Revisão instalada</span><strong>—</strong></div><div class="ra182-tech-server"><span>Revisão publicada</span><strong>—</strong></div></div></section><p class="ra182-disclaimer">Ferramenta independente de caráter informativo, sem vínculo institucional com a CAIXA ou a CAIXA Asset. Não constitui recomendação, oferta ou garantia de rentabilidade.</p><p class="ra196-credit">Idealização e desenvolvimento · Elton Cardoso</p>';
+  document.body.append(d);aboutDialog=d;
+  const q=selector=>d.querySelector(selector);
+  const loaded=readReleaseR182(document);
+  const diag=document.createElement('div');diag.className='ra182-tech';diag.innerHTML='<span>Último gesto</span><strong id="radarSwipeDiagnosticR220" style="text-align:right;max-width:60%;overflow-wrap:anywhere"></strong>';q('.ra196-tech-values').append(diag);diag.querySelector('strong').textContent=swipeStatus;
+  q('.ra182-version').textContent=loaded?.version||'Não identificada';
+  q('.ra182-date').textContent=loaded?loaded.date.split('-').reverse().join('/'):'—';
+  q('.ra182-tech strong').textContent=loaded?.revision||'—';
+  let taps=0,lastTap=0;
+  const technical=q('.ra198-technical-toggle'),techValues=q('.ra196-tech-values');
+  function setTechnical(open){
+   technical.setAttribute('aria-expanded',String(open));techValues.hidden=!open;taps=0;lastTap=0;
+  }
+  technical.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();setTechnical(technical.getAttribute('aria-expanded')!=='true');});
+  q('.ra182-version').addEventListener('click',()=>{
+   const now=Date.now();taps=now-lastTap>1800?1:taps+1;lastTap=now;
+   if(taps>=5){setTechnical(true);}
+  });
+  q('.ra182-close').addEventListener('click',()=>d.close());
+  q('.ra182-sources').addEventListener('click',e=>{e.preventDefault();d.close();if(typeof window.__openSourcesV932826==='function')window.__openSourcesV932826();else location.hash='fontes';});
+  d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});
+  d.addEventListener('close',()=>{aboutRequest?.abort();aboutRequest=null;setTechnical(false);});
+  async function check(){
+   if(aboutRequest)return;
+   const btn=q('.ra182-check-btn'),state=q('.ra182-state'),update=q('.ra182-update');
+   const controller=new AbortController();aboutRequest=controller;const timer=setTimeout(()=>controller.abort(),12000);
+   btn.disabled=true;update.hidden=true;state.dataset.status='checking';state.textContent='Verificando a versão publicada…';
+   q('.ra182-tech-server strong').textContent='—';
+   try{
+    const url=new URL('index.html',location.href);url.search='';url.hash='';url.searchParams.set('_verificar',String(Date.now()));
+    const response=await fetch(url,{cache:'no-store',signal:controller.signal,credentials:'same-origin'});
+    if(!response.ok)throw Error('http');
+    const html=await response.text();
+    const remote=readReleaseR182(new DOMParser().parseFromString(html,'text/html'));
+    if(aboutRequest!==controller||!d.open)return;
+    if(!remote||!loaded)throw Error('release');
+    q('.ra182-tech-server strong').textContent=remote.revision;
+    if(remote.revision===loaded.revision&&remote.version===loaded.version&&remote.date===loaded.date){state.dataset.status='current';state.textContent='Aplicativo atualizado';}
+    else if(Number(remote.revision.slice(1))>Number(loaded.revision.slice(1))){state.dataset.status='available';state.textContent='Nova atualização disponível.';update.hidden=false;}
+    else{state.dataset.status='unknown';state.textContent='Não foi possível confirmar a versão mais recente. Tente novamente.';}
+   }catch(e){if(aboutRequest===controller&&d.open){state.dataset.status='unknown';state.textContent='Não foi possível verificar a atualização. Tente novamente.';}}
+   finally{clearTimeout(timer);if(aboutRequest===controller){aboutRequest=null;btn.disabled=false;}}
+  }
+  q('.ra182-check-btn').addEventListener('click',check);
+  d.addEventListener('ra196-open',check);
+  q('.ra182-update').addEventListener('click',()=>{const u=new URL(location.href);u.searchParams.delete('v');u.searchParams.set('_atualizacao',String(Date.now()));location.replace(u.href);});
+  d.addEventListener('close',()=>{q('.ra182-check-btn').disabled=false;q('.ra182-tech-server strong').textContent='—';q('.ra182-state').dataset.status='';q('.ra182-state').textContent='Verifique se há uma versão mais recente.';q('.ra182-update').hidden=true;});
+ }
+ const gestureInfo=document.getElementById('radarSwipeDiagnosticR220');if(gestureInfo)gestureInfo.textContent=swipeStatus;
+ if(typeof aboutDialog.showModal==='function'){aboutDialog.showModal();aboutDialog.dispatchEvent(new Event('ra196-open'));}else if(typeof window.__openSourcesV932826==='function')window.__openSourcesV932826();
+}
+
+/* R221 — classifica o movimento antes de registrar diagnóstico; controles reais protegidos. */
+const swipeOrder=['catalogo','comparador','rankings','mercado'];
+let gesture=null,swipeClickGuard=0,swipeAnimations=[];
+let swipeStatus='Nenhum deslize registrado';
+function swipeReport(message){
+ swipeStatus=message;
+ const el=document.getElementById('radarSwipeDiagnosticR220');
+ if(el)el.textContent=message;
+}
+function swipeTargetName(el){
+ if(!(el instanceof Element))return 'elemento desconhecido';
+ return el.tagName.toLowerCase()+(el.id?'#'+el.id:'');
+}
+function swipeBlockReason(target,stage){
+ const control=target.closest('input,select,textarea,[contenteditable="true"],[role="slider"],[role="switch"],[role="checkbox"],[role="combobox"],[role="listbox"],[draggable="true"],[data-no-swipe]');
+ if(control)return 'Controle protegido: '+swipeTargetName(control);
+ // Ícones decorativos e rótulos comuns não são gráficos nem controles de arraste.
+ const graphic=target.closest('canvas,svg');
+ if(graphic&&!graphic.closest('button,a,[role="button"]')&&!graphic.matches('[aria-hidden="true"]')&&!graphic.closest('svg[aria-hidden="true"]'))return 'Gráfico protegido: '+swipeTargetName(graphic);
+ for(let el=target;el&&el!==stage&&el!==document.body;el=el.parentElement){
+  const style=getComputedStyle(el);
+  if(/^(auto|scroll|overlay)$/.test(style.overflowX)&&el.scrollWidth>el.clientWidth+16)return 'Rolagem horizontal: '+swipeTargetName(el);
+  if(style.touchAction==='none'||(/\bpan-x\b/.test(style.touchAction)&&!/\bpan-y\b/.test(style.touchAction)))return 'Gesto próprio: '+swipeTargetName(el);
+ }
+ return '';
+}
+function swipeDestination(g,end,now,scrollY){
+ const dx=end.clientX-g.x,dy=end.clientY-g.y;
+ if(now-g.time>2000||Math.abs(dx)<Math.max(44,g.width*.12)||Math.abs(dx)<Math.abs(dy)*1.3||Math.abs(scrollY-g.scrollY)>15)return null;
+ const index=swipeOrder.indexOf(g.page);
+ return index<0?null:swipeOrder[index+(dx<0?1:-1)]||null;
+}
+function swipeStart(e){
+ gesture=null;swipeClickGuard=0;
+ if(!mq.matches||!nav||e.touches.length!==1||root.hasAttribute('data-mf860-keyboard'))return;
+ const stage=document.getElementById('v877-stage'),page=root.dataset.v875View,t=e.touches[0],width=window.innerWidth,target=e.target;
+ if(!stage||!swipeOrder.includes(page)||!(target instanceof Element))return;
+ // Ignora toda a interface de preferências e informações, sem apagar o diagnóstico anterior.
+ if(document.querySelector('dialog[open]')||target.closest('dialog,[role="dialog"],#mf860Nav,#mf860Header'))return;
+ if(t.clientX<18||t.clientX>width-18||t.clientY>=nav.getBoundingClientRect().top)return;
+ // Inclui área vazia e conteúdo normal, sem depender da geometria de um card.
+ const reason=swipeBlockReason(target,stage);
+ gesture={id:t.identifier,x:t.clientX,y:t.clientY,time:performance.now(),page,width,scrollY:window.scrollY,axis:null,reason,target:swipeTargetName(target)};
+}
+function swipeMove(e){
+ const g=gesture;if(!g)return;
+ if(e.touches.length!==1||root.dataset.v875View!==g.page){gesture=null;return;}
+ const t=e.touches[0];if(t.identifier!==g.id)return;
+ const dx=Math.abs(t.clientX-g.x),dy=Math.abs(t.clientY-g.y);
+ if(!g.axis){
+  if(dy>=16&&dy>dx*1.1){gesture=null;return;}
+  if(dx>=12&&dx>dy*1.3)g.axis='x';
+ }
+ if(g.axis==='x'){
+  if(g.reason){if(dx>=40)swipeReport(g.reason);return;}
+  if(e.cancelable)e.preventDefault();
+ }
+}
+function swipeEnd(e){
+ const g=gesture;if(!g)return;gesture=null;
+ if(e.touches.length||!mq.matches||root.dataset.v875View!==g.page)return;
+ const t=Array.from(e.changedTouches).find(t=>t.identifier===g.id);if(!t)return;
+ const dx=t.clientX-g.x,dy=t.clientY-g.y;
+ if(Math.abs(dx)<30||Math.abs(dx)<Math.abs(dy)*1.3)return;
+ if(g.reason)return swipeReport(g.reason);
+ const next=swipeDestination(g,t,performance.now(),window.scrollY);
+ if(!next){
+  if(g.axis==='x'){if(e.cancelable)e.preventDefault();swipeClickGuard=performance.now()+450;}
+  return swipeReport('Deslize '+Math.round(Math.abs(dx))+' px · sem troca');
+ }
+ if(e.cancelable)e.preventDefault();
+ swipeClickGuard=performance.now()+450;
+ const link=nav.querySelector('[data-v875-go="'+next+'"]');
+ if(typeof window.__radarNavigateR220==='function')window.__radarNavigateR220(next);
+ else if(link)link.click();
+ else return swipeReport('Roteador indisponível');
+ schedule();swipeReport(root.dataset.v875View===next?'Navegação concluída · '+next:'Destino não confirmado · '+next);
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const dir=dx<0?1:-1;
+  requestAnimationFrame(()=>{
+   if(!mq.matches||root.dataset.v875View!==next)return;
+   swipeAnimations.forEach(a=>a.cancel());swipeAnimations=[];
+   const stage=document.getElementById('v877-stage');if(!stage)return;
+   for(const panel of stage.children){
+    if(panel.id==='mf860Header'||panel.id==='radarInstallInviteR214'||panel.hidden||panel.inert||!panel.getClientRects().length||getComputedStyle(panel).visibility==='hidden')continue;
+    const animation=panel.animate?.([{translate:(dir*16)+'px 0',opacity:.84},{translate:'0px 0',opacity:1}],{duration:180,easing:'ease-out'});
+    if(animation)swipeAnimations.push(animation);
+   }
+  });
+ }
+}
+function swipeSuppressClick(e){
+ if(!mq.matches||!e.isTrusted||e.detail===0||performance.now()>swipeClickGuard)return;
+ swipeClickGuard=0;e.preventDefault();e.stopImmediatePropagation();
+}
+
+function init(){
+ enable();mq.addEventListener('change',enable);
+ window.addEventListener('touchstart',swipeStart,{capture:true,passive:true});
+ window.addEventListener('touchmove',swipeMove,{capture:true,passive:false});
+ window.addEventListener('touchend',swipeEnd,{capture:true,passive:false});
+ window.addEventListener('touchcancel',()=>{if(gesture?.axis==='x')swipeReport(gesture.reason||'Deslize cancelado pelo sistema');gesture=null;},{capture:true,passive:true});
+ window.addEventListener('click',swipeSuppressClick,true);
+ window.visualViewport?.addEventListener('resize',keyboard,{passive:true});
+ document.addEventListener('focusin',keyboard);document.addEventListener('focusout',()=>requestAnimationFrame(keyboard));
+ window.addEventListener('pageshow',enable);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
