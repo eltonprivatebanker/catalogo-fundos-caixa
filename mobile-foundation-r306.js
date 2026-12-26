@@ -1,4 +1,4 @@
-/* R309 — semantic mobile design tokens and component role contracts. R305 — CAIXA Dark e CAIXA Classic; camada de cores exclusiva do mobile. R223 — temas personalizados. R198 — painel técnico com acionamento explícito; acesso também por cinco toques. Somente mobile. */
+/* R310 — shared interactive and detail roles. R309 — semantic mobile design tokens and component role contracts. R305 — CAIXA Dark e CAIXA Classic; camada de cores exclusiva do mobile. R223 — temas personalizados. R198 — painel técnico com acionamento explícito; acesso também por cinco toques. Somente mobile. */
 (function(){
 'use strict';
 const mq=window.matchMedia('(max-width:820px)');
@@ -43,7 +43,7 @@ function semanticTokens({base,surface,control,soft,accent,info,light,preset}){
  '--radar-chart-gold':readableColor(light?'#895000':'#E9C36F',[surface],light,3),
  '--radar-chart-gold-usd':readableColor(light?'#A25B20':'#F1D89A',[surface],light,3)};
 }
-const themeVars=['--radar-custom-bg','--radar-custom-surface','--radar-custom-control','--radar-custom-border','--radar-accent','--radar-accent-ink','--radar-accent-soft','--radar-accent-border','--radar-surface','--radar-control','--radar-border','--radar-info','--radar-divider','--radar-row','--radar-row-pad','--radar-group-br','--radar-group-fx','--radar-group-us','--radar-text','--radar-muted','--radar-positive','--radar-negative','--radar-warning','--radar-primary','--radar-primary-ink','--radar-brand-orange','--radar-bg','--radar-chart-dollar','--radar-chart-gold','--radar-chart-gold-usd','--hub-action','--hub-info','--hub-warning','--hub-action-bg','--hub-action-border','--r307-ink','--r307-muted','--r307-code','--r307-action','--r307-action-ink'];
+const themeVars=['--radar-custom-bg','--radar-custom-surface','--radar-custom-control','--radar-custom-border','--radar-accent','--radar-accent-ink','--radar-accent-soft','--radar-accent-border','--radar-surface','--radar-control','--radar-border','--radar-info','--radar-divider','--radar-row','--radar-row-pad','--radar-group-br','--radar-group-fx','--radar-group-us','--radar-text','--radar-muted','--radar-positive','--radar-negative','--radar-warning','--radar-primary','--radar-primary-ink','--radar-brand-orange','--radar-bg','--radar-chart-dollar','--radar-chart-gold','--radar-chart-gold-usd','--hub-action','--hub-info','--hub-warning','--hub-action-bg','--hub-action-border','--r307-ink','--r307-muted','--r307-code','--r307-action','--r307-action-ink','--mds-control-text','--mds-muted','--mds-bg','--mds-border','--mds-selected'];
 function clearAppearanceVars(){themeVars.forEach(k=>root.style.removeProperty(k));delete root.dataset.radarCustomTheme;delete root.dataset.radarColorMode;delete root.dataset.radarPreset;}
 function activePreset(){return Object.keys(presets).find(k=>['base','surface','accent'].every(x=>presets[k][x]===appearance[x]))||'custom';}
 function applyAppearance(early=false){
@@ -64,7 +64,7 @@ function applyAppearance(early=false){
  '--radar-group-us':groupIcon('<path d="M3 3v18h18M6 16l5-6 4 3 6-7m-5 0h5v5"/>')};
  Object.assign(values,semanticTokens({base,surface,control,soft,accent,info,light,preset}));
  Object.assign(values,{'--hub-action':values['--radar-accent'],'--hub-info':values['--radar-info'],'--hub-warning':values['--radar-warning'],'--hub-action-bg':soft,'--hub-action-border':values['--radar-accent-border'],
- '--r307-ink':values['--radar-text'],'--r307-muted':values['--radar-muted'],'--r307-code':values['--radar-info'],'--r307-action':values['--radar-accent'],'--r307-action-ink':values['--radar-accent-ink']});
+ '--r307-ink':values['--radar-text'],'--r307-muted':values['--radar-muted'],'--r307-code':values['--radar-info'],'--r307-action':values['--radar-accent'],'--r307-action-ink':values['--radar-accent-ink'],'--mds-control-text':values['--radar-text'],'--mds-muted':values['--radar-muted'],'--mds-bg':control,'--mds-border':border,'--mds-selected':values['--radar-accent']});
  root.dataset.radarPreset=preset;
  if(light)root.dataset.radarColorMode='light';
  root.dataset.radarCustomTheme='true';
@@ -578,6 +578,81 @@ html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(#mobileIpca
 html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(#mobileIpcaMensalV400,#mobileIpcaMetaV400) .iv-chart .iv-grid{stroke:var(--radar-divider)!important}
 html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(#fundFilterShell,#comparWorkspaceV723,#mr887) :is(input,textarea)::placeholder{color:var(--radar-muted)!important;opacity:1!important}
 html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(#fundFilterShell,#comparWorkspaceV723,#mr887,#fxDeskV932853,#focus115Panel) :is(button,a,input,select,summary):focus-visible{outline-color:var(--radar-accent)!important}
+/* R310: shared interactive roles and field roles. All themes use the same tokens.
+   Enabled, selected, disabled and primary action states remain distinct. */
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(
+  #mm142PickerOptions,#mc876Dialog,#mr889Sheet,.r266-detail
+){color:var(--radar-text)!important;background-color:var(--radar-surface)!important;border-color:var(--radar-border)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(
+  #mm142PickerTrigger,#comparWorkspaceV723 .mc876-trigger,
+  #comparWorkspaceV723 .compar-workspace-controls-v723 select,
+  #mr887 .mr889-trigger,#mc862Sort
+){color:var(--radar-text)!important;border-color:var(--radar-border)!important;opacity:1!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(
+  #mm142PickerTrigger,#comparWorkspaceV723 .mc876-trigger,#mr887 .mr889-trigger
+)::after{border-color:var(--radar-muted)!important;opacity:1!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(
+  #mm142PickerTrigger>span,#mm142PickerOptions>button:not(:disabled),
+  #mc876Dialog .mc876-option:not(:disabled),#mr889Sheet .mr889-sheet-list button:not(:disabled),
+  #mc876Dialog .mc876-close,#mm142PickerOptions .r145-picker-dismiss,#mr889Sheet .mr889-sheet-head button,
+  .r266-detail .r266-close
+){color:var(--radar-text)!important;opacity:1!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(
+  #mm142PickerOptions>button[aria-pressed=true]:not(:disabled),
+  #mc876Dialog .mc876-option[aria-pressed=true]:not(:disabled),
+  #mc876Dialog .mc876-option[aria-selected=true]:not(:disabled),
+  #mr889Sheet .mr889-sheet-list button[aria-pressed=true]:not(:disabled),
+  #mr889Sheet .mr889-sheet-list button[aria-selected=true]:not(:disabled)
+){color:var(--radar-accent)!important;background-color:var(--radar-accent-soft)!important;border-color:var(--radar-accent-border)!important;opacity:1!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(
+  #mm142PickerOptions>button:disabled,#mc876Dialog .mc876-option:disabled,#mr889Sheet .mr889-sheet-list button:disabled
+){color:var(--radar-muted)!important;opacity:.8!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(
+  #mc876Dialog .mc876-primary:not(:disabled)
+){color:var(--radar-primary-ink)!important;background-color:var(--radar-primary)!important;border-color:var(--radar-primary)!important;opacity:1!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(
+  #comparWorkspaceV723 .compar-workspace-controls-v723 label>span,
+  #comparWorkspaceV723 [data-remove-comp-v723],#mc876Dialog .mc876-cancel,
+  #mobileFundCards .fund-card-list-expanded .fund-metric-label,
+  #mobileFundCards .fund-fact-mobile-v235>span,#mobileFundCards .fund-fact-mobile-v235>small,
+  #mobileFundCards .fund-operation-strip-v235>div>span,#mobileFundCards .fund-detail-row-v468>span,
+  #mobileFundCards .fund-cnpj-row-mobile-v238>span,#mobileFundCards .fund-fact-estimated-v154,
+  #mobileFundCards .mc137Liquidity>span,#mobileFundCards .mc179UnitNote,
+  #mobileFundCards .fund-operation-note-v235,.r266-detail .r266-field small,
+  .r266-detail .r266-muted,.r266-detail .r266-kicker,.r266-detail .r266-ref
+){color:var(--radar-muted)!important;opacity:1!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(
+  #monthlyIndicatorsMoreV445:not(:disabled),#fx165HistoryMore:not(:disabled),
+  #mobileFundCards .fund-card-list-actions>a,#mobileFundCards .fund-card-list-actions>button:not(:disabled),
+  #mobileFundCards .fund-card-list-actions>a>span,#mobileFundCards .fund-card-list-actions>button:not(:disabled)>span,
+  #mobileFundCards .fund-card-docs-list>a,#mobileFundCards .fund-card-docs-page-v235,
+  #mobileFundCards .fund-cnpj-copy-mobile-v238,#mobileFundCards .mc863-section,
+  #mobileFundCards .mc8622-close,.r266-detail .r266-link,.r266-detail .r266-section>summary
+){color:var(--radar-accent)!important;opacity:1!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(
+  #monthlyIndicatorsMoreV445:not(:disabled),#fx165HistoryMore:not(:disabled),
+  #mobileFundCards .fund-card-list-actions>a,#mobileFundCards .fund-card-list-actions>button:not(:disabled)
+)::after{color:var(--radar-accent)!important;border-color:var(--radar-accent)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(
+  #mobileFundCards .fund-fact-mobile-v235>strong,#mobileFundCards .fund-operation-strip-v235>div>strong,
+  #mobileFundCards .fund-cnpj-value-mobile-v238,.r266-detail .r266-field strong
+){color:var(--radar-text)!important;opacity:1!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(
+  .r266-detail .r266-positive>strong,#mobileFundCards .fund-fact-mobile-v235.status-positive>strong,
+  #mobileFundCards .mc137Liquidity[data-eligible=true]>strong
+){color:var(--radar-positive)!important;opacity:1!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(
+  .r266-detail .r266-negative>strong,#mobileFundCards .fund-fact-mobile-v235.status-negative>strong
+){color:var(--radar-negative)!important;opacity:1!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(
+  #mobileFundCards .fund-card-list-actions,#mobileFundCards .fund-card-performance-v68,
+  #mobileFundCards .fund-card-list-expanded,#mobileFundCards .fund-cnpj-row-mobile-v238,
+  #mobileFundCards .mc863-section,.r266-detail .r266-section,.r266-detail .r266-head,.r266-detail .r266-footer
+){border-color:var(--radar-divider)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(
+  #monthlyIndicatorsV445 .monthly-indicators-table-v445 [data-month-partial-v932846]
+)::after{color:var(--radar-muted)!important;opacity:1!important}
+
 }
 }
 `;
