@@ -1,4 +1,4 @@
-/* R305 — CAIXA Dark e CAIXA Classic; camada de cores exclusiva do mobile. R223 — temas personalizados. R198 — painel técnico com acionamento explícito; acesso também por cinco toques. Somente mobile. */
+/* R309 — semantic mobile design tokens and component role contracts. R305 — CAIXA Dark e CAIXA Classic; camada de cores exclusiva do mobile. R223 — temas personalizados. R198 — painel técnico com acionamento explícito; acesso também por cinco toques. Somente mobile. */
 (function(){
 'use strict';
 const mq=window.matchMedia('(max-width:820px)');
@@ -20,10 +20,33 @@ function rgb(hex){return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));}
 function mix(a,b,t){const x=rgb(a),y=rgb(b);return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('');}
 function luminance(hex){return rgb(hex).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;}).reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);}
 function contrast(a,b){const x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
-const themeVars=['--radar-custom-bg','--radar-custom-surface','--radar-custom-control','--radar-custom-border','--radar-accent','--radar-accent-ink','--radar-accent-soft','--radar-accent-border','--radar-surface','--radar-control','--radar-border','--radar-info','--radar-divider','--radar-row','--radar-row-pad','--radar-group-br','--radar-group-fx','--radar-group-us','--radar-text','--radar-muted','--radar-positive','--radar-negative','--radar-warning','--radar-primary','--radar-primary-ink','--radar-brand-orange','--radar-bg'];
+// Every foreground token is checked against the actual page, card, control and
+// selected backgrounds. Presets describe brand colors, not component styling.
+function readableColor(preferred, backgrounds, light, min=4.5){
+ let color=preferred;
+ const pole=light?'#000000':'#ffffff';
+ for(let i=0;i<60&&backgrounds.some(bg=>contrast(color,bg)<min);i++)color=mix(color,pole,.16);
+ return color;
+}
+function semanticTokens({base,surface,control,soft,accent,info,light,preset}){
+ const backgrounds=[base,surface,control,soft];
+ const tone=c=>readableColor(c,backgrounds,light);
+ const action=tone(accent);
+ const text=tone(light?'#1F2F46':preset==='private'?'#E8EDF4':preset==='caixa'?'#F1F5F9':'#E5EDF8');
+ const muted=tone(light?'#52627A':preset==='private'?'#A3ADBC':preset==='caixa'?'#A9BFD2':'#AEBBD0');
+ const positive=tone(light?'#007B57':'#42D5A4'),negative=tone(light?'#B52C45':'#F08096'),warning=tone(light?'#895000':'#E5B95F');
+ return {'--radar-text':text,'--radar-muted':muted,'--radar-positive':positive,'--radar-negative':negative,'--radar-warning':warning,
+ '--radar-accent':action,'--radar-accent-ink':contrast(action,'#101216')>=contrast(action,'#FFFFFF')?'#101216':'#FFFFFF',
+ '--radar-info':tone(info),'--radar-bg':base,'--radar-primary':light||preset==='caixa'?'#006BB6':action,'--radar-primary-ink':light||preset==='caixa'?'#FFFFFF':contrast(action,'#101216')>=contrast(action,'#FFFFFF')?'#101216':'#FFFFFF',
+ '--radar-brand-orange':tone(light?'#AD5800':'#F39200'),
+ '--radar-chart-dollar':readableColor(light?'#006BB6':'#78A9ED',[surface],light,3),
+ '--radar-chart-gold':readableColor(light?'#895000':'#E9C36F',[surface],light,3),
+ '--radar-chart-gold-usd':readableColor(light?'#A25B20':'#F1D89A',[surface],light,3)};
+}
+const themeVars=['--radar-custom-bg','--radar-custom-surface','--radar-custom-control','--radar-custom-border','--radar-accent','--radar-accent-ink','--radar-accent-soft','--radar-accent-border','--radar-surface','--radar-control','--radar-border','--radar-info','--radar-divider','--radar-row','--radar-row-pad','--radar-group-br','--radar-group-fx','--radar-group-us','--radar-text','--radar-muted','--radar-positive','--radar-negative','--radar-warning','--radar-primary','--radar-primary-ink','--radar-brand-orange','--radar-bg','--radar-chart-dollar','--radar-chart-gold','--radar-chart-gold-usd','--hub-action','--hub-info','--hub-warning','--hub-action-bg','--hub-action-border','--r307-ink','--r307-muted','--r307-code','--r307-action','--r307-action-ink'];
 function clearAppearanceVars(){themeVars.forEach(k=>root.style.removeProperty(k));delete root.dataset.radarCustomTheme;delete root.dataset.radarColorMode;delete root.dataset.radarPreset;}
 function activePreset(){return Object.keys(presets).find(k=>['base','surface','accent'].every(x=>presets[k][x]===appearance[x]))||'custom';}
-function applyAppearance(){
+function applyAppearance(early=false){
  if(!mq.matches)return;
  clearAppearanceVars();
  root.dataset.radarAccent=appearance.accent;root.dataset.radarDensity=appearance.density;
@@ -39,15 +62,14 @@ function applyAppearance(){
  '--radar-group-br':groupIcon('<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m12 7.5 6 4.5-6 4.5-6-4.5Z"/><circle cx="12" cy="12" r="1.8"/>'),
  '--radar-group-fx':groupIcon('<path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/>'),
  '--radar-group-us':groupIcon('<path d="M3 3v18h18M6 16l5-6 4 3 6-7m-5 0h5v5"/>')};
- if(preset==='private'){values['--radar-text']='#E8EDF4';values['--radar-muted']='#A3ADBC';}
- if(light){Object.assign(values,{'--radar-text':'#1F2F46','--radar-muted':'#52627A','--radar-positive':'#007B57','--radar-negative':'#B52C45','--radar-warning':'#895000','--radar-bg':'#F4F7FA','--radar-primary':'#006BB6','--radar-primary-ink':'#FFFFFF','--radar-brand-orange':'#AD5800'});}
- if(preset==='caixa'){Object.assign(values,{'--radar-text':'#F1F5F9','--radar-muted':'#A9BFD2','--radar-bg':base,'--radar-primary':'#006BB6','--radar-primary-ink':'#FFFFFF','--radar-brand-orange':'#F39200'});}
+ Object.assign(values,semanticTokens({base,surface,control,soft,accent,info,light,preset}));
+ Object.assign(values,{'--hub-action':values['--radar-accent'],'--hub-info':values['--radar-info'],'--hub-warning':values['--radar-warning'],'--hub-action-bg':soft,'--hub-action-border':values['--radar-accent-border'],
+ '--r307-ink':values['--radar-text'],'--r307-muted':values['--radar-muted'],'--r307-code':values['--radar-info'],'--r307-action':values['--radar-accent'],'--r307-action-ink':values['--radar-accent-ink']});
  root.dataset.radarPreset=preset;
  if(light)root.dataset.radarColorMode='light';
  root.dataset.radarCustomTheme='true';
  for(const [k,v] of Object.entries(values))root.style.setProperty(k,v,'important');
- if(light)scheduleClassicColors();
- syncClassicDiFrames();syncClassicSigns();
+ if(!early){if(light)scheduleClassicColors();syncClassicDiFrames();syncClassicSigns();refreshSemanticChart();}
 }
 
 // R306 — theme the same-origin DI widgets, without modifying their source or other themes.
@@ -121,6 +143,7 @@ function classicColor(value,role){
   }
  }
  if(!target||target.toLowerCase()===hex.toLowerCase())return null;
+ if(role==='text'){const map={'#1F2F46':'--radar-text','#52627A':'--radar-muted','#007B57':'--radar-positive','#B52C45':'--radar-negative','#895000':'--radar-warning','#00639E':'--radar-info'};return map[target]?'var('+map[target]+')':target;}
  return a<.999?'rgba('+rgb(target).join(',')+','+Math.max(0,Math.min(1,a)).toFixed(3)+')':target;
 }
 function classicSelectors(selector){
@@ -155,7 +178,7 @@ function scheduleClassicColors(){
  if(classicJob||root.dataset.radarColorMode!=='light'||!mq.matches)return;
  const run=deadline=>{
   classicJob=0;if(root.dataset.radarColorMode!=='light'||!mq.matches)return;
-  const sheets=Array.from(document.styleSheets).filter(s=>s.ownerNode?.isConnected&&!s.ownerNode.hasAttribute('data-r305-classic-clone')&&s.ownerNode.id!=='radar-caixa-r305'&&!classicMapped.has(s));
+  const sheets=Array.from(document.styleSheets).filter(s=>s.ownerNode?.isConnected&&!s.ownerNode.hasAttribute('data-r305-classic-clone')&&s.ownerNode.id!=='radar-caixa-r305'&&s.ownerNode.id!=='radar-mobile-design-r309'&&!classicMapped.has(s));
   let count=0;
   for(const sheet of sheets){
    classicMapped.add(sheet);try{const rules=sheet.cssRules;if(rules?.length){const css=classicRules(rules);if(css){const clone=document.createElement('style');clone.setAttribute('data-r305-classic-clone','');clone.media='(max-width:820px)';clone.textContent=css;sheet.ownerNode.after(clone);}}}catch(_){}
@@ -469,8 +492,131 @@ function swipeSuppressClick(e){
  swipeClickGuard=0;e.preventDefault();e.stopImmediatePropagation();
 }
 
+// One scoped stylesheet is mounted once, before the legacy cascade layers.
+// No per-theme DOM walks or per-component palette overrides.
+function installSemanticStyles(){
+ if(!document.head||document.getElementById('radar-mobile-design-r309'))return;
+ const style=document.createElement('style');style.id='radar-mobile-design-r309';
+ style.textContent=`/* R309: contracts for component roles, independent of the selected preset.
+   Keep selectors scoped to mobile. No geometry, financial values or desktop styles. */
+@layer radarMobileDesignR309 {
+@media(max-width:820px){
+html[data-radar-custom-theme] #v93286Loading .pwa129-brand strong{color:var(--radar-text)!important;opacity:1!important}
+html[data-radar-custom-theme] #v93286Loading .pwa129-brand .hub-e-word{color:var(--radar-accent)!important}
+html[data-radar-custom-theme] #v93286Loading .pwa129-tag{color:var(--radar-muted)!important;opacity:1!important}
+html[data-radar-custom-theme] #v93286Loading .hub-e-loading-indicator i{background:var(--radar-accent)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(
+  #mf860Header .mf860-title,#mobileFundCards .mc120Name,#mobileFundCards .fund-card-list-name,
+  .mc120-neutral,.mc123DetailContext,#mc121ListHead .mc123Context,
+  #fxQuotesV932853>button>strong,#fxQuotesV932853 .fx-name,#fx112Read strong,
+  #fxStatsV932853 strong,#fxDeskV932853 .fx-head h3,#fxDeskV932853 .fx-head h4,
+  #fxDeskV932853 .fx-monthly td,#fxDeskV932853 .fx-method p,#fxDeskV932853 .fx172-audit-table strong,
+  #iv58CurrentGrid h3,#iv58CurrentGrid h4,.iv56-kpis strong,.ipca15-metrics-v712 dd,
+  .r188-reading strong,#iv58Calendar .ipca15-calendar-v712>strong,
+  #focus115Panel h3,#focus115Panel tbody td,#focus115Panel .f115-meta strong,
+  #mr887 .mr889-fund,#mr887 .mr889-fund-title,#mr887 .mr-name>strong,#mr887 .mr-val,
+  #comparWorkspaceV723 .compar-workspace-item-v723 strong,#comparTable .ct-fundo-nome,
+  #monthlyIndicatorsSummaryV445 article>strong,.mc106-result-row>strong,.r260-leader-name
+){color:var(--radar-text)!important;opacity:1!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(
+  #mf860Header .mf134-independent,#mc862Status>span,#mc862Clear,#mc121ListHead>span,#mc121ListHead>button,
+  .mc120Category,.mc120Chevron,.mc121Complement small,.fund-card-list-expanded small,
+  #fxDeskV932853 .fx-head small,#fxDeskV932853 .fx-unit,#fxDeskV932853 .fx-ref,#fxDeskV932853 .fx165-status,
+  #fx112Returns tbody th,#fx112Read small,#fxStatsV932853 span,#fxStatsV932853 small,
+  #fxMonthlyLabelV932853,#fxDeskV932853 .fx-method small,#fxDeskV932853 .fx-monthly th,
+  #fx112Read button:not(:disabled),.r256-context>button,.r256-state,#mr887 .mr-meta,#mr887 .mr-columns,
+  #mr887 .mr-label,#mr887 .mr895-page-count,#mr887 .mr-rank,
+  .iv58OfficialHead small,.iv58OfficialHead small span,.ipca15-head-v712 small,.ipca15-badge-v712,
+  .iv56-kpis>div>span,.iv56-kpis>div>small,.iv56-kpis>div>small b,.ipca15-metrics-v712 dt,
+  .r188-reading-label,.r188-meta-distance,.r188-meta-detail,.iv112-read small,
+  #mobileIpcaMensalV400 small,#mobileIpcaMetaV400 small,#iv58Calendar .ipca15-calendar-v712>span,
+  #focus115Panel .f115-meta>span,#focus115Panel .f115-note,#focus115Panel .f134-close,
+  #focus115Panel .f175-methodology,#focus173Dates small,#radarMarketDatesR243 summary,
+  #comparWorkspaceV723 .compar-workspace-item-v723 small,#comparTable .ct-fundo-cat,
+  #monthlyIndicatorsSummaryV445 article>span,#monthlyIndicatorsSummaryV445 article>small
+){color:var(--radar-muted)!important;opacity:1!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(
+  .mc136Code,.mr150-code,.fund-code-chip,#mc121ListHead>button.mc121Sorted,
+  #fxQuotesV932853>button[aria-pressed=true] .fx-name,#fx112Returns thead th,
+  #fxDeskV932853 .fx-method>summary,#fxDeskV932853 .fx-monthly>summary,
+  #fxDeskV932853 .fx112-method-group>summary,#focus115Panel thead th,#focus115Panel button[aria-pressed=true],
+  #focus115Panel tbody tr[data-selected] td:nth-child(2),#focus115Panel .f175-method-toggle,
+  #iv58Calendar .ipca15-calendar-v712 b,.iv59Help,.ipca15-source-v712,
+  .iv56-primary [data-iv56=current],#ipca15DozeV712
+){color:var(--radar-accent)!important;opacity:1!important}
+/* Warning and return are semantic states; a positive inflation change is not necessarily good. */
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(
+  #fxDesktopAuditV93445,#fxDesktopAuditV93445 .r283-audit-link,#fxAuditV932853,
+  .r188-meta-diagnosis[data-status=above] .r188-meta-status,
+  .r188-meta-diagnosis[data-status=below] .r188-meta-status
+){color:var(--radar-warning)!important;opacity:1!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(
+  .mc120-pos,[data-mc862-sign=pos],.fx-pos,.mr-positive,.positive,.pos,.val-pos,
+  [data-sign=pos],[data-r306-sign=pos],[data-tone=positive],
+  .r188-meta-diagnosis[data-status=within] .r188-meta-status
+){color:var(--radar-positive)!important;opacity:1!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(
+  .mc120-neg,[data-mc862-sign=neg],.fx-neg,.mr-negative,.negative,.neg,.val-neg,
+  [data-sign=neg],[data-r306-sign=neg],[data-tone=negative]
+){color:var(--radar-negative)!important;opacity:1!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(
+  .mc120-neutral,[data-mc862-sign=neutral],.fx-neutral,[data-r306-sign=neutral]
+){color:var(--radar-text)!important;opacity:1!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(
+  #fx112Returns th,#fx112Returns td,#fxStatsV932853>div,.r188-meta-diagnosis,
+  #iv58Calendar .ipca15-calendar-v712>strong,#focus115Panel td,#focus115Panel th
+){border-color:var(--radar-divider)!important}
+/* Graph geometry/series data unchanged. Text and single-series Focus readout use roles. */
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(
+  #focus115Panel .f115-chart text,#mobileIpcaMensalV400 .iv-chart text,
+  #mobileIpcaMetaV400 .iv-chart text,#mobileSelicV400 svg text
+){fill:var(--radar-muted)!important;opacity:1!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] #focus115Panel .f115-chart path{stroke:var(--radar-accent)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] #focus115Panel .f115-chart circle{fill:var(--radar-accent)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] #focus115Panel .f115-chart line{stroke:var(--radar-divider)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(#mobileIpcaMensalV400,#mobileIpcaMetaV400) .iv-chart .iv-direct-label{fill:var(--radar-text)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(#mobileIpcaMensalV400,#mobileIpcaMetaV400) .iv-chart .iv-grid{stroke:var(--radar-divider)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(#fundFilterShell,#comparWorkspaceV723,#mr887) :is(input,textarea)::placeholder{color:var(--radar-muted)!important;opacity:1!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(#fundFilterShell,#comparWorkspaceV723,#mr887,#fxDeskV932853,#focus115Panel) :is(button,a,input,select,summary):focus-visible{outline-color:var(--radar-accent)!important}
+}
+}
+`;
+ document.head.prepend(style);
+}
+let semanticChartRegistered=false;
+const semanticChartOriginal=new WeakMap(),semanticSeriesOriginal=new WeakMap();
+function refreshSemanticChart(){
+ if(!window.Chart?.register)return;
+ if(!semanticChartRegistered){
+  const apply=chart=>{
+   if(chart.canvas?.id!=='fxChartV932853')return;
+   const active=mq.matches&&root.hasAttribute('data-mobile-foundation-v932860');
+   for(const scale of Object.values(chart.scales||{})){
+    const ticks=scale.options?.ticks;if(!ticks)continue;
+    if(!semanticChartOriginal.has(ticks))semanticChartOriginal.set(ticks,ticks.color);
+    if(active)ticks.color=root.style.getPropertyValue('--radar-muted')||ticks.color;
+    else if(semanticChartOriginal.has(ticks))ticks.color=semanticChartOriginal.get(ticks);
+   }
+  };
+  // The FX chart has a fixed semantic series identity per asset. Only its
+  // presentation colors change. Restore original colors when leaving mobile.
+  const series=chart=>{
+   if(chart.canvas?.id!=='fxChartV932853')return;
+   const active=mq.matches&&root.hasAttribute('data-mobile-foundation-v932860');
+   for(const ds of chart.data?.datasets||[]){
+    if(!active){const orig=semanticSeriesOriginal.get(ds);if(orig){ds.borderColor=orig.borderColor;ds.backgroundColor=orig.backgroundColor;semanticSeriesOriginal.delete(ds);}continue;}
+    if(!semanticSeriesOriginal.has(ds))semanticSeriesOriginal.set(ds,{borderColor:ds.borderColor,backgroundColor:ds.backgroundColor});
+    const role=ds.label==='Dólar PTAX'?'--radar-chart-dollar':ds.label==='Ouro em reais'?'--radar-chart-gold':ds.label==='Ouro internacional'?'--radar-chart-gold-usd':null;
+    const color=role&&root.style.getPropertyValue(role);if(color){ds.borderColor=color;ds.backgroundColor=color;}
+   }
+  };
+  // Scoped chart hooks only. Never change financial data or Chart.defaults.
+  try{window.Chart.register({id:'radarMobileSemanticR309',beforeUpdate:chart=>{try{series(chart);}catch(_){}},beforeLayout:chart=>{try{apply(chart);}catch(_){}}});semanticChartRegistered=true;}catch(_){return;}
+ }
+ if(mq.matches){const chart=window.Chart.getChart?.('fxChartV932853');if(chart)try{chart.update('none');}catch(_){}}
+}
 function init(){
- enable();mq.addEventListener('change',enable);
+ installSemanticStyles();enable();mq.addEventListener('change',enable);
  window.addEventListener('touchstart',swipeStart,{capture:true,passive:true});
  window.addEventListener('touchmove',swipeMove,{capture:true,passive:false});
  window.addEventListener('touchend',swipeEnd,{capture:true,passive:false});
@@ -480,5 +626,6 @@ function init(){
  document.addEventListener('focusin',keyboard);document.addEventListener('focusout',()=>requestAnimationFrame(keyboard));
  window.addEventListener('pageshow',enable);
 }
+if(mq.matches){installSemanticStyles();applyAppearance(true);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
