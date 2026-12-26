@@ -1,4 +1,4 @@
-/* R311 — first-paint theme and informational component roles. R310 — shared interactive and detail roles. R309 — semantic mobile design tokens and component role contracts. R305 — CAIXA Dark e CAIXA Classic; camada de cores exclusiva do mobile. R223 — temas personalizados. R198 — painel técnico com acionamento explícito; acesso também por cinco toques. Somente mobile. */
+/* R312 — coverage warning semantic role. R311 — first-paint theme and informational component roles. R310 — shared interactive and detail roles. R309 — semantic mobile design tokens and component role contracts. R305 — CAIXA Dark e CAIXA Classic; camada de cores exclusiva do mobile. R223 — temas personalizados. R198 — painel técnico com acionamento explícito; acesso também por cinco toques. Somente mobile. */
 (function(){
 'use strict';
 const mq=window.matchMedia('(max-width:820px)');
@@ -655,6 +655,7 @@ html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(
 )::after{color:var(--radar-muted)!important;opacity:1!important}
 
 /* R311: informational surfaces and their semantic component roles. */
+html[data-mobile-foundation-v932860][data-radar-custom-theme] #ms872Coverage .ms872-warning{color:var(--radar-warning)!important;border-color:var(--radar-divider)!important;opacity:1!important}
 html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(#radarAboutR182 .ra182-head h2,#radarAboutR182 .ra182-release strong,#radarAboutR182 .ra196-tech-values strong,#siteSources .src-methods summary,#siteSources .src-about-v932828>summary){color:var(--radar-text)!important;opacity:1!important}
 html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(#radarAboutR182 .ra182-close,#radarAboutR182 .ra182-brand small,#radarAboutR182 .ra182-release>div>span,#radarAboutR182 .ra182-disclaimer,#radarAboutR182 .ra196-credit,#radarAboutR182 .ra196-tech-values,#radarAboutR182 .ra182-state,#siteSources .src-sources p,#siteSources .src-heading p,#siteSources .src-methods p,#siteSources .src-about-v932828>p,#siteSources .src-audit-v932848 span){color:var(--radar-muted)!important;opacity:1!important}
 html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(#radarAboutR182 .ra182-check,#radarAboutR182 .ra196-tech-values){background:var(--radar-control)!important;border-color:var(--radar-border)!important}
