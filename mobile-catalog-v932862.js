@@ -554,7 +554,7 @@ function refineDetails(card){
    if((spec[1]===45||spec[1]===46)&&value){
     mc179StatusRow(el,value);
     const positive=el.classList.contains('status-positive'),negative=el.classList.contains('status-negative');
-    mobileStyle(value,'color',positive?'#34d399':'#aebbd0');
+    mobileStyle(value,'color',positive?'var(--radar-positive,#34d399)':negative&&spec[1]===45?'var(--radar-negative,#f87171)':'var(--radar-muted,#aebbd0)');
     for(const node of value.childNodes){
      if(node.nodeType!==3)continue;
      const raw=copyOriginals.get(node)?.original??node.textContent, key=norm(raw);
@@ -565,8 +565,8 @@ function refineDetails(card){
    }
    if(spec[1]===46&&value){
     if(el.classList.contains('status-negative')||/^(?:não disponível|não se aplica|não)$/i.test(value.textContent.replace(/^[●○]\s*/, '').trim())){
-     mobileStyle(value,'color','#aebbd0');
-     value.querySelectorAll('i').forEach(dot=>mobileStyle(dot,'color','#aebbd0'));
+     mobileStyle(value,'color','var(--radar-muted,#aebbd0)');
+     value.querySelectorAll('i').forEach(dot=>mobileStyle(dot,'color','var(--radar-muted,#aebbd0)'));
     }
     for(const node of value.childNodes){
      if(node.nodeType!==3)continue;
@@ -601,11 +601,11 @@ function refineDetails(card){
  detailOrder(autoFact,47,true);
  mc179StatusRow(autoFact,autoFact.lastElementChild);
  mobileStyle(autoFact.firstElementChild,'margin-bottom','0px');
- mobileStyle(autoFact.lastElementChild,'color',autoState===true?'#34d399':'#aebbd0');
+ mobileStyle(autoFact.lastElementChild,'color',autoState===true?'var(--radar-positive,#34d399)':'var(--radar-muted,#aebbd0)');
  let unitNote=panel.querySelector('.mc179UnitNote');
  if(!unitNote){unitNote=document.createElement('small');unitNote.className='mc179UnitNote';unitNote.textContent='Prazos em dias úteis, salvo indicação de dias corridos.';panel.append(unitNote);}
  detailOrder(unitNote,48,true);
- mobileStyle(unitNote,'font-size','11px');mobileStyle(unitNote,'color','#aebbd0');mobileStyle(unitNote,'line-height','1.4');
+ mobileStyle(unitNote,'font-size','11px');mobileStyle(unitNote,'color','var(--radar-muted,#aebbd0)');mobileStyle(unitNote,'line-height','1.4');
  const operationNote=facts.querySelector('.fund-operation-note-v235');
  detailOrder(operationNote,50,true);
  mobileCopy(operationNote,'Após o horário-limite, as solicitações poderão ser processadas no próximo dia útil.'+(row?.__fundosMeta?' Fonte: cadastro comercial CAIXA Asset.':''));
