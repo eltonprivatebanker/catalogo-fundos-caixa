@@ -1,5 +1,5 @@
 {
-  "sha256_payload_origem": "4b05c4a9af7321b5a7bd476ed41110fe6c3cdd3e51a1eb3cf21f30ad701df8ab",
+  "sha256_payload_origem": "609db69a2dff8cddac4661eee88c2e2aae3c510d1f833f3f262b0940db46d776",
   "sha256_payload_anterior": "0b4c57c38ceb50e815732657715995c9d6a1af827e00db0d829dff206564a63b",
   "sha256_payload_candidato": "0b4c57c38ceb50e815732657715995c9d6a1af827e00db0d829dff206564a63b",
   "verificacao_series": {
@@ -10,9 +10,9 @@
     "aliases_aprovados": 0
   },
   "versao": "933.5",
-  "run_origem": 51912131247,
+  "run_origem": 51978025015,
   "tentativa": 1,
-  "verificado_em": "2026-12-26T06:58:26.476400+00:00",
+  "verificado_em": "2026-12-26T16:52:50.351261+00:00",
   "atualizados": 0,
   "preservados": 210,
   "lote_elegivel": 173,
@@ -61,63 +61,63 @@
       },
       {
         "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202601.zip",
-        "sha256": "c03e36ac8c6cb42d6e6a559043d90a72a5aaacf399e2a570b9a255ad1a949863",
-        "last_modified": "Sat, 19 Dec 2026 09:23:39 GMT",
-        "bytes": 11474197
+        "sha256": "05be96eb1648909ac54ddc24cbfdca7cd4610c915eec819020fcaafed8ac1734",
+        "last_modified": "Sat, 26 Dec 2026 09:23:28 GMT",
+        "bytes": 11474246
       },
       {
         "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202602.zip",
-        "sha256": "7a7206877919c19abb9c4e64d0ea135c70117e16916c30ab4f6a67d8d1b7c763",
-        "last_modified": "Sat, 19 Dec 2026 09:21:06 GMT",
-        "bytes": 9941488
+        "sha256": "f56b4b0258617389a2f0fb9b3cfa3162719eea80d1fa54fbab434f951c11b087",
+        "last_modified": "Sat, 26 Dec 2026 09:20:58 GMT",
+        "bytes": 9941418
       },
       {
         "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202603.zip",
-        "sha256": "39d77a0c2dbf94c151a6df6c95fe864f7c9fe1404ec6b37c9be8e7bd1cfba8dd",
-        "last_modified": "Sat, 19 Dec 2026 09:18:56 GMT",
-        "bytes": 12156286
+        "sha256": "f288f333b0bcdd6a514ad1c91bb8739e0c9109f97c55c8c6ed48053f3bc112b3",
+        "last_modified": "Sat, 26 Dec 2026 09:18:51 GMT",
+        "bytes": 12157047
       },
       {
         "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202604.zip",
-        "sha256": "97cc4d4c6d52ab0b2dc8894e8b252589d3167d573724595b01b099e06ef4e2cc",
-        "last_modified": "Sat, 19 Dec 2026 09:16:20 GMT",
-        "bytes": 11063571
+        "sha256": "931dd53dc8e11520328314cfb5a8095e229eef55539a70e3c499c5568a36841a",
+        "last_modified": "Sat, 26 Dec 2026 09:16:16 GMT",
+        "bytes": 11063508
       },
       {
         "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202605.zip",
-        "sha256": "688a3e0861c5d2fd5d359fd9d46783a8c19a14d2e4e0ddca5018d9210099f726",
-        "last_modified": "Sat, 19 Dec 2026 09:14:00 GMT",
-        "bytes": 11073496
+        "sha256": "3e35f9a0f51df2fc42b7d48df9395c8cbed854aa6982a95d096e59810a046711",
+        "last_modified": "Sat, 26 Dec 2026 09:13:54 GMT",
+        "bytes": 11074031
       },
       {
         "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202606.zip",
-        "sha256": "691506605f039da7ba76714fb5fbe9a23c82b0e71ef91adc804e3351bfc524fc",
-        "last_modified": "Sat, 19 Dec 2026 09:11:39 GMT",
-        "bytes": 11632655
+        "sha256": "51dd017472520927c775c5e16f62b62e2cbca30f5a263bb95c92884862e467d8",
+        "last_modified": "Sat, 26 Dec 2026 09:11:34 GMT",
+        "bytes": 11632181
       },
       {
         "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202607.zip",
-        "sha256": "aa299ef68ac32d714f02af9aef54ed559bdcc296182e8f11cf2552c331e95b02",
-        "last_modified": "Sat, 19 Dec 2026 09:09:25 GMT",
-        "bytes": 12657070
+        "sha256": "c73946a872e3f08912082627d81c3ecbd8d0cb849ae71c2054d02aaa51710f9c",
+        "last_modified": "Sat, 26 Dec 2026 09:09:19 GMT",
+        "bytes": 12658271
       },
       {
         "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202608.zip",
-        "sha256": "9d1c8d87404297cb0509bb269971f6b416b61a7a9e46e16e2c799e988fac5928",
-        "last_modified": "Sat, 19 Dec 2026 09:07:06 GMT",
-        "bytes": 11619162
+        "sha256": "f5e1e3e8e005b125cd343e18b8dc1e4b4e4535e8caf7359fb14d509c971e6f52",
+        "last_modified": "Sat, 26 Dec 2026 09:07:02 GMT",
+        "bytes": 11619770
       },
       {
         "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202609.zip",
-        "sha256": "54bee94351ba641bdac8ee561fc8a56cbfbb79db7b9ee4f28fc3b15047c4f4a0",
-        "last_modified": "Sat, 19 Dec 2026 09:04:45 GMT",
-        "bytes": 11639871
+        "sha256": "c44440f7f0db9e0a1c078bfd7b7d43d31f4b4e00b0d928120ab91d238d7a92d7",
+        "last_modified": "Sat, 26 Dec 2026 09:04:57 GMT",
+        "bytes": 11640480
       },
       {
         "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202610.zip",
-        "sha256": "79b59070ef085c0db26119ebd50a57de9bf3db7fd22b7537a156d4f9c6ea03e4",
-        "last_modified": "Sat, 19 Dec 2026 09:02:21 GMT",
-        "bytes": 11798035
+        "sha256": "b78fb7e6c5e2f1f5741123549af61fdb942ac87fb0b01c62f3e160b844cf897f",
+        "last_modified": "Sat, 26 Dec 2026 09:02:34 GMT",
+        "bytes": 11799021
       },
       {
         "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202611.zip",
