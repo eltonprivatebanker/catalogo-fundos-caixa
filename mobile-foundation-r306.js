@@ -1,4 +1,4 @@
-/* R312 — coverage warning semantic role. R311 — first-paint theme and informational component roles. R310 — shared interactive and detail roles. R309 — semantic mobile design tokens and component role contracts. R305 — CAIXA Dark e CAIXA Classic; camada de cores exclusiva do mobile. R223 — temas personalizados. R198 — painel técnico com acionamento explícito; acesso também por cinco toques. Somente mobile. */
+/* R313 — semantic component refinements and reference presentation. R312 — coverage warning semantic role. R311 — first-paint theme and informational component roles. R310 — shared interactive and detail roles. R309 — semantic mobile design tokens and component role contracts. R305 — CAIXA Dark e CAIXA Classic; camada de cores exclusiva do mobile. R223 — temas personalizados. R198 — painel técnico com acionamento explícito; acesso também por cinco toques. Somente mobile. */
 (function(){
 'use strict';
 const mq=window.matchMedia('(max-width:820px)');
@@ -653,6 +653,26 @@ html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(
 html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(
   #monthlyIndicatorsV445 .monthly-indicators-table-v445 [data-month-partial-v932846]
 )::after{color:var(--radar-muted)!important;opacity:1!important}
+
+/* R313: mobile component contracts — one palette for every preset. */
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(.mc868-trigger){color:var(--radar-text)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(.mc868-trigger)::after{background:none!important;border:0 solid var(--radar-muted)!important;border-right-width:1.5px!important;border-bottom-width:1.5px!important;transform:rotate(45deg)!important;width:7px!important;height:7px!important;flex:0 0 7px!important;margin:0 3px 4px 2px!important;opacity:1!important;box-sizing:content-box!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] #mc868Dialog{background:var(--radar-surface)!important;color:var(--radar-text)!important;border-color:var(--radar-border)!important;color-scheme:inherit!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] #mc868Dialog :where(h2,.mc868-option,.mc868-cancel){color:var(--radar-text)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] #mc868Dialog :where(.mc868-caption,.mc868-close,.mc871-sort-hint){color:var(--radar-muted)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] #mc868Dialog :where(.mc868-option,.mc868-cancel){background:var(--radar-control)!important;border-color:var(--radar-border)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] #mc868Dialog .mc868-option[aria-pressed=true]:not(:disabled){color:var(--radar-accent)!important;background:var(--radar-accent-soft)!important;border-color:var(--radar-accent-border)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] #mc868Dialog .mc868-option::after{border-color:var(--radar-muted)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] #mc868Dialog .mc868-option[aria-pressed=true]::after{border-color:var(--radar-accent)!important;background:var(--radar-surface)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] #mc868Dialog .mc868-option:disabled{color:var(--radar-muted)!important;opacity:1!important;border-color:var(--radar-divider)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] #mc868Dialog .mc868-primary{background:var(--radar-primary)!important;color:var(--radar-primary-ink)!important;border-color:var(--radar-primary)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] #mc868Dialog :where(header,footer){border-color:var(--radar-divider)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(#mobileFundCards .fund-detail-row-v468>.fund-metric-value,#mobileFundCards .fund-operation-strip-v235>div>strong){color:var(--radar-text)!important;opacity:1!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(#mobileFundCards .fund-card-perf-chip-v68,#mobileFundCards .fund-card-perf-main-v68,#mobileFundCards .fund-card-perf-highlight-v68,#mobileFundCards .fund-card-list-expanded .fund-fact-mobile-v235,#mobileFundCards .mc137Liquidity){border-color:var(--radar-divider)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(#mobileFundCards .fund-card-performance-v68 .radar-ref,#mobileFundCards .r313-performance-reference){color:var(--radar-muted)!important;opacity:1!important}
+html[data-mobile-catalog-v932862] #mobileFundCards .fund-card-performance-v68[data-r313-shared-ref] .radar-ref[data-period]{display:none!important}
+html[data-mobile-catalog-v932862] #mobileFundCards .r313-performance-reference{display:block!important;text-align:center!important;font:400 11px/1.4 system-ui,sans-serif!important;margin:0!important;padding:1px 0 2px!important;color:var(--radar-muted,#aebbd0)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(#mobileFundCards .fund-card-list-expanded .mc863-section){padding-block:8px!important;min-height:44px!important}
 
 /* R311: informational surfaces and their semantic component roles. */
 html[data-mobile-foundation-v932860][data-radar-custom-theme] #ms872Coverage .ms872-warning{color:var(--radar-warning)!important;border-color:var(--radar-divider)!important;opacity:1!important}
