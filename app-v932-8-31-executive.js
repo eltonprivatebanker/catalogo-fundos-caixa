@@ -26174,7 +26174,7 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
           ctx.save();
           ctx.font = '700 11px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
           ctx.textBaseline = 'middle';
-          ctx.fillStyle = 'rgba(226,233,244,.88)';
+          ctx.fillStyle = window.__radarDesktopChartInk?.('rgba(226,233,244,.88)') ?? 'rgba(226,233,244,.88)';
 
           meta.data.forEach((bar, index) => {
             const value = Number(values[index]);

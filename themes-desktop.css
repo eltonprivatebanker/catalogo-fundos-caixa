@@ -2174,3 +2174,113 @@
     }
   }
 }
+
+/* ETAPA 3 / R1 — contraste do cabeçalho horizontal, sem alterar a geometria. */
+@media (min-width: 821px) and (max-width: 1179px) and (not ((pointer: coarse) and (orientation: landscape) and (max-width: 1024px) and (max-height: 600px))) {
+  @layer radarDesktopThemePriority {
+    html[data-d06-desktop][data-desktop-theme="caixa-light"]:not([data-mobile-foundation-v932860]) body header.site-header-clean {
+      background: var(--dt-surface) !important;
+      border-color: var(--dt-border) !important;
+      color: var(--dt-text) !important;
+    }
+    html[data-d06-desktop][data-desktop-theme="caixa-light"]:not([data-mobile-foundation-v932860]) body header.site-header-clean :is(.brand-text h1,.live-update-time) {
+      color: var(--dt-text) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+    html[data-d06-desktop][data-desktop-theme="caixa-light"]:not([data-mobile-foundation-v932860]) body header.site-header-clean :is(.v9328a-mobile-notice,.live-update-label) {
+      color: var(--dt-muted) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+    html[data-d06-desktop][data-desktop-theme="caixa-light"]:not([data-mobile-foundation-v932860]) body header.site-header-clean #lastUpdate {
+      background: var(--dt-surface) !important;
+      border-color: var(--dt-border) !important;
+    }
+  }
+}
+
+/* ETAPA 3 / R1 — superfícies de gráficos e SVGs renderizados no DOM. */
+@media (min-width: 821px) and (not ((pointer: coarse) and (orientation: landscape) and (max-width: 1024px) and (max-height: 600px))) {
+  @layer radarDesktopThemePriority {
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body :is(#monthlyComparisonChartV580,.cdi-chart-canvas-wrap-v271,#dolarChartPanel,#fxDeskV932853 .fx-block,#mobileSelicV400,#mobileIpcaMensalV400,#mobileIpcaMetaV400,#econSparkSelicV367,#ratesDesktopCleanV745) { background:var(--dt-surface)!important;border-color:var(--dt-border)!important;color:var(--dt-text)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body :is(#monthlyComparisonChartV580,#fxDeskV932853,#mobileSelicV400,#mobileIpcaMensalV400,#mobileIpcaMetaV400,#ratesDesktopCleanV745) :is(h3,h4,.jp-rate,.jp-date-row>strong,.jp-value,.gold-chart-toolbar-v865,#goldChartTitleV865,summary) { color:var(--dt-text)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body :is(#monthlyComparisonChartV580,#fxDeskV932853,#mobileSelicV400,#mobileIpcaMensalV400,#mobileIpcaMetaV400,#ratesDesktopCleanV745) :is(small,p,.jp-axis,.gold-compare-note-v865,.fx-head small,.live-update-label) { color:var(--dt-muted)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body :is(#monthlyComparisonChartV580,#fxDeskV932853,#compareRangesV932851,#mobileSelicV400,#mobileIpcaMensalV400,#mobileIpcaMetaV400) :is(button:not([aria-pressed=true]):not(.active),.fx-controls,.gold-chart-ranges-v865,.econ-dash-range-v378) { background:var(--dt-surface)!important;color:var(--dt-muted)!important;border-color:var(--dt-border)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body :is(#monthlyComparisonChartV580,#fxDeskV932853,#compareRangesV932851,#mobileSelicV400,#mobileIpcaMensalV400,#mobileIpcaMetaV400) :is(button[aria-pressed=true],button.active) { background:var(--dt-active-bg)!important;color:var(--dt-active-ink)!important;border-color:var(--dt-active-border)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #compareRangesV932851 { background:var(--dt-surface)!important;border-color:var(--dt-border)!important;color:var(--dt-muted)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body :is(#compareCardsV932851,#fxQuotesV932853) button { background:var(--dt-surface)!important;border-color:var(--dt-border)!important;color:var(--dt-text)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body :is(#compareCardsV932851,#fxQuotesV932853) button[aria-pressed=true] { background:var(--dt-hover)!important;border-color:var(--dt-link)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body :is(#compareCardsV932851,#fxQuotesV932853) button :is(span,small) { color:var(--dt-muted)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body :is(#compareCardsV932851,#fxQuotesV932853) button :is(.pos,.positive) { color:var(--dt-positive)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body :is(#compareCardsV932851,#fxQuotesV932853) button :is(.neg,.negative) { color:var(--dt-negative)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body :is(#ratesDesktopCleanV745 .rates-clean-meeting-v745,#mobileSelicV400 .econ-dash-stat-v378,#fxDeskV932853 .fx-chart-summary,#fxDeskV932853 .fx-stats) { background:var(--dt-hover)!important;border-color:var(--dt-border)!important;color:var(--dt-text)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #ratesDesktopCleanV745 .rates-clean-meeting-v745.is-current { background:var(--dt-surface-warm)!important;border-color:var(--dt-accent)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #ratesDesktopCleanV745 .is-current :is(.jp-rate,.jp-current) { color:var(--dt-accent-ink)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #ratesDesktopCleanV745 .is-cut .jp-meeting-copy>b { color:var(--dt-negative)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #ratesDesktopCleanV745 .is-hike .jp-meeting-copy>b { color:var(--dt-positive)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #ratesCdiChartV932822 svg .jp-value { fill:var(--dt-text)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #ratesCdiChartV932822 svg .jp-axis { fill:var(--dt-muted)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #ratesCdiChartV932822 svg line { stroke:var(--dt-border-strong)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #ratesCdiChartV932822 svg rect[fill="#3B4B6B"] { fill:var(--dt-control-border)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #ratesCdiChartV932822 svg rect[fill="#E5A93C"] { fill:var(--dt-accent-ink)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body :is(#econSparkSelicV367,#econSparkIpcaV367,#econSparkMetaV367) svg :is(.axis,.iv-axis) { fill:var(--dt-muted)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body :is(#econSparkSelicV367,#econSparkIpcaV367,#econSparkMetaV367) svg :is(.grid,.iv-grid) { stroke:var(--dt-border)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body :is(#econSparkSelicV367,#econSparkIpcaV367,#econSparkMetaV367) svg .iv-zero { stroke:var(--dt-border-strong)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #econSparkSelicV367 svg .plot-bg { fill:var(--dt-surface)!important;stroke:var(--dt-border)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #econSparkSelicV367 svg .main-line { stroke:var(--dt-accent-ink)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body :is(#econSparkIpcaV367,#econSparkMetaV367) svg .iv-direct-label { fill:var(--dt-text)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body :is(#econSparkIpcaV367,#econSparkMetaV367) svg .iv-bar:not(.iv-neg) { fill:var(--dt-control-border)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body :is(#econSparkIpcaV367,#econSparkMetaV367) svg .iv-bar.iv-neg { fill:var(--dt-negative)!important; }
+  }
+}
+
+/* Contraste dos rótulos e painéis adjacentes aos gráficos auditados. */
+@media (min-width: 821px) and (not ((pointer: coarse) and (orientation: landscape) and (max-width: 1024px) and (max-height: 600px))) {
+  @layer radarDesktopThemePriority {
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body .rates-reference-v167:has(#ratesDesktopCleanV745) { background:var(--dt-surface)!important;color:var(--dt-text)!important;border-color:var(--dt-border)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body :is(#ratesReferenceTitleV167,#ratesDesktopCleanV745 .rates-clean-kpi-v745>strong,#copomTitleV932821,#ratesDesktopCleanV745 .rates-clean-recent-v745>header>strong) { color:var(--dt-text)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body :is(#ratesDesktopCleanV745 .rates-clean-kpi-v745>em,#ratesDesktopCleanV745 .jp-meeting-copy>b,#ratesDesktopCleanV745 .rates-clean-kpi-v745>small) { color:var(--dt-muted)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #ratesDesktopCleanV745 .is-cut .jp-meeting-copy>b { color:var(--dt-negative)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #ratesDesktopCleanV745 .is-hike .jp-meeting-copy>b { color:var(--dt-positive)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #ratesDesktopCleanV745 .copom-source-v932821 { color:var(--dt-link)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #ratesDesktopCleanV745 .jp-current { color:var(--dt-accent-ink)!important;background:var(--dt-surface-warm)!important;border-color:var(--dt-accent)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body :is(#ratesV745Selic,#selicHojeResumo) { color:var(--dt-accent-ink)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #mobileSelicV400 .selic-kpis-focus-v415 { background:var(--dt-hover)!important;border-color:var(--dt-border)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #mobileSelicV400 .selic-kpi-focus-card-v415 :is(span,small) { color:var(--dt-muted)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #mobileSelicV400 .selic-kpi-focus-card-v415:not(.is-current) strong { color:var(--dt-text)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #econSparkSelicV367 .econ-selic-legend-v380 { color:var(--dt-muted)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #econSparkSelicV367 .econ-selic-legend-v380 :is(span,strong) { color:var(--dt-muted)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #v932812RateNav button { background:var(--dt-surface)!important;color:var(--dt-text)!important;border-color:var(--dt-border)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #v932812RateNav button[aria-pressed=true] { background:var(--dt-active-bg)!important;color:var(--dt-active-ink)!important;border-color:var(--dt-active-border)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body :is(#compareCaptionV932851,#compareCardsV932851 .compare-pick-head-v932851 span,#compareCardsV932851 .compare-group-label-v932851,#compareRangesV932851>span) { color:var(--dt-muted)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #compareCardsV932851 strong[data-sign=pos] { color:var(--dt-positive)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #compareCardsV932851 strong[data-sign=neg] { color:var(--dt-negative)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #compareCardsV932851 strong[data-sign=na] { color:var(--dt-text)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #monthlyComparisonChartV580 :is(.gold-chart-mode-v868,.gold-chart-modes-v868,.gold-chart-view-v868,.monthly-comparison-view-v797) { background:var(--dt-surface)!important;border-color:var(--dt-border)!important;color:var(--dt-muted)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body :is(#fxQuotesV932853 button strong,#fxStatsV932853 strong:not(.fx-pos):not(.fx-neg)) { color:var(--dt-text)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body :is(#fxStatsV932853 span,#fxDeskV932853 .fx-d57-legend,#fxDeskV932853 .fx-d57-legend span,#fxDeskV932853 .fx-legend,#fxDeskV932853 .fx-legend span) { color:var(--dt-muted)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #fxDeskV932853 :is(.fx-pos,.fx-change.fx-pos):not([aria-pressed=true]) { color:var(--dt-positive)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #fxDeskV932853 :is(.fx-neg,.fx-change.fx-neg):not([aria-pressed=true]) { color:var(--dt-negative)!important; }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #fxDeskV932853 .fx-return-btn[aria-pressed=true] { color:var(--dt-active-ink)!important;background:var(--dt-active-bg)!important; }
+  }
+}
+
+/* Etapa 3 — moldura local dos widgets DI; não modifica seu conteúdo externo. */
+@media (min-width: 821px) and (not ((pointer: coarse) and (orientation: landscape) and (max-width: 1024px) and (max-height: 600px))) {
+  @layer radarDesktopThemePriority {
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body :is(#diFuturoV719,#diFuturoV719 .di-native-impact-v719,#diHistoryDetailsV719,#diHistoryDetailsV719>summary) {
+      background:var(--dt-surface)!important;color:var(--dt-text)!important;border-color:var(--dt-border)!important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #diFuturoV719 :is(h3,b,strong) {
+      color:var(--dt-text)!important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #diFuturoV719 :is(p,small,.di-native-impact-v719 span,.di-native-footer-v719) {
+      color:var(--dt-muted)!important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #v932812RateNav a {
+      color:var(--dt-link)!important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #monthlyComparisonChartV580 .monthly-comparison-view-label-v797 {
+      color:var(--dt-muted)!important;
+    }
+  }
+}
