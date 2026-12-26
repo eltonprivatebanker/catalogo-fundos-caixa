@@ -6,4 +6,59 @@ const fallback=`<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta na
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('radar-offline-')&&k!==CACHE)await caches.delete(k);await self.clients.claim();})()));
 function allowed(r){const u=new URL(r.url);return r.method==='GET'&&(u.href.startsWith(scope.href)||u.origin==='https://cdnjs.cloudflare.com')&&(r.mode==='navigate'||['script','style','image','font'].includes(r.destination)||/\.(json|csv)$/i.test(u.pathname));}
-self.addEventListener('fetch',e=>{const r=e.request;if(!allowed(r))return;e.respondWith((async()=>{const c=await caches.open(CACHE);try{const response=await fetch(r,{cache:'no-store'});if(!response.ok&&response.type!=='opaque')throw Error('network');if(response.ok||response.type==='opaque'){try{await c.put(r,response.clone());}catch(_){}}return response;}catch(_){const saved=await c.match(r);if(saved){if(r.mode==='navigate'){const h=new Headers(saved.headers);h.set('Content-Type','text/html; charset=utf-8');h.delete('Content-Length');h.delete('Content-Encoding');const html=await saved.text();return new Response(html.replace(/<head(?:\s[^>]*)?>/i,m=>m+'<script>window.__radarOfflineSnapshot=true;</script>'),{headers:h});}return saved;}if(r.mode==='navigate')return new Response(fallback,{status:503,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}});return Response.error();}})());});
+// Mobile R308: preserve network-first financial freshness, but do not hold
+// the installed app's launch screen until the entire response is cached.
+function mobileRequest(r){
+ return self.navigator.userAgentData?.mobile===true||
+  r.headers.get('sec-ch-ua-mobile')==='?1'||
+  /Android|iPhone|iPad|iPod|Mobile/i.test(self.navigator.userAgent||'');
+}
+async function mobileFallback(r){
+ const saved=await (await caches.open(CACHE)).match(r);
+ if(saved){
+  if(r.mode!=='navigate')return saved;
+  const h=new Headers(saved.headers);
+  h.set('Content-Type','text/html; charset=utf-8');
+  h.delete('Content-Length');h.delete('Content-Encoding');
+  const html=await saved.text();
+  return new Response(html.replace(/<head(?:\s[^>]*)?>/i,m=>m+'<script>window.__radarOfflineSnapshot=true;</script>'),{headers:h});
+ }
+ return null;
+}
+async function mobileNetwork(r){
+ const controller=new AbortController();
+ let timer;
+ // Static, same-origin resources may use HTTP revalidation (ETag/304).
+ // HTML, JSON and CSV still bypass the browser HTTP cache.
+ const staticAsset=r.mode!=='navigate'&&new URL(r.url).origin===scope.origin&&
+  ['script','style','image','font'].includes(r.destination);
+ const network=fetch(r,{cache:staticAsset?'no-cache':'no-store',signal:controller.signal}).then(response=>{
+  if(!response.ok&&response.type!=='opaque')throw Error('network');
+  return response;
+ });
+ try{
+  let response;
+  if(r.mode==='navigate'){
+   // A slow server must not leave a repeat launch indefinitely on the
+   // native splash. Never fabricate data or interrupt a cold launch.
+   const expired=Symbol('navigation-timeout');
+   response=await Promise.race([network,new Promise(resolve=>{timer=setTimeout(()=>resolve(expired),6000);})]);
+   if(response===expired){
+    const saved=await mobileFallback(r);
+    if(saved){controller.abort();return {response:saved};}
+    response=await network;
+   }
+  }else response=await network;
+  // Clone before returning: stream to the page now, persist in parallel.
+  let write;
+  try{
+   const copy=response.clone();
+   write=caches.open(CACHE).then(c=>c.put(r,copy)).catch(()=>{});
+  }catch(_){}
+  return {response,write};
+ }catch(_){
+  const saved=await mobileFallback(r).catch(()=>null);
+  return {response:saved||(r.mode==='navigate'?new Response(fallback,{status:503,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}}):Response.error())};
+ }finally{clearTimeout(timer);}
+}
+self.addEventListener('fetch',e=>{const r=e.request;if(!allowed(r))return;if(mobileRequest(r)){const result=mobileNetwork(r);e.respondWith(result.then(x=>x.response));e.waitUntil(result.then(x=>x.write));return;}e.respondWith((async()=>{const c=await caches.open(CACHE);try{const response=await fetch(r,{cache:'no-store'});if(!response.ok&&response.type!=='opaque')throw Error('network');if(response.ok||response.type==='opaque'){try{await c.put(r,response.clone());}catch(_){}}return response;}catch(_){const saved=await c.match(r);if(saved){if(r.mode==='navigate'){const h=new Headers(saved.headers);h.set('Content-Type','text/html; charset=utf-8');h.delete('Content-Length');h.delete('Content-Encoding');const html=await saved.text();return new Response(html.replace(/<head(?:\s[^>]*)?>/i,m=>m+'<script>window.__radarOfflineSnapshot=true;</script>'),{headers:h});}return saved;}if(r.mode==='navigate')return new Response(fallback,{status:503,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}});return Response.error();}})());});
