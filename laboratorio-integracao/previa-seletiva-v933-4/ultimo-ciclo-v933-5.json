@@ -1,5 +1,5 @@
 {
-  "sha256_payload_origem": "cc74b435e5dfa086d1b1f003eec699769bb505b43ec922555ef64d9e92e6634f",
+  "sha256_payload_origem": "4b05c4a9af7321b5a7bd476ed41110fe6c3cdd3e51a1eb3cf21f30ad701df8ab",
   "sha256_payload_anterior": "0b4c57c38ceb50e815732657715995c9d6a1af827e00db0d829dff206564a63b",
   "sha256_payload_candidato": "0b4c57c38ceb50e815732657715995c9d6a1af827e00db0d829dff206564a63b",
   "verificacao_series": {
@@ -10,9 +10,9 @@
     "aliases_aprovados": 0
   },
   "versao": "933.5",
-  "run_origem": 51852822748,
+  "run_origem": 51912131247,
   "tentativa": 1,
-  "verificado_em": "2026-12-25T21:50:31.227996+00:00",
+  "verificado_em": "2026-12-26T06:58:26.476400+00:00",
   "atualizados": 0,
   "preservados": 210,
   "lote_elegivel": 173,
@@ -121,15 +121,15 @@
       },
       {
         "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202611.zip",
-        "sha256": "b6b581a8a6820c324607102a3904a6bc75a0cc3ece071b9fc5ae509f3e2731ea",
-        "last_modified": "Fri, 25 Dec 2026 03:52:37 GMT",
-        "bytes": 10645369
+        "sha256": "33be30ebc55373c95ccec64badf88e4bd38011dc2ed4141d25c5ce5d2522ce08",
+        "last_modified": "Sat, 26 Dec 2026 03:52:29 GMT",
+        "bytes": 10645540
       },
       {
         "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202612.zip",
-        "sha256": "bf62663c690a269e1a7b0524cd9238339a3007f02ca7503e03e20aaea688c368",
-        "last_modified": "Fri, 25 Dec 2026 03:50:41 GMT",
-        "bytes": 9334391
+        "sha256": "85b74c777f932b553a498f27d643e3c3ccfaca963bf1f818964e396a8ebaf05d",
+        "last_modified": "Sat, 26 Dec 2026 03:50:31 GMT",
+        "bytes": 9339451
       }
     ],
     "inicio": "2025-11-04",
@@ -1886,7 +1886,7 @@
         "identidade_proposta": {
           "id_registro_fundo": {
             "anterior": "78075",
-            "atual": "78093"
+            "atual": "78100"
           },
           "id_registro_classe": {
             "anterior": "17321",
