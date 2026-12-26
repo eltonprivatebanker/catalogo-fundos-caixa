@@ -13,6 +13,8 @@ const palettes={radar:['Azul Gelo','#82b8dc'],sapphire:['Azul Safira','#739aff']
 const backgrounds={original:['Marinho','#0a0e17'],sapphire:['Safira','#0a1224'],night:['Noturno','#0b0f1a'],graphite:['Grafite','#101216'],petrol:['Petróleo','#09191f'],black:['Preto','#08090c'],caixa:['Azul profundo','#0B1C30'],classic:['Branco suave','#F4F7FA'],private:['Grafite profundo','#131519']};
 const surfaces={original:['Azulado','#131a28'],sapphire:['Safira','#142441'],navy:['Marinho','#1a2235'],graphite:['Grafite','#24252a'],petrol:['Petróleo','#142d36'],slate:['Ardósia','#303b4b'],caixa:['Azul CAIXA escuro','#112D49'],classic:['Branco','#FFFFFF'],private:['Grafite Private','#202327']};
 const presets={original:{base:'original',surface:'original',accent:'radar'},modern:{base:'sapphire',surface:'sapphire',accent:'sapphire'},private:{base:'private',surface:'private',accent:'privateGold'},caixa:{base:'caixa',surface:'caixa',accent:'caixaBlue'},classic:{base:'classic',surface:'classic',accent:'classicBlue'}};
+// R315: exact preset palette. Keep shared option dictionaries unchanged for custom themes.
+const classicPaletteR315={blue:'#0038E6',deep:'#001F7A',soft:'#E8EEFF',orange:'#FF7A00',warning:'#A83D00',positive:'#086D4D',negative:'#B51B3F',base:'#F3F6FC',surface:'#FFFFFF',control:'#EDF1F8',text:'#0F172A',muted:'#4E5D78',divider:'#DCE3F2'};
 const densities=['compact','balanced','wide'];
 let appearance={...presets.original,density:'balanced'},appearanceDialog=null;
 const owns=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
@@ -32,37 +34,39 @@ function readableColor(preferred, backgrounds, light, min=4.5){
 function semanticTokens({base,surface,control,soft,accent,info,light,preset}){
  const backgrounds=[base,surface,control,soft];
  const tone=c=>readableColor(c,backgrounds,light);
+ const classic=preset==='classic'?classicPaletteR315:null;
  const action=tone(accent);
- const text=tone(light?'#1F2F46':preset==='private'?'#E8EDF4':preset==='caixa'?'#F1F5F9':'#E5EDF8');
- const muted=tone(light?'#52627A':preset==='private'?'#A3ADBC':preset==='caixa'?'#A9BFD2':'#AEBBD0');
- const positive=tone(light?'#007B57':'#42D5A4'),negative=tone(light?'#B52C45':'#F08096'),warning=tone(light?'#895000':'#E5B95F');
+ const text=tone(classic?classic.text:light?'#1F2F46':preset==='private'?'#E8EDF4':preset==='caixa'?'#F1F5F9':'#E5EDF8');
+ const muted=tone(classic?classic.muted:light?'#52627A':preset==='private'?'#A3ADBC':preset==='caixa'?'#A9BFD2':'#AEBBD0');
+ const positive=tone(classic?classic.positive:light?'#007B57':'#42D5A4'),negative=tone(classic?classic.negative:light?'#B52C45':'#F08096'),warning=tone(classic?classic.warning:light?'#895000':'#E5B95F');
  return {'--radar-text':text,'--radar-muted':muted,'--radar-positive':positive,'--radar-negative':negative,'--radar-warning':warning,
  '--radar-accent':action,'--radar-accent-ink':contrast(action,'#101216')>=contrast(action,'#FFFFFF')?'#101216':'#FFFFFF',
- '--radar-info':tone(info),'--radar-bg':base,'--radar-primary':light||preset==='caixa'?'#006BB6':action,'--radar-primary-ink':light||preset==='caixa'?'#FFFFFF':contrast(action,'#101216')>=contrast(action,'#FFFFFF')?'#101216':'#FFFFFF',
- '--radar-brand-orange':tone(light?'#AD5800':'#F39200'),
+ '--radar-info':tone(info),'--radar-bg':base,'--radar-primary':classic?classic.blue:light||preset==='caixa'?'#006BB6':action,'--radar-primary-ink':light||preset==='caixa'?'#FFFFFF':contrast(action,'#101216')>=contrast(action,'#FFFFFF')?'#101216':'#FFFFFF',
+ '--radar-brand-orange':tone(classic?classic.warning:light?'#AD5800':'#F39200'),
  '--radar-chart-dollar':readableColor(light?'#006BB6':'#78A9ED',[surface],light,3),
  '--radar-chart-gold':readableColor(light?'#895000':'#E9C36F',[surface],light,3),
  '--radar-chart-gold-usd':readableColor(light?'#A25B20':'#F1D89A',[surface],light,3)};
 }
-const themeVars=['--radar-custom-bg','--radar-custom-surface','--radar-custom-control','--radar-custom-border','--radar-accent','--radar-accent-ink','--radar-accent-soft','--radar-accent-border','--radar-surface','--radar-control','--radar-border','--radar-info','--radar-divider','--radar-row','--radar-row-pad','--radar-group-br','--radar-group-fx','--radar-group-us','--radar-text','--radar-muted','--radar-positive','--radar-negative','--radar-warning','--radar-primary','--radar-primary-ink','--radar-brand-orange','--radar-bg','--radar-chart-dollar','--radar-chart-gold','--radar-chart-gold-usd','--hub-action','--hub-info','--hub-warning','--hub-action-bg','--hub-action-border','--r307-ink','--r307-muted','--r307-code','--r307-action','--r307-action-ink','--mds-control-text','--mds-muted','--mds-bg','--mds-border','--mds-selected'];
+const themeVars=['--radar-custom-bg','--radar-custom-surface','--radar-custom-control','--radar-custom-border','--radar-accent','--radar-accent-ink','--radar-accent-soft','--radar-accent-border','--radar-surface','--radar-control','--radar-border','--radar-info','--radar-divider','--radar-row','--radar-row-pad','--radar-group-br','--radar-group-fx','--radar-group-us','--radar-text','--radar-muted','--radar-positive','--radar-negative','--radar-warning','--radar-primary','--radar-primary-ink','--radar-brand-orange','--radar-bg','--radar-chart-dollar','--radar-chart-gold','--radar-chart-gold-usd','--hub-action','--hub-info','--hub-warning','--hub-action-bg','--hub-action-border','--r307-ink','--r307-muted','--r307-code','--r307-action','--r307-action-ink','--mds-control-text','--mds-muted','--mds-bg','--mds-border','--mds-selected','--radar-classic-deep','--radar-classic-orange'];
 function clearAppearanceVars(){themeVars.forEach(k=>root.style.removeProperty(k));delete root.dataset.radarCustomTheme;delete root.dataset.radarColorMode;delete root.dataset.radarPreset;}
 function activePreset(){return Object.keys(presets).find(k=>['base','surface','accent'].every(x=>presets[k][x]===appearance[x]))||'custom';}
 function applyAppearance(early=false){
  if(!mq.matches)return;
  clearAppearanceVars();
  root.dataset.radarAccent=appearance.accent;root.dataset.radarDensity=appearance.density;
- const base=backgrounds[appearance.base][1],surface=surfaces[appearance.surface][1],light=appearance.base==='classic'&&appearance.surface==='classic',preset=activePreset(),control=light?'#EDF3F8':preset==='caixa'?'#102840':mix(base,surface,.64);
- let accent=palettes[appearance.accent][1];
+ const preset=activePreset(),classic=preset==='classic'?classicPaletteR315:null,base=classic?classic.base:backgrounds[appearance.base][1],surface=classic?classic.surface:surfaces[appearance.surface][1],light=appearance.base==='classic'&&appearance.surface==='classic',control=classic?classic.control:light?'#EDF3F8':preset==='caixa'?'#102840':mix(base,surface,.64);
+ let accent=classic?classic.blue:palettes[appearance.accent][1];
  for(let i=0;i<30&&Math.min(contrast(accent,base),contrast(accent,surface))<4.5;i++)accent=mix(accent,light?'#000000':'#ffffff',.18);
  const ink=contrast(accent,'#101216')>=contrast(accent,'#ffffff')?'#101216':'#ffffff';
- const soft=light?mix(surface,accent,.09):preset==='caixa'?'#163D61':mix(surface,accent,.18),border=light?'#C6D5E3':mix(surface,'#aebbd0',.27),divider=light?'#DCE5EE':mix(surface,'#aebbd0',.16);
- const info=light?'#00639E':preset==='caixa'?'#A7CAE8':mix(accent,'#e5edf8',.25),density={compact:['48px','5px'],balanced:['56px','7px'],wide:['68px','10px']}[appearance.density];
+ const soft=classic?classic.soft:light?mix(surface,accent,.09):preset==='caixa'?'#163D61':mix(surface,accent,.18),border=classic?classic.divider:light?'#C6D5E3':mix(surface,'#aebbd0',.27),divider=classic?classic.divider:light?'#DCE5EE':mix(surface,'#aebbd0',.16);
+ const info=classic?classic.blue:light?'#00639E':preset==='caixa'?'#A7CAE8':mix(accent,'#e5edf8',.25),density={compact:['48px','5px'],balanced:['56px','7px'],wide:['68px','10px']}[appearance.density];
  const groupIcon=p=>'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="'+info+'" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>')+'")';
  const values={'--radar-accent':accent,'--radar-accent-ink':ink,'--radar-accent-soft':soft,'--radar-accent-border':mix(surface,accent,.72),'--radar-info':info,'--radar-divider':divider,'--radar-row':density[0],'--radar-row-pad':density[1],
  '--radar-custom-bg':base,'--radar-custom-surface':surface,'--radar-custom-control':control,'--radar-custom-border':border,'--radar-surface':surface,'--radar-control':control,'--radar-border':border,
  '--radar-group-br':groupIcon('<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m12 7.5 6 4.5-6 4.5-6-4.5Z"/><circle cx="12" cy="12" r="1.8"/>'),
  '--radar-group-fx':groupIcon('<path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/>'),
  '--radar-group-us':groupIcon('<path d="M3 3v18h18M6 16l5-6 4 3 6-7m-5 0h5v5"/>')};
+ if(classic)Object.assign(values,{'--radar-classic-deep':classic.deep,'--radar-classic-orange':classic.orange});
  Object.assign(values,semanticTokens({base,surface,control,soft,accent,info,light,preset}));
  Object.assign(values,{'--hub-action':values['--radar-accent'],'--hub-info':values['--radar-info'],'--hub-warning':values['--radar-warning'],'--hub-action-bg':soft,'--hub-action-border':values['--radar-accent-border'],
  '--r307-ink':values['--radar-text'],'--r307-muted':values['--radar-muted'],'--r307-code':values['--radar-info'],'--r307-action':values['--radar-accent'],'--r307-action-ink':values['--radar-accent-ink'],'--mds-control-text':values['--radar-text'],'--mds-muted':values['--radar-muted'],'--mds-bg':control,'--mds-border':border,'--mds-selected':values['--radar-accent']});
@@ -70,7 +74,7 @@ function applyAppearance(early=false){
  if(light)root.dataset.radarColorMode='light';
  root.dataset.radarCustomTheme='true';
  for(const [k,v] of Object.entries(values))root.style.setProperty(k,v,'important');
- document.querySelector('meta[name=theme-color]')?.setAttribute('content',base);
+ document.querySelector('meta[name=theme-color]')?.setAttribute('content',classic?classic.blue:base);
  if(!early){if(light)scheduleClassicColors();syncClassicDiFrames();syncClassicSigns();refreshSemanticChart();}
 }
 
