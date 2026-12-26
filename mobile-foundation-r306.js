@@ -1,4 +1,4 @@
-/* R313 — semantic component refinements and reference presentation. R312 — coverage warning semantic role. R311 — first-paint theme and informational component roles. R310 — shared interactive and detail roles. R309 — semantic mobile design tokens and component role contracts. R305 — CAIXA Dark e CAIXA Classic; camada de cores exclusiva do mobile. R223 — temas personalizados. R198 — painel técnico com acionamento explícito; acesso também por cinco toques. Somente mobile. */
+/* R314 — explicit card surface/foreground pairing. R313 — semantic component refinements and reference presentation. R312 — coverage warning semantic role. R311 — first-paint theme and informational component roles. R310 — shared interactive and detail roles. R309 — semantic mobile design tokens and component role contracts. R305 — CAIXA Dark e CAIXA Classic; camada de cores exclusiva do mobile. R223 — temas personalizados. R198 — painel técnico com acionamento explícito; acesso também por cinco toques. Somente mobile. */
 (function(){
 'use strict';
 const mq=window.matchMedia('(max-width:820px)');
@@ -653,6 +653,25 @@ html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(
 html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(
   #monthlyIndicatorsV445 .monthly-indicators-table-v445 [data-month-partial-v932846]
 )::after{color:var(--radar-muted)!important;opacity:1!important}
+
+/* R314: pair each rendered card surface with its foreground role.
+   Explicit contracts work on first paint; do not depend on idle legacy-color conversion. */
+html[data-mobile-foundation-v932860][data-radar-custom-theme] #mobileFundCards .fund-card-mobile-v26{background-color:var(--radar-surface)!important;color:var(--radar-text)!important;border-color:var(--radar-border)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] #mobileFundCards .fund-card-perf-highlight-v68{background:var(--radar-control)!important;color:var(--radar-text)!important;border-color:var(--radar-border)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] #mobileFundCards :where(.fund-card-perf-chip-v68,.fund-card-perf-main-v68){background:transparent!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] #mobileFundCards :where(.fund-card-perf-chip-v68>small,.fund-card-perf-main-v68>small){color:var(--radar-muted)!important;opacity:1!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] #mobileFundCards :where(.fund-card-perf-chip-v68,.fund-card-perf-main-v68)>strong[data-mc862-sign=pos]{color:var(--radar-positive)!important;opacity:1!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] #mobileFundCards :where(.fund-card-perf-chip-v68,.fund-card-perf-main-v68)>strong[data-mc862-sign=neg]{color:var(--radar-negative)!important;opacity:1!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] #mobileFundCards :where(.fund-card-perf-chip-v68,.fund-card-perf-main-v68)>strong:is([data-mc862-sign=neutral],:not([data-mc862-sign])){color:var(--radar-text)!important;opacity:1!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] #mobileFundCards .fund-card-list-tags>:is(.fund-code-chip,.cat-badge,.perfil-chip){background:var(--radar-control)!important;color:var(--radar-info)!important;border-color:var(--radar-border)!important;opacity:1!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] #mobileFundCards .fund-card-list-tags>.cat-badge:is(.cat-MM,.cat-CAM){color:var(--radar-warning)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] #mobileFundCards .fund-card-list-tags>.cat-badge:is(.cat-AC,.cat-FMP){color:var(--radar-negative)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] #mobileFundCards .fund-card-list-tags>.cat-badge:is(.cat-RF-S,.cat-ETF){color:var(--radar-positive)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] #mobileFundCards .fund-card-list-tags>.perfil-chip[data-mc871-risk=conservador]{color:var(--radar-positive)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] #mobileFundCards .fund-card-list-tags>.perfil-chip[data-mc871-risk=moderado]{color:var(--radar-warning)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] #mobileFundCards .fund-card-list-tags>.perfil-chip[data-mc871-risk=arrojado]{color:var(--radar-negative)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] #mc862Status>#mc862Clear:not([hidden]){border-left-color:var(--radar-divider)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] #selic109Chart svg>path[stroke="#e5a93c"]{stroke:var(--radar-warning)!important}
 
 /* R313: mobile component contracts — one palette for every preset. */
 html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(.mc868-trigger){color:var(--radar-text)!important}
