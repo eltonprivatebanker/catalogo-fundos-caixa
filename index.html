@@ -11185,19 +11185,30 @@ function buildRange(rows,range,official,custom={}){
 }
 // D55: label placement derived from the rendered data, not fixed rates or dates.
 function layoutSelicLabelsD55(data,coords,plot,annual){
- const out=[],occupied=[];
+ const out=[],occupied=[],segments=[];
+ // Cada degrau tem um trecho horizontal e um vertical: ambos ocupam espaço real no SVG.
+ for(let i=1;i<coords.length;i++){const p=coords[i-1],q=coords[i];segments.push([p.x,p.y,q.x,p.y],[q.x,p.y,q.x,q.y]);}
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
  const max=Math.max(...data.map(d=>d._valor)),min=Math.min(...data.map(d=>d._valor));
  function add(text,kind,cx,cy,anchor='center'){
   const badge=kind!=='plain',w=Math.max(45,text.length*7+14),height=badge?22:17;
   const left=plot.left+4,right=plot.right-4;
   const baseX=clamp(anchor==='right'?cx+w/2+12:anchor==='left'?cx-w/2-5:cx,left+w/2,right-w/2);
-  const baseY=cy-height-10;
+  const baseY=cy-height-12;
   const overlaps=(x,y)=>occupied.some(r=>x-w/2<r.x+r.w/2+4&&x+w/2>r.x-r.w/2-4&&y<r.y+r.h+3&&y+height>r.y-3);
-  let pos;
-  for(const dy of [0,-25,25,-50,48]){const y=clamp(baseY+dy,3,plot.bottom-height-2);if(!overlaps(baseX,y)){pos={x:baseX,y};break;}}
-  if(!pos){for(const dx of [-w-8,w+8]){const x=clamp(baseX+dx,left+w/2,right-w/2),y=clamp(baseY,3,plot.bottom-height-2);if(!overlaps(x,y)){pos={x,y};break;}}}
-  if(!pos)pos={x:baseX,y:clamp(baseY,3,plot.bottom-height-2)};
+  // Testa o retângulo inteiro contra a curva, com margem para o traço e pontos.
+  const crosses=(x,y)=>{
+   const l=x-w/2-5,r=x+w/2+5,t=y-5,b=y+height+5;
+   return segments.some(([x1,y1,x2,y2])=>Math.max(x1,x2)>=l&&Math.min(x1,x2)<=r&&Math.max(y1,y2)>=t&&Math.min(y1,y2)<=b);
+  };
+  const candidates=[];
+  for(const dx of [0,14,-14,28,-28,44,-44,64,-64,90,-90])
+   for(const dy of [0,-12,-24,-38,-52,-70,-90,28,42,60]){
+    const x=clamp(baseX+dx,left+w/2,right-w/2),y=clamp(baseY+dy,3,plot.bottom-height-2);
+    candidates.push({x,y,score:Math.abs(x-baseX)+Math.abs(y-baseY)*1.15+(y+height>cy?36:0),overlap:overlaps(x,y),cross:crosses(x,y)});
+   }
+  candidates.sort((a,b)=>Number(a.overlap)-Number(b.overlap)||Number(a.cross)-Number(b.cross)||a.score-b.score);
+  const pos=candidates[0];
   occupied.push({...pos,w,h:height});out.push({...pos,text,kind,w,height});
  }
  const fmt=v=>Number(v).toFixed(2).replace('.',',')+'%';
@@ -23033,16 +23044,17 @@ html.v875-real[data-d06-desktop][data-v875-view="mercado"][data-v875-market="sel
 html.v875-real[data-d06-desktop][data-v875-view="mercado"][data-v875-market="selic"]:not([data-mobile-foundation-v932860]) body #sec-graficos#sec-graficos #mobileSelicV400#mobileSelicV400 .econ-dash-mini-kpis-v378.selic-kpis-v378.selic-kpis-focus-v415>.selic-kpi-focus-card-v415>small{line-height:1.25!important}
 html.v875-real[data-d06-desktop][data-v875-view="mercado"][data-v875-market="selic"]:not([data-mobile-foundation-v932860]) body #sec-graficos#sec-graficos #mobileSelicV400#mobileSelicV400 #econSparkSelicV367#econSparkSelicV367 svg.econ-selic-legacy-svg-v380[data-selic-step-v932832] .d55-selic-value text{font:600 12px Inter,system-ui,sans-serif!important;fill:#e2e8f0!important;stroke:none!important;paint-order:normal!important}
 html.v875-real[data-d06-desktop][data-v875-view="mercado"][data-v875-market="selic"]:not([data-mobile-foundation-v932860]) body #sec-graficos#sec-graficos #mobileSelicV400#mobileSelicV400 #econSparkSelicV367#econSparkSelicV367 svg.econ-selic-legacy-svg-v380[data-selic-step-v932832] .d55-selic-value rect{stroke-width:1!important}
-html.v875-real[data-d06-desktop][data-v875-view="mercado"][data-v875-market="selic"]:not([data-mobile-foundation-v932860]) body #sec-graficos#sec-graficos #mobileSelicV400#mobileSelicV400 #econSparkSelicV367#econSparkSelicV367 svg.econ-selic-legacy-svg-v380[data-selic-step-v932832] .d55-max rect{fill:rgba(245,158,11,.15)!important;stroke:rgba(245,158,11,.36)!important}
+html.v875-real[data-d06-desktop][data-v875-view="mercado"][data-v875-market="selic"]:not([data-mobile-foundation-v932860]) body #sec-graficos#sec-graficos #mobileSelicV400#mobileSelicV400 #econSparkSelicV367#econSparkSelicV367 svg.econ-selic-legacy-svg-v380[data-selic-step-v932832] .d55-max rect{fill:#352A1B!important;fill-opacity:1!important;opacity:1!important;stroke:rgba(245,158,11,.36)!important}
 html.v875-real[data-d06-desktop][data-v875-view="mercado"][data-v875-market="selic"]:not([data-mobile-foundation-v932860]) body #sec-graficos#sec-graficos #mobileSelicV400#mobileSelicV400 #econSparkSelicV367#econSparkSelicV367 svg.econ-selic-legacy-svg-v380[data-selic-step-v932832] .d55-max text{fill:#F5C66B!important}
-html.v875-real[data-d06-desktop][data-v875-view="mercado"][data-v875-market="selic"]:not([data-mobile-foundation-v932860]) body #sec-graficos#sec-graficos #mobileSelicV400#mobileSelicV400 #econSparkSelicV367#econSparkSelicV367 svg.econ-selic-legacy-svg-v380[data-selic-step-v932832] .d55-min rect{fill:rgba(96,165,250,.15)!important;stroke:rgba(96,165,250,.37)!important}
+html.v875-real[data-d06-desktop][data-v875-view="mercado"][data-v875-market="selic"]:not([data-mobile-foundation-v932860]) body #sec-graficos#sec-graficos #mobileSelicV400#mobileSelicV400 #econSparkSelicV367#econSparkSelicV367 svg.econ-selic-legacy-svg-v380[data-selic-step-v932832] .d55-min rect{fill:#1B2C43!important;fill-opacity:1!important;opacity:1!important;stroke:rgba(96,165,250,.37)!important}
 html.v875-real[data-d06-desktop][data-v875-view="mercado"][data-v875-market="selic"]:not([data-mobile-foundation-v932860]) body #sec-graficos#sec-graficos #mobileSelicV400#mobileSelicV400 #econSparkSelicV367#econSparkSelicV367 svg.econ-selic-legacy-svg-v380[data-selic-step-v932832] .d55-min text{fill:#93C5FD!important}
-html.v875-real[data-d06-desktop][data-v875-view="mercado"][data-v875-market="selic"]:not([data-mobile-foundation-v932860]) body #sec-graficos#sec-graficos #mobileSelicV400#mobileSelicV400 #econSparkSelicV367#econSparkSelicV367 svg.econ-selic-legacy-svg-v380[data-selic-step-v932832] .d55-current rect{fill:rgba(34,197,94,.15)!important;stroke:rgba(34,197,94,.36)!important}
+html.v875-real[data-d06-desktop][data-v875-view="mercado"][data-v875-market="selic"]:not([data-mobile-foundation-v932860]) body #sec-graficos#sec-graficos #mobileSelicV400#mobileSelicV400 #econSparkSelicV367#econSparkSelicV367 svg.econ-selic-legacy-svg-v380[data-selic-step-v932832] .d55-current rect{fill:#133528!important;fill-opacity:1!important;opacity:1!important;stroke:rgba(34,197,94,.36)!important}
 html.v875-real[data-d06-desktop][data-v875-view="mercado"][data-v875-market="selic"]:not([data-mobile-foundation-v932860]) body #sec-graficos#sec-graficos #mobileSelicV400#mobileSelicV400 #econSparkSelicV367#econSparkSelicV367 svg.econ-selic-legacy-svg-v380[data-selic-step-v932832] .d55-current text{fill:#6EE7A0!important}
 html.v875-real[data-d06-desktop][data-v875-view="mercado"][data-v875-market="selic"]:not([data-mobile-foundation-v932860]) body #sec-graficos#sec-graficos #mobileSelicV400#mobileSelicV400 #econSparkSelicV367#econSparkSelicV367 svg.econ-selic-legacy-svg-v380[data-selic-step-v932832] circle.dot.max{fill:#F5C66B!important}
 html.v875-real[data-d06-desktop][data-v875-view="mercado"][data-v875-market="selic"]:not([data-mobile-foundation-v932860]) body #sec-graficos#sec-graficos #mobileSelicV400#mobileSelicV400 #econSparkSelicV367#econSparkSelicV367 svg.econ-selic-legacy-svg-v380[data-selic-step-v932832] circle.dot.min{fill:#60A5FA!important}
 html.v875-real[data-d06-desktop][data-v875-view="mercado"][data-v875-market="selic"]:not([data-mobile-foundation-v932860]) body #sec-graficos#sec-graficos #mobileSelicV400#mobileSelicV400 #econSparkSelicV367#econSparkSelicV367 svg.econ-selic-legacy-svg-v380[data-selic-step-v932832] circle.dot.current{fill:#22C55E!important}
 html.v875-real[data-d06-desktop][data-v875-view="mercado"][data-v875-market="selic"]:not([data-mobile-foundation-v932860]) body #sec-graficos#sec-graficos #mobileSelicV400#mobileSelicV400 #econSparkSelicV367#econSparkSelicV367 .econ-selic-legend-v380{display:flex!important;justify-content:center!important;align-items:center!important;flex-wrap:wrap!important;gap:6px 13px!important;text-align:center!important}
+html.v875-real[data-d06-desktop][data-v875-view="mercado"][data-v875-market="selic"]:not([data-mobile-foundation-v932860]) body #sec-graficos#sec-graficos #mobileSelicV400#mobileSelicV400 #econSparkSelicV367#econSparkSelicV367 svg.econ-selic-legacy-svg-v380[data-selic-step-v932832] .d55-plain text{stroke:#111827!important;stroke-width:3px!important;stroke-linejoin:round!important;paint-order:stroke fill!important}
 }
 </style>
 </body>
