@@ -32083,7 +32083,8 @@ function buildDetailPanel(r,colspan){
   function apply(){
     if(!isDesktop()) return;
     document.documentElement.classList.add(PATCH_CLASS);
-    setText('#mobileSelicV400 .econ-dash-card-head-v378 h3', '🏦 Trajetória da Selic meta');
+    var selicTitle=document.querySelector('#mobileSelicV400 .econ-dash-card-head-v378 h3');
+    if(selicTitle && !selicTitle.querySelector('.d54-selic-bank'))selicTitle.innerHTML='<span class="d54-selic-bank" aria-hidden="true">🏦</span> Trajetória da Selic meta';
     setText('#mobileSelicV400 .econ-dash-card-head-v378 p', 'Histórico da taxa básica de juros para contextualizar o nível atual.');
     var buttons = document.querySelectorAll('#mobileSelicV400 [data-dash-range-target="selic"]');
     buttons.forEach(function(btn){
@@ -35178,8 +35179,12 @@ console.info('[Catálogo CAIXA] Selic oficial v720 ativo');
     const width=Math.max(1,root.clientWidth);
     const stage=document.getElementById('v877-stage');
     const relativeTop=stage?root.getBoundingClientRect().top-stage.getBoundingClientRect().top:NaN;
-    const H=window.matchMedia('(min-width:769px)').matches&&Number.isFinite(relativeTop)&&relativeTop>=0
+    const naturalH=window.matchMedia('(min-width:769px)').matches&&Number.isFinite(relativeTop)&&relativeTop>=0
       ? Math.round(Math.max(142,Math.min(340,window.innerHeight-relativeTop-48))) : 142;
+    // D54: presentation-only cap inherited from the desktop Selic route CSS.
+    // Keep the SVG viewBox, bars, axes and all text at the same scale.
+    const foldCap=Number.parseFloat(getComputedStyle(root).getPropertyValue('--radar-fold-cdi-max'));
+    const H=Number.isFinite(foldCap)&&foldCap>=112?Math.min(naturalH,Math.round(foldCap)):naturalH;
     const top=25,bottom=H-30;
     const key=JSON.stringify([width,H,rows,card?.parcial_ate]);
     if(root.dataset.renderKey===key)return;root.dataset.renderKey=key;
@@ -35250,7 +35255,7 @@ console.info('[Catálogo CAIXA] Selic oficial v720 ativo');
             <article class="rates-clean-kpi-v745">
               <small>CDI EM 12 MESES</small>
               <strong id="ratesV74512m">—</strong>
-              <em class="jp-redundant-v932834">Acumulado em 12M</em>
+              <em class="jp-redundant-v932834">Janela móvel</em>
             </article>
           </div>
         </div>
@@ -35348,7 +35353,7 @@ console.info('[Catálogo CAIXA] Selic oficial v720 ativo');
     });
 
     const data=_dadosMercado?.cards||{},refYear=_dataKeyHojeLocal().slice(0,4);
-    const captions={ratesCdiDiffV932822:cdiAnnualNoteV932837(data.cdi),ratesYearLabelV932822:'CDI EM '+refYear,ratesYearNoteV932822:'Acumulado em '+refYear,ratesCdiChartTitleV932822:'· '+refYear};
+    const captions={ratesCdiDiffV932822:cdiAnnualNoteV932837(data.cdi),ratesYearLabelV932822:'CDI EM '+refYear,ratesYearNoteV932822:'Acumulado no ano',ratesCdiChartTitleV932822:'· '+refYear};
     Object.entries(captions).forEach(([id,txt])=>{const el=document.getElementById(id);if(el&&el.textContent!==txt)el.textContent=txt;});
     const cdiNote=document.getElementById('ratesCdiDiffV932822');if(cdiNote)cdiNote.title=differenceV932822(numeroFinitoV229(data.selic_meta?.valor),numeroFinitoV229(data.cdi?.valor))+' · '+(data.cdi?.fonte_valor||'Fonte não informada');
     const title=document.getElementById('copomTitleV932821');
