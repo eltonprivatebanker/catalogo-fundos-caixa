@@ -1,4 +1,4 @@
-/* R310 — shared interactive and detail roles. R309 — semantic mobile design tokens and component role contracts. R305 — CAIXA Dark e CAIXA Classic; camada de cores exclusiva do mobile. R223 — temas personalizados. R198 — painel técnico com acionamento explícito; acesso também por cinco toques. Somente mobile. */
+/* R311 — first-paint theme and informational component roles. R310 — shared interactive and detail roles. R309 — semantic mobile design tokens and component role contracts. R305 — CAIXA Dark e CAIXA Classic; camada de cores exclusiva do mobile. R223 — temas personalizados. R198 — painel técnico com acionamento explícito; acesso também por cinco toques. Somente mobile. */
 (function(){
 'use strict';
 const mq=window.matchMedia('(max-width:820px)');
@@ -69,6 +69,7 @@ function applyAppearance(early=false){
  if(light)root.dataset.radarColorMode='light';
  root.dataset.radarCustomTheme='true';
  for(const [k,v] of Object.entries(values))root.style.setProperty(k,v,'important');
+ document.querySelector('meta[name=theme-color]')?.setAttribute('content',base);
  if(!early){if(light)scheduleClassicColors();syncClassicDiFrames();syncClassicSigns();refreshSemanticChart();}
 }
 
@@ -294,7 +295,7 @@ function keyboard(){
 function disable(){
  if(originalDocNote!==null){const note=document.getElementById('mc871DocNote');if(note)note.textContent=originalDocNote;originalDocNote=null;}
  if(appearanceDialog){appearanceDialog.close();appearanceDialog.remove();appearanceDialog=null;}
- clearAppearanceVars();delete root.dataset.radarAccent;delete root.dataset.radarDensity;syncClassicDiFrames();syncClassicSigns();
+ clearAppearanceVars();document.querySelector('meta[name=theme-color]')?.setAttribute('content','#0a0e17');delete root.dataset.radarAccent;delete root.dataset.radarDensity;syncClassicDiFrames();syncClassicSigns();
  aboutRequest?.abort();aboutRequest=null;
  if(aboutDialog){aboutDialog.close();aboutDialog.remove();aboutDialog=null;}
  restoreHome();
@@ -652,6 +653,21 @@ html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(
 html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(
   #monthlyIndicatorsV445 .monthly-indicators-table-v445 [data-month-partial-v932846]
 )::after{color:var(--radar-muted)!important;opacity:1!important}
+
+/* R311: informational surfaces and their semantic component roles. */
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(#radarAboutR182 .ra182-head h2,#radarAboutR182 .ra182-release strong,#radarAboutR182 .ra196-tech-values strong,#siteSources .src-methods summary,#siteSources .src-about-v932828>summary){color:var(--radar-text)!important;opacity:1!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(#radarAboutR182 .ra182-close,#radarAboutR182 .ra182-brand small,#radarAboutR182 .ra182-release>div>span,#radarAboutR182 .ra182-disclaimer,#radarAboutR182 .ra196-credit,#radarAboutR182 .ra196-tech-values,#radarAboutR182 .ra182-state,#siteSources .src-sources p,#siteSources .src-heading p,#siteSources .src-methods p,#siteSources .src-about-v932828>p,#siteSources .src-audit-v932848 span){color:var(--radar-muted)!important;opacity:1!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(#radarAboutR182 .ra182-check,#radarAboutR182 .ra196-tech-values){background:var(--radar-control)!important;border-color:var(--radar-border)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(#radarAboutR182 .ra182-check-btn,#radarAboutR182 .ra182-update){background:var(--radar-control)!important;color:var(--radar-accent)!important;border-color:var(--radar-border)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(#radarAboutR182 .ra182-check-btn:disabled){color:var(--radar-muted)!important;opacity:.8!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(#radarAboutR182 .ra182-state[data-status=current]){color:var(--radar-positive)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(#radarAboutR182 .ra182-state[data-status=available]){color:var(--radar-warning)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(#radarAboutR182 .ra182-sources,#radarAboutR182 .ra182-sources span,#radarAboutR182 .ra198-technical-toggle,#siteSources a){color:var(--radar-accent)!important;opacity:1!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(#radarAboutR182 .ra182-release,#radarAboutR182 .ra196-technical,#siteSources .src-methods details,#siteSources .src-sources article){border-color:var(--radar-divider)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(#siteSources .src-card){background:var(--radar-surface)!important;border-color:var(--radar-border)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(#inflationOverviewV932856[data-status=above] [data-iv56=status]){color:var(--radar-negative)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(#inflationOverviewV932856[data-status=below] [data-iv56=status],#inflationOverviewV932856[data-status=above] [data-iv56=current]){color:var(--radar-warning)!important}
+html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(#inflationOverviewV932856[data-status=within] [data-iv56=status]){color:var(--radar-positive)!important}
 
 }
 }
