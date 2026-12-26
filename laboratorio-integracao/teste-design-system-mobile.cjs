@@ -1,0 +1,51 @@
+'use strict';
+/* Regression suite: semantic theme contract, early restore parity, safe financial reference presentation. */
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const foundation=fs.readFileSync('mobile-foundation-r306.js','utf8'),catalog=fs.readFileSync('mobile-catalog-v932862.js','utf8'),index=fs.readFileSync('index.html','utf8'),cvm=fs.readFileSync('conferencia-cvm.html','utf8');
+new vm.Script(foundation);new vm.Script(catalog);
+const core=foundation.slice(foundation.indexOf('const appearanceKey='),foundation.indexOf('// R306 — theme'));
+assert.ok(core.startsWith('const appearanceKey=')&&core.includes('function applyAppearance'));
+assert.ok(index.includes(core),'Bootstrap principal divergente do núcleo de tema');
+assert.ok(cvm.includes(core),'Bootstrap CVM divergente do núcleo de tema');
+const style=new Map(),root={dataset:{},style:{setProperty:(k,v)=>style.set(k,v),removeProperty:k=>style.delete(k),getPropertyValue:k=>style.get(k)||''}};
+const ctx={document:{querySelector:()=>null},localStorage:{getItem:()=>null},root,mq:{matches:true},scheduleClassicColors(){},syncClassicDiFrames(){},syncClassicSigns(){},refreshSemanticChart(){}};
+vm.createContext(ctx);vm.runInContext(core,ctx);
+const result=vm.runInContext(`(()=>{
+ const foreground=['--radar-text','--radar-muted','--radar-accent','--radar-info','--radar-positive','--radar-negative','--radar-warning'];
+ let count=0,worst=Infinity,worstInk=Infinity;const problems=[];
+ for(const base of Object.keys(backgrounds))for(const surface of Object.keys(surfaces))for(const accent of Object.keys(palettes)){
+  if((base==='classic')!==(surface==='classic'))continue;
+  appearance={base,surface,accent,density:'balanced'};applyAppearance(true);
+  const backgrounds=['--radar-custom-bg','--radar-surface','--radar-control','--radar-accent-soft'].map(k=>root.style.getPropertyValue(k));
+  for(const role of foreground)for(const bg of backgrounds){const c=contrast(root.style.getPropertyValue(role),bg);worst=Math.min(worst,c);if(c<4.5)problems.push({base,surface,accent,role,c});}
+  for(const [a,b] of [['--radar-accent','--radar-accent-ink'],['--radar-primary','--radar-primary-ink']]){const c=contrast(root.style.getPropertyValue(a),root.style.getPropertyValue(b));worstInk=Math.min(worstInk,c);if(c<4.5)problems.push({base,surface,accent,role:b,c});}
+  count++;
+ }
+ clearAppearanceVars();return {count,worst,worstInk,problems};
+})()`,ctx);
+assert.equal(result.problems.length,0,JSON.stringify(result.problems.slice(0,10)));assert.equal(style.size,0);
+const boot=(html,id)=>{const re=new RegExp('<script id="'+id+'">([\\s\\S]*?)</script>');return html.match(re)[1];};
+function dryBoot(source,preference,mobile){
+ const props=new Map(),root={dataset:{},style:{setProperty:(k,v)=>props.set(k,v),removeProperty:k=>props.delete(k)}};
+ let meta;const mq={matches:mobile,addEventListener(){}};
+ vm.runInNewContext(source,{matchMedia:()=>mq,document:{documentElement:root,querySelector:()=>({setAttribute:(k,v)=>{if(k==='content')meta=v}})},localStorage:{getItem:()=>preference},window:{addEventListener(){}}});
+ return {props:[...props],dataset:root.dataset,meta};
+}
+const principal=boot(index,'radarEarlyThemeR311'),audit=boot(cvm,'radarCvmThemeR312');
+for(const pref of [null,'invalid',JSON.stringify({base:'classic',surface:'classic',accent:'classicBlue'}),JSON.stringify({base:'private',surface:'private',accent:'privateGold'}),JSON.stringify({base:'caixa',surface:'caixa',accent:'caixaBlue'}),JSON.stringify({base:'petrol',surface:'slate',accent:'copper',density:'wide'})]){
+ assert.deepEqual(dryBoot(principal,pref,true),dryBoot(audit,pref,true));
+ assert.equal(dryBoot(principal,pref,false).props.length,0);assert.equal(dryBoot(audit,pref,false).props.length,0);
+}
+const getRef=vm.runInNewContext(catalog.slice(catalog.indexOf('function r313CommonReference('),catalog.indexOf('function r313PerformanceReference('))+';r313CommonReference');
+const refs=['dia','mes','ano','12m'].map(period=>({period,date:'23/12/2026'}));
+assert.equal(getRef(refs),'23/12/2026');
+assert.equal(getRef(refs.slice(0,3)),'');
+assert.equal(getRef(refs.map((x,i)=>i===3?{...x,date:'08/12/2026'}:x)),'');
+assert.equal(getRef(refs.map((x,i)=>i===3?{...x,date:''}:x)),'');
+assert.equal(getRef(refs.map((x,i)=>i===3?{...x,period:'dia'}:x)),'');
+assert.equal(getRef(refs.map(x=>({...x,date:'sem data'}))),'');
+assert.match(catalog,/border-bottom':'1px solid var\(--radar-divider/);
+assert.match(catalog,/function disable\(\)\{\s*r313RestoreReferences\(\)/);
+assert.match(foundation, /data-r313-shared-ref\] \.radar-ref\[data-period\]\{display:none!important\}/);
+assert.match(foundation,/\.mc868-trigger\)::after\{background:none!important;border:0 solid var\(--radar-muted\)/);
+console.log(JSON.stringify({status:'PASS',palettes:result.count,minTextContrast:result.worst,minActionContrast:result.worstInk,bootParity:'main/CVM',desktop:'no mobile tokens',referenceCases:6},null,2));
