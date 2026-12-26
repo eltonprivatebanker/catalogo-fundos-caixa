@@ -350,7 +350,7 @@ function mc178Prazo(raw){
 }
 // R179 — hierarquia operacional, exclusivamente na apresentação mobile.
 function mc179StatusRow(el,value){
- for(const [prop,v] of Object.entries({'flex-direction':'row','align-items':'center','justify-content':'space-between','gap':'8px','padding':'5px 0','border-bottom':'1px solid #273447'}))mobileStyle(el,prop,v);
+ for(const [prop,v] of Object.entries({'flex-direction':'row','align-items':'center','justify-content':'space-between','gap':'8px','padding':'5px 0','border-bottom':'1px solid var(--radar-divider,#273447)'}))mobileStyle(el,prop,v);
  mobileStyle(value,'text-align','right');
  mobileStyle(value,'flex-shrink','0');
  mobileStyle(value,'max-width','53%');
@@ -864,7 +864,32 @@ function r256Clean(){
  cards.querySelectorAll('[data-r265-duplicate]').forEach(n=>r265Duplicate(n,false));
 }
 
+/* R313 — shared performance date only when all four native references agree. */
+function r313CommonReference(refs){
+ const periods=['dia','mes','ano','12m'];
+ if(refs.length!==periods.length)return '';
+ const byPeriod=new Map(refs.map(r=>[r.period,String(r.date||'').trim()]));
+ if(byPeriod.size!==periods.length||periods.some(p=>!byPeriod.has(p)))return '';
+ const date=byPeriod.get('dia');
+ return /^\d{2}\/\d{2}\/\d{4}$/.test(date)&&periods.every(p=>byPeriod.get(p)===date)?date:'';
+}
+function r313PerformanceReference(card){
+ const perf=card.querySelector('.fund-card-performance-v68');if(!perf)return;
+ const refs=Array.from(perf.querySelectorAll('.radar-ref[data-period]'),el=>({period:el.dataset.period,date:el.textContent}));
+ const date=r313CommonReference(refs);let shared=perf.querySelector(':scope > .r313-performance-reference');
+ if(!date){perf.removeAttribute('data-r313-shared-ref');shared?.remove();return;}
+ if(!shared){shared=document.createElement('div');shared.className='r313-performance-reference';perf.append(shared);}
+ const label='Rentabilidades · '+date;if(shared.textContent!==label)shared.textContent=label;
+ if(perf.dataset.r313SharedRef!==date)perf.dataset.r313SharedRef=date;
+}
+function r313RestoreReferences(){
+ if(!cards)return;
+ cards.querySelectorAll('.r313-performance-reference').forEach(n=>n.remove());
+ cards.querySelectorAll('[data-r313-shared-ref]').forEach(n=>n.removeAttribute('data-r313-shared-ref'));
+}
+
 function present(card){
+ r313PerformanceReference(card);
  restoreDetailState(card);
  presentAuto(card);
  const code=mc136ProductCode(rowFor(card)?.row,card),chip=card.querySelector('.fund-code-chip');
@@ -1317,7 +1342,7 @@ function sync(){
 }
 function schedule(){if(!queued){queued=true;requestAnimationFrame(sync);}}
 function disable(){
- r256Clean();mc137SearchRestore();mc120Disable();
+ r313RestoreReferences();r256Clean();mc137SearchRestore();mc120Disable();
  mc868RestoreMenus();
  mc870PaginationObserver?.disconnect();mc870PaginationObserver=null;mc870Chips?.remove();mc870Chips=null;mc870Pager?.remove();mc870Pager=null;
  observer?.disconnect();observer=null;searchObserver?.disconnect();searchObserver=null;searchJump?.remove();searchJump=null;$('mc154FooterTop')?.remove();restoreCardHierarchy();restoreCopy();clearDetailPresentation();open(false);toolbar?.remove();quickExclusion?.remove();quickExclusion=null;autoQuick?.remove();autoQuick=null;cards?.querySelectorAll('.mc135AutoMark').forEach(n=>n.remove());status?.remove();filterFooter?.remove();filterFooter=filterApply=null;exclusionBox?.remove();exclusionBox=null;
