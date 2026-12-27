@@ -3291,3 +3291,15 @@
     }
   }
 }
+
+/* R9 — mesma identidade cromática do CAIXA Classic, apenas nos temas CAIXA desktop.
+ * O E original permanece no DOM e volta automaticamente no Private Ouro. */
+@media (min-width: 821px) and (not ((pointer: coarse) and (orientation: landscape) and (max-width: 1024px) and (max-height: 600px))) {
+  @layer radarDesktopThemePriority {
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body :is(header.site-header-clean .brand-logo,#d05About .d05-logo) {
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23001F7A'/%3E%3Crect x='16' y='16' width='30' height='30' rx='6' fill='%23FFFFFF'/%3E%3Crect x='54' y='16' width='30' height='30' rx='6' fill='%23FFFFFF'/%3E%3Crect x='16' y='54' width='30' height='30' rx='6' fill='%23FFFFFF'/%3E%3Crect x='54' y='54' width='30' height='30' rx='6' fill='%23FF7A00'/%3E%3Cpath d='M76 62 H62 V76 H76 M62 69 H73' fill='none' stroke='%23001F7A' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat #001F7A !important;
+      color: transparent !important; -webkit-text-fill-color: transparent !important;
+      text-shadow: none !important; box-shadow: none !important; border-color: transparent !important;
+    }
+  }
+}
