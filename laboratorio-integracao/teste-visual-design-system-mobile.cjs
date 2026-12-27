@@ -83,5 +83,29 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    }
    await p.close();
   }
+  // R319 — same painted face for catalogue/ranking/market controls.
+  const controlsMarkup='<main id="v877-stage"><section id="sec-fundos"><div id="fundFilterShell"><div class="fund-primary-toolbar-v217"><div class="fund-search-main"><input id="searchInput" placeholder="Nome, SIART, CNPJ ou benchmark"></div><div id="mc862Toolbar"><button id="mc862Toggle" aria-expanded="false">Filtros<span class="mc167-filter-count">1</span></button><button class="mc868-trigger">12 meses</button></div><div id="radarQuickFiltersR229"><button id="mc119QuickExclusion" aria-pressed="true">Sem monoação/FMP</button><button id="mc135Auto" aria-pressed="false"><span class="mc135-label">Mov. automática</span><span id="mc135AutoCount">13</span></button></div><div id="mc862Status"><span>193 fundos</span><button id="mc862Clear">Limpar</button><div id="mc120View"><button aria-pressed="false">▦</button><button aria-pressed="true">≡</button></div></div></div></div></section><div id="r144Periods"><div class="r144-period-grid"><button aria-pressed="true">Mês</button><button>12M</button></div></div><button id="mm142PickerTrigger">Ouro R$/g</button></main>';
+  for(const width of [360,390,430]){
+   const p=await browser.newPage({viewport:{width,height:820},isMobile:true,hasTouch:true});await p.route('**/*',r=>r.abort());
+   await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>'+controlsMarkup+'</body></html>');
+   await p.evaluate(cls=>{const r=document.documentElement;r.className=cls;r.setAttribute('data-mobile-foundation-v932860','');r.setAttribute('data-mobile-catalog-v932862','');r.dataset.v875View='catalogo';},originalClass);
+   await p.addStyleTag({content:roleCss});
+   for(const content of [...cssFiles,...[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).filter(s=>/mc862Toolbar|mc135Auto|fund-search-main|r144-period-grid/.test(s))])await p.addStyleTag({content});
+   for(const [name,pref] of presets){
+    const state=await p.evaluate(({props,dataset})=>{
+     const r=document.documentElement;Object.assign(r.dataset,dataset);for(const [k,v] of Object.entries(props))r.style.setProperty(k,v,'important');
+     const q=s=>document.querySelector(s),parse=c=>c.match(/[\d.]+/g).map(Number),hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+     const face=s=>{const e=q(s),st=getComputedStyle(e,'::before'),el=getComputedStyle(e);return {height:parseFloat(el.minHeight),top:st.top,radius:st.borderRadius,bg:parse(st.backgroundColor).slice(0,3),border:el.borderTopWidth};};
+     return {filter:face('#mc862Toggle'),sort:face('.mc868-trigger'),auto:face('#mc135Auto'),period:face('#r144Periods button'),picker:face('#mm142PickerTrigger'),icon:face('#mc120View button'),expectedPrimary:hex(props['--radar-primary']),expectedNeutral:hex(props['--radar-control']),searchRadius:getComputedStyle(q('.fund-search-main')).borderRadius,switchHeight:parseFloat(getComputedStyle(q('#mc119QuickExclusion')).minHeight)};
+    },tokens(pref));
+    for(const f of [state.filter,state.sort,state.auto,state.picker]){assert.ok(f.height>=44,name+' '+width+' touch');assert.equal(f.top,'5px');assert.equal(f.radius,'7px');assert.equal(f.border,'0px');}
+    assert.deepEqual(state.filter.bg,state.expectedPrimary,name+' active filter');
+    assert.deepEqual(state.sort.bg,state.expectedNeutral,name+' neutral sort');
+    assert.deepEqual(state.auto.bg,state.expectedNeutral,name+' automatic filter');
+    assert.equal(state.period.top,'7px');assert.equal(state.icon.top,'6px');assert.equal(state.searchRadius,'7px');assert.ok(state.switchHeight>=44);
+    console.log('geometry',name,width,'PASS');
+   }
+   await p.close();
+  }
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});

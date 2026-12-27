@@ -55,10 +55,10 @@ const mobileAssets=[...index.matchAll(/mobile-[\w-]+\.js\?v=R(\d+)/g)].map(m=>Nu
 assert.ok(mobileAssets.length>0,'Nenhuma revisão de recurso mobile identificada');
 assert.ok(Number(release[1])>=Math.max(...mobileAssets),'Revisão publicada inferior à revisão dos recursos mobile');
 // Shared R317 geometry: smaller painted faces, unchanged touch target, mobile-only scope.
-const geometry=index.match(/<style id="radar-mobile-geometry-r317">([\s\S]*?)<\/style>/)?.[1];
-assert.ok(geometry,'Camada de geometria mobile R317 ausente');
+const geometry=index.match(/<style id="radar-mobile-geometry-r319">([\s\S]*?)<\/style>/)?.[1];
+assert.ok(geometry,'Camada de geometria mobile R319 ausente');
 assert.match(geometry,/@media \(max-width:820px\),/);
-for(const [token,px] of Object.entries({touch:44,'nav-visual':34,'period-visual':30,'action-visual':34,'icon-visual':32,'currency-visual':28,'search-h':44,'radius':7,'gap':4})){
+for(const [token,px] of Object.entries({touch:44,'nav-visual':34,'filter-visual':34,'primary-visual':40,'period-visual':30,'action-visual':34,'icon-visual':32,'currency-visual':28,'search-h':44,'radius':7,'gap':4})){
  assert.ok(geometry.includes('--mds-'+token+':'+px+'px!important'),'Geometria divergente: '+token);
 }
 assert.match(geometry,/inset:calc\(\(var\(--mds-touch\) - var\(--mds-action-visual\)\)\/2\)/);
@@ -68,5 +68,5 @@ assert.ok(Number(release[1])>=317);
 const catalogCss=fs.readFileSync('mobile-catalog-v932862.css','utf8');
 assert.match(catalogCss,/#mc868Dialog\[data-mc871-sort\] \.mc870-direction\{flex:none;background:transparent;border-color:var\(--radar-divider/);
 assert.match(geometry,/#mc868Dialog :is\(\.mc868-panel,\.mc868-body,\.mc870-direction,[^}]+background:transparent!important/);
-assert.ok(Number(release[1])>=318);
+assert.ok(Number(release[1])>=319);
 console.log(JSON.stringify({status:'PASS',palettes:result.count,minTextContrast:result.worst,minActionContrast:result.worstInk,bootParity:'main/CVM',desktop:'no mobile tokens',referenceCases:6},null,2));
