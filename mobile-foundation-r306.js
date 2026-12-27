@@ -216,6 +216,8 @@ function setCatalogPreference(v){
 }
 function openAppearance(){
  if(!mq.matches||appearanceDialog?.open)return;
+ // Native close events may be queued: remove the previous closed sheet before reopening.
+ if(appearanceDialog){appearanceDialog.remove();appearanceDialog=null;}
  const d=document.createElement('dialog');d.id='radarAppearanceR199';d.setAttribute('aria-labelledby','radarAppearanceTitle');d.setAttribute('aria-modal','true');
  const opts=o=>Object.entries(o).map(([k,v])=>'<option value="'+k+'">'+v[0]+'</option>').join('');
  const labels={original:'Original · Azul Gelo',modern:'Modern · Azul Safira',private:'Private · Grafite e dourado',caixa:'CAIXA Dark · Azul, branco e laranja',classic:'CAIXA Classic · Azul, branco e laranja'};
