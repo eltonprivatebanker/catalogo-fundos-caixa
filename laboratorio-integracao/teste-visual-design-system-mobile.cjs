@@ -22,7 +22,7 @@ const markup='<main id="v877-stage"><section id="sec-fundos"><div id="mobileFund
 const cssFiles=['style-v767.css','mobile-foundation-v932860.css','mobile-catalog-v932862.css'].map(p=>fs.readFileSync(p,'utf8'));
 const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).filter(s=>/fund-card-perf|fund-code-chip|fund-card-mobile|mc871-risk/.test(s));
 (async()=>{
- const browser=await chromium.launch({channel:'chrome',headless:true});
+ const browser=await chromium.launch({...(process.env.RADAR_CHROME_PATH?{executablePath:process.env.RADAR_CHROME_PATH}:{channel:'chrome'}),headless:true});
  try{
   for(const width of [360,390,430]){
    const p=await browser.newPage({viewport:{width,height:820},isMobile:true,hasTouch:true});await p.route('**/*',r=>r.abort());
@@ -130,6 +130,44 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
      for(const row of result.rows){assert.ok(row.height>=44);assert.equal(row.top,'5px');assert.deepEqual(row.bg,row.pressed?state.soft:state.control,name+' row background');assert.deepEqual(row.fg,row.pressed?state.accent:state.text,name+' row text');}
     }
     console.log('ranking sheet',name,width,'PASS');
+   }
+   await p.close();
+  }
+  // R321 — run the actual chart renderer with current parameters and test both halves.
+  const inflationMarkup='<main id="v877-stage"><section id="sec-graficos"><div id="iv58CurrentGrid"><section id="inflationOverviewV932856" data-status="above"><div class="iv56-kpis"><div class="iv56-primary"><span>12 meses</span><strong>4,82%</strong></div><div><span>No mês</span><strong>0,36%</strong></div><div><span>Meta de inflação</span><strong>3,00%</strong><small>Teto: 4,50%</small></div></div><div id="ivMetaGaugeV932811"></div></section></div><article id="mobileIpcaMetaV400"><div class="econ-meta-band-v378"><span class="econ-meta-item-v680"><b>1,50%</b></span><span class="econ-meta-item-v680"><b>3,00%</b></span><span class="econ-meta-item-v680"><b>4,50%</b></span></div><div id="econSparkMetaV367"></div></article></section></main>';
+  for(const width of [360,390,430,1280]){
+   const mobile=width<821,p=await browser.newPage({viewport:{width,height:820},isMobile:mobile,hasTouch:mobile});
+   await p.route('**/*',r=>r.abort());
+   await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>'+inflationMarkup+'</body></html>');
+   await p.evaluate(({cls,mobile})=>{const r=document.documentElement;r.className=cls;if(mobile)r.setAttribute('data-mobile-foundation-v932860','');r.dataset.v875View='mercado';r.dataset.v875Market='juros';window.econRenderIpcaBarsV378=()=>{};window.econRenderMetaVersusMetaV379=()=>{};},{cls:originalClass,mobile});
+   await p.addStyleTag({content:roleCss});
+   for(const content of [...cssFiles,...[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).filter(s=>/iv-chart|iv-gauge|iv321|inflationOverviewV932856/.test(s))])await p.addStyleTag({content});
+   await p.addScriptTag({content:fs.readFileSync('inflacao-v932823.js','utf8')});
+   for(const [name,pref] of (mobile?presets:presets.slice(0,1))){
+    const state=await p.evaluate(({props,dataset})=>{
+     const r=document.documentElement;Object.assign(r.dataset,dataset);for(const [k,v] of Object.entries(props))r.style.setProperty(k,v,'important');
+     const rows=Array.from({length:36},(_,i)=>({DataReferencia:new Date(Date.UTC(2023,11+i,1)).toISOString().slice(0,10),Inflacao12Meses:i===35?4.82:3.5+(i%7)*.29}));
+     const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+     return [12,24,36].map(range=>{
+      window.econRenderMetaVersusMetaV379('econSparkMetaV367',rows,range);
+      const bands=all('.iv321-chart-band'),gauge=all('.iv321-gauge-band');
+      return {range,bands:bands.map(e=>({fill:getComputedStyle(e).fill,y:+e.getAttribute('y'),height:+e.getAttribute('height')})),gauge:gauge.map(e=>({fill:getComputedStyle(e).backgroundColor,width:parseFloat(e.style.width),left:parseFloat(e.style.left)})),legend:q('.iv321-values')?.textContent,history:q('#econSparkMetaV367 .iv321-legend')?.textContent,svgLegacy:!!q('.iv-band'),trackLegacy:!!q('.iv-gauge-track'),dots:all('.iv-dot').length,center:q('.iv321-target-line')?getComputedStyle(q('.iv321-target-line')).strokeWidth:null,status:q('.iv-gauge-message')?.textContent,overflows:all('.iv321-legend').some(e=>e.scrollWidth>e.clientWidth+1)};
+     });
+    },tokens(pref));
+    for(const result of state){
+     assert.equal(result.dots,result.range);assert.match(result.status,/0,32 p.p./);
+     if(!mobile){assert.ok(result.svgLegacy&&result.trackLegacy&&!result.bands.length&&!result.gauge.length);continue;}
+     assert.equal(result.bands.length,2);assert.equal(result.gauge.length,2);
+     assert.notEqual(result.bands[0].fill,result.bands[1].fill,name+' distinct band colors');
+     assert.notEqual(result.gauge[0].fill,result.gauge[1].fill);
+     assert.ok(Math.abs(result.bands[0].height-result.bands[1].height)<.001);
+     assert.ok(Math.abs(result.bands[1].y+result.bands[1].height-result.bands[0].y)<.001);
+     assert.ok(Math.abs(result.gauge[0].width-result.gauge[1].width)<.001);
+     assert.match(result.legend,/Piso 1,50%−1,50 p.p./);assert.match(result.legend,/Meta 3,00%/);assert.match(result.legend,/Teto 4,50%\+1,50 p.p./);
+     assert.match(result.history,/Faixa inferior−1,50 p.p./);assert.match(result.history,/Faixa superior\+1,50 p.p./);
+     assert.equal(result.center,'2.2px');assert.equal(result.overflows,false);
+    }
+    console.log('inflation bands',name,width,'PASS');
    }
    await p.close();
   }
