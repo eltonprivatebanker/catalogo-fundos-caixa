@@ -1706,7 +1706,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R332" data-date="2026-12-27"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R333" data-date="2026-12-27"/>
 <meta name="radar-desktop-release" content="1.0.0" data-revision="D53" data-date="2026-12-20"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
@@ -9182,15 +9182,16 @@ html[data-radar-native] .radar-ref{display:block!important;white-space:nowrap;fo
  };
  var current='inicio',sub='indicadores',checking=false;
  // V932.8.75 — only mobile: native history entries for route changes.
- var mobileHistoryMq=window.matchMedia('(max-width:820px)'),mobileEntry=null,mobileSerial=0,mobilePositions=new Map(),mobileRestore=0,mobileRestoring=false,mobileOverlay=null,mobileBackPending=false;
+ var mobileHistoryMq=window.matchMedia('(max-width:820px)'),mobileEntry=null,mobileSerial=0,mobilePositions=new Map(),mobileRestore=0,mobileRestoring=false,mobileOverlay=null,mobileBackPending=false,mobileOverlayFactories=new Map();
  var mobileSession=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),mobileScrollMode=null;
  function mobileManualScroll(){if(mobileScrollMode!==null)return;try{mobileScrollMode=history.scrollRestoration;history.scrollRestoration='manual';}catch(e){}}
  function mobileResetScrollMode(){if(mobileScrollMode===null)return;try{history.scrollRestoration=mobileScrollMode;}catch(e){}mobileScrollMode=null;}
  function mobileKey(){return mobileSession+'-'+(++mobileSerial);}
  function mobileRoute(){return window.__routesV932825.url(current,sub);}
  function mobileState(){return history.state&&typeof history.state==='object'?history.state:{};}
- function mobileWrite(mode,key,hash,overlay){
-  var state=Object.assign({},mobileState(),{v932875:{key:key,route:hash,overlay:overlay||null}});
+ function mobileWrite(mode,key,hash,overlay,back){
+  var prev=mobileState().v932875;
+  var state=Object.assign({},mobileState(),{v932875:{key:key,route:hash,overlay:overlay||null,back:typeof back==='boolean'?back:!!(prev?.key===key&&prev?.back)}});
   try{history[mode](state,'',hash);return true;}catch(e){return false;}
  }
  function mobileRemember(){
@@ -9230,9 +9231,9 @@ html[data-radar-native] .radar-ref{display:block!important;white-space:nowrap;fo
   if(!mobileEntry){mobileInitialize(old?.route||location.hash||'#catalogo');}
   var key=mobileKey();
   // If a modal is open, reuse its temporary entry instead of adding a redundant step.
-  var method=old?.overlay?'replaceState':'pushState';
+  var method=mode==='replace-root'?'replaceState':old?.overlay&&mode!=='from-overlay'?'replaceState':'pushState';
   mobileDismissOverlay();mobileBackPending=false;
-  if(mobileWrite(method,key,next,null)){mobileEntry=key;mobilePositions.set(key,0);}
+  if(mobileWrite(method,key,next,null,mode!=='replace-root')){mobileEntry=key;mobilePositions.set(key,0);}
   else mobileInitialize(next);
  }
  function mobileTravel(){
@@ -9243,18 +9244,31 @@ html[data-radar-native] .radar-ref{display:block!important;white-space:nowrap;fo
   var hash=window.__routesV932825.url(route[0],route[1]||'indicadores'),mark=mobileState().v932875;
   mobileDismissOverlay();
   var key=mark&&mark.route===hash&&typeof mark.key==='string'?mark.key:mobileKey();
-  if(!mark||mark.route!==hash||mark.overlay||location.hash!==hash)mobileWrite('replaceState',key,hash,null);
+  var restore=mark?.route===hash&&mobileOverlayFactories.get(mark.overlay);
+  if(!mark||mark.route!==hash||(mark.overlay&&!restore)||location.hash!==hash)mobileWrite('replaceState',key,hash,null);
   mobileEntry=key;
   if(hash!==mobileRoute())navigate(route[0],route[1]||null,false);
   mobileRestorePosition(key);
+  if(restore){try{restore();}catch(e){}if(!mobileOverlay)mobileWrite('replaceState',key,hash,null);}
  }
  window.__mobileHistoryV932875={
-  open:function(id,close){
+  open:function(id,close,restore){
    if(!mobileHistoryMq.matches||mobileOverlay||mobileBackPending||typeof close!=='function')return false;
+   if(typeof restore==='function')mobileOverlayFactories.set(id,restore);
    if(!mobileEntry)mobileInitialize(mobileRoute());
-   mobileRemember();
-   if(!mobileWrite('pushState',mobileEntry,mobileRoute(),id))return false;
+   var mark=mobileState().v932875;
+   if(mark?.key!==mobileEntry||mark?.route!==mobileRoute()||mark?.overlay!==id){
+    mobileRemember();
+    if(!mobileWrite('pushState',mobileEntry,mobileRoute(),id))return false;
+   }
    mobileOverlay={id:id,close:close};return true;
+  },
+  back:function(){
+   if(!mobileHistoryMq.matches)return false;
+   if(mobileBackPending)return true;
+   if(mobileState().v932875?.back||mobileState().v932875?.overlay){mobileBackPending=true;history.back();return true;}
+   if(current!=='catalogo'){navigate('catalogo',null,'replace-root');return true;}
+   return false;
   },
   close:function(id){
    if(!mobileOverlay||mobileOverlay.id!==id)return;
@@ -9267,9 +9281,10 @@ html[data-radar-native] .radar-ref{display:block!important;white-space:nowrap;fo
  window.addEventListener('scroll',function(){if(mobileHistoryMq.matches)mobileRemember();},{passive:true});
  window.addEventListener('popstate',mobileTravel);
  mobileHistoryMq.addEventListener('change',function(){
-  if(!mobileHistoryMq.matches){mobileDismissOverlay();mobileStopRestore();mobileResetScrollMode();mobileEntry=null;mobileBackPending=false;return;}
+  if(!mobileHistoryMq.matches){document.getElementById('mobileSourcesBackR333')?.remove();mobileDismissOverlay();mobileStopRestore();mobileResetScrollMode();mobileEntry=null;mobileBackPending=false;return;}
   if(current==='inicio'){navigate('catalogo',null,'initial');return;}
   mobileInitialize(mobileRoute());mobileRemember();
+  if(current==='fontes')navigate('fontes',null,false);
  });
  var navId={'sec-kpi':'inicio','sec-fundos':'catalogo','comparWorkspaceV723':'comparador','rankingsSection':'rankings',
  'sec-mercado':'mercado','sec-dolar':'mercado','sec-focus':'mercado','sec-graficos':'mercado','siteSources':'fontes'};
@@ -9531,7 +9546,7 @@ html[data-radar-native] .radar-ref{display:block!important;white-space:nowrap;fo
      if(sub==='curva'){var historyPanel=by('diHistoryDetailsV719');if(historyPanel)historyPanel.open=true;}
    }
   }
-  if(current==='fontes'){mark('siteSources',true,'block');var sources=by('siteSources');if(sources)sources.hidden=false;var disclosure=by('footerDisclaimer');if(disclosure&&disclosure.tagName!=='DETAILS')disclosure.open=true;}
+  if(current==='fontes'){if(mobile){var backButton=by('mobileSourcesBackR333');if(!backButton){backButton=document.createElement('button');backButton.id='mobileSourcesBackR333';backButton.type='button';backButton.textContent='← Voltar';backButton.addEventListener('click',function(){window.__mobileHistoryV932875.back();});by('fontes')?.querySelector('.src-heading')?.prepend(backButton);}}mark('siteSources',true,'block');var sources=by('siteSources');if(sources)sources.hidden=false;var disclosure=by('footerDisclaimer');if(disclosure&&disclosure.tagName!=='DETAILS')disclosure.open=true;}
   // D47: preparar a interface do Catálogo desktop na mesma tarefa de navegação,
   // antes de expor o módulo. Sem chamadas de rede ou novo applyFilter().
   if(current==='catalogo'&&!mobile&&window.__desktopD06Active?.()===true&&
@@ -9718,7 +9733,7 @@ html[data-radar-native] .radar-ref{display:block!important;white-space:nowrap;fo
   createPanels();
   unifyWorkspace();
   window.addEventListener('click',clickCapture,true);
-  window.__openSourcesV932826=function(){navigate('fontes',null,true);};
+  window.__openSourcesV932826=function(mode){navigate('fontes',null,mobileHistoryMq.matches&&mode==='from-overlay'?'from-overlay':true);};
   window.__radarNavigateR220=function(page){if(mobileHistoryMq.matches&&['catalogo','comparador','rankings','mercado'].includes(page))navigate(page,page==='mercado'?'indicadores':null,true);};
    window.addEventListener('resize',function(){v884NormalizeCatalog();v885NormalizeComparator();normalizeMarketShellV932855();},{passive:true});
   var initial=window.__routesV932825.resolve(location.hash)||[mobileHistoryMq.matches?'catalogo':'inicio'];
@@ -13595,7 +13610,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 
 <!-- V932.8.60: camada mobile independente; desktop continua V932.8.59. -->
-<link rel="stylesheet" href="mobile-foundation-v932860.css?v=932860" media="(max-width:820px)">
+<link rel="stylesheet" href="mobile-foundation-v932860.css?v=R333" media="(max-width:820px)">
 <link rel="stylesheet" href="mobile-home-v932861.css?v=932874" media="(max-width:820px)">
 <script id="mobile-foundation-loader-v932860">
 (function(){
@@ -13605,7 +13620,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(loaded||!mq.matches)return;
   loaded=true;
   const script=document.createElement('script');
-  script.src='mobile-foundation-r306.js?v=R331';
+  script.src='mobile-foundation-r306.js?v=R333';
   script.onerror=function(){loaded=false;script.remove();if(++attempts<=2)setTimeout(load,800*attempts);};
   document.head.appendChild(script);
  }

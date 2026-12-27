@@ -239,9 +239,9 @@ function openAppearance(){
  d.querySelectorAll('[data-catalog]').forEach(b=>b.addEventListener('click',()=>{setCatalogPreference(b.dataset.catalog);syncPrefs();}));
  d.querySelector('[data-reset]').addEventListener('click',()=>{Object.assign(appearance,presets.original,{density:'balanced'});setCatalogPreference('cards');saveAppearance();syncPrefs();});
  d.querySelectorAll('[data-close],[data-done]').forEach(b=>b.addEventListener('click',()=>d.close()));
- d.addEventListener('close',()=>{d.remove();if(appearanceDialog===d)appearanceDialog=null;});
+ d.addEventListener('close',()=>{d.remove();if(appearanceDialog===d){appearanceDialog=null;window.__mobileHistoryV932875?.close('appearance');}});
  d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});
- if(typeof d.showModal==='function')d.showModal();else{d.remove();appearanceDialog=null;}
+ if(typeof d.showModal==='function'){d.showModal();window.__mobileHistoryV932875?.open('appearance',()=>{if(d.open)d.close();},openAppearance);}else{d.remove();appearanceDialog=null;}
 }
 
 const icon=p=>'<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
@@ -378,9 +378,9 @@ function openAboutR182(){
    if(taps>=5){setTechnical(true);}
   });
   q('.ra182-close').addEventListener('click',()=>d.close());
-  q('.ra182-sources').addEventListener('click',e=>{e.preventDefault();d.close();if(typeof window.__openSourcesV932826==='function')window.__openSourcesV932826();else location.hash='fontes';});
+  q('.ra182-sources').addEventListener('click',e=>{e.preventDefault();if(typeof window.__openSourcesV932826==='function'){window.__openSourcesV932826('from-overlay');if(d.open)d.close();}else{d.close();location.hash='fontes';}});
   d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});
-  d.addEventListener('close',()=>{aboutRequest?.abort();aboutRequest=null;setTechnical(false);});
+  d.addEventListener('close',()=>{if(d.open)return;window.__mobileHistoryV932875?.close('about');aboutRequest?.abort();aboutRequest=null;setTechnical(false);});
   async function check(){
    if(aboutRequest)return;
    const btn=q('.ra182-check-btn'),state=q('.ra182-state'),update=q('.ra182-update');
@@ -408,7 +408,7 @@ function openAboutR182(){
   d.addEventListener('close',()=>{q('.ra182-check-btn').disabled=false;q('.ra182-tech-server strong').textContent='—';q('.ra182-state').dataset.status='';q('.ra182-state').textContent='Verifique se há uma versão mais recente.';q('.ra182-update').hidden=true;});
  }
  const gestureInfo=document.getElementById('radarSwipeDiagnosticR220');if(gestureInfo)gestureInfo.textContent=swipeStatus;
- if(typeof aboutDialog.showModal==='function'){aboutDialog.showModal();aboutDialog.dispatchEvent(new Event('ra196-open'));}else if(typeof window.__openSourcesV932826==='function')window.__openSourcesV932826();
+ if(typeof aboutDialog.showModal==='function'){aboutDialog.showModal();const d=aboutDialog;window.__mobileHistoryV932875?.open('about',()=>{if(d.open)d.close();},openAboutR182);aboutDialog.dispatchEvent(new Event('ra196-open'));}else if(typeof window.__openSourcesV932826==='function')window.__openSourcesV932826();
 }
 
 /* R221 — classifica o movimento antes de registrar diagnóstico; controles reais protegidos. */

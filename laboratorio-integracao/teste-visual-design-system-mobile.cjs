@@ -332,6 +332,47 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    assert.equal(await p.locator('#radarCatalogDataR332').isVisible(),false);
    console.log('R332 catalog loading, unavailable and real empty state PASS');await p.close();
   }
+  // R333 — exercise native history with the actual mobile router and About dialog.
+  {
+   const p=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+   const html='<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="radar-app-release" content="1.0.0" data-revision="R333" data-date="2026-12-27"></head><body><button id="about">Sobre</button><button id="rankings">Rankings</button><button id="market">Mercado</button></body></html>';
+   await p.route('**/*',r=>r.fulfill({contentType:'text/html',body:html}));
+   await p.goto('https://radar.test/');
+   const controller=index.slice(index.indexOf('var mobileHistoryMq='),index.indexOf('var navId='));
+   const about=foundation.slice(foundation.indexOf('function readReleaseR182('),foundation.indexOf('/* R221'));
+   const sourceRoute=index.match(/window\.__openSourcesV932826=function\(mode\)\{[^\n]+/)[0];
+   await p.addScriptTag({content:`
+    var current='catalogo',sub='indicadores';
+    window.__routesV932825={url:p=>'#'+p,resolve:h=>h? [h.slice(1)]:null};
+    function navigate(page,market,mode){if(mode&&mode!=='initial'){mobileRemember();mobileStopRestore();}const changed=page!==current;current=page;document.body.dataset.route=page;if(mode)mobileNavigateHistory(mobileRoute(),mode,changed);}
+    `+controller+';'+sourceRoute+';'+`
+    const mq=mobileHistoryMq;let aboutDialog=null,aboutRequest=null,swipeStatus='Teste';
+    `+about+`
+    document.getElementById('about').onclick=openAboutR182;
+    document.getElementById('rankings').onclick=()=>navigate('rankings',null,true);
+    document.getElementById('market').onclick=()=>navigate('mercado',null,true);
+    navigate('catalogo',null,'initial');
+   `});
+   await p.locator('#about').click();
+   await p.waitForFunction(()=>history.state?.v932875?.overlay==='about'&&document.querySelector('#radarAboutR182')?.open);
+   await p.locator('.ra182-sources').click();
+   await p.waitForFunction(()=>location.hash==='#fontes'&&!document.querySelector('#radarAboutR182')?.open);
+   await p.evaluate(()=>window.__mobileHistoryV932875.back());
+   await p.waitForFunction(()=>location.hash==='#catalogo'&&history.state?.v932875?.overlay==='about'&&document.querySelector('#radarAboutR182')?.open);
+   await p.evaluate(()=>history.forward());
+   await p.waitForFunction(()=>location.hash==='#fontes'&&!document.querySelector('#radarAboutR182')?.open);
+   await p.evaluate(()=>history.back());
+   await p.waitForFunction(()=>document.querySelector('#radarAboutR182')?.open);
+   await p.keyboard.press('Escape');
+   await p.waitForFunction(()=>location.hash==='#catalogo'&&!history.state?.v932875?.overlay&&!document.querySelector('#radarAboutR182')?.open);
+   await p.locator('#rankings').click();await p.locator('#market').click();
+   await p.waitForFunction(()=>location.hash==='#mercado');
+   await p.evaluate(()=>history.back());await p.waitForFunction(()=>location.hash==='#rankings'&&document.body.dataset.route==='rankings');
+   await p.evaluate(()=>history.back());await p.waitForFunction(()=>location.hash==='#catalogo'&&document.body.dataset.route==='catalogo');
+   await p.locator('#about').click();await p.locator('.ra182-close').click();
+   await p.waitForFunction(()=>!history.state?.v932875?.overlay&&!document.querySelector('#radarAboutR182')?.open);
+   console.log('R333 mobile native history, About, sources, back/forward and close PASS');await p.close();
+  }
   // R331 — real appearance markup: geometry, semantic selection, persistence, interactions.
   const appearanceSource=foundation.slice(foundation.indexOf('function saveAppearance(){'),foundation.indexOf('const icon=p=>'));
   for(const [width,height] of [[320,640],[360,640],[390,844],[430,900]]){
