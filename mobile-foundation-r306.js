@@ -192,7 +192,7 @@ function scheduleClassicColors(){
  if(classicJob||root.dataset.radarColorMode!=='light'||!mq.matches)return;
  const run=deadline=>{
   classicJob=0;if(root.dataset.radarColorMode!=='light'||!mq.matches)return;
-  const sheets=Array.from(document.styleSheets).filter(s=>s.ownerNode?.isConnected&&!s.ownerNode.hasAttribute('data-r305-classic-clone')&&s.ownerNode.id!=='radar-caixa-r305'&&s.ownerNode.id!=='radar-mobile-design-r309'&&s.ownerNode.id!=='radar-mobile-classic-r315'&&!classicMapped.has(s));
+  const sheets=Array.from(document.styleSheets).filter(s=>s.ownerNode?.isConnected&&!s.ownerNode.hasAttribute('data-r305-classic-clone')&&s.ownerNode.id!=='radar-caixa-r305'&&s.ownerNode.id!=='radar-mobile-design-r309'&&s.ownerNode.id!=='radar-mobile-classic-r315'&&s.ownerNode.id!=='radar-mobile-geometry-r320'&&!classicMapped.has(s));
   let count=0;
   for(const sheet of sheets){
    classicMapped.add(sheet);try{const rules=sheet.cssRules;if(rules?.length){const css=classicRules(rules);if(css){const clone=document.createElement('style');clone.setAttribute('data-r305-classic-clone','');clone.media='(max-width:820px)';clone.textContent=css;sheet.ownerNode.after(clone);}}}catch(_){}

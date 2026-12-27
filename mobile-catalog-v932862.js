@@ -42,7 +42,7 @@ function restoreCopy(){
 }
 function active(){return mq.matches&&root.dataset.v875View==='catalogo';}
 function change(el,value){if(!el)return;el.value=value;el.dispatchEvent(new Event('change',{bubbles:true}));}
-function open(value){shell?.toggleAttribute('data-mc862-open',value);toggle?.setAttribute('aria-expanded',String(value));}
+function open(value){shell?.toggleAttribute('data-mc862-open',value);toggle?.setAttribute('aria-expanded',String(value));if(filterFooter)filterFooter.hidden=!value;}
 // V932.8.117 — exclusões independentes da análise, somente mobile.
 let exclusionBox=null,quickExclusion=null,autoQuick=null;
 const autoSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"/></svg>';
@@ -125,7 +125,7 @@ function filterCount(){
 // O botão apenas conclui a edição e recolhe o painel.
 function mountFilterFooter(){
  if(filterFooter)return;
- filterFooter=document.createElement('div');filterFooter.id='mc867FilterFooter';
+ filterFooter=document.createElement('div');filterFooter.id='mc867FilterFooter';filterFooter.hidden=!shell.hasAttribute('data-mc862-open');
  filterFooter.innerHTML='<button type="button" id="mc867FilterClear">Limpar filtros</button><button type="button" id="mc867FilterApply">Aplicar filtros</button>';
  shell.append(filterFooter);filterApply=$('mc867FilterApply');
  $('mc867FilterClear').addEventListener('click',()=>{

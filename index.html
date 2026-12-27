@@ -504,7 +504,7 @@ applyAppearance(true);
 
   /* R323 — shared compact action footer, flat ranking selection sheets, staged advanced filters. */
   html[data-mobile-foundation-v932860] {--mds-footer-visual:34px;--mds-footer-font:13px}
-  html[data-mobile-foundation-v932860] :is(#mr889Sheet#mr889Sheet#mr889Sheet .mr889-sheet-actions,#mr893Advanced .r323-filter-actions,#mc868Dialog .mc868-footer,#mc876Dialog footer,#mc867FilterFooter) {
+  html[data-mobile-foundation-v932860] :is(#mr889Sheet#mr889Sheet#mr889Sheet .mr889-sheet-actions,#mr893Advanced .r323-filter-actions,#mc868Dialog .mc868-footer,#mc876Dialog footer,#fundFilterShell[data-mc862-open]>#mc867FilterFooter) {
     display:flex!important;flex-direction:row!important;justify-content:space-between!important;align-items:center!important;gap:8px!important;
     grid-template-columns:none!important;padding:4px 0 0!important;margin:0!important;border:0!important;border-top:1px solid var(--radar-divider)!important;background:transparent!important;flex:none!important;
   }
@@ -559,6 +559,27 @@ applyAppearance(true);
   html[data-mobile-foundation-v932860] #mr893Advanced button:focus-visible,html[data-mobile-foundation-v932860] #mr893Advanced input:focus-visible{outline:2px solid var(--radar-accent)!important;outline-offset:-2px!important}
   html[data-mobile-foundation-v932860] #mr887 .mr893-main-filters .mr893-extra[data-r194-active=false]:not([aria-expanded=true]){--mds-face-bg:var(--radar-surface);--mds-face-border:var(--radar-accent-border);color:var(--radar-accent)!important}
   html[data-mobile-foundation-v932860] #mr887 .mr893-main-filters .mr893-extra::after{content:none!important;display:none!important}
+  /* R327 — authoritative action surfaces. Native state, not legacy paint, decides visibility. */
+  html[data-mobile-foundation-v932860] #fundFilterShell:not([data-mc862-open])>#mc867FilterFooter,
+  html[data-mobile-foundation-v932860] #fundFilterShell>#mc867FilterFooter[hidden]{display:none!important}
+  html[data-mobile-foundation-v932860] #mobileFundCards#mobileFundCards .fund-card-list-actions,
+  html[data-mobile-foundation-v932860] #mobileFundCards#mobileFundCards .fund-card-docs-list{gap:var(--mds-gap)!important}
+  html[data-mobile-foundation-v932860] #mobileFundCards#mobileFundCards :is(.fund-card-list-actions,.fund-card-docs-list)>:is(a,button):not([hidden]){
+    box-sizing:border-box!important;min-height:var(--mds-touch)!important;height:auto!important;max-height:none!important;
+    border:1px solid var(--radar-border)!important;border-radius:var(--mds-radius)!important;
+    background:var(--radar-surface)!important;background-image:none!important;color:var(--radar-accent)!important;
+    box-shadow:none!important;text-decoration:none!important;opacity:1!important;transition:none!important;
+    font-size:var(--mds-compact-font,12px)!important;line-height:1.25!important;font-weight:600!important
+  }
+  html[data-mobile-foundation-v932860] #mobileFundCards#mobileFundCards .fund-card-list-actions>.mc862Compare[aria-pressed=true]{
+    border-color:var(--radar-accent-border)!important;background:var(--radar-accent-soft)!important;color:var(--radar-accent)!important
+  }
+  html[data-mobile-foundation-v932860] #mobileFundCards#mobileFundCards :is(.fund-card-list-actions,.fund-card-docs-list)>:is(a,button)[hidden]{display:none!important}
+  html[data-mobile-foundation-v932860] #mobileFundCards#mobileFundCards :is(.fund-card-list-actions,.fund-card-docs-list)>:is(a,button):focus-visible{outline:2px solid var(--radar-accent)!important;outline-offset:-2px!important}
+  html[data-mobile-foundation-v932860] #mobileFundCards#mobileFundCards :is(.fund-card-list-actions,.fund-card-docs-list)>:is(a,button):disabled{opacity:.55!important}
+  html[data-mobile-foundation-v932860] #mobileFundCards#mobileFundCards .fund-card-list-expanded{background:var(--radar-surface)!important;color:var(--radar-text)!important;border-color:var(--radar-divider)!important}
+  html[data-mobile-foundation-v932860] #mobileFundCards#mobileFundCards .fund-card-list-expanded :is(.mc863-section,.fund-card-docs-list){background:transparent!important;border-color:var(--radar-divider)!important}
+  html[data-mobile-foundation-v932860] #mobileFundCards#mobileFundCards .fund-card-list-expanded .mc863-section{color:var(--radar-accent)!important;box-shadow:none!important}
   /* R326 — shared flat selection sheet across Catalog, Compare and Rankings; sorting retains its grid. */
   html[data-mobile-foundation-v932860] :is(#mc868Dialog#mc868Dialog:not([data-mc871-sort]),#mc876Dialog#mc876Dialog){
     box-sizing:border-box!important;position:fixed!important;inset:auto 0 0!important;width:100%!important;max-width:540px!important;max-height:calc(90dvh - env(safe-area-inset-top,0px))!important;height:auto!important;margin:0 auto!important;padding:0!important;background:var(--radar-surface)!important;color:var(--radar-text)!important;color-scheme:inherit!important;border:1px solid var(--radar-divider)!important;border-radius:17px 17px 0 0!important;overflow:hidden!important
@@ -1589,7 +1610,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R326" data-date="2026-12-27"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R327" data-date="2026-12-27"/>
 <meta name="radar-desktop-release" content="1.0.0" data-revision="D53" data-date="2026-12-20"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
@@ -13488,7 +13509,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(loaded||!mq.matches)return;
   loaded=true;
   const script=document.createElement('script');
-  script.src='mobile-foundation-r306.js?v=R316';
+  script.src='mobile-foundation-r306.js?v=R327';
   script.onerror=function(){loaded=false;script.remove();};
   document.head.appendChild(script);
  }
@@ -13560,7 +13581,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   const root=document.documentElement;
   root.setAttribute('data-r152-catalog-loading','');
   const fallback=setTimeout(()=>root.removeAttribute('data-r152-catalog-loading'),8000);
-  script.src='mobile-catalog-v932862.js?v=R322';
+  script.src='mobile-catalog-v932862.js?v=R327';
   script.onerror=function(){loaded=false;clearTimeout(fallback);root.removeAttribute('data-r152-catalog-loading');script.remove();};
   document.head.appendChild(script);
  }
