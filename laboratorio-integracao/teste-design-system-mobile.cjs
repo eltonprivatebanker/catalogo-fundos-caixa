@@ -48,4 +48,10 @@ assert.match(catalog,/border-bottom':'1px solid var\(--radar-divider/);
 assert.match(catalog,/function disable\(\)\{\s*r313RestoreReferences\(\)/);
 assert.match(foundation, /data-r313-shared-ref\] \.radar-ref\[data-period\]\{display:none!important\}/);
 assert.match(foundation,/\.mc868-trigger\)::after\{background:none!important;border:0 solid var\(--radar-muted\)/);
+// The updater compares HTML release metadata, not the Git commit SHA.
+const release=index.match(/<meta name="radar-app-release" content="\d+\.\d+\.\d+" data-revision="R(\d+)" data-date="\d{4}-\d{2}-\d{2}"\s*\/>/);
+assert.ok(release,'Metadados de revisão mobile ausentes');
+const mobileAssets=[...index.matchAll(/mobile-[\w-]+\.js\?v=R(\d+)/g)].map(m=>Number(m[1]));
+assert.ok(mobileAssets.length>0,'Nenhuma revisão de recurso mobile identificada');
+assert.ok(Number(release[1])>=Math.max(...mobileAssets),'Revisão publicada inferior à revisão dos recursos mobile');
 console.log(JSON.stringify({status:'PASS',palettes:result.count,minTextContrast:result.worst,minActionContrast:result.worstInk,bootParity:'main/CVM',desktop:'no mobile tokens',referenceCases:6},null,2));
