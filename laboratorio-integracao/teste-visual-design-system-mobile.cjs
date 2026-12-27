@@ -285,5 +285,37 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    }
    await p.close();
   }
+
+  // R328 — render real appearance markup, not a mock; exercise themes and scroll boundaries.
+  const appearanceSource=foundation.slice(foundation.indexOf('function saveAppearance(){'),foundation.indexOf('const icon=p=>'));
+  for(const [width,height] of [[360,640],[390,844],[430,900]]){
+   const p=await browser.newPage({viewport:{width,height},isMobile:true,hasTouch:true});
+   await p.route('**/*',r=>r.abort());
+   await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body></body></html>');
+   await p.evaluate(cls=>{const r=document.documentElement;r.className=cls;r.setAttribute('data-mobile-foundation-v932860','');r.dataset.v875View='catalogo';},originalClass);
+   await p.addStyleTag({content:roleCss});
+   for(const content of [...cssFiles,...[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).filter(s=>/radarAppearanceR199/.test(s))])await p.addStyleTag({content});
+   await p.addScriptTag({content:'const root=document.documentElement,mq={matches:true};function scheduleClassicColors(){}function syncClassicDiFrames(){}function syncClassicSigns(){}function refreshSemanticChart(){}'+core+';'+appearanceSource+';window.openTestAppearance=p=>{Object.assign(appearance,p);applyAppearance(true);openAppearance();}'});
+   for(const [name,pref] of presets){
+    await p.evaluate(pref=>window.openTestAppearance({...pref,density:'compact'}),pref);
+    const dialog=p.locator('#radarAppearanceR199');await dialog.waitFor({state:'visible'});
+    const info=await dialog.evaluate(d=>{
+     const root=document.documentElement,body=d.querySelector('.radar-appearance-body'),foot=d.querySelector('footer'),header=d.querySelector('header');
+     const r=e=>e.getBoundingClientRect(),selected=d.querySelector('[data-theme-preset][aria-pressed=true]'),css=getComputedStyle(d);
+     return {modal:d.matches(':modal'),bg:css.backgroundColor,surface:getComputedStyle(root).getPropertyValue('--radar-surface').trim(),selected:selected?.dataset.themePreset||'custom',rows:[...d.querySelectorAll('[data-theme-preset]')].map(e=>({height:r(e).height,width:r(e).width})),bodyScroll:body.scrollHeight>body.clientHeight,preview:d.querySelector('.radar-preview-details').open,custom:d.querySelector('.radar-theme-custom').open,header:r(header).bottom,bodyTop:r(body).top,footer:r(foot).top,bodyBottom:r(body).bottom,bottom:r(foot).bottom,viewport:innerHeight};
+    });
+    const rgb=h=>'rgb('+[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)).join(', ')+')';
+    assert.ok(info.modal);assert.equal(info.bg,rgb(info.surface));assert.equal(info.selected,name.startsWith('custom')?'custom':name);
+    assert.equal(info.rows.length,5);assert.ok(info.rows.every(r=>r.height>=44&&r.height<=66&&Math.abs(r.width-info.rows[0].width)<1),JSON.stringify(info));
+    assert.equal(info.preview,false);assert.equal(info.custom,false);
+    assert.ok(info.header<=info.bodyTop+1&&info.bodyBottom<=info.footer+1&&info.bottom<=info.viewport+1,JSON.stringify(info));
+    await dialog.locator('.radar-preview-details summary').click();
+    assert.ok(await dialog.locator('.radar-preview-details').evaluate(d=>d.open));
+    const visibleFooter=await dialog.locator('footer').evaluate(e=>e.getBoundingClientRect().bottom<=innerHeight+1);assert.ok(visibleFooter);
+    await dialog.locator('[data-done]').click();await dialog.waitFor({state:'hidden'});
+    console.log('appearance sheet',name,width,height,'PASS');
+   }
+   await p.close();
+  }
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});
