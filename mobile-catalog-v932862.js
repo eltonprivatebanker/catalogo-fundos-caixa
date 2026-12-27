@@ -1026,8 +1026,11 @@ function mc120Mount(){
  }
  status.append(mc120Control);
 }
-function mc121Keys(){const [metric,dir]=mc868Mode(sort?.value);const keys={dia:['dia','mes'],mes:['mes','ano'],ano:['ano','m12'],m12:['m12','cdi'],cdi:['m12','cdi'],app:['app','m12'],base:['m12','cdi']}[metric]||['m12','cdi'];return {metric,dir,keys};}
-const mc121Labels={dia:'Dia',mes:'Mês',ano:'Ano',m12:'12M',cdi:'% CDI 12M',app:'Aplic. inicial'};
+// R334 — second numeric column always contains CDI for the displayed return period.
+function mc121Keys(){const [metric,dir]=mc868Mode(sort?.value);const keys={dia:['dia','cdiDia'],mes:['mes','cdiMes'],ano:['ano','cdiAno'],m12:['m12','cdi'],cdi:['m12','cdi'],app:['app','cdi'],base:['m12','cdi']}[metric]||['m12','cdi'];return {metric,dir,keys};}
+const mc121Labels={dia:'Dia',mes:'Mês',ano:'Ano',m12:'12M',cdi:'% CDI',cdiDia:'% CDI',cdiMes:'% CDI',cdiAno:'% CDI',app:'Aplic. inicial'};
+const mc334CdiPeriods={cdi:'12m',cdiDia:'dia',cdiMes:'mes',cdiAno:'ano'};
+const mc334CdiLabels={'12m':'12M',dia:'Dia',mes:'Mês',ano:'Ano'};
 // R297 — aliases exclusivamente de exibição, identificados pela denominação do produto.
 // Não altera a linha de dados, a razão social, os códigos nem a busca.
 const mc297Names=new Map([
@@ -1116,23 +1119,35 @@ function mc121Header(){
  if(mc121Head.dataset.signature!==sig){
   const focused=mc121Head.contains(document.activeElement)?document.activeElement.dataset.metric:null;
   mc121Head.dataset.signature=sig;mc121Head.replaceChildren();const name=document.createElement('span');name.textContent='Fundo';mc121Head.append(name);
-  for(const key of keys){const n=document.createElement('button');n.type='button';n.dataset.metric=key;n.className=key===metric?'mc121Sorted':'';n.textContent=mc121Labels[key]+(key===metric?(dir==='asc'?' ↑':' ↓'):'');n.setAttribute('aria-label',mc121Labels[key]+(key===metric?(dir==='asc'?', crescente. Inverter para decrescente':', decrescente. Inverter para crescente'):', ordenar do maior para o menor'));n.setAttribute('aria-pressed',String(key===metric));n.addEventListener('click',()=>{if(!active()||mc120Mode!=='lista'||!sort)return;const [current,direction]=mc868Mode(sort.value);const wanted=mc868SortValue(key,current===key&&direction==='desc'?'asc':'desc');if(Array.from(sort.options).some(o=>o.value===wanted)){mc120Expanded=null;change(sort,wanted);schedule();}});mc121Head.append(n);}
+  for(const key of keys){
+   const period=mc334CdiPeriods[key],label=key==='cdi'&&metric==='app'?'% CDI 12M':mc121Labels[key];
+   // Only 12M CDI is a supported sort criterion; other ratios are informational.
+   if(period&&key!=='cdi'){const n=document.createElement('span');n.dataset.metric=key;n.textContent=label;n.title='Percentual do CDI no período: '+mc334CdiLabels[period];n.setAttribute('aria-label',n.title);mc121Head.append(n);continue;}
+   const n=document.createElement('button');n.type='button';n.dataset.metric=key;n.className=key===metric?'mc121Sorted':'';n.textContent=label+(key===metric?(dir==='asc'?' ↑':' ↓'):'');const accessible=period?'% CDI 12M':label;
+   n.setAttribute('aria-label',accessible+(key===metric?(dir==='asc'?', crescente. Inverter para decrescente':', decrescente. Inverter para crescente'):', ordenar do maior para o menor'));n.setAttribute('aria-pressed',String(key===metric));n.addEventListener('click',()=>{if(!active()||mc120Mode!=='lista'||!sort)return;const [current,direction]=mc868Mode(sort.value);const wanted=mc868SortValue(key,current===key&&direction==='desc'?'asc':'desc');if(Array.from(sort.options).some(o=>o.value===wanted)){mc120Expanded=null;change(sort,wanted);schedule();}});mc121Head.append(n);
+  }
   const end=document.createElement('span');end.setAttribute('aria-hidden','true');mc121Head.append(end);
   if(focused)mc121Head.querySelector('button[data-metric="'+focused+'"]')?.focus({preventScroll:true});
  }
  mc121Head.hidden=mc120Mode!=='lista'||!cards.querySelector('.fund-card-mobile-v26');if(mc121Head.hidden){mc122Shift=0;mc121Head.style.removeProperty('transform');mc121Head.style.removeProperty('--mc122-shift');mc121Head.removeAttribute('data-mc154-clipped');}else mc122ScheduleSticky();
 }
-function mc120Metrics(card){
+function mc334CdiMetric(row,period,ret){
+ const n=row&&ret?.value!=='—'&&typeof v927CdiRatio==='function'?v927CdiRatio(row,period):null;
+ return {label:'% CDI '+mc334CdiLabels[period],value:Number.isFinite(n)?fmt.format(n===0?0:n)+'%':'—',sign:'neutral'};
+}
+function mc120Metrics(card,row=rowFor(card)?.row){
  const read=(label,selector)=>{const el=card.querySelector(selector);return {label,value:el?.textContent.trim()||'—',sign:el?.dataset.mc862Sign||'neutral'};};
  const map={
   dia:read('Dia','.fund-card-perf-short-v68>span:nth-child(1)>strong'),
   mes:read('Mês','.fund-card-perf-short-v68>span:nth-child(2)>strong'),
   ano:read('No ano','.fund-card-perf-short-v68>span:nth-child(3)>strong'),
   m12:read('12M','.fund-card-perf-highlight-v68>span:not(.cdi)>strong'),
-  cdi:read('% CDI 12M','.fund-card-perf-highlight-v68>.cdi>strong'),
-  app:{label:'Aplic. inicial',value:r257Minimum(rowFor(card)?.row,card.querySelector('.mc864-app-value')?.textContent.trim()),sign:'neutral'}
+  app:{label:'Aplic. inicial',value:r257Minimum(row,card.querySelector('.mc864-app-value')?.textContent.trim()),sign:'neutral'}
  };
- const {keys}=mc121Keys();return {primary:keys.map(k=>map[k]),extra:Object.keys(map).filter(k=>!keys.includes(k)&&k!=='app').map(k=>map[k]),appShown:keys.includes('app')};
+ const {keys}=mc121Keys(),ratioKey=keys[1],period=mc334CdiPeriods[ratioKey];
+ map.cdi=mc334CdiMetric(row,'12m',map.m12);
+ if(ratioKey!=='cdi')map[ratioKey]=mc334CdiMetric(row,period,map[period]);
+ return {primary:keys.map(k=>map[k]),extra:['dia','mes','ano','m12','cdi'].filter(k=>!keys.includes(k)).map(k=>map[k]),appShown:keys.includes('app')};
 }
 // R136: nunca infere um código SIART a partir do CNPJ ou do nome.
 function mc136ProductCode(row,card){
@@ -1174,7 +1189,7 @@ function mc120Row(card){
  const short=mc297DisplayName(full,item?.row);
  const category=mc121Category(card.querySelector('.fund-card-list-tags .cat-badge')?.textContent.trim()||'');
  const selected=!!(item&&typeof comparSet!=='undefined'&&comparSet.has(item.stable));
- const {primary:metrics,extra,appShown}=mc120Metrics(card);
+ const {primary:metrics,extra,appShown}=mc120Metrics(card,item?.row);
  const expanded=mc120Expanded===key;
  const state=detailState(card);if(state&&state.open!==expanded){state.open=expanded;restoreDetailState(card);}
  card.toggleAttribute('data-mc120-expanded',expanded);card.toggleAttribute('data-mc121-app-shown',appShown);

@@ -332,6 +332,32 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    assert.equal(await p.locator('#radarCatalogDataR332').isVisible(),false);
    console.log('R332 catalog loading, unavailable and real empty state PASS');await p.close();
   }
+  // R334 — real mobile list header and metric adapter, same-period CDI in every theme.
+  {
+   const p=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+   await p.route('**/*',r=>r.abort());
+   await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main id="v877-stage"><section id="sec-fundos"><select id="sort"><option value="base">Padrão</option><option value="dia_asc">Dia</option><option value="mes_desc">Mês</option><option value="ano_asc">Ano</option><option value="m12_desc">12M</option><option value="cdi_desc">CDI</option><option value="app:asc">Aplicação</option></select><div id="mobileFundCards" data-mc120-list><article class="fund-card-mobile-v26"><div class="fund-card-perf-short-v68"><span><strong data-mc862-sign="pos">+0,04%</strong></span><span><strong data-mc862-sign="neg">−0,20%</strong></span><span><strong data-mc862-sign="pos">+11,00%</strong></span></div><div class="fund-card-perf-highlight-v68"><span><strong data-mc862-sign="pos">+12,00%</strong></span><span class="cdi"><strong>999,99%</strong></span></div></article></div></section></main></body></html>');
+   await p.evaluate(cls=>{const r=document.documentElement;r.className=cls;r.setAttribute('data-mobile-foundation-v932860','');r.setAttribute('data-mobile-catalog-v932862','');r.dataset.v875View='catalogo';},originalClass);
+   await p.addStyleTag({content:roleCss});
+   for(const css of [...cssFiles,...[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).filter(s=>/mc121ListHead|mc120Row/.test(s))])await p.addStyleTag({content:css});
+   const sortSource=catalogSource.slice(catalogSource.indexOf('function mc868Mode('),catalogSource.indexOf('function mc868Label('));
+   const keySource=catalogSource.slice(catalogSource.indexOf('function mc121Keys('),catalogSource.indexOf('// R297'));
+   const adapter=catalogSource.slice(catalogSource.indexOf('function mc121Header('),catalogSource.indexOf('// R136'));
+   await p.addScriptTag({content:`const fmt=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}),root=document.documentElement,mq={matches:true},sort=document.getElementById('sort'),cards=document.getElementById('mobileFundCards');let mc121Head=null,mc122Shift=0,mc120Mode='lista';function mc122ScheduleSticky(){}function r257Minimum(){return 'R$ 100,00'}function rowFor(){return {row:{valid:true}}}function v927CdiRatio(row,period){return row.valid?({dia:80.1234,mes:-20.789,ano:90.5,'12m':99.125})[period]:null}`+sortSource+keySource+adapter+`
+    window.testR334=(mode,valid=true,noReturn=false)=>{sort.value=mode;mc121Header();const card=cards.querySelector('article');card.querySelector('.fund-card-perf-short-v68>span:first-child>strong').textContent=noReturn?'—':'+0,04%';const m=mc120Metrics(card,{valid});const old=card.querySelector('.mc120Row');old?.remove();const sample=document.createElement('div');sample.className='mc120Row';sample.innerHTML='<span>Fundo teste</span>'+m.primary.map(x=>'<span class="mc120Metric"><strong class="mc120-'+x.sign+'">'+x.value+'</strong></span>').join('')+'<span>›</span>';card.prepend(sample);const n=mc121Head.children[2],css=getComputedStyle(sample.querySelector('.mc120-neutral:last-child'));return {m,label:n.textContent,tag:n.tagName,headOverflow:mc121Head.scrollWidth>mc121Head.clientWidth+1};};
+   `});
+   for(const [name,pref] of presets){
+    const {props,dataset}=tokens(pref);await p.evaluate(({props,dataset})=>{for(const [k,v] of Object.entries(props))document.documentElement.style.setProperty(k,v);Object.assign(document.documentElement.dataset,dataset);},{props,dataset});
+    for(const [mode,first,wanted,head,tag] of [['dia_asc','+0,04%','80,12%','% CDI','SPAN'],['mes_desc','−0,20%','-20,79%','% CDI','SPAN'],['ano_asc','+11,00%','90,50%','% CDI','SPAN'],['m12_desc','+12,00%','99,13%','% CDI','BUTTON'],['cdi_desc','+12,00%','99,13%','% CDI ↓','BUTTON'],['base','+12,00%','99,13%','% CDI','BUTTON'],['app:asc','R$ 100,00','99,13%','% CDI 12M','BUTTON']]){
+     const info=await p.evaluate(mode=>window.testR334(mode),mode);
+     assert.equal(info.m.primary[0].value,first);assert.equal(info.m.primary[1].value,wanted);assert.equal(info.m.primary[1].sign,'neutral');assert.equal(info.label,head);assert.equal(info.tag,tag);assert.equal(info.headOverflow,false);
+    }
+    assert.equal((await p.evaluate(()=>window.testR334('dia_asc',false))).m.primary[1].value,'—');
+    assert.equal((await p.evaluate(()=>window.testR334('dia_asc',true,true))).m.primary[1].value,'—');
+    console.log('R334 CDI same-period, missing data and header',name,'PASS');
+   }
+   await p.close();
+  }
   // R333 — exercise native history with the actual mobile router and About dialog.
   {
    const p=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
