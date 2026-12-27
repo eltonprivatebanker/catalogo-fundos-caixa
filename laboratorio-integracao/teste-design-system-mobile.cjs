@@ -64,4 +64,9 @@ for(const [token,px] of Object.entries({touch:44,'nav-visual':34,'period-visual'
 assert.match(geometry,/inset:calc\(\(var\(--mds-touch\) - var\(--mds-action-visual\)\)\/2\)/);
 assert.match(geometry,/min-height:var\(--mds-touch\)!important/);
 assert.ok(Number(release[1])>=317);
+// The sort-direction band must inherit the dialog, not paint the old dark palette.
+const catalogCss=fs.readFileSync('mobile-catalog-v932862.css','utf8');
+assert.match(catalogCss,/#mc868Dialog\[data-mc871-sort\] \.mc870-direction\{flex:none;background:transparent;border-color:var\(--radar-divider/);
+assert.match(geometry,/#mc868Dialog :is\(\.mc868-panel,\.mc868-body,\.mc870-direction,[^}]+background:transparent!important/);
+assert.ok(Number(release[1])>=318);
 console.log(JSON.stringify({status:'PASS',palettes:result.count,minTextContrast:result.worst,minActionContrast:result.worstInk,bootParity:'main/CVM',desktop:'no mobile tokens',referenceCases:6},null,2));

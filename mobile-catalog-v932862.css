@@ -329,7 +329,7 @@ html[data-mobile-catalog-v932862].v875-real[data-v875-view="catalogo"] body #sec
 html[data-mobile-catalog-v932862].v875-real[data-v875-view="catalogo"] body #sec-fundos#sec-fundos#sec-fundos#sec-fundos#sec-fundos#sec-fundos#sec-fundos#sec-fundos #fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell#fundFilterShell:not([data-mc862-open])>:is(#mobileCategorySelectShellV74,.fund-secondary-controls-v217,#strategyFilterV901,#applicationFilterV902,#catalogResultV915,#mc867FilterFooter){display:none!important}
 #mc868Dialog[data-mc871-sort] .mc868-panel{gap:6px!important;max-height:calc(100dvh - 16px)!important}
 #mc868Dialog[data-mc871-sort] .mc868-body{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
-#mc868Dialog[data-mc871-sort] .mc870-direction{flex:none;background:#111827}
+#mc868Dialog[data-mc871-sort] .mc870-direction{flex:none;background:transparent;border-color:var(--radar-divider,#273447)}
 #mc868Dialog .mc871-sort-hint{font:400 12px/1.4 Inter,system-ui,sans-serif;color:#aebbd0;margin:0}
 #mc868Dialog[data-mc871-sort] .mc868-directions .mc868-option{min-height:44px}
 }

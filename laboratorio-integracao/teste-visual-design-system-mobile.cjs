@@ -58,5 +58,30 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    }
    await p.close();
   }
+  // Regressão R318: modal reconstruído com as mesmas classes e estados do catálogo.
+  const sortMarkup='<dialog id="mc868Dialog" data-mc871-sort open><div class="mc868-panel"><header><h2>Ordenar fundos</h2><button class="mc868-close">×</button></header><div class="mc868-body"><p class="mc868-caption">Critério</p><button class="mc868-option" aria-pressed="false">Padrão</button><button class="mc868-option" aria-pressed="true">12 meses</button><button class="mc868-option" aria-pressed="false">% CDI 12M</button></div><div class="mc870-direction"><p class="mc868-caption">Sentido da ordenação</p><div class="mc868-directions"><button class="mc868-option" aria-pressed="true">Maior para menor</button><button class="mc868-option" aria-pressed="false">Menor para maior</button></div></div><footer class="mc868-footer"><button class="mc868-cancel">Cancelar</button><button class="mc868-primary">Aplicar ordenação</button></footer></div></dialog>';
+  for(const width of [360,390,430]){
+   const p=await browser.newPage({viewport:{width,height:820},isMobile:true,hasTouch:true});await p.route('**/*',r=>r.abort());
+   await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>'+sortMarkup+'</body></html>');
+   await p.evaluate(cls=>{const r=document.documentElement;r.className=cls;r.setAttribute('data-mobile-foundation-v932860','');r.setAttribute('data-mobile-catalog-v932862','');r.dataset.v875View='catalogo';},originalClass);
+   await p.addStyleTag({content:roleCss});
+   for(const content of [...cssFiles,...[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).filter(s=>/mc868Dialog|mc870-direction/.test(s))])await p.addStyleTag({content});
+   for(const [name,pref] of presets){
+    const state=await p.evaluate(({props,dataset})=>{
+     const r=document.documentElement;for(const k of ['radarCustomTheme','radarPreset','radarColorMode','radarAccent','radarDensity'])delete r.dataset[k];Object.assign(r.dataset,dataset);for(const [k,v] of Object.entries(props))r.style.setProperty(k,v,'important');
+     const q=s=>document.querySelector(s),parse=c=>c.match(/[\d.]+/g).map(Number),hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+     const reads=()=>({surface:parse(getComputedStyle(q('#mc868Dialog')).backgroundColor).slice(0,3),direction:getComputedStyle(q('.mc870-direction')).backgroundColor,caption:parse(getComputedStyle(q('.mc870-direction .mc868-caption')).color).slice(0,3),options:[...document.querySelectorAll('.mc868-directions button')].map(e=>({height:e.getBoundingClientRect().height,bg:parse(getComputedStyle(e,'::before').backgroundColor).slice(0,3),inset:getComputedStyle(e,'::before').top,pressed:e.getAttribute('aria-pressed')}))});
+     const first=reads();for(const e of document.querySelectorAll('.mc868-directions button'))e.setAttribute('aria-pressed',String(e.getAttribute('aria-pressed')!=='true'));
+     return {first,second:reads(),expectedSurface:hex(props['--radar-surface']),expectedCaption:hex(props['--radar-muted']),active:hex(props['--radar-accent-soft']),inactive:hex(props['--radar-control'])};
+    },tokens(pref));
+    for(const s of [state.first,state.second]){
+     assert.deepEqual(s.surface,state.expectedSurface,name+' '+width+' modal surface');
+     assert.equal(s.direction,'rgba(0, 0, 0, 0)',name+' '+width+' direction inherits surface');
+     assert.deepEqual(s.caption,state.expectedCaption,name+' '+width+' direction label');
+     for(const o of s.options){assert.ok(o.height>=44,name+' '+width+' touch target');assert.equal(o.inset,'5px');assert.deepEqual(o.bg,o.pressed==='true'?state.active:state.inactive,name+' '+width+' option face');}
+    }console.log('sort dialog',name,width,'PASS');
+   }
+   await p.close();
+  }
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});
