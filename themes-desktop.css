@@ -2638,5 +2638,114 @@
     html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #rankingsSection #rankingGrid .r930-compare-check {
       accent-color: var(--dt-brand) !important;
     }
+
+    /* E3 R3: catalog controls, ranking detail and popover elevation. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #fundFilterShell :is(.catalog-risk-filter-v198,.catalog-risk-filter-v198>label,.catalog-risk-select-wrap-v198) {
+      background: transparent !important; color: var(--dt-muted) !important; box-shadow: none !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #fundFilterShell :is(.catalog-risk-trigger-v813,.application-input-v902) {
+      background: var(--dt-surface) !important; color: var(--dt-text) !important; border-color: var(--dt-control-border) !important; box-shadow: none !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #fundFilterShell :is(.catalog-risk-trigger-label-v813,.catalog-risk-chevron-v813,#applicationLimitV902) {
+      color: var(--dt-text) !important; -webkit-text-fill-color: currentColor !important; opacity: 1 !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #fundFilterShell .application-input-v902>span {
+      background: var(--dt-hover) !important; color: var(--dt-link) !important; border-color: var(--dt-control-border) !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #fundFilterShell #applicationLimitV902 {
+      background: var(--dt-surface) !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #fundFilterShell #applicationLimitV902::placeholder {
+      color: var(--dt-muted) !important; opacity: 1 !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #fundFilterShell #clearAllV903:not(:disabled) {
+      color: var(--dt-link) !important; -webkit-text-fill-color: currentColor !important; opacity: 1 !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #fundFilterShell .catalog-risk-v813.is-filtered-v813 .catalog-risk-trigger-v813 {
+      background: var(--dt-active-bg) !important; color: var(--dt-active-ink) !important; border-color: var(--dt-active-border) !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #fundFilterShell .catalog-risk-v813.is-filtered-v813 .catalog-risk-trigger-v813 :is(span) {
+      color: var(--dt-active-ink) !important; -webkit-text-fill-color: currentColor !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #fundFilterShell #d17CatalogQuick button[aria-pressed="true"] :is(.d18-exclusion-count,#d17AutoCount,.d15-quick-mark) {
+      color: var(--dt-active-ink) !important; -webkit-text-fill-color: currentColor !important; opacity: 1 !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #strategyDockV912 {
+      background: var(--dt-surface) !important; color: var(--dt-text) !important; border-color: var(--dt-border) !important; box-shadow: -12px 0 36px var(--dt-shadow) !important; color-scheme: var(--dt-scheme) !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #fundSpotlightOverlay.ranking-v793-mode {
+      background: var(--dt-backdrop) !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #fundSpotlightOverlay.ranking-v793-mode :is(.fspot-panel,.fspot-header,.fspot-actions,#fspotNote,.ranking-v794-section,.ranking-v794-card,.fspot-metric-item) {
+      background: var(--dt-surface) !important; color: var(--dt-text) !important; border-color: var(--dt-border) !important; box-shadow: none !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #fundSpotlightOverlay.ranking-v793-mode .fspot-panel {
+      box-shadow: 0 20px 70px var(--dt-shadow) !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #fundSpotlightOverlay.ranking-v793-mode :is(#fspotTitle,.ranking-v794-section-head strong,.ranking-v794-card>strong,.ranking-v794-about-text,.ranking-v794-hours em,.ranking-v795-hours-line>span) {
+      color: var(--dt-text) !important; -webkit-text-fill-color: currentColor !important; opacity: 1 !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #fundSpotlightOverlay.ranking-v793-mode :is(#fspotMeta,.ranking-v794-fund-context,.fspot-metric-label,.ranking-v793-metric-note,.ranking-v794-card>span,.ranking-v794-section-head>small,.ranking-v794-estimated,.ranking-v795-strategy-secondary) {
+      color: var(--dt-muted) !important; -webkit-text-fill-color: currentColor !important; opacity: 1 !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #fundSpotlightOverlay.ranking-v793-mode :is(.ranking-v794-kicker,.ranking-v794-about-title,.ranking-v794-criterion-note,.ranking-v794-rank-context) {
+      color: var(--dt-link) !important; -webkit-text-fill-color: currentColor !important; opacity: 1 !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #fundSpotlightOverlay.ranking-v793-mode :is(.fspot-badge,.ranking-v795-context-badge,.ranking-v793-context-bar,.ranking-v794-criterion,.fspot-close,.fspot-btn-secondary,.fspot-doc-btn) {
+      background: var(--dt-hover) !important; color: var(--dt-link) !important; border-color: var(--dt-control-border) !important; box-shadow: none !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #fundSpotlightOverlay.ranking-v793-mode .fspot-btn-primary {
+      background: var(--dt-active-bg) !important; color: var(--dt-active-ink) !important; border-color: var(--dt-active-border) !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #fundSpotlightOverlay.ranking-v793-mode .fspot-metric-val.pos {
+      color: var(--dt-positive) !important; -webkit-text-fill-color: currentColor !important; opacity: 1 !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #fundSpotlightOverlay.ranking-v793-mode .fspot-metric-val.neg {
+      color: var(--dt-negative) !important; -webkit-text-fill-color: currentColor !important; opacity: 1 !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #fundSpotlightOverlay.ranking-v793-mode .fspot-metric-val.neu {
+      color: var(--dt-text) !important; -webkit-text-fill-color: currentColor !important; opacity: 1 !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #fundSpotlightOverlay.ranking-v793-mode .ranking-v794-status.status-positive i {
+      color: var(--dt-positive) !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #fundSpotlightOverlay.ranking-v793-mode .ranking-v794-status.status-negative i {
+      color: var(--dt-negative) !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #fundSpotlightOverlay.ranking-v793-mode .ranking-v794-status.status-unknown i {
+      color: var(--dt-muted) !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body :is(#sec-focus #focusExplainBody,#sec-graficos .iv59Popover) {
+      box-shadow: 0 10px 25px var(--dt-shadow) !important;
+    }
+
+    /* R3: inherited shadow tokens and the risk menu portal. */
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #strategyDockV912 {
+      --sd-active-bg: var(--dt-active-bg); --sd-active-border: var(--dt-active-border); --sd-active-ink: var(--dt-active-ink); --sd-border: var(--dt-border); --sd-brand: var(--dt-brand); --sd-control-border: var(--dt-control-border); --sd-hover: var(--dt-hover); --sd-link: var(--dt-link); --sd-muted: var(--dt-muted); --sd-scheme: var(--dt-scheme); --sd-shadow: var(--dt-shadow); --sd-surface: var(--dt-surface); --sd-text: var(--dt-text); --sd-scroll: var(--dt-control-border) var(--dt-surface);
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #fundFilterShell #clearAllV903:disabled {
+      color: var(--dt-muted) !important; -webkit-text-fill-color: currentColor !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body .catalog-risk-menu-v813 {
+      background: var(--dt-surface) !important; border-color: var(--dt-control-border) !important; box-shadow: 0 12px 32px var(--dt-shadow) !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body .catalog-risk-menu-v813 .catalog-risk-option-v813 {
+      color: var(--dt-text) !important; background: transparent !important; -webkit-text-fill-color: currentColor !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body .catalog-risk-menu-v813 .catalog-risk-option-v813:is(:hover,.is-active-v813) {
+      background: var(--dt-hover) !important; color: var(--dt-link) !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body .catalog-risk-menu-v813 .catalog-risk-option-v813[aria-selected="true"] {
+      background: var(--dt-active-bg) !important; color: var(--dt-active-ink) !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body .catalog-risk-menu-v813 .catalog-risk-option-v813[aria-selected="true"] .catalog-risk-option-check-v813 {
+      color: var(--dt-active-ink) !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #fundFilterShell .catalog-risk-filter-v198 > label span {
+      color: var(--dt-muted) !important; background: transparent !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #fundFilterShell .catalog-risk-trigger-v813:focus-visible {
+      outline-color: var(--dt-link) !important;
+    }
   }
 }

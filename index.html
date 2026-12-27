@@ -6,7 +6,7 @@
 <meta content="#0a0e17" name="theme-color"/>
 <!-- Etapa 2 — preferência desktop antes do primeiro paint; nenhum atributo mobile é alterado. -->
 <script id="radar-desktop-theme-bootstrap">(()=>{try{const r=document.documentElement,q=matchMedia('(min-width: 821px) and (not ((pointer: coarse) and (orientation: landscape) and (max-width: 1024px) and (max-height: 600px)))');q.addEventListener('change',()=>{if(!q.matches)window.__radarDesktopReleaseFrames?.();window.__radarDesktopStylesheetSync?.(q.matches)});if(q.matches){const t=localStorage.getItem('radar-desktop-appearance-v1');if(t==='caixa-dark'||t==='caixa-light')r.setAttribute('data-desktop-theme',t);else r.removeAttribute('data-desktop-theme')}}catch(_){}})();</script>
-<link rel="preload" as="style" href="themes-desktop.css?v=desktop-themes-e3-r2" media="(min-width: 821px) and (not ((pointer: coarse) and (orientation: landscape) and (max-width: 1024px) and (max-height: 600px)))">
+<link rel="preload" as="style" href="themes-desktop.css?v=desktop-themes-e3-r3" media="(min-width: 821px) and (not ((pointer: coarse) and (orientation: landscape) and (max-width: 1024px) and (max-height: 600px)))">
 <script id="radarEarlyThemeR311">
 (function(){
 'use strict';
@@ -9755,29 +9755,29 @@ function syncStrategyGeometry(){
  root.classList.toggle('strategy-toolbar-stack-v910',width<1040);
 }
 const dockCSS = `
-:host{position:fixed!important;inset:12px 12px 12px auto!important;display:block!important;box-sizing:border-box!important;width:clamp(320px,26vw,380px)!important;max-width:calc(100vw - 24px)!important;min-width:0!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;overflow:hidden!important;transform:none!important;z-index:2147483000!important;color:#e2e9fb;color-scheme:dark;font:400 13px/1.4 Inter,system-ui,sans-serif;border:1px solid #39465b!important;border-radius:12px!important;background:#111827!important;box-shadow:-12px 0 36px rgba(0,0,0,.45);}
+:host{position:fixed!important;inset:12px 12px 12px auto!important;display:block!important;box-sizing:border-box!important;width:clamp(320px,26vw,380px)!important;max-width:calc(100vw - 24px)!important;min-width:0!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;overflow:hidden!important;transform:none!important;z-index:2147483000!important;color:var(--sd-text,#e2e9fb);color-scheme:var(--sd-scheme,dark);font:400 13px/1.4 Inter,system-ui,sans-serif;border:1px solid var(--sd-border,#39465b)!important;border-radius:12px!important;background:var(--sd-surface,#111827)!important;box-shadow:-12px 0 36px var(--sd-shadow,rgba(0,0,0,.45));}
 :host([hidden]){display:none!important;}
 *,*::before,*::after{box-sizing:border-box}
 #strategyPanelV908{display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto;gap:12px;width:100%;height:100%;min-width:0;min-height:0;padding:14px;overflow:hidden;}
 .strategy-panel-head-v908{display:flex;justify-content:space-between;align-items:center;gap:10px;min-width:0}
-#strategyTitleV908{margin:0;font:700 16px/1.35 Inter,system-ui,sans-serif;color:#eef1fa}
+#strategyTitleV908{margin:0;font:700 16px/1.35 Inter,system-ui,sans-serif;color:var(--sd-text,#eef1fa)}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
-#strategyCloseV908{border:0;background:transparent;color:#c7d7ed;font-size:23px;line-height:1;padding:3px 6px}
-.strategy-search-v908{display:flex;align-items:center;gap:8px;min-width:0;border:1px solid #303a51;border-radius:8px;background:#0b111e;padding:0 10px}
-#strategySearchV901{min-width:0;width:100%;height:36px;padding:4px 0;background:transparent;border:0;outline:none;font:inherit;color:#e2e9fb;caret-color:#e8bc73;appearance:none}
-#strategySearchV901::placeholder{color:#a8b6ce;opacity:1}
-.strategy-search-v908:focus-within{border-color:#c49a60}
-#strategyDraftCountV908{font-size:11px;color:#a8b6ce}
-#strategyOptionsV901{min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable}
-#strategyOptionsV901 label{display:flex;align-items:flex-start;gap:9px;padding:8px 5px;border-radius:6px;color:#e3e9f5;font:400 13px/1.4 Inter,system-ui,sans-serif;cursor:pointer;overflow-wrap:anywhere}
-#strategyOptionsV901 label:hover{background:#263249}
-#strategyOptionsV901 input{flex:none;margin:2px 0 0;accent-color:#e8bc73}
-.strategy-panel-footer-v908{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;border-top:1px solid #303a51;padding-top:12px}
-.strategy-panel-footer-v908 button{flex:1 1 auto;min-height:36px;padding:7px 9px;border:1px solid #3a465d;border-radius:8px;font:650 12px/1.3 Inter,system-ui,sans-serif;white-space:normal}
-#strategyResetV908{background:#131c2c;color:#e2e9fb}
-#strategyApplyV908{background:#e8bc73;color:#17130d;border-color:#e8bc73}
-button:focus-visible,input:focus-visible{outline:2px solid #e8bc73;outline-offset:2px}
+#strategyCloseV908{border:0;background:transparent;color:var(--sd-link,#c7d7ed);font-size:23px;line-height:1;padding:3px 6px}
+.strategy-search-v908{display:flex;align-items:center;gap:8px;min-width:0;border:1px solid var(--sd-control-border,#303a51);border-radius:8px;background:var(--sd-surface,#0b111e);padding:0 10px}
+#strategySearchV901{min-width:0;width:100%;height:36px;padding:4px 0;background:transparent;border:0;outline:none;font:inherit;color:var(--sd-text,#e2e9fb);caret-color:var(--sd-brand,#e8bc73);appearance:none}
+#strategySearchV901::placeholder{color:var(--sd-muted,#a8b6ce);opacity:1}
+.strategy-search-v908:focus-within{border-color:var(--sd-link,#c49a60)}
+#strategyDraftCountV908{font-size:11px;color:var(--sd-muted,#a8b6ce)}
+#strategyOptionsV901{min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-color:var(--sd-scroll,auto)}
+#strategyOptionsV901 label{display:flex;align-items:flex-start;gap:9px;padding:8px 5px;border-radius:6px;color:var(--sd-text,#e3e9f5);font:400 13px/1.4 Inter,system-ui,sans-serif;cursor:pointer;overflow-wrap:anywhere}
+#strategyOptionsV901 label:hover{background:var(--sd-hover,#263249)}
+#strategyOptionsV901 input{flex:none;margin:2px 0 0;accent-color:var(--sd-brand,#e8bc73)}
+.strategy-panel-footer-v908{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;border-top:1px solid var(--sd-control-border,#303a51);padding-top:12px}
+.strategy-panel-footer-v908 button{flex:1 1 auto;min-height:36px;padding:7px 9px;border:1px solid var(--sd-control-border,#3a465d);border-radius:8px;font:650 12px/1.3 Inter,system-ui,sans-serif;white-space:normal}
+#strategyResetV908{background:var(--sd-surface,#131c2c);color:var(--sd-text,#e2e9fb)}
+#strategyApplyV908{background:var(--sd-active-bg,#e8bc73);color:var(--sd-active-ink,#17130d);border-color:var(--sd-active-border,#e8bc73)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--sd-brand,#e8bc73);outline-offset:2px}
 @media(max-width:820px){
 #strategyApplyV908{background:var(--radar-accent,#82b8dc);color:var(--radar-accent-ink,#102334);border-color:var(--radar-accent,#82b8dc)}
 #strategyOptionsV901 input{accent-color:var(--radar-accent,#82b8dc)}
@@ -23736,7 +23736,7 @@ html.v875-real[data-d06-desktop][data-v875-view="mercado"][data-v875-market="dol
  html.v875-real[data-d06-desktop][data-v875-view="mercado"]:not([data-mobile-foundation-v932860]) body #topo#topo.page>#v877-stage#v877-stage[data-market-shell-v932855]>#v875-market-menu#v875-market-menu #v932836DataNote>summary{min-height:var(--radar-market-tab-height)!important;height:var(--radar-market-tab-height)!important;box-sizing:border-box!important;padding-block:0!important;display:flex!important;align-items:center!important}
 }
 </style>
-<link id="radarDesktopThemesStyle" rel="stylesheet" href="themes-desktop.css?v=desktop-themes-e3-r2" media="(min-width: 821px) and (not ((pointer: coarse) and (orientation: landscape) and (max-width: 1024px) and (max-height: 600px)))">
+<link id="radarDesktopThemesStyle" rel="stylesheet" href="themes-desktop.css?v=desktop-themes-e3-r3" media="(min-width: 821px) and (not ((pointer: coarse) and (orientation: landscape) and (max-width: 1024px) and (max-height: 600px)))">
 <script id="radar-desktop-stylesheet-boundary">(()=>{const link=document.getElementById('radarDesktopThemesStyle'),anchor=document.currentScript;const ready=()=>{if(link.isConnected&&matchMedia(link.media).matches)window.dispatchEvent(new Event('radar:desktop-theme-styles-ready'))};window.__radarDesktopStylesheetSync=active=>{if(active){if(!link.isConnected){anchor.before(link);requestAnimationFrame(()=>requestAnimationFrame(ready))}}else link.remove()};link.addEventListener('load',ready);window.__radarDesktopStylesheetSync(matchMedia('(min-width: 821px) and (not ((pointer: coarse) and (orientation: landscape) and (max-width: 1024px) and (max-height: 600px)))').matches)})();</script>
 <script defer src="theme-charts-desktop.js?v=desktop-themes-e3-r1"></script>
 <script defer src="theme-switcher-desktop.js?v=desktop-themes-e2-r1"></script>
