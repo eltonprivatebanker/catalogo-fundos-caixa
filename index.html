@@ -114,6 +114,131 @@ function applyAppearance(early=false){
 applyAppearance(true);
 })();
 </script>
+<style id="radar-mobile-geometry-r316">
+/* R316 — shared mobile control geometry. A visual inset preserves a 44px
+   touch target without drawing oversized segments. No desktop/data changes. */
+@layer radarMobileGeometryR316 {
+@media (max-width:820px), (pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px) {
+  html[data-mobile-foundation-v932860] {
+    --mds-touch:44px!important; --mds-nav-visual:38px!important; --mds-filter-visual:40px!important;
+    --mds-period-visual:36px!important; --mds-action-visual:40px!important; --mds-icon-visual:34px!important;
+    --mds-search-h:46px!important; --mds-currency-visual:32px!important; --mds-radius:8px!important; --mds-gap:6px!important;
+    --mds-316-selected-bg:var(--radar-accent-soft,#192f43);
+    --mds-316-selected-ink:var(--radar-accent,#82b8dc);
+    --mds-316-selected-border:var(--radar-accent-border,#456b86);
+  }
+  html[data-mobile-foundation-v932860][data-radar-preset="classic"] {
+    --mds-316-selected-bg:var(--radar-primary);
+    --mds-316-selected-ink:var(--radar-primary-ink);
+    --mds-316-selected-border:var(--radar-primary);
+  }
+  /* The same geometry, independent of palette, for the segmented controls.
+     Do not include series checkboxes, table sorting, navigation or badges. */
+  html[data-mobile-foundation-v932860] :is(#mr887 .mr-seg,#r144Periods .r144-period-grid,#monthlyIndicatorsV445 .monthly-indicators-tabs-v445,#monthlyIndicatorsV445 .monthly-indicators-picker-v446,#v932812InflationRange,.fx-controls,.econ-dash-range-v378,.gold-chart-ranges-v865,#compareRangesV932851)>button {
+    --mds-316-visual:var(--mds-period-visual);
+  }
+  html[data-mobile-foundation-v932860] :is(#v875-market-menu .v875-market-bar,#v932812RateNav .v932812-subtabs)>button {
+    --mds-316-visual:var(--mds-nav-visual);
+  }
+  html[data-mobile-foundation-v932860] #mc120View>button {
+    --mds-316-visual:var(--mds-icon-visual);
+    width:var(--mds-touch)!important;min-width:var(--mds-touch)!important;max-width:var(--mds-touch)!important;flex:0 0 var(--mds-touch)!important;
+  }
+  html[data-mobile-foundation-v932860] #monthlyIndicatorsV445 .monthly-us-currency-toggle-v578>button {
+    --mds-316-visual:var(--mds-currency-visual);
+    min-width:var(--mds-touch)!important;
+  }
+  html[data-mobile-foundation-v932860] :is(#mr887 .mr-seg,#r144Periods .r144-period-grid,#monthlyIndicatorsV445 .monthly-indicators-tabs-v445,#monthlyIndicatorsV445 .monthly-indicators-picker-v446,#v932812InflationRange,.fx-controls,.econ-dash-range-v378,.gold-chart-ranges-v865,#compareRangesV932851,#v875-market-menu .v875-market-bar,#v932812RateNav .v932812-subtabs,#mc120View,#monthlyIndicatorsV445 .monthly-us-currency-toggle-v578)>button {
+    position:relative!important;isolation:isolate!important;box-sizing:border-box!important;
+    height:auto!important;min-height:var(--mds-touch)!important;max-height:none!important;
+    padding-block:4px!important;margin:0!important;border:0!important;border-radius:var(--mds-radius)!important;
+    background:transparent!important;box-shadow:none!important;color:var(--radar-muted,#aebbd0)!important;
+    font-weight:600!important;line-height:1.25!important;touch-action:manipulation!important;
+  }
+  html[data-mobile-foundation-v932860] :is(#mr887 .mr-seg,#r144Periods .r144-period-grid,#monthlyIndicatorsV445 .monthly-indicators-tabs-v445,#monthlyIndicatorsV445 .monthly-indicators-picker-v446,#v932812InflationRange,.fx-controls,.econ-dash-range-v378,.gold-chart-ranges-v865,#compareRangesV932851,#v875-market-menu .v875-market-bar,#v932812RateNav .v932812-subtabs,#mc120View,#monthlyIndicatorsV445 .monthly-us-currency-toggle-v578)>button::before {
+    content:""!important;display:block!important;position:absolute!important;
+    inset:calc((var(--mds-touch) - var(--mds-316-visual))/2) 0!important;
+    border:1px solid var(--radar-divider,#344155)!important;border-radius:var(--mds-radius)!important;
+    background:var(--radar-control,#101724)!important;box-shadow:none!important;pointer-events:none!important;z-index:-1!important;
+  }
+  html[data-mobile-foundation-v932860] :is(#mr887 .mr-seg,#r144Periods .r144-period-grid,#monthlyIndicatorsV445 .monthly-indicators-tabs-v445,#monthlyIndicatorsV445 .monthly-indicators-picker-v446,#v932812InflationRange,.fx-controls,.econ-dash-range-v378,.gold-chart-ranges-v865,#compareRangesV932851,#v875-market-menu .v875-market-bar,#v932812RateNav .v932812-subtabs,#mc120View,#monthlyIndicatorsV445 .monthly-us-currency-toggle-v578)>button:is([aria-pressed=true],[aria-selected=true],.active):not(:disabled) {
+    color:var(--mds-316-selected-ink)!important;
+  }
+  html[data-mobile-foundation-v932860] :is(#mr887 .mr-seg,#r144Periods .r144-period-grid,#monthlyIndicatorsV445 .monthly-indicators-tabs-v445,#monthlyIndicatorsV445 .monthly-indicators-picker-v446,#v932812InflationRange,.fx-controls,.econ-dash-range-v378,.gold-chart-ranges-v865,#compareRangesV932851,#v875-market-menu .v875-market-bar,#v932812RateNav .v932812-subtabs,#mc120View,#monthlyIndicatorsV445 .monthly-us-currency-toggle-v578)>button:is([aria-pressed=true],[aria-selected=true],.active):not(:disabled)::before {
+    background:var(--mds-316-selected-bg)!important;border-color:var(--mds-316-selected-border)!important;
+  }
+  html[data-mobile-foundation-v932860] #mc120View>button::before {
+    inset:5px!important;border-radius:var(--mds-radius)!important;
+  }
+  /* Preserve the exclusive gold-history state (the generic All button may
+     retain aria-pressed while the synthetic Gold filter is active). */
+  html[data-mobile-foundation-v932860] #monthlyIndicatorsV445[data-mm898-gold] .monthly-indicators-picker-v446>button[data-monthly-indicators-view-v446="all"] {
+    color:var(--radar-muted)!important;
+  }
+  html[data-mobile-foundation-v932860] #monthlyIndicatorsV445[data-mm898-gold] .monthly-indicators-picker-v446>button[data-monthly-indicators-view-v446="all"]::before {
+    background:var(--radar-control)!important;border-color:var(--radar-divider)!important;
+  }
+  html[data-mobile-foundation-v932860] #monthlyIndicatorsV445[data-mm898-gold] .monthly-indicators-picker-v446>#mm898GoldFilter {
+    color:var(--mds-316-selected-ink)!important;
+  }
+  html[data-mobile-foundation-v932860] #monthlyIndicatorsV445[data-mm898-gold] .monthly-indicators-picker-v446>#mm898GoldFilter::before {
+    background:var(--mds-316-selected-bg)!important;border-color:var(--mds-316-selected-border)!important;
+  }
+  html[data-mobile-foundation-v932860][data-radar-preset="classic"] #v875-market-menu .v875-market-bar>button[aria-pressed=true]::before {
+    box-shadow:inset 0 -2px var(--radar-classic-orange)!important;
+  }
+  html[data-mobile-foundation-v932860] :is(#mr887 .mr-seg,#mr887 .mr893-main-filters,#r144Periods .r144-period-grid,#mc120View,#mc862Toolbar) {
+    gap:var(--mds-gap)!important;
+  }
+  html[data-mobile-foundation-v932860] #monthlyIndicatorsV445 .monthly-us-currency-toggle-v578 {
+    flex:0 0 94px!important;width:94px!important;min-height:var(--mds-touch)!important;height:auto!important;max-height:none!important;
+    border-radius:var(--mds-radius)!important;background:transparent!important;gap:2px!important;padding:0 2px!important;
+  }
+  html[data-mobile-foundation-v932860] #monthlyIndicatorsV445 .monthly-us-currency-toggle-v578::before {
+    inset:6px 0!important;border-radius:var(--mds-radius)!important;background:var(--radar-control)!important;
+  }
+  /* Real fields keep a full touch target; native arrow and dialog behavior remain intact. */
+  html[data-mobile-foundation-v932860] :is(#fundFilterShell :is(#mc862Toggle,#mc862Sort,.mc868-trigger,#mc135Auto,#mobileCategorySelectV74,#mobileRiskSelectV198,#strategyToggleV901,.application-input-v902),#mr887 .mr889-trigger,#comparWorkspaceV723 .compar-workspace-controls-v723 :is(select,.mc876-trigger),#mm142PickerTrigger,#mc876Dialog .mc876-option,#mr889Sheet .mr889-sheet-list button,#mm142PickerOptions>button:not(.r145-picker-dismiss)) {
+    box-sizing:border-box!important;min-height:var(--mds-touch)!important;height:auto!important;max-height:none!important;
+    border-radius:var(--mds-radius)!important;padding-block:5px!important;line-height:1.25!important;
+  }
+  html[data-mobile-foundation-v932860] :is(#fundFilterShell #searchInput,#comparWorkspaceV723 #comparWorkspaceSearchV723,#comparQuickAddSearchV724) {
+    box-sizing:border-box!important;min-height:var(--mds-search-h)!important;height:auto!important;max-height:none!important;
+    border-radius:var(--mds-radius)!important;padding-block:7px!important;
+  }
+  /* A contrast-safe pair for both filter states. Preserve the count badge
+     (orange in Classic) and the independent state of each filter. */
+  html[data-mobile-foundation-v932860] :is(#fundFilterShell #mc862Toggle,#mr887 .mr893-extra) {
+    background:var(--radar-control,#101724)!important;color:var(--radar-text,#e5edf8)!important;border-color:var(--radar-border,#344155)!important;
+  }
+  html[data-mobile-foundation-v932860] :is(#fundFilterShell #mc862Toggle,#mr887 .mr893-extra) :is(svg,.mr894-filter-icon,.mr894-filter-text,span:not(.mc167-filter-count):not(.r315-rank-filter-count)) {
+    color:inherit!important;opacity:1!important;
+  }
+  html[data-mobile-foundation-v932860] :is(#fundFilterShell #mc862Toggle:has(.mc167-filter-count:not([hidden])),#fundFilterShell #mc862Toggle[aria-expanded=true],#mr887 .mr893-extra:has(.r315-rank-filter-count),#mr887 .mr893-extra[aria-expanded=true]) {
+    color:var(--radar-primary-ink,#102334)!important;background:var(--radar-primary,#82b8dc)!important;border-color:var(--radar-primary,#82b8dc)!important;
+  }
+  html[data-mobile-foundation-v932860] #mr887 .mr893-extra::after {border-color:currentColor!important;opacity:1!important}
+  html[data-mobile-foundation-v932860] :is(#mobileFundCards .fund-card-list-actions>:is(a,button),#comparOverlay .compar-header-actions-v724>button:not(#comparClose),#comparWorkspaceV723 #comparWorkspaceCompareV723,#mr887 .mr893-done,#mc876Dialog :is(.mc876-primary,.mc876-cancel)) {
+    box-sizing:border-box!important;min-height:var(--mds-touch)!important;height:auto!important;max-height:none!important;
+    border-radius:var(--mds-radius)!important;padding-block:4px!important;line-height:1.25!important;
+  }
+  html[data-mobile-foundation-v932860] #mobileFundCards .fund-card-list-actions {
+    gap:var(--mds-gap)!important;
+  }
+  html[data-mobile-foundation-v932860] #mobileFundCards .fund-card-list-actions>:is(a,button) {
+    flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:4px!important;
+  }
+  html[data-mobile-foundation-v932860] :is(#mc120View,#mr887 .mr-seg,#r144Periods .r144-period-grid,#monthlyIndicatorsV445 .monthly-us-currency-toggle-v578,#v875-market-menu .v875-market-bar)>button:focus-visible {
+    outline:2px solid var(--radar-accent,#82b8dc)!important;outline-offset:-2px!important;
+  }
+  @media(max-width:359px){
+    html[data-mobile-foundation-v932860] #mobileFundCards .fund-card-list-actions>:is(a,button){flex-direction:column!important;gap:2px!important}
+    html[data-mobile-foundation-v932860] #r144Periods .r144-period-grid{gap:3px!important}
+  }
+}
+}
+</style>
+
 <style id="radar-mobile-classic-r315">
 /* R315: only the exact Classic preset. The early layer is also declared before
    radarMobileDesignR309 in its dynamically prepended sheet. R305 skips this sheet. */
@@ -12962,7 +13087,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(loaded||!mq.matches)return;
   loaded=true;
   const script=document.createElement('script');
-  script.src='mobile-foundation-r306.js?v=R315';
+  script.src='mobile-foundation-r306.js?v=R316';
   script.onerror=function(){loaded=false;script.remove();};
   document.head.appendChild(script);
  }

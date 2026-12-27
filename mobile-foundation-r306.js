@@ -514,7 +514,7 @@ function installSemanticStyles(){
  style.textContent=`/* R309: contracts for component roles, independent of the selected preset.
    Keep selectors scoped to mobile. No geometry, financial values or desktop styles. */
 /* Declare Classic first even when this sheet is prepended before all head styles. */
-@layer radarClassicR315, radarMobileDesignR309;
+@layer radarMobileGeometryR316, radarClassicR315, radarMobileDesignR309;
 @layer radarMobileDesignR309 {
 @media(max-width:820px){
 html[data-radar-custom-theme] #v93286Loading .pwa129-brand strong{color:var(--radar-text)!important;opacity:1!important}
