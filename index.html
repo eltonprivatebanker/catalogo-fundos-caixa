@@ -785,7 +785,7 @@ applyAppearance(true);
   html[data-mobile-foundation-v932860][data-radar-preset="classic"] #mobileFundCards .perfil-chip[data-mc871-risk="arrojado"]{
     color:var(--radar-negative)!important;
   }
-  /* R328 — one appearance sheet for every mobile palette; no theme-specific geometry. */
+  /* R330 — mobile appearance component: shared two-column geometry, semantic selection and fixed sheet chrome. */
   html[data-mobile-foundation-v932860] #radarAppearanceR199{
     box-sizing:border-box!important;position:fixed!important;inset:auto 0 0!important;margin:0 auto!important;
     width:100%!important;max-width:540px!important;height:auto!important;min-height:0!important;
@@ -796,10 +796,11 @@ applyAppearance(true);
   html[data-mobile-foundation-v932860] #radarAppearanceR199[open]{display:flex!important;flex-direction:column!important;align-items:stretch!important}
   html[data-mobile-foundation-v932860] #radarAppearanceR199::backdrop{background:rgba(4,8,16,.56)!important}
   html[data-mobile-foundation-v932860] #radarAppearanceR199>header{
-    flex:none!important;position:static!important;display:flex!important;justify-content:space-between!important;align-items:center!important;
+    flex:none!important;position:sticky!important;top:0!important;display:flex!important;justify-content:space-between!important;align-items:center!important;
     margin:0!important;padding:3px 14px!important;min-height:48px!important;border-bottom:1px solid var(--radar-divider)!important;
     background:var(--radar-surface)!important;color:var(--radar-text)!important
   }
+  html[data-mobile-foundation-v932860] #radarAppearanceR199 .radar-appearance-heading{display:grid!important;gap:2px!important;min-width:0!important}
   html[data-mobile-foundation-v932860] #radarAppearanceR199 h2{margin:0!important;color:var(--radar-text)!important;font:700 18px/1.25 Inter,system-ui,sans-serif!important}
   html[data-mobile-foundation-v932860] #radarAppearanceR199 h3{margin:0!important;color:var(--radar-text)!important;font:700 14px/1.3 Inter,system-ui,sans-serif!important}
   html[data-mobile-foundation-v932860] #radarAppearanceR199 [data-close]{display:grid!important;place-items:center!important;width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;margin:0!important;border:0!important;border-radius:7px!important;background:transparent!important;color:var(--radar-muted)!important;font:600 24px/1 Inter,system-ui,sans-serif!important;box-shadow:none!important}
@@ -808,25 +809,25 @@ applyAppearance(true);
     padding:10px 14px!important;background:var(--radar-surface)!important;color:var(--radar-text)!important
   }
   html[data-mobile-foundation-v932860] #radarAppearanceR199 .radar-appearance-themes{display:grid!important;gap:4px!important;margin:0!important;padding:0!important}
-  html[data-mobile-foundation-v932860] #radarAppearanceR199 .radar-theme-presets{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;margin:0!important;padding:0!important}
+  html[data-mobile-foundation-v932860] #radarAppearanceR199 .radar-theme-presets{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;margin:0!important;padding:0!important}
   html[data-mobile-foundation-v932860] #radarAppearanceR199 .radar-theme-presets>button{
-    display:grid!important;grid-template-columns:minmax(0,1fr) minmax(62px,88px) 18px!important;align-items:center!important;align-content:center!important;
-    gap:9px!important;min-height:48px!important;height:auto!important;min-width:0!important;width:100%!important;padding:4px 7px!important;margin:0!important;
-    text-align:left!important;border:0!important;border-bottom:1px solid var(--radar-divider)!important;border-radius:0!important;
-    background:var(--radar-surface)!important;color:var(--radar-text)!important;outline:none!important;box-shadow:none!important;transition:none!important
+    position:relative!important;display:grid!important;grid-template-columns:minmax(0,1fr) 18px!important;grid-template-rows:16px 1fr!important;align-items:center!important;
+    gap:4px 6px!important;min-height:78px!important;height:78px!important;min-width:0!important;width:100%!important;max-width:none!important;padding:6px 8px!important;margin:0!important;
+    text-align:left!important;border:1px solid var(--radar-border)!important;border-radius:var(--mds-radius)!important;
+    background:var(--radar-surface)!important;color:var(--radar-text)!important;box-shadow:none!important;transition:none!important
   }
-  html[data-mobile-foundation-v932860] #radarAppearanceR199 .radar-theme-presets>button[aria-pressed=true]{background:var(--radar-accent-soft)!important;color:var(--radar-accent)!important;border-radius:var(--mds-radius)!important;border-bottom-color:transparent!important}
-  html[data-mobile-foundation-v932860] #radarAppearanceR199 .radar-theme-label{display:grid!important;gap:1px!important;min-width:0!important}
-  html[data-mobile-foundation-v932860] #radarAppearanceR199 .radar-theme-label b{font:650 13px/1.25 Inter,system-ui,sans-serif!important;color:inherit!important}
+  html[data-mobile-foundation-v932860] #radarAppearanceR199 .radar-theme-presets>button[aria-pressed=true]{background:var(--radar-surface)!important;color:var(--radar-text)!important;border-color:var(--radar-accent)!important;box-shadow:inset 0 0 0 1px var(--radar-accent)!important}
+  html[data-mobile-foundation-v932860] #radarAppearanceR199 .radar-theme-label{grid-column:1;grid-row:2;display:grid!important;gap:1px!important;min-width:0!important}
+  html[data-mobile-foundation-v932860] #radarAppearanceR199 .radar-theme-label b{font:650 13px/1.25 Inter,system-ui,sans-serif!important;color:var(--radar-text)!important}
   html[data-mobile-foundation-v932860] #radarAppearanceR199 :is(small,label,.radar-pref-section>span){color:var(--radar-muted)!important;font:400 11px/1.35 Inter,system-ui,sans-serif!important;margin:0!important}
-  html[data-mobile-foundation-v932860] #radarAppearanceR199 .radar-theme-swatches{display:flex!important;width:100%!important;height:18px!important;border-radius:4px!important;overflow:hidden!important;border:1px solid var(--radar-border)!important}
+  html[data-mobile-foundation-v932860] #radarAppearanceR199 .radar-theme-swatches{grid-column:1/-1;grid-row:1;display:flex!important;width:100%!important;height:16px!important;border-radius:4px!important;overflow:hidden!important;border:1px solid var(--radar-border)!important}
   html[data-mobile-foundation-v932860] #radarAppearanceR199 .radar-theme-swatches>i{flex:1!important}
   html[data-mobile-foundation-v932860] #radarAppearanceR199 .radar-theme-presets>button::before{content:none!important}
   html[data-mobile-foundation-v932860] #radarAppearanceR199 .radar-theme-presets>button::after{
-    content:""!important;display:block!important;position:static!important;box-sizing:border-box!important;width:17px!important;height:17px!important;
-    border-radius:50%!important;border:1.5px solid var(--radar-muted)!important;background:transparent!important
+    content:"✓"!important;grid-column:2;grid-row:2;justify-self:end!important;display:grid!important;place-items:center!important;position:static!important;box-sizing:border-box!important;width:17px!important;height:17px!important;
+    border-radius:50%!important;border:1px solid transparent!important;background:transparent!important;color:transparent!important;font:700 11px/1 system-ui!important
   }
-  html[data-mobile-foundation-v932860] #radarAppearanceR199 .radar-theme-presets>button[aria-pressed=true]::after{border:5px solid var(--radar-primary)!important;background:var(--radar-primary-ink)!important}
+  html[data-mobile-foundation-v932860] #radarAppearanceR199 .radar-theme-presets>button[aria-pressed=true]::after{border-color:var(--radar-accent)!important;background:var(--radar-accent)!important;color:var(--radar-accent-ink)!important}
   html[data-mobile-foundation-v932860] #radarAppearanceR199 :is(.radar-theme-custom,.radar-preview-details){margin:0!important;padding:0!important;border:0!important;border-top:1px solid var(--radar-divider)!important;border-radius:0!important;background:var(--radar-surface)!important;color:var(--radar-text)!important}
   html[data-mobile-foundation-v932860] #radarAppearanceR199 details>summary{display:flex!important;justify-content:space-between!important;align-items:center!important;min-height:44px!important;margin:0!important;padding:3px 0!important;list-style:none!important;cursor:pointer;color:var(--radar-accent)!important;font:600 13px/1.3 Inter,system-ui,sans-serif!important}
   html[data-mobile-foundation-v932860] #radarAppearanceR199 details>summary::-webkit-details-marker{display:none}
@@ -1653,7 +1654,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R329" data-date="2026-12-27"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R330" data-date="2026-12-27"/>
 <meta name="radar-desktop-release" content="1.0.0" data-revision="D53" data-date="2026-12-20"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
@@ -13552,7 +13553,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(loaded||!mq.matches)return;
   loaded=true;
   const script=document.createElement('script');
-  script.src='mobile-foundation-r306.js?v=R329';
+  script.src='mobile-foundation-r306.js?v=R330';
   script.onerror=function(){loaded=false;script.remove();};
   document.head.appendChild(script);
  }
