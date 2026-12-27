@@ -3,6 +3,33 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Central de Conferência CVM · Radar Fundos</title>
 <meta name="theme-color" content="#0b101b" media="(max-width:820px)">
+<!-- R6: desktop appearance independent of the unchanged mobile bootstrap. -->
+<link id="radarCvmDesktopThemes" rel="stylesheet" href="themes-desktop.css?v=desktop-themes-e3-r6" media="(min-width: 821px) and (not ((pointer: coarse) and (orientation: landscape) and (max-width: 1024px) and (max-height: 600px)))">
+<script id="radarCvmDesktopThemeR6">
+(()=>{
+  const root=document.documentElement,link=document.getElementById('radarCvmDesktopThemes'),anchor=document.currentScript;
+  const mq=matchMedia(link.media),key='radar-desktop-appearance-v1';
+  function sync(){
+    if(!mq.matches){
+      root.removeAttribute('data-desktop-theme');root.removeAttribute('data-radar-cvm-desktop');
+      if(link.isConnected)link.remove();
+      return;
+    }
+    let theme=null;try{theme=localStorage.getItem(key)}catch(_){}
+    const active=theme==='caixa-light'||theme==='caixa-dark';
+    if(active){
+      root.setAttribute('data-desktop-theme',theme);
+      root.setAttribute('data-radar-cvm-desktop','');
+      if(!link.isConnected)anchor.before(link);
+    }else{
+      root.removeAttribute('data-desktop-theme');root.removeAttribute('data-radar-cvm-desktop');
+      if(link.isConnected)link.remove();
+    }
+  }
+  sync();mq.addEventListener('change',sync);window.addEventListener('pageshow',sync);
+  window.addEventListener('storage',e=>{if(!e.key||e.key===key)sync()});
+})();
+</script>
 <script id="radarCvmThemeR312">
 (function(){
 'use strict';

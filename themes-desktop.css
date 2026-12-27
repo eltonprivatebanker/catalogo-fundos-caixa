@@ -14,7 +14,8 @@
  */
 @media (min-width: 821px) and (not ((pointer: coarse) and (orientation: landscape) and (max-width: 1024px) and (max-height: 600px))) {
   /* CAIXA Noturno */
-  html[data-d06-desktop][data-desktop-theme="caixa-dark"]:not([data-mobile-foundation-v932860]) {
+  html[data-d06-desktop][data-desktop-theme="caixa-dark"]:not([data-mobile-foundation-v932860]),
+  html[data-radar-cvm-desktop][data-desktop-theme="caixa-dark"]:not([data-radar-custom-theme]) {
     --dt-scheme: dark;
     --dt-search-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%239BAAD1' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m16 16 4.5 4.5'/%3E%3C/svg%3E");
     --dt-app: #040B24;
@@ -75,7 +76,8 @@
   }
 
   /* CAIXA Digital Claro. Alternativa mais sóbria da sidebar, NÃO aplicada: #00145C. */
-  html[data-d06-desktop][data-desktop-theme="caixa-light"]:not([data-mobile-foundation-v932860]) {
+  html[data-d06-desktop][data-desktop-theme="caixa-light"]:not([data-mobile-foundation-v932860]),
+  html[data-radar-cvm-desktop][data-desktop-theme="caixa-light"]:not([data-radar-custom-theme]) {
     --dt-scheme: light;
     --dt-search-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%234E5D78' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m16 16 4.5 4.5'/%3E%3C/svg%3E");
     --dt-app: #F4F7FA;
@@ -3060,6 +3062,139 @@
     }
     html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #docMenuPortalV559 :is(.doc-menu-icon-v9273,.doc-menu-external-v768) {
       color: var(--dt-link) !important; -webkit-text-fill-color: currentColor !important;
+    }
+  }
+}
+
+
+/* R6 — standalone CVM desktop: shared CAIXA palette, independent scope. */
+@media (min-width: 821px) and (not ((pointer: coarse) and (orientation: landscape) and (max-width: 1024px) and (max-height: 600px))) {
+  @layer radarDesktopThemePriority {
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) {
+      color-scheme: var(--dt-scheme) !important; --bg: var(--dt-app) !important; --panel: var(--dt-surface) !important; --line: var(--dt-border) !important; --muted: var(--dt-muted) !important; --text: var(--dt-text) !important; --blue: var(--dt-link) !important; --green: var(--dt-positive) !important; --amber: var(--dt-accent-ink) !important; --cvm-gap: 8px !important; --cvm-pad: 12px !important; --cvm-radius: 10px !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) body {
+      background: var(--dt-app) !important; color: var(--dt-text) !important; font-size: 13px !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) main {
+      padding: 16px clamp(12px,2.5vw,28px) 22px !important; max-width: 1720px !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) h1 {
+      font-size: clamp(22px,2.2vw,28px) !important; margin: 8px 0 3px !important; color: var(--dt-text) !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) a {
+      color: var(--dt-link) !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) .top {
+      gap: var(--cvm-gap) !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) .warn {
+      margin: 12px 0 !important; padding: 9px var(--cvm-pad) !important; border-radius: var(--cvm-radius) !important; background: var(--dt-surface-warm) !important; border-color: var(--dt-accent-ink) !important; color: var(--dt-accent-ink) !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) .stats {
+      gap: var(--cvm-gap) !important; margin: 12px 0 !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) .stat {
+      padding: 10px var(--cvm-pad) !important; border-radius: var(--cvm-radius) !important; background: var(--dt-surface) !important; border-color: var(--dt-border) !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) .stat strong {
+      font-size: 22px !important; line-height: 1.25 !important; margin-top: 3px !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) .toolbar {
+      gap: var(--cvm-gap) !important; margin: 10px 0 !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) .toolbar .control {
+      gap: 3px !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) .toolbar .search {
+      flex: 1 1 220px !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) .toolbar .control:not(.search) {
+      flex: 0 1 auto !important; max-width: 100% !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) .toolbar .control #filter {
+      max-width: min(100%,280px) !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) :is(input,select,button) {
+      background: var(--dt-surface) !important; color: var(--dt-text) !important; border-color: var(--dt-control-border) !important; padding: 6px 9px !important; border-radius: 8px !important; color-scheme: var(--dt-scheme) !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) input::placeholder {
+      color: var(--dt-muted) !important; opacity: 1 !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) .toolbar :is(input,select,button) {
+      min-height: 34px !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) button {
+      background: var(--dt-hover) !important; color: var(--dt-link) !important; border-color: var(--dt-control-border) !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) button:not(:disabled):hover {
+      background: var(--dt-hover) !important; border-color: var(--dt-link) !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) button:disabled {
+      background: var(--dt-hover) !important; color: var(--dt-muted) !important; border-color: var(--dt-border) !important; opacity: 1 !important; cursor: not-allowed !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) :is(button,input,select,a,.wrap):focus-visible {
+      outline: 2px solid var(--dt-link) !important; outline-offset: 2px !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) .wrap {
+      max-height: min(65vh,calc(100dvh - 24px)) !important; overflow: auto !important; border-color: var(--dt-border) !important; border-radius: var(--cvm-radius) !important; background: var(--dt-surface) !important; scrollbar-width: thin !important; scrollbar-color: var(--dt-control-border) var(--dt-surface) !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) table {
+      min-width: 1280px !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) :is(th,td) {
+      padding: 6px 8px !important; border-bottom-color: var(--dt-border) !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) th {
+      background: var(--dt-hover) !important; color: var(--dt-text) !important; white-space: normal !important; line-height: 1.3 !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) td:first-child,html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) th:first-child {
+      width: 220px !important; min-width: 205px !important; max-width: 260px !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) td:first-child {
+      background: var(--dt-surface) !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) th:first-child {
+      background: var(--dt-hover) !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) td.status {
+      min-width: 180px !important; max-width: 230px !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) tbody tr:nth-child(even) td {
+      background-color: var(--dt-zebra) !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) tbody tr:hover td {
+      background-color: var(--dt-hover) !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) td small {
+      color: var(--dt-muted) !important; margin-top: 2px !important; line-height: 1.35 !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) td input {
+      width: 105px !important; padding: 5px 7px !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) .tag {
+      padding: 2px 6px !important; border-radius: 5px !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) .ok {
+      background: var(--dt-positive-soft) !important; color: var(--dt-positive) !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) .pending {
+      background: var(--dt-surface-warm) !important; color: var(--dt-accent-ink) !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) .missing {
+      background: var(--dt-hover) !important; color: var(--dt-muted) !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) .pos {
+      color: var(--dt-positive) !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) .neg {
+      color: var(--dt-negative) !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) .hint {
+      margin-top: 8px !important; color: var(--dt-muted) !important;
+    }
+    html[data-radar-cvm-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-radar-custom-theme]) footer {
+      margin-top: 10px !important;
     }
   }
 }
