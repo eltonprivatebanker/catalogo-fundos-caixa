@@ -30170,7 +30170,7 @@ function buildDetailPanel(r,colspan){
       <div class="doc-menu-list-v768">
         ${docs.map(function(d){
           var label = docMenuLabelV768(d)+(d.state==='candidate'?' · a verificar':d.state==='registered'?' · cadastro':d.state==='verified'?' · conferido':'');
-          return `<a role="menuitem" href="${htmlAttr(d.url)}" target="_blank" rel="noopener" style="color:#d7dfeb!important;text-decoration:none!important"><span class="doc-menu-icon-v9273" aria-hidden="true">${htmlAttr(({L:"▤",BC:"▤",R:"§",IC:"ⓘ",C:"◇",CM:"▥",TA:"✓"})[d.curto]||"▤")}</span><span class="doc-menu-label-v768" style="color:#d7dfeb!important">${htmlAttr(label)}</span><span class="doc-menu-external-v768" aria-hidden="true">↗</span></a>`;
+          return `<a role="menuitem" href="${htmlAttr(d.url)}" target="_blank" rel="noopener" style="color:var(--dt-text,#d7dfeb)!important;text-decoration:none!important"><span class="doc-menu-icon-v9273" aria-hidden="true">${htmlAttr(({L:"▤",BC:"▤",R:"§",IC:"ⓘ",C:"◇",CM:"▥",TA:"✓"})[d.curto]||"▤")}</span><span class="doc-menu-label-v768" style="color:var(--dt-text,#d7dfeb)!important">${htmlAttr(label)}</span><span class="doc-menu-external-v768" aria-hidden="true">↗</span></a>`;
         }).join('')}
       </div>`;
 
