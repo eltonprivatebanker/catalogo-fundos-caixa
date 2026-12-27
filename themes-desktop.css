@@ -3198,3 +3198,72 @@
     }
   }
 }
+
+/* R7 — Poupança, calendário da inflação e ícone único do Focus. */
+@media (min-width: 821px) and (not ((pointer: coarse) and (orientation: landscape) and (max-width: 1024px) and (max-height: 600px))) {
+  @layer radarDesktopThemePriority {
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #sec-mercado .savings-reference-v167:has(> #poupDesktopExecutiveV741) {
+      background: var(--dt-surface) !important; border-color: var(--dt-border) !important; color: var(--dt-text) !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #sec-mercado #poupDesktopExecutiveV741 {
+      background: transparent !important; color: var(--dt-text) !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #sec-mercado #poupDesktopExecutiveV741 :is(.sv-head,.sv-kpis,.sv-kpis>div,.sv-panel,.sv-rules article header,.sv-branch,.sv-panel footer) {
+      background: transparent !important; border-color: var(--dt-border) !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #sec-mercado #poupDesktopExecutiveV741 :is(.sv-head h3,.sv-kpis dd,.sv-kpis dd output,.sv-kpis dd strong,.sv-branch strong) {
+      color: var(--dt-text) !important; -webkit-text-fill-color: currentColor !important; opacity: 1 !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #sec-mercado #poupDesktopExecutiveV741 :is(.sv-head p,.sv-kpis dt,.sv-kpis p,.sv-rules header small,.sv-branch>span,.sv-old p,.sv-panel footer>span) {
+      color: var(--dt-muted) !important; -webkit-text-fill-color: currentColor !important; opacity: 1 !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #sec-mercado #poupDesktopExecutiveV741 .sv-kpis .sv-month, html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #sec-mercado #poupDesktopExecutiveV741 .sv-kpis .sv-month :is(output,small) {
+      color: var(--dt-link) !important; -webkit-text-fill-color: currentColor !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #sec-mercado #poupDesktopExecutiveV741 .sv-actions :is(button,a) {
+      background: var(--dt-surface) !important; border-color: var(--dt-control-border) !important; color: var(--dt-link) !important; -webkit-text-fill-color: currentColor !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #sec-mercado #poupDesktopExecutiveV741 .sv-actions :is(button,a):hover {
+      background: var(--dt-hover) !important; border-color: var(--dt-link) !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #sec-mercado #poupDesktopExecutiveV741 .sv-actions button[aria-expanded="true"] {
+      background: var(--dt-active-bg) !important; border-color: var(--dt-active-border) !important; color: var(--dt-active-ink) !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #sec-mercado #poupDesktopExecutiveV741 .sv-actions :is(button,a):focus-visible, html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #sec-mercado #poupDesktopExecutiveV741 .sv-panel footer a:focus-visible {
+      outline: 2px solid var(--dt-link) !important; outline-offset: 2px !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #sec-mercado #poupDesktopExecutiveV741 .sv-rules article {
+      background: var(--dt-hover) !important; border-color: var(--dt-border) !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #sec-mercado #poupDesktopExecutiveV741 .sv-rules article header strong, html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #sec-mercado #poupDesktopExecutiveV741 .sv-branch.is-current strong, html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #sec-mercado #poupDesktopExecutiveV741 .sv-panel footer a {
+      color: var(--dt-link) !important; -webkit-text-fill-color: currentColor !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #sec-mercado #poupDesktopExecutiveV741 .sv-badge:not([hidden]) {
+      background: var(--dt-positive-soft) !important; border-color: var(--dt-border-strong) !important; color: var(--dt-positive) !important; -webkit-text-fill-color: currentColor !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #sec-graficos #iv58Calendar .ipca15-calendar-v712 {
+      color: var(--dt-muted) !important; border-color: var(--dt-border) !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #sec-graficos #iv58Calendar .ipca15-calendar-v712 :is(span,strong,b,i) {
+      color: var(--dt-muted) !important; -webkit-text-fill-color: currentColor !important; opacity: 1 !important; border-color: var(--dt-border) !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #sec-graficos #iv58Calendar .ipca15-calendar-v712>strong>b {
+      color: var(--dt-text) !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #sec-graficos #iv58Calendar .ipca15-calendar-v712>strong[data-iv136-next]>b {
+      color: var(--dt-link) !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #sec-graficos #iv58CurrentGrid :is(.iv56-kpis,.ipca15-metrics-v712)>div, html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #sec-graficos #mobileIpcaMetaV400 .iv58MetaFooter {
+      border-color: var(--dt-border) !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #sec-focus .focus-title-line .section-title-icon-v302 {
+      font-size: 0 !important; line-height: 0 !important; text-shadow: none !important; position: relative !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #sec-focus .focus-title-line .section-title-icon-v302::before {
+      content: none !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #sec-focus .focus-title-line .section-title-icon-v302::after {
+      content: "" !important; position: absolute !important; inset: 50% auto auto 50% !important; transform: translate(-50%,-50%) !important; margin: 0 !important; width: 13px !important; height: 16px !important; box-sizing: border-box !important; border: 1.5px solid var(--dt-link) !important; border-radius: 2px !important; background: linear-gradient(var(--dt-link),var(--dt-link)) center 4px/7px 1px no-repeat,linear-gradient(var(--dt-link),var(--dt-link)) center 8px/7px 1px no-repeat !important;
+    }
+  }
+}
