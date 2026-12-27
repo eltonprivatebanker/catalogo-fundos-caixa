@@ -31,6 +31,7 @@ const url='http://127.0.0.1:8765/index.html';
  assert.equal(snaps.both,snaps.expected);assert.equal(snaps.clean,true);assert.ok(snaps.both<snaps.all);
  await p.locator('#mr887 .mr893-extra').click();
  await p.locator('#mr117-mono').check();await p.locator('#mr117-fmp').check();
+ await p.locator('#mr893Advanced .r323-apply').click();
  assert.equal(await p.locator('#mr887 .mr895-chips button').count(),2);
  await p.getByRole('button',{name:'Remover filtro: Sem monoação',exact:true}).click();assert.equal(await p.locator('#mr117-mono').isChecked(),false);
  await p.locator('#mr887 .mr895-clear').click();assert.equal(await p.locator('#mr117-fmp').isChecked(),false);

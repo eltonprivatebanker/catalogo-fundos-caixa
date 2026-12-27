@@ -126,10 +126,53 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
     for(const result of [state.first,state.second]){
      assert.deepEqual(result.surface,state.surface,name+' sheet');
      assert.deepEqual(result.title,state.text,name+' title');
-     assert.deepEqual(result.close,state.control,name+' close');assert.deepEqual(result.clear,state.control,name+' clear');assert.deepEqual(result.apply,state.primary,name+' apply');
-     for(const row of result.rows){assert.ok(row.height>=44);assert.equal(row.top,'5px');assert.deepEqual(row.bg,row.pressed?state.soft:state.control,name+' row background');assert.deepEqual(row.fg,row.pressed?state.accent:state.text,name+' row text');}
+     assert.deepEqual(result.close,[0,0,0],name+' text-only close');assert.deepEqual(result.clear,[0,0,0],name+' text-only clear');assert.deepEqual(result.apply,state.primary,name+' apply');
+     for(const row of result.rows){assert.ok(row.height>=44);assert.equal(row.top,'2px');assert.deepEqual(row.bg,row.pressed?state.soft:[0,0,0],name+' flat row background');assert.deepEqual(row.fg,row.pressed?state.accent:state.text,name+' row text');}
     }
     console.log('ranking sheet',name,width,'PASS');
+   }
+   await p.close();
+  }
+  // R323: native dialogs, transactional changes, radio vs checkbox, shared compact footer.
+  const rankSource=index.match(/<script id="mobile-ranking-ui-v932887">([\s\S]*?)<\/script>/)[1];
+  for(const width of [360,390,430]){
+   const p=await browser.newPage({viewport:{width,height:820},isMobile:true,hasTouch:true});
+   await p.route('**/*',r=>r.abort());
+   await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main id="v877-stage"><section id="rankingsSection"><div id="rankingGrid"></div></section></main></body></html>');
+   await p.evaluate(cls=>{const r=document.documentElement;r.className=cls;r.setAttribute('data-mobile-foundation-v932860','');r.dataset.v875View='rankings';window.__mobileExclusionsV9328117={catalog:{mono:false,fmp:false}};window.__rankingMobileSnapshotV932887=s=>{window.__r323Snapshot=s;return {loaded:true,period:s.period,total:0,eligibleTotal:0,rows:[],excluded:0};};},originalClass);
+   await p.addStyleTag({content:roleCss});
+   for(const content of [...cssFiles,...[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).filter(s=>/mr889Sheet|mr889-sheet|mr893|mr323|r323-filter/.test(s))])await p.addStyleTag({content});
+   await p.addScriptTag({content:rankSource});
+   await p.waitForSelector('#mr887');
+   for(const [name,pref] of presets){
+    await p.evaluate(({props,dataset})=>{const r=document.documentElement;Object.assign(r.dataset,dataset);for(const [k,v] of Object.entries(props))r.style.setProperty(k,v,'important');},tokens(pref));
+    await p.locator('.mr893-extra').click();
+    const a=p.locator('#mr893Advanced');await a.waitFor({state:'visible'});
+    const st=await a.evaluate(e=>{const buttons=[...e.querySelectorAll('footer button')],r=e.getBoundingClientRect();return {width:r.width,height:r.height,buttons:buttons.map(b=>({width:b.getBoundingClientRect().width,height:b.getBoundingClientRect().height,top:getComputedStyle(b,'::before').top,content:getComputedStyle(b,'::before').content})),overflow:e.scrollWidth>e.clientWidth+1};});
+    assert.ok(!st.overflow&&st.width<=width&&st.buttons.every(b=>b.height>=44));assert.ok(st.buttons[1].width<width*.65);assert.equal(st.buttons[1].top,'5px');assert.equal(st.buttons[0].content,'none');
+    await a.getByRole('button',{name:/Disponibilidade:/}).click();
+    assert.equal(await p.locator('#mr889Sheet [role=radio]').count(),2);
+    await p.locator('#mr889Sheet').getByRole('radio',{name:'Abertos para captação'}).click();
+    await a.locator('#mr117-mono').check();
+    assert.equal(await p.evaluate(()=>window.__mobileExclusionsV9328117.catalog.mono),false);
+    await a.getByRole('button',{name:'Fechar sem aplicar'}).click();
+    await a.waitFor({state:'hidden'});
+    assert.equal(await p.evaluate(()=>window.__r323Snapshot.universe),'todos');
+    await p.locator('.mr893-extra').click();
+    await a.getByRole('button',{name:/Perfil de risco do fundo:/}).click();
+    await p.locator('#mr889Sheet').getByRole('radio',{name:'Moderado'}).click();
+    await a.locator('#mr117-mono').check();
+    await a.getByRole('button',{name:'Aplicar filtros'}).click();
+    await p.waitForFunction(()=>window.__r323Snapshot.risk==='Moderado'&&window.__mobileExclusionsV9328117.catalog.mono);
+    await p.locator('.mr893-extra').click();await a.getByRole('button',{name:'Limpar filtros'}).click();await a.getByRole('button',{name:'Aplicar filtros'}).click();
+    await p.waitForFunction(()=>!window.__r323Snapshot.risk&&!window.__mobileExclusionsV9328117.catalog.mono);
+    await p.getByRole('button',{name:/Categoria: Todas/}).click();
+    await p.locator('#mr889Sheet').getByRole('checkbox',{name:'Renda fixa',exact:true}).click();
+    await p.locator('#mr889Sheet').getByRole('checkbox',{name:'Multimercado'}).click();
+    await p.locator('#mr889Sheet').getByRole('button',{name:'Aplicar (2)'}).click();
+    await p.waitForFunction(()=>window.__r323Snapshot.categories.length===2);
+    await p.locator('.mr895-clear').click();await p.waitForFunction(()=>window.__r323Snapshot.categories.length===0);
+    console.log('R323 staged ranking filters',name,width,'PASS');
    }
    await p.close();
   }
