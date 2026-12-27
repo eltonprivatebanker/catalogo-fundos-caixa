@@ -4,6 +4,24 @@
 <head>
 <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
 <meta content="#0a0e17" name="theme-color"/>
+<style id="radar-mobile-startup-r332">
+@layer radarMobileStartupR332{
+@media(max-width:820px){
+ html body nav.mobile-bottom-nav{display:none!important;visibility:hidden!important;pointer-events:none!important}
+ html[data-r332-interface]:not([data-r332-interface="ready"]) :is(#topo,#v877-stage,#mf860Nav,#mf860Header,.mobile-section-top-btn){visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+ html[data-r332-interface]:not([data-r332-interface="ready"]) #v93286Loading{position:fixed!important;inset:0!important;z-index:2147483645!important;display:grid!important;place-content:center!important;visibility:visible!important;opacity:1!important;background:var(--radar-bg,var(--radar-custom-bg,#0a0e17))!important;color:var(--radar-text,#eaf0fc)!important;text-align:center!important}
+ html[data-r332-interface]:not([data-r332-interface="ready"]) #v93286Loading>.pwa129-brand{display:flex!important;flex-direction:column!important;align-items:center!important;gap:8px!important;padding:20px!important}
+ html[data-r332-interface]:not([data-r332-interface="ready"]) #v93286Loading>:is(.pwa129-legacy,#radarDesktopBootR11){display:none!important}
+ html[data-r332-interface]:not([data-r332-interface="ready"]) #r332BootMessage{color:var(--radar-muted,#aebbd0)!important;font:500 13px/1.5 system-ui,sans-serif!important;max-width:260px!important}
+ #r332BootRetry[hidden],#r332BootMessage[hidden]{display:none!important}
+ #r332BootRetry:not([hidden]),#radarCatalogDataR332 button:not([hidden]){min-height:44px!important;padding:6px 16px!important;border:1px solid var(--radar-border,#344155)!important;border-radius:7px!important;background:var(--radar-primary,#2563eb)!important;color:var(--radar-primary-ink,#fff)!important;font:600 13px/1.3 system-ui,sans-serif!important}
+ html[data-r332-interface="failed"] #v93286Loading .hub-e-loading-indicator{display:none!important}
+ html[data-mobile-catalog-v932862][data-r332-catalog-data]:not([data-r332-catalog-data="ready"]) #sec-fundos :is(#mobileFundCards,#mc121ListHead,.pagination-row,#resultInfo,#pageBtns,#mc870Pager){display:none!important}
+ html[data-mobile-catalog-v932862] #radarCatalogDataR332:not([hidden]){display:grid!important;justify-items:center!important;gap:10px!important;margin:12px 0!important;padding:18px 12px!important;border:1px solid var(--radar-divider)!important;border-radius:var(--mds-radius,7px)!important;background:var(--radar-surface)!important;color:var(--radar-text)!important;text-align:center!important}
+ html[data-mobile-catalog-v932862] #radarCatalogDataR332>[hidden]{display:none!important}
+}
+}
+</style>
 <!-- Etapa 2 — preferência desktop antes do primeiro paint; nenhum atributo mobile é alterado. -->
 <script id="radar-desktop-theme-bootstrap">(()=>{try{const r=document.documentElement,q=matchMedia('(min-width: 821px) and (not ((pointer: coarse) and (orientation: landscape) and (max-width: 1024px) and (max-height: 600px)))');q.addEventListener('change',()=>{if(!q.matches)window.__radarDesktopReleaseFrames?.();window.__radarDesktopStylesheetSync?.(q.matches)});if(q.matches){const t=localStorage.getItem('radar-desktop-appearance-v1');if(t==='caixa-dark'||t==='caixa-light')r.setAttribute('data-desktop-theme',t);else r.removeAttribute('data-desktop-theme')}}catch(_){}})();</script>
 <link rel="preload" as="style" href="themes-desktop.css?v=desktop-themes-e3-r16" media="(min-width: 821px) and (not ((pointer: coarse) and (orientation: landscape) and (max-width: 1024px) and (max-height: 600px)))">
@@ -1299,7 +1317,7 @@ html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data
 /* R193: first cascade layer gives only these mobile color declarations priority over legacy important rules. */
 @layer hub-e-semantic-r193 {
 /* R269: suppress legacy navigation until the mobile shell mounts; retain failure fallback. */
-@media(max-width:820px){html:not([data-r269-mobile-fallback]) body nav.mobile-bottom-nav{visibility:hidden!important;opacity:0!important;pointer-events:none!important;transition:none!important}}
+@media(max-width:820px){html body nav.mobile-bottom-nav{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;transition:none!important}}
 @media(max-width:820px){
 html.v875-real[data-v875-view="rankings"] #mr887 .mr-icon,html.v875-real[data-v875-view="rankings"] #mr128Loading .mr128-icon,html.v875-real[data-v875-view="comparador"] #comparWorkspaceV723 #comparWorkspaceTitleV723>span[aria-hidden="true"],html.v875-real[data-v875-view="mercado"] #v932848MarketHeading .shell-icon-v932848,html.v875-real[data-v875-view="mercado"] .market-hero-v306 .section-title-icon-v302{color:var(--radar-accent,#85b7d9)!important;background-color:var(--radar-accent-soft,#142638)!important;border-color:var(--radar-accent-border,#385a73)!important}
 html.v875-real[data-v875-view="comparador"] #comparWorkspaceV723 #comparWorkspaceTitleV723>span[aria-hidden="true"]::before,html.v875-real[data-v875-view="comparador"] #comparWorkspaceV723 #comparWorkspaceTitleV723>span[aria-hidden="true"]::after,html.v875-real[data-v875-view="rankings"] #mr887 .mr-icon::after,html.v875-real[data-v875-view="rankings"] #mr128Loading .mr128-icon::after,html.v875-real[data-v875-view="mercado"] .market-hero-v306 .section-title-icon-v302::after{background-color:var(--radar-accent,#85b7d9)!important}
@@ -1513,14 +1531,50 @@ const route=resolveRouteV932825(location.hash)||[matchMedia('(max-width:820px)')
 root.dataset.v875View=route[0];
 root.dataset.v875Market=route[1]||'indicadores';
 let released=false,started=false,frame=0,watchdog=0;
+const mobileBootMq=matchMedia('(max-width:820px)');
+let mobileGateTimer=0,mobilePendingSince=0;
+function mobileInterfaceReady(){
+ const sheets=['mobile-foundation-v932860.css','mobile-home-v932861.css','mobile-catalog-v932862.css'];
+ return document.readyState!=='loading'&&root.hasAttribute('data-mobile-foundation-v932860')&&root.hasAttribute('data-r332-catalog-init')&&!!document.getElementById('mf860Nav')&&!!document.getElementById('mf860Header')&&sheets.every(name=>Array.from(document.querySelectorAll('link[rel="stylesheet"]')).some(l=>l.getAttribute('href')?.startsWith(name+'?')&&!!l.sheet))&&(root.dataset.v875View!=='catalogo'||(root.hasAttribute('data-mobile-catalog-v932862')&&!!document.getElementById('mc862Toolbar')));
+}
+function reconcileMobileInterface(){
+ if(mobileGateTimer){clearTimeout(mobileGateTimer);mobileGateTimer=0;}
+ const n=document.getElementById('v93286Loading'),message=document.getElementById('r332BootMessage'),retry=document.getElementById('r332BootRetry');
+ if(!mobileBootMq.matches){
+  root.removeAttribute('data-r332-interface');mobilePendingSince=0;
+  if(message)message.hidden=true;if(retry)retry.hidden=true;
+  if(released&&n)n.hidden=true;return;
+ }
+ if(mobileInterfaceReady()){
+  root.dataset.r332Interface='ready';mobilePendingSince=0;
+  if(message)message.hidden=true;if(retry)retry.hidden=true;
+  if(!released)release('interface-mobile-pronta');else if(n)n.hidden=true;
+  return;
+ }
+ if(!mobilePendingSince)mobilePendingSince=Date.now();
+ const failed=Date.now()-mobilePendingSince>=10000;
+ root.dataset.r332Interface=failed?'failed':'pending';
+ if(n)n.hidden=false;
+ if(message){message.hidden=false;const label=failed?'Não foi possível preparar a interface. Tente novamente.':'Preparando a interface do Radar Fundos…';if(message.textContent!==label)message.textContent=label;}
+ if(retry)retry.hidden=!failed;
+ mobileGateTimer=setTimeout(reconcileMobileInterface,failed?1000:180);
+}
+if(mobileBootMq.matches)root.dataset.r332Interface='pending';
+new MutationObserver(()=>{if(mobileBootMq.matches)reconcileMobileInterface();}).observe(root,{attributes:true,attributeFilter:['data-v875-view','data-mobile-foundation-v932860','data-mobile-catalog-v932862','data-r332-catalog-init']});
+mobileBootMq.addEventListener('change',()=>{reconcileMobileInterface();if(!mobileBootMq.matches&&!released&&document.readyState!=='loading')begin();});
+window.addEventListener('pageshow',reconcileMobileInterface);
+window.addEventListener('online',()=>{if(mobileBootMq.matches&&root.dataset.r332Interface==='failed')location.reload();});
+document.addEventListener('click',e=>{if(mobileBootMq.matches&&e.target?.closest?.('#r332BootRetry'))location.reload();});
+
 function release(reason){
  if(released)return;
- if(matchMedia('(max-width:820px)').matches&&!root.hasAttribute('data-mobile-foundation-v932860'))root.setAttribute('data-r269-mobile-fallback','');released=true;clearTimeout(watchdog);if(frame)cancelAnimationFrame(frame);
+ if(mobileBootMq.matches&&!mobileInterfaceReady())return;
+ released=true;clearTimeout(watchdog);if(frame)cancelAnimationFrame(frame);
  root.classList.remove('v93286-boot');root.dataset.v93286Ready=reason;
  const n=document.getElementById('v93286Loading');if(n)n.hidden=true;
 }
 function begin(){
- if(started||released)return;started=true;
+ if(started||released)return;if(mobileBootMq.matches){reconcileMobileInterface();return;}started=true;
  const start=performance.now();let last='',stable=0;
  function tick(now){
   if(released)return;
@@ -1530,14 +1584,15 @@ function begin(){
   const status=document.getElementById('v921Status');
   const financial=!!window.__V932_AUDIT__||/dados indisponíveis|Ampliação indisponível/i.test(status?.textContent||'');
   const fontsReady=!document.fonts||document.fonts.status==='loaded'||now-start>=180;
-  if(matchMedia('(max-width:820px)').matches&&!root.hasAttribute('data-mobile-foundation-v932860')){frame=requestAnimationFrame(tick);return;}
+  if(mobileBootMq.matches){started=false;reconcileMobileInterface();return;}
   if(now-start>=900){release('limite-local');return}
   if(nodes[0]&&stable>=2&&fontsReady&&(desktopPerfHomeD1||financial||now-start>=550)){release('geometria-estavel');return}
   frame=requestAnimationFrame(tick);
  }
  frame=requestAnimationFrame(tick);
 }
-watchdog=setTimeout(()=>release('limite-global'),3500);
+watchdog=setTimeout(()=>{if(mobileBootMq.matches)reconcileMobileInterface();else release('limite-global');},3500);
+if(mobileBootMq.matches)reconcileMobileInterface();
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',begin,{once:true});else begin();
 })();
 </script>
@@ -1651,7 +1706,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R331" data-date="2026-12-27"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R332" data-date="2026-12-27"/>
 <meta name="radar-desktop-release" content="1.0.0" data-revision="D53" data-date="2026-12-20"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
@@ -6198,7 +6253,7 @@ html[data-v936]:is([data-v875-view="catalogo"],[data-v875-view="comparador"],[da
 html[data-radar-native] :is(#v921Status,#v934Notice,#v9352Coverage,#v93285MobileNotice){display:none!important}
 html[data-radar-native] .radar-ref{display:block!important;white-space:nowrap;font:400 11px/1.4 system-ui;color:var(--muted,#98a6bb);margin-top:3px}
 </style><style>@media(max-width:820px){html[data-radar-native] body #comparOverlay #comparTable thead th.ct-fundo[data-r284-header] .r284-fund-name{padding-right:14px!important;font-size:11px!important;overflow-wrap:break-word!important;word-break:normal!important}}</style></head>
-<body><div id="v93286Loading" role="status" aria-live="polite"><div id="radarDesktopBootR11" hidden><span class="db-mark" aria-hidden="true"></span><strong>Radar Fundos</strong><small>Preparando sua área de trabalho…</small><span class="db-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><span class="pwa129-legacy">Preparando catálogo…</span><small class="pwa129-legacy">Organizando a área de trabalho</small><div class="pwa129-brand"><img src="./pwa/hub-e-r213.svg" alt="" width="76" height="76"><strong>Radar <span class="hub-e-word">Fundos</span></strong><span class="pwa129-tag">Ferramenta independente</span><small class="hub-e-loading-indicator" aria-label="Carregando aplicativo"><span></span><span></span><span></span></small></div></div><div id="v921Status" role="status" style="position:sticky;top:0;z-index:1000;background:#382713;color:#ffe3ac;padding:10px 18px;font:600 12px/1.5 system-ui;text-align:center">LABORATÓRIO V932.8 · verificando snapshot CVM/BCB · não utilizar para contratação</div><style>#auditV922 td{padding:7px;border-bottom:1px solid rgba(128,128,128,.35);vertical-align:top}#auditV922 th{position:sticky;top:0;background:#222;color:#fff}</style>
+<body><div id="v93286Loading" role="status" aria-live="polite"><div id="radarDesktopBootR11" hidden><span class="db-mark" aria-hidden="true"></span><strong>Radar Fundos</strong><small>Preparando sua área de trabalho…</small><span class="db-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><span class="pwa129-legacy">Preparando catálogo…</span><small class="pwa129-legacy">Organizando a área de trabalho</small><div class="pwa129-brand"><img src="./pwa/hub-e-r213.svg" alt="" width="76" height="76"><strong>Radar <span class="hub-e-word">Fundos</span></strong><span class="pwa129-tag">Ferramenta independente</span><small class="hub-e-loading-indicator" aria-label="Carregando aplicativo"><span></span><span></span><span></span></small><small id="r332BootMessage" hidden></small><button id="r332BootRetry" type="button" hidden>Tentar novamente</button></div></div><div id="v921Status" role="status" style="position:sticky;top:0;z-index:1000;background:#382713;color:#ffe3ac;padding:10px 18px;font:600 12px/1.5 system-ui;text-align:center">LABORATÓRIO V932.8 · verificando snapshot CVM/BCB · não utilizar para contratação</div><style>#auditV922 td{padding:7px;border-bottom:1px solid rgba(128,128,128,.35);vertical-align:top}#auditV922 th{position:sticky;top:0;background:#222;color:#fff}</style>
 <div class="page" id="topo">
 <!-- ═══════════════════════════════════════════════ HEADER ══ -->
 <header class="site-header-clean executive-header-shell-v134 site-header-v217">
@@ -13545,13 +13600,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script id="mobile-foundation-loader-v932860">
 (function(){
  const mq=window.matchMedia('(max-width:820px)');
- let loaded=false;
+ let loaded=false,attempts=0;
  function load(){
   if(loaded||!mq.matches)return;
   loaded=true;
   const script=document.createElement('script');
   script.src='mobile-foundation-r306.js?v=R331';
-  script.onerror=function(){loaded=false;script.remove();};
+  script.onerror=function(){loaded=false;script.remove();if(++attempts<=2)setTimeout(load,800*attempts);};
   document.head.appendChild(script);
  }
  mq.addEventListener('change',load);
@@ -13614,16 +13669,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script id="mobile-catalog-loader-v932862">
 (function(){
  const mq=window.matchMedia('(max-width:820px)');
- let loaded=false;
+ let loaded=false,attempts=0;
  function load(){
   if(loaded||!mq.matches)return;
   loaded=true;
   const script=document.createElement('script');
   const root=document.documentElement;
   root.setAttribute('data-r152-catalog-loading','');
-  const fallback=setTimeout(()=>root.removeAttribute('data-r152-catalog-loading'),8000);
-  script.src='mobile-catalog-v932862.js?v=R327';
-  script.onerror=function(){loaded=false;clearTimeout(fallback);root.removeAttribute('data-r152-catalog-loading');script.remove();};
+  script.src='mobile-catalog-v932862.js?v=R332';
+  script.onerror=function(){loaded=false;script.remove();if(++attempts<=2)setTimeout(load,800*attempts);};
   document.head.appendChild(script);
  }
  mq.addEventListener('change',load);

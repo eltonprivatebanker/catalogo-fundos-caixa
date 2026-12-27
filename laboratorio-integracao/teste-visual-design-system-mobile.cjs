@@ -286,6 +286,52 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    await p.close();
   }
 
+  // R332 — exercise the actual startup controller against delayed/failed assets.
+  const startupStyle=index.match(/<style id="radar-mobile-startup-r332">([\s\S]*?)<\/style>/)[1];
+  const startupSource=index.match(/<script id="v93286-boot">([\s\S]*?)<\/script>/)[1];
+  {
+   const p=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+   await p.clock.install({time:new Date('2026-12-27T15:00:00Z')});
+   await p.route('**/*',r=>r.request().url().endsWith('.css?test')?r.fulfill({contentType:'text/css',body:'/* loaded */'}):r.fulfill({contentType:'text/html',body:'<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body></body></html>'}));
+   await p.goto('https://radar.test/');
+   await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+startupStyle+'</style></head><body><div id="v93286Loading"><div class="pwa129-brand"><small id="r332BootMessage" hidden></small><button id="r332BootRetry" hidden>Tentar novamente</button></div></div><div id="topo">legacy</div><main id="v877-stage"></main><nav class="mobile-bottom-nav">🏠</nav></body></html>');
+   await p.addScriptTag({content:startupSource});
+   const state=()=>p.evaluate(()=>({gate:document.documentElement.dataset.r332Interface,boot:document.documentElement.classList.contains('v93286-boot'),legacy:getComputedStyle(document.querySelector('.mobile-bottom-nav')).display,stage:getComputedStyle(document.getElementById('topo')).visibility,retry:!document.getElementById('r332BootRetry').hidden,loading:getComputedStyle(document.getElementById('v93286Loading')).display}));
+   let q=await state();assert.equal(q.gate,'pending');assert.equal(q.legacy,'none');assert.equal(q.stage,'hidden');
+   await p.clock.fastForward(4000);q=await state();assert.equal(q.gate,'pending');assert.equal(q.boot,true);assert.equal(q.legacy,'none');
+   await p.clock.fastForward(7000);q=await state();assert.equal(q.gate,'failed');assert.equal(q.retry,true);assert.equal(q.stage,'hidden');
+   // The adapter has mounted, but styles have not arrived. Do not release yet.
+   await p.evaluate(()=>{const r=document.documentElement;r.setAttribute('data-mobile-foundation-v932860','');r.setAttribute('data-mobile-catalog-v932862','');r.setAttribute('data-r332-catalog-init','');for(const id of ['mf860Nav','mf860Header','mc862Toolbar']){const n=document.createElement('div');n.id=id;document.body.append(n);}});
+   q=await state();assert.equal(q.gate,'failed');
+   await p.evaluate(()=>Promise.all(['mobile-foundation-v932860.css','mobile-home-v932861.css','mobile-catalog-v932862.css'].map(file=>new Promise((resolve,reject)=>{const l=document.createElement('link');l.rel='stylesheet';l.href=file+'?test';l.onload=resolve;l.onerror=reject;document.head.append(l);}))));
+   await p.clock.runFor(1200);q=await state();assert.equal(q.gate,'ready');assert.equal(q.boot,false);assert.equal(q.legacy,'none');assert.equal(q.stage,'visible');assert.equal(q.retry,false);
+   // Leaving and revisiting the catalog must never expose the fallback navigation.
+   await p.evaluate(()=>{const r=document.documentElement;r.dataset.v875View='rankings';r.removeAttribute('data-mobile-catalog-v932862');});
+   q=await state();assert.equal(q.gate,'ready');
+   await p.evaluate(()=>{document.documentElement.dataset.v875View='catalogo';});
+   q=await state();assert.equal(q.gate,'pending');assert.equal(q.legacy,'none');
+   await p.evaluate(()=>document.documentElement.setAttribute('data-mobile-catalog-v932862',''));
+   q=await state();assert.equal(q.gate,'ready');
+   console.log('R332 delayed mobile startup, failed asset recovery and route return PASS');
+   await p.close();
+  }
+  {
+   const p=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+   await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+startupStyle+'</style></head><body><section id="sec-fundos"><div id="mobileFundCards">Nenhum fundo encontrado.</div><div class="pagination-row"><span id="resultInfo">Resultado: 0 fundos encontrados</span></div></section></body></html>');
+   await p.evaluate(()=>document.documentElement.setAttribute('data-mobile-catalog-v932862',''));
+   const source=catalogSource.slice(catalogSource.indexOf('// R332 — no false zero'),catalogSource.indexOf('function sync(){\n queued=false;syncCompareCount();'));
+   await p.addScriptTag({content:'const root=document.documentElement,$=id=>document.getElementById(id),cards=$("mobileFundCards");let allRows=[];function schedule(){};'+source+';window.testR332=()=>r332CatalogDataReady();window.setR332Rows=()=>{allRows=[{}]};'});
+   assert.equal(await p.evaluate(()=>window.testR332()),false);
+   assert.equal(await p.locator('#mobileFundCards').isVisible(),false);
+   assert.equal(await p.locator('#resultInfo').isVisible(),false);
+   assert.equal(await p.locator('#radarCatalogDataR332 span').textContent(),'Sincronizando a base de fundos…');
+   await p.evaluate(()=>{const el=document.createElement('div');el.id='v921Status';el.setAttribute('data-v9328a-error','true');document.body.append(el);window.testR332();});
+   assert.equal(await p.locator('#radarCatalogDataR332 button').isVisible(),true);
+   await p.evaluate(()=>{window.setR332Rows();window.testR332();});
+   assert.equal(await p.locator('#mobileFundCards').isVisible(),true);
+   assert.equal(await p.locator('#radarCatalogDataR332').isVisible(),false);
+   console.log('R332 catalog loading, unavailable and real empty state PASS');await p.close();
+  }
   // R331 — real appearance markup: geometry, semantic selection, persistence, interactions.
   const appearanceSource=foundation.slice(foundation.indexOf('function saveAppearance(){'),foundation.indexOf('const icon=p=>'));
   for(const [width,height] of [[320,640],[360,640],[390,844],[430,900]]){
