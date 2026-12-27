@@ -54,4 +54,14 @@ assert.ok(release,'Metadados de revisão mobile ausentes');
 const mobileAssets=[...index.matchAll(/mobile-[\w-]+\.js\?v=R(\d+)/g)].map(m=>Number(m[1]));
 assert.ok(mobileAssets.length>0,'Nenhuma revisão de recurso mobile identificada');
 assert.ok(Number(release[1])>=Math.max(...mobileAssets),'Revisão publicada inferior à revisão dos recursos mobile');
+// Shared R317 geometry: smaller painted faces, unchanged touch target, mobile-only scope.
+const geometry=index.match(/<style id="radar-mobile-geometry-r317">([\s\S]*?)<\/style>/)?.[1];
+assert.ok(geometry,'Camada de geometria mobile R317 ausente');
+assert.match(geometry,/@media \(max-width:820px\),/);
+for(const [token,px] of Object.entries({touch:44,'nav-visual':34,'period-visual':30,'action-visual':34,'icon-visual':32,'currency-visual':28,'search-h':44,'radius':7,'gap':4})){
+ assert.ok(geometry.includes('--mds-'+token+':'+px+'px!important'),'Geometria divergente: '+token);
+}
+assert.match(geometry,/inset:calc\(\(var\(--mds-touch\) - var\(--mds-action-visual\)\)\/2\)/);
+assert.match(geometry,/min-height:var\(--mds-touch\)!important/);
+assert.ok(Number(release[1])>=317);
 console.log(JSON.stringify({status:'PASS',palettes:result.count,minTextContrast:result.worst,minActionContrast:result.worstInk,bootParity:'main/CVM',desktop:'no mobile tokens',referenceCases:6},null,2));
