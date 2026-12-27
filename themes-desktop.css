@@ -3357,3 +3357,43 @@
     }
   }
 }
+
+/* R13 — Fontes: reserva de rodapé ajustada ao desktop e densidade responsiva.
+ * Sem altura fixa, overflow oculto ou cortes: metodologia expandida continua rolável. */
+@media (min-width: 821px) and (not ((pointer: coarse) and (orientation: landscape) and (max-width: 1024px) and (max-height: 600px))) {
+  @layer radarDesktopThemePriority {
+    html[data-d06-desktop][data-v875-view="fontes"]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #topo {
+      padding-bottom: 12px !important;
+    }
+    html[data-d06-desktop][data-v875-view="fontes"]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #siteSources {
+      padding-bottom: 6px !important;
+    }
+    html[data-d06-desktop][data-v875-view="fontes"]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #siteSources .sources-v932825 {
+      row-gap: clamp(8px, calc(1.5vh - 2px), 12px) !important;
+    }
+    html[data-d06-desktop][data-v875-view="fontes"]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #siteSources .src-heading {
+      padding-bottom: clamp(2px, calc(2vh - 13px), 10px) !important;
+      row-gap: clamp(2px, calc(2vh - 12px), 8px) !important;
+    }
+    html[data-d06-desktop][data-v875-view="fontes"]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #siteSources #d38Coverage:not([hidden]) {
+      gap: clamp(4px, calc(1.5vh - 7px), 8px) !important;
+      padding-block: clamp(8px, calc(1.5vh - 2px), 12px) !important;
+    }
+    html[data-d06-desktop][data-v875-view="fontes"]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #siteSources .src-card {
+      padding-block: clamp(8px, calc(1.5vh - 2px), 12px) !important;
+    }
+    html[data-d06-desktop][data-v875-view="fontes"]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #siteSources .src-card h2 {
+      margin-bottom: clamp(4px, calc(1.5vh - 6px), 8px) !important;
+    }
+    html[data-d06-desktop][data-v875-view="fontes"]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #siteSources .src-sources article {
+      padding-block: clamp(3px, calc(1.4vh - 6px), 7px) !important;
+    }
+    html[data-d06-desktop][data-v875-view="fontes"]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #siteSources .src-methods summary {
+      padding-block: clamp(6px, calc(1.4vh - 4px), 9px) !important;
+      min-height: 32px !important;
+    }
+    html[data-d06-desktop][data-v875-view="fontes"]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #siteSources #d38Disclaimer {
+      padding-block: clamp(4px, calc(1.5vh - 6px), 8px) !important;
+    }
+  }
+}
