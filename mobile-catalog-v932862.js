@@ -196,18 +196,27 @@ function mc868Close(restore=true,fromHistory=false){
  dialog?.remove();
  if(restore&&invoker?.isConnected)invoker.focus({preventScroll:true});
 }
+// R336 — the list already has period shortcuts; show only its current return criterion.
+function mc336SortChoices(metric,compact){
+ if(!compact)return mc868Metrics;
+ const period=mc335PeriodItems.some(p=>p[0]===metric)?metric:'m12';
+ const label=mc335PeriodItems.find(p=>p[0]===period)[1];
+ return [[period,'Rentab. · '+label],...mc868Metrics.filter(([key])=>['base','cdi','app'].includes(key))];
+}
 function mc868Open(select,invoker,title){
  if(!active()||!select||!invoker)return;
  mc868Close(false);
  const dialog=document.createElement('dialog');dialog.id='mc868Dialog';dialog.setAttribute('aria-labelledby','mc868DialogTitle');
  const panel=document.createElement('div');panel.className='mc868-panel';
- if(select===sort)dialog.dataset.mc871Sort='';
+ const compact=select===sort&&mc120Mode==='lista';
+ if(select===sort)dialog.dataset.mc871Sort='';if(compact)dialog.dataset.r336Compact='';
  const head=document.createElement('header');const h=document.createElement('h2');h.id='mc868DialogTitle';h.textContent=title;
  const close=mc868Button('×','mc868-close');close.setAttribute('aria-label','Fechar sem aplicar');close.addEventListener('click',()=>mc868Close());head.append(h,close);
  const body=document.createElement('div');body.className='mc868-body';
  const footer=document.createElement('footer');footer.className='mc868-footer';
  const direction=document.createElement('div');direction.className='mc870-direction';
  let value=select.value,[metric,dir]=mc868Mode(value);
+ const sortChoices=mc336SortChoices(metric,compact);
  function makeOption(label,selected,onClick){
   const b=mc868Button(label,'mc868-option');b.setAttribute('aria-pressed',String(selected));
   b.addEventListener('click',onClick);return b;
@@ -217,7 +226,7 @@ function mc868Open(select,invoker,title){
   body.replaceChildren();direction.replaceChildren();direction.hidden=true;
   if(select===sort){
    const cap=document.createElement('p');cap.className='mc868-caption';cap.textContent='Critério';body.append(cap);
-   for(const [key,label] of mc868Metrics){
+   for(const [key,label] of sortChoices){
     if(!Array.from(select.options).some(o=>o.value===mc868SortValue(key,'desc')||o.value===mc868SortValue(key,'asc')))continue;
     body.append(makeOption(label,metric===key,()=>{metric=key;if(!Array.from(select.options).some(o=>o.value===mc868SortValue(metric,dir)))dir='desc';render();body.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});}));
    }
@@ -229,7 +238,7 @@ function mc868Open(select,invoker,title){
      b.disabled=!Array.from(select.options).some(o=>o.value===mc868SortValue(metric,key));choices.append(b);
     }
     direction.append(choices);
-   }else{
+   }else if(!compact){
     const hint=document.createElement('p');hint.className='mc871-sort-hint';hint.textContent='Escolha um critério para definir o sentido da ordenação.';direction.hidden=false;direction.append(hint);
    }
   }else{
@@ -1156,7 +1165,7 @@ function mc121Header(){
    const period=mc334CdiPeriods[key],label=key==='cdi'&&metric==='app'?'% CDI 12M':mc121Labels[key];
    // Only 12M CDI is a supported sort criterion; other ratios are informational.
    if(period&&key!=='cdi'){const n=document.createElement('span');n.dataset.metric=key;n.textContent=label;n.title='Percentual do CDI no período: '+mc334CdiLabels[period];n.setAttribute('aria-label',n.title);mc121Head.append(n);continue;}
-   const n=document.createElement('button');n.type='button';n.dataset.metric=key;n.className=key===metric?'mc121Sorted':'';n.textContent=label+(key===metric?(dir==='asc'?' ↑':' ↓'):'');const accessible=period?'% CDI 12M':label;
+   const n=document.createElement('button');n.type='button';n.dataset.metric=key;n.className=key===metric?'mc121Sorted':'';n.textContent=label;if(key===metric){n.append(' ');const arrow=document.createElement('span');arrow.className='mc336-sort-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent=dir==='asc'?'↑':'↓';n.append(arrow);n.title='Toque para inverter a ordenação';}const accessible=period?'% CDI 12M':label;
    n.setAttribute('aria-label',accessible+(key===metric?(dir==='asc'?', crescente. Inverter para decrescente':', decrescente. Inverter para crescente'):', ordenar do maior para o menor'));n.setAttribute('aria-pressed',String(key===metric));n.addEventListener('click',()=>{if(!active()||mc120Mode!=='lista'||!sort)return;const [current,direction]=mc868Mode(sort.value);const wanted=mc868SortValue(key,current===key&&direction==='desc'?'asc':'desc');if(Array.from(sort.options).some(o=>o.value===wanted)){mc120Expanded=null;change(sort,wanted);schedule();}});mc121Head.append(n);
   }
   const end=document.createElement('span');end.setAttribute('aria-hidden','true');mc121Head.append(end);
