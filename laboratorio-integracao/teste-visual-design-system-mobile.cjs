@@ -286,12 +286,12 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    await p.close();
   }
 
-  // R328 — render real appearance markup, not a mock; exercise themes and scroll boundaries.
+  // R330 — real appearance markup: geometry, semantic selection, persistence, interactions.
   const appearanceSource=foundation.slice(foundation.indexOf('function saveAppearance(){'),foundation.indexOf('const icon=p=>'));
-  for(const [width,height] of [[360,640],[390,844],[430,900]]){
+  for(const [width,height] of [[320,640],[360,640],[390,844],[430,900]]){
    const p=await browser.newPage({viewport:{width,height},isMobile:true,hasTouch:true});
-   await p.route('**/*',r=>r.abort());
-   await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body></body></html>');
+   await p.route('**/*',r=>r.request().url()==='https://radar.test/'?r.fulfill({contentType:'text/html',body:'<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body></body></html>'}):r.abort());
+   await p.goto('https://radar.test/');
    await p.evaluate(cls=>{const r=document.documentElement;r.className=cls;r.setAttribute('data-mobile-foundation-v932860','');r.dataset.v875View='catalogo';},originalClass);
    await p.addStyleTag({content:roleCss});
    for(const content of [...cssFiles,...[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).filter(s=>/radarAppearanceR199/.test(s))])await p.addStyleTag({content});
@@ -302,15 +302,33 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
     const info=await dialog.evaluate(d=>{
      const root=document.documentElement,body=d.querySelector('.radar-appearance-body'),foot=d.querySelector('footer'),header=d.querySelector('header');
      const r=e=>e.getBoundingClientRect(),selected=d.querySelector('[data-theme-preset][aria-pressed=true]'),css=getComputedStyle(d);
-     return {modal:d.matches(':modal'),bg:css.backgroundColor,surface:getComputedStyle(root).getPropertyValue('--radar-surface').trim(),selected:selected?.dataset.themePreset||'custom',rows:[...d.querySelectorAll('[data-theme-preset]')].map(e=>({height:r(e).height,width:r(e).width})),bodyScroll:body.scrollHeight>body.clientHeight,preview:d.querySelector('.radar-preview-details').open,custom:d.querySelector('.radar-theme-custom').open,header:r(header).bottom,bodyTop:r(body).top,footer:r(foot).top,bodyBottom:r(body).bottom,bottom:r(foot).bottom,viewport:innerHeight};
+     return {modal:d.matches(':modal'),bg:css.backgroundColor,surface:getComputedStyle(root).getPropertyValue('--radar-surface').trim(),accent:getComputedStyle(root).getPropertyValue('--radar-accent').trim(),horizontalOverflow:body.scrollWidth>body.clientWidth+1,selected:selected?.dataset.themePreset||'custom',rows:[...d.querySelectorAll('[data-theme-preset]')].map(e=>({height:r(e).height,width:r(e).width,x:r(e).x,y:r(e).y,bg:getComputedStyle(e).backgroundColor,border:getComputedStyle(e).borderTopColor,check:getComputedStyle(e,'::after').color})),bodyScroll:body.scrollHeight>body.clientHeight,preview:d.querySelector('.radar-preview-details').open,custom:d.querySelector('.radar-theme-custom').open,header:r(header).bottom,bodyTop:r(body).top,footer:r(foot).top,bodyBottom:r(body).bottom,bottom:r(foot).bottom,viewport:innerHeight};
     });
     const rgb=h=>'rgb('+[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)).join(', ')+')';
     assert.ok(info.modal);assert.equal(info.bg,rgb(info.surface));assert.equal(info.selected,name.startsWith('custom')?'custom':name);
-    assert.equal(info.rows.length,5);assert.ok(info.rows.every(r=>r.height>=44&&r.height<=66&&Math.abs(r.width-info.rows[0].width)<1),JSON.stringify(info));
-    assert.equal(info.preview,false);assert.equal(info.custom,false);
+    assert.equal(info.rows.length,5);assert.ok(info.rows.every(r=>r.height>=78&&r.height<=79&&Math.abs(r.width-info.rows[0].width)<1&&r.bg===rgb(info.surface)),JSON.stringify(info));
+    assert.ok(info.rows[0].x<info.rows[1].x&&info.rows[0].y===info.rows[1].y&&info.rows[2].y===info.rows[3].y&&info.rows[4].x===info.rows[0].x,JSON.stringify(info));
+    assert.equal(info.horizontalOverflow,false);assert.equal(info.preview,true);assert.equal(info.custom,false);
+    if(!name.startsWith('custom'))assert.equal(info.rows[presets.findIndex(([n])=>n===name)].border,rgb(info.accent));
     assert.ok(info.header<=info.bodyTop+1&&info.bodyBottom<=info.footer+1&&info.bottom<=info.viewport+1,JSON.stringify(info));
     await dialog.locator('.radar-preview-details summary').click();
+    assert.equal(await dialog.locator('.radar-preview-details').evaluate(d=>d.open),false);
+    await dialog.locator('.radar-preview-details summary').click();
     assert.ok(await dialog.locator('.radar-preview-details').evaluate(d=>d.open));
+    await dialog.locator('.radar-theme-custom summary').click();
+    assert.ok(await dialog.locator('.radar-theme-custom').evaluate(d=>d.open));
+    await dialog.locator('.radar-theme-custom summary').click();
+    await dialog.locator('[data-density=wide]').click();
+    assert.equal(await dialog.locator('[data-density=wide]').getAttribute('aria-pressed'),'true');
+    await dialog.locator('[data-catalog=lista]').click();
+    assert.equal(await dialog.locator('[data-catalog=lista]').getAttribute('aria-pressed'),'true');
+    await dialog.locator('[data-theme-preset=modern]').click();
+    assert.equal(await dialog.locator('[data-theme-preset=modern]').getAttribute('aria-pressed'),'true');
+    assert.deepEqual(await p.evaluate(()=>JSON.parse(localStorage.getItem('radar-mobile-appearance-v1'))),{base:'sapphire',surface:'sapphire',accent:'sapphire',density:'wide'});
+    await dialog.locator('[data-reset]').click();
+    assert.equal(await dialog.locator('[data-theme-preset=original]').getAttribute('aria-pressed'),'true');
+    assert.equal(await dialog.locator('[data-density=balanced]').getAttribute('aria-pressed'),'true');
+    assert.equal(await dialog.locator('[data-catalog=cards]').getAttribute('aria-pressed'),'true');
     const visibleFooter=await dialog.locator('footer').evaluate(e=>e.getBoundingClientRect().bottom<=innerHeight+1);assert.ok(visibleFooter);
     await dialog.locator('[data-done]').click();await dialog.waitFor({state:'hidden'});
     console.log('appearance sheet',name,width,height,'PASS');
