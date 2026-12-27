@@ -11861,6 +11861,17 @@ document.addEventListener('DOMContentLoaded', function(){
     return ctx;
   }
 
+  let rankingCdiR4 = null;
+  function syncRankingCdiR4(){
+    const state = rankingCdiR4;
+    if(!state?.node?.isConnected) return;
+    const root = document.documentElement;
+    const active = window.__desktopD06Active?.() === true && root.hasAttribute('data-d06-desktop') && !root.hasAttribute('data-mobile-foundation-v932860') && ['caixa-light','caixa-dark'].includes(root.getAttribute('data-desktop-theme'));
+    const next = active ? state.value.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%' : state.original;
+    if(state.node.textContent !== next) state.node.textContent = next;
+  }
+  window.addEventListener('radar:desktop-theme-change',syncRankingCdiR4);
+
   function openFundRow(row, options={}){
     if(!row) return showToast('Fundo não localizado na base atual.');
 
@@ -11926,6 +11937,12 @@ document.addEventListener('DOMContentLoaded', function(){
           ${m.note?`<small class="ranking-v793-metric-note">${m.note}</small>`:''}
         </div>`;
     }).join('');
+    rankingCdiR4 = null;
+    if(rankingContextV793 && Number.isFinite(cdi)){
+      const node = el('fspotMetrics').lastElementChild?.querySelector('.fspot-metric-val');
+      if(node){ rankingCdiR4 = {node,value:cdi,original:node.textContent}; syncRankingCdiR4(); }
+    }
+
 
     // Liquidez
     const liqParts = [];
