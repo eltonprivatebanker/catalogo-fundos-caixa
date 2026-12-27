@@ -265,14 +265,14 @@ function mc868SyncMenus(){
   const label=mc868Label(select);
    if(select===sort){
     const [metric,dir]=mc868Mode(select.value);
-    const visible=metric==='base'?'Ordenar':label.replace(/ [↑↓]$/,'');
+    const visible=metric==='base'||(mc120Mode==='lista'&&mc335PeriodItems.some(p=>p[0]===metric))?'Ordenar':label.replace(/ [↑↓]$/,'');
     const key=metric+':'+dir+':'+visible;
     if(b.dataset.mc167Sort!==key){
      const glyph=metric==='base'?'M4 5h16M7 10h10M10 15h4':dir==='asc'?'M7 20V4m-4 4 4-4 4 4M14 8h7M14 13h5M14 18h3':'M7 4v16m-4-4 4 4 4-4M14 6h7M14 11h5M14 16h3';
      b.innerHTML='<svg class="mc167-sort-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+glyph+'"/></svg><span class="mc167-sort-label"></span>';
      b.querySelector('.mc167-sort-label').textContent=visible;
      b.dataset.mc167Sort=key;
-     b.setAttribute('aria-label','Ordenar fundos: '+visible+(metric==='base'?'':dir==='asc'?', menor para maior':', maior para menor'));
+     b.setAttribute('aria-label','Ordenar fundos: '+label.replace(/ [↑↓]$/,'')+(metric==='base'?'':dir==='asc'?', menor para maior':', maior para menor'));
     }
    }else if(b.textContent!==label)b.textContent=label;
  }
@@ -1026,6 +1026,39 @@ function mc120Mount(){
  }
  status.append(mc120Control);
 }
+// R335 — direct period shortcuts for the mobile list, using the existing sort event.
+const mc335PeriodItems=[['dia','Dia'],['mes','Mês'],['ano','Ano'],['m12','12M']];
+let mc335Periods=null;
+function mc335PeriodSync(ready){
+ if(!cards||!sort)return;
+ if(!mc335Periods?.isConnected){
+  mc335Periods=document.createElement('div');mc335Periods.id='mc335Periods';mc335Periods.setAttribute('role','group');mc335Periods.setAttribute('aria-label','Período de rentabilidade');
+  for(const [metric,label] of mc335PeriodItems){
+   const b=document.createElement('button');b.type='button';b.dataset.period=metric;b.setAttribute('aria-label',metric==='m12'?'12 meses':label);
+   const face=document.createElement('span');face.textContent=label;b.append(face);
+   b.addEventListener('click',()=>{
+    if(!active()||mc120Mode!=='lista'||mc335Periods.hidden||b.disabled)return;
+    const [current,direction]=mc868Mode(sort.value);
+    if(current===metric)return;
+    const wanted=mc868SortValue(metric,direction);
+    if(!Array.from(sort.options).some(o=>o.value===wanted))return;
+    change(sort,wanted); // Existing handler persists the selection, applies sort and schedules sync.
+    mc335PeriodSync(true);
+   });
+   mc335Periods.append(b);
+  }
+ }
+ const anchor=mc121Head?.isConnected?mc121Head:cards;
+ if(mc335Periods.nextElementSibling!==anchor)anchor.before(mc335Periods);
+ mc335Periods.hidden=!ready||mc120Mode!=='lista';
+ const [metric,direction]=mc868Mode(sort.value);
+ for(const b of mc335Periods.children){
+  mc120SetAttr(b,'aria-pressed',String(b.dataset.period===metric));
+  const wanted=mc868SortValue(b.dataset.period,direction);
+  const disabled=!Array.from(sort.options).some(o=>o.value===wanted);
+  if(b.disabled!==disabled)b.disabled=disabled;
+ }
+}
 // R334 — second numeric column always contains CDI for the displayed return period.
 function mc121Keys(){const [metric,dir]=mc868Mode(sort?.value);const keys={dia:['dia','cdiDia'],mes:['mes','cdiMes'],ano:['ano','cdiAno'],m12:['m12','cdi'],cdi:['m12','cdi'],app:['app','cdi'],base:['m12','cdi']}[metric]||['m12','cdi'];return {metric,dir,keys};}
 const mc121Labels={dia:'Dia',mes:'Mês',ano:'Ano',m12:'12M',cdi:'% CDI',cdiDia:'% CDI',cdiMes:'% CDI',cdiAno:'% CDI',app:'Aplic. inicial'};
@@ -1216,7 +1249,7 @@ function mc120Sync(){
  if(mc120Mode==='lista'){for(const card of cards.querySelectorAll('.fund-card-mobile-v26'))mc120Row(card);}else{mc121CleanRows();}mc121Header();mc121PageSync();
 }
 function mc121CleanRows(){cards?.querySelectorAll('.mc120Row,.mc121Complement,.mc121Official,.mc123DetailContext').forEach(n=>n.remove());cards?.querySelectorAll('[data-mc120-expanded],[data-mc121-app-shown]').forEach(n=>{n.removeAttribute('data-mc120-expanded');n.removeAttribute('data-mc121-app-shown');});}
-function mc120Disable(){mc120Control?.remove();mc120Control=null;mc120Expanded=null;cards?.removeAttribute('data-mc120-list');mc121CleanRows();mc121Head?.remove();mc121Head=null;mc122Shift=0;if(mc122Frame){cancelAnimationFrame(mc122Frame);mc122Frame=0;}mc121PageControl?.remove();mc121PageControl=null;}
+function mc120Disable(){mc335Periods?.remove();mc335Periods=null;mc120Control?.remove();mc120Control=null;mc120Expanded=null;cards?.removeAttribute('data-mc120-list');mc121CleanRows();mc121Head?.remove();mc121Head=null;mc122Shift=0;if(mc122Frame){cancelAnimationFrame(mc122Frame);mc122Frame=0;}mc121PageControl?.remove();mc121PageControl=null;}
 function mc870SyncChips(){
  if(!mc870Chips)return;
  const entries=[];
@@ -1409,7 +1442,7 @@ function sync(){
  for(const el of originals.keys())if(!el.isConnected)originals.delete(el);
  for(const el of appOriginals.keys())if(!el.isConnected)appOriginals.delete(el);
  cards.querySelectorAll('.fund-card-mobile-v26').forEach(r322PrepareCard);
- mc120Sync();
+ mc120Sync();mc335PeriodSync(r332Ready);
 }
 function schedule(){if(!queued){queued=true;requestAnimationFrame(sync);}}
 function disable(){
