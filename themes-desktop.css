@@ -3267,3 +3267,27 @@
     }
   }
 }
+
+/* R8 — conclusão dos filtros e informação cadastral de captação. */
+@media (min-width: 821px) and (not ((pointer: coarse) and (orientation: landscape) and (max-width: 1024px) and (max-height: 600px))) {
+  @layer radarDesktopThemePriority {
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body :is(#rankingsSection,#fundFilterShell,#comparWorkspaceV723) .d12-picker .d13-done {
+      background: var(--dt-brand) !important; border-color: var(--dt-brand) !important; color: var(--dt-on-brand) !important; -webkit-text-fill-color: currentColor !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body :is(#rankingsSection,#fundFilterShell,#comparWorkspaceV723) .d12-picker .d13-done:not(:disabled):hover {
+      background: var(--dt-brand-hover) !important; border-color: var(--dt-brand-hover) !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body :is(#rankingsSection,#fundFilterShell,#comparWorkspaceV723) .d12-picker .d13-done:focus-visible, html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #rankingsSection #rkCaptureInfoToggle:focus-visible {
+      outline: 2px solid var(--dt-link) !important; outline-offset: 2px !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #rankingsSection #rkCaptureInfoToggle {
+      color: var(--dt-muted) !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #rankingsSection #rkCaptureInfoToggle:is(:hover,[aria-expanded="true"]) {
+      color: var(--dt-link) !important; background: var(--dt-hover) !important;
+    }
+    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #rankingsSection #rkCaptureInfoText:not([hidden]) {
+      background: var(--dt-surface) !important; border-color: var(--dt-border-strong) !important; color: var(--dt-text) !important; -webkit-text-fill-color: currentColor !important; box-shadow: 0 10px 25px var(--dt-shadow) !important;
+    }
+  }
+}
