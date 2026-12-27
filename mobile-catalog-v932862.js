@@ -470,8 +470,8 @@ function refineDetails(card){
  const cnpjRow=facts.querySelector('.fund-cnpj-row-mobile-v238');
  detailOrder(cnpjRow,10,true);
  const copy=cnpjRow?.querySelector('.fund-cnpj-copy-mobile-v238');
- for(const prop of ['width','height','min-width','min-height','max-width','max-height'])mobileStyle(copy,prop,'44px');
- mobileStyle(copy,'padding','0px');mobileStyle(copy,'border-radius','8px');
+ for(const prop of ['width','height','min-width','min-height','max-width','max-height'])mobileStyle(copy,prop,'var(--mds-touch,44px)');
+ mobileStyle(copy,'padding','0px');mobileStyle(copy,'border-radius','var(--mds-radius,7px)');
  mobileStyle(panel,'row-gap','2px');mobileStyle(panel,'padding-bottom','4px');
  mobileStyle(panel,'column-gap','12px');
  const factsHead=facts.querySelector('.fund-facts-head-v154');
@@ -952,7 +952,7 @@ function present(card){
  b.setAttribute('aria-pressed',String(selected));
  b.setAttribute('aria-label',(selected?'Remover da comparação: ':'Selecionar para comparar: ')+item.row.Fundo);
  for(const action of actions.querySelectorAll(':scope > :is(.r256-quick-doc,.fund-card-page-btn,.mc862Compare,.fund-card-detail-btn)')){
-  mobileStyle(action,'flex-direction','column');mobileStyle(action,'align-items','center');mobileStyle(action,'justify-content','center');mobileStyle(action,'gap','3px');
+  mobileStyle(action,'display','flex');mobileStyle(action,'flex-direction','row');mobileStyle(action,'align-items','center');mobileStyle(action,'justify-content','center');mobileStyle(action,'gap','var(--mds-gap,4px)');
  }
 }
 // V932.8.70: resumo removível dos filtros e paginação mobile sem substituir o motor.

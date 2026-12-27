@@ -107,5 +107,31 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    }
    await p.close();
   }
+  // R320 — verify a newly rendered ranking sheet without the idle color converter.
+  const rankingMarkup='<main id="v877-stage"><section id="rankingsSection" data-mr887><div id="mr887"><dialog id="mr889Sheet" class="mr889-sheet" data-r268-sheet="categories" open><div class="mr889-sheet-head"><h3>Selecionar categoria</h3><button>×</button></div><div class="mr889-sheet-list"><button class="mr889-option" aria-pressed="false"><span class="mr889-option-label">RF simples</span><span class="mr889-mark"></span></button><button class="mr889-option" aria-pressed="true"><span class="mr889-option-label">Renda fixa</span><span class="mr889-mark">✓</span></button></div><div class="mr889-sheet-actions"><button>Limpar</button><button class="mr889-apply">Aplicar seleção</button></div></dialog></div></section></main>';
+  for(const width of [360,390,430]){
+   const p=await browser.newPage({viewport:{width,height:820},isMobile:true,hasTouch:true});await p.route('**/*',r=>r.abort());
+   await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>'+rankingMarkup+'</body></html>');
+   await p.evaluate(cls=>{const r=document.documentElement;r.className=cls;r.setAttribute('data-mobile-foundation-v932860','');r.dataset.v875View='rankings';},originalClass);
+   await p.addStyleTag({content:roleCss});
+   for(const content of [...cssFiles,...[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).filter(s=>/mr889Sheet|mr889-sheet|mr889-option/.test(s))])await p.addStyleTag({content});
+   for(const [name,pref] of presets){
+    const state=await p.evaluate(({props,dataset})=>{
+     const r=document.documentElement;Object.assign(r.dataset,dataset);for(const [k,v] of Object.entries(props))r.style.setProperty(k,v,'important');
+     const q=s=>document.querySelector(s),rgb=c=>c.match(/[\d.]+/g).map(Number).slice(0,3),hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+     const reads=()=>({surface:rgb(getComputedStyle(q('#mr889Sheet')).backgroundColor),title:rgb(getComputedStyle(q('h3')).color),close:rgb(getComputedStyle(q('.mr889-sheet-head button'),'::before').backgroundColor),clear:rgb(getComputedStyle(q('.mr889-sheet-actions button'),'::before').backgroundColor),apply:rgb(getComputedStyle(q('.mr889-apply'),'::before').backgroundColor),rows:[...document.querySelectorAll('.mr889-option')].map(e=>({pressed:e.getAttribute('aria-pressed')==='true',height:parseFloat(getComputedStyle(e).minHeight),top:getComputedStyle(e,'::before').top,bg:rgb(getComputedStyle(e,'::before').backgroundColor),fg:rgb(getComputedStyle(e.querySelector('.mr889-option-label')).color),mark:rgb(getComputedStyle(e.querySelector('.mr889-mark')).color)}))});
+     const first=reads();const list=q('.mr889-sheet-list');list.replaceChildren(...[...list.children].map(e=>{const b=e.cloneNode(true);b.setAttribute('aria-pressed',String(e.getAttribute('aria-pressed')!=='true'));return b;}));
+     return {first,second:reads(),surface:hex(props['--radar-surface']),text:hex(props['--radar-text']),control:hex(props['--radar-control']),accent:hex(props['--radar-accent']),soft:hex(props['--radar-accent-soft']),primary:hex(props['--radar-primary'])};
+    },tokens(pref));
+    for(const result of [state.first,state.second]){
+     assert.deepEqual(result.surface,state.surface,name+' sheet');
+     assert.deepEqual(result.title,state.text,name+' title');
+     assert.deepEqual(result.close,state.control,name+' close');assert.deepEqual(result.clear,state.control,name+' clear');assert.deepEqual(result.apply,state.primary,name+' apply');
+     for(const row of result.rows){assert.ok(row.height>=44);assert.equal(row.top,'5px');assert.deepEqual(row.bg,row.pressed?state.soft:state.control,name+' row background');assert.deepEqual(row.fg,row.pressed?state.accent:state.text,name+' row text');}
+    }
+    console.log('ranking sheet',name,width,'PASS');
+   }
+   await p.close();
+  }
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});
