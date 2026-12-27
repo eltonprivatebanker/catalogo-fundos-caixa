@@ -286,7 +286,7 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    await p.close();
   }
 
-  // R330 — real appearance markup: geometry, semantic selection, persistence, interactions.
+  // R331 — real appearance markup: geometry, semantic selection, persistence, interactions.
   const appearanceSource=foundation.slice(foundation.indexOf('function saveAppearance(){'),foundation.indexOf('const icon=p=>'));
   for(const [width,height] of [[320,640],[360,640],[390,844],[430,900]]){
    const p=await browser.newPage({viewport:{width,height},isMobile:true,hasTouch:true});
@@ -302,19 +302,20 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
     const info=await dialog.evaluate(d=>{
      const root=document.documentElement,body=d.querySelector('.radar-appearance-body'),foot=d.querySelector('footer'),header=d.querySelector('header');
      const r=e=>e.getBoundingClientRect(),selected=d.querySelector('[data-theme-preset][aria-pressed=true]'),css=getComputedStyle(d);
-     return {modal:d.matches(':modal'),bg:css.backgroundColor,surface:getComputedStyle(root).getPropertyValue('--radar-surface').trim(),accent:getComputedStyle(root).getPropertyValue('--radar-accent').trim(),horizontalOverflow:body.scrollWidth>body.clientWidth+1,selected:selected?.dataset.themePreset||'custom',rows:[...d.querySelectorAll('[data-theme-preset]')].map(e=>({height:r(e).height,width:r(e).width,x:r(e).x,y:r(e).y,bg:getComputedStyle(e).backgroundColor,border:getComputedStyle(e).borderTopColor,check:getComputedStyle(e,'::after').color})),bodyScroll:body.scrollHeight>body.clientHeight,preview:d.querySelector('.radar-preview-details').open,custom:d.querySelector('.radar-theme-custom').open,header:r(header).bottom,bodyTop:r(body).top,footer:r(foot).top,bodyBottom:r(body).bottom,bottom:r(foot).bottom,viewport:innerHeight};
+     return {modal:d.matches(':modal'),bg:css.backgroundColor,surface:getComputedStyle(root).getPropertyValue('--radar-surface').trim(),accent:getComputedStyle(root).getPropertyValue('--radar-accent').trim(),horizontalOverflow:body.scrollWidth>body.clientWidth+1,selected:selected?.dataset.themePreset||'custom',rows:[...d.querySelectorAll('[data-theme-preset]')].map(e=>({height:r(e).height,width:r(e).width,x:r(e).x,y:r(e).y,bg:getComputedStyle(e).backgroundColor,border:getComputedStyle(e).borderTopColor,check:getComputedStyle(e,'::after').color,outline:getComputedStyle(e).outlineWidth,labelFits:e.querySelector('.radar-theme-label').getBoundingClientRect().bottom<=r(e).bottom+1})),bodyScroll:body.scrollHeight>body.clientHeight,preview:d.querySelector('.radar-preview-details').open,custom:d.querySelector('.radar-theme-custom').open,header:r(header).bottom,bodyTop:r(body).top,footer:r(foot).top,bodyBottom:r(body).bottom,bottom:r(foot).bottom,viewport:innerHeight};
     });
     const rgb=h=>'rgb('+[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)).join(', ')+')';
     assert.ok(info.modal);assert.equal(info.bg,rgb(info.surface));assert.equal(info.selected,name.startsWith('custom')?'custom':name);
-    assert.equal(info.rows.length,5);assert.ok(info.rows.every(r=>r.height>=78&&r.height<=79&&Math.abs(r.width-info.rows[0].width)<1&&r.bg===rgb(info.surface)),JSON.stringify(info));
+    assert.equal(info.rows.length,5);assert.ok(info.rows.every(r=>r.height>=64&&r.height<=73&&Math.abs(r.height-info.rows[0].height)<1&&Math.abs(r.width-info.rows[0].width)<1&&r.bg===rgb(info.surface)&&r.labelFits),JSON.stringify(info));
     assert.ok(info.rows[0].x<info.rows[1].x&&info.rows[0].y===info.rows[1].y&&info.rows[2].y===info.rows[3].y&&info.rows[4].x===info.rows[0].x,JSON.stringify(info));
-    assert.equal(info.horizontalOverflow,false);assert.equal(info.preview,true);assert.equal(info.custom,false);
+    const controls=await dialog.evaluate(d=>[...d.querySelectorAll('.radar-pref-segment>button,[data-done]')].map(e=>({touch:e.getBoundingClientRect().height,face:e.querySelector('.radar-pref-face').getBoundingClientRect().height,expected:e.hasAttribute('data-done')?36:34})));assert.ok(controls.every(c=>c.touch>=44&&c.face===c.expected),JSON.stringify(controls));
+    assert.equal(info.horizontalOverflow,false);assert.equal(info.preview,false);assert.equal(info.custom,false);
     if(!name.startsWith('custom'))assert.equal(info.rows[presets.findIndex(([n])=>n===name)].border,rgb(info.accent));
     assert.ok(info.header<=info.bodyTop+1&&info.bodyBottom<=info.footer+1&&info.bottom<=info.viewport+1,JSON.stringify(info));
     await dialog.locator('.radar-preview-details summary').click();
-    assert.equal(await dialog.locator('.radar-preview-details').evaluate(d=>d.open),false);
+    assert.equal(await dialog.locator('.radar-preview-details').evaluate(d=>d.open),true);
     await dialog.locator('.radar-preview-details summary').click();
-    assert.ok(await dialog.locator('.radar-preview-details').evaluate(d=>d.open));
+    assert.equal(await dialog.locator('.radar-preview-details').evaluate(d=>d.open),false);
     await dialog.locator('.radar-theme-custom summary').click();
     assert.ok(await dialog.locator('.radar-theme-custom').evaluate(d=>d.open));
     await dialog.locator('.radar-theme-custom summary').click();
