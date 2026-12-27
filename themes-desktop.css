@@ -2925,17 +2925,8 @@
     html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #siteSources .src-heading .shell-icon-v932848 svg {
       color: var(--dt-link) !important; stroke: currentColor !important;
     }
-    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #siteSources #d38Coverage:not([hidden]) {
-      gap: var(--dt-space-sm) !important; padding: var(--dt-space-md) var(--dt-space-lg) !important; border-radius: var(--dt-card-radius) !important;
-    }
-    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #siteSources .src-card {
-      padding: var(--dt-space-md) var(--dt-space-lg) !important; border-radius: var(--dt-card-radius) !important;
-    }
-    html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #siteSources .src-card h2 {
-      margin-bottom: var(--dt-space-sm) !important;
-    }
     html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #siteSources .src-sources article {
-      padding-block: 7px !important; border-color: var(--dt-border) !important;
+      border-color: var(--dt-border) !important;
     }
     html[data-d06-desktop]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #siteSources #d38Disclaimer {
       border-color: var(--dt-border) !important; color: var(--dt-muted) !important;
@@ -3358,91 +3349,120 @@
   }
 }
 
-/* R13 — Fontes: reserva de rodapé ajustada ao desktop e densidade responsiva.
- * Sem altura fixa, overflow oculto ou cortes: metodologia expandida continua rolável. */
+/* R15 — Base geométrica desktop compartilhada (recorte auditado: Fontes e Indicadores).
+ * Tokens de densidade independentes da paleta. Private Ouro mantém suas cores.
+ * Sem altura fixa, overflow oculto ou cortes: conteúdos expandidos continuam roláveis. */
 @media (min-width: 821px) and (not ((pointer: coarse) and (orientation: landscape) and (max-width: 1024px) and (max-height: 600px))) {
   @layer radarDesktopThemePriority {
-    html[data-d06-desktop][data-v875-view="fontes"]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #topo {
-      padding-bottom: 12px !important;
+    html[data-d06-desktop]:is(:not([data-desktop-theme]),[data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) {
+      --dd-page-end: 12px;
+      --dd-panel-x: 16px;
+      --dd-panel-y: clamp(8px, calc(1.5vh - 2px), 12px);
+      --dd-card-radius: 10px;
+      --dd-section-gap: clamp(8px, calc(1.5vh - 2px), 12px);
+      --dd-compact-gap: clamp(4px, calc(1.5vh - 7px), 8px);
+      --dd-heading-gap: clamp(2px, calc(2vh - 12px), 8px);
+      --dd-heading-end: clamp(2px, calc(2vh - 13px), 10px);
+      --dd-title-end: clamp(4px, calc(1.5vh - 6px), 8px);
+      --dd-source-row-y: clamp(3px, calc(1.4vh - 6px), 7px);
+      --dd-disclosure-y: clamp(6px, calc(1.4vh - 4px), 9px);
+      --dd-disclosure-min: 32px;
+      --dd-footer-y: clamp(4px, calc(1.5vh - 6px), 8px);
+      --dd-table-row-y: clamp(3px, calc(1vh - 3px), 7px);
     }
-    html[data-d06-desktop][data-v875-view="fontes"]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #siteSources {
+    html[data-d06-desktop]:is(:not([data-desktop-theme]),[data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860])[data-v875-view="fontes"] body #topo {
+      padding-bottom: var(--dd-page-end) !important;
+    }
+    html[data-d06-desktop]:is(:not([data-desktop-theme]),[data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860])[data-v875-view="fontes"] body #siteSources {
       padding-bottom: 6px !important;
     }
-    html[data-d06-desktop][data-v875-view="fontes"]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #siteSources .sources-v932825 {
-      row-gap: clamp(8px, calc(1.5vh - 2px), 12px) !important;
+    html[data-d06-desktop]:is(:not([data-desktop-theme]),[data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860])[data-v875-view="fontes"] body #siteSources .sources-v932825 {
+      row-gap: var(--dd-section-gap) !important;
     }
-    html[data-d06-desktop][data-v875-view="fontes"]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #siteSources .src-heading {
-      padding-bottom: clamp(2px, calc(2vh - 13px), 10px) !important;
-      row-gap: clamp(2px, calc(2vh - 12px), 8px) !important;
+    html[data-d06-desktop]:is(:not([data-desktop-theme]),[data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860])[data-v875-view="fontes"] body #siteSources .src-heading {
+      padding-bottom: var(--dd-heading-end) !important; row-gap: var(--dd-heading-gap) !important;
     }
-    html[data-d06-desktop][data-v875-view="fontes"]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #siteSources #d38Coverage:not([hidden]) {
-      gap: clamp(4px, calc(1.5vh - 7px), 8px) !important;
-      padding-block: clamp(8px, calc(1.5vh - 2px), 12px) !important;
+    html[data-d06-desktop]:is(:not([data-desktop-theme]),[data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860])[data-v875-view="fontes"] body #siteSources #d38Coverage:not([hidden]) {
+      gap: var(--dd-compact-gap) !important; padding: var(--dd-panel-y) var(--dd-panel-x) !important; border-radius: var(--dd-card-radius) !important;
     }
-    html[data-d06-desktop][data-v875-view="fontes"]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #siteSources .src-card {
-      padding-block: clamp(8px, calc(1.5vh - 2px), 12px) !important;
+    html[data-d06-desktop]:is(:not([data-desktop-theme]),[data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860])[data-v875-view="fontes"] body #siteSources .src-card {
+      padding: var(--dd-panel-y) var(--dd-panel-x) !important; border-radius: var(--dd-card-radius) !important;
     }
-    html[data-d06-desktop][data-v875-view="fontes"]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #siteSources .src-card h2 {
-      margin-bottom: clamp(4px, calc(1.5vh - 6px), 8px) !important;
+    html[data-d06-desktop]:is(:not([data-desktop-theme]),[data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860])[data-v875-view="fontes"] body #siteSources .src-card h2 {
+      margin-bottom: var(--dd-title-end) !important;
     }
-    html[data-d06-desktop][data-v875-view="fontes"]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #siteSources .src-sources article {
-      padding-block: clamp(3px, calc(1.4vh - 6px), 7px) !important;
+    html[data-d06-desktop]:is(:not([data-desktop-theme]),[data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860])[data-v875-view="fontes"] body #siteSources .src-sources article {
+      padding-block: var(--dd-source-row-y) !important;
     }
-    html[data-d06-desktop][data-v875-view="fontes"]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #siteSources .src-methods summary {
-      padding-block: clamp(6px, calc(1.4vh - 4px), 9px) !important;
-      min-height: 32px !important;
+    html[data-d06-desktop]:is(:not([data-desktop-theme]),[data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860])[data-v875-view="fontes"] body #siteSources .src-methods summary {
+      padding-block: var(--dd-disclosure-y) !important; min-height: var(--dd-disclosure-min) !important;
     }
-    html[data-d06-desktop][data-v875-view="fontes"]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]) body #siteSources #d38Disclaimer {
-      padding-block: clamp(4px, calc(1.5vh - 6px), 8px) !important;
+    html[data-d06-desktop]:is(:not([data-desktop-theme]),[data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860])[data-v875-view="fontes"] body #siteSources #d38Disclaimer {
+      padding-block: var(--dd-footer-y) !important;
+    }
+    html[data-d06-desktop][data-v875-view="mercado"]:is(:not([data-desktop-theme]),[data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]):is([data-v875-market="indicadores"],[data-v875-market="selic"]) body #topo {
+      padding-bottom: var(--dd-page-end) !important;
+    }
+    html[data-d06-desktop][data-v875-view="mercado"]:is(:not([data-desktop-theme]),[data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860])[data-v875-market="indicadores"] body #monthlyIndicatorsV445 {
+      padding-block: clamp(6px, 1.1vh, 12px) !important; margin-block-end: 4px !important;
+    }
+    html[data-d06-desktop][data-v875-view="mercado"]:is(:not([data-desktop-theme]),[data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860])[data-v875-market="indicadores"] body #monthlyIndicatorsV445 > .monthly-indicators-head-v445 {
+      margin-block: 0 5px !important; padding-block: 0 4px !important;
+    }
+    html[data-d06-desktop][data-v875-view="mercado"]:is(:not([data-desktop-theme]),[data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860])[data-v875-market="indicadores"] body #monthlyIndicatorsSummaryV445 {
+      row-gap: clamp(3px, .75vh, 7px) !important; margin-block: 0 6px !important;
+    }
+    html[data-d06-desktop][data-v875-view="mercado"]:is(:not([data-desktop-theme]),[data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860])[data-v875-market="indicadores"] body #monthlyIndicatorsV445 .monthly-indicators-table-v445 thead th {
+      padding-block: clamp(3px, .55vh, 6px) !important;
+    }
+    html[data-d06-desktop][data-v875-view="mercado"]:is(:not([data-desktop-theme]),[data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860])[data-v875-market="indicadores"] body #monthlyIndicatorsV445 .monthly-indicators-table-v445 tbody > tr > td {
+      padding-block: var(--dd-table-row-y) !important; line-height: 1.3 !important;
+    }
+    html[data-d06-desktop][data-v875-view="mercado"]:is(:not([data-desktop-theme]),[data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860])[data-v875-market="selic"] body #mobileSelicV400 {
+      padding-block: clamp(8px, 1.4vh, 14px) !important; margin-block-end: 4px !important;
+    }
+    html[data-d06-desktop][data-v875-view="mercado"]:is(:not([data-desktop-theme]),[data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860])[data-v875-market="selic"] body #mobileSelicV400 .econ-dash-card-head-v378 {
+      padding-block: 4px !important;
+    }
+    html[data-d06-desktop][data-v875-view="mercado"]:is(:not([data-desktop-theme]),[data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860])[data-v875-market="selic"] body #mobileSelicV400 .selic-kpis-focus-v415 {
+      padding-block: clamp(4px, .8vh, 8px) !important; margin-block: 5px 6px !important;
+    }
+    html[data-d06-desktop][data-v875-view="mercado"]:is(:not([data-desktop-theme]),[data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860])[data-v875-market="selic"] body #econSparkSelicV367 {
+      padding-block: clamp(4px, 1vh, 9px) !important;
+    }
+    html[data-d06-desktop][data-v875-view="mercado"]:is(:not([data-desktop-theme]),[data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860])[data-v875-market="selic"] body #cdiYearHistory > .cdi-chart-head-v271 {
+      padding-block: 4px !important; margin-block-end: 6px !important;
     }
   }
 }
 
-/* R14 — Indicadores: densidade vertical adaptativa e acabamento do SVG Selic.
+/* R14 — Indicadores: acabamento cromático do SVG Selic (geometria na base R15).
  * Mantém o mapa de calor, séries, períodos, geometria do SVG e rolagem natural quando necessária. */
 @media (min-width: 821px) and (not ((pointer: coarse) and (orientation: landscape) and (max-width: 1024px) and (max-height: 600px))) {
   @layer radarDesktopThemePriority {
-    html[data-d06-desktop][data-v875-view="mercado"]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860]):is([data-v875-market="indicadores"],[data-v875-market="selic"]) body #topo {
-      padding-bottom: 12px !important;
-    }
     html[data-d06-desktop][data-v875-view="mercado"]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860])[data-v875-market="indicadores"] body #monthlyIndicatorsV445 {
-      padding-block: clamp(6px, 1.1vh, 12px) !important; margin-block-end: 4px !important; box-shadow: 0 3px 12px var(--dt-shadow) !important;
+      box-shadow: 0 3px 12px var(--dt-shadow) !important;
     }
     html[data-d06-desktop][data-v875-view="mercado"]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860])[data-v875-market="indicadores"] body #monthlyIndicatorsV445 > .monthly-indicators-head-v445 {
-      margin-block: 0 5px !important; padding-block: 0 4px !important; border-color: var(--dt-border) !important;
-    }
-    html[data-d06-desktop][data-v875-view="mercado"]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860])[data-v875-market="indicadores"] body #monthlyIndicatorsSummaryV445 {
-      row-gap: clamp(3px, .75vh, 7px) !important; margin-block: 0 6px !important;
+      border-color: var(--dt-border) !important;
     }
     html[data-d06-desktop][data-v875-view="mercado"]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860])[data-v875-market="indicadores"] body #monthlyIndicatorsV445 .monthly-indicators-table-v445 :is(thead,tr,th,td) {
       border-color: var(--dt-border) !important;
     }
     html[data-d06-desktop][data-v875-view="mercado"]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860])[data-v875-market="indicadores"] body #monthlyIndicatorsV445 .monthly-indicators-table-v445 thead th {
-      box-shadow: none !important; padding-block: clamp(3px, .55vh, 6px) !important;
-    }
-    html[data-d06-desktop][data-v875-view="mercado"]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860])[data-v875-market="indicadores"] body #monthlyIndicatorsV445 .monthly-indicators-table-v445 tbody > tr > td {
-      padding-block: clamp(3px, calc(1vh - 3px), 7px) !important; line-height: 1.3 !important;
+      box-shadow: none !important;
     }
     html[data-d06-desktop][data-v875-view="mercado"]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860])[data-v875-market="indicadores"] body #monthlyIndicatorsV445 .monthly-indicators-table-v445 tbody td[data-month-partial-v932846]::after {
       color: var(--dt-muted) !important;
     }
-    html[data-d06-desktop][data-v875-view="mercado"]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860])[data-v875-market="selic"] body #mobileSelicV400 {
-      padding-block: clamp(8px, 1.4vh, 14px) !important; margin-block-end: 4px !important;
-    }
     html[data-d06-desktop][data-v875-view="mercado"]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860])[data-v875-market="selic"] body #mobileSelicV400 .econ-dash-card-head-v378 {
-      padding-block: 4px !important; border-color: var(--dt-border) !important;
-    }
-    html[data-d06-desktop][data-v875-view="mercado"]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860])[data-v875-market="selic"] body #mobileSelicV400 .selic-kpis-focus-v415 {
-      padding-block: clamp(4px, .8vh, 8px) !important; margin-block: 5px 6px !important;
+      border-color: var(--dt-border) !important;
     }
     html[data-d06-desktop][data-v875-view="mercado"]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860])[data-v875-market="selic"] body #mobileSelicV400 .selic-kpi-focus-card-v415 + .selic-kpi-focus-card-v415 {
       border-inline-start-color: var(--dt-border) !important;
     }
-    html[data-d06-desktop][data-v875-view="mercado"]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860])[data-v875-market="selic"] body #econSparkSelicV367 {
-      padding-block: clamp(4px, 1vh, 9px) !important;
-    }
     html[data-d06-desktop][data-v875-view="mercado"]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860])[data-v875-market="selic"] body #cdiYearHistory > .cdi-chart-head-v271 {
-      padding-block: 4px !important; margin-block-end: 6px !important; border-color: var(--dt-border) !important;
+      border-color: var(--dt-border) !important;
     }
     html[data-d06-desktop][data-v875-view="mercado"]:is([data-desktop-theme="caixa-light"],[data-desktop-theme="caixa-dark"]):not([data-mobile-foundation-v932860])[data-v875-market="selic"] body #econSparkSelicV367 svg[data-selic-step-v932832] .d55-plain text {
       fill: var(--dt-text) !important; stroke: none !important; paint-order: normal !important;
