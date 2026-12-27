@@ -557,8 +557,22 @@ applyAppearance(true);
   html[data-mobile-foundation-v932860] #mr893Advanced #mr117Exclusions input:checked{border-color:var(--radar-primary)!important;background:radial-gradient(circle at 23px 9px,var(--radar-primary-ink) 0 6px,transparent 6.5px),var(--radar-primary)!important}
   html[data-mobile-foundation-v932860] #mr893Advanced .r323-note{font-size:11px!important;line-height:1.4!important;color:var(--radar-muted)!important;margin:2px 0!important}
   html[data-mobile-foundation-v932860] #mr893Advanced button:focus-visible,html[data-mobile-foundation-v932860] #mr893Advanced input:focus-visible{outline:2px solid var(--radar-accent)!important;outline-offset:-2px!important}
-  html[data-mobile-foundation-v932860] #mr887 .mr893-main-filters .mr893-extra:not([aria-expanded=true]){--mds-face-bg:var(--radar-surface);--mds-face-border:var(--radar-accent-border);color:var(--radar-accent)!important}
+  html[data-mobile-foundation-v932860] #mr887 .mr893-main-filters .mr893-extra[data-r194-active=false]:not([aria-expanded=true]){--mds-face-bg:var(--radar-surface);--mds-face-border:var(--radar-accent-border);color:var(--radar-accent)!important}
   html[data-mobile-foundation-v932860] #mr887 .mr893-main-filters .mr893-extra::after{content:none!important;display:none!important}
+  /* R325 — one filter count and compact, removable chips on every mobile palette. */
+  html[data-mobile-foundation-v932860] #mr887#mr887#mr887 .mr893-filters{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:2px!important;padding:8px!important;min-height:0!important;height:auto!important}
+  html[data-mobile-foundation-v932860] #mr887#mr887#mr887 .mr893-filters>.mr895-active:not([hidden]){display:flex!important;align-items:flex-start!important;justify-content:space-between!important;flex-wrap:nowrap!important;gap:0 4px!important;position:relative!important;padding:0!important;margin:0!important;min-height:0!important;height:auto!important;max-height:none!important;border-top:1px solid var(--radar-divider)!important}
+  html[data-mobile-foundation-v932860] #mr887#mr887#mr887 .mr895-active>.mr946-count{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
+  html[data-mobile-foundation-v932860] #mr887#mr887#mr887 .mr895-active>.mr895-chips{display:flex!important;flex:1 1 0!important;flex-wrap:wrap!important;align-items:center!important;align-content:flex-start!important;justify-content:flex-start!important;gap:0 4px!important;margin:0!important;padding:0!important;min-width:0!important;min-height:0!important;height:auto!important;width:auto!important}
+  html[data-mobile-foundation-v932860] #mr887#mr887#mr887 .mr895-chips>.mr895-chip{position:relative!important;isolation:isolate!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;gap:5px!important;box-sizing:border-box!important;width:auto!important;max-width:100%!important;min-width:44px!important;min-height:44px!important;height:auto!important;padding:8px 7px!important;margin:0!important;font:600 11px/1.25 Inter,system-ui,sans-serif!important;white-space:normal!important;overflow-wrap:anywhere!important;color:var(--radar-accent)!important;border:0!important;background:transparent!important;box-shadow:none!important}
+  html[data-mobile-foundation-v932860] #mr887#mr887#mr887 .mr895-chips>.mr895-chip::before{content:""!important;display:block!important;position:absolute!important;inset:9px 0!important;z-index:-1!important;background:var(--radar-accent-soft)!important;border:0!important;border-radius:6px!important;pointer-events:none!important}
+  html[data-mobile-foundation-v932860] #mr887#mr887#mr887 .mr895-chips>.mr895-chip>span{background:transparent!important;color:inherit!important;padding:0!important;margin:0!important;min-height:0!important;height:auto!important;box-shadow:none!important;border:0!important;font:inherit!important}
+  html[data-mobile-foundation-v932860] #mr887#mr887#mr887 .mr895-chips>.mr895-chip>.mr895-chip-x{font-size:16px!important;flex:none!important;line-height:1!important}
+  html[data-mobile-foundation-v932860] #mr887#mr887#mr887 .mr895-active>.mr895-clear:not([hidden]){display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;min-width:44px!important;width:auto!important;min-height:44px!important;height:44px!important;padding:0 3px!important;margin:0!important;font:600 11px/1.25 Inter,system-ui,sans-serif!important;white-space:nowrap!important;background:transparent!important;color:var(--radar-accent)!important;border:0!important;box-shadow:none!important}
+  html[data-mobile-foundation-v932860] #mr887#mr887#mr887 .mr895-clear::before{content:none!important}
+  html[data-mobile-foundation-v932860] #mr887#mr887#mr887 .mr895-clear>.mr946-reset-icon{display:none!important}
+  html[data-mobile-foundation-v932860] #mr887#mr887#mr887 .mr893-filters>.r256-context{flex:none!important;min-height:0!important;height:auto!important;margin:0!important;padding:0!important;gap:2px 6px!important}
+  html[data-mobile-foundation-v932860] #mr887#mr887#mr887 .mr895-active button:focus-visible{outline:2px solid var(--radar-accent)!important;outline-offset:-2px!important}
   @media(max-width:359px){
     html[data-mobile-foundation-v932860] #mobileFundCards .fund-card-list-actions>:is(a,button){flex-direction:column!important;gap:2px!important}
     html[data-mobile-foundation-v932860] #r144Periods .r144-period-grid{gap:3px!important}
@@ -1557,7 +1571,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R324" data-date="2026-12-27"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R325" data-date="2026-12-27"/>
 <meta name="radar-desktop-release" content="1.0.0" data-revision="D53" data-date="2026-12-20"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
@@ -14568,7 +14582,7 @@ function syncControls(){
  else if(f.trigger)paint(key);
  else if(f.input&&f.input.value!==state[key])f.input.value=state[key];
  }
- const count=Number(state.universe!=='todos')+Number(!!state.risk)+Number(!!state.audience)+Number(state.mono)+Number(state.fmp);
+ const count=state.categories.length+Number(state.universe!=='todos')+Number(!!state.risk)+Number(!!state.audience)+Number(state.mono)+Number(state.fmp);
  r323PaintAdvanced();
  paintRankFilterR315(count);
  const active=[];
@@ -14595,7 +14609,7 @@ function syncControls(){
  const groupedCount=active.length;
  if(countText)countText.textContent=groupedCount===1?'1 filtro ativo':groupedCount+' filtros ativos';
  filterStatus.hidden=!active.length;
- if(summary)summary.dataset.r194Active=String(active.some(item=>item.key!=='categories'));
+ if(summary)summary.dataset.r194Active=String(active.length>0);
  if(clearBtn)clearBtn.hidden=!active.length;
 }
 function build(){
@@ -14631,13 +14645,13 @@ function build(){
  host.append(advanced);
  filterStatus=el('div','mr895-active');filterChips=el('div','mr895-chips');
  filterChips.setAttribute('role','group');filterChips.setAttribute('aria-label','Filtros ativos');
- clearBtn=button('Limpar filtros',()=>{const view=state.view,period=state.period;state=defaults();state.view=view;state.period=period;closeSheet();change();summary.focus({preventScroll:true});});clearBtn.className='mr889-clear mr895-clear';clearBtn.textContent='Limpar filtros';clearBtn.setAttribute('aria-label','Limpar filtros');
+ clearBtn=button('Limpar filtros',()=>{const view=state.view,period=state.period;state=defaults();state.view=view;state.period=period;closeSheet();change();summary.focus({preventScroll:true});});clearBtn.className='mr889-clear mr895-clear';clearBtn.textContent='Limpar';clearBtn.setAttribute('aria-label','Limpar filtros');
  const countText=el('span','mr946-count');countText.setAttribute('aria-live','polite');
  const resetIcon=document.createElementNS('http://www.w3.org/2000/svg','svg');
  resetIcon.setAttribute('viewBox','0 0 24 24');resetIcon.setAttribute('aria-hidden','true');resetIcon.setAttribute('class','mr946-reset-icon');
  const resetPath=document.createElementNS('http://www.w3.org/2000/svg','path');
  resetPath.setAttribute('d','M3 12a9 9 0 1 1 3 6.7M3 12V5m0 7h7');resetPath.setAttribute('fill','none');resetPath.setAttribute('stroke','currentColor');resetPath.setAttribute('stroke-width','1.7');resetPath.setAttribute('stroke-linecap','round');resetPath.setAttribute('stroke-linejoin','round');resetIcon.append(resetPath);clearBtn.prepend(resetIcon);
- filterStatus.append(countText,clearBtn,filterChips);filters.append(filterStatus);
+ filterStatus.append(countText,filterChips,clearBtn);filters.append(filterStatus);
  host.append(filters);
  results=el('section','mr-box mr-board');results.setAttribute('aria-label','Resultado do ranking');host.append(results);
  const hd=el('details','mr-box mr-highlights');hd.append(el('summary','','Resumo do período'));high=el('div');hd.append(high);host.append(hd);
@@ -14831,7 +14845,7 @@ function init(){section=document.getElementById('rankingsSection');legacy=docume
  section.querySelector('#mr151Retry')?.addEventListener('click',()=>{if(mq.matches&&root.dataset.v875View==='rankings')location.reload();});
  legacyObserver=new MutationObserver(()=>{if(!ownsScreen)schedule();});legacyObserver.observe(legacy,{childList:true,subtree:true});
  new MutationObserver(records=>{if(records.some(r=>r.oldValue!==root.dataset.v875View))schedule();}).observe(root,{attributes:true,attributeOldValue:true,attributeFilter:['data-v875-view']});
- new MutationObserver(records=>{if(summary&&(root.dataset.radarPreset==='classic'||records.some(r=>r.oldValue==='classic')))paintRankFilterR315(Number(state.universe!=='todos')+Number(!!state.risk)+Number(!!state.audience)+Number(state.mono)+Number(state.fmp));}).observe(root,{attributes:true,attributeOldValue:true,attributeFilter:['data-radar-preset']});
+ new MutationObserver(records=>{if(summary&&(root.dataset.radarPreset==='classic'||records.some(r=>r.oldValue==='classic')))paintRankFilterR315(state.categories.length+Number(state.universe!=='todos')+Number(!!state.risk)+Number(!!state.audience)+Number(state.mono)+Number(state.fmp));}).observe(root,{attributes:true,attributeOldValue:true,attributeFilter:['data-radar-preset']});
  mq.addEventListener('change',schedule);window.addEventListener('mobile-exclusions-v9328119',schedule);window.addEventListener('ranking-mobile-data-v932892',schedule);window.addEventListener('pageshow',schedule);window.addEventListener('load',schedule,{once:true});schedule();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();

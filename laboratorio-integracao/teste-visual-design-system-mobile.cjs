@@ -171,7 +171,18 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
     await p.locator('#mr889Sheet').getByRole('checkbox',{name:'Multimercado'}).click();
     await p.locator('#mr889Sheet').getByRole('button',{name:'Aplicar (2)'}).click();
     await p.waitForFunction(()=>window.__r323Snapshot.categories.length===2);
-    await p.locator('.mr895-clear').click();await p.waitForFunction(()=>window.__r323Snapshot.categories.length===0);
+    assert.match(await p.locator('.mr894-filter-text').textContent(),/2/);
+    await p.getByRole('button',{name:/Categoria:/}).click();
+    assert.equal(await p.locator('#mr889Sheet').getByRole('checkbox',{name:'Renda fixa',exact:true}).getAttribute('aria-checked'),'true');
+    await p.locator('#mr889Sheet').getByRole('button',{name:/Fechar/}).click();
+    await p.locator('.mr893-extra').click();
+    await a.locator('#mr117-mono').check();await a.locator('#mr117-fmp').check();
+    await a.getByRole('button',{name:'Aplicar filtros'}).click();
+    await p.waitForFunction(()=>window.__r323Snapshot.categories.length===2&&window.__mobileExclusionsV9328117.catalog.mono);
+    assert.match(await p.locator('.mr894-filter-text').textContent(),/4/);
+    const chips=await p.locator('.mr895-active').evaluate(e=>({height:e.getBoundingClientRect().height,overflow:e.scrollWidth>e.clientWidth+1,count:e.querySelector('.mr946-count').textContent,items:[...e.querySelectorAll('.mr895-chip')].map(b=>({height:b.getBoundingClientRect().height,top:getComputedStyle(b,'::before').top}))}));
+    assert.equal(chips.count,'4 filtros ativos');assert.equal(chips.items.length,4);assert.ok(!chips.overflow&&chips.height<=134,JSON.stringify(chips));assert.ok(chips.items.every(b=>b.height>=44&&b.top==='9px'),JSON.stringify(chips));
+    await p.locator('.mr895-clear').click();await p.waitForFunction(()=>window.__r323Snapshot.categories.length===0&&!window.__mobileExclusionsV9328117.catalog.mono);
     console.log('R323 staged ranking filters',name,width,'PASS');
    }
    await p.close();

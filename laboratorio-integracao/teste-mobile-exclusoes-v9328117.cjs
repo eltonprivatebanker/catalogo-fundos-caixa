@@ -18,7 +18,7 @@ const url='http://127.0.0.1:8765/index.html';
  await p.locator('#mc117-mono').check();await waitCount(193);
  await p.locator('#mc867FilterApply').click();assert.equal(await p.locator('#mc117Exclusions').isVisible(),false);
  assert.match(await p.locator('#mc862Status').textContent(),/193 fundos/);
- await p.getByRole('button',{name:'Remover filtro: Sem monoação',exact:true}).click();await waitCount(201);
+ await p.locator('#mc862Toggle').click();await p.locator('#mc117-mono').uncheck();await waitCount(201);await p.locator('#mc867FilterApply').click();
  await p.locator('#mc862Toggle').click();await p.locator('#mc867FilterClear').click();await waitCount(210);
  assert.equal(await p.locator('#mc117-fmp').isChecked(),false);
  await p.locator('#mc117-mono').check();await waitCount(202);
