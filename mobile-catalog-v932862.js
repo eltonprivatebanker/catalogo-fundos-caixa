@@ -888,6 +888,13 @@ function r313RestoreReferences(){
  cards.querySelectorAll('[data-r313-shared-ref]').forEach(n=>n.removeAttribute('data-r313-shared-ref'));
 }
 
+// R322: format native decimal and already-formatted Brazilian percentages idempotently.
+function r322RatioText(raw){
+ const m=String(raw||'').trim().match(/^([+−-]?(?:\d{1,3}(?:\.\d{3})+,\d+|\d+(?:[.,]\d+)?))\s*%\s*(?:do CDI)?$/i);
+ if(!m)return null;
+ const n=Number(m[1].replace('−','-').replace(/\.(?=[\d.]+,)/g,'').replace(',','.'));
+ return Number.isFinite(n)?fmt.format(n)+'%':null;
+}
 function present(card){
  r313PerformanceReference(card);
  restoreDetailState(card);
@@ -926,8 +933,8 @@ function present(card){
   const old=originals.get(el);
   if(raw!==old.formatted){old.text=raw;old.formatted=raw;}
   if(isCdi){
-   const m=old.text.match(/^([+-]?\d+(?:[.,]\d+)?)\s*%\s*(?:do CDI)?$/i);
-   if(m){const n=Number(m[1].replace(',','.'));if(Number.isFinite(n)){const v=fmt.format(n)+'%';old.formatted=v;if(el.textContent!==v)el.textContent=v;}}
+   const v=r322RatioText(old.text);
+   if(v!==null){old.formatted=v;if(el.textContent!==v)el.textContent=v;}
   }
   const m=old.text.match(/^([+\-−]?\d+(?:[.,]\d+)?)\s*%/);
   const n=m?Number(m[1].replace('−','-').replace(',','.')):NaN;
@@ -952,7 +959,7 @@ function present(card){
  b.setAttribute('aria-pressed',String(selected));
  b.setAttribute('aria-label',(selected?'Remover da comparação: ':'Selecionar para comparar: ')+item.row.Fundo);
  for(const action of actions.querySelectorAll(':scope > :is(.r256-quick-doc,.fund-card-page-btn,.mc862Compare,.fund-card-detail-btn)')){
-  mobileStyle(action,'display','flex');mobileStyle(action,'flex-direction','row');mobileStyle(action,'align-items','center');mobileStyle(action,'justify-content','center');mobileStyle(action,'gap','var(--mds-gap,4px)');
+  mobileStyle(action,'flex-direction','row');mobileStyle(action,'align-items','center');mobileStyle(action,'justify-content','center');mobileStyle(action,'gap','var(--mds-gap,4px)');
  }
 }
 // V932.8.70: resumo removível dos filtros e paginação mobile sem substituir o motor.
@@ -1320,6 +1327,26 @@ function mc870SyncPagination(){
 let mc137SearchOriginal=null;
 function mc137SearchCopy(){const input=$('searchInput');if(!input)return;if(!mc137SearchOriginal)mc137SearchOriginal={input,placeholder:input.getAttribute('placeholder'),aria:input.getAttribute('aria-label')};const label='Nome, SIART, CNPJ ou benchmark';if(input.placeholder!==label)input.placeholder=label;if(input.getAttribute('aria-label')!==label)input.setAttribute('aria-label',label);}
 function mc137SearchRestore(){if(!mc137SearchOriginal)return;const {input,placeholder,aria}=mc137SearchOriginal;for(const [key,val] of [['placeholder',placeholder],['aria-label',aria]]){if(val===null)input.removeAttribute(key);else input.setAttribute(key,val);}mc137SearchOriginal=null;}
+// R322: only direct native-card replacement triggers pre-paint presentation.
+// Deep mutations from our own enhancements are handled by the existing coalesced sync.
+function r322PrepareCard(card){
+ try{
+  present(card);
+  if(mc120Mode==='lista')mc120Row(card);
+  card.setAttribute('data-r322-presented','');
+ }catch(error){
+  // A failed individual enhancement must not prevent the other cards from being prepared.
+  console.warn('Radar: apresentação do cartão mobile',error);
+  card.setAttribute('data-r322-presented','fallback');
+ }
+}
+function r322CardsMutated(records){
+ if(active()&&cards&&records.some(r=>r.type==='childList'&&r.target===cards&&Array.from(r.addedNodes).some(n=>n.nodeType===1&&n.matches('.fund-card-mobile-v26')))){
+  cards.toggleAttribute('data-mc120-list',mc120Mode==='lista');
+  for(const card of cards.querySelectorAll(':scope > .fund-card-mobile-v26:not([data-r322-presented])'))r322PrepareCard(card);
+ }
+ schedule();
+}
 function sync(){
  queued=false;syncCompareCount();syncSearchJump();if(!active()||!shell)return;
  refineTitle();mc137SearchCopy();
@@ -1347,12 +1374,12 @@ function sync(){
  syncStrategyMobileStyle();
  for(const el of originals.keys())if(!el.isConnected)originals.delete(el);
  for(const el of appOriginals.keys())if(!el.isConnected)appOriginals.delete(el);
- cards.querySelectorAll('.fund-card-mobile-v26').forEach(present);
+ cards.querySelectorAll('.fund-card-mobile-v26').forEach(r322PrepareCard);
  mc120Sync();
 }
 function schedule(){if(!queued){queued=true;requestAnimationFrame(sync);}}
 function disable(){
- r313RestoreReferences();r256Clean();mc137SearchRestore();mc120Disable();
+ r313RestoreReferences();r256Clean();cards?.querySelectorAll('[data-r322-presented]').forEach(el=>el.removeAttribute('data-r322-presented'));mc137SearchRestore();mc120Disable();
  mc868RestoreMenus();
  mc870PaginationObserver?.disconnect();mc870PaginationObserver=null;mc870Chips?.remove();mc870Chips=null;mc870Pager?.remove();mc870Pager=null;
  observer?.disconnect();observer=null;searchObserver?.disconnect();searchObserver=null;searchJump?.remove();searchJump=null;$('mc154FooterTop')?.remove();restoreCardHierarchy();restoreCopy();clearDetailPresentation();open(false);toolbar?.remove();quickExclusion?.remove();quickExclusion=null;autoQuick?.remove();autoQuick=null;cards?.querySelectorAll('.mc135AutoMark').forEach(n=>n.remove());status?.remove();filterFooter?.remove();filterFooter=filterApply=null;exclusionBox?.remove();exclusionBox=null;
@@ -1387,7 +1414,7 @@ function enable(){
  root.setAttribute('data-mobile-catalog-v932862','');
  mountExclusions();mountFilterFooter();mc120Mount();
  addSearchJump();
- observer=new MutationObserver(schedule);
+ observer=new MutationObserver(r322CardsMutated);
  observer.observe(shell,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','aria-pressed','data-ux928-strategies']});
  observer.observe(cards,{subtree:true,childList:true,characterData:true});
  mc870PaginationObserver=new MutationObserver(schedule);for(const target of [$('pageBtns'),$('resultInfo')])if(target)mc870PaginationObserver.observe(target,{childList:true,subtree:true,characterData:true});

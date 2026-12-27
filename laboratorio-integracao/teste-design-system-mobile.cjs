@@ -72,4 +72,20 @@ assert.ok(Number(release[1])>=320);
 assert.match(catalog,/mobileStyle\(action,'flex-direction','row'\)/);
 assert.doesNotMatch(catalog,/mobileStyle\(action,'flex-direction','column'\)/);
 assert.match(geometry,/#mr889Sheet \{[^}]+background:var\(--radar-surface\)!important/);
+// R322 — source formatting and idempotence for the raw percentages seen in the catalog.
+const ratioFormat=vm.runInNewContext('const fmt=new Intl.NumberFormat("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});'+catalog.slice(catalog.indexOf('function r322RatioText('),catalog.indexOf('function present(card)'))+';r322RatioText');
+for(const [raw,wanted] of [['123.2308543826197% do CDI','123,23%'],['117.48534833572799% do CDI','117,49%'],['413.7449774393041% do CDI','413,74%'],['405.61602177644846% do CDI','405,62%'],['357.7973673417062% do CDI','357,80%'],['1.234,56%','1.234,56%'],['—',null],['Sem 12M completo',null]]){
+ assert.equal(ratioFormat(raw),wanted);if(wanted!==null)assert.equal(ratioFormat(wanted),wanted);
+}
+for(const path of ['app-previa-financeira-v932-9-5.js','app-v932-8-31-executive.js']){
+ const app=fs.readFileSync(path,'utf8'),source=app.slice(app.indexOf('function cdiRatioInfo('),app.indexOf('function pctClass(',app.indexOf('function cdiRatioInfo(')));
+ for(const mobile of [true,false]){
+  const get=vm.runInNewContext(source+';cdiRatioInfo',{window:{matchMedia:()=>({matches:mobile})},v927CdiRatio:r=>r});
+  assert.equal(get(null,123.2308543826197).txt,mobile?'123,23%':'123.2308543826197% do CDI');
+  assert.equal(get(null,null).txt,'—');
+ }
+}
+assert.doesNotMatch(catalog,/mobileStyle\(action,'display','flex'\)/);
+assert.match(catalog,/new MutationObserver\(r322CardsMutated\)/);
+assert.match(geometry,/not\(\[data-r322-presented\]\)\{visibility:hidden!important;opacity:0!important/);
 console.log(JSON.stringify({status:'PASS',palettes:result.count,minTextContrast:result.worst,minActionContrast:result.worstInk,bootParity:'main/CVM',desktop:'no mobile tokens',referenceCases:6},null,2));

@@ -171,5 +171,35 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    }
    await p.close();
   }
+  // R322 — exercise the same direct replacement observer and document hierarchy.
+  const cardHost='<main id="v877-stage"><section id="sec-fundos"><div id="mobileFundCards"></div></section></main>';
+  const adapter=fs.readFileSync('mobile-catalog-v932862.js','utf8');
+  const prepareSource=adapter.slice(adapter.indexOf('function r322PrepareCard('),adapter.indexOf('function sync(){',adapter.indexOf('function r322PrepareCard(')));
+  for(const width of [360,390,430]){
+   const p=await browser.newPage({viewport:{width,height:820},isMobile:true,hasTouch:true});
+   await p.route('**/*',r=>r.abort());
+   await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body class="fund-card-mode">'+cardHost+'</body></html>');
+   await p.evaluate(cls=>{const r=document.documentElement;r.className=cls;r.setAttribute('data-mobile-foundation-v932860','');r.setAttribute('data-mobile-catalog-v932862','');r.dataset.v875View='catalogo';},originalClass);
+   await p.addStyleTag({content:roleCss});
+   for(const content of [...cssFiles,...[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).filter(s=>/fund-card-list-actions|fund-card-mobile|r322-presented/.test(s))])await p.addStyleTag({content});
+   await p.addScriptTag({content:`let cards=document.getElementById('mobileFundCards'),mc120Mode='cards';const active=()=>true;let deferred=0;const schedule=()=>{deferred++};function present(card){card.querySelector('strong').textContent='413,74%';}function mc120Row(card){const row=document.createElement('button');row.className='mc120Row';row.textContent='Fundo';card.prepend(row);}${prepareSource};new MutationObserver(r322CardsMutated).observe(cards,{childList:true,subtree:true,characterData:true});`});
+   for(const [name,pref] of presets){
+    const st=await p.evaluate(async ({props,dataset})=>{
+     Object.assign(document.documentElement.dataset,dataset);for(const [k,v] of Object.entries(props))document.documentElement.style.setProperty(k,v,'important');
+     const host=document.getElementById('mobileFundCards');
+     const template=(state)=>'<article class="fund-card-mobile fund-card-mobile-list fund-card-mobile-v26" '+state+'><strong>413.7449774393041% do CDI</strong><div class="fund-card-list-actions"><a class="fund-card-boletim-quick-btn">Boletim legado</a><a class="r256-quick-doc">Boletim</a><a class="fund-card-page-btn">Página oficial</a><button class="mc862Compare">Comparar</button><button class="fund-card-detail-btn">Detalhes</button></div></article>';
+     host.innerHTML=template('data-r256-doc data-mc244-boletim');
+     const before=getComputedStyle(host.firstElementChild).opacity;
+     // Mutation observers execute in the microtask checkpoint, not the next animation frame.
+     await Promise.resolve();
+     const card=host.firstElementChild,act=card.querySelector('.fund-card-list-actions'),visible=[...act.children].filter(e=>getComputedStyle(e).display!=='none');
+     return {before,after:getComputedStyle(card).opacity,prepared:card.hasAttribute('data-r322-presented'),value:card.querySelector('strong').textContent,visible:visible.map(e=>e.textContent),cols:getComputedStyle(act).gridTemplateColumns.split(' ').length,heights:visible.map(e=>e.getBoundingClientRect().height)};
+    },tokens(pref));
+    assert.equal(st.before,'0');assert.equal(st.after,'1');assert.ok(st.prepared);assert.equal(st.value,'413,74%');
+    assert.deepEqual(st.visible,['Boletim','Comparar','Detalhes']);assert.equal(st.cols,3);assert.ok(st.heights.every(h=>h>=44),name+' '+width+' '+JSON.stringify(st));
+    console.log('catalog pre-paint and actions',name,width,'PASS');
+   }
+   await p.close();
+  }
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});

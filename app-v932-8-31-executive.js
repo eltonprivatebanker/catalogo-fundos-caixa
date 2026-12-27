@@ -10345,7 +10345,7 @@ document.addEventListener('DOMContentLoaded', function(){
     const ratio = v927CdiRatio(r);
     if(ratio === null || ratio === undefined || !Number.isFinite(Number(ratio))) return {txt:'—', cls:''};
     const cls = ratio >= 100 ? 'fund-cdi-ratio-good' : ratio >= 80 ? 'fund-cdi-ratio-mid' : 'fund-cdi-ratio-low';
-    return {txt:`${ratio}% do CDI`, cls};
+    return {txt:window.matchMedia('(max-width:820px)').matches?Number(ratio).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%':`${ratio}% do CDI`, cls};
   }
 
   function pctClass(v){
