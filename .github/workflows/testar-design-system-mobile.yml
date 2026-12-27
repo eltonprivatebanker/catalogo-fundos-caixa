@@ -1,7 +1,7 @@
 name: Design System Mobile - regressao
 on:
   push:
-    branches: [Testes-da-versão-01]
+    branches: [validacao-mobile-r332-inicializacao]
     paths:
       - 'index.html'
       - 'mobile-*.js'
