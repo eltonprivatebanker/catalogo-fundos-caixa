@@ -120,3 +120,34 @@ console.log('R342 mobile pagination defaults and saved choices PASS');
  assert.match(index,/radar-mobile-timing-r343/);
  assert.match(catalog,/r343-catalog-skeleton/);
  console.log('R343 mobile startup queue PASS');
+
+// R344 — first-use-only early bytes, no change to checked financial validation.
+assert.match(index,/radar-mobile-data-prefetch-r344/);
+assert.match(r343Core,/__radarTakeCatalogBytesR344\(path\)/);
+assert.match(r343Core,/crypto\.subtle\.digest\('SHA-256',bytes\)/);
+assert.match(r343Core,/report\.sha256_caixa!==raw\.hash\|\|report\.sha256_asset!==metaFile\.hash/);
+assert.match(r343Core,/parallel:mobilePerfR342/);
+console.log('R344 parallel catalog input and unchanged hash checks PASS');
+
+(async()=>{
+ const {webcrypto,createHash}=require('node:crypto');
+ const start=index.indexOf('<script id="radar-mobile-data-prefetch-r344">');
+ const early=index.slice(index.indexOf('>',start)+1,index.indexOf('</script>',start));
+ const checked=r343Core.slice(r343Core.indexOf('async function v921Checked'),r343Core.indexOf('const V9272_AUDIT_SHA'));
+ const path='laboratorio-integracao/base-comercial-v932-2/dados_atuais.csv';
+ for(const mode of ['mobile','desktop','alternate','failed']){
+  const requests=[],links=[],window={};
+  const fetch=async(url,options)=>{requests.push(url);assert.equal(options.cache,'no-store');if(mode==='failed'&&requests.length<=3)return {ok:false,status:503};return {ok:true,arrayBuffer:async()=>new TextEncoder().encode('abc').buffer};};
+  const ctx={window,fetch,AbortController,setTimeout,clearTimeout,URLSearchParams,TextEncoder,TextDecoder,crypto:webcrypto,BASE_URL:'',mobilePerfR342:mode!=='desktop',matchMedia:()=>({matches:mode!=='desktop'}),location:{protocol:'https:',search:mode==='alternate'?'?financeiro=anterior':''},document:{createElement:()=>({}),head:{append:l=>links.push(l)}}};
+  vm.runInNewContext(early,ctx);
+  const anticipated=mode==='mobile'||mode==='failed';
+  assert.equal(requests.length,anticipated?3:0,mode);
+  assert.equal(links.length,anticipated?2:0,mode);
+  const read=vm.runInNewContext(checked+';v921Checked',ctx);
+  const result=await read(path);
+  assert.equal(result.text,'abc');assert.equal(result.hash,createHash('sha256').update('abc').digest('hex'));
+  assert.equal(requests.length,mode==='mobile'?3:mode==='failed'?4:1,mode+' consumption');
+  const before=requests.length;await read(path);assert.equal(requests.length,before+1,mode+' one-use');
+ }
+ console.log('R344 mobile early fetch, fallback, SHA and desktop isolation PASS');
+})().catch(err=>{console.error(err);process.exitCode=1});

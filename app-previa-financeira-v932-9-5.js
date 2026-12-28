@@ -7663,7 +7663,17 @@ function v921Build(base,asset,report){
  }
  return {rows:output,linked:matches.size,unlinked:base.length-matches.size};
 }
-async function v921Checked(path){const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),20000);try{const res=await fetch(BASE_URL+path+'?v='+Date.now(),{cache:'no-store',signal:ctrl.signal});if(!res.ok)throw Error('HTTP '+res.status+' · '+path);const bytes=await res.arrayBuffer();const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');return {text:new TextDecoder().decode(bytes),hash}}finally{clearTimeout(timer)}}
+async function v921Checked(path){
+ // Mobile-only early read: use bytes once; never trust data until the original SHA/audit chain succeeds.
+ let bytes=null;
+ if(mobilePerfR342&&BASE_URL===''&&window.__radarTakeCatalogBytesR344){const early=window.__radarTakeCatalogBytesR344(path);if(early)bytes=await early;}
+ if(bytes===null){
+  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),20000);
+  try{const res=await fetch(BASE_URL+path+'?v='+Date.now(),{cache:'no-store',signal:ctrl.signal});if(!res.ok)throw Error('HTTP '+res.status+' · '+path);bytes=await res.arrayBuffer();}finally{clearTimeout(timer)}
+ }
+ const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
+ return {text:new TextDecoder().decode(bytes),hash};
+}
 
 
 const V9272_AUDIT_SHA='e804c26f848a5b4742b15f8bd7eb95c6b21fba1d2e87eced19196d40a83aec0b';
@@ -7861,13 +7871,19 @@ async function carregarDados(){
  try{
   // Fetch document indexes concurrently; await before rendering rows.
   const desktopDocs=(desktopPerfD1||mobilePerfR342)?carregarFundosJson():null;
+  // Historic audit remains mandatory to attempt; mobile starts its network read with the other files.
+  const conferencePath='laboratorio-integracao/snapshots/financeiro-conferencia-20261208.json';
+  const earlyConference=mobilePerfR342?v921Checked(conferencePath).then(value=>({value}),error=>({error})):null;
   const [raw,metaFile,assoc,finance,supp]=await Promise.all([v921Checked('laboratorio-integracao/base-comercial-v932-2/dados_atuais.csv'),v921Checked('laboratorio-integracao/base-comercial-v932-2/fundos.json'),v921Checked('laboratorio-integracao/base-comercial-v932-2/associacao_v2.json'),v921Checked('laboratorio-integracao/snapshots/financeiro-v932-2.json'),v921Checked('laboratorio-integracao/suplemento-financeiro-v932-8.json')]);
+  if(window.__radarMobileStartupR343)window.__radarMobileStartupR343.commercialMs=Math.round(performance.now());
   const report=JSON.parse(assoc.text),asset=JSON.parse(metaFile.text),merged=v9328Merge(JSON.parse(finance.text),finance.hash,JSON.parse(supp.text));let snapshot=merged.snapshot;v9328Meta=merged.meta;
   // Conferência pública pontual: preserva a fotografia anterior e o suplemento original.
   // O candidato integral é identificado por hash; nunca mistura períodos financeiros.
   let conferencia=false, conferenciaErro='';
   try {
-   const candidateFile=await v921Checked('laboratorio-integracao/snapshots/financeiro-conferencia-20261208.json');
+   let candidateFile;
+   if(earlyConference){const result=await earlyConference;if(result.error)throw result.error;candidateFile=result.value;}
+   else candidateFile=await v921Checked(conferencePath);
    if(candidateFile.hash!=='e53bd45e643ccc934b3393753a67f4fe78ff9739e6612fa0640a26ececb99267')throw Error('hash de conferência divergente');
    const candidate=JSON.parse(candidateFile.text);
    if(candidate.data_referencia!=='2026-12-08'||candidate.homologado!==false||candidate.publicar!==false||candidate.aplicar!==false||candidate.sha256_asset!==metaFile.hash||candidate.resumo.total!==210||candidate.resumo.data_comum!==204)throw Error('snapshot de conferência incompatível');
@@ -7888,7 +7904,7 @@ async function carregarDados(){
   // V937.0 — integração da estrutura nativa com o modelo validado por período.
   if(document.documentElement.hasAttribute('data-radar-native')){
    const mod=await import('./laboratorio-integracao/ponte-layout-nativo-v936-9.mjs');
-   const bridge=await mod.loadNativeBridge(allRows,{legacy:v93295Preview,hash:window.__v93295PayloadHash,run:window.__v93295Run,reserve:!!window.__v934Reserva});
+   const bridge=await mod.loadNativeBridge(allRows,{legacy:v93295Preview,hash:window.__v93295PayloadHash,run:window.__v93295Run,reserve:!!window.__v934Reserva,parallel:mobilePerfR342});
    const counts={dia:0,mes:0,ano:0,'12m':0};
    for(const row of allRows){
     const info={date:bridge.quotes(row).publicada?.data,periods:{}};
@@ -7911,6 +7927,7 @@ async function carregarDados(){
   }
   for(const r of allRows){const x=v9328Info(r);if(x?.tipo==='diario')r['Alerta Rentabilidade Defasada']=v9328Line(r)+' · não homologado.';else if(x)r['Alerta Rentabilidade Defasada']=v9328Line(r)+' · sem retorno diário.';}
   if(conferencia){for(const r of allRows){const x=applied.byCode.get(v921Code(r.codfundo));const anchors=x?.asset?.ancoras||[];if(x?.cota_data_comum!=null&&(!anchors.some(a=>a.status==='exata')||anchors.some(a=>a.status==='divergente'))){r['Alerta Rentabilidade Defasada']='CVM · prévia não homologada · ressalva histórica: revisar antes de usar.';}}}
+  if(window.__radarMobileStartupR343)window.__radarMobileStartupR343.validationMs=Math.round(performance.now());
   window.__V932_AUDIT__={asof:applied.asof,generated:applied.generated,financial:applied.financial,cdi:applied.counts,total:allRows.length,snapshotHash:window.__v93295PayloadHash,dates:applied.dates,experimental:true};
   syncDesktopNavUpdateV730({});
   window.__V927_CDI_AUDIT__=applied.counts;
@@ -7925,6 +7942,7 @@ async function carregarDados(){
   buildHeader();buildCatFilters(new Set(allRows.map(r=>r.Categoria||'').filter(Boolean)));buildBenchmarkFilters(allRows);updateKPIs();applyFilter();
   $('loadMsg').style.display='none';$('mainTable').style.display='table';
   document.documentElement.classList.add('catalog-table-ready-v591','catalog-table-ready-v692');
+  if(window.__radarMobileStartupR343)window.__radarMobileStartupR343.listMs=Math.round(performance.now());
  }catch(err){
   allRows=[];v927CdiMap.clear();console.error('[V932 LAB]',err);const message=String(err?.message||err);
   v9275AdminReport({ok:false,error:message});const status=$('v921Status');if(status)status.textContent='Laboratório V932.8 · dados indisponíveis · '+message+' · sem fallback';

@@ -63,11 +63,15 @@ export function createNativeBridge(view,rows){
 }
 
 // Mesma cadeia de verificação já usada na publicação; sem reserva automática.
-export async function loadNativeBridge(rows,{legacy,hash,run,reserve=false,fetcher=fetch}){
+export async function loadNativeBridge(rows,{legacy,hash,run,reserve=false,fetcher=fetch,parallel=false}){
  need(!reserve,'Base de reserva não autorizada para o layout nativo');
- const payload=await fetchVerifiedPayload(new URL('./dados-periodos-v936-3.b64',import.meta.url),fetcher);
  const newer=newerVerifiedCycle({legacy,hash,run,reserve});
- const original=newer?await verifiedJSON(new URL('./previa-seletiva-v933-4/run-51269828033-1/previa-dinamica-v932-9-5.json',import.meta.url),RELEASE.sha256_base,fetcher):legacy;
+ const readPayload=()=>fetchVerifiedPayload(new URL('./dados-periodos-v936-3.b64',import.meta.url),fetcher);
+ const readOriginal=()=>newer?verifiedJSON(new URL('./previa-seletiva-v933-4/run-51269828033-1/previa-dinamica-v932-9-5.json',import.meta.url),RELEASE.sha256_base,fetcher):legacy;
+ // Both objects retain their independent hash checks. Desktop keeps sequential reads.
+ let payload,original;
+ if(parallel){[payload,original]=await Promise.all([readPayload(),readOriginal()]);}
+ else{payload=await readPayload();original=await readOriginal();}
  const connected=connectPeriods(payload,original,{hash:newer?RELEASE.sha256_base:hash,reserve});
  verifyPublication(CYCLE,connected.summary);
  const view=newer?mergeVerifiedPeriods(payload,original,legacy).view:connected.view;
