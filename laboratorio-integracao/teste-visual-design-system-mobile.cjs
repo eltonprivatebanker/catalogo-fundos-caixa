@@ -344,8 +344,11 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    assert.equal(await p.locator('#mobileFundCards').isVisible(),false);
    assert.equal(await p.locator('#resultInfo').isVisible(),false);
    assert.equal(await p.locator('#radarCatalogDataR332 span').textContent(),'Sincronizando a base de fundos…');
+   assert.equal(await p.locator('.r343-skeleton-row').count(),5);
+   assert.equal(await p.locator('.r343-catalog-skeleton').isVisible(),true);
    await p.evaluate(()=>{const el=document.createElement('div');el.id='v921Status';el.setAttribute('data-v9328a-error','true');document.body.append(el);window.testR332();});
    assert.equal(await p.locator('#radarCatalogDataR332 button').isVisible(),true);
+   assert.equal(await p.locator('.r343-catalog-skeleton').isVisible(),false);
    await p.evaluate(()=>{window.setR332Rows();window.testR332();});
    assert.equal(await p.locator('#mobileFundCards').isVisible(),true);
    assert.equal(await p.locator('#radarCatalogDataR332').isVisible(),false);

@@ -370,6 +370,14 @@ function openAboutR182(){
   let taps=0,lastTap=0;
   const technical=q('.ra198-technical-toggle'),techValues=q('.ra196-tech-values');
   function setTechnical(open){
+   if(open&&window.__radarMobileStartupR343){
+    const metrics=window.__radarMobileStartupR343;
+    for(const [key,label] of [['interfaceMs','Interface pronta'],['catalogMs','Catálogo pronto']]){
+     let row=techValues.querySelector('[data-r343-metric="'+key+'"]');
+     if(!row){row=document.createElement('div');row.className='ra182-tech';row.dataset.r343Metric=key;row.append(document.createElement('span'),document.createElement('strong'));row.firstElementChild.textContent=label;techValues.append(row);}
+     row.lastElementChild.textContent=metrics[key]===null?'—':(metrics[key]/1000).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' s';
+    }
+   }
    technical.setAttribute('aria-expanded',String(open));techValues.hidden=!open;taps=0;lastTap=0;
   }
   technical.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();setTechnical(technical.getAttribute('aria-expanded')!=='true');});

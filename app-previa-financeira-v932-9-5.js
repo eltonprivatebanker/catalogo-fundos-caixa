@@ -3180,6 +3180,7 @@ function rankPeriodTabs(target, active, periods){
 // V932.8.92: when the mobile workspace owns the screen, notify it instead of rebuilding the legacy grid.
 function renderRankings(){
   if(window.__rankingMobileOwnsV932892?.()){window.dispatchEvent(new Event('ranking-mobile-data-v932892'));return;}
+  if(matchMedia('(max-width:820px)').matches&&document.documentElement.dataset.v875View==='catalogo')return;
   const grid = $('rankingGrid');
   if(!grid || !allRows.length) return;
 
@@ -10365,6 +10366,25 @@ function buildCopomCalendario(){
 /* ════════════════════════════════════════════════════
    INIT — v80 dados primeiro, indicadores depois
 ════════════════════════════════════════════════════ */
+/* R343 — on the mobile catalog, let the validated first screen paint before ancillary I/O.
+   Any other route releases the queue immediately; the deadline avoids starvation. */
+function r343ScheduleMobileAuxiliary(run){
+  const root=document.documentElement,mq=matchMedia('(max-width:820px)');
+  let started=false,queued=false,deadline=0;
+  const start=()=>{if(started)return;started=true;clearTimeout(deadline);observer.disconnect();mq.removeEventListener('change',check);run();};
+  const check=()=>{
+    if(started)return;
+    if(!mq.matches||(root.dataset.v875View&&root.dataset.v875View!=='catalogo')){start();return;}
+    if(queued||root.dataset.r332Interface!=='ready'||root.dataset.r332CatalogData!=='ready')return;
+    queued=true;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{if(started)return;if(typeof requestIdleCallback==='function')requestIdleCallback(start,{timeout:1800});else setTimeout(start,100);}));
+  };
+  const observer=new MutationObserver(check);
+  observer.observe(root,{attributes:true,attributeFilter:['data-v875-view','data-r332-interface','data-r332-catalog-data']});
+  mq.addEventListener('change',check);
+  deadline=setTimeout(start,4000);
+  check();
+}
 async function iniciarDashboard(){
   const etapa = async function(nome, fn){
     try{
@@ -10393,7 +10413,7 @@ async function iniciarDashboard(){
       etapa('carregarFundosMetaJson', carregarFundosMetaJson)
     ]);
     await etapa('carregarDados', carregarDados);
-    await etapa('carregarKPIs', carregarKPIs);
+    if(!mobilePerfR342) await etapa('carregarKPIs', carregarKPIs);
 
     revelar();
     window.__dashboardReady = true;
@@ -10403,7 +10423,7 @@ async function iniciarDashboard(){
 
     /* Indicadores e gráficos rodam em segundo plano. Se algum endpoint atrasar,
        a lista de fundos continua disponível. */
-    (async function carregarIndicadoresEmBackground(){
+    async function carregarIndicadoresEmBackground(){
       await etapa('carregarMercado', carregarMercado);
       await etapa('carregarCDIPeriodos', carregarCDIPeriodos);
       await etapa('carregarIPCAPeriodos', carregarIPCAPeriodos);
@@ -10411,12 +10431,15 @@ async function iniciarDashboard(){
       etapa('carregarPTAXDiarioAno', carregarPTAXDiarioAno);
       await etapa('carregarPTAXHistorico', carregarPTAXHistorico);
 
-      try{ if(typeof applyFilter === 'function') applyFilter(); }catch(e){}
+      // The validated CDI ratios are from the catalog snapshot; avoid resetting a mobile user's page/selection on auxiliary completion.
+      try{ if(typeof applyFilter === 'function'&&(!mobilePerfR342||!matchMedia('(max-width:820px)').matches)) applyFilter(); }catch(e){}
       try{ if(typeof renderRankings === 'function') renderRankings(); }catch(e){}
       try{ if(typeof atualizarResumoFechamentoMes==='function') atualizarResumoFechamentoMes(); }catch(e){}
       try{ if(typeof atualizarPainelFechadoCard==='function') atualizarPainelFechadoCard(); }catch(e){}
       try{ if(typeof renderClosedMarketSheet==='function') renderClosedMarketSheet(); }catch(e){}
-    })();
+    }
+    if(mobilePerfR342) r343ScheduleMobileAuxiliary(()=>{etapa('carregarKPIs',carregarKPIs);carregarIndicadoresEmBackground();});
+    else carregarIndicadoresEmBackground();
 
   }catch(e){
     console.error('[INIT] Falha crítica no carregamento principal:', e);

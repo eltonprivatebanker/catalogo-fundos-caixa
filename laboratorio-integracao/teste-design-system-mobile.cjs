@@ -96,6 +96,27 @@ for(const [stored,wanted] of [[{},[5,5]],[{'cards':10,'lista':25},[10,25]],[{'ca
  const actual=vm.runInNewContext("const mc120Storage='pref';"+sizesSource+";[mc121Prefs.cards,mc121Prefs.lista]",{localStorage:{getItem:key=>stored[key.split('-').pop()]??null}});
  assert.equal(JSON.stringify(actual),JSON.stringify(wanted));
 }
-assert.match(index,/mobile-catalog-v932862\.js\?v=R342/);
+assert.match(index,/mobile-catalog-v932862\.js\?v=R343/);
 assert.match(catalog,/window\.__V932_AUDIT__/);
 console.log('R342 mobile pagination defaults and saved choices PASS');
+
+ // R343 — auxiliary scheduler: first paint, direct route, early navigation, deadline; exactly once.
+ const r343Core=fs.readFileSync('app-previa-financeira-v932-9-5.js','utf8');
+ const r343Scheduler=r343Core.slice(r343Core.indexOf('function r343ScheduleMobileAuxiliary'),r343Core.indexOf('async function iniciarDashboard'));
+ for(const mode of ['paint','direct','navigate','deadline']){
+   const root={dataset:{v875View:mode==='direct'?'mercado':'catalogo',r332Interface:mode==='paint'?'ready':'pending',r332CatalogData:mode==='paint'?'ready':'loading'}};
+   let check,starts=0,disconnected=false;const frames=[],timers=[];
+   const mq={matches:true,addEventListener(){},removeEventListener(){}};
+   class Observer{constructor(cb){check=cb}observe(){}disconnect(){disconnected=true}}
+   const ctx={document:{documentElement:root},matchMedia:()=>mq,MutationObserver:Observer,requestAnimationFrame:cb=>frames.push(cb),requestIdleCallback:cb=>frames.push(cb),setTimeout:cb=>{timers.push(cb);return timers.length;},clearTimeout(){},run:()=>starts++};
+   vm.runInNewContext(r343Scheduler+';r343ScheduleMobileAuxiliary(run);',ctx);
+   if(mode!=='direct')assert.equal(starts,0);
+   if(mode==='navigate'){root.dataset.v875View='mercado';check();}
+   if(mode==='deadline')timers[0]();
+   if(mode==='paint')while(frames.length)frames.shift()();
+   assert.equal(starts,1,mode);assert.equal(disconnected,true,mode);
+   timers[0]();assert.equal(starts,1,mode+' duplicate');
+ }
+ assert.match(index,/radar-mobile-timing-r343/);
+ assert.match(catalog,/r343-catalog-skeleton/);
+ console.log('R343 mobile startup queue PASS');

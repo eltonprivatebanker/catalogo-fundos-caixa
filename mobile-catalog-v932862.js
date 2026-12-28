@@ -1417,9 +1417,11 @@ function r332CatalogDataReady(){
  root.dataset.r332CatalogData=failure?'unavailable':'loading';
  if(!r332DataNotice){
   r332DataNotice=document.createElement('div');r332DataNotice.id='radarCatalogDataR332';r332DataNotice.setAttribute('role','status');
-  const message=document.createElement('span'),retry=document.createElement('button');retry.type='button';retry.textContent='Tentar novamente';retry.addEventListener('click',()=>location.reload());r332DataNotice.append(message,retry);cards.before(r332DataNotice);
+  const message=document.createElement('span'),retry=document.createElement('button');retry.type='button';retry.textContent='Tentar novamente';retry.addEventListener('click',()=>location.reload());const skeleton=document.createElement('div');skeleton.className='r343-catalog-skeleton';skeleton.setAttribute('aria-hidden','true');
+  for(let n=0;n<5;n++){const row=document.createElement('div');row.className='r343-skeleton-row';row.innerHTML='<div class="r343-skeleton-name"><i class="r343-skeleton-bar"></i><i class="r343-skeleton-bar"></i></div><i class="r343-skeleton-bar"></i><i class="r343-skeleton-bar"></i>';skeleton.append(row);}
+  r332DataNotice.append(message,skeleton,retry);cards.before(r332DataNotice);
  }
- r332DataNotice.hidden=false;const msg=failure?'A base de fundos ainda não está disponível.':elapsed>=5000?'A sincronização está demorando mais que o habitual. Você pode continuar navegando.':'Sincronizando a base de fundos…';if(r332DataNotice.firstElementChild.textContent!==msg)r332DataNotice.firstElementChild.textContent=msg;r332DataNotice.lastElementChild.hidden=!failure;
+ r332DataNotice.hidden=false;const msg=failure?'A base de fundos ainda não está disponível.':elapsed>=5000?'A sincronização está demorando mais que o habitual. Você pode continuar navegando.':'Sincronizando a base de fundos…';if(r332DataNotice.firstElementChild.textContent!==msg)r332DataNotice.firstElementChild.textContent=msg;r332DataNotice.lastElementChild.hidden=!failure;r332DataNotice.querySelector(".r343-catalog-skeleton").hidden=failure;
  // Poll only the data state, not every filter/card/geometry computation.
  r332DataTimer=setTimeout(()=>{if(active()&&cards&&r332CatalogDataReady())schedule();},failure?1500:500);
  return false;
