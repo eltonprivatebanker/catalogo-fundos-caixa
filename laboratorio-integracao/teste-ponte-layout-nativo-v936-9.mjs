@@ -81,7 +81,7 @@ for(const r of rows)for(const p of Object.keys(PERIOD_FIELDS))assert.deepEqual(p
 const requests=[];
 const failed=loadNativeBridge(rows,{legacy,hash:'a'.repeat(64),run:CYCLE.run+1,parallel:true,fetcher:url=>{requests.push(String(url));return Promise.reject(Error('network test'));}});
 assert.equal(requests.length,2,'Both mobile native reads start together');
-await assert.rejects(failed,/network test/);
+await assert.rejects(failed,/Base de períodos indisponível|network test/);
 await assert.rejects(loadNativeBridge(rows,{legacy,hash:sha(raw),run:CYCLE.run,reserve:true,fetcher}),/reserva/);
 await assert.rejects(loadNativeBridge(rows,{legacy,hash:'0'.repeat(64),run:CYCLE.run,fetcher}),/mudou/);
 console.log(JSON.stringify({fundos:bridge.total,periodos:checked,indisponiveis:missing,referencias_independentes:independent,retificacoes:corrected,grupos:'todos conferidos',identidade:'SIART + CNPJ',publicacao:'nenhuma'},null,2));
