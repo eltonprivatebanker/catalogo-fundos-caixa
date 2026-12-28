@@ -25665,7 +25665,7 @@ window.__ELTAUM_SAVINGS_MOBILE_TEXT_STABLE_V434__ = {
         search.dataset.desktopPlaceholderV441 = search.getAttribute('placeholder') || '';
         search.dataset.mobilePlaceholderV441 = '1';
       }
-      if(search && window.matchMedia?.('(max-width: 768px)').matches){
+      if(search && window.matchMedia?.('(max-width: 768px)').matches && document.documentElement.dataset.v875View!=='catalogo' && search.placeholder!=='Buscar fundo ou CNPJ...'){
         search.setAttribute('placeholder','Buscar fundo ou CNPJ...');
       }
 
@@ -33925,7 +33925,7 @@ function buildDetailPanel(r,colspan){
   const BUILD = 'ELTAUM_DESKTOP_SEARCH_STABLE_V697';
 
   function apply(){
-    if(!(window.matchMedia && window.matchMedia('(min-width: 769px)').matches)) return;
+    if(!(window.matchMedia && window.matchMedia('(min-width: 821px)').matches)) return;
 
     document.documentElement.classList.add('desktop-search-stable-v697');
 

@@ -84,7 +84,7 @@ function syncComparatorExclusions(){
  for(const [id,key] of [['comparWorkspaceSearchV723','workspace'],['comparPickerSearch','picker'],['comparQuickAddSearchV724','quick']]){
   const input=$(id),parent=input?.closest('label')||input?.parentElement;if(!parent||!parent.parentElement)continue;
   let button=$('mc119-comparator-'+key);
-  if(!button){button=document.createElement('button');button.type='button';button.id='mc119-comparator-'+key;button.className='mobile119-exclude mc119-comparator';button.textContent='Sem monoação/FMP';button.setAttribute('aria-label','Excluir fundos monoação e FMP');button.addEventListener('click',()=>{if(!mq.matches)return;const next=!(exclusionState.mono&&exclusionState.fmp);exclusionState.mono=exclusionState.fmp=next;publishExclusions();});parent.after(button);}
+  if(!button){button=document.createElement('button');button.type='button';button.id='mc119-comparator-'+key;button.className='mobile119-exclude mc119-comparator';button.textContent='Ocultar monoação e FMP';button.setAttribute('aria-label','Ocultar fundos monoação e FMP');button.addEventListener('click',()=>{if(!mq.matches)return;const next=!(exclusionState.mono&&exclusionState.fmp);exclusionState.mono=exclusionState.fmp=next;publishExclusions();});parent.after(button);}
   const both=exclusionState.mono&&exclusionState.fmp;button.setAttribute('aria-pressed',String(both));button.dataset.partial=String(!both&&(exclusionState.mono||exclusionState.fmp));
  }
 }
@@ -94,22 +94,27 @@ function refreshComparatorExclusions(){
  if(typeof comparPickerRenderV721==='function'&&$('comparPickerOverlay')?.classList.contains('open'))comparPickerRenderV721();
  if(typeof comparQuickAddRenderV724==='function'&&$('comparQuickAddV724')&&!$('comparQuickAddV724').hidden)comparQuickAddRenderV724();
 }
+let r345ExclusionRows=null,r345ExclusionCounts={mono:null,fmp:null};
 function syncExclusions(){
  if(quickExclusion){const both=exclusionState.mono&&exclusionState.fmp;mc120SetAttr(quickExclusion,'aria-pressed',String(both));const partial=String(!both&&(exclusionState.mono||exclusionState.fmp));if(quickExclusion.dataset.partial!==partial)quickExclusion.dataset.partial=partial;}
  const rules=window.__mobileExclusionsV9328117;
  const rows=typeof allRows!=='undefined'&&Array.isArray(allRows)?allRows:null;
+ if(rows!==r345ExclusionRows){
+  r345ExclusionRows=rows;r345ExclusionCounts={mono:null,fmp:null};
+  if(rows&&rules){r345ExclusionCounts.mono=rows.filter(rules.isMono).length;r345ExclusionCounts.fmp=rows.filter(rules.isFmp).length;}
+ }
  for(const key of ['mono','fmp']){
   const c=$('mc117-'+key),n=$('mc118-count-'+key);
   if(c)c.checked=exclusionState[key];
-  if(n){const count=rows&&rules?rows.filter(key==='mono'?rules.isMono:rules.isFmp).length:null;
+  if(n){const count=r345ExclusionCounts[key];
    const text=count===null?'':String(count);if(n.textContent!==text)n.textContent=text;
    n.title='Quantidade no catálogo completo';}
  }
 }
 function mountExclusions(){
  exclusionBox=document.createElement('fieldset');exclusionBox.id='mc117Exclusions';
- const legend=document.createElement('legend');legend.textContent='Exclusões da análise';exclusionBox.append(legend);
- for(const [key,label] of [['mono','Excluir fundos monoação'],['fmp','Excluir FMP / FGTS']]){
+ const legend=document.createElement('legend');legend.textContent='Ocultar da visualização';exclusionBox.append(legend);
+ for(const [key,label] of [['mono','Ocultar fundos monoação'],['fmp','Ocultar FMP / FGTS']]){
   const row=document.createElement('label'),c=document.createElement('input'),t=document.createElement('span');
   c.type='checkbox';c.id='mc117-'+key;c.checked=exclusionState[key];t.textContent=label;
   c.addEventListener('change',()=>{if(!active())return;exclusionState[key]=c.checked;publishExclusions();});
@@ -1022,9 +1027,25 @@ function mc121NativeSize(){return typeof perPage==='number'?perPage:Number($('pe
 function mc121ApplySize(n){const native=$('perPage');if(!native||!Array.from(native.options).some(o=>Number(o.value)===n)||mc121Applying)return; if(mc121NativeSize()===n){native.value=String(n);return;}mc121Applying=true;try{native.value=String(n);native.dispatchEvent(new Event('change',{bubbles:true}));}finally{mc121Applying=false;}}
 function mc121UseSize(){if(!active())return;if(mc121DesktopSize===null)mc121DesktopSize=mc121NativeSize();mc121ApplySize(mc121Prefs[mc120Mode]);}
 function mc121RestoreDesktop(){if(mq.matches||mc121DesktopSize===null)return;const n=mc121DesktopSize;mc121DesktopSize=null;if(Number.isFinite(n))mc121ApplySize(n);}
-function mc121PageSync(){const native=$('pageBtns');if(!native)return;if(!mc121PageControl||!mc121PageControl.isConnected){const wrap=document.createElement('label');wrap.id='mc121PageControl';const label=document.createElement('span');label.textContent='Por página';const select=document.createElement('select');select.setAttribute('aria-label','Fundos por página');select.addEventListener('change',()=>{if(!active())return;const n=Number(select.value);if(!mc121Sizes[mc120Mode].includes(n))return;mc121Prefs[mc120Mode]=n;try{localStorage.setItem(mc120Storage+'-page-'+mc120Mode,String(n));}catch(e){}mc120Expanded=null;mc121UseSize();schedule();});wrap.append(label,select);native.before(wrap);mc121PageControl=wrap;}
- const sel=mc121PageControl.querySelector('select');if(sel.dataset.mode!==mc120Mode){sel.replaceChildren(...mc121Sizes[mc120Mode].map(n=>new Option(n===9999?'Todos':String(n),String(n))));sel.dataset.mode=mc120Mode;}if(sel.value!==String(mc121Prefs[mc120Mode]))sel.value=String(mc121Prefs[mc120Mode]);
+function mc121PageSync(){
+ const native=$('pageBtns');if(!native)return;
+ if(!mc121PageControl||!mc121PageControl.isConnected){
+  const wrap=document.createElement('div');wrap.id='mc121PageControl';
+  const label=document.createElement('span');label.textContent='Por página';
+  const select=document.createElement('select');select.hidden=true;select.setAttribute('aria-label','Fundos por página');
+  const trigger=document.createElement('button');trigger.type='button';trigger.className='r345-page-size';trigger.setAttribute('aria-haspopup','dialog');
+  trigger.addEventListener('click',ev=>{ev.stopPropagation();mc868Open(select,trigger,'Fundos por página');});
+  select.addEventListener('change',()=>{if(!active())return;const n=Number(select.value);if(!mc121Sizes[mc120Mode].includes(n))return;mc121Prefs[mc120Mode]=n;try{localStorage.setItem(mc120Storage+'-page-'+mc120Mode,String(n));}catch(e){}mc120Expanded=null;mc121UseSize();schedule();});
+  wrap.append(label,select,trigger);native.before(wrap);mc121PageControl=wrap;
+ }
+ const sel=mc121PageControl.querySelector('select'),trigger=mc121PageControl.querySelector('button');
+ if(sel.dataset.mode!==mc120Mode){sel.replaceChildren(...mc121Sizes[mc120Mode].map(n=>new Option(n===9999?'Todos':String(n),String(n))));sel.dataset.mode=mc120Mode;}
+ if(sel.value!==String(mc121Prefs[mc120Mode]))sel.value=String(mc121Prefs[mc120Mode]);
+ const text=sel.selectedOptions[0]?.textContent||'5';
+ if(trigger.textContent!==text)trigger.textContent=text;
+ mc120SetAttr(trigger,'aria-label','Fundos por página: '+text);
 }
+
 try{if(localStorage.getItem(mc120Storage)==='lista')mc120Mode='lista';}catch(e){}
 function mc120SetAttr(el,name,value){if(el&&el.getAttribute(name)!==value)el.setAttribute(name,value);}
 function mc120Mount(){
@@ -1350,11 +1371,15 @@ function mc870SyncPagination(){
  if(!mc870Pager||!mc870Pager.isConnected){
   mc870Pager=document.createElement('div');mc870Pager.id='mc870Pager';mc870Pager.setAttribute('role','navigation');mc870Pager.setAttribute('aria-label','Paginação dos fundos');native.after(mc870Pager);
  }
- const sig='r338/'+page+'/'+total+'/'+Number(filtered.length>0);
+ const footer=native.closest('.pagination-row');
+ const ready=root.dataset.r332CatalogData==='ready';
+ const count=ready?filtered.length:0;
+ if(footer){mc120SetAttr(footer,'data-r345-pagination',count<=1?'none':total<=1?'single':'multi');mc120SetAttr(footer,'data-r345-top',count>5?'show':'hide');}
+ const sig='r345/'+page+'/'+total+'/'+Number(count>1);
  if(mc870Pager.dataset.signature!==sig){
   const focused=mc870Pager.contains(document.activeElement)?document.activeElement.getAttribute('aria-label'):null;
-  mc870Pager.dataset.signature=sig;mc870Pager.replaceChildren();mc870Pager.hidden=filtered.length===0;mc870Pager.toggleAttribute('data-r338-single',total<=1);
-  if(filtered.length){
+  mc870Pager.dataset.signature=sig;mc870Pager.replaceChildren();mc870Pager.hidden=count<=1||total<=1;mc870Pager.toggleAttribute('data-r338-single',total<=1);
+  if(count>1&&total>1){
    function btn(label,target,disabled=false,selected=false,aria=''){
     const b=document.createElement('button');b.type='button';b.className='page-btn'+(selected?' active':'');b.textContent=label;b.disabled=disabled;
     if(aria)b.setAttribute('aria-label',aria);if(selected)b.setAttribute('aria-current','page');
@@ -1378,12 +1403,12 @@ function mc870SyncPagination(){
  const prior=copyOriginals.get(result);const raw=prior&&result.textContent===prior.applied?prior.original:result.textContent;
  if(/^Resultado:\s*[\d.]+\s+fundos?\s+encontrados?\s*·\s*exibindo\s+\d+[–-]\d+$/i.test(raw)&&filtered.length&&perPage!==9999){
   const start=(page-1)*perPage+1,end=Math.min(page*perPage,filtered.length);
-  mobileCopy(result,'Exibindo '+start+'–'+end+' de '+filtered.length.toLocaleString('pt-BR')+' fundos');
+  mobileCopy(result,start+'–'+end+' de '+filtered.length.toLocaleString('pt-BR')+' fundos');
  }
 }
 let mc137SearchOriginal=null;
-function mc137SearchCopy(){const input=$('searchInput');if(!input)return;if(!mc137SearchOriginal)mc137SearchOriginal={input,placeholder:input.getAttribute('placeholder'),aria:input.getAttribute('aria-label')};const label='Nome, SIART, CNPJ ou benchmark';if(input.placeholder!==label)input.placeholder=label;if(input.getAttribute('aria-label')!==label)input.setAttribute('aria-label',label);}
-function mc137SearchRestore(){if(!mc137SearchOriginal)return;const {input,placeholder,aria}=mc137SearchOriginal;for(const [key,val] of [['placeholder',placeholder],['aria-label',aria]]){if(val===null)input.removeAttribute(key);else input.setAttribute(key,val);}mc137SearchOriginal=null;}
+function mc137SearchCopy(){const input=$('searchInput');if(!input)return;if(mc137SearchOriginal?.input!==input)mc137SearchOriginal={input,placeholder:input.getAttribute('placeholder'),aria:input.getAttribute('aria-label')};const label='Nome, SIART, CNPJ ou benchmark';mc120SetAttr(input,'placeholder',label);mc120SetAttr(input,'aria-label','Buscar fundo por nome, SIART, CNPJ ou benchmark');}
+function mc137SearchRestore(){if(!mc137SearchOriginal)return;const {input,placeholder,aria}=mc137SearchOriginal;for(const [key,val,applied] of [['placeholder',placeholder,'Nome, SIART, CNPJ ou benchmark'],['aria-label',aria,'Buscar fundo por nome, SIART, CNPJ ou benchmark']]){if(input.getAttribute(key)!==applied)continue;if(val===null)input.removeAttribute(key);else mc120SetAttr(input,key,val);}mc137SearchOriginal=null;}
 // R322: only direct native-card replacement triggers pre-paint presentation.
 // Deep mutations from our own enhancements are handled by the existing coalesced sync.
 function r322PrepareCard(card){
@@ -1427,7 +1452,7 @@ function r332CatalogDataReady(){
  return false;
 }
 function sync(){
- queued=false;syncCompareCount();syncSearchJump();if(!active()||!shell)return;
+ queued=false;syncCompareCount();if(!active()||!shell){syncSearchJump();return;}
  const r332Ready=r332CatalogDataReady();
  refineTitle();mc137SearchCopy();
  syncExclusions();syncAutoQuick();
@@ -1441,9 +1466,7 @@ function sync(){
  if(badge.hidden!==!n)badge.hidden=!n;
  if(toggle.getAttribute('aria-label')!==label)toggle.setAttribute('aria-label',label);
  clear.hidden=!n;
- mc870SyncChips();mc870SyncPagination();syncSearchJump();
- const search=$('searchInput'),searchClear=$('catalogSearchClearV761');
- if(search&&searchClear){const empty=!search.value.trim();if(searchClear.hidden!==empty)searchClear.hidden=empty;}
+ mc870SyncChips();mc870SyncPagination();r345SyncSearchClear();
  const total=r332Ready&&typeof filtered!=='undefined'&&Array.isArray(filtered)?filtered.length:null;
  const count=total===null?(root.dataset.r332CatalogData==='unavailable'?'Base indisponível':'Carregando…'):total.toLocaleString('pt-BR')+(total===1?' fundo':' fundos');
  const out=status.querySelector('span');if(out.textContent!==count)out.textContent=count;mc120SetAttr(out,'aria-label',total===null?count:count+' encontrados');
@@ -1455,11 +1478,13 @@ function sync(){
  for(const el of originals.keys())if(!el.isConnected)originals.delete(el);
  for(const el of appOriginals.keys())if(!el.isConnected)appOriginals.delete(el);
  if(r332Ready)cards.querySelectorAll('.fund-card-mobile-v26').forEach(r322PrepareCard);
- mc120Sync();mc335PeriodSync(r332Ready);
+ mc120Sync();mc335PeriodSync(r332Ready);syncSearchJump();
 }
+function r345SyncSearchClear(){const search=$('searchInput'),clearButton=$('catalogSearchClearV761');if(search&&clearButton){const empty=!search.value.trim();if(clearButton.hidden!==empty)clearButton.hidden=empty;}}
 function schedule(){if(!queued){queued=true;requestAnimationFrame(sync);}}
 function disable(){
  r313RestoreReferences();
+ const footer=$('pageBtns')?.closest('.pagination-row');footer?.removeAttribute('data-r345-pagination');footer?.removeAttribute('data-r345-top');
  if(r332DataTimer)clearTimeout(r332DataTimer);r332DataTimer=0;r332DataSince=0;r332DataNotice?.remove();r332DataNotice=null;root.removeAttribute('data-r332-catalog-data');
  r256Clean();cards?.querySelectorAll('[data-r322-presented]').forEach(el=>el.removeAttribute('data-r322-presented'));mc137SearchRestore();mc120Disable();
  mc868RestoreMenus();
@@ -1483,7 +1508,7 @@ function enable(){
  toolbar.innerHTML='<button id="mc862Toggle" type="button" aria-expanded="false" aria-controls="mobileCategorySelectShellV74 strategyFilterV901 applicationFilterV902 mc117Exclusions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4h18l-7 8v6l-4 2v-8z"/></svg><span>Filtros</span><span class="mc167-filter-count" aria-hidden="true" hidden>0</span></button><select id="mc862Sort" aria-label="Ordenar fundos"></select>';
  status=document.createElement('div');status.id='mc862Status';status.innerHTML='<span aria-live="polite">Carregando fundos…</span><button id="mc862Clear" type="button" aria-label="Limpar filtros" hidden>Limpar</button>';
  mc870Chips=document.createElement('div');mc870Chips.id='mc870Chips';mc870Chips.hidden=true;mc870Chips.setAttribute('aria-label','Filtros ativos');
- quickExclusion=document.createElement('button');quickExclusion.id='mc119QuickExclusion';quickExclusion.className='mobile119-exclude';quickExclusion.type='button';quickExclusion.textContent='Sem monoação/FMP';quickExclusion.setAttribute('aria-label','Excluir fundos monoação e FMP');quickExclusion.setAttribute('aria-pressed','false');quickExclusion.addEventListener('click',()=>{if(!active())return;const next=!(exclusionState.mono&&exclusionState.fmp);exclusionState.mono=exclusionState.fmp=next;publishExclusions();});
+ quickExclusion=document.createElement('button');quickExclusion.id='mc119QuickExclusion';quickExclusion.className='mobile119-exclude';quickExclusion.type='button';quickExclusion.textContent='Ocultar monoação e FMP';quickExclusion.setAttribute('aria-label','Ocultar fundos monoação e FMP');quickExclusion.setAttribute('aria-pressed','false');quickExclusion.addEventListener('click',()=>{if(!active())return;const next=!(exclusionState.mono&&exclusionState.fmp);exclusionState.mono=exclusionState.fmp=next;publishExclusions();});
  bar.append(toolbar,quickExclusion,mountAutoQuick(),mc870Chips,status);toggle=$('mc862Toggle');sort=$('mc862Sort');clear=$('mc862Clear');
  open(false);
  toggle.addEventListener('click',()=>open(!shell.hasAttribute('data-mc862-open')));
@@ -1681,16 +1706,19 @@ function init(){
  window.addEventListener('mobile-auto-r135',schedule);
  window.addEventListener('mobile-exclusions-v9328119',()=>{if(mq.matches){window.applyFilter?.();refreshComparatorExclusions();schedule();}});
  syncComparatorExclusions();
- routeObserver=new MutationObserver(records=>{if(records.every(r=>r.attributeName==='data-radar-preset'&&r.oldValue!=='classic'&&root.dataset.radarPreset!=='classic'))return;enable();syncCompareCount();syncSearchJump();syncComparatorExclusions();});routeObserver.observe(root,{attributes:true,attributeOldValue:true,attributeFilter:['data-v875-view','data-mobile-foundation-v932860','data-mf860-keyboard','data-radar-preset']});
+ routeObserver=new MutationObserver(records=>{if(records.every(r=>r.attributeName==='data-mf860-keyboard'||(r.attributeName==='data-radar-preset'&&r.oldValue!=='classic'&&root.dataset.radarPreset!=='classic')))return;enable();syncCompareCount();syncSearchJump();syncComparatorExclusions();});routeObserver.observe(root,{attributes:true,attributeOldValue:true,attributeFilter:['data-v875-view','data-mobile-foundation-v932860','data-mf860-keyboard','data-radar-preset']});
  const count=$('comparNavCountV723');if(count){countObserver=new MutationObserver(syncCompareCount);countObserver.observe(count,{subtree:true,childList:true,characterData:true});}
  window.addEventListener('scroll',syncSearchJump,{passive:true,capture:true});window.visualViewport?.addEventListener('scroll',syncSearchJump,{passive:true});window.visualViewport?.addEventListener('resize',syncSearchJump,{passive:true});
  mq.addEventListener('change',()=>{enable();mc121RestoreDesktop();mc122RestoreSort();syncComparatorExclusions();if(exclusionState.mono||exclusionState.fmp){window.applyFilter?.();if(root.dataset.v875View==='comparador'&&typeof comparWorkspaceRenderV723==='function')comparWorkspaceRenderV723({preserveScroll:true});}});
  document.addEventListener('click',e=>{if(e.target.closest?.('#clearFiltersTop,#clearAllV903')){const had=exclusionState.mono||exclusionState.fmp;resetExclusions();if(had&&mq.matches)setTimeout(()=>{window.applyFilter?.();schedule();},0);}},true);
  document.addEventListener('click',captureDetailIntent,true);
- document.addEventListener('input',schedule);document.addEventListener('change',schedule);document.addEventListener('click',schedule);
+ // Search already has one native 280ms debounce; focus/input need not reprocess all visible cards.
+ document.addEventListener('input',e=>{if(!active())return;if(e.target.id==='searchInput'){r345SyncSearchClear();return;}if(shell?.contains(e.target))schedule();});
+ document.addEventListener('change',e=>{if(active()&&e.target.id!=='searchInput')schedule();});
+ document.addEventListener('click',e=>{if(active()&&e.target.id!=='searchInput')schedule();});
  document.addEventListener('elton:fund-cards-rendered',enable);
  window.addEventListener('pageshow',()=>{enable();syncCompareCount();if(active()){mc122InitSort();mc122ScheduleSticky();}});
- window.addEventListener('resize',schedule,{passive:true});
+ let r345Width=window.innerWidth;window.addEventListener('resize',()=>{const width=window.innerWidth;if(width!==r345Width){r345Width=width;schedule();}},{passive:true});
  window.addEventListener('load',enable,{once:true});
  enable();root.setAttribute('data-r332-catalog-init','');
 }
