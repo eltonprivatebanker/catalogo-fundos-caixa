@@ -139,9 +139,9 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    const p=await browser.newPage({viewport:{width,height:820},isMobile:true,hasTouch:true});
    await p.route('**/*',r=>r.abort());
    await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main id="v877-stage"><section id="rankingsSection"><div id="rankingGrid"></div></section></main></body></html>');
-   await p.evaluate(cls=>{const r=document.documentElement;r.className=cls;r.setAttribute('data-mobile-foundation-v932860','');r.dataset.v875View='rankings';window.__mobileExclusionsV9328117={catalog:{mono:false,fmp:false}};window.__rankingMobileSnapshotV932887=s=>{window.__r323Snapshot=s;return {loaded:true,period:s.period,total:0,eligibleTotal:0,rows:[],excluded:0};};},originalClass);
+   await p.evaluate(cls=>{const r=document.documentElement;r.className=cls;r.setAttribute('data-mobile-foundation-v932860','');r.dataset.v875View='rankings';window.__mobileExclusionsV9328117={catalog:{mono:false,fmp:false}};window.__radarMobileFundNameR300=n=>n;window.__openFundSpotlightRowV793=()=>{};window.v927CdiRatio=(r,p)=>r.SIART===6446?123.23:r.SIART===6447?117.49:-157.05;window.__rankingMobileSnapshotV932887=s=>{window.__r323Snapshot=s;const values=s.view==='negativos'?[-22.09,-11.8,-10.55]:[17.33,16.52,16.08];const rows=values.map((value,j)=>({row:{Fundo:['Indexa Short Dólar MM LP','Hedge MM Longo Prazo','Brasil IMA-B 5 TP RF LP'][j],Categoria:['MULTIMERCADO','MULTIMERCADO','RENDA FIXA'][j],SIART:6446+j},value}));return {loaded:true,period:s.period,total:3,eligibleTotal:3,rows,excluded:0};};},originalClass);
    await p.addStyleTag({content:roleCss});
-   for(const content of [...cssFiles,...[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).filter(s=>/mr889Sheet|mr889-sheet|mr893|mr323|r323-filter/.test(s))])await p.addStyleTag({content});
+   for(const content of [...cssFiles,...[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).filter(s=>/mr889Sheet|mr889-sheet|mr893|mr323|r323-filter|mr-row|mr-columns/.test(s))])await p.addStyleTag({content});
    await p.addScriptTag({content:rankSource});
    await p.waitForSelector('#mr887');
    for(const [name,pref] of presets){
@@ -184,6 +184,25 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
     assert.equal(chips.count,'4 filtros ativos');assert.equal(chips.items.length,4);assert.ok(!chips.overflow&&chips.height<=134,JSON.stringify(chips));assert.ok(chips.items.every(b=>b.height>=44&&b.top==='9px'),JSON.stringify(chips));
     await p.locator('.mr895-clear').click();await p.waitForFunction(()=>window.__r323Snapshot.categories.length===0&&!window.__mobileExclusionsV9328117.catalog.mono);
     console.log('R323 staged ranking filters',name,width,'PASS');
+    const periodGroup=p.getByRole('group',{name:'Período'});
+    assert.deepEqual(await periodGroup.locator('button').allTextContents(),['Mês','Ano','12M']);
+    for(const [period,label] of [['mes','No mês'],['ano','No ano'],['12m','12 meses']]){
+     await periodGroup.getByRole('button',{name:label,exact:true}).click();
+     await p.waitForFunction(v=>window.__r323Snapshot.period===v,period);
+     assert.equal(await periodGroup.getByRole('button',{name:label,exact:true}).getAttribute('aria-pressed'),'true');
+    }
+    const viewGroup=p.getByRole('group',{name:'Visão do ranking'});
+    for(const [view,label] of [['geral','Ranking geral'],['lideres','Líder por categoria'],['negativos','Retornos negativos']]){
+     await viewGroup.getByRole('button',{name:label,exact:true}).click();
+     await p.waitForSelector('.mr-board[data-mr894-view="'+view+'"] .mr-row');
+     const g=await p.locator('.mr-board').evaluate(e=>{
+      const rect=n=>n.getBoundingClientRect();const head=[...e.querySelectorAll('.mr-columns .mr208-col')].map(n=>rect(n).right);
+      return {head,rows:[...e.querySelectorAll('.mr-row')].map(r=>({right:[...r.querySelectorAll('.mr-val,.mr208-cdi')].map(n=>rect(n).right),height:rect(r).height,overflow:r.scrollWidth>r.clientWidth+1})),overflow:e.scrollWidth>e.clientWidth+1,medals:e.querySelectorAll('.mr-pos[role="img"]').length};
+     });
+     assert.equal(g.rows.length,3);assert.equal(g.medals,view==='geral'?3:0);
+     assert.ok(!g.overflow&&g.rows.every(r=>!r.overflow&&r.height>=44&&r.right.every((x,j)=>Math.abs(x-g.head[j])<=1)),JSON.stringify({name,width,view,g}));
+    }
+    console.log('R337 ranking period and column alignment',name,width,'PASS');
    }
    await p.close();
   }
