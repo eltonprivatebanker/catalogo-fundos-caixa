@@ -1743,7 +1743,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R345" data-date="2026-12-28"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R346" data-date="2026-12-28"/>
 <meta name="radar-desktop-release" content="1.0.0" data-revision="D53" data-date="2026-12-20"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
@@ -20439,10 +20439,8 @@ function sync(){
  if(page==='catalogo'){
   const a=$('mc119QuickExclusion'),b=$('mc135Auto');
   if(a&&b&&a.parentNode===b.parentNode&&a.parentNode!==q){const wrap=document.createElement('div');wrap.id='radarQuickFiltersR229';a.before(wrap);wrap.append(a,b);}
-  /* R232: rótulo compacto, sem recriar o botão nem seus eventos. */
-  if(a&&a.textContent!=='Sem monoação/FMP')a.textContent='Sem monoação/FMP';
-  if(a&&a.getAttribute('aria-label')!=='Excluir fundos monoação e FMP')a.setAttribute('aria-label','Excluir fundos monoação e FMP');
-  if(a&&a.title!=='Excluir fundos monoação e FMP')a.title='Excluir fundos monoação e FMP';
+  /* R346: o adaptador do catálogo é a fonte única do rótulo e da descrição. */
+  if(a&&a.title!==a.getAttribute('aria-label'))a.title=a.getAttribute('aria-label')||'';
   const label=b?.querySelector('.mc135-label');if(label&&label.textContent!=='Mov. automática')label.textContent='Mov. automática';
  }else if(q&&!q.childElementCount)q.remove();
  if(page==='rankings'){

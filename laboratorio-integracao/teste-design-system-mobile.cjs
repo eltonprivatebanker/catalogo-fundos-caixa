@@ -100,6 +100,10 @@ assert.match(index,/mobile-catalog-v932862\.js\?v=R345/);
 assert.match(catalog,/window\.__V932_AUDIT__/);
 console.log('R342 mobile pagination defaults and saved choices PASS');
 require('../scripts/test-mobile-catalog-r345.cjs');
+// R346 — nenhum agrupador deve sobrescrever o rótulo emitido pelo adaptador.
+assert.doesNotMatch(index,/a\.textContent\s*=\s*'Sem monoação\/FMP'/);
+assert.doesNotMatch(index,/a\.setAttribute\('aria-label','Excluir fundos monoação e FMP'\)/);
+assert.match(catalog,/quickExclusion\.textContent='Ocultar monoação e FMP'/);
 
  // R343 — auxiliary scheduler: first paint, direct route, early navigation, deadline; exactly once.
  const r343Core=fs.readFileSync('app-previa-financeira-v932-9-5.js','utf8');
