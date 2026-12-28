@@ -34,7 +34,19 @@ sync(193,5,1,'loading');assert.equal(footer.getAttribute('data-r345-pagination')
 sync(193);assert.equal(ctx.mc121PageControl.querySelector('button').textContent,'5');const sel=ctx.mc121PageControl.querySelector('select');ctx.mc121PageControl.querySelector('button').listeners.click({stopPropagation(){}});assert.equal(ctx.opened,'Fundos por página');sel.value='10';sel.listeners.change();assert.equal(ctx.applied,10);ctx.mc121PageSync();assert.equal(ctx.mc121PageControl.querySelector('button').textContent,'10');
 ctx.mc120Mode='lista';ctx.mc121PageSync();assert.deepEqual(sel.options.map(o=>o.value),['5','10','25','50','100','9999']);assert.equal(sel.value,'5');
 ctx.mc137SearchCopy();assert.equal(input.placeholder,'Nome, SIART, CNPJ ou benchmark');const writes=input._writes;for(let i=0;i<50;i++)ctx.mc137SearchCopy();assert.equal(input._writes,writes);ctx.mc137SearchRestore();assert.equal(input.placeholder,'Original desktop');assert.equal(input.getAttribute('aria-label'),'Busca original');
-assert.match(src,/quickExclusion\.textContent='Ocultar monoação e FMP'/);assert.match(src,/mc121Prefs=\{cards:5,lista:5\}/);
+assert.match(src,/quickLabel\.textContent='Ocultar monoação\/FMP'/);assert.match(src,/mc121Prefs=\{cards:5,lista:5\}/);
 for(const path of ['app-v932-8-31-executive.js','app-previa-financeira-v932-9-5.js']){const s=fs.readFileSync(path,'utf8');assert.match(s,/perPage=5;/);assert.match(s,/dataset\.v875View!=='catalogo' && search\.placeholder!==/);assert.match(s.slice(s.indexOf('function desktopSearchStableV697'),s.indexOf('function desktopSearchStableV697')+500),/min-width: 821px/);}
-const html=fs.readFileSync('index.html','utf8');assert.equal((html.match(/mobile-catalog-v932862\.js\?v=R345/g)||[]).length,2);assert.equal((html.match(/mobile-catalog-v932862\.css\?v=R345/g)||[]).length,2);assert(html.includes('D30.3c-DPERF1-D55-desktop-themes-e3-r5'));assert(html.includes('D28-desktop-themes-e3-r5'));assert(html.includes('app-previa-financeira-v932-9-5.js?v=R345'));
+const html=fs.readFileSync('index.html','utf8');assert.equal((html.match(/mobile-catalog-v932862\.js\?v=R347/g)||[]).length,2);assert.equal((html.match(/mobile-catalog-v932862\.css\?v=R347/g)||[]).length,2);assert(html.includes('D30.3c-DPERF1-D55-desktop-themes-e3-r5'));assert(html.includes('D28-desktop-themes-e3-r5'));assert(html.includes('app-previa-financeira-v932-9-5.js?v=R345'));
 console.log('PASS: paginação (193/3/1/0, primeira/última, loading/Todos), seleção 5/10/lista, busca idempotente/restauração, escopo, cache e defaults.');
+// R347: execute the exact FMP-specific branch and pre-paint controller (no browser needed).
+const category=new E();category.textContent='FUNDOS MUTUOS DE PRIVATIZACAO';category.classList={contains:k=>k==='cat-FMP'};
+const c347=vm.createContext({category,root:{dataset:{radarPreset:'classic'},hasAttribute:()=>true},copyOriginals:new Map(),console:{warn(){}},mc120Mode:'lista',rows:0,failed:false});
+vm.runInContext(fn('mobileCopy','function mobileStyle')+fn('mc297Key','function mc297DisplayName')+src.slice(src.indexOf("if(category?.classList.contains('cat-FMP'))"),src.indexOf(" const page=card.querySelector",src.indexOf("if(category?.classList.contains('cat-FMP'))"))),c347);
+assert.equal(category.textContent,'Fundos Mútuos de Privatização');
+c347.root.dataset.radarPreset='original';vm.runInContext(src.slice(src.indexOf("if(category?.classList.contains('cat-FMP'))"),src.indexOf(" const page=card.querySelector",src.indexOf("if(category?.classList.contains('cat-FMP'))"))),c347);
+assert.equal(category.textContent,'FUNDOS MUTUOS DE PRIVATIZACAO');
+vm.runInContext('function present(){if(failed)throw Error("fixture decoration");}function mc120Row(){rows++;}'+fn('r322PrepareCard','function r322CardsMutated'),c347);
+const article=new E();c347.r322PrepareCard(article);assert.equal(article.getAttribute('data-r322-presented'),'');assert.equal(c347.rows,1);
+c347.failed=true;c347.r322PrepareCard(article);assert.equal(article.getAttribute('data-r322-presented'),'fallback');assert.equal(c347.rows,2);
+c347.mc120Mode='cards';c347.failed=false;c347.r322PrepareCard(article);assert.equal(c347.rows,2);assert.equal(article.getAttribute('data-r322-presented'),'');
+console.log('PASS: categoria FMP no Classic e restauração, lista independente da decoração, cards preservados.');

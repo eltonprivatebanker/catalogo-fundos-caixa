@@ -79,6 +79,7 @@ function presentAuto(card){
 }
 const exclusionState=window.__mobileExclusionsV9328117.catalog; // V932.8.117.1: limpar categoria isoladamente preserva exclusões.
 function publishExclusions(){window.dispatchEvent(new Event('mobile-exclusions-v9328119'));}
+function r347ToggleQuickExclusions(){if(!active())return;const next=!(exclusionState.mono&&exclusionState.fmp);exclusionState.mono=exclusionState.fmp=next;publishExclusions();}
 function syncComparatorExclusions(){
  if(!mq.matches)return;
  for(const [id,key] of [['comparWorkspaceSearchV723','workspace'],['comparPickerSearch','picker'],['comparQuickAddSearchV724','quick']]){
@@ -933,7 +934,7 @@ function present(card){
  if(category?.classList.contains('cat-FMP')){
   const original=copyOriginals.get(category);
   if(root.dataset.radarPreset==='classic'&&root.hasAttribute('data-mobile-foundation-v932860')){
-   if(norm(original?.original??category.textContent)===norm('FUNDOS MUTUOS DE PRIVATIZACAO'))mobileCopy(category,'Fundos Mútuos de Privatização');
+   if(mc297Key(original?.original??category.textContent)===mc297Key('FUNDOS MUTUOS DE PRIVATIZACAO'))mobileCopy(category,'Fundos Mútuos de Privatização');
   }else if(original&&original.applied==='Fundos Mútuos de Privatização'){
    if(category.textContent===original.applied)category.textContent=original.original;
    copyOriginals.delete(category);
@@ -1412,15 +1413,17 @@ function mc137SearchRestore(){if(!mc137SearchOriginal)return;const {input,placeh
 // R322: only direct native-card replacement triggers pre-paint presentation.
 // Deep mutations from our own enhancements are handled by the existing coalesced sync.
 function r322PrepareCard(card){
- try{
-  present(card);
-  if(mc120Mode==='lista')mc120Row(card);
-  card.setAttribute('data-r322-presented','');
- }catch(error){
-  // A failed individual enhancement must not prevent the other cards from being prepared.
-  console.warn('Radar: apresentação do cartão mobile',error);
-  card.setAttribute('data-r322-presented','fallback');
+ // R347: category/detail decoration must never prevent the selected list view.
+ let failed=false;
+ try{present(card);}catch(error){
+  failed=true;console.warn('Radar: apresentação do cartão mobile',error);
  }
+ if(mc120Mode==='lista'){
+  try{mc120Row(card);}catch(error){
+   failed=true;console.warn('Radar: linha compacta mobile',error);
+  }
+ }
+ card.setAttribute('data-r322-presented',failed?'fallback':'');
 }
 function r322CardsMutated(records){
  if(active()&&cards&&records.some(r=>r.type==='childList'&&r.target===cards&&Array.from(r.addedNodes).some(n=>n.nodeType===1&&n.matches('.fund-card-mobile-v26')))){
@@ -1508,7 +1511,7 @@ function enable(){
  toolbar.innerHTML='<button id="mc862Toggle" type="button" aria-expanded="false" aria-controls="mobileCategorySelectShellV74 strategyFilterV901 applicationFilterV902 mc117Exclusions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4h18l-7 8v6l-4 2v-8z"/></svg><span>Filtros</span><span class="mc167-filter-count" aria-hidden="true" hidden>0</span></button><select id="mc862Sort" aria-label="Ordenar fundos"></select>';
  status=document.createElement('div');status.id='mc862Status';status.innerHTML='<span aria-live="polite">Carregando fundos…</span><button id="mc862Clear" type="button" aria-label="Limpar filtros" hidden>Limpar</button>';
  mc870Chips=document.createElement('div');mc870Chips.id='mc870Chips';mc870Chips.hidden=true;mc870Chips.setAttribute('aria-label','Filtros ativos');
- quickExclusion=document.createElement('button');quickExclusion.id='mc119QuickExclusion';quickExclusion.className='mobile119-exclude';quickExclusion.type='button';quickExclusion.textContent='Ocultar monoação e FMP';quickExclusion.setAttribute('aria-label','Ocultar fundos monoação e FMP');quickExclusion.setAttribute('aria-pressed','false');quickExclusion.addEventListener('click',()=>{if(!active())return;const next=!(exclusionState.mono&&exclusionState.fmp);exclusionState.mono=exclusionState.fmp=next;publishExclusions();});
+ quickExclusion=document.createElement('button');quickExclusion.id='mc119QuickExclusion';quickExclusion.className='mobile119-exclude';quickExclusion.type='button';const quickLabel=document.createElement('span');quickLabel.className='r347-exclusion-label';quickLabel.textContent='Ocultar monoação/FMP';quickExclusion.append(quickLabel);quickExclusion.setAttribute('aria-label','Ocultar fundos monoação e FMP');quickExclusion.setAttribute('aria-pressed','false');quickExclusion.addEventListener('click',r347ToggleQuickExclusions);
  bar.append(toolbar,quickExclusion,mountAutoQuick(),mc870Chips,status);toggle=$('mc862Toggle');sort=$('mc862Sort');clear=$('mc862Clear');
  open(false);
  toggle.addEventListener('click',()=>open(!shell.hasAttribute('data-mc862-open')));

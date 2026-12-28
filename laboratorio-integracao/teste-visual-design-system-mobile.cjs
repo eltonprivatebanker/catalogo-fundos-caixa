@@ -84,7 +84,7 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    await p.close();
   }
   // R319 — same painted face for catalogue/ranking/market controls.
-  const controlsMarkup='<main id="v877-stage"><section id="sec-fundos"><div id="fundFilterShell"><div class="fund-primary-toolbar-v217"><div class="fund-search-main"><input id="searchInput" placeholder="Nome, SIART, CNPJ ou benchmark"></div><div id="mc862Toolbar"><button id="mc862Toggle" aria-expanded="false">Filtros<span class="mc167-filter-count">1</span></button><button class="mc868-trigger">12 meses</button></div><div id="radarQuickFiltersR229"><button id="mc119QuickExclusion" aria-pressed="true">Ocultar monoação e FMP</button><button id="mc135Auto" aria-pressed="false"><span class="mc135-label">Mov. automática</span><span id="mc135AutoCount">13</span></button></div><div id="mc862Status"><span>193 fundos</span><button id="mc862Clear">Limpar</button><div id="mc120View"><button aria-pressed="false">▦</button><button aria-pressed="true">≡</button></div></div></div></div></section><div id="r144Periods"><div class="r144-period-grid"><button aria-pressed="true">Mês</button><button>12M</button></div></div><button id="mm142PickerTrigger">Ouro R$/g</button></main>';
+  const controlsMarkup='<main id="v877-stage"><section id="sec-fundos"><div id="fundFilterShell"><div class="fund-primary-toolbar-v217"><div class="fund-search-main"><input id="searchInput" placeholder="Nome, SIART, CNPJ ou benchmark"></div><div id="mc862Toolbar"><button id="mc862Toggle" aria-expanded="false">Filtros<span class="mc167-filter-count">1</span></button><button class="mc868-trigger">12 meses</button></div><div id="radarQuickFiltersR229"><button id="mc119QuickExclusion" aria-pressed="true"><span class="r347-exclusion-label">Ocultar monoação/FMP</span></button><button id="mc135Auto" aria-pressed="false"><span class="mc135-label">Mov. automática</span><span id="mc135AutoCount">13</span></button></div><div id="mc862Status"><span>193 fundos</span><button id="mc862Clear">Limpar</button><div id="mc120View"><button aria-pressed="false">▦</button><button aria-pressed="true">≡</button></div></div></div></div></section><div id="r144Periods"><div class="r144-period-grid"><button aria-pressed="true">Mês</button><button>12M</button></div></div><button id="mm142PickerTrigger">Ouro R$/g</button></main>';
   for(const width of [360,390,430]){
    const p=await browser.newPage({viewport:{width,height:820},isMobile:true,hasTouch:true});await p.route('**/*',r=>r.abort());
    await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>'+controlsMarkup+'</body></html>');
@@ -96,13 +96,13 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
      const r=document.documentElement;Object.assign(r.dataset,dataset);for(const [k,v] of Object.entries(props))r.style.setProperty(k,v,'important');
      const q=s=>document.querySelector(s),parse=c=>c.match(/[\d.]+/g).map(Number),hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
      const face=s=>{const e=q(s),st=getComputedStyle(e,'::before'),el=getComputedStyle(e);return {height:parseFloat(el.minHeight),top:st.top,radius:st.borderRadius,bg:parse(st.backgroundColor).slice(0,3),border:el.borderTopWidth};};
-     return {filter:face('#mc862Toggle'),sort:face('.mc868-trigger'),auto:face('#mc135Auto'),period:face('#r144Periods button'),picker:face('#mm142PickerTrigger'),icon:face('#mc120View button'),expectedPrimary:hex(props['--radar-primary']),expectedNeutral:hex(props['--radar-control']),searchRadius:getComputedStyle(q('.fund-search-main')).borderRadius,switchHeight:parseFloat(getComputedStyle(q('#mc119QuickExclusion')).minHeight)};
+     return {filter:face('#mc862Toggle'),sort:face('.mc868-trigger'),auto:face('#mc135Auto'),period:face('#r144Periods button'),picker:face('#mm142PickerTrigger'),icon:face('#mc120View button'),expectedPrimary:hex(props['--radar-primary']),expectedNeutral:hex(props['--radar-control']),searchRadius:getComputedStyle(q('.fund-search-main')).borderRadius,switchHeight:parseFloat(getComputedStyle(q('#mc119QuickExclusion')).minHeight),labelFits:q('.r347-exclusion-label').scrollWidth<=q('.r347-exclusion-label').clientWidth+1,labelHeight:q('.r347-exclusion-label').getBoundingClientRect().height,lineHeight:parseFloat(getComputedStyle(q('.r347-exclusion-label')).lineHeight)};
     },tokens(pref));
     for(const f of [state.filter,state.sort,state.auto,state.picker]){assert.ok(f.height>=44,name+' '+width+' touch');assert.equal(f.top,'5px');assert.equal(f.radius,'7px');assert.equal(f.border,'0px');}
     assert.deepEqual(state.filter.bg,state.expectedPrimary,name+' active filter');
     assert.deepEqual(state.sort.bg,state.expectedNeutral,name+' neutral sort');
     assert.deepEqual(state.auto.bg,state.expectedNeutral,name+' automatic filter');
-    assert.equal(state.period.top,'7px');assert.equal(state.icon.top,'6px');assert.equal(state.searchRadius,'7px');assert.ok(state.switchHeight>=44);
+    assert.equal(state.period.top,'7px');assert.equal(state.icon.top,'6px');assert.equal(state.searchRadius,'7px');assert.ok(state.switchHeight>=44);assert.ok(state.labelFits,name+' '+width+' label overflow');if(width>=430)assert.ok(state.labelHeight<=state.lineHeight+2,name+' '+width+' label wraps');
     console.log('geometry',name,width,'PASS');
    }
    await p.close();
@@ -353,6 +353,46 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    assert.equal(await p.locator('#mobileFundCards').isVisible(),true);
    assert.equal(await p.locator('#radarCatalogDataR332').isVisible(),false);
    console.log('R332 catalog loading, unavailable and real empty state PASS');await p.close();
+  }
+  // R347 — real FMP decoration and compact-row functions, on actual exclusion events.
+  // Financial values are fixed fixtures; this tests presentation rather than the motor.
+  {
+   const p=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+   await p.route('**/*',r=>r.abort());
+   await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body class="fund-card-mode"><main id="v877-stage"><section id="sec-fundos"><button id="mc119QuickExclusion">Ocultar monoação/FMP</button><button id="r347Mode">Modo</button><div id="mobileFundCards"></div></section></main></body></html>');
+   await p.evaluate(cls=>{const r=document.documentElement;r.className=cls;r.setAttribute('data-mobile-foundation-v932860','');r.setAttribute('data-mobile-catalog-v932862','');r.dataset.v875View='catalogo';},originalClass);
+   await p.addStyleTag({content:roleCss});
+   for(const css of [...cssFiles,...[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).filter(s=>/mc120Row|fund-card-mobile/.test(s))])await p.addStyleTag({content:css});
+   const segment=(a,b)=>adapter.slice(adapter.indexOf(a),adapter.indexOf(b,adapter.indexOf(a)));
+   const exclusions=index.match(/<script id="mobile-exclusions-v9328117">([\s\S]*?)<\/script>/)[1];
+   const actual=segment('function mobileCopy(','function mobileStyle(')+segment('function rowFor(','// V932.8.62.2')+segment('function detailKey(','function detailState(')+segment('function r322RatioText(','// V932.8.70')+segment('const mc297Names=','function mc121Header(')+segment('function mc136ProductCode(','function mc120Sync(')+segment('function mc120SetAttr(','function mc120Mount(')+segment('function r322PrepareCard(','function r322CardsMutated(')+segment('function publishExclusions(','function syncComparatorExclusions(');
+   await p.addScriptTag({content:exclusions+`
+    const root=document.documentElement,cards=document.getElementById('mobileFundCards'),copyOriginals=new Map(),originals=new Map(),fmt=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+    const exclusionState=window.__mobileExclusionsV9328117.catalog,active=()=>true,autoApi=()=>null,comparSet=new Set();
+    let mc120Mode='lista',mc120Expanded=null,filtered=[];
+    const allRows=[{Fundo:'CAIXA FMP FGTS PETROBRAS III',Categoria:'FUNDOS MUTUOS DE PRIVATIZACAO',codfundo:'5204'},{Fundo:'CAIXA FIF ACOES ELETROBRAS',Categoria:'ACOES',Monoacao:'SIM',codfundo:'5420'},{Fundo:'Fundo renda fixa',Categoria:'RENDA FIXA',codfundo:'6446'}];
+    function r313PerformanceReference(){}function restoreDetailState(){}function presentAuto(){}function refineCardHierarchy(){}function r256Summary(){}function r256QuickDoc(){}function mc244Sync(){}function r256Legal(){}function refineDetails(){}function detailState(){return {open:false}}function mobileStyle(){}function mc120Metrics(){return {primary:[{label:'12M',value:'+58,19%',sign:'pos'},{label:'% CDI',value:'413,74%',sign:'neutral'}],extra:[],appShown:false}}
+   `+actual+`
+    function render(){filtered=allRows.filter(window.__mobileExclusionsV9328117.catalogAllows);cards.toggleAttribute('data-mc120-list',mc120Mode==='lista');cards.replaceChildren(...filtered.map((row,i)=>{const card=document.createElement('article');card.className='fund-card-mobile fund-card-mobile-list fund-card-mobile-v26';card.dataset.cardIdx=i;card.innerHTML='<div class="fund-card-list-main"><div class="fund-card-list-left"><div class="fund-card-list-tags"><span class="cat-badge '+(row.codfundo==='5204'?'cat-FMP':'cat-RF')+'">'+row.Categoria+'</span><span class="fund-code-chip">SIART '+row.codfundo+'</span></div><div class="fund-card-list-name">'+row.Fundo+'</div></div></div><div class="fund-card-performance-v68"><strong>413.74%</strong></div><div class="fund-card-list-actions"><button>Detalhes</button></div>';r322PrepareCard(card);return card;}));}
+    document.getElementById('mc119QuickExclusion').addEventListener('click',r347ToggleQuickExclusions);
+    window.addEventListener('mobile-exclusions-v9328119',render);
+    document.getElementById('r347Mode').addEventListener('click',()=>{mc120Mode=mc120Mode==='lista'?'cards':'lista';render()});
+    window.r347Start=()=>{mc120Mode='lista';exclusionState.mono=exclusionState.fmp=true;render()};
+    window.r347State=()=>({mode:mc120Mode,count:filtered.length,items:[...cards.children].map(el=>({prepared:el.getAttribute('data-r322-presented'),category:el.querySelector('.cat-badge').textContent,name:el.querySelector('.mc120Name')?.textContent,code:el.querySelector('.mc136Code')?.textContent,nativeVisible:getComputedStyle(el.querySelector('.fund-card-performance-v68')).display!=='none'}))});
+   `});
+   for(const [name,pref] of presets){
+    await p.evaluate(({props,dataset})=>{const r=document.documentElement;for(const k of ['radarCustomTheme','radarPreset','radarColorMode','radarAccent','radarDensity'])delete r.dataset[k];Object.assign(r.dataset,dataset);for(const [k,v] of Object.entries(props))r.style.setProperty(k,v,'important');window.r347Start();},tokens(pref));
+    assert.equal((await p.evaluate(()=>window.r347State())).count,1);
+    await p.locator('#mc119QuickExclusion').click();
+    let st=await p.evaluate(()=>window.r347State());assert.equal(st.mode,'lista');assert.equal(st.count,3);assert.ok(st.items.every(x=>x.prepared===''&&x.name&&!x.nativeVisible),name+' '+JSON.stringify(st));
+    assert.equal(st.items[0].code,'SIART 5204');assert.match(st.items[0].name,/Petrobras/);
+    assert.equal(st.items[0].category,name==='classic'?'Fundos Mútuos de Privatização':'FUNDOS MUTUOS DE PRIVATIZACAO');
+    await p.locator('#mc119QuickExclusion').click();assert.equal((await p.evaluate(()=>window.r347State())).count,1);
+    await p.locator('#r347Mode').click();await p.locator('#mc119QuickExclusion').click();
+    st=await p.evaluate(()=>window.r347State());assert.equal(st.mode,'cards');assert.equal(st.count,3);assert.ok(st.items.every(x=>x.prepared===''&&!x.name&&x.nativeVisible),name+' '+JSON.stringify(st));
+    console.log('R347 FMP and mono exclusion preserves list/cards',name,'PASS');
+   }
+   await p.close();
   }
   // R334 — real mobile list header and metric adapter, same-period CDI in every theme.
   {
