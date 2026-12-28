@@ -22781,6 +22781,11 @@ function openCdiAnalyticTableV274(){
       setImportant(bcb, 'overflow', 'hidden');
     }
 
+    // R340: the mobile foundation owns card geometry. Keep the legacy fallback
+    // for standalone builds, while never overriding the active design system.
+    if(document.documentElement.hasAttribute('data-mobile-foundation-v932860') ||
+       document.querySelector('link[href^="mobile-foundation-v932860.css"]')) return;
+
     setImportant(wrap, 'display', 'grid');
     setImportant(wrap, 'grid-template-columns', 'minmax(0, 1fr) minmax(0, 1fr)');
     setImportant(wrap, 'gap', '9px');
@@ -22844,7 +22849,9 @@ function openCdiAnalyticTableV274(){
     cards.forEach(card => card.remove());
 
     const wrap = document.querySelector('#sec-mercado .rates-reference-v167 .rates-summary-v167');
-    if(wrap && window.matchMedia('(max-width: 768px)').matches){
+    if(wrap && window.matchMedia('(max-width: 768px)').matches &&
+       !document.documentElement.hasAttribute('data-mobile-foundation-v932860') &&
+       !document.querySelector('link[href^="mobile-foundation-v932860.css"]')){
       wrap.style.setProperty('grid-template-columns', 'minmax(0, 1fr) minmax(0, 1fr)', 'important');
       wrap.style.setProperty('gap', '9px', 'important');
       wrap.style.setProperty('margin-bottom', '12px', 'important');
