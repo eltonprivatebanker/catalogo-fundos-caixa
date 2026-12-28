@@ -543,7 +543,7 @@ html[data-mobile-foundation-v932860] #radarRankingDetailsR248 .r248-actions>:is(
    color:var(--radar-muted)!important;font:600 12px/1.2 Inter,system-ui,sans-serif!important;box-shadow:none!important;
   }
   html[data-mobile-foundation-v932860][data-mobile-catalog-v932862][data-v875-view="catalogo"] #sec-fundos .pagination-row[data-r345-pagination] > #mc870Pager > .page-btn {
-   flex:0 1 44px!important;min-width:38px!important;max-width:44px!important;
+   flex:0 0 44px!important;min-width:44px!important;max-width:44px!important;
   }
   html[data-mobile-foundation-v932860][data-mobile-catalog-v932862][data-v875-view="catalogo"] #sec-fundos #mc121PageControl > .r345-page-size {
    display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;
