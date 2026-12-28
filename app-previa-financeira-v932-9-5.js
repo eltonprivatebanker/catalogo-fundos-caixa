@@ -10630,7 +10630,7 @@ document.addEventListener('DOMContentLoaded', function(){
       ? `<a class="fund-card-boletim-quick-btn" href="${htmlAttr(boletim.url)}" target="_blank" rel="noopener">Boletim ↗</a>`
       : '';
     const docsHtml = buildMobileDocsHtml(r);
-    return `<article class="fund-card-mobile fund-card-mobile-list fund-card-mobile-v26 fund-card-hierarchy-v444" data-card-idx="${idx}" data-idx="${idx}">
+    return `<article class="fund-card-mobile fund-card-mobile-list fund-card-mobile-v26 fund-card-hierarchy-v444" data-card-idx="${idx}" data-idx="${idx}" data-r348-siart="${htmlAttr(v921Code(r.codfundo))}" data-r348-cnpj="${htmlAttr(v921Digits(r.CNPJ))}">
       <div class="fund-card-list-main fund-card-list-main-premium-v68">
         <div class="fund-card-list-left">
           <div class="fund-card-mobile-tags fund-card-list-tags">

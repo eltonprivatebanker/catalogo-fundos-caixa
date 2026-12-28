@@ -316,8 +316,21 @@ function rowFor(card){
   const idx=Number(card.dataset.cardIdx);
   if(!Number.isInteger(idx)||idx<0||typeof filtered==='undefined'||typeof allRows==='undefined')return null;
   const row=filtered[idx],stable=allRows.indexOf(row);
-  const norm=s=>String(s||'').trim().replace(/\s+/g,' ');
-  if(stable<0||norm(row?.Fundo)!==norm(card.querySelector('.fund-card-list-name')?.textContent))return null;
+  if(stable<0||!row)return null;
+  // R348 — immutable native identity survives cosmetic changes (PETROBRAS → Petrobras).
+  // The displayed name is never used to associate a new native card with financial data.
+  const code=s=>String(s??'').replace(/\D/g,'').replace(/^0+(?=\d)/,'');
+  const digits=s=>String(s??'').replace(/\D/g,'');
+  if(card.hasAttribute('data-r348-siart')||card.hasAttribute('data-r348-cnpj')){
+   const sid=card.dataset.r348Siart,id=card.dataset.r348Cnpj;
+   if(!/^\d+$/.test(sid||'')||!/^\d{14}$/.test(id||'')||code(row.codfundo)!==sid||digits(row.CNPJ)!==id)return null;
+  }else{
+   // Compatibility with older/contingency cards: normalize only visual spelling and verify code when present.
+   const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/\s+/g,' ').toUpperCase();
+   if(norm(row.Fundo)!==norm(card.querySelector('.fund-card-list-name')?.textContent))return null;
+   const chip=card.querySelector('.fund-code-chip')?.textContent;
+   if(chip&&code(row.codfundo)&&code(chip)!==code(row.codfundo))return null;
+  }
   return {row,stable};
  }catch(e){return null;}
 }

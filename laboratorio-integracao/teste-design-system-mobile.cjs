@@ -96,7 +96,7 @@ for(const [stored,wanted] of [[{},[5,5]],[{'cards':10,'lista':25},[10,25]],[{'ca
  const actual=vm.runInNewContext("const mc120Storage='pref';"+sizesSource+";[mc121Prefs.cards,mc121Prefs.lista]",{localStorage:{getItem:key=>stored[key.split('-').pop()]??null}});
  assert.equal(JSON.stringify(actual),JSON.stringify(wanted));
 }
-assert.match(index,/mobile-catalog-v932862\.js\?v=R347/);
+assert.match(index,/mobile-catalog-v932862\.js\?v=R348/);
 assert.match(catalog,/window\.__V932_AUDIT__/);
 console.log('R342 mobile pagination defaults and saved choices PASS');
 require('../scripts/test-mobile-catalog-r345.cjs');
@@ -156,3 +156,20 @@ console.log('R344 parallel catalog input and unchanged hash checks PASS');
  }
  console.log('R344 mobile early fetch, fallback, SHA and desktop isolation PASS');
 })().catch(err=>{console.error(err);process.exitCode=1});
+
+ // R348 — data identity must not depend on visual title, and stale mismatched rows are rejected.
+ {
+  const source=catalog.slice(catalog.indexOf('function rowFor('),catalog.indexOf('// V932.8.62.2'));
+  const row={codfundo:'5204',CNPJ:'12.345.678/0001-99',Fundo:'CAIXA FMP FGTS PETROBRAS IV'};
+  const other={codfundo:'5203',CNPJ:'12.345.678/0002-70',Fundo:row.Fundo};
+  const filtered=[row],allRows=[row,other];
+  const card=(dataset,name,chip='SIART 5204')=>({dataset:{cardIdx:'0',...dataset},hasAttribute:k=>k==='data-r348-siart'?'r348Siart' in dataset:'r348Cnpj' in dataset,querySelector:s=>({textContent:s==='.fund-code-chip'?chip:name})});
+  const find=vm.runInNewContext(source+';rowFor',{filtered,allRows});
+  assert.equal(find(card({r348Siart:'5204',r348Cnpj:'12345678000199'},'Petrobras IV')).row,row);
+  assert.equal(find(card({},'CAIXA FMP FGTS Petrobras IV')).row,row);
+  assert.equal(find(card({},'CAIXA FMP FGTS Petrobras IV','SIART 5203')),null);
+  assert.equal(find(card({r348Siart:'5204',r348Cnpj:'12345678000270'},'Petrobras IV')),null);
+  filtered[0]=other;assert.equal(find(card({r348Siart:'5204',r348Cnpj:'12345678000199'},'Petrobras IV')),null);
+  assert.match(r343Core,/data-r348-siart="\$\{htmlAttr\(v921Code\(r\.codfundo\)\)\}" data-r348-cnpj=/);
+ }
+ console.log('R348 native SIART + CNPJ identity and visual spelling PASS');
