@@ -10,6 +10,8 @@ on:
       - 'laboratorio-integracao/teste-visual-design-system-mobile.cjs'
       - 'conferencia-cvm.html'
       - 'laboratorio-integracao/teste-design-system-mobile.cjs'
+      - 'scripts/test-mobile-catalog-r345.cjs'
+      - 'app-previa-financeira-v932-9-5.js'
       - '.github/workflows/testar-design-system-mobile.yml'
   workflow_dispatch:
 permissions:
