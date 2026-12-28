@@ -459,10 +459,10 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
     const modal=p.locator('#mc868Dialog');await modal.waitFor({state:'visible'});
     assert.equal(await modal.locator('.mc868-body button').count(),4);
     assert.equal(await modal.locator('.mc868-body button[aria-pressed=true]').textContent(),'Rentab. · Mês');
-    await modal.getByRole('button',{name:'Menor para maior'}).click();await modal.getByRole('button',{name:'Aplicar'}).click();
+    await modal.getByRole('button',{name:'Menor para maior'}).click();await modal.getByRole('button',{name:'Aplicar',exact:true}).click();
     await modal.waitFor({state:'hidden'});assert.equal((await p.evaluate(()=>window.r335State())).sort,'mes_asc');
     await p.evaluate(()=>window.r336Open('mes_desc'));await modal.getByRole('button',{name:'Padrão do catálogo'}).click();assert.equal(await modal.locator('.mc870-direction').isVisible(),false);
-    await modal.getByRole('button',{name:'Aplicar'}).click();await modal.waitFor({state:'hidden'});
+    await modal.getByRole('button',{name:'Aplicar',exact:true}).click();await modal.waitFor({state:'hidden'});
     assert.equal((await p.evaluate(()=>window.r335State())).sort,'base');
     await p.evaluate(()=>window.r336Open('m12_desc','cards'));assert.equal(await modal.locator('.mc868-body button').count(),7);
     await modal.getByRole('button',{name:'Cancelar'}).click();await modal.waitFor({state:'hidden'});
