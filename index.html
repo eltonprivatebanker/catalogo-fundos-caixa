@@ -1706,7 +1706,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R338" data-date="2026-12-27"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R339" data-date="2026-12-27"/>
 <meta name="radar-desktop-release" content="1.0.0" data-revision="D53" data-date="2026-12-20"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
@@ -13610,7 +13610,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 
 <!-- V932.8.60: camada mobile independente; desktop continua V932.8.59. -->
-<link rel="stylesheet" href="mobile-foundation-v932860.css?v=R338" media="(max-width:820px)">
+<link rel="stylesheet" href="mobile-foundation-v932860.css?v=R339" media="(max-width:820px)">
 <link rel="stylesheet" href="mobile-home-v932861.css?v=932874" media="(max-width:820px)">
 <script id="mobile-foundation-loader-v932860">
 (function(){
@@ -15952,11 +15952,11 @@ var copomYear138=null,copomYearRendered138=null;
 var ratesLabels138=new Map();
 function semantics138(on){
  var year=typeof _dataKeyHojeLocal==='function'?_dataKeyHojeLocal().slice(0,4):String(new Date().getFullYear());
- var labels=[['#ratesReferenceTitleV167','Taxas vigentes'],['#mobileSelicV400 [data-dash-range="all"]','Todo o período'],['#radarMarketDatesR243>p','As datas de referência e fontes são informadas em cada indicador, quando disponíveis.'],['.selic-summary-v167>span','Meta Selic'],['.cdi-summary-v167>span','CDI anualizado'],['#copomCompactTitleV167',copomYear138>Number(year)?'Agenda do Copom':'Decisões do Copom'],['#cdiYearHistoryTitle','CDI mensal · '+year],['#selicMaxLabelV381','Máxima no período'],['#selicMinLabelV381','Mínima no período']];
+ var labels=[['#ratesReferenceTitleV167','Taxas vigentes'],['#mobileSelicV400 [data-dash-range="ytd"]','Ano','Ano atual'],['#mobileSelicV400 [data-dash-range="36"]','3A','3 anos'],['#mobileSelicV400 [data-dash-range="60"]','5A','5 anos'],['#mobileSelicV400 [data-dash-range="120"]','10A','10 anos'],['#mobileSelicV400 [data-dash-range="all"]','Tudo','Todo o período'],['#radarMarketDatesR243>p','As datas de referência e fontes são informadas em cada indicador, quando disponíveis.'],['.selic-summary-v167>span','Meta Selic'],['.cdi-summary-v167>span','CDI anualizado'],['#copomCompactTitleV167',copomYear138>Number(year)?'Agenda do Copom':'Decisões do Copom'],['#cdiYearHistoryTitle','CDI mensal · '+year],['#selicMaxLabelV381','Máxima no período'],['#selicMinLabelV381','Mínima no período']];
  var total=byId('cdiYearHistoryTotal');
  if(total){var value=total.textContent;if(on){var adjusted=value.replace(/^Ano\s+(?=[+−\-\d])/i,'No ano: ');if(adjusted!==value){total.dataset.r279Original=value;total.dataset.r279Applied=adjusted;total.textContent=adjusted;}}else if(total.hasAttribute('data-r279-applied')){if(value===total.dataset.r279Applied)total.textContent=total.dataset.r279Original;delete total.dataset.r279Applied;delete total.dataset.r279Original;}}
- if(!on){ratesLabels138.forEach(function(old,el){if(el.textContent===old.applied)el.textContent=old.original;});ratesLabels138.clear();return;}
- labels.forEach(function(pair){var el=document.querySelector(pair[0]);if(!el)return;var old=ratesLabels138.get(el);if(!old){old={original:el.textContent,applied:pair[1]};ratesLabels138.set(el,old);}old.applied=pair[1];if(el.textContent!==pair[1])el.textContent=pair[1];});
+ if(!on){ratesLabels138.forEach(function(old,el){if(el.textContent===old.applied)el.textContent=old.original;if(old.appliedAria&&el.getAttribute('aria-label')===old.appliedAria){if(old.originalAria===null)el.removeAttribute('aria-label');else el.setAttribute('aria-label',old.originalAria);}});ratesLabels138.clear();return;}
+ labels.forEach(function(pair){var el=document.querySelector(pair[0]);if(!el)return;var old=ratesLabels138.get(el);if(!old){old={original:el.textContent,applied:pair[1],originalAria:el.getAttribute('aria-label')};ratesLabels138.set(el,old);}old.applied=pair[1];if(el.textContent!==pair[1])el.textContent=pair[1];if(pair[2]){old.appliedAria=pair[2];if(el.getAttribute('aria-label')!==pair[2])el.setAttribute('aria-label',pair[2]);}});
 }
 function copomModel138(year,today,agenda,rateFor,prior){
  var rows=agenda.map(function(r,i){
