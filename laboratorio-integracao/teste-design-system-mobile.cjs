@@ -89,3 +89,13 @@ assert.doesNotMatch(catalog,/mobileStyle\(action,'display','flex'\)/);
 assert.match(catalog,/new MutationObserver\(r322CardsMutated\)/);
 assert.match(geometry,/not\(\[data-r322-presented\]\)\{visibility:hidden!important;opacity:0!important/);
 console.log(JSON.stringify({status:'PASS',palettes:result.count,minTextContrast:result.worst,minActionContrast:result.worstInk,bootParity:'main/CVM',desktop:'no mobile tokens',referenceCases:6},null,2));
+
+// R342 — five by default in both mobile presentations; explicit preferences preserved.
+const sizesSource=catalog.slice(catalog.indexOf('const mc121Sizes='),catalog.indexOf('function mc121NativeSize()'));
+for(const [stored,wanted] of [[{},[5,5]],[{'cards':10,'lista':25},[10,25]],[{'cards':99,'lista':5},[5,5]]]){
+ const actual=vm.runInNewContext("const mc120Storage='pref';"+sizesSource+";[mc121Prefs.cards,mc121Prefs.lista]",{localStorage:{getItem:key=>stored[key.split('-').pop()]??null}});
+ assert.equal(JSON.stringify(actual),JSON.stringify(wanted));
+}
+assert.match(index,/mobile-catalog-v932862\.js\?v=R342/);
+assert.match(catalog,/window\.__V932_AUDIT__/);
+console.log('R342 mobile pagination defaults and saved choices PASS');

@@ -328,7 +328,7 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    await p.evaluate(()=>{const r=document.documentElement;r.dataset.v875View='rankings';r.removeAttribute('data-mobile-catalog-v932862');});
    q=await state();assert.equal(q.gate,'ready');
    await p.evaluate(()=>{document.documentElement.dataset.v875View='catalogo';});
-   q=await state();assert.equal(q.gate,'pending');assert.equal(q.legacy,'none');
+   q=await state();assert.equal(q.gate,'ready');assert.equal(q.legacy,'none');assert.equal(q.stage,'visible');
    await p.evaluate(()=>document.documentElement.setAttribute('data-mobile-catalog-v932862',''));
    q=await state();assert.equal(q.gate,'ready');
    console.log('R332 delayed mobile startup, failed asset recovery and route return PASS');
@@ -339,7 +339,7 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+startupStyle+'</style></head><body><section id="sec-fundos"><div id="mobileFundCards">Nenhum fundo encontrado.</div><div class="pagination-row"><span id="resultInfo">Resultado: 0 fundos encontrados</span></div></section></body></html>');
    await p.evaluate(()=>document.documentElement.setAttribute('data-mobile-catalog-v932862',''));
    const source=catalogSource.slice(catalogSource.indexOf('// R332 — no false zero'),catalogSource.indexOf('function sync(){\n queued=false;syncCompareCount();'));
-   await p.addScriptTag({content:'const root=document.documentElement,$=id=>document.getElementById(id),cards=$("mobileFundCards");let allRows=[];function schedule(){};'+source+';window.testR332=()=>r332CatalogDataReady();window.setR332Rows=()=>{allRows=[{}]};'});
+   await p.addScriptTag({content:'const root=document.documentElement,$=id=>document.getElementById(id),cards=$("mobileFundCards");let allRows=[];function schedule(){};function active(){return true};'+source+';window.testR332=()=>r332CatalogDataReady();window.setR332Rows=()=>{allRows=[{}];window.__V932_AUDIT__={total:1}};'});
    assert.equal(await p.evaluate(()=>window.testR332()),false);
    assert.equal(await p.locator('#mobileFundCards').isVisible(),false);
    assert.equal(await p.locator('#resultInfo').isVisible(),false);

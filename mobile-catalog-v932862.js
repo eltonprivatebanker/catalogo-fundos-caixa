@@ -965,8 +965,8 @@ function present(card){
  const selected=comparSet.has(item.stable);
  const label=selected?'Selecionado':'Comparar';
  if(b.textContent!==label)b.textContent=label;
- b.setAttribute('aria-pressed',String(selected));
- b.setAttribute('aria-label',(selected?'Remover da comparação: ':'Selecionar para comparar: ')+item.row.Fundo);
+ mc120SetAttr(b,'aria-pressed',String(selected));
+ mc120SetAttr(b,'aria-label',(selected?'Remover da comparação: ':'Selecionar para comparar: ')+item.row.Fundo);
  for(const action of actions.querySelectorAll(':scope > :is(.r256-quick-doc,.fund-card-page-btn,.mc862Compare,.fund-card-detail-btn)')){
   mobileStyle(action,'flex-direction','row');mobileStyle(action,'align-items','center');mobileStyle(action,'justify-content','center');mobileStyle(action,'gap','var(--mds-gap,4px)');
  }
@@ -1015,7 +1015,8 @@ function mc123ReturnToFund(key){
 function mc122ScheduleSticky(){if(!mc122Frame&&active()&&mc120Mode==='lista')mc122Frame=requestAnimationFrame(mc122Sticky);}
 let mc120Mode='cards',mc120Control=null,mc120Expanded=null;
 let mc121Head=null,mc121PageControl=null,mc121DesktopSize=null,mc121Applying=false;
-const mc121Sizes={cards:[5,10,25],lista:[10,25,50,100,9999]},mc121Prefs={cards:10,lista:25};
+// R342: default leve em ambos os modos; escolhas explícitas anteriores continuam válidas.
+const mc121Sizes={cards:[5,10,25],lista:[5,10,25,50,100,9999]},mc121Prefs={cards:5,lista:5};
 for(const key of Object.keys(mc121Sizes)){try{const n=Number(localStorage.getItem(mc120Storage+'-page-'+key));if(mc121Sizes[key].includes(n))mc121Prefs[key]=n;}catch(e){}}
 function mc121NativeSize(){return typeof perPage==='number'?perPage:Number($('perPage')?.value);}
 function mc121ApplySize(n){const native=$('perPage');if(!native||!Array.from(native.options).some(o=>Number(o.value)===n)||mc121Applying)return; if(mc121NativeSize()===n){native.value=String(n);return;}mc121Applying=true;try{native.value=String(n);native.dispatchEvent(new Event('change',{bubbles:true}));}finally{mc121Applying=false;}}
@@ -1255,7 +1256,8 @@ function mc120Sync(){
  if(!mc120Control||!cards)return;
  for(const b of mc120Control.querySelectorAll('button'))mc120SetAttr(b,'aria-pressed',String(b.dataset.mode===mc120Mode));
  cards.toggleAttribute('data-mc120-list',mc120Mode==='lista');
- if(mc120Mode==='lista'){for(const card of cards.querySelectorAll('.fund-card-mobile-v26'))mc120Row(card);}else{mc121CleanRows();}mc121Header();mc121PageSync();
+ // Cada linha já foi preparada por r322PrepareCard no mesmo sync.
+ if(mc120Mode!=='lista')mc121CleanRows();mc121Header();mc121PageSync();
 }
 function mc121CleanRows(){cards?.querySelectorAll('.mc120Row,.mc121Complement,.mc121Official,.mc123DetailContext').forEach(n=>n.remove());cards?.querySelectorAll('[data-mc120-expanded],[data-mc121-app-shown]').forEach(n=>{n.removeAttribute('data-mc120-expanded');n.removeAttribute('data-mc121-app-shown');});}
 function mc120Disable(){mc335Periods?.remove();mc335Periods=null;mc120Control?.remove();mc120Control=null;mc120Expanded=null;cards?.removeAttribute('data-mc120-list');mc121CleanRows();mc121Head?.remove();mc121Head=null;mc122Shift=0;if(mc122Frame){cancelAnimationFrame(mc122Frame);mc122Frame=0;}mc121PageControl?.remove();mc121PageControl=null;}
@@ -1407,17 +1409,19 @@ let r332DataNotice=null,r332DataTimer=0,r332DataSince=0;
 function r332CatalogDataReady(){
  if(r332DataTimer){clearTimeout(r332DataTimer);r332DataTimer=0;}
  let ready=false;
- try{ready=typeof allRows!=='undefined'&&Array.isArray(allRows)&&allRows.length>0;}catch(_){}
+ try{ready=typeof allRows!=='undefined'&&Array.isArray(allRows)&&allRows.length>0&&!!window.__V932_AUDIT__;}catch(_){}
  if(ready){root.dataset.r332CatalogData='ready';r332DataSince=0;if(r332DataNotice)r332DataNotice.hidden=true;return true;}
  if(!r332DataSince)r332DataSince=Date.now();
- const failure=$('v921Status')?.getAttribute('data-v9328a-error')==='true'||$('v934Notice')?.dataset.failed==='true'||navigator.onLine===false||Date.now()-r332DataSince>=15000;
+ const elapsed=Date.now()-r332DataSince;
+ const failure=$('v921Status')?.getAttribute('data-v9328a-error')==='true'||$('v934Notice')?.dataset.failed==='true'||navigator.onLine===false||elapsed>=15000;
  root.dataset.r332CatalogData=failure?'unavailable':'loading';
  if(!r332DataNotice){
   r332DataNotice=document.createElement('div');r332DataNotice.id='radarCatalogDataR332';r332DataNotice.setAttribute('role','status');
   const message=document.createElement('span'),retry=document.createElement('button');retry.type='button';retry.textContent='Tentar novamente';retry.addEventListener('click',()=>location.reload());r332DataNotice.append(message,retry);cards.before(r332DataNotice);
  }
- r332DataNotice.hidden=false;const msg=failure?'A base de fundos ainda não está disponível.':'Sincronizando a base de fundos…';if(r332DataNotice.firstElementChild.textContent!==msg)r332DataNotice.firstElementChild.textContent=msg;r332DataNotice.lastElementChild.hidden=!failure;
- r332DataTimer=setTimeout(schedule,failure?1500:350);
+ r332DataNotice.hidden=false;const msg=failure?'A base de fundos ainda não está disponível.':elapsed>=5000?'A sincronização está demorando mais que o habitual. Você pode continuar navegando.':'Sincronizando a base de fundos…';if(r332DataNotice.firstElementChild.textContent!==msg)r332DataNotice.firstElementChild.textContent=msg;r332DataNotice.lastElementChild.hidden=!failure;
+ // Poll only the data state, not every filter/card/geometry computation.
+ r332DataTimer=setTimeout(()=>{if(active()&&cards&&r332CatalogDataReady())schedule();},failure?1500:500);
  return false;
 }
 function sync(){
@@ -1448,7 +1452,7 @@ function sync(){
  syncStrategyMobileStyle();
  for(const el of originals.keys())if(!el.isConnected)originals.delete(el);
  for(const el of appOriginals.keys())if(!el.isConnected)appOriginals.delete(el);
- cards.querySelectorAll('.fund-card-mobile-v26').forEach(r322PrepareCard);
+ if(r332Ready)cards.querySelectorAll('.fund-card-mobile-v26').forEach(r322PrepareCard);
  mc120Sync();mc335PeriodSync(r332Ready);
 }
 function schedule(){if(!queued){queued=true;requestAnimationFrame(sync);}}

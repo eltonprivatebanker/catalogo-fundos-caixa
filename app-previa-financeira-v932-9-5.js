@@ -5977,9 +5977,11 @@ function v9276DocUrl(raw,code){
 function v9276Page(row){try{const u=new URL(String(row.URL||''));if(!['http:','https:'].includes(u.protocol)||u.hostname!=='www.caixa.gov.br'||u.username||u.password||u.port||!u.pathname.startsWith('/fundos-investimento/'))return '';u.protocol='https:';return u.href}catch(e){return ''}}
 // DPERF1: native desktop only (startup viewport).
 const desktopPerfD1 = document.documentElement.hasAttribute('data-d30-catalog') && matchMedia('(min-width:821px)').matches && !matchMedia('(pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)').matches;
+// R342 — mobile: same validated document sources, read once and concurrently.
+const mobilePerfR342=matchMedia('(max-width:820px)').matches;
 async function carregarFundosJson(){
  _fundosDocMap={};v9276DocAudit={};v9276DocNotice='';
- if(desktopPerfD1){
+ if(desktopPerfD1||mobilePerfR342){
   const [legacy,audit]=await Promise.allSettled([v921Checked('fundos_caixa.json'),v921Checked('laboratorio-integracao/auditoria_documentos_v9276.json')]);
   try{if(legacy.status==='rejected')throw legacy.reason;const d=JSON.parse(legacy.value.text);if(!d.por_cnpj||typeof d.por_cnpj!=='object')throw Error('Índice documental incompatível');_fundosDocMap=d.por_cnpj}catch(e){v9276DocNotice='Índice legado indisponível: '+String(e.message||e)}
   try{if(audit.status==='rejected')throw audit.reason;const d=JSON.parse(audit.value.text);if(d.version!==1||!d.entries||typeof d.entries!=='object')throw Error('Auditoria documental incompatível');v9276DocAudit=d.entries}catch(e){v9276DocNotice+=(v9276DocNotice?' · ':'')+'Auditoria automática ainda não disponível; evidências iniciais preservadas.'}
@@ -7857,7 +7859,7 @@ function v93295Apply(rows,asset,assetHash,preview){
 async function carregarDados(){
  try{
   // Fetch document indexes concurrently; await before rendering rows.
-  const desktopDocs=desktopPerfD1?carregarFundosJson():null;
+  const desktopDocs=(desktopPerfD1||mobilePerfR342)?carregarFundosJson():null;
   const [raw,metaFile,assoc,finance,supp]=await Promise.all([v921Checked('laboratorio-integracao/base-comercial-v932-2/dados_atuais.csv'),v921Checked('laboratorio-integracao/base-comercial-v932-2/fundos.json'),v921Checked('laboratorio-integracao/base-comercial-v932-2/associacao_v2.json'),v921Checked('laboratorio-integracao/snapshots/financeiro-v932-2.json'),v921Checked('laboratorio-integracao/suplemento-financeiro-v932-8.json')]);
   const report=JSON.parse(assoc.text),asset=JSON.parse(metaFile.text),merged=v9328Merge(JSON.parse(finance.text),finance.hash,JSON.parse(supp.text));let snapshot=merged.snapshot;v9328Meta=merged.meta;
   // Conferência pública pontual: preserva a fotografia anterior e o suplemento original.
@@ -7874,7 +7876,7 @@ async function carregarDados(){
   window.__CVM_CONFERENCIA__={ativa:conferencia,erro:conferenciaErro};
   if(report.sha256_caixa!==raw.hash||report.sha256_asset!==metaFile.hash)throw Error('Cadastro comercial alterado: nova auditoria necessária');
   const result=parseCsv(raw.text);if(result.errors.length)throw Error('CSV inválido');
-  _fundosMetaLista=asset;_fundosMetaByCode=Object.fromEntries(asset.map(m=>[v921Code(m.co_siico00||m.co_siico),m]));_fundosMetaMap={};_fundosMetaByName={};if(!desktopPerfD1)_fundosDocMap={};
+  _fundosMetaLista=asset;_fundosMetaByCode=Object.fromEntries(asset.map(m=>[v921Code(m.co_siico00||m.co_siico),m]));_fundosMetaMap={};_fundosMetaByName={};if(!desktopPerfD1&&!mobilePerfR342)_fundosDocMap={};
   const built=v921Build(result.data,asset,report);
   if(desktopDocs)await desktopDocs;else await carregarFundosJson();
   let applied;
@@ -10387,7 +10389,7 @@ async function iniciarDashboard(){
   try{
     /* Principal: dados locais do catálogo não podem esperar endpoints externos. */
     await Promise.all([
-      desktopPerfD1?Promise.resolve():etapa('carregarFundosJson', carregarFundosJson),
+      (desktopPerfD1||mobilePerfR342)?Promise.resolve():etapa('carregarFundosJson', carregarFundosJson),
       etapa('carregarFundosMetaJson', carregarFundosMetaJson)
     ]);
     await etapa('carregarDados', carregarDados);
