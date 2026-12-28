@@ -1348,11 +1348,11 @@ function mc870SyncPagination(){
  if(!mc870Pager||!mc870Pager.isConnected){
   mc870Pager=document.createElement('div');mc870Pager.id='mc870Pager';mc870Pager.setAttribute('role','navigation');mc870Pager.setAttribute('aria-label','Paginação dos fundos');native.after(mc870Pager);
  }
- const sig='r156/'+page+'/'+total;
+ const sig='r338/'+page+'/'+total+'/'+Number(filtered.length>0);
  if(mc870Pager.dataset.signature!==sig){
   const focused=mc870Pager.contains(document.activeElement)?document.activeElement.getAttribute('aria-label'):null;
-  mc870Pager.dataset.signature=sig;mc870Pager.replaceChildren();mc870Pager.hidden=total<=1;
-  if(total>1){
+  mc870Pager.dataset.signature=sig;mc870Pager.replaceChildren();mc870Pager.hidden=filtered.length===0;mc870Pager.toggleAttribute('data-r338-single',total<=1);
+  if(filtered.length){
    function btn(label,target,disabled=false,selected=false,aria=''){
     const b=document.createElement('button');b.type='button';b.className='page-btn'+(selected?' active':'');b.textContent=label;b.disabled=disabled;
     if(aria)b.setAttribute('aria-label',aria);if(selected)b.setAttribute('aria-current','page');
@@ -1365,13 +1365,11 @@ function mc870SyncPagination(){
     mc870Pager.append(b);
    }
    // R154: geometria constante em qualquer página.
-   btn('«',1,page===1,false,'Primeira página');
-   btn('‹',page-1,page===1,false,'Página anterior');
+   if(total>1){btn('«',1,page===1,false,'Primeira página');btn('‹',page-1,page===1,false,'Página anterior');}
    const current=document.createElement('span');current.className='mc154-page-current';
-   current.textContent=page+' de '+total;current.setAttribute('aria-current','page');
+   current.textContent='Página '+page+' de '+Math.max(1,total);current.setAttribute('aria-current','page');
    current.setAttribute('aria-label','Página '+page+' de '+total);current.setAttribute('tabindex','-1');mc870Pager.append(current);
-   btn('›',page+1,page===total,false,'Próxima página');
-   btn('»',total,page===total,false,'Última página');
+   if(total>1){btn('›',page+1,page===total,false,'Próxima página');btn('»',total,page===total,false,'Última página');}
    if(focused){const same=Array.from(mc870Pager.querySelectorAll('button:not(:disabled)')).find(b=>b.getAttribute('aria-label')===focused);(same||current).focus({preventScroll:true});}
   }
  }

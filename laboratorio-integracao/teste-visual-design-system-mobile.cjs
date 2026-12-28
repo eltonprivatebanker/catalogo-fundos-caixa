@@ -427,6 +427,42 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    }
    await p.close();
   }
+
+  // R338 — real pager function and Copom selectors/metrics against legacy CSS.
+  const pagerSource=fs.readFileSync('mobile-catalog-v932862.js','utf8');
+  const pagerFn=pagerSource.slice(pagerSource.indexOf('function mc870SyncPagination(){'),pagerSource.indexOf('let mc137SearchOriginal='));
+  const r338Inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).filter(s=>/cp138-metric|cp180-year|mc870Pager|mc121PageControl/.test(s));
+  for(const width of [320,360,390,430]){
+   const p=await browser.newPage({viewport:{width,height:820},isMobile:true,hasTouch:true});
+   await p.route('**/*',r=>r.abort());
+   await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main id="v877-stage"><section id="sec-fundos"><div class="pagination-row" data-r149-footer><span id="resultInfo">Resultado: 210 fundos encontrados · exibindo 1–25</span><label id="mc121PageControl"><span>Por página</span><select aria-label="Fundos por página"><option>25</option><option>50</option></select></label><div id="pageBtns"></div></div></section><section id="sec-mercado"><div class="rates-reference-v167 rates-executive-v255"><div id="copom109Panel" data-r279-closed><div class="cp138-top"><div class="cp180-year" role="group" aria-label="Ano das decisões do Copom"><button data-year="2025" aria-pressed="false">2025</button><button data-year="2026" aria-pressed="true">2026</button><button data-year="2027" aria-pressed="false">2027</button></div><span class="cp138-progress">8 de 8 decisões confirmadas</span></div><div class="cp138-summary"><div class="cp138-metric cut"><span>Cortes</span><strong>5</strong><small>−1,25 p.p.</small><span class="cp139-share">62,5%</span></div><div class="cp138-metric hold"><span>Manutenções</span><strong>3</strong><small>0,00 p.p.</small><span class="cp139-share">37,5%</span></div><div class="cp138-metric hike r279-zero"><span>Altas</span><strong>0</strong><small>0,00 p.p.</small><span class="cp139-share">0%</span></div></div><div class="cp138-bar"><i class="cut"></i><i class="hold"></i></div><div class="cp138-rates"><div class="cp138-metric"><span>Selic inicial</span><strong>15,00%</strong></div><div class="cp138-metric"><span>Selic final</span><strong>13,75%</strong></div><div class="cp138-metric cut"><span>Variação no ano</span><strong>−1,25 p.p.</strong></div></div><div class="r109-copom-nav"><button>‹</button><span>7–8 de 8</span><button disabled>›</button></div></div></div></section></main></body></html>');
+   await p.evaluate(cls=>{const r=document.documentElement;r.className=cls;r.setAttribute('data-mobile-foundation-v932860','');r.setAttribute('data-mobile-catalog-v932862','');r.dataset.v875View='catalogo';},originalClass);
+   await p.addStyleTag({content:roleCss});for(const content of [...cssFiles,...r338Inline])await p.addStyleTag({content});
+   await p.addScriptTag({content:`const $=id=>document.getElementById(id),active=()=>true,copyOriginals=new Map(),mobileCopy=(el,txt)=>el.textContent=txt;let filtered=Array(210).fill({}),currentPage=1,perPage=25,mc870Pager;window.changeFundPageV168=()=>{};function mc156ChangePage(n){currentPage=n;mc870SyncPagination()} `+pagerFn+`;window.r338Set=(n,size,page)=>{filtered=Array(n).fill({});perPage=size;currentPage=page;mc870SyncPagination()};`});
+   for(const [name,pref] of presets){
+    await p.evaluate(({props,dataset})=>{const r=document.documentElement;Object.assign(r.dataset,dataset);for(const [k,v] of Object.entries(props))r.style.setProperty(k,v,'important');r.dataset.v875View='catalogo';document.querySelector('#sec-fundos').hidden=false;document.querySelector('#sec-mercado').hidden=true;window.r338Set(210,25,1);},tokens(pref));
+    const pager=p.locator('#mc870Pager');await pager.waitFor({state:'visible'});
+    assert.equal(await pager.locator('[aria-current=page]').textContent(),'Página 1 de 9');
+    const g=await pager.evaluate(e=>{const rect=n=>n.getBoundingClientRect();return {overflow:e.scrollWidth>e.clientWidth+1,current:rect(e.querySelector('[aria-current=page]')).width,buttons:[...e.querySelectorAll('button')].map(b=>({width:rect(b).width,height:rect(b).height,opacity:getComputedStyle(b).opacity,disabled:b.disabled})),labelOpacity:getComputedStyle(document.querySelector('#mc121PageControl')).opacity,selectOpacity:getComputedStyle(document.querySelector('#mc121PageControl select')).opacity};});
+    assert.ok(!g.overflow&&g.current>=94&&g.buttons.every(b=>b.width>=44&&b.height>=44&&(b.disabled||b.opacity==='1'))&&g.labelOpacity==='1'&&g.selectOpacity==='1',JSON.stringify({name,width,g}));
+    await pager.getByRole('button',{name:'Próxima página'}).click();assert.equal(await pager.locator('[aria-current=page]').textContent(),'Página 2 de 9');
+    await pager.getByRole('button',{name:'Última página'}).click();assert.equal(await pager.locator('[aria-current=page]').textContent(),'Página 9 de 9');assert.ok(await pager.getByRole('button',{name:'Próxima página'}).isDisabled());
+    await p.evaluate(()=>window.r338Set(7,25,1));assert.equal(await pager.locator('[aria-current=page]').textContent(),'Página 1 de 1');assert.equal(await pager.locator('button').count(),0);
+    await p.evaluate(()=>window.r338Set(0,25,1));await pager.waitFor({state:'hidden'});
+    await p.evaluate(()=>{document.documentElement.dataset.v875View='mercado';document.documentElement.dataset.v875Market='selic';document.querySelector('#sec-fundos').hidden=true;document.querySelector('#sec-mercado').hidden=false;});
+    const stats=await p.locator('#copom109Panel').evaluate(e=>{
+     const lum=a=>a.slice(0,3).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+     const parse=s=>(s.match(/[\d.]+/g)||[]).map(Number),ratio=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
+     const rect=n=>n.getBoundingClientRect(),read=(n,b)=>ratio(parse(getComputedStyle(n).color),parse(getComputedStyle(b).backgroundColor));
+     const years=[...e.querySelectorAll('.cp180-year button')].map(b=>({w:rect(b).width,h:rect(b).height,contrast:read(b,b),opacity:getComputedStyle(b).opacity}));
+     const cards=[...e.querySelectorAll('.cp138-summary>.cp138-metric')].map(b=>({w:rect(b).width,h:rect(b).height,overflow:b.scrollWidth>b.clientWidth+1,contrast:[...b.children].map(n=>read(n,b)),text:b.textContent}));
+     return {years,cards,overflow:e.scrollWidth>e.clientWidth+1};
+    });
+    assert.ok(!stats.overflow&&stats.years.every(b=>b.w>0&&b.h>=44&&b.contrast>=4.5&&b.opacity==='1')&&stats.cards.every(b=>!b.overflow&&b.contrast.every(v=>v>=4.5)&&Math.abs(b.h-stats.cards[0].h)<=1),JSON.stringify({name,width,stats}));
+    console.log('R338 pagination and Copom theme contracts',name,width,'PASS');
+   }
+   await p.close();
+  }
   // R333 — exercise native history with the actual mobile router and About dialog.
   {
    const p=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
