@@ -1,7 +1,7 @@
 name: Radar mobile - auditoria visual integral
 on:
   push:
-    branches: [mobile-r356-design-system]
+    branches: [mobile-r356-design-system, mobile-r357-stability]
   pull_request:
     branches: ['Testes-da-versão-01']
   workflow_dispatch:

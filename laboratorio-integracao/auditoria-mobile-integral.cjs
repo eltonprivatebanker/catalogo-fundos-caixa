@@ -62,7 +62,12 @@ const dir='audit-mobile/'+width;fs.mkdirSync(dir,{recursive:true});
       const rgb=x=>x.match(/[\d.]+/g)?.slice(0,3).map(Number);
       const lum=x=>rgb(x)?.map(v=>{const a=v/255;return a<=.04045?a/12.92:((a+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
       const meetingContrast=[...stage.querySelectorAll('#copom109Panel .r109-copom-card')].filter(vis).flatMap(card=>[...card.querySelectorAll('.r282-copom-date,.cp138-move,.cp138-kind,.cp138-rate')].filter(vis).map(e=>{const a=lum(c(e).color),b=lum(c(card).backgroundColor);return {text:t(e),ratio:Math.round((Math.max(a,b)+.05)/(Math.min(a,b)+.05)*100)/100};}));
-      return {meetingContrast,route:root.dataset.v875View,sub:root.dataset.v875Market,preset:root.dataset.radarPreset,viewport:innerWidth,overflow:root.scrollWidth-innerWidth,controls,groups,headings,cards,status,frames};
+      const criticalContrast=[...stage.querySelectorAll('#mc105Count,#mc106CurrencySlot>span,#mobileCompareChoicesV9328105 button[data-mc105-key]:not(:disabled)>span,#focus115Panel tbody th button,#focus115Panel tbody tr>td:first-child button,#focus146Summary .f146-years,#iv57HistoryHeading h3,.econ-dash-card-head-v378 p,#copomCompactTitleV167')].filter(vis).map(e=>{
+       let b=e,background='';while(b){const v=c(b).backgroundColor;if(v!=='rgba(0, 0, 0, 0)'&&v!=='transparent'){background=v;break;}b=b.parentElement;}
+       const f=lum(c(e).color),bg=lum(background);return {text:t(e),ratio:Math.round((Math.max(f,bg)+.05)/(Math.min(f,bg)+.05)*100)/100,opacity:c(e).opacity};
+      });
+      const compareWrapper=document.querySelector('#monthlyIndicatorsV445');const compareSurface=compareWrapper&&root.dataset.v875Market==='comparar'&&vis(compareWrapper)?{color:c(compareWrapper).backgroundColor,image:c(compareWrapper).backgroundImage}:null;
+      return {criticalContrast,compareSurface,meetingContrast,route:root.dataset.v875View,sub:root.dataset.v875Market,preset:root.dataset.radarPreset,viewport:innerWidth,overflow:root.scrollWidth-innerWidth,controls,groups,headings,cards,status,frames};
      }));
      await p.screenshot({path:dir+'/'+theme+'-'+path+'.png',fullPage:width===390&&theme==='classic',timeout:15000,animations:'disabled'});
      console.log('AUDIT '+JSON.stringify({width,theme,path,viewport:report.viewport,overflow:report.overflow,controls:report.controls.length,smallTargets:report.controls.filter(x=>!x.disabled&&x.touch<44).length,groups:report.groups.map(g=>({key:g.key,face:[...new Set(g.controls.map(x=>x.face))],font:[...new Set(g.controls.map(x=>x.font))]})),status:report.status,frames:report.frames}));
@@ -70,6 +75,8 @@ const dir='audit-mobile/'+width;fs.mkdirSync(dir,{recursive:true});
     if(!report.error){
       report.violations=[];
       if(report.overflow>1)report.violations.push('overflow '+report.overflow);
+      for(const x of report.criticalContrast||[])if(!Number.isFinite(x.ratio)||x.ratio<4.5||Number(x.opacity)<.95)report.violations.push("market contrast "+x.text+" "+x.ratio+" "+x.opacity);
+      if(report.compareSurface&&(report.compareSurface.color!=="rgba(0, 0, 0, 0)"||report.compareSurface.image!=="none"))report.violations.push("compare wrapper "+JSON.stringify(report.compareSurface));
       for(const x of report.meetingContrast||[])if(!Number.isFinite(x.ratio)||x.ratio<4.5)report.violations.push('meeting contrast '+x.text+' '+x.ratio);
       for(const group of report.groups){
        if(group.key==='mc335Periods')continue; // span face; audited separately via CSS

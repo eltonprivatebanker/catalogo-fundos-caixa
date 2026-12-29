@@ -180,32 +180,58 @@ function classicDeclarations(rule){
  if(/gradient\(/i.test(img)&&!/\burl\(/i.test(img)){const next=img.replace(/#[0-9a-f]{3,8}\b|rgba?\([^()]+\)/gi,v=>classicColor(v,'bg')||v);if(next!==img)out.push('background-image:'+next+(st.getPropertyPriority('background-image')?'!important':'')+';');}
  return out.join('');
 }
-function classicRules(rules){
- let out='';
+// R357: legacy color conversion remains a compatibility fallback, not a route render.
+function* classicRuleSteps(rules,out){
  for(const r of rules){
-  if(r.selectorText&&r.style){const sels=classicSelectors(r.selectorText);if(!sels)continue;const decl=classicDeclarations(r);if(decl)out+=sels+'{'+decl+'}';}
-  else if(r.cssRules){const header=r.cssText.slice(0,r.cssText.indexOf('{')).trim();if(!/^@(media|supports|layer|container)\b/i.test(header))continue;const inner=classicRules(r.cssRules);if(inner)out+=header+'{'+inner+'}';}
+  if(r.selectorText&&r.style){const sels=classicSelectors(r.selectorText);if(sels){const decl=classicDeclarations(r);if(decl)out.push(sels+'{'+decl+'}');}}
+  else if(r.cssRules){
+   const kind=r.constructor?.name;
+   const header=kind==='CSSMediaRule'?'@media '+r.conditionText:kind==='CSSSupportsRule'?'@supports '+r.conditionText:kind==='CSSLayerBlockRule'?'@layer '+r.name:kind==='CSSContainerRule'?'@container '+r.conditionText:'';
+   if(header){const inner=[];yield* classicRuleSteps(r.cssRules,inner);if(inner.length)out.push(header+'{'+inner.join('')+'}');}
+  }
+  yield;
  }
- return out;
 }
+let classicQueue=[],classicWork=null,classicScanDirty=true;
 function scheduleClassicColors(){
  if(classicJob||root.dataset.radarColorMode!=='light'||!mq.matches)return;
+ if(!classicScanDirty&&!classicWork&&!classicQueue.length)return;
  const run=deadline=>{
   classicJob=0;if(root.dataset.radarColorMode!=='light'||!mq.matches)return;
-  const sheets=Array.from(document.styleSheets).filter(s=>s.ownerNode?.isConnected&&!s.ownerNode.hasAttribute('data-r305-classic-clone')&&s.ownerNode.id!=='radar-caixa-r305'&&s.ownerNode.id!=='radar-mobile-design-r309'&&s.ownerNode.id!=='radar-mobile-classic-r315'&&s.ownerNode.id!=='radar-mobile-geometry-r320'&&!classicMapped.has(s));
-  let count=0;
-  for(const sheet of sheets){
-   classicMapped.add(sheet);try{const rules=sheet.cssRules;if(rules?.length){const css=classicRules(rules);if(css){const clone=document.createElement('style');clone.setAttribute('data-r305-classic-clone','');clone.media='(max-width:820px)';clone.textContent=css;sheet.ownerNode.after(clone);}}}catch(_){}
-   if(++count>=3||(deadline&&deadline.timeRemaining()<3))break;
+  if(classicScanDirty){
+   classicScanDirty=false;
+   const queued=new Set(classicQueue);
+   for(const sheet of document.styleSheets){
+    const node=sheet.ownerNode;
+    if(!node?.isConnected||node.hasAttribute('data-r305-classic-clone')||['radar-caixa-r305','radar-mobile-design-r309','radar-mobile-classic-r315','radar-mobile-geometry-r320'].includes(node.id)||classicMapped.has(sheet)||queued.has(sheet)||classicWork?.sheet===sheet)continue;
+    classicQueue.push(sheet);
+   }
   }
-  if(sheets.length>count)scheduleClassicColors();
+  const start=performance.now();let steps=0,completed=0;
+  // Always allow one step, including on an idle timeout, but bound main-thread work.
+  while(steps++<180&&completed<3&&performance.now()-start<7&&(steps===1||!deadline||deadline.didTimeout||deadline.timeRemaining()>2)){
+   if(!classicWork){
+    const sheet=classicQueue.shift();if(!sheet)break;
+    try{const rules=sheet.cssRules;if(!sheet.ownerNode?.isConnected||!rules?.length)continue;const out=[];classicWork={sheet,out,iter:classicRuleSteps(rules,out)};}catch(_){classicMapped.add(sheet);continue;}
+   }
+   const work=classicWork;
+   try{
+    if(work.iter.next().done){
+     classicMapped.add(work.sheet);
+     if(work.out.length&&work.sheet.ownerNode?.isConnected){const clone=document.createElement('style');clone.setAttribute('data-r305-classic-clone','');clone.media='(max-width:820px)';clone.textContent=work.out.join('');work.sheet.ownerNode.after(clone);}
+     classicWork=null;completed++;
+    }
+   }catch(_){classicMapped.add(work.sheet);classicWork=null;}
+  }
+  scheduleClassicColors();
  };
- classicJob=typeof requestIdleCallback==='function'?requestIdleCallback(run,{timeout:120}):setTimeout(()=>run(null),16);
+ classicJob=typeof requestIdleCallback==='function'?requestIdleCallback(run,{timeout:120}):setTimeout(()=>run(null),32);
 }
-window.addEventListener('load',scheduleClassicColors,{once:true});
-const classicRouteWatch=new MutationObserver(scheduleClassicColors);
-classicRouteWatch.observe(root,{attributes:true,attributeFilter:['data-v875-view','data-v875-market']});
-if(document.head)new MutationObserver(records=>{if(records.some(r=>Array.from(r.addedNodes).some(n=>n.nodeType===1&&(['STYLE','LINK'].includes(n.tagName))&&!n.hasAttribute('data-r305-classic-clone'))))scheduleClassicColors();}).observe(document.head,{childList:true});
+function markClassicSheets(){classicScanDirty=true;scheduleClassicColors();}
+window.addEventListener('load',markClassicSheets,{once:true});
+mq.addEventListener('change',markClassicSheets);
+document.addEventListener('load',e=>{if(e.target?.tagName==='LINK'&&e.target.rel==='stylesheet')markClassicSheets();},true);
+if(document.head)new MutationObserver(records=>{if(records.some(r=>Array.from(r.addedNodes).some(n=>n.nodeType===1&&(['STYLE','LINK'].includes(n.tagName))&&!n.hasAttribute('data-r305-classic-clone'))))markClassicSheets();}).observe(document.head,{childList:true});
 
 function saveAppearance(){try{localStorage.setItem(appearanceKey,JSON.stringify(appearance));}catch(e){}applyAppearance();}
 function catalogPreference(){try{return localStorage.getItem(catalogViewKey)==='lista'?'lista':'cards';}catch(e){return 'cards';}}
@@ -744,7 +770,7 @@ function refreshSemanticChart(){
  if(!window.Chart?.register)return;
  if(!semanticChartRegistered){
   const apply=chart=>{
-   if(chart.canvas?.id!=='fxChartV932853')return;
+   if(!['fxChartV932853','goldComparisonCanvasV865','monthlyComparisonCanvasV580'].includes(chart.canvas?.id)&&!chart.canvas?.closest('#mobileIpcaMensalV400,#mobileIpcaMetaV400,#mobileSelicV400'))return;
    const active=mq.matches&&root.hasAttribute('data-mobile-foundation-v932860');
    for(const scale of Object.values(chart.scales||{})){
     const ticks=scale.options?.ticks;if(!ticks)continue;
@@ -770,8 +796,17 @@ function refreshSemanticChart(){
  }
  if(mq.matches){const chart=window.Chart.getChart?.('fxChartV932853');if(chart)try{chart.update('none');}catch(_){}}
 }
+
+// R357: do not present a fallback Selic as current before a reference date exists.
+function guardCurrentRates(){
+ const card=document.querySelector('.selic-summary-v167'),date=document.getElementById('selic-last-change');
+ if(!card||!date||card.hasAttribute('data-r357-guard'))return;
+ card.setAttribute('data-r357-guard','');
+ const sync=()=>{const value=date.textContent.trim();card.toggleAttribute('data-r357-rate-pending',!value||/^[—–-]+$/.test(value));};
+ new MutationObserver(sync).observe(date,{childList:true,characterData:true,subtree:true});sync();
+}
 function init(){
- installSemanticStyles();enable();mq.addEventListener('change',enable);
+ guardCurrentRates();installSemanticStyles();enable();mq.addEventListener('change',enable);
  window.addEventListener('touchstart',swipeStart,{capture:true,passive:true});
  window.addEventListener('touchmove',swipeMove,{capture:true,passive:false});
  window.addEventListener('touchend',swipeEnd,{capture:true,passive:false});
