@@ -34,5 +34,24 @@ try{
  assert.deepEqual(external,[],'no direct BCB requests for Selic/IPCA/Copom');
  console.log('R358 snapshot-first, stable period controls, stored rates/IPCA, no direct BCB, single request PASS');
  await ctx.close();
+ // R359: first-paint contract, with idle legacy conversion disabled.
+ const fresh=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'});
+ await fresh.addInitScript(()=>{if(top!==window)return;localStorage.setItem('radar-mobile-appearance-v1',JSON.stringify({base:'classic',surface:'classic',accent:'classicBlue',density:'balanced'}));window.requestIdleCallback=()=>1;window.__r359Frames=[];const sample=()=>{const root=document.documentElement,outer=document.querySelector('#monthlyIndicatorsV445'),card=document.querySelector('#monthlyComparisonChartV580');if(root.dataset.r332Interface==='ready'&&root.dataset.v875Market==='comparar'&&outer&&card&&card.getBoundingClientRect().width>0){window.__r359Frames.push({outer:getComputedStyle(outer).backgroundColor,card:getComputedStyle(card).backgroundColor});}if(window.__r359Frames.length<45)requestAnimationFrame(sample);};requestAnimationFrame(sample);});
+ const freshPage=await fresh.newPage();
+ await freshPage.goto(base+'#comparar-indices',{waitUntil:'domcontentloaded'});
+ await freshPage.waitForFunction(()=>window.__r359Frames.length>=15,{},{timeout:45000});
+ const frames=await freshPage.evaluate(()=>window.__r359Frames);
+ assert.ok(frames.every(f=>f.outer==='rgba(0, 0, 0, 0)'&&f.card==='rgb(255, 255, 255)'),JSON.stringify(frames));
+ await freshPage.goto(base+'#focus',{waitUntil:'domcontentloaded'});
+ const focusYear=String(JSON.parse(fs.readFileSync('mercado_atual.json','utf8')).atualizado_em).slice(6,10);
+ const focus=JSON.parse(fs.readFileSync('mercado_atual.json','utf8')).focus;
+ if(!focus.Selic?.[focusYear]&&expected.selic_meta?.fallback!==true){
+  await freshPage.waitForFunction(()=>document.querySelector('#focus115Panel [data-r359-vigente]'),{},{timeout:45000});
+  assert.equal(await freshPage.locator('#focus115Panel [data-r359-vigente]').textContent(),formatted(expected.selic_meta.valor)+'*');
+  assert.match(await freshPage.locator('#focus115Panel .r359-selic-reference').textContent(),/Não é projeção do Focus/);
+ }
+ await fresh.close();
+ console.log('R359 first visible comparison frames without idle conversion and labeled Selic reference PASS');
+
 }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
