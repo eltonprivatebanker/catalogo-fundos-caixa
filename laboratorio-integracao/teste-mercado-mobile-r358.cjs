@@ -50,6 +50,39 @@ try{
   assert.equal(await freshPage.locator('#focus115Panel [data-r359-vigente]').textContent(),formatted(expected.selic_meta.valor)+'*');
   assert.match(await freshPage.locator('#focus115Panel .r359-selic-reference').textContent(),/Não é projeção do Focus/);
  }
+
+ // R360: real canvas pixels outside the final plot edge, not just marker geometry.
+ await freshPage.goto(base+'#comparar-indices',{waitUntil:'domcontentloaded'});
+ await freshPage.waitForFunction(()=>document.querySelector('#monthlyComparisonChartV580[data-r360-ready]')&&window.Chart?.getChart('goldComparisonCanvasV865')?.data?.datasets?.length,{},{timeout:45000});
+ for(const width of [320,390,430]){
+  await freshPage.setViewportSize({width,height:844});
+  for(const range of ['year','12m','24m','36m']){
+   await freshPage.locator('[data-gold-range-v865="'+range+'"]').click();
+   await freshPage.waitForFunction(()=>{const c=window.Chart?.getChart('goldComparisonCanvasV865');return c&&c.chartArea&&c.width>0&&c.$mc107Index===c.data.labels.length-1;});
+   const check=await freshPage.evaluate(()=>{
+    const c=Chart.getChart('goldComparisonCanvasV865'),a=c.chartArea,dpr=c.currentDevicePixelRatio,ctx=c.ctx;
+    const i=c.$mc107Index,x=c.scales.x.getPixelForValue(i),points=[];
+    c.data.datasets.forEach((ds,j)=>{
+     const p=c.getDatasetMeta(j).data[i];
+     if(!p||p.skip||ds.data[i]==null)return;
+     if(c.data.datasets.slice(j+1).some((other,k)=>other.data[i]!=null&&Math.abs(c.getDatasetMeta(j+k+1).data[i]?.y-p.y)<8))return;
+     const [r,g,b]=ds.borderColor.match(/[0-9a-f]{2}/gi).map(v=>parseInt(v,16));
+     // At least one fully colored pixel 1.5–2.5 CSS px past the chart area.
+     let colored=false;
+     for(let dx=1.5;dx<=2.5;dx+=.5)for(let dy=-1;dy<=1;dy+=.5){
+      const q=ctx.getImageData(Math.round((x+dx)*dpr),Math.round((p.y+dy)*dpr),1,1).data;
+      if(q[3]>200&&Math.abs(q[0]-r)+Math.abs(q[1]-g)+Math.abs(q[2]-b)<90)colored=true;
+     }
+     points.push({name:ds.label,colored});
+    });
+    return {points,room:c.width-x,axisRoom:x-a.right,legacy:getComputedStyle(document.querySelector('.monthly-comparison-canvas-wrap-v580')).display,animation:c.options.animation};
+   });
+   assert.ok(check.points.length>0&&check.points.every(p=>p.colored),JSON.stringify({width,range,...check}));
+   assert.ok(check.room>=5&&Math.abs(check.axisRoom)<1,JSON.stringify(check));
+   assert.equal(check.legacy,'none');assert.equal(check.animation,false);
+  }
+ }
+ console.log('R360 full endpoint pixels at 320/390/430 px across four ranges PASS');
  await fresh.close();
  console.log('R359 first visible comparison frames without idle conversion and labeled Selic reference PASS');
 

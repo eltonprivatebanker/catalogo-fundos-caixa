@@ -74,6 +74,14 @@
  html[data-radar-custom-theme][data-v875-market="focus"] #focus115Panel [data-r359-vigente]{color:var(--radar-text)!important;font-variant-numeric:tabular-nums!important}
 }
 }
+
+/* R360: the comparison never paints legacy controls while stored data loads. */
+@media(max-width:820px){
+ html[data-v875-view="mercado"][data-v875-market="comparar"] :is(#monthlyComparisonChipsV580,.monthly-comparison-canvas-wrap-v580,.monthly-indicators-tabs-v445,#monthlyIndicatorsSummaryV445,.monthly-comparison-head-v580>div:first-child){display:none!important}
+ html[data-v875-view="mercado"][data-v875-market="comparar"] #monthlyComparisonChartV580:not([data-r360-ready]){position:relative!important;min-height:230px!important}
+ html[data-v875-view="mercado"][data-v875-market="comparar"] #monthlyComparisonChartV580:not([data-r360-ready])>*{visibility:hidden!important}
+ html[data-v875-view="mercado"][data-v875-market="comparar"] #monthlyComparisonChartV580:not([data-r360-ready])::after{content:"Preparando comparação…";position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:var(--radar-muted);font:500 13px/1.4 system-ui,sans-serif}
+}
 </style>
 <style id="radar-mobile-startup-r332">
 @layer radarMobileStartupR332{
@@ -1955,7 +1963,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R359" data-date="2026-12-29"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R360" data-date="2026-12-29"/>
 <meta name="radar-desktop-release" content="1.0.0" data-revision="D53" data-date="2026-12-20"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
@@ -8387,11 +8395,14 @@ html[data-radar-native] .radar-ref{display:block!important;white-space:nowrap;fo
       var a=c.chartArea,x=c.scales.x.getPixelForValue(c.$mc107Index),ctx=c.ctx;
       if(!Number.isFinite(x)||x<a.left||x>a.right)return;
       ctx.save();ctx.beginPath();ctx.rect(a.left,a.top,a.right-a.left,a.bottom-a.top);ctx.clip();
-      ctx.strokeStyle='rgba(226,232,240,.55)';ctx.lineWidth=1;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(x,a.top);ctx.lineTo(x,a.bottom);ctx.stroke();ctx.setLineDash([]);
+      ctx.strokeStyle='rgba(226,232,240,.55)';ctx.lineWidth=1;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(x,a.top);ctx.lineTo(x,a.bottom);ctx.stroke();ctx.restore();
+      // R360: clip only the guide, not the circles at the plot edges.
+      ctx.save();
+      var ink=getComputedStyle(document.documentElement).getPropertyValue('--radar-text').trim()||'#101827';
       c.data.datasets.forEach(function(ds,i){
         if(!c.isDatasetVisible(i)||!valid(ds.data[c.$mc107Index]))return;
-        var p=c.getDatasetMeta(i).data[c.$mc107Index];if(!p||p.skip||!Number.isFinite(p.y))return;
-        ctx.beginPath();ctx.arc(x,p.y,3.6,0,Math.PI*2);ctx.fillStyle=ds.borderColor;ctx.fill();ctx.strokeStyle='#101827';ctx.lineWidth=1.2;ctx.stroke();
+        var p=c.getDatasetMeta(i).data[c.$mc107Index];if(!p||p.skip||!Number.isFinite(p.y)||p.y<a.top-.5||p.y>a.bottom+.5)return;
+        ctx.beginPath();ctx.arc(x,p.y,3.6,0,Math.PI*2);ctx.fillStyle=ds.borderColor;ctx.fill();ctx.strokeStyle=ink;ctx.lineWidth=1.2;ctx.stroke();
       });ctx.restore();
     }
   };
@@ -8407,7 +8418,7 @@ html[data-radar-native] .radar-ref{display:block!important;white-space:nowrap;fo
         data:{labels:[],datasets:[]},
         plugins:[goldBarValueLabelsV868,mc107Marker],
         options:{
-          responsive:true,maintainAspectRatio:false,indexAxis:isBar?'y':'x',
+          responsive:true,maintainAspectRatio:false,animation:mobileCompareV9328105()?false:undefined,indexAxis:isBar?'y':'x',
           layout:{padding:isBar?{right:18,left:10,top:5,bottom:3}:{right:3,left:3,top:2,bottom:2}},
           spanGaps:false,interaction:{mode:isBar?'nearest':'index',intersect:false},
           plugins:{
@@ -8777,8 +8788,17 @@ html[data-radar-native] .radar-ref{display:block!important;white-space:nowrap;fo
       renderCompareCardsV932851(series,selected,range);
       series=series.filter(function(item){return compareSelectionV932851.has(item.key)&&item.data.some(valid);});
     }
-    if(mobile){series.sort(function(a,b){return compareKeysV932851.indexOf(a.key)-compareKeysV932851.indexOf(b.key);});syncMobileCompareV9328105(series);}
-    else el('monthlyComparisonChartV580')?.removeAttribute('data-mc105-empty');
+    if(mobile){
+      series.sort(function(a,b){return compareKeysV932851.indexOf(a.key)-compareKeysV932851.indexOf(b.key);});
+      // R360: skip identical mobile refreshes, including the result-list layout.
+      var mobileSignature=JSON.stringify([goldChartMode,range,currencyUS(),Array.from(mobileSelectionV9328105),selected.map(function(r){return r.key;}),partialKeyV932851(),series]);
+      if(chartRef.$r360Signature===mobileSignature&&el('monthlyComparisonChartV580')?.hasAttribute('data-r360-ready'))return;
+      chartRef.$r360Signature=mobileSignature;
+      syncMobileCompareV9328105(series);
+    }else{
+      delete chartRef.$r360Signature;
+      el('monthlyComparisonChartV580')?.removeAttribute('data-mc105-empty');
+    }
     var caption=goldChartMode==='return'?'Variação acumulada · '+goldRangeLabel(range):'Evolução acumulada · '+goldRangeLabel(range);
     var periodEl=el('mc108ChartPeriod');
     if(periodEl){
@@ -8859,6 +8879,7 @@ html[data-radar-native] .radar-ref{display:block!important;white-space:nowrap;fo
       };}else delete chartRef.options.plugins.legend.onClick;
       delete chartRef.options.plugins.tooltip.callbacks.title;
     }
+    if(goldChartMode==='evolution')chartRef.options.layout.padding=mobile?{right:10,left:6,top:8,bottom:6}:{right:3,left:3,top:2,bottom:2};
     if(mobile)chartRef.options.animation=false;
     if(compareUX){
       chartRef.options.animation=false;
@@ -8885,6 +8906,7 @@ html[data-radar-native] .radar-ref{display:block!important;white-space:nowrap;fo
       if(empty){empty.hidden=series.length>0;if(mobile){var method=holder?.parentElement?.querySelector('.gold-chart-method-v871');if(method&&empty.nextElementSibling!==method)method.before(empty);empty.textContent=mobileSelectionV9328105.size?'Sem dados para os indicadores selecionados neste período.':'Nenhum indicador selecionado. Selecione os indicadores que deseja comparar.';}else{var originalHost=el('monthlyComparisonChartV580');if(originalHost&&empty.parentElement!==originalHost)originalHost.appendChild(empty);empty.textContent='Selecione ao menos um indicador com dados para exibir o gráfico.';}}
       if(title&&!series.length&&!mobile)title.textContent='Nenhum indicador com dados no período selecionado';
     }
+    if(mobile)el('monthlyComparisonChartV580')?.setAttribute('data-r360-ready','');
     if(note){note.textContent=(series.length||(mobile&&!mobileSelectionV9328105.size))?(mobile?'Os retornos são acumulados a partir das variações mensais. O mês atual pode conter dados parciais. Quando uma série estiver defasada, a última referência disponível é indicada. Os valores não representam retornos líquidos de aplicações.':'Fechamentos mensais compostos (12M = 12 competências fechadas). Não são retornos líquidos de aplicações. Ouro: futuro COMEX GC=F × PTAX venda / 31,1034768, não preço spot. Barras negativas à esquerda do zero, com cor própria de cada indicador. Quando o último mês estiver indisponível, a barra mostra a competência do último acumulado válido. Bolsas EUA em '+currencyUS().toUpperCase()+'. 24M/36M podem incluir mês parcial.'):'Não há histórico suficiente para os indicadores selecionados neste período.';}
   }
   function renderSelectedBar(){
@@ -8926,7 +8948,7 @@ html[data-radar-native] .radar-ref{display:block!important;white-space:nowrap;fo
     panel.hidden=!show;
     toggle.classList.toggle('active',chartEnabled);
     toggle.setAttribute('aria-pressed',String(chartEnabled));
-    if(show)renderComparison();
+    if(show&&(!matchMedia('(max-width:820px)').matches||compareRouteV932850()||panel.getClientRects().length&&panel.offsetWidth>0))renderComparison();
     if(monthSelected)renderSelectedBar();
   }
   function queueUpdate(){
@@ -9224,7 +9246,7 @@ html[data-radar-native] .radar-ref{display:block!important;white-space:nowrap;fo
     goldUSD=newData && newData.indices_mercado ?newData.indices_mercado.ouro_usd:null;
     goldMonthMap=new Map();
     (newData && newData.indicadores_mensais || []).forEach(function(item){if(item && item.key)goldMonthMap.set(item.key,item);});
-    renderPrices();queueUpdate();window.dispatchEvent(new Event("market-summary-r144-ready"));
+    renderPrices();if(matchMedia('(max-width:820px)').matches&&compareRouteV932850())displayMode();queueUpdate();window.dispatchEvent(new Event("market-summary-r144-ready"));
     try{loadFxV932853(newData);}catch(err){fxFallbackV932853(err);}
     if(!newData){setText('goldStatusV865','Fonte não acessível');showAlert('Não foi possível consultar mercado_atual.json. Use a página hospedada ao lado dos outros arquivos no GitHub Pages e verifique a rede.');}
   }
@@ -9253,7 +9275,8 @@ html[data-radar-native] .radar-ref{display:block!important;white-space:nowrap;fo
     if(window.MutationObserver)new MutationObserver(function(){
       var next=compareRouteV932850();if(next===lastRoute)return;lastRoute=next;
       displayMode();
-      if(next)requestAnimationFrame(function(){if(chart&&unifiedCompareV932850()){chart.resize();renderComparison();}});
+      // R360: Chart.js observes its parent. Avoid a second forced resize/render on mobile.
+      if(next&&!matchMedia('(max-width:820px)').matches)requestAnimationFrame(function(){if(chart&&unifiedCompareV932850()){chart.resize();renderComparison();}});
     }).observe(routeRoot,{attributes:true,attributeFilter:['data-v875-view','data-v875-market']});
     window.matchMedia('(min-width:1180px)').addEventListener?.('change',function(){displayMode();});
     window.matchMedia('(max-width:820px)').addEventListener?.('change',function(){displayMode();});
