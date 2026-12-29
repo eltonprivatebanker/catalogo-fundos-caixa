@@ -1,0 +1,41 @@
+name: Radar mobile - auditoria visual integral
+on:
+  push:
+    branches: [mobile-r356-design-system]
+  pull_request:
+    branches: ['Testes-da-versão-01']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [320, 390, 430]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar Playwright
+        run: npm install --no-save playwright
+      - name: Servir checkout integral do aplicativo
+        run: |
+          mkdir -p "$RUNNER_TEMP/radar-audit-root"
+          ln -s "$GITHUB_WORKSPACE" "$RUNNER_TEMP/radar-audit-root/catalogo-fundos-caixa"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/radar-audit-root" >"$RUNNER_TEMP/radar-http.log" 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/catalogo-fundos-caixa/ -o /dev/null && break; sleep 1; done
+      - name: Percorrer telas reais e validar Design System
+        run: node laboratorio-integracao/auditoria-mobile-integral.cjs
+        env:
+          RADAR_WIDTH: ${{ matrix.width }}
+          RADAR_BASE: http://127.0.0.1:8765/catalogo-fundos-caixa/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: auditoria-mobile-${{ matrix.width }}
+          path: audit-mobile/
+          retention-days: 14
