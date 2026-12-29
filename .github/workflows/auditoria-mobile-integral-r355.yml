@@ -1,0 +1,32 @@
+name: Auditoria mobile integral R355
+on:
+  push:
+    branches: [auditoria-mobile-r355]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [320, 390, 430]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar Playwright
+        run: npm install --no-save playwright
+      - name: Percorrer aplicativo publicado em todos os temas
+        run: node laboratorio-integracao/auditoria-mobile-integral-r355.cjs
+        env:
+          RADAR_WIDTH: ${{ matrix.width }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: auditoria-mobile-${{ matrix.width }}
+          path: audit-mobile/
+          retention-days: 14
