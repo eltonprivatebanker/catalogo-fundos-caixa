@@ -5639,12 +5639,24 @@ function catalogAudienceMatchesV553(row, audience){
   return normalizedParts.some(part => part === wanted || part.includes(wanted));
 }
 
+// R351 — catalog mobile: filter the displayed return period rather than presence of a quota.
+function r351CatalogPeriod(){
+ const app=$('applicationOrderV902')?.value;
+ if(app==='asc'||app==='desc')return '12m';
+ const mode=$('mobileSortSelectV75')?.value||'base';
+ const metric=mode.split('_')[0];
+ return ['dia','mes','ano'].includes(metric)?metric:'12m';
+}
+function r351CatalogHasReturn(row,period){
+ const field={dia:'Variacao Dia (%)',mes:'Acum. Mes (%)',ano:'Acum. Ano (%)','12m':'Acum. 12M (%)'}[period];
+ return !!field&&Number.isFinite(toNum(row?.[field]));
+}
 function applyFilter(){
   const q=String(activeSearch||'').trim();
   const favModeAtivo = !!window.__favListMode;
   filtered=allRows.filter(r=>{
     if(favModeAtivo && !rowIsFavoritedForFilter(r)) return false;
-    if(hideSemDados&&!temDados(r)) return false;
+    if(hideSemDados&&!(isMobileSortViewport()?r351CatalogHasReturn(r,r351CatalogPeriod()):temDados(r))) return false;
     if(activeCat){
       const rowCat=String(r['Categoria']||'');
       const canonCat=v=>String(v||'')

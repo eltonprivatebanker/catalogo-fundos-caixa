@@ -36,7 +36,7 @@ ctx.mc120Mode='lista';ctx.mc121PageSync();assert.deepEqual(sel.options.map(o=>o.
 ctx.mc137SearchCopy();assert.equal(input.placeholder,'Nome, SIART, CNPJ ou benchmark');const writes=input._writes;for(let i=0;i<50;i++)ctx.mc137SearchCopy();assert.equal(input._writes,writes);ctx.mc137SearchRestore();assert.equal(input.placeholder,'Original desktop');assert.equal(input.getAttribute('aria-label'),'Busca original');
 assert.doesNotMatch(src,/mc119QuickExclusion/);assert.match(src,/Fundos monoação/);assert.match(src,/FMP \/ FGTS/);assert.match(src,/mc121Prefs=\{cards:5,lista:5\}/);
 for(const path of ['app-v932-8-31-executive.js','app-previa-financeira-v932-9-5.js']){const s=fs.readFileSync(path,'utf8');assert.match(s,/perPage=5;/);assert.match(s,/dataset\.v875View!=='catalogo' && search\.placeholder!==/);assert.match(s.slice(s.indexOf('function desktopSearchStableV697'),s.indexOf('function desktopSearchStableV697')+500),/min-width: 821px/);}
-const html=fs.readFileSync('index.html','utf8');assert.equal((html.match(/mobile-catalog-v932862\.js\?v=R350/g)||[]).length,2);assert.equal((html.match(/mobile-catalog-v932862\.css\?v=R350/g)||[]).length,2);assert(html.includes('D30.3c-DPERF1-D55-desktop-themes-e3-r5'));assert(html.includes('D28-desktop-themes-e3-r5'));assert(html.includes('app-previa-financeira-v932-9-5.js?v=R348'));
+const html=fs.readFileSync('index.html','utf8');assert.equal((html.match(/mobile-catalog-v932862\.js\?v=R351/g)||[]).length,2);assert.equal((html.match(/mobile-catalog-v932862\.css\?v=R351/g)||[]).length,2);assert(html.includes('D30.3c-DPERF1-D55-desktop-themes-e3-r5'));assert(html.includes('D28-desktop-themes-e3-r5'));assert(html.includes('app-previa-financeira-v932-9-5.js?v=R351'));
 console.log('PASS: paginação (193/3/1/0, primeira/última, loading/Todos), seleção 5/10/lista, busca idempotente/restauração, escopo, cache e defaults.');
 // R347: execute the exact FMP-specific branch and pre-paint controller (no browser needed).
 const category=new E();category.textContent='FUNDOS MUTUOS DE PRIVATIZACAO';category.classList={contains:k=>k==='cat-FMP'};
@@ -50,3 +50,19 @@ const article=new E();c347.r322PrepareCard(article);assert.equal(article.getAttr
 c347.failed=true;c347.r322PrepareCard(article);assert.equal(article.getAttribute('data-r322-presented'),'fallback');assert.equal(c347.rows,2);
 c347.mc120Mode='cards';c347.failed=false;c347.r322PrepareCard(article);assert.equal(c347.rows,2);assert.equal(article.getAttribute('data-r322-presented'),'');
 console.log('PASS: categoria FMP no Classic e restauração, lista independente da decoração, cards preservados.');
+
+ // R351: all periods, zero and negatives are valid, desktop still uses quota.
+ const r351Core=fs.readFileSync('app-previa-financeira-v932-9-5.js','utf8');
+ const pick={value:'m12_desc'},order={value:''};
+ const c351=vm.createContext({$:(id)=>id==='mobileSortSelectV75'?pick:order});
+ vm.runInContext(r351Core.slice(r351Core.indexOf('function toNum('),r351Core.indexOf('function pctCell('))+r351Core.slice(r351Core.indexOf('function r351CatalogPeriod('),r351Core.indexOf('function applyFilter(){')),c351);
+ const row={'Variacao Dia (%)':'0,00','Acum. Mes (%)':'-1,20','Acum. Ano (%)':'','Acum. 12M (%)':'—'};
+ assert.equal(c351.r351CatalogHasReturn(row,'dia'),true);assert.equal(c351.r351CatalogHasReturn(row,'mes'),true);assert.equal(c351.r351CatalogHasReturn(row,'ano'),false);assert.equal(c351.r351CatalogHasReturn(row,'12m'),false);
+ for(const [mode,period] of [['dia_desc','dia'],['mes_asc','mes'],['ano_desc','ano'],['m12_desc','12m'],['cdi_desc','12m'],['base','12m']]){pick.value=mode;assert.equal(c351.r351CatalogPeriod(),period);}
+ pick.value='dia_desc';order.value='asc';assert.equal(c351.r351CatalogPeriod(),'12m');order.value='';
+ assert.match(r351Core,/hideSemDados&&[^\n]+isMobileSortViewport\(\)\?r351CatalogHasReturn\(r,r351CatalogPeriod\(\)\):temDados\(r\)/);
+ vm.runInContext(src.slice(src.indexOf('const r351PeriodLabels='),src.indexOf('function r351MissingDetail(')),c351);
+ const historical={registro_fonte:{rentabilidades:{ano:{status:'historico_insuficiente'},'12m':{status:'historico_insuficiente'}}}};
+ const groups=c351.r351MissingGroups(row,historical,c351.r351CatalogHasReturn);assert.equal(groups.length,1);assert.equal(groups[0].periods.join('|'),'Ano|12M');assert.match(groups[0].reason,/Histórico insuficiente/);
+ for(const [financeiro,status,pattern] of [['fonte_especifica_necessaria_FII','',/FII/],['identidade_pendente','classe_pre_operacional',/Pré-operacional/],['identidade_pendente','nome_cadastral_residual',/Em validação/]]){const g=c351.r351MissingGroups({}, {registro_fonte:{financeiro:{status:financeiro},status}},c351.r351CatalogHasReturn);assert.equal(g.length,1);assert.match(g[0].reason,pattern);}
+ console.log('R351: period-specific exclusion, zero/negative returns, distinct unavailable reasons PASS');

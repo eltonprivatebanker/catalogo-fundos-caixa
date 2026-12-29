@@ -478,6 +478,44 @@ function r265Duplicate(el,hide){
   props?.delete('display');
  }
 }
+// R351 — explanations use the same verified preview identity; no new financial values.
+const r351PeriodLabels={dia:'Dia',mes:'Mês',ano:'Ano','12m':'12M'};
+function r351MissingGroups(row,source,hasReturn){
+ const result=new Map();
+ for(const p of Object.keys(r351PeriodLabels)){
+  if(hasReturn(row,p))continue;
+  const f=source?.registro_fonte;
+  const state=f?.rentabilidades?.[p]?.status;
+  let reason='Sem rentabilidade disponível na referência atual.';
+  if(state==='historico_insuficiente')reason='Histórico insuficiente para completar o período.';
+  else if(f?.financeiro?.status==='fonte_especifica_necessaria_FII')reason='FII: valor patrimonial mensal não equivale à rentabilidade do período.';
+  else if(f?.status==='classe_pre_operacional')reason='Pré-operacional: sem histórico de cotas confirmado.';
+  else if(f?.financeiro?.status==='identidade_pendente')reason='Em validação: conciliação cadastral e financeira pendente.';
+  if(!result.has(reason))result.set(reason,[]);
+  result.get(reason).push(r351PeriodLabels[p]);
+ }
+ return [...result].map(([reason,periods])=>({reason,periods}));
+}
+function r351MissingDetail(card,panel){
+ const row=rowFor(card)?.row;if(!row||typeof r351CatalogHasReturn!=='function')return;
+ const sid=String(row.codfundo??'').replace(/^0+(?=\d)/,''),cnpj=String(row.CNPJ??'').replace(/\D/g,'');
+ const source=typeof v93295Preview!=='undefined'&&v93295Preview?.registros?.find(x=>String(x.siico)===sid&&x.registro_fonte?.cnpj_caixa===cnpj);
+ const groups=r351MissingGroups(row,source,r351CatalogHasReturn);
+ let note=panel.querySelector(':scope > .r351-missing-detail');
+ if(!groups.length){note?.remove();return;}
+ if(!note){note=document.createElement('div');note.className='r351-missing-detail';note.setAttribute('role','note');panel.prepend(note);}
+ const sig=JSON.stringify(groups);
+ if(note.dataset.signature!==sig){
+  note.dataset.signature=sig;
+  note.replaceChildren(...groups.map(({periods,reason})=>{const line=document.createElement('p');const label=document.createElement('strong');label.textContent=periods.join(' · ')+': ';line.append(label,document.createTextNode(reason));return line;}));
+ }
+ detailOrder(note,5,true);
+}
+function r351SyncFilterLabel(){
+ if(typeof r351CatalogPeriod!=='function')return;
+ const period=r351PeriodLabels[r351CatalogPeriod()]||'12M';
+ mobileCopy($('mobileNoDataRowV442')?.querySelector('.mobile-no-data-text-v442'),'Ocultar sem rentabilidade · '+period);
+}
 function refineDetails(card){
  const panel=card.querySelector('.fund-card-list-expanded');
  const main=card.querySelector('.fund-card-list-actions .fund-card-detail-btn');
@@ -487,6 +525,7 @@ function refineDetails(card){
   mobileCopy(main,isOpen?'Recolher':'Detalhes');
  }
  if(!panel||!card.classList.contains('open'))return;
+ r351MissingDetail(card,panel);
  const metrics=panel.querySelector('.fund-detail-list-v468');
  const facts=panel.querySelector('.fund-facts-mobile-v235');
  const hours=facts?.querySelector('.fund-operation-strip-v235');
@@ -816,7 +855,7 @@ function restoreCardHierarchy(){
 function clearDetailPresentation(){
  if(!cards)return;
  clearSections();
- cards.querySelectorAll('.mc8622-date,.mc8622-liquidity-head,.mc8622-close,.mc137Liquidity,.mc179UnitNote').forEach(el=>el.remove());
+ cards.querySelectorAll('.mc8622-date,.mc8622-liquidity-head,.mc8622-close,.mc137Liquidity,.mc179UnitNote,.r351-missing-detail').forEach(el=>el.remove());
  cards.querySelectorAll('[data-mc8622-order],[data-mc8622-wide],[data-mc8622-ready]').forEach(el=>{
   el.removeAttribute('data-mc8622-order');el.removeAttribute('data-mc8622-wide');el.removeAttribute('data-mc8622-ready');
  });
@@ -1307,7 +1346,7 @@ function mc870SyncChips(){
  }
  const amount=$('applicationLimitV902');
  if(amount?.value.trim()&&amount.getAttribute('aria-invalid')!=='true')entries.push({id:'applicationClearV902',label:'Até R$ '+amount.value.trim().replace(/^R\$\s*/,'')});
- if($('toggleSemDados')?.checked)entries.push({id:'toggleSemDados',label:'Ocultar sem dados'});
+ if($('toggleSemDados')?.checked)entries.push({id:'toggleSemDados',label:'Ocultar sem retorno · '+(typeof r351CatalogPeriod==='function'?r351PeriodLabels[r351CatalogPeriod()]:'12M')});
  try{for(const value of JSON.parse($('strategyToggleV901')?.dataset.ux928Strategies||'[]'))if(typeof value==='string')entries.push({id:'strategyToggleV901',label:value,value});}catch(e){}
  const sig=JSON.stringify(entries);
  if(mc870Chips.dataset.signature===sig)return;
@@ -1472,6 +1511,7 @@ function sync(){
  refineTitle();mc137SearchCopy();
  syncExclusions();syncAutoQuick();
  syncSort();
+ r351SyncFilterLabel();
  mc868SyncMenus();
  for(const el of copyOriginals.keys())if(!el.isConnected)copyOriginals.delete(el);
  for(const el of styleOriginals.keys())if(!el.isConnected)styleOriginals.delete(el);
