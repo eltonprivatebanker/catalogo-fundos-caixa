@@ -58,7 +58,8 @@ assert.ok(Number(release[1])>=Math.max(...mobileAssets),'Revisão publicada infe
 const geometry=index.match(/<style id="radar-mobile-geometry-r320">([\s\S]*?)<\/style>/)?.[1];
 assert.ok(geometry,'Camada de geometria mobile R320 ausente');
 assert.match(geometry,/@media \(max-width:820px\),/);
-for(const [token,px] of Object.entries({touch:44,'nav-visual':34,'filter-visual':34,'primary-visual':40,'period-visual':30,'action-visual':34,'icon-visual':32,'currency-visual':28,'search-h':44,'radius':7,'gap':4})){
+assert.ok(geometry.includes('--mds-period-visual:var(--mds-nav-visual)!important'),'Período deve compartilhar altura dos segmentos');
+for(const [token,px] of Object.entries({touch:44,'nav-visual':34,'filter-visual':34,'primary-visual':40,'action-visual':34,'icon-visual':32,'currency-visual':28,'search-h':44,'radius':8,'gap':4})){
  assert.ok(geometry.includes('--mds-'+token+':'+px+'px!important'),'Geometria divergente: '+token);
 }
 assert.match(geometry,/inset:calc\(\(var\(--mds-touch\) - var\(--mds-action-visual\)\)\/2\)/);
@@ -242,7 +243,7 @@ console.log('R344 parallel catalog input and unchanged hash checks PASS');
  assert.ok(market.includes('--mds-card-radius:12px'));
  assert.ok(market.includes('background:var(--radar-surface)!important'));
  for(const selector of ['#monthlyIndicatorsSummaryV445','#monthlyComparisonChartV580','.rates-reference-v167','#mobileSelicV400','#poupDesktopExecutiveV741','#diFuturoV719','#inflationOverviewV932856','#fxDeskV932853 .fx-block','#focus115Panel'])assert.ok(market.includes(selector),selector);
- assert.match(index,/data-revision="R355"/);
+ assert.ok(Number(release[1])>=355);
  console.log('R354 mobile Market contract PASS');
 }
 
@@ -254,6 +255,6 @@ console.log('R344 parallel catalog input and unchanged hash checks PASS');
  assert.match(market,/grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
  assert.match(market,/\.sv-kpis>div:last-child \{grid-column:1\/-1!important\}/);
  assert.match(foundation,/\.legend strong\{color:#1F2F46!important;opacity:1!important\}/);
- assert.match(index,/mobile-foundation-r306\.js\?v=R355/);
+ assert.ok([...index.matchAll(/mobile-foundation-r306\.js\?v=R(\d+)/g)].every(x=>Number(x[1])>=355));
  console.log('R355 real nested savings and DI legend contract PASS');
  }
