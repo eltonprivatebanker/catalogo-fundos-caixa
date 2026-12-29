@@ -5,7 +5,8 @@ const root=document.documentElement,mq=matchMedia('(max-width:820px)'),$=id=>doc
 const resultMq=matchMedia('(max-width:820px), (pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)');
 let resultOrigin=null,resultNext=null,resultHistory=false,resultBack=false;
 let queued=false,activeBefore=false,originalNext=null,originalParent=null,cta=null,notice=null,insightsOpen=false,overlayWasOpen=false,observed=false;
-let r254SearchOriginal=null;
+let r254SearchOriginal=null, r352RenderedRows=null, r352RenderedLength=-1;
+// R352: retain mobile workspace DOM between tabs; restore only when crossing to desktop.
 const r254DocText=new Map();
 function active(){return mq.matches&&root.dataset.v875View==='comparador';}
 function text(el,value){if(el&&el.textContent!==value)el.textContent=value;}
@@ -170,7 +171,7 @@ function r254FilterSync(workspace){
  if(!r254SearchOriginal)r254SearchOriginal={el:search,value:search.getAttribute('placeholder')};
  if(search.placeholder!=='Nome, SIART, CNPJ ou benchmark')search.placeholder='Nome, SIART, CNPJ ou benchmark';
  const nav=$('mf860Nav'),height=nav?.getBoundingClientRect().height;
- if(height>0)workspace.style.setProperty('--r254-nav-height',Math.ceil(height)+'px');
+ if(height>0&&workspace.style.getPropertyValue('--r254-nav-height')!==Math.ceil(height)+'px')workspace.style.setProperty('--r254-nav-height',Math.ceil(height)+'px');
 }
 function r254FilterRestore(workspace){
  const exclude=$('mc119-comparator-workspace'),searchLabel=$('comparWorkspaceSearchV723')?.closest('label');
@@ -204,6 +205,8 @@ function setupWorkspace(){
  const workspace=$('comparWorkspaceV723'),strip=$('comparWorkspaceSelectionStripV765'),list=$('comparWorkspaceListV723');
  if(!workspace||!strip||!list)return;
  if(!active()){
+  if(mq.matches){if(activeBefore)mc876Close(false,false);activeBefore=false;return;}
+  r352RenderedRows=null;r352RenderedLength=-1;
   r254FilterRestore(workspace);mc876Restore();mc878Clean(workspace);workspace.removeAttribute('data-mc876-idle');
   if(cta&&originalParent&&cta.parentNode&&cta!==originalNext){
    originalParent.insertBefore(cta,originalNext?.parentNode===originalParent?originalNext:null);
@@ -212,12 +215,16 @@ function setupWorkspace(){
   workspace.removeAttribute('data-mc866-active');workspace.removeAttribute('data-mc866-count');
   activeBefore=false;return;
  }
- workspace.setAttribute('data-mc866-active','');
- if(!activeBefore){
+ if(!workspace.hasAttribute('data-mc866-active'))workspace.setAttribute('data-mc866-active','');
+ const rows=typeof allRows==='undefined'?null:allRows;
+ const length=Array.isArray(rows)?rows.length:0;
+ if(!activeBefore||rows!==r352RenderedRows||length!==r352RenderedLength){
   activeBefore=true;
-  // A rota já exibe o workspace; inicializa apenas sua seleção/filtros nativos.
-  if(typeof comparWorkspacePopulateCategoriesV723==='function'&&$('comparWorkspaceCategoryV723')?.options.length<=1)comparWorkspacePopulateCategoriesV723();
-  if(typeof comparWorkspaceRenderV723==='function')comparWorkspaceRenderV723({preserveScroll:true});
+  if(typeof comparWorkspacePopulateCategoriesV723==='function'&&$('comparWorkspaceCategoryV723')?.options.length<=1&&length)comparWorkspacePopulateCategoriesV723();
+  // Only the first native render or a changed data source needs to reconstruct the list.
+  const needsRender=list.dataset.resultCount===undefined||r352RenderedRows!==null&&(rows!==r352RenderedRows||length!==r352RenderedLength)||r352RenderedLength===0&&length>0;
+  if(needsRender&&typeof comparWorkspaceRenderV723==='function')comparWorkspaceRenderV723({preserveScroll:true});
+  r352RenderedRows=rows;r352RenderedLength=length;
  }
  const native=$('comparWorkspacePrimaryActionV767');
  if(native&&!cta){cta=native;originalParent=native.parentNode;originalNext=native.nextSibling;strip.after(native);}
@@ -366,6 +373,7 @@ function setupOverlay(){
  if(!overlay||!insights||!table)return;
  const open=overlay.classList.contains('open');
  if(!resultMq.matches||!open){
+  if(!overlayWasOpen&&!overlay.hasAttribute('data-mc866-mobile'))return;
   r266Restore();r2652Restore();r263Restore();r254DocumentRestore(table);mc879RestoreLabels();mc878Clean(overlay);r262Restore();
   if(resultHistory){resultHistory=false;if(!resultBack&&!open)window.__mobileHistoryV932875?.close('compare-result');}
   resultBack=false;
@@ -421,6 +429,8 @@ function r271HeaderCount(){
  const n=selectionCount();text(count,n+' de 6');count.setAttribute('aria-label',n+' de 6 fundos selecionados');
 }
 function sync(){queued=false;setupWorkspace();setupOverlay();r271HeaderCount();}
+// Router calls this after revealing the workspace, before the next paint.
+window.__radarComparePrepareR352=()=>{if(active()&&observed)sync();};
 function schedule(){if(!queued){queued=true;requestAnimationFrame(sync);}}
 function init(){
  if(observed)return;observed=true;
@@ -432,7 +442,9 @@ function init(){
  if(overlay)new MutationObserver(schedule).observe(overlay,{attributes:true,attributeFilter:['class'],childList:true});
  if(insights)new MutationObserver(schedule).observe(insights,{childList:true,subtree:true});
  const table=$('comparTable');if(table)new MutationObserver(schedule).observe(table,{childList:true,subtree:true,characterData:true});
- if(workspace)new MutationObserver(schedule).observe(workspace,{childList:true,subtree:true});
+ if(workspace)new MutationObserver(()=>{if(active())schedule();}).observe(workspace,{childList:true,subtree:true});
+ window.addEventListener('ranking-mobile-data-v932892',()=>{if(active())schedule();});
+ new MutationObserver(()=>{if(active())schedule();}).observe(root,{attributes:true,attributeFilter:['data-r332-catalog-data']});
  document.addEventListener('change',e=>{if(active()&&e.target?.closest('#comparWorkspaceV723'))schedule();});
  mq.addEventListener('change',schedule);resultMq.addEventListener('change',schedule);window.addEventListener('pageshow',schedule);window.addEventListener('resize',schedule);
  sync();

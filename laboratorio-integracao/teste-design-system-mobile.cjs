@@ -173,3 +173,37 @@ console.log('R344 parallel catalog input and unchanged hash checks PASS');
   assert.match(r343Core,/data-r348-siart="\$\{htmlAttr\(v921Code\(r\.codfundo\)\)\}" data-r348-cnpj=/);
  }
  console.log('R348 native SIART + CNPJ identity and visual spelling PASS');
+
+ // R352 — mobile comparator warm-up, native list stability and route isolation.
+ {
+ const compare=fs.readFileSync('mobile-comparador-v932866.js','utf8');
+ new vm.Script(compare);
+ const loader=boot(index,'mobile-comparador-loader-v932866');
+ new vm.Script(loader);
+ for(const mode of ['mobile','desktop','direct','early-tap']){
+  const root={dataset:{v875View:mode==='direct'?'comparador':'catalogo',r332CatalogData:'pending'}};
+  const scripts=[],callbacks=[],idle=[];
+  const mq={matches:mode!=='desktop',addEventListener(){}};
+  class Observer{constructor(fn){callbacks.push(fn);}observe(){}}
+  const doc={documentElement:root,getElementById:()=>null,addEventListener(){},createElement:()=>({}),head:{appendChild:x=>scripts.push(x)}};
+  vm.runInNewContext(loader,{document:doc,window:{matchMedia:()=>mq},MutationObserver:Observer,requestIdleCallback:fn=>idle.push(fn),setTimeout:fn=>idle.push(fn)});
+  assert.equal(scripts.length,mode==='direct'?1:0,mode+' initial');
+  root.dataset.r332CatalogData='ready';callbacks[0]();
+  if(mode==='early-tap'){root.dataset.v875View='comparador';callbacks[0]();}
+  idle.forEach(fn=>fn());
+  assert.equal(scripts.length,mode==='desktop'?0:1,mode+' exactly one load');
+  if(scripts.length)assert.match(scripts[0].src,/R352$/);
+ }
+ const setup=compare.slice(compare.indexOf('function setupWorkspace()'),compare.indexOf('// V932.8.79'));
+ const attrs=new Map(),list={dataset:{}},strip={querySelector:()=>({append(){}})},workspace={setAttribute:(k,v)=>attrs.set(k,v),hasAttribute:k=>attrs.has(k),getAttribute:k=>attrs.get(k)};
+ const nodes={comparWorkspaceV723:workspace,comparWorkspaceSelectionStripV765:strip,comparWorkspaceListV723:list};
+ let renders=0;
+ const context={active:()=>context.mq.matches&&context.route==='comparador',route:'comparador',mq:{matches:true},$:id=>nodes[id],allRows:[{}],activeBefore:false,r352RenderedRows:null,r352RenderedLength:-1,cta:null,notice:null,originalParent:null,originalNext:null,comparWorkspaceRenderV723:()=>{renders++;list.dataset.resultCount='0';},selectionCount:()=>0,document:{createElement:()=>({setAttribute(){}})},text(){},mc876Sync(){},mc878Workspace(){},r254FilterSync(){},mc876Close(){}};
+ vm.createContext(context);vm.runInContext(setup,context);
+ const run=()=>vm.runInContext('setupWorkspace()',context);
+ run();run();assert.equal(renders,1);context.route='catalogo';run();context.route='comparador';run();assert.equal(renders,1,'mobile revisit retains native list');context.allRows=[{},{}];run();assert.equal(renders,2,'new source refreshes native list');
+ for(const id of ['radar-mobile-refinamentos-r229-js','radar-mobile-comparator-js-r209','v875-router'])new vm.Script(boot(index,id));
+ assert.match(index,/r352LeaderCache\?\.rows===allRows/);
+ assert.match(index,/if\(mobile&&current==='comparador'\)\{window\.__radarComparePrepareR352/);
+ console.log('R352 comparator prewarm, single render, new-data refresh and route guard PASS');
+ }
