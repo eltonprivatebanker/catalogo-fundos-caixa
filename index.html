@@ -107,6 +107,15 @@
 }
 }
 
+/* R362 — adaptive plateau labels are native to the mobile SVG, not an overlay pass. */
+@layer radarMarketFirstPaintR359 {
+@media(max-width:820px){
+ html[data-v875-view="mercado"][data-v875-market="selic"] #selic109Chart svg .r362-selic-rate-label{
+  fill:var(--radar-text,#eaf0fc)!important;font:650 11px/1 system-ui,sans-serif!important;font-variant-numeric:tabular-nums!important;opacity:1!important;pointer-events:none!important;transition:none!important;animation:none!important;
+ }
+}
+}
+
 /* R360: the comparison never paints legacy controls while stored data loads. */
 @layer radarMarketFirstPaintR359 {
 @media(max-width:820px){
@@ -1998,7 +2007,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R361" data-date="2026-12-29"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R362" data-date="2026-12-29"/>
 <meta name="radar-desktop-release" content="1.0.0" data-revision="D53" data-date="2026-12-20"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
@@ -16409,6 +16418,66 @@ function copom(){
  label.textContent=model.rows.length?(first+1)+'–'+last+' de '+model.rows.length:'Sem reuniões';buttons[0].disabled=first===0;buttons[1].disabled=last>=model.rows.length;}
  buttons[0].onclick=function(){if(copomPage>0){copomPage=Math.max(0,copomPage-3);show();}};buttons[1].onclick=function(){if(copomPage+3<model.rows.length){copomPage+=3;show();}};show();setOriginal(source,true);if(insertPanel361)source.after(panel);
 }
+// Build labels from actual rate changes, not from each meeting or daily record.
+// The viewBox is constant across phones: bounds and collision checks also scale.
+function selicPlateauLabels362(rows,range,x,y,fmt,bounds){
+ var segments=[];
+ rows.forEach(function(row){
+  var t=+row._dt,v=+row._valor,previous=segments.at(-1);
+  if(!previous||previous.value!==v){if(previous)previous.end=t;segments.push({start:t,end:t,value:v,delta:previous?Math.abs(v-previous.value):0});}
+  else previous.end=t;
+ });
+ if(!segments.length)return [];
+ var last=segments.at(-1),span=+rows.at(-1)._dt-+rows[0]._dt,days=span/86400000,short=range==='ytd'||(range==='custom'&&days<=400);
+ var long=range==='all'||String(range)==='120'||(range==='custom'&&days>5*366);
+ var limit=short?10:long?3:String(range)==='60'||(range==='custom'&&days>3*366)?5:6;
+ var min=Math.min(...segments.map(p=>p.value)),max=Math.max(...segments.map(p=>p.value));
+ var widest=v=>segments.filter(p=>p.value===v).sort((a,b)=>(b.end-b.start)-(a.end-a.start))[0];
+ var priority=short?[last,segments[0],...segments]:[last,widest(max),widest(min),...(!long?[segments[0],...segments.slice().sort((a,b)=>b.delta-a.delta||(b.end-b.start)-(a.end-a.start))]:[])];
+ var seen=new Set(),usedValues=new Set(),placed=[],curve=[],choices=[];
+ segments.forEach(function(p,i){
+  curve.push([x(p.start),y(p.value),x(p.end),y(p.value)]);
+  if(i)curve.push([x(p.start),y(segments[i-1].value),x(p.start),y(p.value)]);
+ });
+ function intersects(a,b,pad){return a.l<b.r+pad&&a.r>b.l-pad&&a.t<b.b+pad&&a.b>b.t-pad;}
+ function hitsCurve(box){return curve.some(function(c){return intersects(box,{l:Math.min(c[0],c[2])-.9,r:Math.max(c[0],c[2])+.9,t:Math.min(c[1],c[3])-.9,b:Math.max(c[1],c[3])+.9},1);});}
+ for(var p of priority){
+  if(!p||seen.has(p)||(!short&&usedValues.has(p.value)))continue;seen.add(p);
+  var label=fmt(p.value),half=label.length*3.45+1,yy=y(p.value),a=x(p.start),b=x(p.end),middle=(a+b)/2;
+  // Keep the text associated with its own horizontal segment. A label may
+  // extend beyond a short plateau but cannot cover another segment or label.
+  var centers=[middle,a+(b-a)*.25,a+(b-a)*.75].map(v=>Math.max(bounds.left+half,Math.min(bounds.right-half,v)));
+  var options=[];
+  for(var cx of centers)for(var baseline of [yy-5,yy+15]){
+   var box={l:cx-half,r:cx+half,t:baseline-11,b:baseline+3};
+   if(box.t<bounds.top||box.b>bounds.bottom||cx<a-half||cx>b+half||hitsCurve(box)||options.some(q=>q.x===cx&&q.y===baseline))continue;
+   options.push({x:cx,y:baseline,label:label,box:box});
+  }
+  if(short){if(options.length)choices.push({options:options,weight:p===last||p===segments[0]?2:1});}
+  else{
+   var found=options.find(o=>!placed.some(q=>intersects(o.box,q.box,2)));
+   if(found){placed.push(found);usedValues.add(p.value);}
+   if(placed.length>=limit)break;
+  }
+ }
+ // A small bounded beam searches alternate above/below placements on short
+ // periods instead of dropping a label just because a previous one chose
+ // the first available location. The search never grows with daily rows.
+ if(short){
+  var beam=[{items:[],score:0}];
+  for(var choice of choices.slice(0,24)){
+   var next=[];
+   for(var state of beam){
+    next.push(state);
+    if(state.items.length>=limit)continue;
+    choice.options.forEach(function(o,i){if(!state.items.some(q=>intersects(o.box,q.box,2)))next.push({items:state.items.concat(o),score:state.score+10+choice.weight-i*.015});});
+   }
+   next.sort((a,b)=>b.score-a.score);beam=next.slice(0,48);
+  }
+  placed=beam[0].items;
+ }
+ return placed.map(p=>({x:p.x,y:p.y,label:p.label}));
+}
 function selic(){
  var original=byId('econSparkSelicV367'),state=window.__ECON_DASH_STATE_V378__,range=state?.range?.selic;
  if(!original||!state?.selicNorm?.length||typeof econSelicVisibleRowsV381!=='function')return;
@@ -16424,7 +16493,8 @@ function selic(){
  var start=+rows[0]._dt,end=+rows.at(-1)._dt,x=t=>L+(t-start)/(end-start)*(W-L-R),y=v=>T+(hi-v)/(hi-lo)*(H-T-B),fmt=v=>Number(v).toLocaleString('pt-BR',{maximumFractionDigits:2,minimumFractionDigits:2})+'%',date=d=>new Date(d).toLocaleDateString('pt-BR'),month=d=>new Date(d).toLocaleDateString('pt-BR',{month:'short'}).replace('.','')+'/'+String(new Date(d).getFullYear()).slice(-2);
  var marks='';for(var i=0;i<=Math.round((hi-lo)/step);i++){var v=lo+i*step,yy=y(v);marks+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'" stroke="#273447"/><text x="'+(L-4)+'" y="'+(yy+3)+'" text-anchor="end" fill="#aebbd0" font-size="10">'+fmt(v)+'</text>';}
  var path='M '+x(start)+' '+y(rows[0]._valor);for(var i=1;i<rows.length;i++)path+=' H '+x(+rows[i]._dt)+' V '+y(rows[i]._valor);
- host.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Histórico da Selic; toque para consultar a taxa">'+marks+'<path d="'+path+'" fill="none" stroke="#e5a93c" stroke-width="2" stroke-linejoin="round"/><line id="s109Line" stroke="#aebbd0" stroke-dasharray="3 3" y1="'+T+'" y2="'+(H-B)+'"/><circle id="s109Dot" r="3.5" fill="#e5a93c" stroke="#0d1420"/><text x="'+L+'" y="'+(H-5)+'" font-size="10" fill="#aebbd0">'+month(start)+'</text><text x="'+(W-R)+'" y="'+(H-5)+'" text-anchor="end" font-size="10" fill="#aebbd0">'+month(end)+'</text></svg><div class="r109-selic-nav"><button type="button" aria-label="Registro anterior">‹</button><div id="selic109Read" aria-live="polite"><span></span><strong></strong></div><button type="button" aria-label="Próximo registro">›</button></div>';
+ var labels362=selicPlateauLabels362(rows,range,x,y,fmt,{left:L,right:W-R,top:T,bottom:H-B}).map(function(p){return '<text class="r362-selic-rate-label" aria-hidden="true" x="'+p.x.toFixed(2)+'" y="'+p.y.toFixed(2)+'" text-anchor="middle" fill="var(--radar-text,#eaf0fc)" font-size="11" font-weight="650">'+p.label+'</text>';}).join('');
+ host.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Histórico da Selic; toque para consultar a taxa">'+marks+'<path d="'+path+'" fill="none" stroke="#e5a93c" stroke-width="2" stroke-linejoin="round"/>'+labels362+'<line id="s109Line" stroke="#aebbd0" stroke-dasharray="3 3" y1="'+T+'" y2="'+(H-B)+'"/><circle id="s109Dot" r="3.5" fill="#e5a93c" stroke="#0d1420"/><text x="'+L+'" y="'+(H-5)+'" font-size="10" fill="#aebbd0">'+month(start)+'</text><text x="'+(W-R)+'" y="'+(H-5)+'" text-anchor="end" font-size="10" fill="#aebbd0">'+month(end)+'</text></svg><div class="r109-selic-nav"><button type="button" aria-label="Registro anterior">‹</button><div id="selic109Read" aria-live="polite"><span></span><strong></strong></div><button type="button" aria-label="Próximo registro">›</button></div>';
  var svg=host.querySelector('svg'),read=byId('selic109Read'),buttons=host.querySelectorAll('button');
  function show(i,t){selicIndex=Math.max(0,Math.min(rows.length-1,i));var r=rows[selicIndex],when=t==null?+r._dt:t,xx=x(when),yy=y(r._valor);host.querySelector('#s109Line').setAttribute('x1',xx);host.querySelector('#s109Line').setAttribute('x2',xx);host.querySelector('#s109Dot').setAttribute('cx',xx);host.querySelector('#s109Dot').setAttribute('cy',yy);read.firstElementChild.textContent=date(when);read.lastElementChild.textContent=fmt(r._valor)+' a.a.';buttons[0].disabled=selicIndex===0;buttons[1].disabled=selicIndex===rows.length-1;}
  buttons[0].onclick=()=>show(selicIndex-1);buttons[1].onclick=()=>show(selicIndex+1);
