@@ -685,5 +685,49 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
   assert.equal(await dp.locator('.legend i').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(105, 183, 255)');
   await dp.close();
   console.log('R355 nested savings, all presets, DI legend/series contrast PASS');
+
+  // R361 — actual mobile renderer, delayed official stored evidence and late legacy CSS.
+  // The fixture deliberately starts without the December decision, which previously
+  // changed the three summary cards after the official cache arrived.
+  const firstPaint361=index.match(/<style id="radar-market-first-paint-r359">([\s\S]*?)<\/style>/)[1];
+  const rates361=index.match(/<script id="mobile-rates-v9328109-js">([\s\S]*?)<\/script>/)[1];
+  const rateCss361=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).filter(x=>x!==firstPaint361&&/cp138-rates|cdiYearHistoryTitle/.test(x));
+  for(const width of [320,390,430]){
+   const p=await browser.newPage({viewport:{width,height:820},isMobile:true,hasTouch:true});
+   await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main id="v877-stage"><section id="sec-mercado"><div class="rates-reference-v167 rates-executive-v255"><div class="rates-detail-grid-v167"><section class="copom-compact-v167"><div class="reference-subhead-v167"><div><strong id="copomCompactTitleV167">Copom</strong></div></div><div id="copomExecutiveSummaryV270">Legacy</div></section><section id="cdiYearHistory"><div class="reference-subhead-v167"><div><strong id="cdiYearHistoryTitle">CDI mensal 2026</strong></div></div><div id="cdiMonthCarouselV322"><article class="cdi-month-card-v322"><span class="cdi-month-kicker-v322">JAN</span><strong class="cdi-month-value-v322">+1,16%</strong><small class="cdi-month-accum-v322">Ano +1,16%</small></article></div></section></div></div></section></main></body></html>');
+   await p.evaluate(cls=>{const r=document.documentElement;r.className=cls;r.dataset.v875View='mercado';r.dataset.v875Market='selic';r.setAttribute('data-mobile-foundation-v932860','');},originalClass);
+   await p.addStyleTag({content:firstPaint361});await p.addStyleTag({content:roleCss});
+   for(const content of [...cssFiles,...rateCss361])await p.addStyleTag({content});
+   const pref=presets.find(x=>x[0]==='classic')[1];
+   const apply361=async pref=>p.evaluate(({props,dataset})=>{const r=document.documentElement;Object.assign(r.dataset,dataset);for(const [k,v] of Object.entries(props))r.style.setProperty(k,v,'important');},tokens(pref));
+   await apply361(pref);
+   await p.evaluate(()=>{
+    const dates=['2026-01-28','2026-03-18','2026-04-29','2026-06-17','2026-08-05','2026-09-16','2026-11-04','2026-12-09'];
+    const rates=[15,14.75,14.5,14.25,14,13.75,13.75,13.75];
+    const map=new Map([['2025-12-10',15],...dates.slice(0,-1).map((d,i)=>[d,rates[i]])]);
+    window._dataKeyHojeLocal=()=> '2026-12-29';
+    window.copomAgendaV932821=d=>d.startsWith('2026')?dates.map((decision,i)=>({num:i+1,short:decision,decision})):d.startsWith('2027')?[{num:1,short:'26–27 jan',decision:'2027-01-27'}]:[];
+    window.copomRateV932821=d=>map.has(d)?{rate:map.get(d),source:'BCB'}:null;
+    window.copomRefreshOfficialV932821=()=>{window.calls361=(window.calls361||0)+1;return new Promise(resolve=>{window.finish361=()=>{map.set(dates.at(-1),rates.at(-1));resolve();};});};
+   });
+   await p.addScriptTag({content:rates361});
+   await p.waitForFunction(()=>typeof window.finish361==='function');
+   assert.equal(await p.locator('#copom109Panel').count(),0,'no provisional Copom cards');
+   assert.equal(await p.locator('#copomExecutiveSummaryV270').evaluate(e=>getComputedStyle(e).display),'none');
+   const titleStyle=()=>p.locator('#cdiYearHistoryTitle').evaluate(e=>({ink:getComputedStyle(e).color,expected:getComputedStyle(document.documentElement).getPropertyValue('--radar-text').trim(),opacity:getComputedStyle(e).opacity}));
+   const hexRGB=h=>'rgb('+[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)).join(', ')+')';
+   let titleState=await titleStyle();assert.equal(titleState.ink,hexRGB(titleState.expected));assert.equal(titleState.opacity,'1');
+   await p.evaluate(()=>window.finish361());await p.waitForSelector('#copom109Panel .cp138-rates>.cp138-metric');
+   const state=()=>p.locator('#copom109Panel').evaluate(e=>({closed:e.hasAttribute('data-r279-closed'),values:[...e.querySelectorAll('.cp138-rates strong')].map(n=>n.textContent),rects:[...e.querySelectorAll('.cp138-rates>.cp138-metric')].map(n=>{const b=n.getBoundingClientRect();return [b.x,b.y,b.width,b.height]}),calls:window.calls361}));
+   const first=await state();assert.equal(first.closed,true);assert.deepEqual(first.values,['15,00%','13,75%','−1,25 p.p.']);assert.equal(first.calls,1);
+   assert.ok(first.rects.every(r=>r[2]>0));if(width>=360)assert.ok(first.rects.every(r=>r[1]===first.rects[0][1]));
+   await p.evaluate(()=>{window.card361=document.querySelector('.cp138-rates>.cp138-metric');document.getElementById('copomExecutiveSummaryV270').textContent='Legacy refresh';});
+   await p.addStyleTag({content:'html[data-radar-color-mode="light"] #cdiYearHistoryTitle{color:#f5f8ff!important;opacity:.2!important} #copom109Panel[data-r279-closed] .cp138-rates{grid-template-columns:1fr!important}'});
+   await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+   assert.deepEqual(await state(),first,'no remount or geometry change after legacy update');
+   assert.ok(await p.evaluate(()=>window.card361===document.querySelector('.cp138-rates>.cp138-metric')));
+   for(const [name,pref] of presets){await apply361(pref);titleState=await titleStyle();assert.equal(titleState.ink,hexRGB(titleState.expected),name);assert.equal(titleState.opacity,'1');}
+   await p.close();console.log('R361 initial CDI contrast, official Copom readiness, stable metrics',width,'PASS');
+  }
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});
