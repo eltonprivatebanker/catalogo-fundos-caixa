@@ -232,3 +232,16 @@ console.log('R344 parallel catalog input and unchanged hash checks PASS');
  assert.match(index,/if\(mobile&&current==='rankings'\)window\.__radarRankingPrepareR353/);
  console.log('R353 ranking route, fallback, refresh and semantic loader PASS');
  }
+
+// R354 — scoped Market role map uses the existing mobile geometry layer.
+{
+ const geometry=index.match(/<style id="radar-mobile-geometry-r320">([\s\S]*?)<\/style>/)[1];
+ const market=geometry.slice(geometry.indexOf('/* R354'));
+ assert.ok(market.includes('html[data-mobile-foundation-v932860][data-v875-view="mercado"]'));
+ assert.ok(market.includes('--mds-period-visual:var(--mds-nav-visual)'));
+ assert.ok(market.includes('--mds-card-radius:12px'));
+ assert.ok(market.includes('background:var(--radar-surface)!important'));
+ for(const selector of ['#monthlyIndicatorsSummaryV445','#monthlyComparisonChartV580','.rates-reference-v167','#mobileSelicV400','#poupDesktopExecutiveV741','#diFuturoV719','#inflationOverviewV932856','#fxDeskV932853 .fx-block','#focus115Panel'])assert.ok(market.includes(selector),selector);
+ assert.match(index,/data-revision="R354"/);
+ console.log('R354 mobile Market contract PASS');
+}

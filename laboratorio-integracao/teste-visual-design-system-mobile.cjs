@@ -631,5 +631,31 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    }
    await p.close();
   }
+
+  // R354 — geometry contract for Market across real theme tokens and narrow screens.
+  // Isolated markup exercises the shared layer; other fixtures above exercise legacy cascades.
+  const marketGeometry=index.match(/<style id="radar-mobile-geometry-r320">([\s\S]*?)<\/style>/)[1];
+  const marketControls='<div id="v875-market-menu"><div class="v875-market-bar"><button aria-pressed="true">Resumo</button><button>Comparar índices</button></div></div><div id="v932812RateNav"><div class="v932812-subtabs"><button>Selic e CDI</button><button>Poupança</button></div></div><div id="monthlyIndicatorsV445"><div class="monthly-indicators-tabs-v445"><button aria-pressed="true">Mês</button><button>12M</button></div></div><div id="compareRangesV932851"><button>12M</button></div><div id="v932812InflationRange"><button>12M</button></div><div class="fx-controls"><button>24M</button></div><div class="econ-dash-range-v378"><button>10A</button></div><div class="gold-chart-ranges-v865"><button>Histórico</button></div>';
+  const marketCards='<section id="monthlyIndicatorsSummaryV445"><article><strong>+14,14%</strong></article></section><section id="monthlyComparisonChartV580"><h4 id="monthlyComparisonTitleV580">Comparação de indicadores</h4></section><section class="rates-reference-v167"><h3 id="ratesReferenceTitleV167">Taxas vigentes</h3></section><article id="mobileSelicV400"><div class="selic-kpi-focus-card-v415"><strong>13,75%</strong></div></article><section id="poupDesktopExecutiveV741"><dl class="sv-kpis"><div><dt>No mês</dt><dd>1,01%</dd></div></dl></section><article id="diFuturoV719">Curva de juros</article><article id="mobileIpcaMensalV400">Inflação</article><section id="inflationOverviewV932856"><div class="iv56-kpis"><div><strong>4,82%</strong></div></div></section><aside id="ipca15PreviewV712">IPCA-15</aside><section id="fxDeskV932853"><section class="fx-block">Câmbio e ouro</section></section><section id="focus115Panel">Focus</section>';
+  for(const width of [320,390,430,1200]){
+   const p=await browser.newPage({viewport:{width,height:820},isMobile:width<820,hasTouch:width<820});
+   await p.route('**/*',r=>r.abort());
+   await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main id="v877-stage">'+marketControls+marketCards+'</main></body></html>');
+   await p.addStyleTag({content:'@layer radarMobileGeometryR316, radarClassicR315, radarMobileDesignR309;'+marketGeometry});
+   for(const [name,pref] of presets){
+    const state=await p.evaluate(({props,dataset,name})=>{
+     const root=document.documentElement;Object.assign(root.dataset,dataset);root.dataset.v875View='mercado';root.setAttribute('data-mobile-foundation-v932860','');for(const [k,v] of Object.entries(props))root.style.setProperty(k,v,'important');
+     const q=s=>document.querySelector(s), c=e=>getComputedStyle(e),rgb=h=>'rgb('+[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)).join(', ')+')';
+     return {touch:[...document.querySelectorAll('button')].map(e=>({height:e.getBoundingClientRect().height,top:getComputedStyle(e,'::before').top,radius:getComputedStyle(e,'::before').borderRadius})),cards:[...document.querySelectorAll('#v877-stage>section,#v877-stage>article,#v877-stage>aside,#fxDeskV932853 .fx-block')].filter(e=>e.id!=='fxDeskV932853').map(e=>({radius:c(e).borderRadius,bg:c(e).backgroundColor,pad:c(e).paddingTop})),value:c(q('#mobileSelicV400 strong')).fontSize,metric:c(q('.selic-kpi-focus-card-v415')).borderRadius,surface:rgb(props['--radar-surface']),selected:getComputedStyle(q('#v875-market-menu button'),'::before').backgroundColor,expected:rgb(name==='classic'?props['--radar-primary']:props['--radar-accent-soft']),overflow:document.documentElement.scrollWidth>innerWidth+1};
+    },{...tokens(pref),name});
+    if(width<820){
+     assert.ok(state.touch.every(e=>e.height>=44&&e.top==='5px'&&e.radius==='8px'),JSON.stringify({name,width,state}));
+     assert.ok(state.cards.every(e=>e.radius==='12px'&&e.bg===state.surface&&e.pad===(width<359?'8px':'12px')),JSON.stringify({name,width,state}));
+     assert.equal(state.value,'16px');assert.equal(state.metric,'8px');assert.equal(state.selected,state.expected);assert.equal(state.overflow,false);
+    }else{assert.ok(state.cards.every(e=>e.radius!=='12px'));assert.ok(state.touch.every(e=>e.radius!=='8px'));}
+   }
+   await p.close();
+   console.log('R354 market geometry, semantic surface, desktop guard',width,'PASS');
+  }
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});
