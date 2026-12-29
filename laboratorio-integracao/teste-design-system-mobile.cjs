@@ -242,6 +242,18 @@ console.log('R344 parallel catalog input and unchanged hash checks PASS');
  assert.ok(market.includes('--mds-card-radius:12px'));
  assert.ok(market.includes('background:var(--radar-surface)!important'));
  for(const selector of ['#monthlyIndicatorsSummaryV445','#monthlyComparisonChartV580','.rates-reference-v167','#mobileSelicV400','#poupDesktopExecutiveV741','#diFuturoV719','#inflationOverviewV932856','#fxDeskV932853 .fx-block','#focus115Panel'])assert.ok(market.includes(selector),selector);
- assert.match(index,/data-revision="R354"/);
+ assert.match(index,/data-revision="R355"/);
  console.log('R354 mobile Market contract PASS');
 }
+
+ // R355 — keep the same widget bridge and avoid double-card geometry.
+ {
+ const geometry=index.match(/<style id="radar-mobile-geometry-r320">([\s\S]*?)<\/style>/)[1];
+ const market=geometry.slice(geometry.indexOf('/* R355'));
+ assert.match(market,/\.savings-reference-v167>#poupDesktopExecutiveV741:not\(\[hidden\]\)/);
+ assert.match(market,/grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+ assert.match(market,/\.sv-kpis>div:last-child \{grid-column:1\/-1!important\}/);
+ assert.match(foundation,/\.legend strong\{color:#1F2F46!important;opacity:1!important\}/);
+ assert.match(index,/mobile-foundation-r306\.js\?v=R355/);
+ console.log('R355 real nested savings and DI legend contract PASS');
+ }

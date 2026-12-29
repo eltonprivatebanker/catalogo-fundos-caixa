@@ -657,5 +657,33 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    await p.close();
    console.log('R354 market geometry, semantic surface, desktop guard',width,'PASS');
   }
+
+  // R355 — actual Savings nesting, old desktop-origin rules and the real DI bridge.
+  const savingsMarkup=index.match(/<section aria-labelledby="savingsReferenceTitleV167" class="market-reference-block-v167 savings-reference-v167[^>]*>[\s\S]*?<\/section><\/div>/)[0]+'</section>';
+  const savingsLegacy=index.match(/<style id="v932824-market-stable">([\s\S]*?)<\/style>/)[1];
+  const diCss=vm.runInNewContext(foundation.match(/const classicDiCss=("[^\n]*");/)[1]);
+  for(const width of [320,390,430]){
+   const p=await browser.newPage({viewport:{width,height:820},isMobile:true,hasTouch:true});await p.route('**/*',r=>r.abort());
+   await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main id="v877-stage"><section id="sec-mercado">'+savingsMarkup+'</section></main></body></html>');
+   await p.addStyleTag({content:roleCss});await p.addStyleTag({content:savingsLegacy});await p.addStyleTag({content:marketGeometry});
+   for(const [name,pref] of presets){
+    const state=await p.evaluate(({props,dataset,cls})=>{
+     const r=document.documentElement;r.className=cls;Object.assign(r.dataset,dataset);r.dataset.v875View='mercado';r.dataset.v875Market='poupanca';r.setAttribute('data-mobile-foundation-v932860','');for(const [k,v] of Object.entries(props))r.style.setProperty(k,v,'important');
+     const q=s=>document.querySelector(s),c=e=>getComputedStyle(e),b=e=>e.getBoundingClientRect();const cards=[...q('.sv-kpis').children],actions=[...q('.sv-actions').children],outer=q('.savings-reference-v167'),inner=q('#poupDesktopExecutiveV741');
+     return {outer:c(outer).borderTopWidth,inner:c(inner).borderTopWidth,pad:c(inner).paddingTop,head:c(q('.sv-head')).paddingTop,metrics:cards.map(e=>({x:b(e).x,y:b(e).y,w:b(e).width,overflow:e.scrollWidth>e.clientWidth+1})),actions:actions.map(e=>({x:b(e).x,y:b(e).y,w:b(e).width,h:b(e).height})),hidden:c(q('#poupRulesPanelV741')).display,overflow:r.scrollWidth>innerWidth+1};
+    },{...tokens(pref),cls:originalClass});
+    assert.equal(state.outer,'1px');assert.equal(state.inner,'0px');assert.equal(state.pad,'0px');assert.equal(state.head,'0px');
+    assert.ok(state.metrics[0].y===state.metrics[1].y&&state.metrics[0].x<state.metrics[1].x&&state.metrics[2].w>state.metrics[0].w&&state.metrics.every(e=>!e.overflow),JSON.stringify({name,width,state}));
+    assert.ok(state.actions[0].y===state.actions[1].y&&Math.abs(state.actions[0].w-state.actions[1].w)<1&&state.actions.every(e=>e.h>=44),JSON.stringify({name,width,state}));
+    assert.equal(state.hidden,'none');assert.equal(state.overflow,false);
+   }
+   await p.close();
+  }
+  const dp=await browser.newPage();await dp.setContent('<main id="widget" class="widget"><div class="legend"><span><i style="background:#69b7ff"></i><strong>Atual</strong> 23/12/2026</span></div></main>');
+  await dp.addStyleTag({content:'.legend strong{color:#e9f2fb}.legend i{width:16px;height:3px;display:inline-block}'+diCss});
+  assert.equal(await dp.locator('.legend strong').evaluate(e=>getComputedStyle(e).color),'rgb(31, 47, 70)');
+  assert.equal(await dp.locator('.legend i').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(105, 183, 255)');
+  await dp.close();
+  console.log('R355 nested savings, all presets, DI legend/series contrast PASS');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});
