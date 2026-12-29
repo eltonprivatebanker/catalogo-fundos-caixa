@@ -207,3 +207,28 @@ console.log('R344 parallel catalog input and unchanged hash checks PASS');
  assert.match(index,/if\(mobile&&current==='comparador'\)\{window\.__radarComparePrepareR352/);
  console.log('R352 comparator prewarm, single render, new-data refresh and route guard PASS');
  }
+
+ // R353 — theme-bound loader and no loading flash when returning to a ready ranking.
+ {
+ const rank=boot(index,'mobile-ranking-ui-v932887');
+ new vm.Script(rank);
+ const block=rank.slice(rank.indexOf('function release(){'),rank.indexOf('function init(){'));
+ const attrs=new Set(),state={mono:false,fmp:false};
+ let builds=0,renders=0,starts=0,releases=0,closed=0;
+ const snapshot={loaded:true,invalid:false,total:1,eligibleTotal:1,excluded:0,rows:[],period:'12m'};
+ const section={setAttribute:k=>attrs.add(k),removeAttribute:k=>attrs.delete(k)};
+ const ctx={root:{dataset:{v875View:'rankings'}},mq:{matches:true},section,legacy:{},host:null,results:null,ownsScreen:false,activeVisit:false,failedVisit:false,hiddenLegacy:new Map(),lastKey:'',visibleCount:10,frame:0,state,window:{__mobileExclusionsV9328117:{catalog:state},__rankingMobileSnapshotV932887:()=>snapshot},mr128Clear(){},mr151Start(){starts++;},mr151Status(){},hideLegacy(){},restoreLegacy(){releases++;},closeSheet(){closed++;},r323CloseAdvanced(){},syncControls(){},build(){builds++;ctx.host={parentNode:section};ctx.results={childElementCount:1};},render(){renders++;},mr150Code(){},mr208Cdi(){},mr128Fallback(){throw Error('unexpected fallback');},requestAnimationFrame(){return 1;},cancelAnimationFrame(){}};
+ vm.createContext(ctx);vm.runInContext(block,ctx);
+ const go=page=>{ctx.root.dataset.v875View=page;vm.runInContext('run()',ctx);};
+ go('rankings');assert.equal(builds,1);assert.equal(renders,1);assert.ok(attrs.has('data-mr887'));
+ go('catalogo');assert.ok(attrs.has('data-mr887'));assert.equal(releases,0);
+ go('rankings');assert.equal(starts,1,'no second loading state');assert.equal(renders,1,'same ranking unchanged');
+ snapshot.total=2;go('rankings');assert.equal(renders,2,'new data refreshes result');
+ snapshot.loaded=false;go('rankings');assert.equal(attrs.has('data-mr887'),false,'unready data cannot display stale ranking');assert.equal(starts,2);
+ snapshot.loaded=true;go('rankings');assert.ok(attrs.has('data-mr887'));
+ ctx.mq.matches=false;go('rankings');assert.equal(attrs.has('data-mr887'),false);assert.equal(releases,1,'desktop restored');
+ assert.match(index,/#mr128Loading \.mr128-card\{[^}]+background:var\(--radar-surface/);
+ assert.match(index,/#mr128Loading \.r353-preview i\{[^}]+background:var\(--radar-control/);
+ assert.match(index,/if\(mobile&&current==='rankings'\)window\.__radarRankingPrepareR353/);
+ console.log('R353 ranking route, fallback, refresh and semantic loader PASS');
+ }
