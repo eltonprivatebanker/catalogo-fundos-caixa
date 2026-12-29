@@ -5,12 +5,34 @@
 <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
 <meta content="#0a0e17" name="theme-color"/>
 <!-- R342: discover mobile-only startup assets before parsing the large legacy document. -->
-<script id="radar-preload-mobile-core-r342">(()=>{if(!matchMedia("(max-width:820px)").matches)return;const q=new URLSearchParams(location.search);if(q.get("contingencia")==="tecnica")return;for(const href of ["publicacao-seletiva-v934-1.js?v=9370","app-previa-financeira-v932-9-5.js?v=R351"]){const l=document.createElement("link");l.rel="preload";l.as="script";l.href=href;document.head.append(l)}})();</script>
-<link rel="preload" as="style" href="mobile-foundation-v932860.css?v=R357" media="(max-width:820px)">
+<script id="radar-preload-mobile-core-r342">(()=>{if(!matchMedia("(max-width:820px)").matches)return;const q=new URLSearchParams(location.search);if(q.get("contingencia")==="tecnica")return;for(const href of ["publicacao-seletiva-v934-1.js?v=9370","app-previa-financeira-v932-9-5.js?v=R358"]){const l=document.createElement("link");l.rel="preload";l.as="script";l.href=href;document.head.append(l)}})();</script>
+<link rel="preload" as="style" href="mobile-foundation-v932860.css?v=R358" media="(max-width:820px)">
 <link rel="preload" as="style" href="mobile-home-v932861.css?v=932874" media="(max-width:820px)">
 <link rel="preload" as="style" href="mobile-catalog-v932862.css?v=R351" media="(max-width:820px)">
 <link rel="preload" as="script" href="mobile-foundation-r306.js?v=R357" media="(max-width:820px)">
 <link rel="preload" as="script" href="mobile-catalog-v932862.js?v=R351" media="(max-width:820px)">
+<script id="radar-market-snapshot-r358">
+(function(){
+ 'use strict';
+ const mq=matchMedia('(max-width:820px)');
+ if(!mq.matches||!/^https?:$/.test(location.protocol))return;
+ let pending=null,raw=null;
+ const copy=x=>typeof structuredClone==='function'?structuredClone(x):JSON.parse(JSON.stringify(x));
+ window.__radarMarketSnapshotR358=function(){
+  if(!mq.matches)return Promise.reject(Error('mobile only'));
+  if(!pending){
+   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),15000);
+   pending=fetch('./mercado_atual.json',{cache:'no-cache',signal:ctrl.signal,priority:'low'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).then(d=>{
+    if(!d||typeof d.cards!=='object'||!d.atualizado_em)throw Error('Base de mercado inválida');
+    raw=d;return d;
+   }).catch(e=>{pending=null;throw e;}).finally(()=>clearTimeout(timer));
+  }
+  return pending.then(copy);
+ };
+ window.__radarPeekMarketR358=()=>raw;
+ window.__radarMarketSnapshotR358().catch(()=>{});
+})();
+</script>
 <script id="radar-mobile-data-prefetch-r344">
 (()=>{
  if(!matchMedia('(max-width:820px)').matches||location.protocol!=='https:')return;
@@ -1911,7 +1933,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R357" data-date="2026-12-29"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R358" data-date="2026-12-29"/>
 <meta name="radar-desktop-release" content="1.0.0" data-revision="D53" data-date="2026-12-20"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
@@ -2116,11 +2138,11 @@ const modoFinanceiroV934=new URLSearchParams(location.search).get('financeiro');
 const desktopCoreRevisionD05=matchMedia('(min-width:821px)').matches&&!matchMedia('(pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)').matches?'D08':'R237';
 document.documentElement.toggleAttribute('data-d30-catalog',desktopCoreRevisionD05==='D08'&&modoFinanceiroV934!=='anterior');
 if(modoFinanceiroV934==='previa'){
- document.write('<script src="previa-v933-bootstrap.js?v='+ (desktopCoreRevisionD05==='D08'?'D07':'1') +'"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v='+ (desktopCoreRevisionD05==='D08'?'D30.3c-DPERF1-D55-desktop-themes-e3-r5':'R351') +'"><\/script>');
+ document.write('<script src="previa-v933-bootstrap.js?v='+ (desktopCoreRevisionD05==='D08'?'D07':'1') +'"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v='+ (desktopCoreRevisionD05==='D08'?'D30.3c-DPERF1-D55-desktop-themes-e3-r5':'R358') +'"><\/script>');
 }else if(modoFinanceiroV934!=='anterior'){
- document.write('<script src="publicacao-seletiva-v934-1.js?v=9370"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v='+ (desktopCoreRevisionD05==='D08'?'D30.3c-DPERF1-D55-desktop-themes-e3-r5':'R351') +'"><\/script>');
+ document.write('<script src="publicacao-seletiva-v934-1.js?v=9370"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v='+ (desktopCoreRevisionD05==='D08'?'D30.3c-DPERF1-D55-desktop-themes-e3-r5':'R358') +'"><\/script>');
 }else{
- document.write('<script defer src="app-v932-8-31-executive.js?v='+ (desktopCoreRevisionD05==='D08'?'D28-desktop-themes-e3-r5':'R348') +'"><\/script>');
+ document.write('<script defer src="app-v932-8-31-executive.js?v='+ (desktopCoreRevisionD05==='D08'?'D28-desktop-themes-e3-r5':'R358') +'"><\/script>');
 }
 </script>
 
@@ -9157,6 +9179,10 @@ html[data-radar-native] .radar-ref{display:block!important;white-space:nowrap;fo
   async function fetchMarket(){
     var urls=location.protocol==='file:'?[BRANCH_JSON]:['./mercado_atual.json',BRANCH_JSON];
     var candidates=[];
+    if(matchMedia('(max-width:820px)').matches&&window.__radarMarketSnapshotR358){
+      try{var mobileSnapshot=await window.__radarMarketSnapshotR358();if(mobileSnapshot.indices_mercado)candidates.push(mobileSnapshot);}catch(e){}
+      urls=[];
+    }
     for(var i=0;i<urls.length;i++){
       try{
         var url=urls[i]+(urls[i].indexOf('?')===-1?'?':'&')+'goldv865='+Date.now();
@@ -13613,15 +13639,25 @@ function init(){
  let queued=false;
  function sync(){
   queued=false;
-  const current=read(meta,'[data-v860-meta-current]');
-  const month=read(monthly,'#ipcaResumoUltimoV250');
-  const status=read(gauge,'.iv-gauge-message');
+  const card=matchMedia('(max-width:820px)').matches?window.__radarPeekMarketR358?.()?.cards?.ipca:null;
+  const valid=v=>typeof v==='number'&&Number.isFinite(v);
+  const fmt=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2,signDisplay:'exceptZero'})+'%';
+  const current=valid(card?.acum_12m)?fmt(card.acum_12m):read(meta,'[data-v860-meta-current]');
+  const month=valid(card?.ultimo_mes)?fmt(card.ultimo_mes):read(monthly,'#ipcaResumoUltimoV250');
+  let status=read(gauge,'.iv-gauge-message'),tone=meta.dataset.ivStatus||'';
+  if(card&&[card.acum_12m,card.meta_inferior,card.meta_central,card.meta_superior].every(valid)){
+   const v=card.acum_12m,lo=card.meta_inferior,mid=card.meta_central,hi=card.meta_superior;
+   tone=v>hi+.0001?'above':v<lo-.0001?'below':'within';
+   const diff=tone==='above'?v-hi:tone==='below'?lo-v:Math.abs(v-mid);
+   const delta=diff.toFixed(2).replace('.',',')+' p.p.';
+   status=tone==='above'?'Acima do teto da meta (+'+delta+')':tone==='below'?'Abaixo do piso da meta (−'+delta+')':diff<.005?'Na meta central':'Dentro da faixa de tolerância';
+  }
   write('current',current);write('monthly',month);
-  write('date',read(monthly,'#ipcaResumoUltimoDataV250'));
-  write('target',read(meta,'[data-v860-meta-target]'));
-  write('upper',read(meta,'#ivMetaUpperV932811'));
+  write('date',card?.label_mes||read(monthly,'#ipcaResumoUltimoDataV250'));
+  write('target',valid(card?.meta_central)?card.meta_central.toFixed(2).replace('.',',')+'%':read(meta,'[data-v860-meta-target]'));
+  write('upper',valid(card?.meta_superior)?card.meta_superior.toFixed(2).replace('.',',')+'%':read(meta,'#ivMetaUpperV932811'));
   write('status',current==='—'?'Aguardando dados':status==='—'?'Situação em atualização':status);
-  overview.dataset.status=current==='—'?'':(meta.dataset.ivStatus||'');
+  overview.dataset.status=current==='—'?'':tone;
   meta.querySelectorAll('#econSparkMetaV367 .iv-caption:not(.iv-data-warning)').forEach(note=>{
    if(note.textContent.trim()==='Meta e faixa vigentes como referência visual; antes de jan/2025 o regime era anual.')note.classList.add('iv58-method-note');
   });
@@ -13823,7 +13859,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 
 <!-- V932.8.60: camada mobile independente; desktop continua V932.8.59. -->
-<link rel="stylesheet" href="mobile-foundation-v932860.css?v=R357" media="(max-width:820px)">
+<link rel="stylesheet" href="mobile-foundation-v932860.css?v=R358" media="(max-width:820px)">
 <link rel="stylesheet" href="mobile-home-v932861.css?v=932874" media="(max-width:820px)">
 <script id="mobile-foundation-loader-v932860">
 (function(){
@@ -18661,7 +18697,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  function sync(){
   var on=active(),currency=root.dataset.monthlyUsCurrencyV632==='brl'?'brl':'usd';
   var model=on&&window.__marketSummaryR144?window.__marketSummaryR144(period,currency):null;
-  if(!model){host.hidden=true;root.removeAttribute('data-r144-periods');return;}
+  if(!on){host.hidden=true;root.removeAttribute('data-r144-periods');return;}
+  buttons.forEach(function(b,key){var p=String(key===period);if(b.getAttribute('aria-pressed')!==p)b.setAttribute('aria-pressed',p);});
+  root.setAttribute('data-r144-periods','');host.hidden=false;
+  if(!model){
+   Object.values(ids).forEach(function(id){var article=document.getElementById(id)?.parentElement;if(!article)return;var n=article.querySelector('.r144-value');if(!n){n=document.createElement('strong');n.className='r144-value';article.appendChild(n);}setText(n,'—');n.dataset.tone='neutral';});
+   return;
+  }
   var nodes=Object.entries(ids).map(function(pair){return [pair[0],document.getElementById(pair[1])];});
   if(nodes.some(function(pair){return !pair[1]?.parentElement;}))return;
   buttons.forEach(function(b,key){var p=String(key===period);if(b.getAttribute('aria-pressed')!==p)b.setAttribute('aria-pressed',p);});
@@ -18687,10 +18729,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   root.setAttribute('data-r144-periods','');host.hidden=false;
  }
  var frame=0;function queue(){if(!frame)frame=requestAnimationFrame(function(){frame=0;sync();});}
- new MutationObserver(queue).observe(html,{attributes:true,attributeFilter:['data-v875-view','data-v875-market']});
+ new MutationObserver(sync).observe(html,{attributes:true,attributeFilter:['data-v875-view','data-v875-market']});
  new MutationObserver(queue).observe(root,{attributes:true,attributeFilter:['data-monthly-us-currency-v632']});
  window.addEventListener('market-summary-r144-ready',queue);mq.addEventListener('change',queue);window.addEventListener('pageshow',queue);document.addEventListener('elton:market-data-refresh',queue);
- queue();
+ sync();
 })();
 </script>
 

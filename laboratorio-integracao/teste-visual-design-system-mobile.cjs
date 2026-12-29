@@ -650,7 +650,7 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
     },{...tokens(pref),name});
     if(width<820){
      assert.ok(state.touch.every(e=>e.height>=44&&e.top==='5px'&&e.radius==='8px'),JSON.stringify({name,width,state}));
-     assert.ok(state.cards.every(e=>e.radius==='12px'&&e.bg===state.surface&&e.pad===(width<359?'8px':'12px')),JSON.stringify({name,width,state}));
+     assert.ok(state.cards.every(e=>e.radius==='12px'&&e.bg===state.surface&&e.pad===(width<359?'8px':'10px')),JSON.stringify({name,width,state}));
      assert.equal(state.value,'16px');assert.equal(state.metric,'8px');assert.equal(state.selected,state.expected);assert.equal(state.overflow,false);
     }else{assert.ok(state.cards.every(e=>e.radius!=='12px'));assert.ok(state.touch.every(e=>e.radius!=='8px'));}
    }

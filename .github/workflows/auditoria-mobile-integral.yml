@@ -1,7 +1,7 @@
 name: Radar mobile - auditoria visual integral
 on:
   push:
-    branches: [mobile-r356-design-system, mobile-r357-stability]
+    branches: [mobile-r356-design-system, mobile-r357-stability, mobile-r358-market-snapshot]
   pull_request:
     branches: ['Testes-da-versão-01']
   workflow_dispatch:
@@ -32,6 +32,11 @@ jobs:
         run: node laboratorio-integracao/auditoria-mobile-integral.cjs
         env:
           RADAR_WIDTH: ${{ matrix.width }}
+          RADAR_BASE: http://127.0.0.1:8765/catalogo-fundos-caixa/
+      - name: Mercado com base armazenada e rede atrasada
+        if: matrix.width == 390
+        run: node laboratorio-integracao/teste-mercado-mobile-r358.cjs
+        env:
           RADAR_BASE: http://127.0.0.1:8765/catalogo-fundos-caixa/
       - uses: actions/upload-artifact@v4
         if: always()

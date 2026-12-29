@@ -569,11 +569,7 @@ async function recarregarCdiPeriodosV230(){
   if(cdiRefreshPromiseV230) return cdiRefreshPromiseV230;
 
   cdiRefreshPromiseV230 = (async () => {
-    const url = BASE_URL + 'mercado_atual.json?v=market-cdi-v230-' + Date.now();
-    const response = await fetch(url, { cache: 'no-store' });
-    if(!response.ok) throw new Error(`HTTP ${response.status} ao carregar mercado_atual.json`);
-
-    const raw = await response.json();
+    const raw = matchMedia('(max-width:820px)').matches&&window.__radarMarketSnapshotR358 ? await window.__radarMarketSnapshotR358() : await (async()=>{const url=BASE_URL+'mercado_atual.json?v=market-cdi-v230-'+Date.now();const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);return response.json();})();
     const fresco = typeof normalizarMercadoAtual === 'function' ? normalizarMercadoAtual(raw) : raw;
     const cdiFresco = fresco?.cards?.cdi;
 
@@ -2533,8 +2529,8 @@ function atualizarDataHeader(valor,opcoes={}){
 ════════════════════════════════════════════════════ */
 async function carregarMercado(){
   try{
-    const r = await fetch(BASE_URL+'mercado_atual.json?v=market-v230-'+Date.now(), { cache: 'no-store' });
-    const raw = await r.json();
+    const mobileSnapshot=matchMedia('(max-width:820px)').matches&&window.__radarMarketSnapshotR358;
+    const raw = mobileSnapshot ? await mobileSnapshot() : await (async()=>{const r=await fetch(BASE_URL+'mercado_atual.json?v=market-v230-'+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return r.json();})();
 
     // Complementa o mercado_atual.json com o arquivo de índices detalhados,
     // que contém mês fechado, mês atual, ano, 12M, 24M e 36M para dólar,
@@ -8060,6 +8056,8 @@ async function carregarIPCAHistoricoAmpliado(historicoAtual){
     }
   }
 
+  if(matchMedia('(max-width:820px)').matches)return atual;
+
   // 2) Fallback público do BCB/SGS 433: libera os botões 5A e 10A mesmo quando o JSON principal traz só 24M.
   try{
     const controller = new AbortController();
@@ -10259,6 +10257,7 @@ function copomRefreshOfficialV932821(){
      const cached=await fetch(BASE_URL+'copom-comunicados-oficiais.json',{cache:'no-store',signal:AbortSignal.timeout(5000)});
      if(cached.ok){copomCommunicationsV932830(await cached.json());buildCopomCalendario();}
    }catch(e){console.warn('[Copom] cache oficial indisponível',e);}
+   if(matchMedia('(max-width:820px)').matches)return;
    try{
      const live=await fetch('https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20',{cache:'no-store',signal:AbortSignal.timeout(8000)});
      if(live.ok){copomCommunicationsV932830(await live.json());buildCopomCalendario();}
@@ -10436,6 +10435,21 @@ async function iniciarDashboard(){
     }catch(e){}
   };
 
+  let mobileMarketTask=null;
+  const mq358=matchMedia('(max-width:820px)');
+  const loadMarketOnce=()=>{
+    if(!mq358.matches||!window.__radarMarketSnapshotR358)return carregarMercado();
+    if(!mobileMarketTask)mobileMarketTask=carregarMercado().finally(()=>{if(!window.__radarPeekMarketR358?.())mobileMarketTask=null;});
+    return mobileMarketTask;
+  };
+  // Do not make Mercado wait for fund calculations or duplicate the hydration.
+  if(mq358.matches&&window.__radarMarketSnapshotR358){
+    const root=document.documentElement;
+    const onMarket=()=>{if(root.dataset.v875View==='mercado'){observer358.disconnect();loadMarketOnce();}};
+    const observer358=new MutationObserver(onMarket);
+    observer358.observe(root,{attributes:true,attributeFilter:['data-v875-view']});
+    onMarket();
+  }
   try{
     /* Principal: dados locais do catálogo não podem esperar endpoints externos. */
     await Promise.all([
@@ -10454,11 +10468,10 @@ async function iniciarDashboard(){
     /* Indicadores e gráficos rodam em segundo plano. Se algum endpoint atrasar,
        a lista de fundos continua disponível. */
     async function carregarIndicadoresEmBackground(){
-      await etapa('carregarMercado', carregarMercado);
+      await etapa('carregarMercado', loadMarketOnce);
       await etapa('carregarCDIPeriodos', carregarCDIPeriodos);
       await etapa('carregarIPCAPeriodos', carregarIPCAPeriodos);
-      etapa('carregarDolarDia', carregarDolarDia);
-      etapa('carregarPTAXDiarioAno', carregarPTAXDiarioAno);
+      if(!mq358.matches){etapa('carregarDolarDia', carregarDolarDia);etapa('carregarPTAXDiarioAno', carregarPTAXDiarioAno);}
       await etapa('carregarPTAXHistorico', carregarPTAXHistorico);
 
       // The validated CDI ratios are from the catalog snapshot; avoid resetting a mobile user's page/selection on auxiliary completion.
@@ -14034,7 +14047,7 @@ async function sharePainelMercado(){
 
   async function carregarMercadoAtual(){
     if(cache.mercado) return cache.mercado;
-    cache.mercado = await carregarJsonDoRepo('mercado_atual.json');
+    cache.mercado = matchMedia('(max-width:820px)').matches&&window.__radarMarketSnapshotR358 ? await window.__radarMarketSnapshotR358() : await carregarJsonDoRepo('mercado_atual.json');
     if(typeof repararSelicMercadoV667 === 'function') cache.mercado = repararSelicMercadoV667(cache.mercado);
     return cache.mercado;
   }
@@ -14083,7 +14096,7 @@ async function sharePainelMercado(){
     }
 
     // Fallback BCB mais simples: últimos N registros da série 433, sem parâmetro de data.
-    if(base.length < range){
+    if(base.length < range&&!matchMedia('(max-width:820px)').matches){
       try{
         const qtd = Math.max(120, range);
         const arr = await fetchJson(`https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados/ultimos/${qtd}?formato=json`);
@@ -14201,7 +14214,7 @@ async function sharePainelMercado(){
     }
 
     // Fallback BCB: série 432 = meta Selic definida pelo Copom. Pode vir diária; normalizarSelic compacta mudanças.
-    if(base.length < 20){
+    if(base.length < 20&&!matchMedia('(max-width:820px)').matches){
       try{
         const arr = await fetchJson('https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json&dataInicial=01/01/1999');
         const norm = normalizarSelic(arr);
