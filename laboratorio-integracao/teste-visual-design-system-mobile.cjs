@@ -729,5 +729,44 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    for(const [name,pref] of presets){await apply361(pref);titleState=await titleStyle();assert.equal(titleState.ink,hexRGB(titleState.expected),name);assert.equal(titleState.opacity,'1');}
    await p.close();console.log('R361 initial CDI contrast, official Copom readiness, stable metrics',width,'PASS');
   }
+
+  // R362 — real mobile SVG renderer with a staircase of six distinct rates,
+  // duplicate daily/meeting records, long ranges and dense custom periods.
+  for(const width of [320,390,430]){
+   const p=await browser.newPage({viewport:{width,height:820},isMobile:true,hasTouch:true});
+   await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main id="v877-stage"><section id="sec-graficos"><div id="mobileSelicV400"><div id="econSparkSelicV367"></div></div></section></main></body></html>');
+   await p.evaluate(cls=>{const r=document.documentElement;r.className=cls;r.dataset.v875View='mercado';r.dataset.v875Market='selic';r.setAttribute('data-mobile-foundation-v932860','');},originalClass);
+   await p.addStyleTag({content:firstPaint361});await p.addStyleTag({content:roleCss});
+   await p.addStyleTag({content:'#selic109Chart svg{display:block;width:100%;height:auto} #selic109Chart{max-width:100%;padding:8px;box-sizing:border-box}'});
+   await p.evaluate(()=>{
+    window._dataKeyHojeLocal=()=> '2026-12-29';
+    const rows=[['2026-01-01',15],['2026-01-28',15],['2026-03-18',14.75],['2026-04-29',14.5],['2026-06-17',14.25],['2026-08-05',14],['2026-09-16',13.75],['2026-12-09',13.75]].map(([d,_valor])=>({_dt:new Date(d+'T12:00:00'),_valor}));
+    window.__ECON_DASH_STATE_V378__={range:{selic:'ytd'},selicNorm:rows};
+    window.econSelicVisibleRowsV381=r=>r;
+    window.rows362=rows;
+   });
+   const apply=async pref=>p.evaluate(({props,dataset})=>{const r=document.documentElement;Object.assign(r.dataset,dataset);for(const [k,v] of Object.entries(props))r.style.setProperty(k,v,'important');},tokens(pref));
+   await apply(presets.find(x=>x[0]==='classic')[1]);
+   await p.addScriptTag({content:rates361});
+   await p.waitForSelector('#selic109Chart .r362-selic-rate-label');
+   const readLabels=()=>p.locator('#selic109Chart svg').evaluate(svg=>{
+    const labels=[...svg.querySelectorAll('.r362-selic-rate-label')].map(e=>{const b=e.getBBox(),s=getComputedStyle(e);return {label:e.textContent,x:b.x,y:b.y,w:b.width,h:b.height,fill:s.fill,opacity:s.opacity};});
+    const theme=getComputedStyle(document.documentElement).getPropertyValue('--radar-text').trim();
+    return {labels,theme,overflow:labels.some(b=>b.x<41||b.x+b.w>311||b.y<7||b.y+b.h>141),overlap:labels.some((a,i)=>labels.slice(i+1).some(b=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y))};
+   });
+   let result=await readLabels();assert.deepEqual(result.labels.map(x=>x.label).sort(),['13,75%','14,00%','14,25%','14,50%','14,75%','15,00%']);assert.equal(result.overlap,false);assert.equal(result.overflow,false);
+   for(const [name,pref] of presets){await apply(pref);result=await readLabels();const expected='rgb('+[1,3,5].map(i=>parseInt(result.theme.slice(i,i+2),16)).join(', ')+')';assert.ok(result.labels.every(x=>x.fill===expected&&x.opacity==='1'),name);}
+   const before=await p.locator('#selic109Read span').textContent();await p.locator('#selic109Chart button').first().evaluate(e=>e.click());assert.notEqual(await p.locator('#selic109Read span').textContent(),before);
+   const setRange=async (range,dense)=>{await p.evaluate(({range,dense})=>{
+    const s=window.__ECON_DASH_STATE_V378__;s.range.selic=range;
+    s.selicNorm=dense?Array.from({length:100},(_,i)=>({_dt:new Date(2016,0,1+i*40,12),_valor:5+(i%17)*.75})):window.rows362;
+    document.getElementById('econSparkSelicV367').textContent=range;
+   },{range,dense});await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));};
+   for(const [range,max] of [['36',6],['60',5],['120',3],['all',3],['custom',3]]){
+    await setRange(range,true);result=await readLabels();assert.ok(result.labels.length>0&&result.labels.length<=max,JSON.stringify({range,result}));assert.equal(result.overlap,false);assert.equal(result.overflow,false);assert.equal(new Set(result.labels.map(x=>x.label)).size,result.labels.length);
+   }
+   await setRange('custom',false);result=await readLabels();assert.equal(result.labels.length,6);assert.equal(result.overlap,false);
+   await p.close();console.log('R362 Selic adaptive labels, bounds, themes and interaction',width,'PASS');
+  }
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});
