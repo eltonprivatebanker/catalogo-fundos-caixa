@@ -59,7 +59,10 @@ const dir='audit-mobile/'+width;fs.mkdirSync(dir,{recursive:true});
       const cards=[...stage.querySelectorAll('article,.rates-reference-v167,.savings-reference-v167,.monthly-comparison-chart-v580,#mr887,.fund-card-mobile,#focus115Panel,.fx-block')].filter(vis).slice(0,100).map(e=>({key:key(e),w:Math.round(r(e).width),radius:c(e).borderRadius,padding:c(e).padding,background:c(e).backgroundColor,border:c(e).borderTopWidth}));
       const status={catalog:root.dataset.r332CatalogData||null,ranking:!!document.querySelector('#rankingsSection[data-mr887]'),loading:[...document.querySelectorAll('#v93286Loading,#mr128Loading,#radarDesktopBootR11')].some(vis)};
       const frames=[...stage.querySelectorAll('iframe')].filter(vis).map(e=>{try{const d=e.contentDocument;return {id:e.id,ready:!!d?.querySelector('#widget'),legend:[...d?.querySelectorAll('.legend strong')||[]].map(x=>({text:x.textContent,color:d.defaultView.getComputedStyle(x).color}))};}catch(_){return{id:e.id,ready:false}}});
-      return {route:root.dataset.v875View,sub:root.dataset.v875Market,preset:root.dataset.radarPreset,viewport:innerWidth,overflow:root.scrollWidth-innerWidth,controls,groups,headings,cards,status,frames};
+      const rgb=x=>x.match(/[\d.]+/g)?.slice(0,3).map(Number);
+      const lum=x=>rgb(x)?.map(v=>{const a=v/255;return a<=.04045?a/12.92:((a+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+      const meetingContrast=[...stage.querySelectorAll('#copom109Panel .r109-copom-card')].filter(vis).flatMap(card=>[...card.querySelectorAll('.r282-copom-date,.cp138-move,.cp138-kind,.cp138-rate')].filter(vis).map(e=>{const a=lum(c(e).color),b=lum(c(card).backgroundColor);return {text:t(e),ratio:Math.round((Math.max(a,b)+.05)/(Math.min(a,b)+.05)*100)/100};}));
+      return {meetingContrast,route:root.dataset.v875View,sub:root.dataset.v875Market,preset:root.dataset.radarPreset,viewport:innerWidth,overflow:root.scrollWidth-innerWidth,controls,groups,headings,cards,status,frames};
      }));
      await p.screenshot({path:dir+'/'+theme+'-'+path+'.png',fullPage:width===390&&theme==='classic',timeout:15000,animations:'disabled'});
      console.log('AUDIT '+JSON.stringify({width,theme,path,viewport:report.viewport,overflow:report.overflow,controls:report.controls.length,smallTargets:report.controls.filter(x=>!x.disabled&&x.touch<44).length,groups:report.groups.map(g=>({key:g.key,face:[...new Set(g.controls.map(x=>x.face))],font:[...new Set(g.controls.map(x=>x.font))]})),status:report.status,frames:report.frames}));
@@ -67,6 +70,7 @@ const dir='audit-mobile/'+width;fs.mkdirSync(dir,{recursive:true});
     if(!report.error){
       report.violations=[];
       if(report.overflow>1)report.violations.push('overflow '+report.overflow);
+      for(const x of report.meetingContrast||[])if(!Number.isFinite(x.ratio)||x.ratio<4.5)report.violations.push('meeting contrast '+x.text+' '+x.ratio);
       for(const group of report.groups){
        if(group.key==='mc335Periods')continue; // span face; audited separately via CSS
        for(const control of group.controls){
