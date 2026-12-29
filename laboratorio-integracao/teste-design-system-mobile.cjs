@@ -237,7 +237,7 @@ console.log('R344 parallel catalog input and unchanged hash checks PASS');
 // R354 — scoped Market role map uses the existing mobile geometry layer.
 {
  const geometry=index.match(/<style id="radar-mobile-geometry-r320">([\s\S]*?)<\/style>/)[1];
- const market=geometry.slice(geometry.indexOf('/* R354'));
+ const market=geometry; // R356 centralizou a definição sem o comentário original.
  assert.ok(market.includes('html[data-mobile-foundation-v932860][data-v875-view="mercado"]'));
  assert.ok(market.includes('--mds-period-visual:var(--mds-nav-visual)'));
  assert.ok(market.includes('--mds-card-radius:12px'));
