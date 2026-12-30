@@ -800,6 +800,39 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    await p.close();console.log('R363 real Selic extremes, intermediate dates and bounds',width,'PASS');
   }
 
+
+  // R371 — a mobile Mercado route must not settle below all real content,
+  // even when a legacy render reserves extra page height or restores stale Y.
+  // The actual router owns fresh navigation and preserves valid history positions.
+  {
+   const router=index.match(/<script id="v875-router">([\s\S]*?)<\/script>/)[1];
+   const guard=router.slice(router.indexOf('var marketFrameR371='),router.indexOf('// V881:'));
+   for(const width of [320,390,430,1200]){
+    const mobile=width<=820;
+    const p=await browser.newPage({viewport:{width,height:720},isMobile:mobile,hasTouch:mobile});
+    await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0}#v877-stage{display:block;min-height:3500px}#v875-market-menu,#v932812RateNav{height:60px}#sec-mercado{min-height:1800px}.rates-reference-v167{height:800px}#mobileSelicV400{height:500px}#radarMarketDatesR243{height:50px}#mf860Nav{position:fixed;bottom:0;left:0;right:0;height:70px;background:white}</style></head><body><div id="v877-stage"><div id="v875-market-menu">Mercado</div><div id="v932812RateNav">Selic e CDI</div><section id="sec-mercado"><div class="rates-reference-v167">Taxas vigentes</div></section><section id="sec-graficos"><article id="mobileSelicV400">Histórico da Selic</article></section><div id="radarMarketDatesR243">Datas e fontes</div></div><nav id="mf860Nav">Mercado</nav></body></html>');
+    await p.evaluate(()=>document.documentElement.dataset.r332Interface='ready');
+    await p.addScriptTag({content:"var mobileHistoryMq=matchMedia('(max-width:820px)'),current='mercado',sub='selic',mobileRestoring=false;function by(id){return document.getElementById(id)}function keepIsolation(){}function v879Market(){}"+guard+";bindMarketViewportR371();"});
+    const waitFrames=()=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(r)))));
+    await p.evaluate(()=>{window.scrollTo(0,300);});await p.waitForTimeout(230);
+    assert.equal(await p.evaluate(()=>Math.round(scrollY)),300,'valid reading position must not move');
+    // A long, now empty tail is left by the old panel.
+    await p.evaluate(()=>window.scrollTo(0,3000));await p.waitForTimeout(280);
+    const y=await p.evaluate(()=>scrollY);
+    if(mobile){assert.ok(y<2600&&y>=1600,'empty viewport repaired: '+y);}
+    else assert.ok(y>=2700,'desktop unaffected: '+y);
+    // On fresh navigation a late legacy scroll is superseded before paint.
+    await p.evaluate(()=>{settleMarketNavigationR371(true);window.scrollTo(0,300);});await waitFrames();
+    assert.equal(await p.evaluate(()=>Math.round(scrollY)),mobile?0:300);
+    // Back restores a valid Y and a gesture cancels any queued fresh reset.
+    await p.evaluate(()=>{settleMarketNavigationR371(false);window.scrollTo(0,450);});await waitFrames();
+    assert.equal(await p.evaluate(()=>Math.round(scrollY)),450);
+    await p.evaluate(()=>{settleMarketNavigationR371(true);window.dispatchEvent(new Event('pointerdown'));window.scrollTo(0,500);});await waitFrames();
+    assert.equal(await p.evaluate(()=>Math.round(scrollY)),500);
+    await p.close();console.log('R371 mobile Mercado late scroll, empty viewport and history isolation',width,'PASS');
+   }
+  }
+
   // R370 — five mobile periods, true rolling 12 months, responsive isolation.
   {
    const controls=index.match(/<div aria-label="Período da Selic meta" class="econ-dash-range-v378" role="group">[\s\S]*?<\/div>/)[0];

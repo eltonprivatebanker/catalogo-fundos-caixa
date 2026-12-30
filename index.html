@@ -1900,7 +1900,7 @@ function reconcileMobileInterface(){
  if(mobileInterfaceReady()||(mobileUiWasReady&&root.hasAttribute('data-mobile-foundation-v932860')&&document.getElementById('mf860Nav')&&document.getElementById('mf860Header'))){
   root.dataset.r332Interface='ready';mobilePendingSince=0;mobileUiWasReady=true;
   if(message)message.hidden=true;if(retry)retry.hidden=true;
-  if(!released)release('interface-mobile-pronta');else if(n)n.hidden=true;
+  if(!released)release('interface-mobile-pronta');else{root.classList.remove('v93286-boot');if(n)n.hidden=true;}
   return;
  }
  if(!mobilePendingSince)mobilePendingSince=Date.now();
@@ -2059,7 +2059,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R367" data-date="2026-12-30"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R371" data-date="2026-12-30"/>
 <meta name="radar-desktop-release" content="1.0.0" data-revision="D53" data-date="2026-12-20"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
@@ -9944,6 +9944,7 @@ html[data-radar-native] .radar-ref{display:block!important;white-space:nowrap;fo
   }
   // R184: mesmo ponto de partida nas abas mobile; voltar do navegador continua restaurando a posição.
   if(mobile){
+   settleMarketNavigationR371(Boolean(updateUrl&&(changed||updateUrl==='initial')));
    if(previousPage!==current){var dates=document.querySelector('#mf860Header .mf139-market-dates');if(dates)dates.open=false;}
    if(changed||updateUrl==='initial')window.scrollTo({top:0,left:0,behavior:'instant'});
   }else if(current==='mercado'){
@@ -10011,6 +10012,79 @@ html[data-radar-native] .radar-ref{display:block!important;white-space:nowrap;fo
   var title=root.querySelector(':scope > .section-title');
   if(title)v879Show(title,sub==='indicadores','flex');
   v879Show(by('closedMonthLaunch'),false,'none');
+ }
+
+ // R371 — mobile Mercado: settle route visibility and scrolling after the
+ // legacy renderers, and repair an empty viewport if a shorter panel replaces
+ // a longer one (including history, resume and Android viewport changes).
+ // Normal scrolling, saved valid history positions and desktop stay intact.
+ var marketFrameR371=0,marketTimerR371=0,marketResetR371=false;
+ function marketSurfaceRectsR371(){
+  var stage=by('v877-stage');if(!stage)return [];
+  var nodes=Array.from(stage.children).filter(function(el){
+   // For Selic/Poupança measure the actual data cards, not a legacy wrapper's
+   // reserved height. The title, navigation and dates are also valid content.
+   return el.id!=='v93285MobileNotice'&&!(sub==='selic'&&['sec-mercado','sec-graficos'].includes(el.id))&&!(sub==='poupanca'&&el.id==='sec-mercado');
+  });
+  if(sub==='selic')nodes.push(...stage.querySelectorAll('#sec-mercado .rates-reference-v167,#mobileSelicV400'));
+  if(sub==='poupanca')nodes.push(...stage.querySelectorAll('#sec-mercado .savings-reference-v167'));
+  return nodes.filter(function(el){
+   if(el.closest('[hidden],[inert],[aria-hidden="true"]'))return false;
+   var s=getComputedStyle(el);return s.display!=='none'&&s.visibility==='visible'&&Number(s.opacity)>0;
+  }).map(function(el){return el.getBoundingClientRect();}).filter(function(r){return r.width>1&&r.height>1;});
+ }
+ function recoverMarketViewportR371(){
+  marketTimerR371=0;
+  var root=document.documentElement,nav=by('mf860Nav'),viewport=window.visualViewport;
+  if(!mobileHistoryMq.matches||current!=='mercado'||root.dataset.r332Interface!=='ready'||!nav||mobileRestoring||
+     root.hasAttribute('data-mf860-keyboard')||document.querySelector('dialog[open],#comparOverlay.open,#comparPickerOverlay.open')||
+     (viewport&&Math.abs((viewport.scale||1)-1)>.02))return;
+  var y=window.scrollY||0;if(y<=1)return;
+  var top=viewport?.offsetTop||0,navTop=nav.getBoundingClientRect().top;
+  var bottom=Math.min(top+(viewport?.height||window.innerHeight),navTop>top?navTop:window.innerHeight);
+  if(bottom-top<100)return;
+  var rects=marketSurfaceRectsR371();if(!rects.length)return;
+  // If any meaningful surface is on screen, never move the reader.
+  if(rects.some(function(r){return Math.min(r.bottom,bottom)-Math.max(r.top,top)>8;}))return;
+  var first=Math.min(...rects.map(r=>r.top)),last=Math.max(...rects.map(r=>r.bottom));
+  var target=null;
+  if(last<=top+8)target=y+last-bottom+16;
+  else if(first>=bottom-8)target=y+first-top-8;
+  if(target!==null&&Math.abs(target-y)>8)window.scrollTo({top:Math.max(0,target),left:0,behavior:'instant'});
+ }
+ function queueMarketViewportR371(){
+  if(!mobileHistoryMq.matches||current!=='mercado')return;
+  clearTimeout(marketTimerR371);marketTimerR371=setTimeout(recoverMarketViewportR371,120);
+ }
+ function settleMarketNavigationR371(reset){
+  if(marketFrameR371)cancelAnimationFrame(marketFrameR371);
+  clearTimeout(marketTimerR371);marketFrameR371=marketTimerR371=0;marketResetR371=false;
+  if(!mobileHistoryMq.matches||current!=='mercado')return;
+  var route=sub;marketResetR371=reset;
+  marketFrameR371=requestAnimationFrame(function(){
+   marketFrameR371=requestAnimationFrame(function(){
+    marketFrameR371=0;
+    if(!mobileHistoryMq.matches||current!=='mercado'||route!==sub)return;
+    keepIsolation();v879Market();
+    // A fresh tap starts at the top, but never overwrite browser history
+    // restoration or a user gesture that began while the layout settled.
+    if(marketResetR371&&!mobileRestoring)window.scrollTo({top:0,left:0,behavior:'instant'});
+    marketResetR371=false;
+    queueMarketViewportR371();
+   });
+  });
+ }
+ function bindMarketViewportR371(){
+  var stage=by('v877-stage');if(!stage)return;
+  ['pointerdown','touchstart','wheel','keydown'].forEach(function(type){
+   window.addEventListener(type,function(){marketResetR371=false;},{passive:true,capture:true});
+  });
+  window.addEventListener('scroll',queueMarketViewportR371,{passive:true});
+  window.addEventListener('resize',queueMarketViewportR371,{passive:true});
+  window.visualViewport?.addEventListener('resize',queueMarketViewportR371,{passive:true});
+  window.addEventListener('pageshow',function(){if(mobileHistoryMq.matches&&current==='mercado')settleMarketNavigationR371(false);});
+  new MutationObserver(queueMarketViewportR371).observe(document.documentElement,{attributes:true,attributeFilter:['data-r332-interface']});
+  if(window.ResizeObserver)new ResizeObserver(queueMarketViewportR371).observe(stage);
  }
  // V881: a geometria é responsabilidade exclusiva do CSS (sem rAF). 
  window.__v879Diagnostico=function(){
@@ -10112,6 +10186,7 @@ html[data-radar-native] .radar-ref{display:block!important;white-space:nowrap;fo
  function init(){
   createPanels();
   unifyWorkspace();
+  bindMarketViewportR371();
   window.addEventListener('click',clickCapture,true);
   window.__openSourcesV932826=function(mode){navigate('fontes',null,mobileHistoryMq.matches&&mode==='from-overlay'?'from-overlay':true);};
   window.__radarNavigateR220=function(page){if(mobileHistoryMq.matches&&['catalogo','comparador','rankings','mercado'].includes(page))navigate(page,page==='mercado'?'indicadores':null,true);};
