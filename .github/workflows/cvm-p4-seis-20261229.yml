@@ -67,7 +67,7 @@ jobs:
           for month in months:
               for c,days in execute(lambda:download_month(month,cnps),'CVM/'+month).items():
                   for d,values in days.items(): series[c][d].update(values)
-          rates=execute(lambda:load_cdi(date(2025,11,1),date.fromisoformat(day)),'BCB/SGS12')
+          rates=load_cdi(date(2025,11,1),date(2026,12,29)) # mesmo intervalo da coleta original; calculo limitado ao dia 24
           evidence=[]
           for s in sorted(ids):
               a=old[s]; b=new[s]; v=validation[s]; c=candidates[s]
