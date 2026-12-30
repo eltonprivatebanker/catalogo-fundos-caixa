@@ -308,7 +308,30 @@ console.log('R344 parallel catalog input and unchanged hash checks PASS');
  const css=fs.readFileSync('mobile-foundation-v932860.css','utf8');
  assert.match(css,/inset:auto 0 var\(--mf860-viewport-gap,0px\) 0!important/);
  assert.match(css,/--mf860-safe-bottom:calc\(var\(--mf860-nav-height\) \+ var\(--mf860-viewport-gap,0px\)/);
- assert.match(index,/mobile-foundation-v932860\.css\?v=R366/);
- assert.match(index,/mobile-foundation-r306\.js\?v=R366/);
+ assert.match(index,/mobile-foundation-v932860\.css\?v=R367/);
+ assert.match(index,/mobile-foundation-r306\.js\?v=R367/);
  console.log('R366 viewport gap, resize/pan, keyboard and safe reserve PASS');
+ }
+
+ // R367 — reported-zero Android system overlay (observed on a physical Samsung).
+ {
+ const code=foundation.slice(foundation.indexOf('function androidSystemBottomR367('),foundation.indexOf('function disable(){'));
+ const fallback=vm.runInNewContext(code+';androidSystemBottomR367');
+ assert.equal(fallback('Android','',0,false),20);
+ assert.equal(fallback('','Mozilla/5.0 (Linux; Android 16; SM-S911B)',0,false),20);
+ assert.equal(fallback('Android','',16,false),4);
+ assert.equal(fallback('Android','',26,false),0);
+ assert.equal(fallback('Android','',0,true),0);
+ assert.equal(fallback('iOS','iPhone',0,false),0);
+ assert.equal(fallback('Windows','Chrome',0,false),0);
+ const values=new Map(),attrs=new Map();
+ const ctx={root:{clientHeight:820,style:{getPropertyValue:k=>values.get(k),setProperty:(k,v)=>values.set(k,v)},toggleAttribute:(k,v)=>attrs.set(k,v)},nav:{},mq:{matches:true},document:{activeElement:{matches:()=>false}},navigator:{userAgent:'Mozilla/5.0 (Linux; Android 16; SM-S911B)'},window:{innerHeight:820,visualViewport:{height:820,scale:1,offsetTop:0}},viewportGapR366:()=>0};
+ vm.createContext(ctx);vm.runInContext(code+';keyboard()',ctx);
+ assert.equal(values.get('--mf860-system-bottom'),'20px');
+ assert.equal(values.get('--mf860-viewport-gap'),'0px');
+ const css=fs.readFileSync('mobile-foundation-v932860.css','utf8');
+ assert.match(css,/--mf860-safe-inset:max\(env\(safe-area-inset-bottom,0px\),var\(--mf860-system-bottom,0px\)\)/);
+ assert.match(css,/padding:3px 6px calc\(3px \+ var\(--mf860-safe-inset\)\)/);
+ assert.match(index,/bottom:calc\(var\(--mf860-nav-height,56px\) \+ var\(--mf860-safe-inset,env\(safe-area-inset-bottom,0px\)\) \+ var\(--mf860-viewport-gap,0px\) \+ 4px\)/);
+ console.log('R367 Android zero-reported inset, additive reserve and comparison action PASS');
  }

@@ -815,16 +815,16 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
      const modes=[...document.querySelectorAll('.r365-quick-modes button')].map(face),period=face(q('#r144Periods button'));
      const more=q('.r365-quick-more'),date=q('.r254-leader-toggle>small');
      const readNav=()=>{const n=q('#mf860Nav'),rect=n.getBoundingClientRect(),items=[...n.querySelectorAll('a')].filter(a=>getComputedStyle(a).display!=='none').map(a=>({top:a.getBoundingClientRect().top,bottom:a.querySelector('span').getBoundingClientRect().bottom,linkBottom:a.getBoundingClientRect().bottom}));return {top:rect.top,bottom:rect.bottom,height:rect.height,items,clearance:parseFloat(getComputedStyle(q('#topo')).paddingBottom)};};
-     const nav=[];for(const view of ['catalogo','comparador','rankings','mercado']){r.dataset.v875View=view;for(const gap of [0,16]){r.style.setProperty('--mf860-viewport-gap',gap+'px');nav.push({view,gap,...readNav()});}}
+     const nav=[];for(const view of ['catalogo','comparador','rankings','mercado']){r.dataset.v875View=view;for(const [gap,reserve,overlay] of [[0,0,0],[16,0,0],[0,20,16],[16,4,0]]){r.style.setProperty('--mf860-viewport-gap',gap+'px');r.style.setProperty('--mf860-system-bottom',reserve+'px');nav.push({view,gap,reserve,overlay,...readNav()});}}
      r.dataset.v875View='comparador';const moreStyle=getComputedStyle(more),dateStyle=getComputedStyle(date);
      return {modes,period,more:{height:more.getBoundingClientRect().height,background:moreStyle.backgroundColor,color:parse(moreStyle.color).slice(0,3)},date:{color:parse(dateStyle.color).slice(0,3),opacity:dateStyle.opacity},expectedMuted:hex(props['--radar-muted']),expectedAccent:hex(props['--radar-accent']),expectedControl:hex(props['--radar-control']),nav,viewport:innerHeight};
     },tokens(pref));
     for(const mode of state.modes){assert.equal(mode.height,44,name+' '+width+' quick target');assert.equal(mode.top,state.period.top,name+' quick painted inset');assert.equal(mode.font,state.period.font,name+' quick font');assert.equal(mode.border,'0px');}
     assert.deepEqual(state.modes[0].bg,state.period.bg,name+' quick active face');assert.deepEqual(state.modes[0].ink,state.period.ink);assert.deepEqual(state.modes[1].bg,state.expectedControl);
     assert.ok(state.more.height>=44);assert.equal(state.more.background,'rgba(0, 0, 0, 0)');assert.deepEqual(state.more.color,state.expectedAccent);assert.deepEqual(state.date.color,state.expectedMuted);assert.equal(state.date.opacity,'1');
-    for(const n of state.nav){assert.ok(Math.abs(n.bottom-(state.viewport-n.gap))<=1,name+' '+width+' '+JSON.stringify(n));assert.equal(n.items.length,4);assert.ok(n.clearance>=n.height+n.gap-1);for(const a of n.items)assert.ok(a.top>=n.top-1&&a.bottom<=n.bottom+1&&a.linkBottom<=n.bottom+1,name+' clipped nav '+JSON.stringify(n));}
+    for(const n of state.nav){assert.ok(Math.abs(n.bottom-(state.viewport-n.gap))<=1,name+' '+width+' '+JSON.stringify(n));assert.equal(n.items.length,4);assert.ok(n.clearance>=n.height+n.gap-1);for(const a of n.items)assert.ok(a.top>=n.top-1&&a.bottom<=n.bottom-n.overlay+1&&a.linkBottom<=n.bottom-n.overlay+1,name+' clipped nav '+JSON.stringify(n));if(n.reserve)assert.ok(n.height>=56+n.reserve-1,name+' Android reserve missing');}
    }
-   await p.close();console.log('R366 mobile nav and quick segment geometry, all presets',width,'PASS');
+   await p.close();console.log('R367 mobile nav reported-zero Android overlay and quick segment geometry, all presets',width,'PASS');
   }
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});

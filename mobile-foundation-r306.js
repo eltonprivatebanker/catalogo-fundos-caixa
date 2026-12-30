@@ -331,6 +331,14 @@ function viewportGapR366(layoutHeight,viewport,typing){
  if(typing||!viewport||!Number.isFinite(viewport.height)||viewport.height<=0||Math.abs((viewport.scale||1)-1)>.02)return 0;
  return Math.max(0,Math.ceil(layoutHeight-viewport.height-(viewport.offsetTop||0)));
 }
+// R367: Android can expose a zero viewport gap and a zero CSS inset while
+// its system navigation bar still overlaps the bottom. Reserve 20 CSS px in
+// that case; subtract a viewport gap already applied and let CSS max() use
+// a larger reported safe area. Keep this in the nav padding, not a blank strip.
+function androidSystemBottomR367(platform,userAgent,gap,typing){
+ if(typing||!(/android/i.test(String(platform||''))||/android/i.test(String(userAgent||''))))return 0;
+ return Math.max(0,20-Math.max(0,Number(gap)||0));
+}
 function keyboard(){
  if(!mq.matches||!nav)return;
  const focus=document.activeElement;
@@ -339,8 +347,9 @@ function keyboard(){
  const keyboardOpen=!!(typing&&reduced);
  root.toggleAttribute('data-mf860-keyboard',keyboardOpen);
  const height=Math.max(root.clientHeight||0,window.innerHeight||0);
- const gap=viewportGapR366(height,window.visualViewport,keyboardOpen)+'px';
- if(root.style.getPropertyValue('--mf860-viewport-gap')!==gap)root.style.setProperty('--mf860-viewport-gap',gap);
+ const gap=viewportGapR366(height,window.visualViewport,keyboardOpen);
+ const fallback=androidSystemBottomR367(navigator.userAgentData?.platform,navigator.userAgent,gap,keyboardOpen);
+ for(const [key,value] of [['--mf860-viewport-gap',gap],['--mf860-system-bottom',fallback]])if(root.style.getPropertyValue(key)!==value+'px')root.style.setProperty(key,value+'px');
 }
 function disable(){
  if(originalDocNote!==null){const note=document.getElementById('mc871DocNote');if(note)note.textContent=originalDocNote;originalDocNote=null;}
@@ -352,7 +361,7 @@ function disable(){
  observer?.disconnect();sourceObserver?.disconnect();observer=sourceObserver=null;
  marketDates?.remove();marketDates=null;marketDatesRoute='';
  nav?.remove();header?.remove();nav=header=null;
- root.removeAttribute('data-mobile-foundation-v932860');root.removeAttribute('data-mf860-keyboard');root.style.removeProperty('--mf860-viewport-gap');
+ root.removeAttribute('data-mobile-foundation-v932860');root.removeAttribute('data-mf860-keyboard');root.style.removeProperty('--mf860-viewport-gap');root.style.removeProperty('--mf860-system-bottom');
 }
 function enable(){
  if(!mq.matches){disable();return;}
@@ -406,6 +415,12 @@ function openAboutR182(){
   let taps=0,lastTap=0;
   const technical=q('.ra198-technical-toggle'),techValues=q('.ra196-tech-values');
   function setTechnical(open){
+   if(open&&typeof nav!=='undefined'&&nav){
+    let row=techValues.querySelector('[data-r367-safe]');
+    if(!row){row=document.createElement('div');row.className='ra182-tech';row.dataset.r367Safe='';row.append(document.createElement('span'),document.createElement('strong'));row.firstElementChild.textContent='Margem inferior';techValues.append(row);}
+    const inset=Math.max(0,Math.round(parseFloat(getComputedStyle(nav).paddingBottom)||0)-3),gap=parseFloat(root.style.getPropertyValue('--mf860-viewport-gap'))||0;
+    row.lastElementChild.textContent=(inset+gap)+' px';
+   }
    if(open&&window.__radarMobileStartupR343){
     const metrics=window.__radarMobileStartupR343;
     for(const [key,label] of [['interfaceMs','Interface pronta'],['commercialMs','Bases iniciais recebidas'],['validationMs','Dados financeiros validados'],['listMs','Lista montada'],['catalogMs','Catálogo pronto']]){
