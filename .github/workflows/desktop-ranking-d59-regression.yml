@@ -1,0 +1,41 @@
+name: D59 ranking desktop toolbar alignment
+on:
+  push:
+    branches: [desktop-ranking-alinhamento-d59-20261230]
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --check app-previa-financeira-v932-9-5.js
+          npm install --prefix /tmp/radar-d58 playwright
+          /tmp/radar-d58/node_modules/.bin/playwright install chromium
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/radar-d58-http.log 2>&1 &
+          NODE_PATH=/tmp/radar-d58/node_modules node <<'JS'
+          const {chromium}=require('playwright');const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            try{
+              for(const theme of ['caixa-light','caixa-dark','private']){
+                const ctx=await browser.newContext({viewport:{width:1600,height:1000},permissions:['clipboard-read','clipboard-write']});
+                await ctx.addInitScript(t=>{localStorage.setItem('radar-desktop-appearance-v1',t);},theme);
+                const p=await ctx.newPage();await p.goto('http://127.0.0.1:8765/#rankings',{waitUntil:'domcontentloaded',timeout:90000});
+                await p.waitForFunction(()=>window.__RANKING_DETAIL_STATE_V793?.rows?.length>0&&document.querySelector('#rankingGrid .d57-cnpj'),{},{timeout:90000});
+                await p.evaluate(()=>{let e=document.querySelector('#rankingViewSelectV790');e.value='geral';e.dispatchEvent(new Event('change',{bubbles:true}));});
+                await p.waitForSelector('[data-d57-page=next]:not(:disabled)');
+                const info=await p.evaluate(()=>{const f=document.querySelector('.d57-ranking-pagination'),b=document.querySelector('.ranking-v685-board'),t=document.querySelector('.d58-ranking-size'),a=f.querySelector('[aria-current=page]'),r=f.querySelector('.d57-ranking-range');return {theme:document.documentElement.getAttribute('data-desktop-theme'),footer:getComputedStyle(f).backgroundColor,range:getComputedStyle(r).color,active:getComputedStyle(a).backgroundColor,activeInk:getComputedStyle(a).color,selector:getComputedStyle(t.querySelector('select')).color,statusRight:document.querySelector('.d58-ranking-top>.r930-results').getBoundingClientRect().right,statusLeft:document.querySelector('.d58-ranking-top>.r930-results').getBoundingClientRect().left,selectLeft:t.getBoundingClientRect().left,selectRight:t.getBoundingClientRect().right,toolbarRight:document.querySelector('.d58-ranking-top').getBoundingClientRect().right,top:t.getBoundingClientRect().bottom,table:b.getBoundingClientRect().top,foot:f.getBoundingClientRect().top,tableBottom:b.getBoundingClientRect().bottom};});
+                console.log(theme,JSON.stringify(info));assert.equal(info.footer,'rgba(0, 0, 0, 0)');assert.ok(info.top<=info.table+1);assert.ok(info.statusLeft<info.selectLeft);assert.ok(info.statusRight<=info.selectLeft+1);assert.ok(Math.abs(info.selectRight-info.toolbarRight)<=2);assert.ok(info.foot>=info.tableBottom-1);if(theme==='caixa-light'){assert.equal(info.theme,theme);assert.equal(info.active,'rgb(0, 59, 255)');assert.equal(info.activeInk,'rgb(255, 255, 255)');assert.equal(info.range,'rgb(78, 93, 120)');}
+                const rows=p.locator('#rankingGrid tr[data-ranking-row-v793]');assert.equal(await rows.count(),10);
+                await p.locator('[data-d57-page="3"]').click();await p.waitForFunction(()=>window.__RANKING_DETAIL_STATE_V793.offset===20);assert.equal(await rows.first().locator('[aria-label="Posição 21"]').count(),1);
+                await p.locator('[data-d57-size]').selectOption('5');await p.waitForFunction(()=>window.__RANKING_DETAIL_STATE_V793.rows.length===5);assert.equal(await rows.count(),5);
+                const cnpj=rows.first().locator('[data-d57-cnpj]');const raw=await cnpj.getAttribute('data-r932817-copy');await cnpj.click();await p.waitForFunction(()=>document.querySelector('[data-d57-cnpj][data-copied=true]'));assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),raw);
+                await p.locator('[data-d57-size]').selectOption('0');await p.waitForFunction(()=>window.__RANKING_DETAIL_STATE_V793.rows.length>25);assert.equal(await p.locator('.d57-ranking-pagination').count(),0);
+                console.log(theme,'passed, all',await rows.count());await ctx.close();
+              }
+              const m=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});await m.goto('http://127.0.0.1:8765/#rankings',{waitUntil:'domcontentloaded',timeout:90000});await m.waitForFunction(()=>document.documentElement.hasAttribute('data-mobile-foundation-v932860'),{},{timeout:90000});assert.equal(await m.locator('[data-d57-size]:visible').count(),0);assert.equal(await m.locator('.d57-ranking-pagination:visible').count(),0);console.log('Mobile unchanged');
+            }finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
