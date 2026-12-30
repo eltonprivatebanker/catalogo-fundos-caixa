@@ -3572,3 +3572,25 @@
     }
   }
 }
+
+/* D56 — cotas observadas e publicadas: cor semântica, inclusive no tema padrão.
+   A data não muda o contraste; manter a distinção de referência sem opacidade. */
+@media (min-width: 821px) and (not ((pointer: coarse) and (orientation: landscape) and (max-width: 1024px) and (max-height: 600px))) {
+  @layer radarDesktopThemePriority {
+    html[data-d06-desktop]:not([data-mobile-foundation-v932860]) #sec-fundos .v9352-quote {
+      color: var(--dt-text,var(--d08-ink,#e2e8f0)) !important;
+      opacity: 1 !important;
+    }
+    html[data-d06-desktop]:not([data-mobile-foundation-v932860]) #sec-fundos .v9352-quote > strong {
+      color: var(--dt-text,var(--d08-ink,#e2e8f0)) !important;
+      opacity: 1 !important;
+    }
+    html[data-d06-desktop]:not([data-mobile-foundation-v932860]) #sec-fundos :is(.v9352-quote > span,.v9352-series-label) {
+      color: var(--dt-accent-ink,var(--d08-accent,#e5a93c)) !important;
+      opacity: 1 !important;
+    }
+    html[data-d06-desktop]:not([data-mobile-foundation-v932860]) #sec-fundos .v9352-detail {
+      border-color: var(--dt-border,var(--d08-border,#293447)) !important;
+    }
+  }
+}
