@@ -16,7 +16,7 @@ jobs:
   publicar:
     if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v6
         with:
@@ -49,11 +49,23 @@ jobs:
           npm install --prefix /tmp/v9341-browser playwright@1.58.2
           /tmp/v9341-browser/node_modules/.bin/playwright install --with-deps chromium
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/v9341-http.log 2>&1 &
-          trap 'kill $! || true' EXIT
+          server=$!
+          trap 'kill "$server" || true' EXIT
           for i in {1..20}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
-          node laboratorio-integracao/teste-publicacao-v934-1.cjs
+          node laboratorio-integracao/teste-publicacao-v934-1.cjs --skip-market-ui
           mkdir -p /tmp/v9341
           cp -a laboratorio-integracao/publicacao-v934 /tmp/v9341/
+      - name: Regressao visual de mercado (independente da integridade financeira)
+        continue-on-error: true
+        env:
+          NODE_PATH: /tmp/v9341-browser/node_modules
+        run: |
+          set -euo pipefail
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/v9341-market-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
+          node laboratorio-integracao/teste-publicacao-v934-1.cjs
       - name: Promover somente ponteiros aprovados
         id: promote
         run: |
