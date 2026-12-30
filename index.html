@@ -2047,7 +2047,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R363" data-date="2026-12-29"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R364" data-date="2026-12-29"/>
 <meta name="radar-desktop-release" content="1.0.0" data-revision="D53" data-date="2026-12-20"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
@@ -16483,7 +16483,7 @@ function selicPlateauLabels362(rows,range,x,y,fmt,bounds){
  function hitsCurve(box){return curve.some(function(c){return intersects(box,{l:Math.min(c[0],c[2])-.9,r:Math.max(c[0],c[2])+.9,t:Math.min(c[1],c[3])-.9,b:Math.max(c[1],c[3])+.9},1);});}
  for(var p of priority){
   if(!p||seen.has(p)||(!short&&usedValues.has(p.value)))continue;seen.add(p);
-  var label=fmt(p.value),half=label.length*3.45+1,yy=y(p.value),a=x(p.start),b=x(p.end),middle=(a+b)/2;
+  var label=fmt(p.value),half=long?label.length*3.8+2:label.length*3.45+1,yy=y(p.value),a=x(p.start),b=x(p.end),middle=(a+b)/2;
   // Keep the text associated with its own horizontal segment. A label may
   // extend beyond a short plateau but cannot cover another segment or label.
   var centers=[middle,a+(b-a)*.25,a+(b-a)*.75,...(long?[middle-12,middle+12,middle-24,middle+24,middle-36,middle+36]:[])].map(v=>Math.max(bounds.left+half,Math.min(bounds.right-half,v)));
