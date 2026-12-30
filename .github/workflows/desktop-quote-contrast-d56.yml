@@ -56,7 +56,7 @@ jobs:
               const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
               await mobile.goto('http://127.0.0.1:8765/index.html#catalogo',{waitUntil:'domcontentloaded'});
               await mobile.waitForFunction(()=>window.__radarNativeBridgeV9369?.total===210,{},{timeout:90000});
-              assert.equal(await mobile.evaluate(()=>matchMedia(document.querySelector('#radarDesktopThemesStyle').media).matches),false);
+              assert.equal(await mobile.evaluate(()=>(()=>{const link=document.querySelector('#radarDesktopThemesStyle');return !!link&&matchMedia(link.media).matches})()),false);
               assert.equal(await mobile.locator('#d55CatalogDate').isVisible(),false);
               console.log('PASS mobile: stylesheet desktop nao ativo');
             } finally {await browser.close()}
