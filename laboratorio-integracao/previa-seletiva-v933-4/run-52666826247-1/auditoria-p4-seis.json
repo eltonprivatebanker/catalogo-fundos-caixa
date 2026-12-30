@@ -1,0 +1,324 @@
+{
+  "origem_run": 52628399628,
+  "artefato_original": 18189777504,
+  "sha256_evidencias": {
+    "previa-dinamica-v932-9-5.json": "5e4e720ab0482fa767ed3643e47656d595f4e3993d06e229bf34a5e938333970",
+    "validacao-financeira-v932-9-3.json": "ba7785a2f506f9ee1e9225ea211b8d8f9c38fb771ff07a86ab3f94543edf8418",
+    "candidato.json": "2a2ba632d9d05fb9fe8178f65724bd794eaad22dcaf3311de5f96db632bce1c2"
+  },
+  "base_anterior": "3c5f6c61e42afa911eb71edc76724f290830769683511fd95bb722de3e4c42ce",
+  "data": "2026-12-24",
+  "total_avancado": 6,
+  "periodos_avancados": 24,
+  "homologado": false,
+  "aplicar": false,
+  "publicar": false,
+  "registros": [
+    {
+      "siart": "5397",
+      "cnpj": "10551375000101",
+      "cota_anterior": "1.337995000000",
+      "cota_24_12": "1.351227000000",
+      "ancoras_confirmadas": 5,
+      "periodos": {
+        "dia": {
+          "fim": "2026-12-24",
+          "alvo_base": "2026-12-23",
+          "base": "2026-12-23",
+          "retorno_pct": "-0.0077701112679933576648817600",
+          "cdi_pct": "0.05078800",
+          "percentual_cdi": "-15.29910858469196988438560290",
+          "status": "calculado_preliminar",
+          "dias_cdi": 1
+        },
+        "mes": {
+          "fim": "2026-12-24",
+          "alvo_base": "2026-11-30",
+          "base": "2026-11-30",
+          "retorno_pct": "-11.12798511462958566026864963",
+          "cdi_pct": "0.918141224329028036054037200",
+          "percentual_cdi": "-1212.012359292749194513404827",
+          "status": "calculado_preliminar",
+          "dias_cdi": 18
+        },
+        "ano": {
+          "fim": "2026-12-24",
+          "alvo_base": "2025-12-31",
+          "base": "2025-12-31",
+          "retorno_pct": "-28.93586316324807946065543681",
+          "cdi_pct": "13.80923720112429861244046880",
+          "percentual_cdi": "-209.5399097126974194001575164",
+          "status": "calculado_preliminar",
+          "dias_cdi": 245
+        },
+        "12m": {
+          "fim": "2026-12-24",
+          "alvo_base": "2025-12-24",
+          "base": "2025-12-24",
+          "retorno_pct": "-27.77975831929880634811363664",
+          "cdi_pct": "14.06042150859478734445705110",
+          "percentual_cdi": "-197.5741502651092521316624069",
+          "status": "calculado_preliminar",
+          "dias_cdi": 249
+        }
+      },
+      "fonte_cvm": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/",
+      "fonte_cdi": "BCB SGS 12"
+    },
+    {
+      "siart": "5563",
+      "cnpj": "14507699000195",
+      "cota_anterior": "2.259899100000",
+      "cota_24_12": "2.265856440000",
+      "ancoras_confirmadas": 5,
+      "periodos": {
+        "dia": {
+          "fim": "2026-12-24",
+          "alvo_base": "2026-12-23",
+          "base": "2026-12-23",
+          "retorno_pct": "-0.0037189852156369969627316500",
+          "cdi_pct": "0.05078800",
+          "percentual_cdi": "-7.322566778839483662935437505",
+          "status": "calculado_preliminar",
+          "dias_cdi": 1
+        },
+        "mes": {
+          "fim": "2026-12-24",
+          "alvo_base": "2026-11-30",
+          "base": "2026-11-30",
+          "retorno_pct": "-6.806751218342435701714933520",
+          "cdi_pct": "0.918141224329028036054037200",
+          "percentual_cdi": "-741.3621170661155813524021955",
+          "status": "calculado_preliminar",
+          "dias_cdi": 18
+        },
+        "ano": {
+          "fim": "2026-12-24",
+          "alvo_base": "2025-12-31",
+          "base": "2025-12-31",
+          "retorno_pct": "-4.134079514175903439013478360",
+          "cdi_pct": "13.80923720112429861244046880",
+          "percentual_cdi": "-29.93705918701520673399964845",
+          "status": "calculado_preliminar",
+          "dias_cdi": 245
+        },
+        "12m": {
+          "fim": "2026-12-24",
+          "alvo_base": "2025-12-24",
+          "base": "2025-12-24",
+          "retorno_pct": "-3.893599249192642360708698380",
+          "cdi_pct": "14.06042150859478734445705110",
+          "percentual_cdi": "-27.69190985357431565743059685",
+          "status": "calculado_preliminar",
+          "dias_cdi": 249
+        }
+      },
+      "fonte_cvm": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/",
+      "fonte_cdi": "BCB SGS 12"
+    },
+    {
+      "siart": "5567",
+      "cnpj": "10577512000179",
+      "cota_anterior": "0.995323000000",
+      "cota_24_12": "0.992462000000",
+      "ancoras_confirmadas": 5,
+      "periodos": {
+        "dia": {
+          "fim": "2026-12-24",
+          "alvo_base": "2026-12-23",
+          "base": "2026-12-23",
+          "retorno_pct": "-0.0060452060508482431623681900",
+          "cdi_pct": "0.05078800",
+          "percentual_cdi": "-11.90282360173317154124633772",
+          "status": "calculado_preliminar",
+          "dias_cdi": 1
+        },
+        "mes": {
+          "fim": "2026-12-24",
+          "alvo_base": "2026-11-30",
+          "base": "2026-11-30",
+          "retorno_pct": "-8.885328828684088520029928990",
+          "cdi_pct": "0.918141224329028036054037200",
+          "percentual_cdi": "-967.7518657521812311380568668",
+          "status": "calculado_preliminar",
+          "dias_cdi": 18
+        },
+        "ano": {
+          "fim": "2026-12-24",
+          "alvo_base": "2025-12-31",
+          "base": "2025-12-31",
+          "retorno_pct": "-14.73276612342700630529158215",
+          "cdi_pct": "13.80923720112429861244046880",
+          "percentual_cdi": "-106.6877620309651663969799249",
+          "status": "calculado_preliminar",
+          "dias_cdi": 245
+        },
+        "12m": {
+          "fim": "2026-12-24",
+          "alvo_base": "2025-12-24",
+          "base": "2025-12-24",
+          "retorno_pct": "-13.96760203573016779777234739",
+          "cdi_pct": "14.06042150859478734445705110",
+          "percentual_cdi": "-99.33985284290459356163771684",
+          "status": "calculado_preliminar",
+          "dias_cdi": 249
+        }
+      },
+      "fonte_cvm": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/",
+      "fonte_cdi": "BCB SGS 12"
+    },
+    {
+      "siart": "5902",
+      "cnpj": "16916060000199",
+      "cota_anterior": "4.066687000000",
+      "cota_24_12": "3.932008000000",
+      "ancoras_confirmadas": 5,
+      "periodos": {
+        "dia": {
+          "fim": "2026-12-24",
+          "alvo_base": "2026-12-23",
+          "base": "2026-12-23",
+          "retorno_pct": "0.804847647062744480740724400",
+          "cdi_pct": "0.05078800",
+          "percentual_cdi": "1584.720105266489093369938568",
+          "status": "calculado_preliminar",
+          "dias_cdi": 1
+        },
+        "mes": {
+          "fim": "2026-12-24",
+          "alvo_base": "2026-11-30",
+          "base": "2026-11-30",
+          "retorno_pct": "0.449364375495923020995713800",
+          "cdi_pct": "0.918141224329028036054037200",
+          "percentual_cdi": "48.94283837699540665595734085",
+          "status": "calculado_preliminar",
+          "dias_cdi": 18
+        },
+        "ano": {
+          "fim": "2026-12-24",
+          "alvo_base": "2025-12-31",
+          "base": "2025-12-31",
+          "retorno_pct": "-11.50510116238218240309974584",
+          "cdi_pct": "13.80923720112429861244046880",
+          "percentual_cdi": "-83.31453066390573905765167621",
+          "status": "calculado_preliminar",
+          "dias_cdi": 245
+        },
+        "12m": {
+          "fim": "2026-12-24",
+          "alvo_base": "2025-12-24",
+          "base": "2025-12-24",
+          "retorno_pct": "-14.53486805097293551699344189",
+          "cdi_pct": "14.06042150859478734445705110",
+          "percentual_cdi": "-103.3743408196413653375256666",
+          "status": "calculado_preliminar",
+          "dias_cdi": 249
+        }
+      },
+      "fonte_cvm": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/",
+      "fonte_cdi": "BCB SGS 12"
+    },
+    {
+      "siart": "6160",
+      "cnpj": "15154441000115",
+      "cota_anterior": "3.163348670000",
+      "cota_24_12": "3.176480170000",
+      "ancoras_confirmadas": 5,
+      "periodos": {
+        "dia": {
+          "fim": "2026-12-24",
+          "alvo_base": "2026-12-23",
+          "base": "2026-12-23",
+          "retorno_pct": "-0.0035497151345734437556656000",
+          "cdi_pct": "0.05078800",
+          "percentual_cdi": "-6.989279228505638646266047098",
+          "status": "calculado_preliminar",
+          "dias_cdi": 1
+        },
+        "mes": {
+          "fim": "2026-12-24",
+          "alvo_base": "2026-11-30",
+          "base": "2026-11-30",
+          "retorno_pct": "-6.678255322507391046058060200",
+          "cdi_pct": "0.918141224329028036054037200",
+          "percentual_cdi": "-727.3668958049257609506811420",
+          "status": "calculado_preliminar",
+          "dias_cdi": 18
+        },
+        "ano": {
+          "fim": "2026-12-24",
+          "alvo_base": "2025-12-31",
+          "base": "2025-12-31",
+          "retorno_pct": "-2.361330276516406091564785130",
+          "cdi_pct": "13.80923720112429861244046880",
+          "percentual_cdi": "-17.09964310211251235104761484",
+          "status": "calculado_preliminar",
+          "dias_cdi": 245
+        },
+        "12m": {
+          "fim": "2026-12-24",
+          "alvo_base": "2025-12-24",
+          "base": "2025-12-24",
+          "retorno_pct": "-1.776512349971460124002137140",
+          "cdi_pct": "14.06042150859478734445705110",
+          "percentual_cdi": "-12.63484418931197855361081538",
+          "status": "calculado_preliminar",
+          "dias_cdi": 249
+        }
+      },
+      "fonte_cvm": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/",
+      "fonte_cdi": "BCB SGS 12"
+    },
+    {
+      "siart": "6530",
+      "cnpj": "40209029000100",
+      "cota_anterior": "1408.178569000000",
+      "cota_24_12": "1398.913971000000",
+      "ancoras_confirmadas": 5,
+      "periodos": {
+        "dia": {
+          "fim": "2026-12-24",
+          "alvo_base": "2026-12-23",
+          "base": "2026-12-23",
+          "retorno_pct": "-0.0028356908218661979235665000",
+          "cdi_pct": "0.05078800",
+          "percentual_cdi": "-5.583387457403713325128967473",
+          "status": "calculado_preliminar",
+          "dias_cdi": 1
+        },
+        "mes": {
+          "fim": "2026-12-24",
+          "alvo_base": "2026-11-30",
+          "base": "2026-11-30",
+          "retorno_pct": "-10.34602579594465138457336736",
+          "cdi_pct": "0.918141224329028036054037200",
+          "percentual_cdi": "-1126.844707741498422612234195",
+          "status": "calculado_preliminar",
+          "dias_cdi": 18
+        },
+        "ano": {
+          "fim": "2026-12-24",
+          "alvo_base": "2025-12-31",
+          "base": "2025-12-31",
+          "retorno_pct": "-3.874291463492562283162942900",
+          "cdi_pct": "13.80923720112429861244046880",
+          "percentual_cdi": "-28.05579632723762145491053130",
+          "status": "calculado_preliminar",
+          "dias_cdi": 245
+        },
+        "12m": {
+          "fim": "2026-12-24",
+          "alvo_base": "2025-12-24",
+          "base": "2025-12-24",
+          "retorno_pct": "-2.994605129597656664862902570",
+          "cdi_pct": "14.06042150859478734445705110",
+          "percentual_cdi": "-21.29811775391746780522649126",
+          "status": "calculado_preliminar",
+          "dias_cdi": 249
+        }
+      },
+      "fonte_cvm": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/",
+      "fonte_cdi": "BCB SGS 12"
+    }
+  ]
+}
