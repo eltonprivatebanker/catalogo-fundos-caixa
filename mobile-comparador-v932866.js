@@ -41,24 +41,20 @@ function mc876Open(select,trigger,title){
  const head=document.createElement('header'),heading=document.createElement('h2');heading.id='mc876DialogTitle';heading.textContent=title;
  const close=mc876Button('×','mc876-close');close.setAttribute('aria-label','Fechar sem aplicar');head.append(heading,close);
  const body=document.createElement('div');body.className='mc876-options';
- const footer=document.createElement('footer'),cancel=mc876Button('Cancelar','mc876-cancel'),apply=mc876Button('Selecionar','mc876-primary');
- let chosen=select.value;
- const choices=[];
+ const chosen=select.value;
  for(const opt of select.options){
   if(opt.hidden)continue;
   const b=mc876Button(r261OptionLabel(select,opt.textContent.trim()),'mc876-option');b.disabled=opt.disabled;
   const v=opt.value;b.setAttribute('aria-pressed',String(v===chosen));
-  b.addEventListener('click',()=>{chosen=v;for(const [item,value] of choices)item.setAttribute('aria-pressed',String(value===chosen));});
-  choices.push([b,v]);body.append(b);
+  b.addEventListener('click',()=>{
+   if(!active()||select.disabled||!Array.from(select.options).some(o=>!o.disabled&&!o.hidden&&o.value===v))return;
+   if(select.value!==v){select.value=v;select.dispatchEvent(new Event('change',{bubbles:true}));schedule();}
+   mc876Close();
+  });
+  body.append(b);
  }
- close.addEventListener('click',()=>mc876Close());cancel.addEventListener('click',()=>mc876Close());
- apply.addEventListener('click',()=>{
-  if(active()&&Array.from(select.options).some(o=>!o.disabled&&o.value===chosen)&&select.value!==chosen){
-   select.value=chosen;select.dispatchEvent(new Event('change',{bubbles:true}));schedule();
-  }
-  mc876Close();
- });
- footer.append(cancel,apply);panel.append(head,body,footer);d.append(panel);document.body.append(d);
+ close.addEventListener('click',()=>mc876Close());
+ panel.append(head,body);d.append(panel);document.body.append(d);
  d.addEventListener('cancel',e=>{e.preventDefault();mc876Close();});
  d.addEventListener('click',e=>{if(e.target===d)mc876Close();});
  mc876Dialog=d;mc876Invoker=trigger;

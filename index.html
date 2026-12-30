@@ -1581,7 +1581,17 @@ window.__radarMobileHeaderNameR300=function(th,raw){
 /* Prioridade explícita somente para a apresentação mobile do comparador. */
 @layer radar-mobile-v9371 {
 @media (max-width:820px), (pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px) {
-html[data-mobile-foundation-v932860][data-v875-view="comparador"] #comparWorkspaceV723[data-mc866-active] .compar-workspace-controls-v723{padding:6px 8px!important;row-gap:5px!important;column-gap:6px!important}
+
+/* R365: seleção rápida do comparador; tokens do tema e geometria mobile. */
+html[data-mobile-foundation-v932860][data-v875-view="comparador"] #comparWorkspaceV723 #comparWorkspaceListV723[data-r365-quick="only"]>:not(#radarQuickCompareR229){display:none!important}
+html[data-mobile-foundation-v932860][data-v875-view="comparador"] #comparWorkspaceV723 #comparWorkspaceListV723:has(>#radarQuickCompareR229)>.compar-workspace-empty-v779:not(.is-no-match-v779){display:none!important}
+html[data-mobile-foundation-v932860][data-v875-view="comparador"] #comparWorkspaceV723 #radarQuickCompareR229 .r365-quick-modes{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:100%;padding:4px 0}
+html[data-mobile-foundation-v932860][data-v875-view="comparador"] #comparWorkspaceV723 #radarQuickCompareR229 .r365-quick-modes[hidden]{display:none!important}
+html[data-mobile-foundation-v932860][data-v875-view="comparador"] #comparWorkspaceV723 #radarQuickCompareR229 :is(.r365-quick-modes>button,.r365-quick-more){min-height:44px!important;width:100%!important;margin:0!important;padding:5px 6px!important;border:1px solid var(--radar-border)!important;border-radius:8px!important;background:var(--radar-control)!important;color:var(--radar-text)!important;box-shadow:none!important;font:600 .81rem/1.25 Inter,system-ui,sans-serif!important;text-align:center!important;white-space:normal!important}
+html[data-mobile-foundation-v932860][data-v875-view="comparador"] #comparWorkspaceV723 #radarQuickCompareR229 .r365-quick-modes>button[aria-pressed=true]{background:var(--radar-primary)!important;color:var(--radar-primary-ink)!important;border-color:var(--radar-primary)!important}
+html[data-mobile-foundation-v932860][data-v875-view="comparador"] #comparWorkspaceV723 #radarQuickCompareR229 .r365-quick-more{color:var(--radar-accent)!important;margin:4px 0!important}
+html[data-mobile-foundation-v932860][data-v875-view="comparador"] #comparWorkspaceV723 #radarQuickCompareR229 :is(.r365-quick-modes>button,.r365-quick-more):focus-visible{outline:2px solid var(--radar-accent)!important;outline-offset:-2px}
+html[data-mobile-foundation-v932860][data-v875-view="comparador"] #comparWorkspaceV723[data-mc866-active] .compar-workspace-controls-v723{padding:5px 8px!important;row-gap:4px!important;column-gap:6px!important}
 html[data-mobile-foundation-v932860][data-v875-view="comparador"] #comparWorkspaceV723[data-mc866-active] .compar-workspace-controls-v723>label{gap:3px!important;margin:0!important}
 html[data-mobile-foundation-v932860][data-v875-view="comparador"] #comparWorkspaceV723[data-mc866-active] #comparWorkspaceSelectionStripV765:has(.r253-selection-hint){display:none!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;min-height:0!important;height:0!important;gap:0!important}
 html[data-mobile-foundation-v932860][data-v875-view="comparador"] #comparWorkspaceV723[data-mc866-active] #comparWorkspaceSelectionStripV765 .r253-selection-hint{margin:0!important;padding:0!important;font-size:11px!important}
@@ -2047,7 +2057,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R364" data-date="2026-12-29"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R365" data-date="2026-12-30"/>
 <meta name="radar-desktop-release" content="1.0.0" data-revision="D53" data-date="2026-12-20"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
@@ -14124,7 +14134,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(warm!==true&&root.dataset.v875View!=='comparar'&&root.dataset.v875View!=='comparador'&&!document.getElementById('comparOverlay')?.classList.contains('open'))return;
   loaded=true;attempts++;
   const script=document.createElement('script');
-  script.src='mobile-comparador-v932866.js?v=R352';
+  script.src='mobile-comparador-v932866.js?v=R365';
   script.onerror=function(){loaded=false;script.remove();setTimeout(load,1000);};
   document.head.appendChild(script);
  }
@@ -20858,47 +20868,51 @@ html.v875-real[data-mobile-catalog-v932862][data-v875-view="catalogo"] body #mob
 const root=document.documentElement,mq=matchMedia('(max-width:820px)'),$=id=>document.getElementById(id);
 let frame=0,observer=null;
 function schedule(){if(!frame)frame=requestAnimationFrame(sync);}
-let leadersExpanded=true, r254LastCount=null, r352LeaderCache=null, r352DataEpoch=0;
+let leadersExpanded=true, r254LastCount=null, r352LeaderCache=null, r352DataEpoch=0, quickMode="geral", quickLimit=5, quickFilters="", quickAllFiltered=false;
 function r254Category(raw){const key=String(raw||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().trim();return ({'MULTIMERCADO':'Multimercado','RENDA FIXA':'Renda fixa','RENDA FIXA REFERENCIADO':'RF referenciado','RENDA FIXA CURTO PRAZO':'RF curto prazo','RENDA FIXA SIMPLES':'RF simples','ACOES':'Ações','CAMBIAL':'Cambial','FUNDO DE INDICE':'Fundo de índice','FMP':'FMP','FUNDOS MUTUOS DE PRIVATIZACAO':'FMP','FUNDO MUTUO DE PRIVATIZACAO':'FMP','FMP-FGTS':'FMP'})[key]||String(raw||'');}
 function suggestions(){
- const list=$('comparWorkspaceListV723'),empty=list?.querySelector('.compar-workspace-empty-v779'),idle=list?.classList.contains('is-discovery-idle-v779')&&!$('comparWorkspaceSearchV723')?.value.trim()&&!$('comparWorkspaceCategoryV723')?.value&&!$('comparWorkspaceRiskV723')?.value;
+ const list=$('comparWorkspaceListV723'),category=$('comparWorkspaceCategoryV723')?.value||'',risk=$('comparWorkspaceRiskV723')?.value||'',search=$('comparWorkspaceSearchV723')?.value.trim()||'';
  const prior=$('radarQuickCompareR229');
- if(!idle||!empty){prior?.remove();return;}
+ if(!list||search){prior?.remove();list?.removeAttribute('data-r365-quick');return;}
+ const filters=JSON.stringify([category,risk]);if(quickFilters!==filters){quickFilters=filters;quickLimit=5;quickAllFiltered=false;}
+ const filtered=!!(category||risk);
  if(typeof allRows==='undefined'||!Array.isArray(allRows)||typeof comparSet==='undefined'||typeof comparToggle!=='function'||typeof window.__rankingMobileSnapshotV932887!=='function'){prior?.remove();return;}
  const exclusions=window.__mobileExclusionsV9328117?.catalog||{};
- const cacheKey=JSON.stringify([r352DataEpoch,leadersExpanded,!!exclusions.mono,!!exclusions.fmp,window.__v93295RankDate,[...comparSet.keys()]]);
+ const cacheKey=JSON.stringify([r352DataEpoch,leadersExpanded,quickMode,quickLimit,quickFilters,quickAllFiltered,!!exclusions.mono,!!exclusions.fmp,window.__v93295RankDate,[...comparSet.keys()]]);
  if(prior?.parentNode===list&&r352LeaderCache?.rows===allRows&&r352LeaderCache.key===cacheKey)return;
- const snapshot=window.__rankingMobileSnapshotV932887({period:'12m',view:'lideres',universe:'todos',categories:[],risk:'',audience:'',strategies:[],amount:'',fee:'',liquidity:'',mono:!!exclusions.mono,fmp:!!exclusions.fmp,mobilePresentationV894:true});
- if(!snapshot?.loaded||snapshot.invalid){prior?.remove();return;}
+ const snapshot=window.__rankingMobileSnapshotV932887({period:'12m',view:quickMode==='lideres'&&!category?'lideres':'geral',universe:'todos',categories:[],risk,audience:'',strategies:[],amount:'',fee:'',liquidity:'',mono:!!exclusions.mono,fmp:!!exclusions.fmp,mobilePresentationV894:true});
+ if(!snapshot?.loaded||snapshot.invalid){prior?.remove();list.removeAttribute('data-r365-quick');return;}
  const clean=s=>String(s||'').trim().replace(/[\s\-–—]+$/,'').trim();
  const seen=new Set(),items=[];
  const siartOf=row=>{for(const raw of [row?.['Código SIART'],row?.['Codigo SIART'],row?.SIART,row?.codfundo,row?.__fundosMeta?.codfundo]){const v=String(raw??'').trim();if(/^\d{1,12}$/.test(v))return v.padStart(4,'0');}return '';};
  for(const entry of snapshot.rows||[]){
   const row=entry.row,idx=allRows.indexOf(row),name=clean(row?.Fundo);
-  if(idx<0||seen.has(idx)||!name||!Number.isFinite(entry.value)||typeof v9328Info==='function'&&v9328Info(row)?.tipo==='fii')continue;
+  if(idx<0||seen.has(idx)||!name||!Number.isFinite(entry.value)||(category&&String(row.Categoria||'')!==category)||typeof v9328Info==='function'&&v9328Info(row)?.tipo==='fii')continue;
   seen.add(idx);
   const full=window.__radarMobileFundNameR300(name,row)||name;
   const compact=full;
   const selected=comparSet.has(idx),disabled=!selected&&(comparSet.size>=6||(typeof v93295CompareOK==='function'&&!v93295CompareOK(row)));
   items.push({row,idx,name,full,compact,category:clean(row.Categoria),siart:siartOf(row),selected,disabled,value:entry.value});
+  if(category&&quickMode==='lideres')break;
  }
- if(!items.length){prior?.remove();return;}
  const duplicates=new Set(items.filter(item=>items.some(other=>other!==item&&other.compact===item.compact)).map(item=>item.compact));
  const count=comparSet.size;
  if(r254LastCount===null)leadersExpanded=count<2;
  else if(count===0&&r254LastCount!==0)leadersExpanded=true;
- else if(count>=2&&r254LastCount<2)leadersExpanded=false;
  r254LastCount=count;
- const visible=leadersExpanded?items:[];
- const signature=JSON.stringify([leadersExpanded,window.__radarNativeBridgeV9369?window.__v93295RankDate:null,items.map(x=>[x.idx,x.name,x.full,x.category,x.siart,x.value,x.selected,x.disabled,x.row['Data Rentabilidade Ref']])]);
- r352LeaderCache={rows:allRows,key:JSON.stringify([r352DataEpoch,leadersExpanded,!!exclusions.mono,!!exclusions.fmp,window.__v93295RankDate,[...comparSet.keys()]])};
+ const visible=leadersExpanded?items.slice(0,quickLimit):[];
+ const signature=JSON.stringify([leadersExpanded,quickMode,quickLimit,quickFilters,quickAllFiltered,window.__v93295RankDate,items.map(x=>[x.idx,x.name,x.full,x.category,x.siart,x.value,x.selected,x.disabled,x.row['Data Rentabilidade Ref']])]);
+ r352LeaderCache={rows:allRows,key:JSON.stringify([r352DataEpoch,leadersExpanded,quickMode,quickLimit,quickFilters,quickAllFiltered,!!exclusions.mono,!!exclusions.fmp,window.__v93295RankDate,[...comparSet.keys()]])};
  if(prior?.parentNode===list&&prior.dataset.key===signature)return;
  prior?.remove();
- const box=document.createElement('section');box.id='radarQuickCompareR229';box.dataset.key=signature;box.setAttribute('aria-label','Líderes por categoria em 12 meses');
+ const box=document.createElement('section');box.id='radarQuickCompareR229';box.dataset.key=signature;box.setAttribute('aria-label','Seleção rápida de fundos em 12 meses');
  const header=document.createElement('button');header.type='button';header.className='r241-leader-heading r254-leader-toggle';header.setAttribute('aria-expanded',String(leadersExpanded));header.setAttribute('aria-controls','r254LeaderChips');
- const heading=document.createElement('strong');heading.textContent='Líderes por categoria';
- const period=document.createElement('small');period.textContent=window.__radarNativeBridgeV9369?'12M · '+String(window.__v93295RankDate||'').split('-').reverse().join('/').slice(0,5):'12 meses';const arrow=document.createElement('span');arrow.className='r254-chevron';arrow.setAttribute('aria-hidden','true');header.append(heading,period,arrow);
- const chips=document.createElement('div');chips.className='r241-leader-chips';chips.id='r254LeaderChips';chips.hidden=!leadersExpanded;box.append(header,chips);
+ const heading=document.createElement('strong');heading.textContent='Seleção rápida';
+ const period=document.createElement('small');period.textContent=window.__v93295RankDate?'12M · '+String(window.__v93295RankDate).split('-').reverse().join('/').slice(0,5):'12 meses';const arrow=document.createElement('span');arrow.className='r254-chevron';arrow.setAttribute('aria-hidden','true');header.append(heading,period,arrow);
+ const chips=document.createElement('div');chips.className='r241-leader-chips';chips.id='r254LeaderChips';chips.hidden=!leadersExpanded;box.append(header);
+ const modes=document.createElement('div');modes.className='r365-quick-modes';modes.hidden=!leadersExpanded;modes.setAttribute('role','group');modes.setAttribute('aria-label','Tipo de ranking');
+ for(const [value,label] of [['geral','Ranking geral'],['lideres','Por categoria']]){const btn=document.createElement('button');btn.type='button';btn.textContent=label;btn.dataset.r365Mode=value;btn.setAttribute('aria-pressed',String(quickMode===value));btn.addEventListener('click',()=>{if(quickMode===value)return;quickMode=value;quickLimit=5;suggestions();$('radarQuickCompareR229')?.querySelector('[data-r365-mode="'+value+'"]')?.focus({preventScroll:true});});modes.append(btn);}
+ box.append(modes,chips);
  header.addEventListener('click',()=>{leadersExpanded=!leadersExpanded;suggestions();$('radarQuickCompareR229')?.querySelector('.r254-leader-toggle')?.focus({preventScroll:true});});
  for(const item of visible){
   const button=document.createElement('button');button.type='button';button.className='r241-leader-chip';button.disabled=item.disabled;
@@ -20922,14 +20936,17 @@ function suggestions(){
   chips.append(button);
  }
 
- const note=document.createElement('small');note.className='r241-leader-note';note.textContent=leadersExpanded?'Rentabilidade histórica · Não é recomendação.':items.length+' fundos líderes · Seleção rápida';box.append(note);list.append(box);
+ if(leadersExpanded&&!items.length){const empty=document.createElement('p');empty.className='r241-leader-note';empty.textContent='Nenhum fundo com rentabilidade de 12 meses para estes filtros.';box.append(empty);}
+ if(leadersExpanded&&items.length>quickLimit){const more=document.createElement('button');more.type='button';more.className='r365-quick-more';more.textContent='Ver mais ('+(items.length-quickLimit)+')';more.addEventListener('click',()=>{const previous=quickLimit;quickLimit+=5;suggestions();$('r254LeaderChips')?.children[previous]?.focus({preventScroll:true});});box.append(more);}
+ if(filtered){const all=document.createElement('button');all.type='button';all.className='r365-quick-more';all.textContent=quickAllFiltered?'Ocultar outros resultados':'Todos os fundos filtrados';all.setAttribute('aria-expanded',String(quickAllFiltered));all.addEventListener('click',()=>{quickAllFiltered=!quickAllFiltered;suggestions();$('radarQuickCompareR229')?.querySelector('[aria-expanded]:not(.r254-leader-toggle)')?.focus({preventScroll:true});});box.append(all);}
+ const note=document.createElement('small');note.className='r241-leader-note';note.textContent=leadersExpanded?'Rentabilidade histórica · Não é recomendação.':items.length+' fundos · '+(quickMode==='geral'?'Ranking geral':'Por categoria');box.append(note);list.dataset.r365Quick=filtered&&!quickAllFiltered?'only':'all';list.prepend(box);
 }
 function sync(){
  frame=0;
  const q=$('radarQuickFiltersR229');
  if(!mq.matches||!root.hasAttribute('data-mobile-foundation-v932860')){
   if(q){for(const child of Array.from(q.children))q.before(child);q.remove();}
-  $('radarQuickCompareR229')?.remove();
+  $('radarQuickCompareR229')?.remove();$('comparWorkspaceListV723')?.removeAttribute('data-r365-quick');
   $('mm111TabHeading')?.removeAttribute('data-r229-dedupe');
   return;
  }
