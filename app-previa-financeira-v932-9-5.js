@@ -4598,14 +4598,14 @@ function setCdiSort(dir){
   function rankMinimumV932817(r){
     return rankAmountV932815(r?.['Aplicacao Minima (R$)'])??rankAmountV932815(r?.__fundosMeta?.vr_aplicacao_inicial);
   }
-  function categoryRow(item, i, campo, periodo, showCategory, leaderView){
+  function categoryRow(item, i, campo, periodo, showCategory, leaderView, offsetD57=0){
     const r = item.row;
     const ratio = cdiRatioNumber(r, periodo);
     const d06=desktopGovernanceD06(),general=rankingViewValueV790()==='geral';
     const ratioClass = d06||ratio===null ? 'is-neutral' : ratio >= 100 ? 'is-above' : ratio >= 80 ? 'is-near' : 'is-below';
     const sortKeyD29=rankSortD16.view===rankingViewValueV790()?rankSortD16.key:'';
     const medalD29=!d06||(general&&(!sortKeyD29||['return','cdi'].includes(sortKeyD29)));
-    const rankPositionD16=d06&&general&&sortKeyD29?i:d06&&general?(rankPositionMapD16.get(r)??i):i;
+    const rankPositionD16=d06&&general&&sortKeyD29?i+offsetD57:d06&&general?(rankPositionMapD16.get(r)??(i+offsetD57)):i+offsetD57;
     const medalClass = !medalD29?'standard':rankPositionD16 === 0 ? 'gold' : rankPositionD16 === 1 ? 'silver' : rankPositionD16 === 2 ? 'bronze' : 'standard';
     const fullName = cleanFund(r.Fundo);
     const name = rankingVisualNameD29(rankingDisplayNameV683(fullName));
@@ -4635,6 +4635,9 @@ function setCdiSort(dir){
     const idx = allRows.indexOf(r);
     const code=rankCodeV932817(r),minimum=rankMinimumV932817(r);
     const codeHtml=code?'<button type="button" class="r932817-copy" data-r932817-copy="'+esc(code.value)+'" title="Copiar '+esc(code.label)+'" aria-label="Copiar '+esc(code.label)+' '+esc(code.value)+'"><span>'+esc(code.value)+'</span><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button>':'—';
+    const cnpjD57=d06?rankingCnpjV791(r):'';
+    const formattedCnpjD57=cnpjD57.length===14?cnpjD57.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/,'$1.$2.$3/$4-$5'):'';
+    const cnpjHtmlD57=formattedCnpjD57?'<div class="d11-inline-meta"><button type="button" class="r932817-copy d57-cnpj" data-d57-cnpj="1" data-r932817-copy="'+esc(cnpjD57)+'" title="Copiar CNPJ" aria-label="Copiar CNPJ '+esc(formattedCnpjD57)+'"><span class="d11-code-label">CNPJ</span><span>'+esc(formattedCnpjD57)+'</span><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button></div>':'';
     const minimumPending=d06&&minimum!==null&&minimum<=1&&!(window.__desktopD06MinimumConfirmed?.(r,minimum));
     const minimumText=minimum===null?'—':minimumPending?'A confirmar':minimum.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
     if(minimumPending){const key=code?.value||rankingCnpjV791(r)||r.Fundo;if(!desktopMinimumWarningsD06.has(key)){desktopMinimumWarningsD06.add(key);console.warn('[D06] Aplicação inicial a confirmar na fonte',key,minimum);}}
@@ -4659,7 +4662,7 @@ function setCdiSort(dir){
             fundMetaV792 +
           '</span>' +
           '<span class="ranking-v793-open-cue" aria-hidden="true">Ver detalhes ›</span>' +
-        '</button>' +
+        '</button>' + cnpjHtmlD57 +
       '</th>' +
       '<td class="r932817-code">'+codeHtml+'</td>' +
       '<td class="r932817-minimum"'+(minimumPending?' title="Valor cadastral de '+esc(minimum.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}))+'; confirmação na fonte pendente. Não alterado na base."':d06&&minimum!==null&&minimum<=1?' title="Valor compatível com o cadastro histórico. Confirme as condições vigentes na fonte oficial."':'')+'>'+esc(minimumText)+'</td>' +
@@ -4707,15 +4710,22 @@ function setCdiSort(dir){
     });
     return (top || []).map(function(item, idx){ return categoryRow(item, idx, campo, periodo, false); }).join('');
   }
-  function rankingBoardRowsV790(rows, campo, periodo, showCategory, leaderView){
-    return (rows || []).slice(0,10).map(function(r, idx){
+  let rankingPageD57=1,rankingSizeD57=10,rankingScopeD57='';
+  function rankingPaginationD57(total,offset,count,pages){
+    if(total<=10)return '';
+    const options=[10,25,50,0].map(n=>'<option value="'+n+'"'+(n===rankingSizeD57?' selected':'')+'>'+(n||'Todos')+'</option>').join('');
+    return '<nav class="d57-ranking-pagination" aria-label="Paginação do ranking"><span class="d57-ranking-range">Exibindo '+(offset+1)+'–'+(offset+count)+' de '+total+' fundos</span><label>Exibir <select data-d57-size aria-label="Fundos por página">'+options+'</select></label><div class="d57-ranking-nav"><button type="button" data-d57-page="prev" aria-label="Página anterior"'+(rankingPageD57<=1?' disabled':'')+'>‹</button><span aria-live="polite">Página '+rankingPageD57+' de '+pages+'</span><button type="button" data-d57-page="next" aria-label="Próxima página"'+(rankingPageD57>=pages?' disabled':'')+'>›</button></div></nav>';
+  }
+  function rankingBoardRowsV790(rows, campo, periodo, showCategory, leaderView, offset=0){
+    return (rows || []).map(function(r, idx){
       return categoryRow(
         {cat:r?.Categoria || 'Sem categoria', row:r},
         idx,
         campo,
         periodo,
         !!showCategory,
-        !!leaderView
+        !!leaderView,
+        offset
       );
     }).join('');
   }
@@ -4839,11 +4849,21 @@ function setCdiSort(dir){
     const boardSource = isLeaderView ? winners.map(function(item){ return item.row; }) : isNegativeView ? negatives : sorted;
     rankPositionMapD16=new Map(sorted.map((r,i)=>[r,i]));
     const orderedBoardD16=rankOrderD16(boardSource,view,campo,periodo);
-    const boardRows = rankingBoardRowsV790(orderedBoardD16, campo, periodo, showCategoryColumn, isLeaderView);
+    const paginateD57=desktopGovernanceD06()&&!isLeaderView;
+    const scopeD57=[view,periodo,rankSortD16.view,rankSortD16.key,rankSortD16.asc,orderedBoardD16.map(r=>allRows.indexOf(r)).join(',')].join('|');
+    if(paginateD57&&rankingScopeD57!==scopeD57){rankingPageD57=1;rankingScopeD57=scopeD57;}
+    if(isLeaderView&&desktopGovernanceD06())rankingScopeD57='';
+    const sizeD57=rankingSizeD57||Math.max(1,orderedBoardD16.length);
+    const pagesD57=Math.max(1,Math.ceil(orderedBoardD16.length/sizeD57));
+    rankingPageD57=Math.min(Math.max(1,rankingPageD57),pagesD57);
+    const offsetD57=paginateD57?(rankingPageD57-1)*sizeD57:0;
+    const visibleD57=paginateD57?orderedBoardD16.slice(offsetD57,offsetD57+sizeD57):desktopGovernanceD06()&&isLeaderView?orderedBoardD16:orderedBoardD16.slice(0,10);
+    const boardRows = rankingBoardRowsV790(visibleD57, campo, periodo, showCategoryColumn, isLeaderView,offsetD57);
 
     // V793 — estado mínimo para abrir a ficha do fundo sem duplicar a base.
     window.__RANKING_DETAIL_STATE_V793 = {
-      rows:(orderedBoardD16 || []).slice(0,10),
+      rows:visibleD57,
+      offset:offsetD57,
       periodo,
       campo,
       periodoLabel:labelPeriodo(periodo),
@@ -4869,10 +4889,11 @@ function setCdiSort(dir){
           ? ('Exibe o fundo com maior rentabilidade no período selecionado na categoria escolhida. Fundos sem histórico completo para o período selecionado não participam da classificação.')
           : ('Exibe o fundo de maior rentabilidade em cada categoria no período selecionado. Fundos sem histórico completo para o período selecionado não participam da classificação.'))
       : ('Fundos elegíveis ordenados pela rentabilidade no período selecionado. Fundos sem histórico completo para o período selecionado não participam da classificação.');
-    const displayedCount = Math.min(10, boardSource.length || 0);
+    const displayedCount = visibleD57.length;
+    const displayedLabelD57=paginateD57&&displayedCount?(offsetD57+1)+'–'+(offsetD57+displayedCount):displayedCount;
     const resultText = isLeaderView
       ? ((boardSource.length || 0) + (isSingleCategory ? ' líder' : ' categorias com líder') + (desktopGovernanceD06()?' · exibindo '+displayedCount:''))
-      : ((boardSource.length || 0) + (d291DesktopPresentation()&&boardSource.length===1?' fundo':' fundos')+' · exibindo ' + displayedCount);
+      : ((boardSource.length || 0) + (d291DesktopPresentation()&&boardSource.length===1?' fundo':' fundos')+' · exibindo ' + displayedLabelD57);
 
     const resultsEl = q('#rankingResultsV682');
     if(resultsEl) resultsEl.textContent = resultText;
@@ -4906,6 +4927,7 @@ function setCdiSort(dir){
             '<tbody>' + (boardRows || '<tr><td colspan="' + (showCategoryColumn ? 10 : 9) + '" class="ranking-empty-v50">' + (isNegativeView ? 'Nenhum fundo com retorno negativo no recorte atual.' : 'Nenhum fundo possui histórico completo para este filtro.') + '</td></tr>') + '</tbody>' +
           '</table>' +
         '</div>' +
+        (paginateD57?rankingPaginationD57(orderedBoardD16.length,offsetD57,displayedCount,pagesD57):'') +
       '</section>' +
       '<p class="r930-results" role="status">' + esc(resultText) + (excludedIncomplete ? ' · ' + esc(excludedIncomplete) + ' sem histórico completo' : '') + (rankingUniverseValueV685()==='abertos' ? ' · Captação: cadastro histórico; confirme vigência na fonte oficial.' : '') + '</p>';
   }
@@ -5001,6 +5023,8 @@ function setCdiSort(dir){
     if(root && !root.dataset.r930Bound){
       root.dataset.r930Bound = '1';
       root.addEventListener('click', function(ev){
+        const pageBtn=ev.target.closest('[data-d57-page]');
+        if(pageBtn&&desktopGovernanceD06()&&!pageBtn.disabled){const direction=pageBtn.dataset.d57Page;rankingPageD57+=direction==='next'?1:-1;renderRankingsV562();const target=q('[data-d57-page="'+direction+'"]:not(:disabled)')||q('[data-d57-page]:not(:disabled)');target?.focus({preventScroll:true});return;}
         const sortBtn=ev.target.closest('[data-d16-sort]');
         if(sortBtn&&desktopGovernanceD06()){const key=sortBtn.dataset.d16Sort,view=rankingViewValueV790();rankSortD16={view,key,asc:rankSortD16.view===view&&rankSortD16.key===key?!rankSortD16.asc:!['return','cdi'].includes(key)};renderRankingsV562();q('[data-d16-sort="'+key+'"]')?.focus();return;}
         const viewBtn = ev.target.closest('[data-r930-view]');
@@ -5025,6 +5049,7 @@ function setCdiSort(dir){
         target.dispatchEvent(new Event('change',{bubbles:true}));
       });
       root.addEventListener('change', function(ev){
+        if(ev.target.matches('[data-d57-size]')&&desktopGovernanceD06()){const n=Number(ev.target.value);if([0,10,25,50].includes(n)){rankingSizeD57=n;rankingPageD57=1;renderRankingsV562();q('[data-d57-size]')?.focus({preventScroll:true});}return;}
         if(ev.target.matches('#r932815Strategy,#r932815Amount,#r932815Fee,#r932815Liquidity')){
           if(ev.target.id==='r932815Strategy'){const e=ev.target;if(Array.from(e.selectedOptions).some(o=>o.value))e.options[0].selected=false;else e.options[0].selected=true;}
           if(ev.target.id==='r932815Amount'){const n=rankAmountV932815(ev.target.value);if(n!==null)ev.target.value=n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
@@ -13338,7 +13363,7 @@ console.info('[Catálogo CAIXA] Rankings V792 ativo · categoria priorizada na v
 
     opener(row,{
       source:'ranking',
-      position:extreme?selected.position:idx+1,
+      position:extreme?selected.position:(state.offset||0)+idx+1,
       period:state.periodo,
       periodLabel:state.periodoLabel,
       field:state.campo,
@@ -36184,12 +36209,12 @@ console.info('[Catálogo CAIXA] Focus V802 ativo · semântica e hierarquia refi
   document.addEventListener('click',async function(ev){
     const b=ev.target.closest?.('#rankingsSection #rankingGrid [data-r932817-copy]');if(!b)return;
     ev.preventDefault();
-    const value=b.dataset.r932817Copy;
+    const value=b.dataset.r932817Copy,cnpj=b.hasAttribute('data-d57-cnpj'),original=b.getAttribute('aria-label');
     try{
       await navigator.clipboard.writeText(value);
-      b.setAttribute('aria-label','Código '+value+' copiado');
+      b.setAttribute('aria-label',(cnpj?'CNPJ ':'Código ')+value+' copiado');
       b.dataset.copied='true';
-      setTimeout(()=>{delete b.dataset.copied;b.setAttribute('aria-label','Copiar código '+value);},1400);
-    }catch(_){window.prompt('Copie o código do fundo:',value);}
+      setTimeout(()=>{delete b.dataset.copied;b.setAttribute('aria-label',original||'Copiar código '+value);},1400);
+    }catch(_){window.prompt(cnpj?'Copie o CNPJ do fundo:':'Copie o código do fundo:',value);}
   });
 })();
