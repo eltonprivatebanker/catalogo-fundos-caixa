@@ -794,5 +794,37 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    }
    await p.close();console.log('R363 real Selic extremes, intermediate dates and bounds',width,'PASS');
   }
+
+  // R366 — real computed geometry of the bottom navigation and comparator controls.
+  // The visual viewport can be 16 CSS px shorter than the Android layout viewport.
+  for(const width of [360,390,430]){
+   const p=await browser.newPage({viewport:{width,height:820},isMobile:true,hasTouch:true});
+   await p.route('**/*',r=>r.abort());
+   const links=[['inicio','Início'],['catalogo','Catálogo'],['comparador','Comparar'],['rankings','Rankings'],['mercado','Mercado']].map(([id,label])=>'<a href="#'+id+'" data-v875-go="'+id+'"><svg viewBox="0 0 24 24"><path d="M3 3H21V21H3Z"/></svg><span>'+label+'</span></a>').join('');
+   const fixture='<div id="topo" class="page"><main id="v877-stage"><section id="comparWorkspaceV723" data-mc866-active><div id="comparWorkspaceListV723" class="is-discovery-idle-v779"><section id="radarQuickCompareR229"><button class="r241-leader-heading r254-leader-toggle" aria-expanded="true"><strong>Seleção rápida</strong><small>12M · 24/12</small></button><div class="r365-quick-modes"><button aria-pressed="true">Ranking geral</button><button aria-pressed="false">Por categoria</button></div><button class="r365-quick-more">Ver mais 5 fundos</button></section></div></section><div id="r144Periods"><div class="r144-period-grid"><button aria-pressed="true">12M</button></div></div><div style="height:950px"></div></main></div><nav id="mf860Nav">'+links+'</nav>';
+   await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>'+fixture+'</body></html>');
+   await p.evaluate(cls=>{const r=document.documentElement;r.className=cls;r.setAttribute('data-mobile-foundation-v932860','');r.dataset.v875View='comparador';},originalClass);
+   await p.addStyleTag({content:roleCss});
+   const navInline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).filter(s=>/mf860Nav|radarQuickCompareR229|r144-period-grid/.test(s));
+   for(const content of [...cssFiles,fs.readFileSync('mobile-comparador-v932866.css','utf8'),...navInline])await p.addStyleTag({content});
+   for(const [name,pref] of presets){
+    const state=await p.evaluate(({props,dataset})=>{
+     const r=document.documentElement;Object.assign(r.dataset,dataset);for(const [k,v] of Object.entries(props))r.style.setProperty(k,v,'important');
+     const q=s=>document.querySelector(s),parse=c=>c.match(/[\d.]+/g).map(Number),hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+     function face(e){const st=getComputedStyle(e),before=getComputedStyle(e,'::before');return {height:e.getBoundingClientRect().height,top:before.top,bg:parse(before.backgroundColor).slice(0,3),ink:parse(st.color).slice(0,3),font:st.fontSize,border:st.borderTopWidth};}
+     const modes=[...document.querySelectorAll('.r365-quick-modes button')].map(face),period=face(q('#r144Periods button'));
+     const more=q('.r365-quick-more'),date=q('.r254-leader-toggle>small');
+     const readNav=()=>{const n=q('#mf860Nav'),rect=n.getBoundingClientRect(),items=[...n.querySelectorAll('a')].filter(a=>getComputedStyle(a).display!=='none').map(a=>({top:a.getBoundingClientRect().top,bottom:a.querySelector('span').getBoundingClientRect().bottom,linkBottom:a.getBoundingClientRect().bottom}));return {top:rect.top,bottom:rect.bottom,height:rect.height,items,clearance:parseFloat(getComputedStyle(q('#topo')).paddingBottom)};};
+     const nav=[];for(const view of ['catalogo','comparador','rankings','mercado']){r.dataset.v875View=view;for(const gap of [0,16]){r.style.setProperty('--mf860-viewport-gap',gap+'px');nav.push({view,gap,...readNav()});}}
+     r.dataset.v875View='comparador';const moreStyle=getComputedStyle(more),dateStyle=getComputedStyle(date);
+     return {modes,period,more:{height:more.getBoundingClientRect().height,background:moreStyle.backgroundColor,color:parse(moreStyle.color).slice(0,3)},date:{color:parse(dateStyle.color).slice(0,3),opacity:dateStyle.opacity},expectedMuted:hex(props['--radar-muted']),expectedAccent:hex(props['--radar-accent']),expectedControl:hex(props['--radar-control']),nav,viewport:innerHeight};
+    },tokens(pref));
+    for(const mode of state.modes){assert.equal(mode.height,44,name+' '+width+' quick target');assert.equal(mode.top,state.period.top,name+' quick painted inset');assert.equal(mode.font,state.period.font,name+' quick font');assert.equal(mode.border,'0px');}
+    assert.deepEqual(state.modes[0].bg,state.period.bg,name+' quick active face');assert.deepEqual(state.modes[0].ink,state.period.ink);assert.deepEqual(state.modes[1].bg,state.expectedControl);
+    assert.ok(state.more.height>=44);assert.equal(state.more.background,'rgba(0, 0, 0, 0)');assert.deepEqual(state.more.color,state.expectedAccent);assert.deepEqual(state.date.color,state.expectedMuted);assert.equal(state.date.opacity,'1');
+    for(const n of state.nav){assert.ok(Math.abs(n.bottom-(state.viewport-n.gap))<=1,name+' '+width+' '+JSON.stringify(n));assert.equal(n.items.length,4);assert.ok(n.clearance>=n.height+n.gap-1);for(const a of n.items)assert.ok(a.top>=n.top-1&&a.bottom<=n.bottom+1&&a.linkBottom<=n.bottom+1,name+' clipped nav '+JSON.stringify(n));}
+   }
+   await p.close();console.log('R366 mobile nav and quick segment geometry, all presets',width,'PASS');
+  }
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});

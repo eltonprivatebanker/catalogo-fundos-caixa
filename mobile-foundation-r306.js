@@ -325,12 +325,22 @@ function sync(){
  if(out.textContent!==date)out.textContent=date;
 }
 function schedule(){if(!queued){queued=true;requestAnimationFrame(sync);}}
+// R366: fixed navigation follows the visible viewport, not a temporarily larger layout
+// viewport in Android/standalone mode. Do not move the nav into a keyboard or pinch zoom.
+function viewportGapR366(layoutHeight,viewport,typing){
+ if(typing||!viewport||!Number.isFinite(viewport.height)||viewport.height<=0||Math.abs((viewport.scale||1)-1)>.02)return 0;
+ return Math.max(0,Math.ceil(layoutHeight-viewport.height-(viewport.offsetTop||0)));
+}
 function keyboard(){
  if(!mq.matches||!nav)return;
  const focus=document.activeElement;
  const typing=!!focus?.matches('input:not([type=button]):not([type=checkbox]):not([type=radio]),textarea,[contenteditable=true]');
  const reduced=window.visualViewport&&window.innerHeight-window.visualViewport.height>140;
- root.toggleAttribute('data-mf860-keyboard',!!(typing&&reduced));
+ const keyboardOpen=!!(typing&&reduced);
+ root.toggleAttribute('data-mf860-keyboard',keyboardOpen);
+ const height=Math.max(root.clientHeight||0,window.innerHeight||0);
+ const gap=viewportGapR366(height,window.visualViewport,keyboardOpen)+'px';
+ if(root.style.getPropertyValue('--mf860-viewport-gap')!==gap)root.style.setProperty('--mf860-viewport-gap',gap);
 }
 function disable(){
  if(originalDocNote!==null){const note=document.getElementById('mc871DocNote');if(note)note.textContent=originalDocNote;originalDocNote=null;}
@@ -342,11 +352,11 @@ function disable(){
  observer?.disconnect();sourceObserver?.disconnect();observer=sourceObserver=null;
  marketDates?.remove();marketDates=null;marketDatesRoute='';
  nav?.remove();header?.remove();nav=header=null;
- root.removeAttribute('data-mobile-foundation-v932860');root.removeAttribute('data-mf860-keyboard');
+ root.removeAttribute('data-mobile-foundation-v932860');root.removeAttribute('data-mf860-keyboard');root.style.removeProperty('--mf860-viewport-gap');
 }
 function enable(){
  if(!mq.matches){disable();return;}
- if(nav){sync();return;}
+ if(nav){sync();keyboard();return;}
  const stage=document.getElementById('v877-stage');
  if(!stage||!document.body)return;
  // R251 — comunicação documental simples no mobile; auditoria permanece interna.
@@ -368,7 +378,7 @@ function enable(){
  observer.observe(root,{attributes:true,attributeFilter:['data-v875-view','data-v875-market']});
  sourceObserver=new MutationObserver(schedule);
  ['v93283HomeDate','cvmBaseDateV929'].forEach(id=>{const n=document.getElementById(id);if(n)sourceObserver.observe(n,{childList:true,subtree:true,characterData:true});});
- sync();
+ sync();keyboard();
 }
 
 
@@ -813,6 +823,8 @@ function init(){
  window.addEventListener('touchcancel',()=>{if(gesture?.axis==='x')swipeReport(gesture.reason||'Deslize cancelado pelo sistema');gesture=null;},{capture:true,passive:true});
  window.addEventListener('click',swipeSuppressClick,true);
  window.visualViewport?.addEventListener('resize',keyboard,{passive:true});
+ window.visualViewport?.addEventListener('scroll',keyboard,{passive:true});
+ window.addEventListener('resize',keyboard,{passive:true});
  document.addEventListener('focusin',keyboard);document.addEventListener('focusout',()=>requestAnimationFrame(keyboard));
  window.addEventListener('pageshow',enable);
 }

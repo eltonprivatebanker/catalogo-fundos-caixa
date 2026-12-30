@@ -294,3 +294,21 @@ console.log('R344 parallel catalog input and unchanged hash checks PASS');
  assert.match(sheet,/select\.value=v;select\.dispatchEvent\(new Event\('change'/);assert.doesNotMatch(sheet,/mc876-primary|mc876-cancel/);assert.match(sheet,/mc876Close\(\)/);
  console.log('R365 quick ranking, five-item pagination, category/risk, exclusions, selection limit and direct filter PASS');
 }
+
+ // R366 — Android/PWA viewport loss, keyboard and zoom safety.
+ {
+ const code=foundation.slice(foundation.indexOf('function viewportGapR366('),foundation.indexOf('function keyboard(){'));
+ const gap=vm.runInNewContext(code+';viewportGapR366');
+ assert.equal(gap(820,{height:804,offsetTop:0,scale:1},false),16);
+ assert.equal(gap(820,{height:804,offsetTop:16,scale:1},false),0);
+ assert.equal(gap(820,{height:820,offsetTop:0,scale:1},false),0);
+ assert.equal(gap(820,{height:430,offsetTop:0,scale:1},true),0);
+ assert.equal(gap(820,{height:410,offsetTop:0,scale:2},false),0);
+ assert.equal(gap(820,null,false),0);
+ const css=fs.readFileSync('mobile-foundation-v932860.css','utf8');
+ assert.match(css,/inset:auto 0 var\(--mf860-viewport-gap,0px\) 0!important/);
+ assert.match(css,/--mf860-safe-bottom:calc\(var\(--mf860-nav-height\) \+ var\(--mf860-viewport-gap,0px\)/);
+ assert.match(index,/mobile-foundation-v932860\.css\?v=R366/);
+ assert.match(index,/mobile-foundation-r306\.js\?v=R366/);
+ console.log('R366 viewport gap, resize/pan, keyboard and safe reserve PASS');
+ }
