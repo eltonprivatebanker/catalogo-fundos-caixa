@@ -1,0 +1,53 @@
+name: D57 ranking desktop regression
+on:
+  push:
+    branches: [desktop-ranking-paginacao-cnpj-d57-20261230]
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --check app-previa-financeira-v932-9-5.js
+          npm install --prefix /tmp/radar-d57 playwright
+          /tmp/radar-d57/node_modules/.bin/playwright install chromium
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/radar-d57-http.log 2>&1 &
+          NODE_PATH=/tmp/radar-d57/node_modules node <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            try {
+              const ctx=await browser.newContext({viewport:{width:1600,height:1000},permissions:['clipboard-read','clipboard-write']});
+              const p=await ctx.newPage();
+              p.on('pageerror',e=>console.log('pageerror',e.message));
+              await p.goto('http://127.0.0.1:8765/#rankings',{waitUntil:'domcontentloaded',timeout:90000});
+              await p.waitForFunction(()=>window.__RANKING_DETAIL_STATE_V793?.rows?.length>0&&document.querySelector('#rankingGrid .d57-cnpj'),{},{timeout:90000});
+              const view=async v=>{await p.evaluate(v=>{const e=document.querySelector('#rankingViewSelectV790');e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}));},v);await p.waitForFunction(v=>window.__RANKING_DETAIL_STATE_V793?.view===v,v);};
+              await view('geral');
+              const rows=p.locator('#rankingGrid tr[data-ranking-row-v793]');
+              const state=()=>p.evaluate(()=>({count:window.__RANKING_DETAIL_STATE_V793.rows.length,offset:window.__RANKING_DETAIL_STATE_V793.offset,name:window.__RANKING_DETAIL_STATE_V793.rows[0]?.Fundo}));
+              await p.waitForSelector('[data-d57-page=next]:not(:disabled)');
+              assert.equal(await rows.count(),10);const first=await state();assert.equal(first.offset,0);
+              await p.locator('[data-d57-page=next]').click();
+              await p.waitForFunction(()=>window.__RANKING_DETAIL_STATE_V793.offset===10);
+              assert.equal(await rows.count(),10);const second=await state();assert.notEqual(second.name,first.name);assert.equal(await rows.first().locator('[aria-label="Posição 11"]').count(),1);
+              const button=rows.first().locator('[data-d57-cnpj]');assert.match(await button.innerText(),/CNPJ\s*\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}/);
+              const raw=await button.getAttribute('data-r932817-copy');assert.equal(raw.length,14);
+              await button.click();await p.waitForFunction(()=>document.querySelector('[data-d57-cnpj][data-copied=true]'));
+              assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),raw);
+              await p.locator('[data-d57-page=prev]').click();await p.waitForFunction(()=>window.__RANKING_DETAIL_STATE_V793.offset===0);
+              await p.locator('[data-d57-size]').selectOption('25');await p.waitForFunction(()=>window.__RANKING_DETAIL_STATE_V793.rows.length===25);assert.equal(await rows.count(),25);
+              await p.locator('[data-d57-size]').selectOption('0');await p.waitForFunction(()=>window.__RANKING_DETAIL_STATE_V793.rows.length>25);const full=await rows.count();assert.ok(full>25);assert.equal(await p.locator('[data-d57-page=next]').isDisabled(),true);
+              await view('lideres');assert.equal(await p.locator('[data-d57-size]').count(),0);assert.ok(await rows.count()>0);assert.ok(await rows.first().locator('[data-d57-cnpj]').count());
+              await view('negativos');assert.ok(await rows.count()>0);assert.ok(await rows.first().locator('[data-d57-cnpj]').count());
+              console.log('D57 desktop passed: 10, page 2, copy, 25, all '+full+', leaders, negatives');
+              const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+              await mobile.goto('http://127.0.0.1:8765/#rankings',{waitUntil:'domcontentloaded',timeout:90000});
+              await mobile.waitForFunction(()=>document.documentElement.hasAttribute('data-mobile-foundation-v932860'),{},{timeout:90000});
+              assert.equal(await mobile.locator('[data-d57-size]:visible').count(),0);assert.equal(await mobile.locator('[data-d57-cnpj]:visible').count(),0);console.log('Mobile desktop controls absent');
+            } finally {await browser.close();}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
