@@ -1,0 +1,166 @@
+name: CVM P4 - seis fundos conferidos
+on:
+  push:
+    branches: [validacao-financeira-seis-20261229]
+    paths: ['.github/workflows/cvm-p4-seis-20261229.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recuperar evidencias da coleta original
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 52628399628 -n auditoria-financeira-v932-5 -D /tmp/radar-original
+      - name: Recalcular exclusivamente os seis fundos na CVM e SGS 12
+        run: |
+          PYTHONPATH=laboratorio-integracao python - <<'PY'
+          import json, hashlib, os, copy
+          from collections import Counter, defaultdict
+          from datetime import date, datetime, timezone
+          from decimal import Decimal
+          from pathlib import Path
+          from motor_financeiro_cvm_v932_3 import exact_points, calculate, PERIODS
+          from diagnostico_cotas_cvm_v931_3 import inspect
+          from coletor_cvm_v926 import download_month
+          from historico_cvm_v926_1 import load_cdi
+          from rede_financeira_resiliente import execute
+          from integracao_dinamica_v932_9_5 import groups
+          import sys
+          def need(ok,msg):
+              if not ok: raise ValueError(msg)
+          def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
+          def read(path): return json.loads(path.read_bytes())
+          def write(path,obj): path.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          def by(rows,key='siico'): return {r[key]:r for r in rows}
+          def flags(r): return all(r.get(k) is False for k in ('homologado','publicar','aplicar'))
+          ids={'6160','6530','5563','5902','5567','5397'}
+          day='2026-12-24'
+          lab=Path('laboratorio-integracao')
+          pp=lab/'publicacao-v934'
+          root=lab/'previa-seletiva-v933-4'
+          source=Path('/tmp/radar-original')
+          hashes={'previa-dinamica-v932-9-5.json':'5e4e720ab0482fa767ed3643e47656d595f4e3993d06e229bf34a5e938333970','validacao-financeira-v932-9-3.json':'ba7785a2f506f9ee1e9225ea211b8d8f9c38fb771ff07a86ab3f94543edf8418','candidato.json':'2a2ba632d9d05fb9fe8178f65724bd794eaad22dcaf3311de5f96db632bce1c2'}
+          for name,h in hashes.items(): need(digest(source/name)==h,'Artefato divergente: '+name)
+          pointer=read(pp/'atual.json')
+          need(pointer['run_id']==52628399628 and pointer['sha256_payload']=='3c5f6c61e42afa911eb71edc76724f290830769683511fd95bb722de3e4c42ce','Ponteiro corrente alterado')
+          priorpath=root/pointer['pasta']/'previa-dinamica-v932-9-5.json'
+          need(digest(priorpath)==pointer['sha256_payload'],'Hash da base publicada')
+          prior=read(priorpath); result=copy.deepcopy(prior)
+          old=by(prior['registros']); new=by(read(source/'previa-dinamica-v932-9-5.json')['registros'])
+          validation=by(read(source/'validacao-financeira-v932-9-3.json')['registros'])
+          candidates=by(read(source/'candidato.json')['registros'],'codigo_siico')
+          need(len(old)==len(new)==210 and old.keys()==new.keys(),'Inventario divergente')
+          cnps={old[s]['registro_fonte']['cnpj_caixa'] for s in ids}
+          need(len(cnps)==6,'CNPJ duplicado')
+          series=defaultdict(lambda:defaultdict(set))
+          months=['202511','202512']+['2026%02d'%m for m in range(1,13)]
+          for month in months:
+              for c,days in execute(lambda:download_month(month,cnps),'CVM/'+month).items():
+                  for d,values in days.items(): series[c][d].update(values)
+          rates=execute(lambda:load_cdi(date(2025,11,1),date.fromisoformat(day)),'BCB/SGS12')
+          evidence=[]
+          for s in sorted(ids):
+              a=old[s]; b=new[s]; v=validation[s]; c=candidates[s]
+              x=a['registro_fonte']; y=b['registro_fonte']
+              need(all(flags(z) for z in (a,b,v,x,y,c)),'Flags institucionais alteradas '+s)
+              need(a['estado']=='referencia_publica_preservada' and a['data_referencia_financeira']=='2026-12-08','Estado anterior divergente '+s)
+              need(b['estado']=='avanco_simulado' and b['motivo'] is None and b['data_referencia_financeira']==day and v['estado']=='reproduzido_experimental' and not v['motivos'] and v['grupo_ancoras']==5,'Validacao originaria insuficiente '+s)
+              need(x['candidato']==y['candidato']==c['candidato'],'Vinculo fixo alterado '+s)
+              for key in ('codigo_siico','cnpj_caixa','nome_caixa','categoria_caixa','benchmark_caixa'):
+                  need(x[key]==y[key]==c[key],'Identidade divergente '+s+' '+key)
+              for key in ('cnpj_financeiro','id_subclasse','tipo_fundo','tipo_classe'):
+                  need(x['candidato'][key]==b['identidade_proposta'][key]==v['identidade_proposta'][key],'Identidade financeira divergente '+s)
+              data=series[x['cnpj_caixa']]
+              fin=inspect(y,data,day); pts=exact_points(y,data,day); points={q['data']:Decimal(q['cota']) for q in pts}
+              need(fin['status']=='cotas_localizadas_experimental' and not fin['datas_conflitantes'] and fin['datas_com_outra_identidade']==0,'Conflito de cotas '+s)
+              need(points['2026-12-08']==Decimal(x['cota_data_comum'])==Decimal(b['cota_publica_reproduzida']),'Cota publicada nao reproduzida '+s)
+              need(points[day]==Decimal(y['cota_data_comum'])==Decimal(v['cota_recalculada'])==Decimal(c['cota_data_comum']),'Cota final divergente '+s)
+              anchors=y['asset']['ancoras']; need(len({q['data'] for q in anchors})==5 and all(q['status']=='exata' and points[q['data']]==Decimal(q['asset'])==Decimal(q['cvm']) for q in anchors),'Ancora historica divergente '+s)
+              computed=calculate(y,fin,pts,rates,day)
+              for p in PERIODS:
+                  z=computed[p]; expect=y['rentabilidades'][p]
+                  need(z['status']=='calculado_preliminar' and z['fim']==day,'Periodo indisponivel '+s+' '+p)
+                  for ref in (expect,v['rentabilidades'][p],c['rentabilidades'][p]):
+                      need(all(z[k]==ref[k] for k in ('base','fim','dias_cdi','status')) and all(Decimal(z[k])==Decimal(ref[k]) for k in ('retorno_pct','cdi_pct','percentual_cdi')),'Calculo independente divergente '+s+' '+p)
+              evidence.append({'siart':s,'cnpj':x['cnpj_caixa'],'cota_anterior':x['cota_data_comum'],'cota_24_12':y['cota_data_comum'],'ancoras_confirmadas':5,'periodos':computed,'fonte_cvm':'https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/','fonte_cdi':'BCB SGS 12'})
+              print('PASS',s,day,'4 periodos e 5 ancoras reproduzidos',flush=True)
+          result['registros']=[copy.deepcopy(new[r['siico']]) if r['siico'] in ids else r for r in result['registros']]
+          rows=result['registros']
+          need({r['siico'] for r in rows if r!=old[r['siico']]}==ids,'Alteracao fora do lote nominal')
+          result['grupos_comparaveis']=groups(rows)
+          result['resumo']={'total':len(rows),'estados':dict(Counter(r['estado'] for r in rows)),'motivos':dict(Counter(r['motivo'] for r in rows if r['motivo'])),'datas_financeiras':dict(Counter(r['data_referencia_financeira'] or 'sem_cota' for r in rows)),'cotas_publicas_reproduzidas':sum(r['cota_publica_reproduzida'] is not None for r in rows),'grupos_comparaveis':len(result['grupos_comparaveis'])}
+          # Mantem a proveniencia da mesma simulacao V932.9.4: apenas amplia o lote nominal.
+          need(result['sha256_simulacao']==read(source/'previa-dinamica-v932-9-5.json')['sha256_simulacao'],'Proveniencia divergente')
+          result['politica_seletiva']='935.0+P4-seis'
+          run=int(os.environ['GITHUB_RUN_ID']); attempt=int(os.environ['GITHUB_RUN_ATTEMPT'])
+          directory=root/f'run-{run}-{attempt}';directory.mkdir()
+          payload=directory/'previa-dinamica-v932-9-5.json';write(payload,result)
+          manifest={k:result[k] for k in ('versao','modo','referencia_publica','sha256_referencia_publica','sha256_asset','sha256_simulacao','resumo','homologado','publicar','aplicar')}
+          manifest.update(arquivo=payload.name,sha256=digest(payload))
+          mf=directory/'manifesto-dinamico-v932-9-5.json';write(mf,manifest)
+          write(directory/'auditoria-p4-seis.json',{'origem_run':52628399628,'artefato_original':18189777504,'sha256_evidencias':hashes,'base_anterior':pointer['sha256_payload'],'data':day,'total_avancado':len(ids),'periodos_avancados':24,'homologado':False,'aplicar':False,'publicar':False,'registros':evidence})
+          (pp/'reserva.json').write_bytes((pp/'atual.json').read_bytes())
+          pointer.update(resumo=result['resumo'],run_id=run,tentativa=attempt,pasta=directory.name,validado_em=datetime.now(timezone.utc).isoformat(),sha256_manifesto=digest(mf),sha256_payload=digest(payload))
+          write(pp/'atual.json',pointer)
+          print('RESUMO',json.dumps(result['resumo']))
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Testar contrato e renderizacao no navegador
+        run: |
+          npm install --prefix /tmp/radar-p4 playwright
+          /tmp/radar-p4/node_modules/.bin/playwright install --with-deps chromium
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/radar-p4-server.log 2>&1 &
+          NODE_PATH=/tmp/radar-p4/node_modules node <<'JS'
+          const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs');
+          (async()=>{
+            const p=JSON.parse(fs.readFileSync('laboratorio-integracao/publicacao-v934/atual.json'));
+            const base='laboratorio-integracao/previa-seletiva-v933-4/'+p.pasta+'/';
+            const data=JSON.parse(fs.readFileSync(base+'previa-dinamica-v932-9-5.json'));
+            const manifest=JSON.parse(fs.readFileSync(base+'manifesto-dinamico-v932-9-5.json'));
+            const {validatePreview}=await import('./laboratorio-integracao/carregador-dinamico-v932-9-5.mjs');
+            validatePreview(manifest,data,{referenceDate:p.referencia_publica,publicHash:p.sha256_referencia_publica,assetHash:p.sha256_asset,total:210});
+            const expected=JSON.parse(fs.readFileSync(base+'auditoria-p4-seis.json'));
+            const browser=await chromium.launch({headless:true});
+            try{
+              for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
+                const page=await browser.newPage({viewport});
+                await page.goto('http://127.0.0.1:8765/index.html#catalogo',{waitUntil:'domcontentloaded'});
+                await page.waitForFunction(run=>window.__radarNativeBridgeV9369?.total===210&&window.__v93295Run===run,p.run_id,{timeout:90000});
+                const actual=await page.evaluate(ids=>ids.map(id=>window.__radarNativeBridgeV9369.financial(id)),expected.registros.map(r=>r.siart));
+                for(let i=0;i<actual.length;i++){
+                  const a=actual[i],e=expected.registros[i];assert.equal(a.cotaPublicada.data,'2026-12-24');assert.equal(Number(a.cotaPublicada.valor),Number(e.cota_24_12));
+                  for(const k of ['dia','mes','ano','12m']){
+                    assert.equal(a.periodos[k].referencia,'2026-12-24');assert.equal(Number(a.periodos[k].valor),Number(e.periodos[k].retorno_pct));assert.equal(Number(a.periodos[k].percentualCDI),Number(e.periodos[k].percentual_cdi));
+                  }
+                }
+                assert.equal(await page.evaluate(()=>!!window.__v934Reserva),false);
+                if(viewport.width>820){
+                  const options=await page.evaluate(()=>window.__desktopCatalogDatesD55.options());
+                  console.log('GRUPOS',JSON.stringify(options));
+                  assert(options.some(o=>o.key==='2026-12-24'&&o.label.includes('(177)')));
+                }
+                console.log('PASS navegador',viewport.width,'6 fundos x 4 periodos');
+                await page.close();
+              }
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - name: Commit somente na branch isolada apos testes
+        run: |
+          git config user.name 'actions-user'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add laboratorio-integracao/publicacao-v934/{atual,reserva}.json laboratorio-integracao/previa-seletiva-v933-4/run-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}/
+          git commit -m 'P4: atualizar seis fundos com 24 periodos revalidados, sem alterar os demais'
+          git push origin HEAD:validacao-financeira-seis-20261229
