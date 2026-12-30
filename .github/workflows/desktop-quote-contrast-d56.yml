@@ -15,7 +15,7 @@ jobs:
       - name: Install Chromium
         run: |
           npm install --prefix /tmp/radar-d56 playwright
-          /tmp/radar-d56/node_modules/.bin/playwright install --with-deps chromium
+          /tmp/radar-d56/node_modules/.bin/playwright install chromium
       - name: Check actual quote contrast in every desktop theme and date
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/d56-server.log 2>&1 &
@@ -47,6 +47,8 @@ jobs:
                   await page.locator('#tableBody .v9352-quote').first().waitFor();
                   await check(key);
                   await page.locator('#tableBody .v9352-quote').first().hover();
+                  await page.waitForTimeout(350);
+                  await page.locator('#tableBody .v9352-quote').first().waitFor({timeout:10000});
                   await check(key+' hover');
                 }
                 await page.close();
