@@ -1,0 +1,53 @@
+name: D60 historical indicators header
+on:
+  push:
+    branches: [desktop-indicadores-cabecalho-d60-20261230]
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          npm install --prefix /tmp/radar-d60 playwright
+          /tmp/radar-d60/node_modules/.bin/playwright install chromium
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/radar-d60-http.log 2>&1 &
+          NODE_PATH=/tmp/radar-d60/node_modules node <<'JS'
+          const {chromium}=require('playwright');const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            try {
+              for(const theme of ['caixa-light','caixa-dark','private']){
+                const ctx=await browser.newContext({viewport:{width:1600,height:1000}});
+                await ctx.addInitScript(t=>{localStorage.setItem('radar-desktop-appearance-v1',t);},theme);
+                const p=await ctx.newPage();
+                await p.goto('http://127.0.0.1:8765/#indicadores',{waitUntil:'domcontentloaded',timeout:90000});
+                const sel='#monthlyIndicatorsV445 table.monthly-indicators-table-v445';
+                await p.waitForFunction(sel=>{const t=document.querySelector(sel);return t?.querySelector('thead .monthly-table-group-row-v800')&&t?.tBodies[0]?.rows.length&&t.getBoundingClientRect().width>0&&getComputedStyle(t).getPropertyValue('--d60-gridline').trim()},sel,{timeout:90000});
+                const state=()=>p.evaluate(sel=>{
+                  const t=document.querySelector(sel),head=t.tHead,rows=[...head.rows],r=el=>{let s=getComputedStyle(el),b=el.getBoundingClientRect();return {text:el.textContent.trim(),left:s.borderLeftWidth,right:s.borderRightWidth,bottom:s.borderBottomWidth,top:s.borderTopWidth,color:s.borderBottomColor,bg:s.backgroundColor,rect:{x:b.x,y:b.y,w:b.width,h:b.height},ink:s.color};};
+                  return {theme:document.documentElement.getAttribute('data-desktop-theme'),collapse:getComputedStyle(t).borderCollapse,group: [...rows[0].cells].map(r),sub:[...rows[1].cells].map(r),bodyRows:t.tBodies[0]?.rows.length,sticky:getComputedStyle(head).position};
+                },sel);
+                const validate=v=>{
+                  assert.equal(v.collapse,'separate');assert.equal(v.sticky,'sticky');
+                  assert.equal(v.group.length,4);assert.equal(v.sub.length,8);
+                  const color=v.group[0].color;
+                  assert.deepEqual(v.group.map(x=>x.left),['0px','1px','1px','1px']);
+                  assert.deepEqual(v.sub.map(x=>x.left),['1px','0px','0px','1px','0px','1px','0px','0px']);
+                  for(const x of [...v.group,...v.sub]){assert.equal(x.right,'0px');assert.equal(x.top,'0px');assert.equal(x.bottom,'1px');assert.equal(x.color,color);assert.ok(x.rect.h>=20);}
+                  for(const [a,b] of [[1,0],[2,3],[3,5]])assert.ok(Math.abs(v.group[a].rect.x-v.sub[b].rect.x)<2);
+                  assert.ok(Math.abs(v.group[0].rect.h-v.group[1].rect.h-v.sub[0].rect.h)<2);
+                  assert.ok(Math.abs(v.group[1].rect.h-v.sub[0].rect.h)<4);
+                  if(theme==='caixa-light'){assert.equal(color,'rgb(176, 193, 216)');assert.equal(v.group[1].bg,'rgb(237, 242, 250)');}
+                };
+                const initial=await state();console.log(theme,JSON.stringify(initial));validate(initial);
+                const toggle=p.locator(sel+' [data-monthly-us-header-toggle-v593]');let before=(await toggle.innerText()).trim();await toggle.click();await p.waitForFunction(({sel,before})=>document.querySelector(sel+' [data-monthly-us-header-toggle-v593]')?.innerText.trim()!==before,{sel,before});validate(await state());
+                await p.locator('#monthlyIndicatorsV445 .monthly-indicators-table-shell-v445').evaluate(e=>{e.scrollTop=80;});
+                validate(await state());
+                console.log(theme,'header validated, rows',initial.bodyRows);await ctx.close();
+              }
+              const m=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});await m.goto('http://127.0.0.1:8765/#indicadores',{waitUntil:'domcontentloaded',timeout:90000});await m.waitForFunction(()=>document.documentElement.hasAttribute('data-mobile-foundation-v932860'),{},{timeout:90000});assert.equal(await m.evaluate(()=>getComputedStyle(document.querySelector('#monthlyIndicatorsV445 table')).getPropertyValue('--d60-gridline').trim()),'');console.log('Mobile scope preserved');
+            } finally {await browser.close();}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
