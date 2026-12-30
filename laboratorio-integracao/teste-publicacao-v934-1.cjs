@@ -184,6 +184,8 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
    const a=find(group.siicos[0]),b=find(group.siicos[1]),c=other?find(other.siicos[0]):-1;
    comparSet.clear();comparToggle(a,allRows[a]);comparToggle(b,allRows[b]);const valid=comparSet.size;if(c>=0)comparToggle(c,allRows[c]);const blocked=comparSet.size;comparSet.clear();comparUpdateBar();return {valid,blocked};
   });assert.equal(compare.valid,2);assert.equal(compare.blocked,2);
+  // Mercado e indicadores: suite visual separada da integridade financeira.
+  if(!process.argv.includes("--skip-market-ui")){
   await p.evaluate(()=>location.hash="#indicadores");await p.locator("#v934Notice").waitFor({state:"hidden",timeout:30000});
   const marketBar=p.locator("#v875-market-menu .v875-market-bar");
   await marketBar.waitFor({state:"visible"});
@@ -243,6 +245,8 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
    await marketBar.locator('button[data-v875-market="indicadores"]').click();
    await p.waitForFunction(()=>document.documentElement.dataset.v875Market==="indicadores");
   }
+  }
+
 
   scripts.length=0;
   await p.goto(root+"?financeiro=previa&contingencia=tecnica#catalogo",{waitUntil:"domcontentloaded"});await ready(p);
