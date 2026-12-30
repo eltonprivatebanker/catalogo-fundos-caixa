@@ -10,9 +10,8 @@ on:
   workflow_dispatch:
     inputs:
       run_id:
-        description: Execucao CVM de origem
-        default: '49968168782'
-        required: true
+        description: Execucao CVM de origem (vazio = ultima com artefato financeiro)
+        required: false
 permissions:
   contents: write
   actions: read
@@ -44,7 +43,18 @@ jobs:
           MANUAL_RUN: ${{ inputs.run_id }}
         run: |
           set -euo pipefail
-          run="${EVENT_RUN:-${MANUAL_RUN:-49968168782}}"
+          run="${EVENT_RUN:-${MANUAL_RUN:-}}"
+          if [ -z "$run" ]; then
+            # Push/manual sem ID: selecionar ultima auditoria financeira autentica,
+            # evitando a referencia estatica antiga e execucoes somente indicadores.
+            gh api "repos/$GITHUB_REPOSITORY/actions/workflows/atualizacao-v932-2.yml/runs?branch=main&status=success&per_page=30" > /tmp/cycle-runs.json
+            for candidate in $(jq -r '.workflow_runs[].id' /tmp/cycle-runs.json); do
+              gh api "repos/$GITHUB_REPOSITORY/actions/runs/$candidate/artifacts?per_page=100" > /tmp/cycle-artifacts.json
+              n=$(jq '[.artifacts[]|select(.name=="auditoria-financeira-v932-5" and .expired==false)]|length' /tmp/cycle-artifacts.json)
+              if [ "$n" = 1 ]; then run="$candidate"; break; fi
+            done
+            if [ -z "$run" ]; then echo "::warning::Nenhuma auditoria financeira recente disponivel"; echo "ready=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          fi
           [[ "$run" =~ ^[0-9]+$ ]]
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > /tmp/run.json
           jq -e --arg repo "$GITHUB_REPOSITORY" '.conclusion=="success" and .head_branch=="main" and .head_repository.full_name==$repo and .path==".github/workflows/atualizacao-v932-2.yml"' /tmp/run.json >/dev/null
