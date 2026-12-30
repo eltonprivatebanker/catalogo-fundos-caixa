@@ -781,6 +781,7 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
     await setRange(range,true);result=await readLabels();assert.ok(result.labels.length>0&&result.labels.length<=max,JSON.stringify({range,result}));assert.equal(result.overlap,false);assert.equal(result.overflow,false);assert.equal(new Set(result.labels.map(x=>x.label)).size,result.labels.length);
    }
    await setRange('custom',false);result=await readLabels();assert.equal(result.labels.length,6);assert.equal(result.overlap,false);
+   await setRange(12,false);result=await readLabels();assert.equal(result.labels.length,6);assert.equal(result.overlap,false);assert.equal(result.allAbove,true);
    // Real stored historical data, with the same 1999 start as the mobile chart.
    const history=JSON.parse(fs.readFileSync('mercado_atual.json','utf8')).historico_selic.filter(r=>String(r.DataReuniaoCopom)>='1999-03-01').map(r=>[String(r.DataReuniaoCopom).slice(0,10),Number(r.valor)]).filter(r=>Number.isFinite(r[1]));
    for(const range of ['all','120']){
@@ -797,6 +798,52 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
     assert.ok(await p.locator('#selic109Chart .r363-selic-axis').count()>=3);
    }
    await p.close();console.log('R363 real Selic extremes, intermediate dates and bounds',width,'PASS');
+  }
+
+  // R369 — native initial selection, true rolling 12 months, responsive isolation.
+  {
+   const controls=index.match(/<div aria-label="Período da Selic meta" class="econ-dash-range-v378" role="group">[\s\S]*?<\/div>/)[0];
+   const periodScript=index.match(/<script id="radar-mobile-selic-periods-r369">([\s\S]*?)<\/script>/)[1];
+   const periodCss=index.match(/<style id="radar-mobile-r279-selic-cdi">([\s\S]*?)<\/style>/)[1];
+   const coreJs=fs.readFileSync('app-previa-financeira-v932-9-5.js','utf8');
+   const nativeBind=coreJs.slice(coreJs.indexOf('function econUpdateRangeButtonsV378('),coreJs.indexOf('function econRenderIpcaBarsV378('));
+   const rangeFn=index.slice(index.indexOf("const dateOf=k=>new Date(k+'T12:00:00');"),index.indexOf('// D55: label placement derived'));
+   for(const width of [320,390,430,1200]){
+    const mobile=width<=820;
+    const p=await browser.newPage({viewport:{width,height:820}});
+    await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><section id="sec-graficos"><article id="mobileSelicV400">'+controls+'</article></section></body></html>');
+    await p.evaluate(({cls,mobile})=>{const r=document.documentElement;r.className=cls;r.dataset.v875View='mercado';r.dataset.v875Market='selic';r.toggleAttribute('data-mobile-foundation-v932860',mobile);},{cls:originalClass,mobile});
+    await p.addStyleTag({content:periodCss});await p.addStyleTag({content:roleCss});
+    await p.addScriptTag({content:periodScript});
+    const read=()=>p.evaluate(()=>{
+     const group=document.querySelector('#mobileSelicV400 .econ-dash-range-v378'),buttons=[...group.querySelectorAll('button')],state=window.__ECON_DASH_STATE_V378__;
+     return {ranges:buttons.map(b=>b.dataset.dashRange),pressed:buttons.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.dataset.dashRange),range:state?.range.selic??null,columns:getComputedStyle(group).gridTemplateColumns.split(/\s+/).length,overflow:group.scrollWidth>group.clientWidth+1,seeded:!!state};
+    });
+    let result=await read();
+    assert.deepEqual(result.ranges,mobile?['ytd','12','36','60','120','all']:['ytd','36','60','120','all']);
+    assert.deepEqual(result.pressed,[mobile?'ytd':'120']);assert.equal(result.seeded,mobile);
+    if(mobile){assert.equal(result.range,'ytd');assert.equal(result.columns,width<360?3:6);assert.equal(result.overflow,false);}
+    await p.addScriptTag({content:rangeFn+'\n'+
+     "const econDashStateV378=window.__ECON_DASH_STATE_V378__||(window.__ECON_DASH_STATE_V378__={range:{ipca:12,meta:12,selic:120},selicCustomV596:{start:'',end:''},selicNorm:[]});"+
+     "econDashStateV378.selicNorm=[['2025-11-01',14],['2025-12-20',15],['2026-02-03',14.75],['2026-12-09',13.75]].map(([d,v])=>({_dt:new Date(d+'T12:00:00'),_valor:v}));"+
+     "function econRenderTargetV378(target){window.r369Rendered=buildRange(econDashStateV378.selicNorm,econDashStateV378.range.selic,new Map());}"+nativeBind+
+     ";bindIndicadoresDashboardV378();econRenderTargetV378('selic');"});
+    if(!mobile){
+     await p.locator('[data-dash-range="60"]').click();assert.equal((await read()).range,60);
+     await p.setViewportSize({width:390,height:820});await p.waitForSelector('[data-r369-12m]');
+     assert.equal((await read()).range,'ytd');
+    }
+    assert.deepEqual(await p.evaluate(()=>[r369Rendered[0]._dt.getFullYear(),r369Rendered[0]._dt.getMonth(),r369Rendered[0]._dt.getDate(),r369Rendered[0]._valor]),[2026,0,1,15]);
+    await p.locator('[data-dash-range="12"]').click();result=await read();assert.equal(result.range,12);assert.deepEqual(result.pressed,['12']);
+    assert.equal(await p.locator('[data-dash-range="12"]').getAttribute('aria-label'),'Últimos 12 meses');
+    assert.deepEqual(await p.evaluate(()=>[r369Rendered[0]._dt.getFullYear(),r369Rendered[0]._dt.getMonth(),r369Rendered[0]._dt.getDate(),r369Rendered[0]._valor,r369Rendered.at(-1)._valor]),[2025,11,9,14,13.75]);
+    await p.locator('[data-dash-range="ytd"]').click();assert.equal((await read()).range,'ytd');
+    await p.locator('[data-dash-range="12"]').click();
+    await p.setViewportSize({width:1200,height:820});await p.waitForSelector('[data-r369-12m]',{state:'detached'});result=await read();assert.equal(result.range,mobile?120:60);assert.equal(result.ranges.length,5);
+    await p.setViewportSize({width:390,height:820});await p.waitForSelector('[data-r369-12m]');result=await read();assert.equal(result.range,12);assert.deepEqual(result.pressed,['12']);
+    assert.deepEqual(await p.evaluate(()=>[window.__ECON_DASH_STATE_V378__.range.ipca,window.__ECON_DASH_STATE_V378__.range.meta]),[12,12]);
+    await p.close();console.log('R369 mobile default, 12M window, viewport isolation',width,'PASS');
+   }
   }
 
   // R366 — real computed geometry of the bottom navigation and comparator controls.
