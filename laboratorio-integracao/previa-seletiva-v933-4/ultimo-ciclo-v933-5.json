@@ -1,38 +1,166 @@
 {
   "sha256_payload_origem": "5e4e720ab0482fa767ed3643e47656d595f4e3993d06e229bf34a5e938333970",
   "sha256_payload_anterior": "0b4c57c38ceb50e815732657715995c9d6a1af827e00db0d829dff206564a63b",
-  "sha256_payload_candidato": "0b4c57c38ceb50e815732657715995c9d6a1af827e00db0d829dff206564a63b",
+  "sha256_payload_candidato": "3c5f6c61e42afa911eb71edc76724f290830769683511fd95bb722de3e4c42ce",
   "verificacao_series": {
-    "executados": 0,
-    "aprovados": 0,
+    "executados": 173,
+    "aprovados": 171,
     "aliases_elegiveis": 13,
-    "aliases_executados": 0,
-    "aliases_aprovados": 0
+    "aliases_executados": 13,
+    "aliases_aprovados": 12
   },
   "versao": "933.5",
   "run_origem": 52628399628,
   "tentativa": 1,
-  "verificado_em": "2026-12-29T22:35:56.400885+00:00",
-  "atualizados": 0,
-  "preservados": 210,
+  "verificado_em": "2026-12-30T02:22:37.580300+00:00",
+  "atualizados": 171,
+  "preservados": 39,
   "lote_elegivel": 173,
   "datas_financeiras": {
-    "2026-12-23": 172,
+    "2026-12-24": 171,
     "2026-12-08": 31,
     "2026-12-21": 1,
-    "sem_cota": 6
+    "sem_cota": 6,
+    "2026-12-23": 1
   },
   "decisoes": {
-    "fonte_ou_calendario_indisponivel": 173,
-    "fora_lote_P3": 37
+    "atualizado": 171,
+    "fora_lote_P3": 37,
+    "cota_anterior_ou_nova_divergente": 2
   },
-  "erro_fonte": "ValueError: Calendario DI nao conciliado",
-  "evidencias": {},
+  "erro_fonte": null,
+  "evidencias": {
+    "calendario": {
+      "observadas": 285,
+      "esperadas_ajustadas": 285,
+      "extras_documentadas": [
+        "2025-12-24",
+        "2025-12-31",
+        "2026-12-24"
+      ],
+      "evidencias_extras": {
+        "2025-12-24": {
+          "url": "https://arquivos.b3.com.br/bdi/download/bdi/2025-12-24/BDI_02_20251224.pdf",
+          "pagina": 1,
+          "taxa_aa": "14.90",
+          "fator_diario_publicado": "1.000551"
+        },
+        "2025-12-31": {
+          "url": "https://arquivos.b3.com.br/bdi/download/bdi/2025-12-31/BDI_02_20251231.pdf",
+          "pagina": 1,
+          "taxa_aa": "14.90",
+          "fator_diario_publicado": "1.000551"
+        },
+        "2026-12-24": {
+          "url": "https://www.b3.com.br/?trk=test",
+          "taxa_aa": "13.65",
+          "origem": "painel oficial Taxa DI B3 (consulta indexada em 29/12/2026)"
+        }
+      },
+      "fonte": "SGS 12 + calendario B3 de referencia",
+      "fonte_calendario_2027": "https://www.b3.com.br/data/files/30/44/54/98/ECAE1A108E6A2C1AAC094EA8/OC%20057-2026-VNC%20CALENDARIO%20DE%20FERIADOS%20EM%202027%20E%20FUNCIONAMENTO%20DA%20B3%20EM%2010022027%20QUARTAFEIRA%20DE%20CINZAS_PT.pdf"
+    },
+    "fonte_cdi": {
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?formato=json&dataInicial=04%2F11%2F2025&dataFinal=24%2F12%2F2026",
+      "sha256": "99ecb3b85418ae08d608a177b28aaca1a2f14e61d4a38a7f56f4c49d6c5e66fe",
+      "bytes": 11686,
+      "observacoes": 285,
+      "unidade": "% a.d."
+    },
+    "fontes_cvm": [
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202511.zip",
+        "sha256": "4b67be52107576e0d8c51bf5018264eb89e815b4c28207785b0c3254ec3b83cb",
+        "last_modified": "Sat, 31 Oct 2026 09:24:51 GMT",
+        "bytes": 10343806
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202512.zip",
+        "sha256": "415363652777dd833ac1060429b4ad8f8f25acff98013477764996ff2fa7012b",
+        "last_modified": "Sat, 28 Nov 2026 09:24:48 GMT",
+        "bytes": 11937340
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202601.zip",
+        "sha256": "05be96eb1648909ac54ddc24cbfdca7cd4610c915eec819020fcaafed8ac1734",
+        "last_modified": "Sat, 26 Dec 2026 09:23:28 GMT",
+        "bytes": 11474246
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202602.zip",
+        "sha256": "f56b4b0258617389a2f0fb9b3cfa3162719eea80d1fa54fbab434f951c11b087",
+        "last_modified": "Sat, 26 Dec 2026 09:20:58 GMT",
+        "bytes": 9941418
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202603.zip",
+        "sha256": "f288f333b0bcdd6a514ad1c91bb8739e0c9109f97c55c8c6ed48053f3bc112b3",
+        "last_modified": "Sat, 26 Dec 2026 09:18:51 GMT",
+        "bytes": 12157047
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202604.zip",
+        "sha256": "931dd53dc8e11520328314cfb5a8095e229eef55539a70e3c499c5568a36841a",
+        "last_modified": "Sat, 26 Dec 2026 09:16:16 GMT",
+        "bytes": 11063508
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202605.zip",
+        "sha256": "3e35f9a0f51df2fc42b7d48df9395c8cbed854aa6982a95d096e59810a046711",
+        "last_modified": "Sat, 26 Dec 2026 09:13:54 GMT",
+        "bytes": 11074031
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202606.zip",
+        "sha256": "51dd017472520927c775c5e16f62b62e2cbca30f5a263bb95c92884862e467d8",
+        "last_modified": "Sat, 26 Dec 2026 09:11:34 GMT",
+        "bytes": 11632181
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202607.zip",
+        "sha256": "c73946a872e3f08912082627d81c3ecbd8d0cb849ae71c2054d02aaa51710f9c",
+        "last_modified": "Sat, 26 Dec 2026 09:09:19 GMT",
+        "bytes": 12658271
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202608.zip",
+        "sha256": "f5e1e3e8e005b125cd343e18b8dc1e4b4e4535e8caf7359fb14d509c971e6f52",
+        "last_modified": "Sat, 26 Dec 2026 09:07:02 GMT",
+        "bytes": 11619770
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202609.zip",
+        "sha256": "c44440f7f0db9e0a1c078bfd7b7d43d31f4b4e00b0d928120ab91d238d7a92d7",
+        "last_modified": "Sat, 26 Dec 2026 09:04:57 GMT",
+        "bytes": 11640480
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202610.zip",
+        "sha256": "b78fb7e6c5e2f1f5741123549af61fdb942ac87fb0b01c62f3e160b844cf897f",
+        "last_modified": "Sat, 26 Dec 2026 09:02:34 GMT",
+        "bytes": 11799021
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202611.zip",
+        "sha256": "334e974cf523cfc65827a0caaf74d97d86c88714f475013fffc73931dbca1ec6",
+        "last_modified": "Tue, 29 Dec 2026 03:55:13 GMT",
+        "bytes": 10646222
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202612.zip",
+        "sha256": "e4220fc350a5363534829d100a79dad7c7cbe1bf01cb211b526fc1802d2a95b0",
+        "last_modified": "Tue, 29 Dec 2026 03:53:07 GMT",
+        "bytes": 9841030
+      }
+    ],
+    "inicio": "2025-11-04",
+    "fim": "2026-12-24"
+  },
   "registros": [
     {
       "siico": "5395",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -48,22 +176,42 @@
         }
       },
       "autorizacao_v934_4": null,
-      "autorizacao_v934_6": null,
+      "autorizacao_v934_6": {
+        "sha256_politica": "41031c2a9cb68b9235d42fb0cc496794d9da299d40235a4ca00752ec0c3e88b5",
+        "tipo": "recorrente_salto_confirmado",
+        "evento": {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "2.058621000000",
+          "cota_fim": "1.627664000000",
+          "retorno_pct": "-20.93425647557272562555225075",
+          "retorno_asset": "-20.934256475572727"
+        }
+      },
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
       "autorizacao_v934_9": null,
       "autorizacao_v935": null,
-      "saltos_reconciliados": [],
+      "saltos_reconciliados": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "2.058621000000",
+          "cota_fim": "1.627664000000",
+          "retorno_pct": "-20.93425647557272562555225075",
+          "retorno_asset": "-20.934256475572727"
+        }
+      ],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5461",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -86,15 +234,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5565",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -109,7 +257,10 @@
           }
         }
       },
-      "autorizacao_v934_4": null,
+      "autorizacao_v934_4": {
+        "sha256_politica": "28831481393f6e4e210f709f9e2b9f7db77b3d7ef99d3a39e5f745fd4c3c3fc6",
+        "tipo": "recorrente_P2"
+      },
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
@@ -117,15 +268,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5929",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -148,15 +299,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "85",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -175,15 +326,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5251",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -200,21 +351,41 @@
       },
       "autorizacao_v934_4": null,
       "autorizacao_v934_6": null,
-      "autorizacao_v934_7": null,
+      "autorizacao_v934_7": {
+        "sha256_politica": "5b1986f28a09730cb0e8c29e9131e19721fdbf505c05da9f0fdbfce4dd015cca",
+        "tipo": "recorrente_salto_confirmado",
+        "evento": {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "21.515205000000",
+          "cota_fim": "16.152932000000",
+          "retorno_pct": "-24.92317874730917042156930413",
+          "retorno_asset": "-24.92317874730917"
+        }
+      },
       "autorizacao_v934_8": null,
       "autorizacao_v934_9": null,
       "autorizacao_v935": null,
-      "saltos_reconciliados": [],
+      "saltos_reconciliados": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "21.515205000000",
+          "cota_fim": "16.152932000000",
+          "retorno_pct": "-24.92317874730917042156930413",
+          "retorno_asset": "-24.92317874730917"
+        }
+      ],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5392",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -231,21 +402,41 @@
       },
       "autorizacao_v934_4": null,
       "autorizacao_v934_6": null,
-      "autorizacao_v934_7": null,
+      "autorizacao_v934_7": {
+        "sha256_politica": "5b1986f28a09730cb0e8c29e9131e19721fdbf505c05da9f0fdbfce4dd015cca",
+        "tipo": "recorrente_salto_confirmado",
+        "evento": {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "5.505029000000",
+          "cota_fim": "4.339942000000",
+          "retorno_pct": "-21.16404836377792015264588070",
+          "retorno_asset": "-21.16404836377792"
+        }
+      },
       "autorizacao_v934_8": null,
       "autorizacao_v934_9": null,
       "autorizacao_v935": null,
-      "saltos_reconciliados": [],
+      "saltos_reconciliados": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "5.505029000000",
+          "cota_fim": "4.339942000000",
+          "retorno_pct": "-21.16404836377792015264588070",
+          "retorno_asset": "-21.16404836377792"
+        }
+      ],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5492",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -268,15 +459,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "54",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -295,15 +486,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "84",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -314,7 +505,10 @@
           }
         }
       },
-      "autorizacao_v934_4": null,
+      "autorizacao_v934_4": {
+        "sha256_politica": "28831481393f6e4e210f709f9e2b9f7db77b3d7ef99d3a39e5f745fd4c3c3fc6",
+        "tipo": "recorrente_P2"
+      },
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
@@ -322,15 +516,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5184",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -353,15 +547,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5582",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -384,15 +578,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "55",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -411,15 +605,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "89",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -430,7 +624,10 @@
           }
         }
       },
-      "autorizacao_v934_4": null,
+      "autorizacao_v934_4": {
+        "sha256_politica": "28831481393f6e4e210f709f9e2b9f7db77b3d7ef99d3a39e5f745fd4c3c3fc6",
+        "tipo": "recorrente_P2"
+      },
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
@@ -438,15 +635,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5187",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -469,15 +666,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5203",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -496,15 +693,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5420",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -527,15 +724,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5948",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -558,15 +755,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5396",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -579,21 +776,41 @@
       },
       "autorizacao_v934_4": null,
       "autorizacao_v934_6": null,
-      "autorizacao_v934_7": null,
+      "autorizacao_v934_7": {
+        "sha256_politica": "5b1986f28a09730cb0e8c29e9131e19721fdbf505c05da9f0fdbfce4dd015cca",
+        "tipo": "recorrente_salto_confirmado",
+        "evento": {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "2.369186000000",
+          "cota_fim": "1.965912000000",
+          "retorno_pct": "-17.02162683723439189662609858",
+          "retorno_asset": "-17.021626837234393"
+        }
+      },
       "autorizacao_v934_8": null,
       "autorizacao_v934_9": null,
       "autorizacao_v935": null,
-      "saltos_reconciliados": [],
+      "saltos_reconciliados": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "2.369186000000",
+          "cota_fim": "1.965912000000",
+          "retorno_pct": "-17.02162683723439189662609858",
+          "retorno_asset": "-17.021626837234393"
+        }
+      ],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5462",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -616,15 +833,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5930",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -647,9 +864,9 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
@@ -674,8 +891,8 @@
     },
     {
       "siico": "59",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -698,15 +915,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5157",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -729,15 +946,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5566",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -760,15 +977,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5908",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -791,15 +1008,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5156",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -822,15 +1039,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5206",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -853,15 +1070,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5390",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -878,21 +1095,41 @@
       },
       "autorizacao_v934_4": null,
       "autorizacao_v934_6": null,
-      "autorizacao_v934_7": null,
+      "autorizacao_v934_7": {
+        "sha256_politica": "5b1986f28a09730cb0e8c29e9131e19721fdbf505c05da9f0fdbfce4dd015cca",
+        "tipo": "recorrente_salto_confirmado",
+        "evento": {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "7.757204000000",
+          "cota_fim": "6.772599000000",
+          "retorno_pct": "-12.69278209004172121810899907",
+          "retorno_asset": "-12.692782090041721"
+        }
+      },
       "autorizacao_v934_8": null,
       "autorizacao_v934_9": null,
       "autorizacao_v935": null,
-      "saltos_reconciliados": [],
+      "saltos_reconciliados": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "7.757204000000",
+          "cota_fim": "6.772599000000",
+          "retorno_pct": "-12.69278209004172121810899907",
+          "retorno_asset": "-12.692782090041721"
+        }
+      ],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5569",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -915,15 +1152,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "58",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -934,7 +1171,10 @@
           }
         }
       },
-      "autorizacao_v934_4": null,
+      "autorizacao_v934_4": {
+        "sha256_politica": "28831481393f6e4e210f709f9e2b9f7db77b3d7ef99d3a39e5f745fd4c3c3fc6",
+        "tipo": "recorrente_P2"
+      },
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
@@ -942,15 +1182,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "88",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -973,15 +1213,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5202",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -1000,15 +1240,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5490",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -1023,19 +1263,34 @@
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
-      "autorizacao_v934_9": null,
+      "autorizacao_v934_9": {
+        "sha256_politica": "4483fdc07fb8bb0dfdf62718b3f2952f348d22088d1dd97a51f29b5c00dd5c21",
+        "tipo": "recorrente_ancora",
+        "sha256_linha_anterior": "876c560a52239e20545e7c3661b54f5bc4b072f3d26c265cc03d8852a8f4693a",
+        "sha256_linha_candidata": "4df2f4cac05731b1dcf67c6f7045cc698f5897734cb8bca2cbc7306ff21dbd51",
+        "evidencia": {
+          "data": "2026-11-17",
+          "asset_original": "5.47629376",
+          "cvm": "5.482306520000",
+          "tabela_publica": "5.48230652",
+          "commit": "6ad58294c98574796b9b9e5b3d9b631020bfd851",
+          "blob": "61a7fd8f17c2a428b66d6fd10d71e1a9d9402a5a",
+          "arquivo": "sipii_caixa_20261118.csv",
+          "homologado": false
+        }
+      },
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "6481",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -1058,15 +1313,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "6601",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -1083,21 +1338,41 @@
       },
       "autorizacao_v934_4": null,
       "autorizacao_v934_6": null,
-      "autorizacao_v934_7": null,
+      "autorizacao_v934_7": {
+        "sha256_politica": "5b1986f28a09730cb0e8c29e9131e19721fdbf505c05da9f0fdbfce4dd015cca",
+        "tipo": "recorrente_salto_confirmado",
+        "evento": {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "2.002123000000",
+          "cota_fim": "1.755430000000",
+          "retorno_pct": "-12.32157065275210364198403395",
+          "retorno_asset": "-12.321570652752104"
+        }
+      },
       "autorizacao_v934_8": null,
       "autorizacao_v934_9": null,
       "autorizacao_v935": null,
-      "saltos_reconciliados": [],
+      "saltos_reconciliados": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "2.002123000000",
+          "cota_fim": "1.755430000000",
+          "retorno_pct": "-12.32157065275210364198403395",
+          "retorno_asset": "-12.321570652752104"
+        }
+      ],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "83",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -1108,7 +1383,10 @@
           }
         }
       },
-      "autorizacao_v934_4": null,
+      "autorizacao_v934_4": {
+        "sha256_politica": "28831481393f6e4e210f709f9e2b9f7db77b3d7ef99d3a39e5f745fd4c3c3fc6",
+        "tipo": "recorrente_P2"
+      },
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
@@ -1116,15 +1394,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5394",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -1141,15 +1419,35 @@
       },
       "autorizacao_v934_4": null,
       "autorizacao_v934_6": null,
-      "autorizacao_v934_7": null,
+      "autorizacao_v934_7": {
+        "sha256_politica": "5b1986f28a09730cb0e8c29e9131e19721fdbf505c05da9f0fdbfce4dd015cca",
+        "tipo": "recorrente_salto_confirmado",
+        "evento": {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "2.563268000000",
+          "cota_fim": "2.143695000000",
+          "retorno_pct": "-16.36867467623362051880646113",
+          "retorno_asset": "-16.36867467623362"
+        }
+      },
       "autorizacao_v934_8": null,
       "autorizacao_v934_9": null,
       "autorizacao_v935": null,
-      "saltos_reconciliados": [],
+      "saltos_reconciliados": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "2.563268000000",
+          "cota_fim": "2.143695000000",
+          "retorno_pct": "-16.36867467623362051880646113",
+          "retorno_asset": "-16.36867467623362"
+        }
+      ],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
@@ -1174,8 +1472,8 @@
     },
     {
       "siico": "6621",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": true,
       "reconciliacao_cadastral": {
@@ -1198,15 +1496,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "53",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -1218,22 +1516,42 @@
         }
       },
       "autorizacao_v934_4": null,
-      "autorizacao_v934_6": null,
+      "autorizacao_v934_6": {
+        "sha256_politica": "41031c2a9cb68b9235d42fb0cc496794d9da299d40235a4ca00752ec0c3e88b5",
+        "tipo": "recorrente_salto_confirmado",
+        "evento": {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "10.118392000000",
+          "cota_fim": "8.744688000000",
+          "retorno_pct": "-13.57630738164720244086214489",
+          "retorno_asset": "-13.576307381647203"
+        }
+      },
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
       "autorizacao_v934_9": null,
       "autorizacao_v935": null,
-      "saltos_reconciliados": [],
+      "saltos_reconciliados": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "10.118392000000",
+          "cota_fim": "8.744688000000",
+          "retorno_pct": "-13.57630738164720244086214489",
+          "retorno_asset": "-13.576307381647203"
+        }
+      ],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "87",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -1252,15 +1570,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5301",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -1283,15 +1601,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5975",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -1314,15 +1632,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5993",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -1345,15 +1663,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "86",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -1372,15 +1690,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5148",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -1403,15 +1721,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5393",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -1427,22 +1745,42 @@
         }
       },
       "autorizacao_v934_4": null,
-      "autorizacao_v934_6": null,
+      "autorizacao_v934_6": {
+        "sha256_politica": "41031c2a9cb68b9235d42fb0cc496794d9da299d40235a4ca00752ec0c3e88b5",
+        "tipo": "recorrente_salto_confirmado",
+        "evento": {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "6.904492000000",
+          "cota_fim": "5.982972000000",
+          "retorno_pct": "-13.34667344100043855507400110",
+          "retorno_asset": "-13.346673441000439"
+        }
+      },
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
       "autorizacao_v934_9": null,
       "autorizacao_v935": null,
-      "saltos_reconciliados": [],
+      "saltos_reconciliados": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "6.904492000000",
+          "cota_fim": "5.982972000000",
+          "retorno_pct": "-13.34667344100043855507400110",
+          "retorno_asset": "-13.346673441000439"
+        }
+      ],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5972",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": true,
       "reconciliacao_cadastral": {
@@ -1465,15 +1803,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "57",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -1492,15 +1830,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5154",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -1523,15 +1861,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5171",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -1554,15 +1892,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5189",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -1585,15 +1923,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5946",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -1616,15 +1954,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5980",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -1647,15 +1985,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "48",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -1674,15 +2012,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "82",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -1701,15 +2039,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5460",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -1732,15 +2070,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5576",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -1763,9 +2101,9 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
@@ -1790,8 +2128,8 @@
     },
     {
       "siico": "5969",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -1814,15 +2152,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5168",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -1845,9 +2183,9 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
@@ -1872,8 +2210,8 @@
     },
     {
       "siico": "6445",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -1896,15 +2234,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "6520",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -1927,15 +2265,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5205",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -1958,15 +2296,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "56",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -1985,15 +2323,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5188",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -2016,15 +2354,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5204",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -2043,15 +2381,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5253",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -2074,9 +2412,9 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
@@ -2101,8 +2439,8 @@
     },
     {
       "siico": "5445",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -2118,22 +2456,42 @@
         }
       },
       "autorizacao_v934_4": null,
-      "autorizacao_v934_6": null,
+      "autorizacao_v934_6": {
+        "sha256_politica": "41031c2a9cb68b9235d42fb0cc496794d9da299d40235a4ca00752ec0c3e88b5",
+        "tipo": "recorrente_salto_confirmado",
+        "evento": {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "4.582921000000",
+          "cota_fim": "3.957805000000",
+          "retorno_pct": "-13.64012166039955740018211093",
+          "retorno_asset": "-13.640121660399558"
+        }
+      },
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
       "autorizacao_v934_9": null,
       "autorizacao_v935": null,
-      "saltos_reconciliados": [],
+      "saltos_reconciliados": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "4.582921000000",
+          "cota_fim": "3.957805000000",
+          "retorno_pct": "-13.64012166039955740018211093",
+          "retorno_asset": "-13.640121660399558"
+        }
+      ],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5464",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -2156,15 +2514,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5498",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -2187,15 +2545,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5978",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -2212,15 +2570,35 @@
       },
       "autorizacao_v934_4": null,
       "autorizacao_v934_6": null,
-      "autorizacao_v934_7": null,
+      "autorizacao_v934_7": {
+        "sha256_politica": "5b1986f28a09730cb0e8c29e9131e19721fdbf505c05da9f0fdbfce4dd015cca",
+        "tipo": "recorrente_salto_confirmado",
+        "evento": {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "2.439917000000",
+          "cota_fim": "1.824251000000",
+          "retorno_pct": "-25.23307145284040399734909015",
+          "retorno_asset": "-25.233071452840402"
+        }
+      },
       "autorizacao_v934_8": null,
       "autorizacao_v934_9": null,
       "autorizacao_v935": null,
-      "saltos_reconciliados": [],
+      "saltos_reconciliados": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "2.439917000000",
+          "cota_fim": "1.824251000000",
+          "retorno_pct": "-25.23307145284040399734909015",
+          "retorno_asset": "-25.233071452840402"
+        }
+      ],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
@@ -2245,8 +2623,8 @@
     },
     {
       "siico": "6446",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -2269,9 +2647,9 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
@@ -2296,8 +2674,8 @@
     },
     {
       "siico": "7799",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -2320,15 +2698,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "7908",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -2351,15 +2729,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "7924",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -2382,9 +2760,9 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
@@ -2409,8 +2787,8 @@
     },
     {
       "siico": "8517",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": true,
       "reconciliacao_cadastral": {
@@ -2433,15 +2811,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5571",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -2464,15 +2842,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5940",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -2487,7 +2865,10 @@
           }
         }
       },
-      "autorizacao_v934_4": null,
+      "autorizacao_v934_4": {
+        "sha256_politica": "28831481393f6e4e210f709f9e2b9f7db77b3d7ef99d3a39e5f745fd4c3c3fc6",
+        "tipo": "recorrente_P2"
+      },
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
@@ -2495,15 +2876,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "6425",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -2520,21 +2901,41 @@
       },
       "autorizacao_v934_4": null,
       "autorizacao_v934_6": null,
-      "autorizacao_v934_7": null,
+      "autorizacao_v934_7": {
+        "sha256_politica": "5b1986f28a09730cb0e8c29e9131e19721fdbf505c05da9f0fdbfce4dd015cca",
+        "tipo": "recorrente_salto_confirmado",
+        "evento": {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "2.612217000000",
+          "cota_fim": "1.951361000000",
+          "retorno_pct": "-25.29866393182495941187121897",
+          "retorno_asset": "-25.298663931824958"
+        }
+      },
       "autorizacao_v934_8": null,
       "autorizacao_v934_9": null,
       "autorizacao_v935": null,
-      "saltos_reconciliados": [],
+      "saltos_reconciliados": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "2.612217000000",
+          "cota_fim": "1.951361000000",
+          "retorno_pct": "-25.29866393182495941187121897",
+          "retorno_asset": "-25.298663931824958"
+        }
+      ],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "6591",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -2551,20 +2952,40 @@
       },
       "autorizacao_v934_4": null,
       "autorizacao_v934_6": null,
-      "autorizacao_v934_7": null,
+      "autorizacao_v934_7": {
+        "sha256_politica": "5b1986f28a09730cb0e8c29e9131e19721fdbf505c05da9f0fdbfce4dd015cca",
+        "tipo": "recorrente_salto_confirmado",
+        "evento": {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "2.258805000000",
+          "cota_fim": "1.879478000000",
+          "retorno_pct": "-16.79326015304552628491613929",
+          "retorno_asset": "-16.793260153045527"
+        }
+      },
       "autorizacao_v934_8": null,
       "autorizacao_v934_9": null,
       "autorizacao_v935": null,
-      "saltos_reconciliados": [],
+      "saltos_reconciliados": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "2.258805000000",
+          "cota_fim": "1.879478000000",
+          "retorno_pct": "-16.79326015304552628491613929",
+          "retorno_asset": "-16.793260153045527"
+        }
+      ],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "7877",
-      "resultado": "fonte_ou_calendario_indisponivel",
+      "resultado": "cota_anterior_ou_nova_divergente",
       "referencia": "2026-12-21",
       "candidata": "2026-12-24",
       "alias": true,
@@ -2588,9 +3009,9 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
+        "executada": true,
         "aprovada": false,
-        "resultado": "nao_executada"
+        "resultado": "cota_anterior_ou_nova_divergente"
       }
     },
     {
@@ -2615,8 +3036,8 @@
     },
     {
       "siico": "6482",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -2639,15 +3060,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "6634",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -2670,15 +3091,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "6999",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -2701,15 +3122,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "6619",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -2732,15 +3153,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "7855",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -2763,15 +3184,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "7925",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -2794,15 +3215,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5410",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -2817,7 +3238,10 @@
           }
         }
       },
-      "autorizacao_v934_4": null,
+      "autorizacao_v934_4": {
+        "sha256_politica": "28831481393f6e4e210f709f9e2b9f7db77b3d7ef99d3a39e5f745fd4c3c3fc6",
+        "tipo": "recorrente_P2"
+      },
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
@@ -2825,15 +3249,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "6353",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -2856,15 +3280,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5132",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -2887,15 +3311,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5475",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": true,
       "reconciliacao_cadastral": {
@@ -2918,15 +3342,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5568",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -2949,15 +3373,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5970",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": true,
       "reconciliacao_cadastral": {
@@ -2980,15 +3404,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "7910",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -3011,15 +3435,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "6440",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": true,
       "reconciliacao_cadastral": {
@@ -3042,9 +3466,9 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
@@ -3069,8 +3493,8 @@
     },
     {
       "siico": "6608",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": true,
       "reconciliacao_cadastral": {
@@ -3088,20 +3512,23 @@
       "autorizacao_v934_4": null,
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
-      "autorizacao_v934_8": null,
+      "autorizacao_v934_8": {
+        "sha256_politica": "1a37fe902b6ecfff50e894008d1abc77eb8f2a25ee6b233e853d7b5028728dd9",
+        "tipo": "recorrente_estruturado"
+      },
       "autorizacao_v934_9": null,
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "7869",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -3124,15 +3551,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "7935",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -3155,15 +3582,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "7971",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -3186,9 +3613,9 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
@@ -3213,8 +3640,8 @@
     },
     {
       "siico": "8520",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -3237,9 +3664,9 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
@@ -3284,8 +3711,8 @@
     },
     {
       "siico": "6996",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": true,
       "reconciliacao_cadastral": {
@@ -3308,15 +3735,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "7864",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -3339,15 +3766,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "7934",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -3370,15 +3797,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "6620",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -3394,16 +3821,36 @@
         }
       },
       "autorizacao_v934_4": null,
-      "autorizacao_v934_6": null,
+      "autorizacao_v934_6": {
+        "sha256_politica": "41031c2a9cb68b9235d42fb0cc496794d9da299d40235a4ca00752ec0c3e88b5",
+        "tipo": "recorrente_salto_confirmado",
+        "evento": {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "1.072754000000",
+          "cota_fim": "0.841087000000",
+          "retorno_pct": "-21.59553821286147616322101805",
+          "retorno_asset": "-21.595538212861477"
+        }
+      },
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
       "autorizacao_v934_9": null,
       "autorizacao_v935": null,
-      "saltos_reconciliados": [],
+      "saltos_reconciliados": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "1.072754000000",
+          "cota_fim": "0.841087000000",
+          "retorno_pct": "-21.59553821286147616322101805",
+          "retorno_asset": "-21.595538212861477"
+        }
+      ],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
@@ -3428,8 +3875,8 @@
     },
     {
       "siico": "6602",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -3446,15 +3893,35 @@
       },
       "autorizacao_v934_4": null,
       "autorizacao_v934_6": null,
-      "autorizacao_v934_7": null,
+      "autorizacao_v934_7": {
+        "sha256_politica": "5b1986f28a09730cb0e8c29e9131e19721fdbf505c05da9f0fdbfce4dd015cca",
+        "tipo": "recorrente_salto_confirmado",
+        "evento": {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "1.962706000000",
+          "cota_fim": "1.719850000000",
+          "retorno_pct": "-12.37352919897325427241777424",
+          "retorno_asset": "-12.373529198973253"
+        }
+      },
       "autorizacao_v934_8": null,
       "autorizacao_v934_9": null,
       "autorizacao_v935": null,
-      "saltos_reconciliados": [],
+      "saltos_reconciliados": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "1.962706000000",
+          "cota_fim": "1.719850000000",
+          "retorno_pct": "-12.37352919897325427241777424",
+          "retorno_asset": "-12.373529198973253"
+        }
+      ],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
@@ -3479,8 +3946,8 @@
     },
     {
       "siico": "8524",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -3503,9 +3970,9 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
@@ -3530,8 +3997,8 @@
     },
     {
       "siico": "7862",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -3554,15 +4021,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5570",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -3585,9 +4052,9 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
@@ -3612,8 +4079,8 @@
     },
     {
       "siico": "6623",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": true,
       "reconciliacao_cadastral": {
@@ -3636,15 +4103,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5982",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -3667,15 +4134,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "6533",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -3698,15 +4165,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "6600",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -3723,21 +4190,41 @@
       },
       "autorizacao_v934_4": null,
       "autorizacao_v934_6": null,
-      "autorizacao_v934_7": null,
+      "autorizacao_v934_7": {
+        "sha256_politica": "5b1986f28a09730cb0e8c29e9131e19721fdbf505c05da9f0fdbfce4dd015cca",
+        "tipo": "recorrente_salto_confirmado",
+        "evento": {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "1.956691000000",
+          "cota_fim": "1.714428000000",
+          "retorno_pct": "-12.38125999455202686576470173",
+          "retorno_asset": "-12.381259994552027"
+        }
+      },
       "autorizacao_v934_8": null,
       "autorizacao_v934_9": null,
       "autorizacao_v935": null,
-      "saltos_reconciliados": [],
+      "saltos_reconciliados": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "1.956691000000",
+          "cota_fim": "1.714428000000",
+          "retorno_pct": "-12.38125999455202686576470173",
+          "retorno_asset": "-12.381259994552027"
+        }
+      ],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "7887",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -3760,9 +4247,9 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
@@ -3787,8 +4274,8 @@
     },
     {
       "siico": "5834",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -3803,7 +4290,10 @@
           }
         }
       },
-      "autorizacao_v934_4": null,
+      "autorizacao_v934_4": {
+        "sha256_politica": "28831481393f6e4e210f709f9e2b9f7db77b3d7ef99d3a39e5f745fd4c3c3fc6",
+        "tipo": "recorrente_P2"
+      },
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
@@ -3811,15 +4301,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "6286",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -3842,15 +4332,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "6420",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -3873,9 +4363,9 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
@@ -3920,8 +4410,8 @@
     },
     {
       "siico": "5133",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -3944,15 +4434,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "6478",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -3969,21 +4459,41 @@
       },
       "autorizacao_v934_4": null,
       "autorizacao_v934_6": null,
-      "autorizacao_v934_7": null,
+      "autorizacao_v934_7": {
+        "sha256_politica": "5b1986f28a09730cb0e8c29e9131e19721fdbf505c05da9f0fdbfce4dd015cca",
+        "tipo": "recorrente_salto_confirmado",
+        "evento": {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "2525.023526000000",
+          "cota_fim": "1886.465665000000",
+          "retorno_pct": "-25.28918461253180418882164506",
+          "retorno_asset": "-25.289184612531805"
+        }
+      },
       "autorizacao_v934_8": null,
       "autorizacao_v934_9": null,
       "autorizacao_v935": null,
-      "saltos_reconciliados": [],
+      "saltos_reconciliados": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "2525.023526000000",
+          "cota_fim": "1886.465665000000",
+          "retorno_pct": "-25.28918461253180418882164506",
+          "retorno_asset": "-25.289184612531805"
+        }
+      ],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5833",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -3998,7 +4508,10 @@
           }
         }
       },
-      "autorizacao_v934_4": null,
+      "autorizacao_v934_4": {
+        "sha256_politica": "28831481393f6e4e210f709f9e2b9f7db77b3d7ef99d3a39e5f745fd4c3c3fc6",
+        "tipo": "recorrente_P2"
+      },
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
@@ -4006,15 +4519,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5892",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -4037,9 +4550,9 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
@@ -4084,8 +4597,8 @@
     },
     {
       "siico": "8528",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -4108,9 +4621,9 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
@@ -4135,8 +4648,8 @@
     },
     {
       "siico": "5403",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -4159,15 +4672,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "6399",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -4190,9 +4703,9 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
@@ -4217,8 +4730,8 @@
     },
     {
       "siico": "6499",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -4241,15 +4754,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "6532",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -4272,15 +4785,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5408",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -4303,15 +4816,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "7909",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -4328,21 +4841,41 @@
       },
       "autorizacao_v934_4": null,
       "autorizacao_v934_6": null,
-      "autorizacao_v934_7": null,
+      "autorizacao_v934_7": {
+        "sha256_politica": "5b1986f28a09730cb0e8c29e9131e19721fdbf505c05da9f0fdbfce4dd015cca",
+        "tipo": "recorrente_salto_confirmado",
+        "evento": {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "1.056359310000",
+          "cota_fim": "0.938090810000",
+          "retorno_pct": "-11.19585910593243126716041344",
+          "retorno_asset": "-11.195859105932431"
+        }
+      },
       "autorizacao_v934_8": null,
       "autorizacao_v934_9": null,
       "autorizacao_v935": null,
-      "saltos_reconciliados": [],
+      "saltos_reconciliados": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "1.056359310000",
+          "cota_fim": "0.938090810000",
+          "retorno_pct": "-11.19585910593243126716041344",
+          "retorno_asset": "-11.195859105932431"
+        }
+      ],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "7798",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -4365,9 +4898,9 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
@@ -4412,8 +4945,8 @@
     },
     {
       "siico": "5066",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -4436,15 +4969,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5402",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -4463,15 +4996,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "7972",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -4494,9 +5027,9 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
@@ -4521,8 +5054,8 @@
     },
     {
       "siico": "5823",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -4545,15 +5078,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "6273",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -4576,15 +5109,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "6439",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": true,
       "reconciliacao_cadastral": {
@@ -4607,15 +5140,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "6593",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -4638,15 +5171,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "6950",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -4663,21 +5196,41 @@
       },
       "autorizacao_v934_4": null,
       "autorizacao_v934_6": null,
-      "autorizacao_v934_7": null,
+      "autorizacao_v934_7": {
+        "sha256_politica": "5b1986f28a09730cb0e8c29e9131e19721fdbf505c05da9f0fdbfce4dd015cca",
+        "tipo": "recorrente_salto_confirmado",
+        "evento": {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "1.437926000000",
+          "cota_fim": "1.104309000000",
+          "retorno_pct": "-23.20126348643810599432794177",
+          "retorno_asset": "-23.201263486438105"
+        }
+      },
       "autorizacao_v934_8": null,
       "autorizacao_v934_9": null,
       "autorizacao_v935": null,
-      "saltos_reconciliados": [],
+      "saltos_reconciliados": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "1.437926000000",
+          "cota_fim": "1.104309000000",
+          "retorno_pct": "-23.20126348643810599432794177",
+          "retorno_asset": "-23.201263486438105"
+        }
+      ],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "6617",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -4700,14 +5253,14 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "8503",
-      "resultado": "fonte_ou_calendario_indisponivel",
+      "resultado": "cota_anterior_ou_nova_divergente",
       "referencia": "2026-12-23",
       "candidata": "2026-12-24",
       "alias": false,
@@ -4731,15 +5284,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
+        "executada": true,
         "aprovada": false,
-        "resultado": "nao_executada"
+        "resultado": "cota_anterior_ou_nova_divergente"
       }
     },
     {
       "siico": "8523",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -4762,15 +5315,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5080",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -4793,15 +5346,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "7916",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": true,
       "reconciliacao_cadastral": {
@@ -4824,15 +5377,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "7932",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -4849,21 +5402,41 @@
       },
       "autorizacao_v934_4": null,
       "autorizacao_v934_6": null,
-      "autorizacao_v934_7": null,
+      "autorizacao_v934_7": {
+        "sha256_politica": "5b1986f28a09730cb0e8c29e9131e19721fdbf505c05da9f0fdbfce4dd015cca",
+        "tipo": "recorrente_salto_confirmado",
+        "evento": {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "1.106686000000",
+          "cota_fim": "0.951263000000",
+          "retorno_pct": "-14.04400164093518848164700737",
+          "retorno_asset": "-14.044001640935189"
+        }
+      },
       "autorizacao_v934_8": null,
       "autorizacao_v934_9": null,
       "autorizacao_v935": null,
-      "saltos_reconciliados": [],
+      "saltos_reconciliados": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "1.106686000000",
+          "cota_fim": "0.951263000000",
+          "retorno_pct": "-14.04400164093518848164700737",
+          "retorno_asset": "-14.044001640935189"
+        }
+      ],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "8500",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": true,
       "reconciliacao_cadastral": {
@@ -4886,15 +5459,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "8516",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -4917,15 +5490,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5901",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -4948,15 +5521,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "8526",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -4979,9 +5552,9 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
@@ -5046,8 +5619,8 @@
     },
     {
       "siico": "5825",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -5070,15 +5643,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "6606",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -5101,15 +5674,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "7861",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -5132,9 +5705,9 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
@@ -5159,8 +5732,8 @@
     },
     {
       "siico": "5487",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -5183,9 +5756,9 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
@@ -5210,8 +5783,8 @@
     },
     {
       "siico": "5411",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -5234,15 +5807,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "8522",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -5265,15 +5838,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "46",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -5292,15 +5865,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5832",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -5316,22 +5889,42 @@
         }
       },
       "autorizacao_v934_4": null,
-      "autorizacao_v934_6": null,
+      "autorizacao_v934_6": {
+        "sha256_politica": "41031c2a9cb68b9235d42fb0cc496794d9da299d40235a4ca00752ec0c3e88b5",
+        "tipo": "recorrente_salto_confirmado",
+        "evento": {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "3.032867000000",
+          "cota_fim": "2.621147000000",
+          "retorno_pct": "-13.57527382506387520455067763",
+          "retorno_asset": "-13.575273825063876"
+        }
+      },
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
       "autorizacao_v934_9": null,
       "autorizacao_v935": null,
-      "saltos_reconciliados": [],
+      "saltos_reconciliados": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "3.032867000000",
+          "cota_fim": "2.621147000000",
+          "retorno_pct": "-13.57527382506387520455067763",
+          "retorno_asset": "-13.575273825063876"
+        }
+      ],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5928",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -5354,9 +5947,9 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
@@ -5381,8 +5974,8 @@
     },
     {
       "siico": "7914",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -5405,15 +5998,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "7989",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -5436,15 +6029,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "8527",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -5467,15 +6060,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5404",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -5494,15 +6087,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5824",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -5525,9 +6118,9 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
@@ -5552,8 +6145,8 @@
     },
     {
       "siico": "6422",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -5576,15 +6169,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5406",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -5599,7 +6192,10 @@
           }
         }
       },
-      "autorizacao_v934_4": null,
+      "autorizacao_v934_4": {
+        "sha256_politica": "28831481393f6e4e210f709f9e2b9f7db77b3d7ef99d3a39e5f745fd4c3c3fc6",
+        "tipo": "recorrente_P2"
+      },
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
@@ -5607,9 +6203,9 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
@@ -5654,8 +6250,8 @@
     },
     {
       "siico": "5826",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -5678,15 +6274,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5401",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -5705,15 +6301,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5414",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -5736,15 +6332,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "7787",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -5767,15 +6363,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "7936",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -5798,15 +6394,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "8521",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -5829,15 +6425,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5398",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -5854,21 +6450,41 @@
       },
       "autorizacao_v934_4": null,
       "autorizacao_v934_6": null,
-      "autorizacao_v934_7": null,
+      "autorizacao_v934_7": {
+        "sha256_politica": "5b1986f28a09730cb0e8c29e9131e19721fdbf505c05da9f0fdbfce4dd015cca",
+        "tipo": "recorrente_salto_confirmado",
+        "evento": {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "3.597186000000",
+          "cota_fim": "2.965810000000",
+          "retorno_pct": "-17.55194199021123733940919374",
+          "retorno_asset": "-17.551941990211237"
+        }
+      },
       "autorizacao_v934_8": null,
       "autorizacao_v934_9": null,
       "autorizacao_v935": null,
-      "saltos_reconciliados": [],
+      "saltos_reconciliados": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "3.597186000000",
+          "cota_fim": "2.965810000000",
+          "retorno_pct": "-17.55194199021123733940919374",
+          "retorno_asset": "-17.551941990211237"
+        }
+      ],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5413",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -5891,15 +6507,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "7928",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -5922,9 +6538,9 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
@@ -5949,8 +6565,8 @@
     },
     {
       "siico": "8530",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -5973,15 +6589,15 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5841",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -5998,21 +6614,41 @@
       },
       "autorizacao_v934_4": null,
       "autorizacao_v934_6": null,
-      "autorizacao_v934_7": null,
+      "autorizacao_v934_7": {
+        "sha256_politica": "5b1986f28a09730cb0e8c29e9131e19721fdbf505c05da9f0fdbfce4dd015cca",
+        "tipo": "recorrente_salto_confirmado",
+        "evento": {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "1.756592000000",
+          "cota_fim": "1.180641000000",
+          "retorno_pct": "-32.78797808483700255950158033",
+          "retorno_asset": "-32.787978084837"
+        }
+      },
       "autorizacao_v934_8": null,
       "autorizacao_v934_9": null,
       "autorizacao_v935": null,
-      "saltos_reconciliados": [],
+      "saltos_reconciliados": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "1.756592000000",
+          "cota_fim": "1.180641000000",
+          "retorno_pct": "-32.78797808483700255950158033",
+          "retorno_asset": "-32.787978084837"
+        }
+      ],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
       "siico": "5405",
-      "resultado": "fonte_ou_calendario_indisponivel",
-      "referencia": "2026-12-23",
+      "resultado": "atualizado",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-24",
       "alias": false,
       "reconciliacao_cadastral": {
@@ -6027,7 +6663,10 @@
           }
         }
       },
-      "autorizacao_v934_4": null,
+      "autorizacao_v934_4": {
+        "sha256_politica": "28831481393f6e4e210f709f9e2b9f7db77b3d7ef99d3a39e5f745fd4c3c3fc6",
+        "tipo": "recorrente_P2"
+      },
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
@@ -6035,13 +6674,13 @@
       "autorizacao_v935": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     }
   ],
-  "ponteiro_ativo": "run-51746337986-1",
+  "ponteiro_ativo": "run-52628399628-1",
   "gate": {
     "liberar": false
   },
