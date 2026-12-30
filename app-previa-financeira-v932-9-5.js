@@ -4711,10 +4711,19 @@ function setCdiSort(dir){
     return (top || []).map(function(item, idx){ return categoryRow(item, idx, campo, periodo, false); }).join('');
   }
   let rankingPageD57=1,rankingSizeD57=10,rankingScopeD57='';
+  function rankingSizeControlD58(total){
+    if(!total)return '';
+    const options=[5,10,25,50,0].map(n=>'<option value="'+n+'"'+(n===rankingSizeD57?' selected':'')+'>'+(n?n+' fundos':'Todos')+'</option>').join('');
+    return '<label class="d58-ranking-size">Exibir <select data-d57-size aria-label="Fundos por página">'+options+'</select></label>';
+  }
   function rankingPaginationD57(total,offset,count,pages){
-    if(total<=10)return '';
-    const options=[10,25,50,0].map(n=>'<option value="'+n+'"'+(n===rankingSizeD57?' selected':'')+'>'+(n||'Todos')+'</option>').join('');
-    return '<nav class="d57-ranking-pagination" aria-label="Paginação do ranking"><span class="d57-ranking-range">Exibindo '+(offset+1)+'–'+(offset+count)+' de '+total+' fundos</span><label>Exibir <select data-d57-size aria-label="Fundos por página">'+options+'</select></label><div class="d57-ranking-nav"><button type="button" data-d57-page="prev" aria-label="Página anterior"'+(rankingPageD57<=1?' disabled':'')+'>‹</button><span aria-live="polite">Página '+rankingPageD57+' de '+pages+'</span><button type="button" data-d57-page="next" aria-label="Próxima página"'+(rankingPageD57>=pages?' disabled':'')+'>›</button></div></nav>';
+    if(pages<=1)return '';
+    const mk=(label,target,disabled,active,aria)=>'<button type="button" class="d58-ranking-page'+(active?' active':'')+'" data-d57-page="'+target+'" aria-label="'+aria+'"'+(disabled?' disabled':'')+(active?' aria-current="page"':'')+'>'+label+'</button>';
+    let from=Math.max(1,rankingPageD57-2),to=Math.min(pages,from+4);from=Math.max(1,to-4);
+    let buttons=mk('‹','prev',rankingPageD57<=1,false,'Página anterior');
+    for(let i=from;i<=to;i++)buttons+=mk(i,i,false,i===rankingPageD57,'Página '+i);
+    buttons+=mk('›','next',rankingPageD57>=pages,false,'Próxima página');
+    return '<div class="d57-ranking-pagination" role="navigation" aria-label="Paginação do ranking"><span class="d57-ranking-range">Resultado: '+total+' fundos · exibindo '+(offset+1)+'–'+(offset+count)+'</span><div class="d57-ranking-nav">'+buttons+'</div></div>';
   }
   function rankingBoardRowsV790(rows, campo, periodo, showCategory, leaderView, offset=0){
     return (rows || []).map(function(r, idx){
@@ -4927,9 +4936,10 @@ function setCdiSort(dir){
             '<tbody>' + (boardRows || '<tr><td colspan="' + (showCategoryColumn ? 10 : 9) + '" class="ranking-empty-v50">' + (isNegativeView ? 'Nenhum fundo com retorno negativo no recorte atual.' : 'Nenhum fundo possui histórico completo para este filtro.') + '</td></tr>') + '</tbody>' +
           '</table>' +
         '</div>' +
-        (paginateD57?rankingPaginationD57(orderedBoardD16.length,offsetD57,displayedCount,pagesD57):'') +
       '</section>' +
-      '<p class="r930-results" role="status">' + esc(resultText) + (excludedIncomplete ? ' · ' + esc(excludedIncomplete) + ' sem histórico completo' : '') + (rankingUniverseValueV685()==='abertos' ? ' · Captação: cadastro histórico; confirme vigência na fonte oficial.' : '') + '</p>';
+      (paginateD57?'<div class="d58-ranking-top">':'') +
+      '<p class="r930-results" role="status">' + esc(resultText) + (excludedIncomplete ? ' · ' + esc(excludedIncomplete) + ' sem histórico completo' : '') + (rankingUniverseValueV685()==='abertos' ? ' · Captação: cadastro histórico; confirme vigência na fonte oficial.' : '') + '</p>' +
+      (paginateD57?rankingSizeControlD58(orderedBoardD16.length)+'</div>'+rankingPaginationD57(orderedBoardD16.length,offsetD57,displayedCount,pagesD57):'');
   }
   function syncActiveSectionV683(){
     if(!isDesktop()){
@@ -5024,7 +5034,7 @@ function setCdiSort(dir){
       root.dataset.r930Bound = '1';
       root.addEventListener('click', function(ev){
         const pageBtn=ev.target.closest('[data-d57-page]');
-        if(pageBtn&&desktopGovernanceD06()&&!pageBtn.disabled){const direction=pageBtn.dataset.d57Page;rankingPageD57+=direction==='next'?1:-1;renderRankingsV562();const target=q('[data-d57-page="'+direction+'"]:not(:disabled)')||q('[data-d57-page]:not(:disabled)');target?.focus({preventScroll:true});return;}
+        if(pageBtn&&desktopGovernanceD06()&&!pageBtn.disabled){const direction=pageBtn.dataset.d57Page;const next=direction==='next'?rankingPageD57+1:direction==='prev'?rankingPageD57-1:Number(direction);if(!Number.isInteger(next)||next===rankingPageD57)return;rankingPageD57=next;renderRankingsV562();q('.d58-ranking-page[aria-current="page"]')?.focus({preventScroll:true});q('#rankingGrid .ranking-v682-board')?.scrollIntoView({block:'start',behavior:'instant'});return;}
         const sortBtn=ev.target.closest('[data-d16-sort]');
         if(sortBtn&&desktopGovernanceD06()){const key=sortBtn.dataset.d16Sort,view=rankingViewValueV790();rankSortD16={view,key,asc:rankSortD16.view===view&&rankSortD16.key===key?!rankSortD16.asc:!['return','cdi'].includes(key)};renderRankingsV562();q('[data-d16-sort="'+key+'"]')?.focus();return;}
         const viewBtn = ev.target.closest('[data-r930-view]');
@@ -5049,7 +5059,7 @@ function setCdiSort(dir){
         target.dispatchEvent(new Event('change',{bubbles:true}));
       });
       root.addEventListener('change', function(ev){
-        if(ev.target.matches('[data-d57-size]')&&desktopGovernanceD06()){const n=Number(ev.target.value);if([0,10,25,50].includes(n)){rankingSizeD57=n;rankingPageD57=1;renderRankingsV562();q('[data-d57-size]')?.focus({preventScroll:true});}return;}
+        if(ev.target.matches('[data-d57-size]')&&desktopGovernanceD06()){const n=Number(ev.target.value);if([0,5,10,25,50].includes(n)){rankingSizeD57=n;rankingPageD57=1;renderRankingsV562();q('[data-d57-size]')?.focus({preventScroll:true});}return;}
         if(ev.target.matches('#r932815Strategy,#r932815Amount,#r932815Fee,#r932815Liquidity')){
           if(ev.target.id==='r932815Strategy'){const e=ev.target;if(Array.from(e.selectedOptions).some(o=>o.value))e.options[0].selected=false;else e.options[0].selected=true;}
           if(ev.target.id==='r932815Amount'){const n=rankAmountV932815(ev.target.value);if(n!==null)ev.target.value=n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
