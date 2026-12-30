@@ -73,18 +73,29 @@ def test_calendar_2027():
     start,end=iso("2025-11-04"),iso("2026-12-10")
     old=H["calendar_check"]({"inicio_janela":str(start),"referencia_comum":str(end),"cdi_diario":[]})
     need(calendar_reference({},start,end)["ausentes"]==old["ausentes"],"Regressao calendario 2025/26")
+# Excecao nominal: painel oficial B3, Taxa DI 24/12, 13,65% a.a.
+# Consulta indexada em 29/12/2026; nao se presume valor em outras datas.
+DI_EXCECOES_PUBLICADAS={"2026-12-24":{"url":"https://www.b3.com.br/?trk=test","taxa_aa":"13.65","origem":"painel oficial Taxa DI B3 (consulta indexada em 29/12/2026)"}}
 def cal_check(rates,start,end):
     c=calendar_reference(rates,start,end)
     extras=[]
     for d in c["extras"]:
-        e=Q["DI_EVIDENCE"].get(d)
+        e=Q["DI_EVIDENCE"].get(d) or DI_EXCECOES_PUBLICADAS.get(d)
         if not e:continue
         with localcontext() as ctx:
             ctx.prec=40
             value=((1+Decimal(e["taxa_aa"])/100)**(Decimal(1)/252)-1)*100
         if abs(value-rates[iso(d)])<=Decimal("0.0000005"):extras.append(d)
-    need(not c["ausentes"] and set(c["extras"])==set(extras) and end in rates,"Calendario DI nao conciliado")
-    return {"observadas":len(rates),"esperadas_ajustadas":c["esperadas"]+len(extras),"extras_documentadas":extras,"fonte":"SGS 12 + calendario B3 de referencia","fonte_calendario_2027":CAL_2027_SOURCE}
+    need(not c["ausentes"] and set(c["extras"])==set(extras) and end in rates,
+         "Calendario DI nao conciliado: ausentes="+str(c["ausentes"])+", extras_sem_evidencia="+str(sorted(set(c["extras"])-set(extras)))+", referencia_sem_cdi="+str(end not in rates))
+    return {"observadas":len(rates),"esperadas_ajustadas":c["esperadas"]+len(extras),"extras_documentadas":extras,"evidencias_extras":{d:Q["DI_EVIDENCE"].get(d) or DI_EXCECOES_PUBLICADAS.get(d) for d in extras},"fonte":"SGS 12 + calendario B3 de referencia","fonte_calendario_2027":CAL_2027_SOURCE}
+def test_di_excecao_natal_2026():
+    d=iso("2026-12-24")
+    need(cal_check({d:Decimal("0.050788")},d,d)["extras_documentadas"]==["2026-12-24"],"DI 24/12/2026")
+    for day,rates in ((d,{d:Decimal("0.050789")}),(d,{}),(iso("2026-12-31"),{iso("2026-12-31"):Decimal("0.050788")})):
+        try:cal_check(rates,day,day)
+        except ValueError:continue
+        raise AssertionError("Calendario aceitou DI sem evidencia exata")
 def collect(targets):
     # Reuse the daily candidate; only a genuinely newer quote requires independent raw checks.
     end=max(iso(n["data_referencia_financeira"]) for o,n in targets)
@@ -161,6 +172,7 @@ def selftest(old):
 def main():
     p=argparse.ArgumentParser();p.add_argument("source",type=Path);p.add_argument("out",type=Path);p.add_argument("run",type=int);p.add_argument("attempt",type=int);a=p.parse_args()
     test_calendar_2027()
+    test_di_excecao_natal_2026()
     ptr=read(BASE/"atual.json");prior=checked_pointer(ptr)
     # Immutable initial P3 audit plus the 11 separately reviewed and authorized P2 rows.
     audit=M["read"](ROOT/"auditoria-p3-v933-3-4.json",blob="6928426780496e7070ce2e3dc74bc5a5f0ff2ea5")
