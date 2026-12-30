@@ -1,0 +1,78 @@
+name: D55 desktop catalog date filter
+on:
+  push:
+    branches:
+      - desktop-data-base-catalogo-d55-20261229
+      - Testes-da-versão-01
+    paths:
+      - 'index.html'
+      - '.github/workflows/desktop-catalog-date-d55.yml'
+  workflow_dispatch:
+jobs:
+  catalog-date:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Chromium
+        run: |
+          npm install --prefix /tmp/radar-d55 playwright
+          /tmp/radar-d55/node_modules/.bin/playwright install --with-deps chromium
+      - name: Validate desktop dates and mobile isolation
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/d55-server.log 2>&1 &
+          export NODE_PATH=/tmp/radar-d55/node_modules
+          node <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            try{
+              const page=await browser.newPage({viewport:{width:1440,height:1000}});
+              page.on('pageerror',e=>console.log('pageerror',e.message));
+              await page.goto('http://127.0.0.1:8765/index.html#catalogo',{waitUntil:'domcontentloaded'});
+              await page.waitForFunction(()=>window.__radarNativeBridgeV9369?.total===210&&window.__desktopCatalogDatesD55?.options().some(o=>o.key==='mixed')&&document.querySelector('#d55CatalogDate summary'),{},{timeout:90000});
+              await page.locator('#d55CatalogDate summary').waitFor({state:'visible'});
+              const options=await page.evaluate(()=>window.__desktopCatalogDatesD55.options());
+              console.log('OPTIONS',JSON.stringify(options));
+              const n=o=>Number(o.label.match(/\((\d+)\)$/)[1]);
+              assert.equal(n(options[0]),options.slice(1).reduce((a,o)=>a+n(o),0));
+              assert.equal(options[0].selected,true);
+              assert(options.some(o=>/^\d{4}-\d{2}-\d{2}$/.test(o.key)&&n(o)>0));
+              for(const option of options.slice(1).filter(o=>!o.disabled)){
+                await page.locator('#d55CatalogDate summary').click();
+                await page.locator('#d55CatalogDate button[data-key="'+option.key+'"]').click();
+                await page.waitForFunction(k=>window.__desktopCatalogDatesD55.get()===k,option.key);
+                const got=await page.evaluate(()=>{
+                  const api=window.__desktopCatalogDatesD55,b=window.__radarNativeBridgeV9369;
+                  return {count:filtered.length,groups:filtered.map(r=>{
+                    const ds=new Set(['dia','mes','ano','12m'].map(p=>b.period(r,p)).filter(v=>v.disponivel).map(v=>v.referencia));
+                    return ds.size>1?'mixed':ds.size===1?[...ds][0]:b.quotes(r).publicada?'no-return':'no-quote';
+                  })};
+                });
+                assert.equal(got.count,n(option),option.key);
+                assert(got.groups.every(k=>k===option.key),option.key);
+                assert(await page.locator('#d55CatalogDate summary').innerText().then(t=>t.includes(option.label)));
+                console.log('PASS',option.key,got.count);
+              }
+              await page.locator('#d55CatalogDate summary').click();
+              await page.locator('#d55CatalogDate button[data-key="all"]').click();
+              assert.equal(await page.evaluate(()=>filtered.length),n(options[0]));
+              const choice=options.find(o=>!o.default&&!o.disabled);
+              await page.locator('#d55CatalogDate summary').click();
+              await page.locator('#d55CatalogDate button[data-key="'+choice.key+'"]').click();
+              await page.setViewportSize({width:390,height:844});
+              await page.waitForFunction(()=>window.__desktopCatalogDatesD55.get()==='all',{},{timeout:10000});
+              assert.equal(await page.locator('#d55CatalogDate summary').isVisible(),false);
+              const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+              await mobile.goto('http://127.0.0.1:8765/index.html#catalogo',{waitUntil:'domcontentloaded'});
+              await mobile.waitForFunction(()=>window.__radarNativeBridgeV9369?.total===210,{},{timeout:90000});
+              assert.equal(await mobile.locator('#d55CatalogDate summary').isVisible(),false);
+              assert.equal(await mobile.evaluate(()=>window.__desktopCatalogDatesD55.active()),false);
+              console.log('PASS desktop groups, reset and mobile isolation');
+            }finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
