@@ -173,7 +173,16 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
     assert.equal(await trigger.getAttribute("aria-expanded"),"false");
     assert.equal(await trigger.getAttribute("aria-label"),"Data-base: "+label);
     assert.ok(await p.evaluate(d=>{const r=v93295RankRows(allRows);return r.length>0&&r.every(x=>x["Data Rentabilidade Ref"]===d.split("-").reverse().join("/"));},d));
-    if(width===390)assert.ok(await p.evaluate(d=>{const s=window.__rankingMobileSnapshotV932887({period:"12m",mobilePresentationV894:true});return s.loaded&&s.rows.length>0&&s.rows.every(x=>x.row["Data Rentabilidade Ref"]===d.split("-").reverse().join("/"));},d));
+    if(width===390){
+     // Uma data com cota pode nao ter nenhum retorno de 12 meses calculavel.
+     // O ranking deve estar carregado e nunca misturar referencias.
+     const payload=JSON.parse(fs.readFileSync("laboratorio-integracao/previa-seletiva-v933-4/"+ptr.pasta+"/previa-dinamica-v932-9-5.json"));
+     const has12m=payload.grupos_comparaveis.some(g=>g.periodo==="12m"&&g.fim===d&&g.total>0);
+     const result=await p.evaluate(d=>{const s=window.__rankingMobileSnapshotV932887({period:"12m",mobilePresentationV894:true});return {loaded:s.loaded,total:s.rows.length,sameDate:s.rows.every(x=>x.row["Data Rentabilidade Ref"]===d.split("-").reverse().join("/"))};},d);
+     assert.ok(result.loaded&&result.sameDate);
+     if(has12m)assert.ok(result.total>0,"Ranking 12m com dados elegiveis");
+     else assert.equal(result.total,0,"Ranking 12m sem historico deve permanecer vazio");
+    }
     console.log("V934.2 MR131 OK",width,d,label);
    }
   }
