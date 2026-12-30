@@ -1,7 +1,7 @@
 {
-  "sha256_payload_origem": "5e4e720ab0482fa767ed3643e47656d595f4e3993d06e229bf34a5e938333970",
-  "sha256_payload_anterior": "0b4c57c38ceb50e815732657715995c9d6a1af827e00db0d829dff206564a63b",
-  "sha256_payload_candidato": "3c5f6c61e42afa911eb71edc76724f290830769683511fd95bb722de3e4c42ce",
+  "sha256_payload_origem": "3eb69b7fd825894e8aa1577bccfaa536a5828651514461876d89eb351a0cec15",
+  "sha256_payload_anterior": "3c5f6c61e42afa911eb71edc76724f290830769683511fd95bb722de3e4c42ce",
+  "sha256_payload_candidato": "c1d5d238cf49f0551035766395e619cd7528a026c89a35b360b02ede3401d187",
   "verificacao_series": {
     "executados": 173,
     "aprovados": 171,
@@ -10,14 +10,14 @@
     "aliases_aprovados": 12
   },
   "versao": "933.5",
-  "run_origem": 52628399628,
+  "run_origem": 52703956544,
   "tentativa": 1,
-  "verificado_em": "2026-12-30T02:22:37.580300+00:00",
+  "verificado_em": "2026-12-30T07:36:43.033499+00:00",
   "atualizados": 171,
   "preservados": 39,
   "lote_elegivel": 173,
   "datas_financeiras": {
-    "2026-12-24": 171,
+    "2026-12-28": 171,
     "2026-12-08": 31,
     "2026-12-21": 1,
     "sem_cota": 6,
@@ -31,8 +31,8 @@
   "erro_fonte": null,
   "evidencias": {
     "calendario": {
-      "observadas": 285,
-      "esperadas_ajustadas": 285,
+      "observadas": 286,
+      "esperadas_ajustadas": 286,
       "extras_documentadas": [
         "2025-12-24",
         "2025-12-31",
@@ -61,10 +61,10 @@
       "fonte_calendario_2027": "https://www.b3.com.br/data/files/30/44/54/98/ECAE1A108E6A2C1AAC094EA8/OC%20057-2026-VNC%20CALENDARIO%20DE%20FERIADOS%20EM%202027%20E%20FUNCIONAMENTO%20DA%20B3%20EM%2010022027%20QUARTAFEIRA%20DE%20CINZAS_PT.pdf"
     },
     "fonte_cdi": {
-      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?formato=json&dataInicial=04%2F11%2F2025&dataFinal=24%2F12%2F2026",
-      "sha256": "99ecb3b85418ae08d608a177b28aaca1a2f14e61d4a38a7f56f4c49d6c5e66fe",
-      "bytes": 11686,
-      "observacoes": 285,
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?formato=json&dataInicial=04%2F11%2F2025&dataFinal=28%2F12%2F2026",
+      "sha256": "9a13b087836ae68bc299bf1ee94614734a70e4bd11526c68f328cc69abdd858c",
+      "bytes": 11727,
+      "observacoes": 286,
       "unidade": "% a.d."
     },
     "fontes_cvm": [
@@ -142,36 +142,32 @@
       },
       {
         "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202611.zip",
-        "sha256": "334e974cf523cfc65827a0caaf74d97d86c88714f475013fffc73931dbca1ec6",
-        "last_modified": "Tue, 29 Dec 2026 03:55:13 GMT",
-        "bytes": 10646222
+        "sha256": "b3bb811e4ba31e304a22bb9b427aeada6bb5fa6010a29424ef35db98bc1e54d0",
+        "last_modified": "Wed, 30 Dec 2026 03:53:23 GMT",
+        "bytes": 10646228
       },
       {
         "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202612.zip",
-        "sha256": "e4220fc350a5363534829d100a79dad7c7cbe1bf01cb211b526fc1802d2a95b0",
-        "last_modified": "Tue, 29 Dec 2026 03:53:07 GMT",
-        "bytes": 9841030
+        "sha256": "0ef9581a5b7be696e7a6832fafb5454eef91cbf0264b860a365a0eef2f50c52c",
+        "last_modified": "Wed, 30 Dec 2026 03:51:32 GMT",
+        "bytes": 10390208
       }
     ],
     "inicio": "2025-11-04",
-    "fim": "2026-12-24"
+    "fim": "2026-12-28"
   },
   "registros": [
     {
       "siico": "5395",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "35639",
-            "atual": "35646"
-          },
-          "id_registro_classe": {
-            "anterior": "1722",
-            "atual": "1721"
+            "anterior": "35646",
+            "atual": "35654"
           }
         }
       },
@@ -211,18 +207,14 @@
     {
       "siico": "5461",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "32066",
-            "atual": "32073"
-          },
-          "id_registro_classe": {
-            "anterior": "1058",
-            "atual": "1057"
+            "anterior": "32073",
+            "atual": "32081"
           }
         }
       },
@@ -242,18 +234,14 @@
     {
       "siico": "5565",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "40938",
-            "atual": "40945"
-          },
-          "id_registro_classe": {
-            "anterior": "2600",
-            "atual": "2599"
+            "anterior": "40945",
+            "atual": "40953"
           }
         }
       },
@@ -276,18 +264,18 @@
     {
       "siico": "5929",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "48665",
-            "atual": "48672"
+            "anterior": "48672",
+            "atual": "48680"
           },
           "id_registro_classe": {
-            "anterior": "4537",
-            "atual": "4536"
+            "anterior": "4536",
+            "atual": "4535"
           }
         }
       },
@@ -307,14 +295,14 @@
     {
       "siico": "85",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "28434",
-            "atual": "28441"
+            "anterior": "28441",
+            "atual": "28449"
           }
         }
       },
@@ -334,18 +322,14 @@
     {
       "siico": "5251",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "30995",
-            "atual": "31002"
-          },
-          "id_registro_classe": {
-            "anterior": "782",
-            "atual": "781"
+            "anterior": "31002",
+            "atual": "31010"
           }
         }
       },
@@ -385,18 +369,14 @@
     {
       "siico": "5392",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "32075",
-            "atual": "32082"
-          },
-          "id_registro_classe": {
-            "anterior": "1063",
-            "atual": "1062"
+            "anterior": "32082",
+            "atual": "32090"
           }
         }
       },
@@ -436,18 +416,14 @@
     {
       "siico": "5492",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "35640",
-            "atual": "35647"
-          },
-          "id_registro_classe": {
-            "anterior": "1723",
-            "atual": "1722"
+            "anterior": "35647",
+            "atual": "35655"
           }
         }
       },
@@ -467,14 +443,14 @@
     {
       "siico": "54",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "28055",
-            "atual": "28062"
+            "anterior": "28062",
+            "atual": "28070"
           }
         }
       },
@@ -494,14 +470,14 @@
     {
       "siico": "84",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "29979",
-            "atual": "29986"
+            "anterior": "29986",
+            "atual": "29994"
           }
         }
       },
@@ -524,18 +500,14 @@
     {
       "siico": "5184",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "41123",
-            "atual": "41130"
-          },
-          "id_registro_classe": {
-            "anterior": "2657",
-            "atual": "2656"
+            "anterior": "41130",
+            "atual": "41138"
           }
         }
       },
@@ -555,18 +527,18 @@
     {
       "siico": "5582",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "45601",
-            "atual": "45608"
+            "anterior": "45608",
+            "atual": "45616"
           },
           "id_registro_classe": {
-            "anterior": "3737",
-            "atual": "3736"
+            "anterior": "3736",
+            "atual": "3735"
           }
         }
       },
@@ -586,14 +558,14 @@
     {
       "siico": "55",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "28275",
-            "atual": "28282"
+            "anterior": "28282",
+            "atual": "28290"
           }
         }
       },
@@ -613,14 +585,14 @@
     {
       "siico": "89",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "29453",
-            "atual": "29460"
+            "anterior": "29460",
+            "atual": "29468"
           }
         }
       },
@@ -643,18 +615,14 @@
     {
       "siico": "5187",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "41593",
-            "atual": "41600"
-          },
-          "id_registro_classe": {
-            "anterior": "2781",
-            "atual": "2780"
+            "anterior": "41600",
+            "atual": "41608"
           }
         }
       },
@@ -674,14 +642,14 @@
     {
       "siico": "5203",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "30151",
-            "atual": "30158"
+            "anterior": "30158",
+            "atual": "30166"
           }
         }
       },
@@ -701,18 +669,14 @@
     {
       "siico": "5420",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "41583",
-            "atual": "41590"
-          },
-          "id_registro_classe": {
-            "anterior": "2773",
-            "atual": "2772"
+            "anterior": "41590",
+            "atual": "41598"
           }
         }
       },
@@ -732,18 +696,14 @@
     {
       "siico": "5948",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "40901",
-            "atual": "40908"
-          },
-          "id_registro_classe": {
-            "anterior": "2588",
-            "atual": "2587"
+            "anterior": "40908",
+            "atual": "40916"
           }
         }
       },
@@ -763,14 +723,14 @@
     {
       "siico": "5396",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "29990",
-            "atual": "29997"
+            "anterior": "29997",
+            "atual": "30005"
           }
         }
       },
@@ -810,18 +770,14 @@
     {
       "siico": "5462",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "32064",
-            "atual": "32071"
-          },
-          "id_registro_classe": {
-            "anterior": "1057",
-            "atual": "1056"
+            "anterior": "32071",
+            "atual": "32079"
           }
         }
       },
@@ -841,18 +797,18 @@
     {
       "siico": "5930",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "48664",
-            "atual": "48671"
+            "anterior": "48671",
+            "atual": "48679"
           },
           "id_registro_classe": {
-            "anterior": "4536",
-            "atual": "4535"
+            "anterior": "4535",
+            "atual": "4534"
           }
         }
       },
@@ -873,7 +829,7 @@
       "siico": "5902",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-24",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": null,
       "autorizacao_v934_4": null,
@@ -892,18 +848,18 @@
     {
       "siico": "59",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "88933",
-            "atual": "88940"
+            "anterior": "88940",
+            "atual": "88948"
           },
           "id_registro_classe": {
-            "anterior": "25646",
-            "atual": "25634"
+            "anterior": "25634",
+            "atual": "25603"
           }
         }
       },
@@ -923,18 +879,14 @@
     {
       "siico": "5157",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "41068",
-            "atual": "41075"
-          },
-          "id_registro_classe": {
-            "anterior": "2640",
-            "atual": "2639"
+            "anterior": "41075",
+            "atual": "41083"
           }
         }
       },
@@ -954,18 +906,14 @@
     {
       "siico": "5566",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "40937",
-            "atual": "40944"
-          },
-          "id_registro_classe": {
-            "anterior": "2599",
-            "atual": "2598"
+            "anterior": "40944",
+            "atual": "40952"
           }
         }
       },
@@ -985,18 +933,18 @@
     {
       "siico": "5908",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "48262",
-            "atual": "48269"
+            "anterior": "48269",
+            "atual": "48277"
           },
           "id_registro_classe": {
-            "anterior": "4414",
-            "atual": "4413"
+            "anterior": "4413",
+            "atual": "4412"
           }
         }
       },
@@ -1016,18 +964,14 @@
     {
       "siico": "5156",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "41069",
-            "atual": "41076"
-          },
-          "id_registro_classe": {
-            "anterior": "2641",
-            "atual": "2640"
+            "anterior": "41076",
+            "atual": "41084"
           }
         }
       },
@@ -1047,18 +991,14 @@
     {
       "siico": "5206",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "31521",
-            "atual": "31528"
-          },
-          "id_registro_classe": {
-            "anterior": "920",
-            "atual": "919"
+            "anterior": "31528",
+            "atual": "31536"
           }
         }
       },
@@ -1078,18 +1018,14 @@
     {
       "siico": "5390",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "33149",
-            "atual": "33156"
-          },
-          "id_registro_classe": {
-            "anterior": "1249",
-            "atual": "1248"
+            "anterior": "33156",
+            "atual": "33164"
           }
         }
       },
@@ -1129,18 +1065,14 @@
     {
       "siico": "5569",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "40941",
-            "atual": "40948"
-          },
-          "id_registro_classe": {
-            "anterior": "2603",
-            "atual": "2602"
+            "anterior": "40948",
+            "atual": "40956"
           }
         }
       },
@@ -1160,14 +1092,14 @@
     {
       "siico": "58",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "28425",
-            "atual": "28432"
+            "anterior": "28432",
+            "atual": "28440"
           }
         }
       },
@@ -1190,18 +1122,14 @@
     {
       "siico": "88",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "31981",
-            "atual": "31988"
-          },
-          "id_registro_classe": {
-            "anterior": "1035",
-            "atual": "1034"
+            "anterior": "31988",
+            "atual": "31996"
           }
         }
       },
@@ -1221,14 +1149,14 @@
     {
       "siico": "5202",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "30152",
-            "atual": "30159"
+            "anterior": "30159",
+            "atual": "30167"
           }
         }
       },
@@ -1248,14 +1176,14 @@
     {
       "siico": "5490",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "29980",
-            "atual": "29987"
+            "anterior": "29987",
+            "atual": "29995"
           }
         }
       },
@@ -1266,8 +1194,8 @@
       "autorizacao_v934_9": {
         "sha256_politica": "4483fdc07fb8bb0dfdf62718b3f2952f348d22088d1dd97a51f29b5c00dd5c21",
         "tipo": "recorrente_ancora",
-        "sha256_linha_anterior": "876c560a52239e20545e7c3661b54f5bc4b072f3d26c265cc03d8852a8f4693a",
-        "sha256_linha_candidata": "4df2f4cac05731b1dcf67c6f7045cc698f5897734cb8bca2cbc7306ff21dbd51",
+        "sha256_linha_anterior": "4df2f4cac05731b1dcf67c6f7045cc698f5897734cb8bca2cbc7306ff21dbd51",
+        "sha256_linha_candidata": "df213c2f30d96206783e115cb45e8d63efe7e36bbc8f2066c7eafe7beaa2d628",
         "evidencia": {
           "data": "2026-11-17",
           "asset_original": "5.47629376",
@@ -1290,18 +1218,18 @@
     {
       "siico": "6481",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "63304",
-            "atual": "63311"
+            "anterior": "63311",
+            "atual": "63319"
           },
           "id_registro_classe": {
-            "anterior": "10193",
-            "atual": "10191"
+            "anterior": "10191",
+            "atual": "10185"
           }
         }
       },
@@ -1321,18 +1249,18 @@
     {
       "siico": "6601",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "74395",
-            "atual": "74402"
+            "anterior": "74402",
+            "atual": "74410"
           },
           "id_registro_classe": {
-            "anterior": "15333",
-            "atual": "15329"
+            "anterior": "15329",
+            "atual": "15318"
           }
         }
       },
@@ -1372,14 +1300,14 @@
     {
       "siico": "83",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "28936",
-            "atual": "28943"
+            "anterior": "28943",
+            "atual": "28951"
           }
         }
       },
@@ -1402,18 +1330,14 @@
     {
       "siico": "5394",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "35584",
-            "atual": "35591"
-          },
-          "id_registro_classe": {
-            "anterior": "1711",
-            "atual": "1710"
+            "anterior": "35591",
+            "atual": "35599"
           }
         }
       },
@@ -1454,7 +1378,7 @@
       "siico": "5563",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-24",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": null,
       "autorizacao_v934_4": null,
@@ -1473,18 +1397,18 @@
     {
       "siico": "6621",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": true,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "70934",
-            "atual": "70941"
+            "anterior": "70941",
+            "atual": "70949"
           },
           "id_registro_classe": {
-            "anterior": "13667",
-            "atual": "13665"
+            "anterior": "13665",
+            "atual": "13655"
           }
         }
       },
@@ -1504,14 +1428,14 @@
     {
       "siico": "53",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "28540",
-            "atual": "28547"
+            "anterior": "28547",
+            "atual": "28555"
           }
         }
       },
@@ -1551,14 +1475,14 @@
     {
       "siico": "87",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "29517",
-            "atual": "29524"
+            "anterior": "29524",
+            "atual": "29532"
           }
         }
       },
@@ -1578,18 +1502,14 @@
     {
       "siico": "5301",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "31520",
-            "atual": "31527"
-          },
-          "id_registro_classe": {
-            "anterior": "919",
-            "atual": "918"
+            "anterior": "31527",
+            "atual": "31535"
           }
         }
       },
@@ -1609,18 +1529,18 @@
     {
       "siico": "5975",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "52709",
-            "atual": "52716"
+            "anterior": "52716",
+            "atual": "52724"
           },
           "id_registro_classe": {
-            "anterior": "5761",
-            "atual": "5759"
+            "anterior": "5759",
+            "atual": "5758"
           }
         }
       },
@@ -1640,18 +1560,18 @@
     {
       "siico": "5993",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "53443",
-            "atual": "53450"
+            "anterior": "53450",
+            "atual": "53458"
           },
           "id_registro_classe": {
-            "anterior": "5991",
-            "atual": "5989"
+            "anterior": "5989",
+            "atual": "5988"
           }
         }
       },
@@ -1671,14 +1591,14 @@
     {
       "siico": "86",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "28937",
-            "atual": "28944"
+            "anterior": "28944",
+            "atual": "28952"
           }
         }
       },
@@ -1698,18 +1618,14 @@
     {
       "siico": "5148",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "40587",
-            "atual": "40594"
-          },
-          "id_registro_classe": {
-            "anterior": "2519",
-            "atual": "2518"
+            "anterior": "40594",
+            "atual": "40602"
           }
         }
       },
@@ -1729,18 +1645,14 @@
     {
       "siico": "5393",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "32068",
-            "atual": "32075"
-          },
-          "id_registro_classe": {
-            "anterior": "1059",
-            "atual": "1058"
+            "anterior": "32075",
+            "atual": "32083"
           }
         }
       },
@@ -1780,18 +1692,18 @@
     {
       "siico": "5972",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": true,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "46510",
-            "atual": "46517"
+            "anterior": "46517",
+            "atual": "46525"
           },
           "id_registro_classe": {
-            "anterior": "3990",
-            "atual": "3989"
+            "anterior": "3989",
+            "atual": "3988"
           }
         }
       },
@@ -1811,14 +1723,14 @@
     {
       "siico": "57",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "28995",
-            "atual": "29002"
+            "anterior": "29002",
+            "atual": "29010"
           }
         }
       },
@@ -1838,18 +1750,14 @@
     {
       "siico": "5154",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "40897",
-            "atual": "40904"
-          },
-          "id_registro_classe": {
-            "anterior": "2586",
-            "atual": "2585"
+            "anterior": "40904",
+            "atual": "40912"
           }
         }
       },
@@ -1869,18 +1777,14 @@
     {
       "siico": "5171",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "41104",
-            "atual": "41111"
-          },
-          "id_registro_classe": {
-            "anterior": "2649",
-            "atual": "2648"
+            "anterior": "41111",
+            "atual": "41119"
           }
         }
       },
@@ -1900,18 +1804,14 @@
     {
       "siico": "5189",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "41595",
-            "atual": "41602"
-          },
-          "id_registro_classe": {
-            "anterior": "2783",
-            "atual": "2782"
+            "anterior": "41602",
+            "atual": "41610"
           }
         }
       },
@@ -1931,18 +1831,18 @@
     {
       "siico": "5946",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "58562",
-            "atual": "58569"
+            "anterior": "58569",
+            "atual": "58577"
           },
           "id_registro_classe": {
-            "anterior": "8028",
-            "atual": "8026"
+            "anterior": "8026",
+            "atual": "8025"
           }
         }
       },
@@ -1962,18 +1862,18 @@
     {
       "siico": "5980",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "53232",
-            "atual": "53239"
+            "anterior": "53239",
+            "atual": "53247"
           },
           "id_registro_classe": {
-            "anterior": "5910",
-            "atual": "5908"
+            "anterior": "5908",
+            "atual": "5907"
           }
         }
       },
@@ -1993,14 +1893,14 @@
     {
       "siico": "48",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "30148",
-            "atual": "30155"
+            "anterior": "30155",
+            "atual": "30163"
           }
         }
       },
@@ -2020,14 +1920,14 @@
     {
       "siico": "82",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "29978",
-            "atual": "29985"
+            "anterior": "29985",
+            "atual": "29993"
           }
         }
       },
@@ -2047,18 +1947,14 @@
     {
       "siico": "5460",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "32070",
-            "atual": "32077"
-          },
-          "id_registro_classe": {
-            "anterior": "1061",
-            "atual": "1060"
+            "anterior": "32077",
+            "atual": "32085"
           }
         }
       },
@@ -2078,18 +1974,18 @@
     {
       "siico": "5576",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "45600",
-            "atual": "45607"
+            "anterior": "45607",
+            "atual": "45615"
           },
           "id_registro_classe": {
-            "anterior": "3736",
-            "atual": "3735"
+            "anterior": "3735",
+            "atual": "3734"
           }
         }
       },
@@ -2110,7 +2006,7 @@
       "siico": "5567",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-24",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": null,
       "autorizacao_v934_4": null,
@@ -2129,18 +2025,18 @@
     {
       "siico": "5969",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "51072",
-            "atual": "51079"
+            "anterior": "51079",
+            "atual": "51087"
           },
           "id_registro_classe": {
-            "anterior": "5227",
-            "atual": "5226"
+            "anterior": "5226",
+            "atual": "5225"
           }
         }
       },
@@ -2160,18 +2056,14 @@
     {
       "siico": "5168",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "41070",
-            "atual": "41077"
-          },
-          "id_registro_classe": {
-            "anterior": "2642",
-            "atual": "2641"
+            "anterior": "41077",
+            "atual": "41085"
           }
         }
       },
@@ -2211,18 +2103,18 @@
     {
       "siico": "6445",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "57913",
-            "atual": "57920"
+            "anterior": "57920",
+            "atual": "57928"
           },
           "id_registro_classe": {
-            "anterior": "7758",
-            "atual": "7756"
+            "anterior": "7756",
+            "atual": "7755"
           }
         }
       },
@@ -2242,18 +2134,18 @@
     {
       "siico": "6520",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "67381",
-            "atual": "67388"
+            "anterior": "67388",
+            "atual": "67396"
           },
           "id_registro_classe": {
-            "anterior": "12063",
-            "atual": "12061"
+            "anterior": "12061",
+            "atual": "12053"
           }
         }
       },
@@ -2273,18 +2165,14 @@
     {
       "siico": "5205",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "31519",
-            "atual": "31526"
-          },
-          "id_registro_classe": {
-            "anterior": "918",
-            "atual": "917"
+            "anterior": "31526",
+            "atual": "31534"
           }
         }
       },
@@ -2304,14 +2192,14 @@
     {
       "siico": "56",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "28274",
-            "atual": "28281"
+            "anterior": "28281",
+            "atual": "28289"
           }
         }
       },
@@ -2331,18 +2219,14 @@
     {
       "siico": "5188",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "41594",
-            "atual": "41601"
-          },
-          "id_registro_classe": {
-            "anterior": "2782",
-            "atual": "2781"
+            "anterior": "41601",
+            "atual": "41609"
           }
         }
       },
@@ -2362,14 +2246,14 @@
     {
       "siico": "5204",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "29814",
-            "atual": "29821"
+            "anterior": "29821",
+            "atual": "29829"
           }
         }
       },
@@ -2389,18 +2273,14 @@
     {
       "siico": "5253",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "31522",
-            "atual": "31529"
-          },
-          "id_registro_classe": {
-            "anterior": "921",
-            "atual": "920"
+            "anterior": "31529",
+            "atual": "31537"
           }
         }
       },
@@ -2421,7 +2301,7 @@
       "siico": "5397",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-24",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": null,
       "autorizacao_v934_4": null,
@@ -2440,18 +2320,18 @@
     {
       "siico": "5445",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "44332",
-            "atual": "44339"
+            "anterior": "44339",
+            "atual": "44347"
           },
           "id_registro_classe": {
-            "anterior": "3413",
-            "atual": "3412"
+            "anterior": "3412",
+            "atual": "3411"
           }
         }
       },
@@ -2491,18 +2371,14 @@
     {
       "siico": "5464",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "41124",
-            "atual": "41131"
-          },
-          "id_registro_classe": {
-            "anterior": "2658",
-            "atual": "2657"
+            "anterior": "41131",
+            "atual": "41139"
           }
         }
       },
@@ -2522,18 +2398,14 @@
     {
       "siico": "5498",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "41117",
-            "atual": "41124"
-          },
-          "id_registro_classe": {
-            "anterior": "2655",
-            "atual": "2654"
+            "anterior": "41124",
+            "atual": "41132"
           }
         }
       },
@@ -2553,18 +2425,18 @@
     {
       "siico": "5978",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "53227",
-            "atual": "53234"
+            "anterior": "53234",
+            "atual": "53242"
           },
           "id_registro_classe": {
-            "anterior": "5908",
-            "atual": "5906"
+            "anterior": "5906",
+            "atual": "5905"
           }
         }
       },
@@ -2605,7 +2477,7 @@
       "siico": "6160",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-24",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": null,
       "autorizacao_v934_4": null,
@@ -2624,18 +2496,18 @@
     {
       "siico": "6446",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "57912",
-            "atual": "57919"
+            "anterior": "57919",
+            "atual": "57927"
           },
           "id_registro_classe": {
-            "anterior": "7757",
-            "atual": "7755"
+            "anterior": "7755",
+            "atual": "7754"
           }
         }
       },
@@ -2656,7 +2528,7 @@
       "siico": "6530",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-24",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": null,
       "autorizacao_v934_4": null,
@@ -2675,18 +2547,18 @@
     {
       "siico": "7799",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "77490",
-            "atual": "77497"
+            "anterior": "77497",
+            "atual": "77505"
           },
           "id_registro_classe": {
-            "anterior": "16958",
-            "atual": "16954"
+            "anterior": "16954",
+            "atual": "16943"
           }
         }
       },
@@ -2706,18 +2578,18 @@
     {
       "siico": "7908",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "80731",
-            "atual": "80738"
+            "anterior": "80738",
+            "atual": "80746"
           },
           "id_registro_classe": {
-            "anterior": "18954",
-            "atual": "18949"
+            "anterior": "18949",
+            "atual": "18937"
           }
         }
       },
@@ -2737,18 +2609,18 @@
     {
       "siico": "7924",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "82404",
-            "atual": "82411"
+            "anterior": "82411",
+            "atual": "82419"
           },
           "id_registro_classe": {
-            "anterior": "20161",
-            "atual": "20156"
+            "anterior": "20156",
+            "atual": "20140"
           }
         }
       },
@@ -2788,18 +2660,18 @@
     {
       "siico": "8517",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": true,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "88844",
-            "atual": "88851"
+            "anterior": "88851",
+            "atual": "88859"
           },
           "id_registro_classe": {
-            "anterior": "25561",
-            "atual": "25549"
+            "anterior": "25549",
+            "atual": "25518"
           }
         }
       },
@@ -2819,18 +2691,14 @@
     {
       "siico": "5571",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "40940",
-            "atual": "40947"
-          },
-          "id_registro_classe": {
-            "anterior": "2602",
-            "atual": "2601"
+            "anterior": "40947",
+            "atual": "40955"
           }
         }
       },
@@ -2850,18 +2718,18 @@
     {
       "siico": "5940",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "48824",
-            "atual": "48831"
+            "anterior": "48831",
+            "atual": "48839"
           },
           "id_registro_classe": {
-            "anterior": "4590",
-            "atual": "4589"
+            "anterior": "4589",
+            "atual": "4588"
           }
         }
       },
@@ -2884,18 +2752,18 @@
     {
       "siico": "6425",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "58563",
-            "atual": "58570"
+            "anterior": "58570",
+            "atual": "58578"
           },
           "id_registro_classe": {
-            "anterior": "8029",
-            "atual": "8027"
+            "anterior": "8027",
+            "atual": "8026"
           }
         }
       },
@@ -2935,18 +2803,18 @@
     {
       "siico": "6591",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "70813",
-            "atual": "70820"
+            "anterior": "70820",
+            "atual": "70828"
           },
           "id_registro_classe": {
-            "anterior": "13609",
-            "atual": "13607"
+            "anterior": "13607",
+            "atual": "13597"
           }
         }
       },
@@ -2987,17 +2855,17 @@
       "siico": "7877",
       "resultado": "cota_anterior_ou_nova_divergente",
       "referencia": "2026-12-21",
-      "candidata": "2026-12-24",
+      "candidata": "2026-12-28",
       "alias": true,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
             "anterior": "78075",
-            "atual": "78100"
+            "atual": "78108"
           },
           "id_registro_classe": {
             "anterior": "17321",
-            "atual": "17289"
+            "atual": "17278"
           }
         }
       },
@@ -3037,18 +2905,18 @@
     {
       "siico": "6482",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "63305",
-            "atual": "63312"
+            "anterior": "63312",
+            "atual": "63320"
           },
           "id_registro_classe": {
-            "anterior": "10194",
-            "atual": "10192"
+            "anterior": "10192",
+            "atual": "10186"
           }
         }
       },
@@ -3068,18 +2936,18 @@
     {
       "siico": "6634",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "74261",
-            "atual": "74268"
+            "anterior": "74268",
+            "atual": "74276"
           },
           "id_registro_classe": {
-            "anterior": "15257",
-            "atual": "15253"
+            "anterior": "15253",
+            "atual": "15242"
           }
         }
       },
@@ -3099,18 +2967,18 @@
     {
       "siico": "6999",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "58509",
-            "atual": "58516"
+            "anterior": "58516",
+            "atual": "58524"
           },
           "id_registro_classe": {
-            "anterior": "8009",
-            "atual": "8007"
+            "anterior": "8007",
+            "atual": "8006"
           }
         }
       },
@@ -3130,18 +2998,18 @@
     {
       "siico": "6619",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "74398",
-            "atual": "74405"
+            "anterior": "74405",
+            "atual": "74413"
           },
           "id_registro_classe": {
-            "anterior": "15336",
-            "atual": "15332"
+            "anterior": "15332",
+            "atual": "15321"
           }
         }
       },
@@ -3161,18 +3029,18 @@
     {
       "siico": "7855",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "77492",
-            "atual": "77499"
+            "anterior": "77499",
+            "atual": "77507"
           },
           "id_registro_classe": {
-            "anterior": "16960",
-            "atual": "16956"
+            "anterior": "16956",
+            "atual": "16945"
           }
         }
       },
@@ -3192,18 +3060,18 @@
     {
       "siico": "7925",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "82405",
-            "atual": "82412"
+            "anterior": "82412",
+            "atual": "82420"
           },
           "id_registro_classe": {
-            "anterior": "20162",
-            "atual": "20157"
+            "anterior": "20157",
+            "atual": "20141"
           }
         }
       },
@@ -3223,18 +3091,14 @@
     {
       "siico": "5410",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "40427",
-            "atual": "40434"
-          },
-          "id_registro_classe": {
-            "anterior": "2491",
-            "atual": "2490"
+            "anterior": "40434",
+            "atual": "40442"
           }
         }
       },
@@ -3257,18 +3121,18 @@
     {
       "siico": "6353",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "57909",
-            "atual": "57916"
+            "anterior": "57916",
+            "atual": "57924"
           },
           "id_registro_classe": {
-            "anterior": "7755",
-            "atual": "7753"
+            "anterior": "7753",
+            "atual": "7752"
           }
         }
       },
@@ -3288,18 +3152,14 @@
     {
       "siico": "5132",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "39733",
-            "atual": "39740"
-          },
-          "id_registro_classe": {
-            "anterior": "2334",
-            "atual": "2333"
+            "anterior": "39740",
+            "atual": "39748"
           }
         }
       },
@@ -3319,18 +3179,18 @@
     {
       "siico": "5475",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": true,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "45770",
-            "atual": "45777"
+            "anterior": "45777",
+            "atual": "45785"
           },
           "id_registro_classe": {
-            "anterior": "3794",
-            "atual": "3793"
+            "anterior": "3793",
+            "atual": "3792"
           }
         }
       },
@@ -3350,18 +3210,14 @@
     {
       "siico": "5568",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "40936",
-            "atual": "40943"
-          },
-          "id_registro_classe": {
-            "anterior": "2598",
-            "atual": "2597"
+            "anterior": "40943",
+            "atual": "40951"
           }
         }
       },
@@ -3381,18 +3237,18 @@
     {
       "siico": "5970",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": true,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "45598",
-            "atual": "45605"
+            "anterior": "45605",
+            "atual": "45613"
           },
           "id_registro_classe": {
-            "anterior": "3734",
-            "atual": "3733"
+            "anterior": "3733",
+            "atual": "3732"
           }
         }
       },
@@ -3412,18 +3268,18 @@
     {
       "siico": "7910",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "80806",
-            "atual": "80813"
+            "anterior": "80813",
+            "atual": "80821"
           },
           "id_registro_classe": {
-            "anterior": "19006",
-            "atual": "19001"
+            "anterior": "19001",
+            "atual": "18989"
           }
         }
       },
@@ -3443,18 +3299,18 @@
     {
       "siico": "6440",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": true,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "62515",
-            "atual": "62522"
+            "anterior": "62522",
+            "atual": "62530"
           },
           "id_registro_classe": {
-            "anterior": "9818",
-            "atual": "9816"
+            "anterior": "9816",
+            "atual": "9811"
           }
         }
       },
@@ -3494,18 +3350,18 @@
     {
       "siico": "6608",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": true,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "73758",
-            "atual": "73765"
+            "anterior": "73765",
+            "atual": "73773"
           },
           "id_registro_classe": {
-            "anterior": "15004",
-            "atual": "15000"
+            "anterior": "15000",
+            "atual": "14989"
           }
         }
       },
@@ -3528,18 +3384,18 @@
     {
       "siico": "7869",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "77671",
-            "atual": "77678"
+            "anterior": "77678",
+            "atual": "77686"
           },
           "id_registro_classe": {
-            "anterior": "17061",
-            "atual": "17057"
+            "anterior": "17057",
+            "atual": "17046"
           }
         }
       },
@@ -3559,18 +3415,18 @@
     {
       "siico": "7935",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "82407",
-            "atual": "82414"
+            "anterior": "82414",
+            "atual": "82422"
           },
           "id_registro_classe": {
-            "anterior": "20164",
-            "atual": "20159"
+            "anterior": "20159",
+            "atual": "20143"
           }
         }
       },
@@ -3590,18 +3446,18 @@
     {
       "siico": "7971",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "84366",
-            "atual": "84373"
+            "anterior": "84373",
+            "atual": "84381"
           },
           "id_registro_classe": {
-            "anterior": "21623",
-            "atual": "21617"
+            "anterior": "21617",
+            "atual": "21595"
           }
         }
       },
@@ -3641,18 +3497,18 @@
     {
       "siico": "8520",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "88903",
-            "atual": "88910"
+            "anterior": "88910",
+            "atual": "88918"
           },
           "id_registro_classe": {
-            "anterior": "25618",
-            "atual": "25606"
+            "anterior": "25606",
+            "atual": "25575"
           }
         }
       },
@@ -3712,18 +3568,18 @@
     {
       "siico": "6996",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": true,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "79153",
-            "atual": "79160"
+            "anterior": "79160",
+            "atual": "79168"
           },
           "id_registro_classe": {
-            "anterior": "17926",
-            "atual": "17922"
+            "anterior": "17922",
+            "atual": "17911"
           }
         }
       },
@@ -3743,18 +3599,18 @@
     {
       "siico": "7864",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "77565",
-            "atual": "77572"
+            "anterior": "77572",
+            "atual": "77580"
           },
           "id_registro_classe": {
-            "anterior": "16996",
-            "atual": "16992"
+            "anterior": "16992",
+            "atual": "16981"
           }
         }
       },
@@ -3774,18 +3630,18 @@
     {
       "siico": "7934",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "82406",
-            "atual": "82413"
+            "anterior": "82413",
+            "atual": "82421"
           },
           "id_registro_classe": {
-            "anterior": "20163",
-            "atual": "20158"
+            "anterior": "20158",
+            "atual": "20142"
           }
         }
       },
@@ -3805,18 +3661,18 @@
     {
       "siico": "6620",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "74399",
-            "atual": "74406"
+            "anterior": "74406",
+            "atual": "74414"
           },
           "id_registro_classe": {
-            "anterior": "15337",
-            "atual": "15333"
+            "anterior": "15333",
+            "atual": "15322"
           }
         }
       },
@@ -3876,18 +3732,18 @@
     {
       "siico": "6602",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "74397",
-            "atual": "74404"
+            "anterior": "74404",
+            "atual": "74412"
           },
           "id_registro_classe": {
-            "anterior": "15335",
-            "atual": "15331"
+            "anterior": "15331",
+            "atual": "15320"
           }
         }
       },
@@ -3947,18 +3803,18 @@
     {
       "siico": "8524",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "88971",
-            "atual": "88978"
+            "anterior": "88978",
+            "atual": "88986"
           },
           "id_registro_classe": {
-            "anterior": "25680",
-            "atual": "25668"
+            "anterior": "25668",
+            "atual": "25637"
           }
         }
       },
@@ -3998,18 +3854,18 @@
     {
       "siico": "7862",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "77544",
-            "atual": "77551"
+            "anterior": "77551",
+            "atual": "77559"
           },
           "id_registro_classe": {
-            "anterior": "16986",
-            "atual": "16982"
+            "anterior": "16982",
+            "atual": "16971"
           }
         }
       },
@@ -4029,18 +3885,14 @@
     {
       "siico": "5570",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "40935",
-            "atual": "40942"
-          },
-          "id_registro_classe": {
-            "anterior": "2597",
-            "atual": "2596"
+            "anterior": "40942",
+            "atual": "40950"
           }
         }
       },
@@ -4080,18 +3932,18 @@
     {
       "siico": "6623",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": true,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "74400",
-            "atual": "74407"
+            "anterior": "74407",
+            "atual": "74415"
           },
           "id_registro_classe": {
-            "anterior": "15338",
-            "atual": "15334"
+            "anterior": "15334",
+            "atual": "15323"
           }
         }
       },
@@ -4111,18 +3963,18 @@
     {
       "siico": "5982",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "53440",
-            "atual": "53447"
+            "anterior": "53447",
+            "atual": "53455"
           },
           "id_registro_classe": {
-            "anterior": "5989",
-            "atual": "5987"
+            "anterior": "5987",
+            "atual": "5986"
           }
         }
       },
@@ -4142,18 +3994,18 @@
     {
       "siico": "6533",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "68076",
-            "atual": "68083"
+            "anterior": "68083",
+            "atual": "68091"
           },
           "id_registro_classe": {
-            "anterior": "12352",
-            "atual": "12350"
+            "anterior": "12350",
+            "atual": "12342"
           }
         }
       },
@@ -4173,18 +4025,18 @@
     {
       "siico": "6600",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "74259",
-            "atual": "74266"
+            "anterior": "74266",
+            "atual": "74274"
           },
           "id_registro_classe": {
-            "anterior": "15255",
-            "atual": "15251"
+            "anterior": "15251",
+            "atual": "15240"
           }
         }
       },
@@ -4224,18 +4076,18 @@
     {
       "siico": "7887",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "82443",
-            "atual": "82450"
+            "anterior": "82450",
+            "atual": "82458"
           },
           "id_registro_classe": {
-            "anterior": "20188",
-            "atual": "20183"
+            "anterior": "20183",
+            "atual": "20167"
           }
         }
       },
@@ -4275,18 +4127,18 @@
     {
       "siico": "5834",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "46515",
-            "atual": "46522"
+            "anterior": "46522",
+            "atual": "46530"
           },
           "id_registro_classe": {
-            "anterior": "3995",
-            "atual": "3994"
+            "anterior": "3994",
+            "atual": "3993"
           }
         }
       },
@@ -4309,18 +4161,18 @@
     {
       "siico": "6286",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "51299",
-            "atual": "51306"
+            "anterior": "51306",
+            "atual": "51314"
           },
           "id_registro_classe": {
-            "anterior": "5293",
-            "atual": "5292"
+            "anterior": "5292",
+            "atual": "5291"
           }
         }
       },
@@ -4340,18 +4192,18 @@
     {
       "siico": "6420",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "58566",
-            "atual": "58573"
+            "anterior": "58573",
+            "atual": "58581"
           },
           "id_registro_classe": {
-            "anterior": "8032",
-            "atual": "8030"
+            "anterior": "8030",
+            "atual": "8029"
           }
         }
       },
@@ -4411,18 +4263,14 @@
     {
       "siico": "5133",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "39732",
-            "atual": "39739"
-          },
-          "id_registro_classe": {
-            "anterior": "2333",
-            "atual": "2332"
+            "anterior": "39739",
+            "atual": "39747"
           }
         }
       },
@@ -4442,18 +4290,18 @@
     {
       "siico": "6478",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "63302",
-            "atual": "63309"
+            "anterior": "63309",
+            "atual": "63317"
           },
           "id_registro_classe": {
-            "anterior": "10191",
-            "atual": "10189"
+            "anterior": "10189",
+            "atual": "10183"
           }
         }
       },
@@ -4493,18 +4341,18 @@
     {
       "siico": "5833",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "46516",
-            "atual": "46523"
+            "anterior": "46523",
+            "atual": "46531"
           },
           "id_registro_classe": {
-            "anterior": "3996",
-            "atual": "3995"
+            "anterior": "3995",
+            "atual": "3994"
           }
         }
       },
@@ -4527,18 +4375,18 @@
     {
       "siico": "5892",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "47569",
-            "atual": "47576"
+            "anterior": "47576",
+            "atual": "47584"
           },
           "id_registro_classe": {
-            "anterior": "4242",
-            "atual": "4241"
+            "anterior": "4241",
+            "atual": "4240"
           }
         }
       },
@@ -4598,18 +4446,18 @@
     {
       "siico": "8528",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "88975",
-            "atual": "88982"
+            "anterior": "88982",
+            "atual": "88990"
           },
           "id_registro_classe": {
-            "anterior": "25684",
-            "atual": "25672"
+            "anterior": "25672",
+            "atual": "25641"
           }
         }
       },
@@ -4649,18 +4497,14 @@
     {
       "siico": "5403",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "31983",
-            "atual": "31990"
-          },
-          "id_registro_classe": {
-            "anterior": "1036",
-            "atual": "1035"
+            "anterior": "31990",
+            "atual": "31998"
           }
         }
       },
@@ -4680,18 +4524,18 @@
     {
       "siico": "6399",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "58561",
-            "atual": "58568"
+            "anterior": "58568",
+            "atual": "58576"
           },
           "id_registro_classe": {
-            "anterior": "8027",
-            "atual": "8025"
+            "anterior": "8025",
+            "atual": "8024"
           }
         }
       },
@@ -4712,7 +4556,7 @@
       "siico": "6447",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-24",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": null,
       "autorizacao_v934_4": null,
@@ -4731,18 +4575,18 @@
     {
       "siico": "6499",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "58558",
-            "atual": "58565"
+            "anterior": "58565",
+            "atual": "58573"
           },
           "id_registro_classe": {
-            "anterior": "8024",
-            "atual": "8022"
+            "anterior": "8022",
+            "atual": "8021"
           }
         }
       },
@@ -4762,18 +4606,18 @@
     {
       "siico": "6532",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "68075",
-            "atual": "68082"
+            "anterior": "68082",
+            "atual": "68090"
           },
           "id_registro_classe": {
-            "anterior": "12351",
-            "atual": "12349"
+            "anterior": "12349",
+            "atual": "12341"
           }
         }
       },
@@ -4793,18 +4637,14 @@
     {
       "siico": "5408",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "38650",
-            "atual": "38657"
-          },
-          "id_registro_classe": {
-            "anterior": "2152",
-            "atual": "2151"
+            "anterior": "38657",
+            "atual": "38665"
           }
         }
       },
@@ -4824,18 +4664,18 @@
     {
       "siico": "7909",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "80732",
-            "atual": "80739"
+            "anterior": "80739",
+            "atual": "80747"
           },
           "id_registro_classe": {
-            "anterior": "18955",
-            "atual": "18950"
+            "anterior": "18950",
+            "atual": "18938"
           }
         }
       },
@@ -4875,18 +4715,18 @@
     {
       "siico": "7798",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "77431",
-            "atual": "77438"
+            "anterior": "77438",
+            "atual": "77446"
           },
           "id_registro_classe": {
-            "anterior": "16931",
-            "atual": "16927"
+            "anterior": "16927",
+            "atual": "16916"
           }
         }
       },
@@ -4946,18 +4786,14 @@
     {
       "siico": "5066",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "32072",
-            "atual": "32079"
-          },
-          "id_registro_classe": {
-            "anterior": "1062",
-            "atual": "1061"
+            "anterior": "32079",
+            "atual": "32087"
           }
         }
       },
@@ -4977,14 +4813,14 @@
     {
       "siico": "5402",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "29988",
-            "atual": "29995"
+            "anterior": "29995",
+            "atual": "30003"
           }
         }
       },
@@ -5004,18 +4840,18 @@
     {
       "siico": "7972",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "85080",
-            "atual": "85087"
+            "anterior": "85087",
+            "atual": "85095"
           },
           "id_registro_classe": {
-            "anterior": "22216",
-            "atual": "22210"
+            "anterior": "22210",
+            "atual": "22186"
           }
         }
       },
@@ -5055,18 +4891,18 @@
     {
       "siico": "5823",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "46064",
-            "atual": "46071"
+            "anterior": "46071",
+            "atual": "46079"
           },
           "id_registro_classe": {
-            "anterior": "3892",
-            "atual": "3891"
+            "anterior": "3891",
+            "atual": "3890"
           }
         }
       },
@@ -5086,18 +4922,18 @@
     {
       "siico": "6273",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "51073",
-            "atual": "51080"
+            "anterior": "51080",
+            "atual": "51088"
           },
           "id_registro_classe": {
-            "anterior": "5228",
-            "atual": "5227"
+            "anterior": "5227",
+            "atual": "5226"
           }
         }
       },
@@ -5117,18 +4953,18 @@
     {
       "siico": "6439",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": true,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "62514",
-            "atual": "62521"
+            "anterior": "62521",
+            "atual": "62529"
           },
           "id_registro_classe": {
-            "anterior": "9817",
-            "atual": "9815"
+            "anterior": "9815",
+            "atual": "9810"
           }
         }
       },
@@ -5148,18 +4984,18 @@
     {
       "siico": "6593",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "72903",
-            "atual": "72910"
+            "anterior": "72910",
+            "atual": "72918"
           },
           "id_registro_classe": {
-            "anterior": "14588",
-            "atual": "14584"
+            "anterior": "14584",
+            "atual": "14574"
           }
         }
       },
@@ -5179,18 +5015,18 @@
     {
       "siico": "6950",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "80777",
-            "atual": "80784"
+            "anterior": "80784",
+            "atual": "80792"
           },
           "id_registro_classe": {
-            "anterior": "18983",
-            "atual": "18978"
+            "anterior": "18978",
+            "atual": "18966"
           }
         }
       },
@@ -5230,18 +5066,18 @@
     {
       "siico": "6617",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "74182",
-            "atual": "74189"
+            "anterior": "74189",
+            "atual": "74197"
           },
           "id_registro_classe": {
-            "anterior": "15210",
-            "atual": "15206"
+            "anterior": "15206",
+            "atual": "15195"
           }
         }
       },
@@ -5262,17 +5098,17 @@
       "siico": "8503",
       "resultado": "cota_anterior_ou_nova_divergente",
       "referencia": "2026-12-23",
-      "candidata": "2026-12-24",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
             "anterior": "88549",
-            "atual": "88556"
+            "atual": "88564"
           },
           "id_registro_classe": {
             "anterior": "25282",
-            "atual": "25271"
+            "atual": "25240"
           }
         }
       },
@@ -5292,18 +5128,18 @@
     {
       "siico": "8523",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "88970",
-            "atual": "88977"
+            "anterior": "88977",
+            "atual": "88985"
           },
           "id_registro_classe": {
-            "anterior": "25679",
-            "atual": "25667"
+            "anterior": "25667",
+            "atual": "25636"
           }
         }
       },
@@ -5323,18 +5159,14 @@
     {
       "siico": "5080",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "38648",
-            "atual": "38655"
-          },
-          "id_registro_classe": {
-            "anterior": "2151",
-            "atual": "2150"
+            "anterior": "38655",
+            "atual": "38663"
           }
         }
       },
@@ -5354,18 +5186,18 @@
     {
       "siico": "7916",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": true,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "82238",
-            "atual": "82245"
+            "anterior": "82245",
+            "atual": "82253"
           },
           "id_registro_classe": {
-            "anterior": "20034",
-            "atual": "20029"
+            "anterior": "20029",
+            "atual": "20014"
           }
         }
       },
@@ -5385,18 +5217,18 @@
     {
       "siico": "7932",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "89016",
-            "atual": "89023"
+            "anterior": "89023",
+            "atual": "89031"
           },
           "id_registro_classe": {
-            "anterior": "25724",
-            "atual": "25712"
+            "anterior": "25712",
+            "atual": "25680"
           }
         }
       },
@@ -5436,18 +5268,18 @@
     {
       "siico": "8500",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": true,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "87878",
-            "atual": "87885"
+            "anterior": "87885",
+            "atual": "87893"
           },
           "id_registro_classe": {
-            "anterior": "24668",
-            "atual": "24658"
+            "anterior": "24658",
+            "atual": "24630"
           }
         }
       },
@@ -5467,18 +5299,18 @@
     {
       "siico": "8516",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "88786",
-            "atual": "88793"
+            "anterior": "88793",
+            "atual": "88801"
           },
           "id_registro_classe": {
-            "anterior": "25505",
-            "atual": "25493"
+            "anterior": "25493",
+            "atual": "25462"
           }
         }
       },
@@ -5498,18 +5330,18 @@
     {
       "siico": "5901",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "47617",
-            "atual": "47624"
+            "anterior": "47624",
+            "atual": "47632"
           },
           "id_registro_classe": {
-            "anterior": "4256",
-            "atual": "4255"
+            "anterior": "4255",
+            "atual": "4254"
           }
         }
       },
@@ -5529,18 +5361,18 @@
     {
       "siico": "8526",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "88972",
-            "atual": "88979"
+            "anterior": "88979",
+            "atual": "88987"
           },
           "id_registro_classe": {
-            "anterior": "25681",
-            "atual": "25669"
+            "anterior": "25669",
+            "atual": "25638"
           }
         }
       },
@@ -5620,18 +5452,18 @@
     {
       "siico": "5825",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "45853",
-            "atual": "45860"
+            "anterior": "45860",
+            "atual": "45868"
           },
           "id_registro_classe": {
-            "anterior": "3819",
-            "atual": "3818"
+            "anterior": "3818",
+            "atual": "3817"
           }
         }
       },
@@ -5651,18 +5483,18 @@
     {
       "siico": "6606",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "70894",
-            "atual": "70901"
+            "anterior": "70901",
+            "atual": "70909"
           },
           "id_registro_classe": {
-            "anterior": "13648",
-            "atual": "13646"
+            "anterior": "13646",
+            "atual": "13636"
           }
         }
       },
@@ -5682,18 +5514,18 @@
     {
       "siico": "7861",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "78017",
-            "atual": "78024"
+            "anterior": "78024",
+            "atual": "78032"
           },
           "id_registro_classe": {
-            "anterior": "17248",
-            "atual": "17244"
+            "anterior": "17244",
+            "atual": "17233"
           }
         }
       },
@@ -5733,18 +5565,18 @@
     {
       "siico": "5487",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "46053",
-            "atual": "46060"
+            "anterior": "46060",
+            "atual": "46068"
           },
           "id_registro_classe": {
-            "anterior": "3886",
-            "atual": "3885"
+            "anterior": "3885",
+            "atual": "3884"
           }
         }
       },
@@ -5784,18 +5616,14 @@
     {
       "siico": "5411",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "40420",
-            "atual": "40427"
-          },
-          "id_registro_classe": {
-            "anterior": "2490",
-            "atual": "2489"
+            "anterior": "40427",
+            "atual": "40435"
           }
         }
       },
@@ -5815,18 +5643,18 @@
     {
       "siico": "8522",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "88974",
-            "atual": "88981"
+            "anterior": "88981",
+            "atual": "88989"
           },
           "id_registro_classe": {
-            "anterior": "25683",
-            "atual": "25671"
+            "anterior": "25671",
+            "atual": "25640"
           }
         }
       },
@@ -5846,14 +5674,14 @@
     {
       "siico": "46",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "29495",
-            "atual": "29502"
+            "anterior": "29502",
+            "atual": "29510"
           }
         }
       },
@@ -5873,18 +5701,18 @@
     {
       "siico": "5832",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "46514",
-            "atual": "46521"
+            "anterior": "46521",
+            "atual": "46529"
           },
           "id_registro_classe": {
-            "anterior": "3994",
-            "atual": "3993"
+            "anterior": "3993",
+            "atual": "3992"
           }
         }
       },
@@ -5924,18 +5752,18 @@
     {
       "siico": "5928",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "48666",
-            "atual": "48673"
+            "anterior": "48673",
+            "atual": "48681"
           },
           "id_registro_classe": {
-            "anterior": "4538",
-            "atual": "4537"
+            "anterior": "4537",
+            "atual": "4536"
           }
         }
       },
@@ -5975,18 +5803,18 @@
     {
       "siico": "7914",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "81362",
-            "atual": "81369"
+            "anterior": "81369",
+            "atual": "81377"
           },
           "id_registro_classe": {
-            "anterior": "19393",
-            "atual": "19388"
+            "anterior": "19388",
+            "atual": "19376"
           }
         }
       },
@@ -6006,18 +5834,18 @@
     {
       "siico": "7989",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "89376",
-            "atual": "89383"
+            "anterior": "89383",
+            "atual": "89391"
           },
           "id_registro_classe": {
-            "anterior": "26062",
-            "atual": "26050"
+            "anterior": "26050",
+            "atual": "26011"
           }
         }
       },
@@ -6037,18 +5865,18 @@
     {
       "siico": "8527",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "88973",
-            "atual": "88980"
+            "anterior": "88980",
+            "atual": "88988"
           },
           "id_registro_classe": {
-            "anterior": "25682",
-            "atual": "25670"
+            "anterior": "25670",
+            "atual": "25639"
           }
         }
       },
@@ -6068,14 +5896,14 @@
     {
       "siico": "5404",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "29984",
-            "atual": "29991"
+            "anterior": "29991",
+            "atual": "29999"
           }
         }
       },
@@ -6095,18 +5923,18 @@
     {
       "siico": "5824",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "46062",
-            "atual": "46069"
+            "anterior": "46069",
+            "atual": "46077"
           },
           "id_registro_classe": {
-            "anterior": "3890",
-            "atual": "3889"
+            "anterior": "3889",
+            "atual": "3888"
           }
         }
       },
@@ -6146,18 +5974,18 @@
     {
       "siico": "6422",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "58567",
-            "atual": "58574"
+            "anterior": "58574",
+            "atual": "58582"
           },
           "id_registro_classe": {
-            "anterior": "8033",
-            "atual": "8031"
+            "anterior": "8031",
+            "atual": "8030"
           }
         }
       },
@@ -6177,18 +6005,14 @@
     {
       "siico": "5406",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "35503",
-            "atual": "35510"
-          },
-          "id_registro_classe": {
-            "anterior": "1693",
-            "atual": "1692"
+            "anterior": "35510",
+            "atual": "35518"
           }
         }
       },
@@ -6232,7 +6056,7 @@
       "siico": "5842",
       "resultado": "fora_lote_P3",
       "referencia": "2026-12-08",
-      "candidata": "2026-12-24",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": null,
       "autorizacao_v934_4": null,
@@ -6251,18 +6075,18 @@
     {
       "siico": "5826",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "46063",
-            "atual": "46070"
+            "anterior": "46070",
+            "atual": "46078"
           },
           "id_registro_classe": {
-            "anterior": "3891",
-            "atual": "3890"
+            "anterior": "3890",
+            "atual": "3889"
           }
         }
       },
@@ -6282,14 +6106,14 @@
     {
       "siico": "5401",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "29985",
-            "atual": "29992"
+            "anterior": "29992",
+            "atual": "30000"
           }
         }
       },
@@ -6309,18 +6133,14 @@
     {
       "siico": "5414",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "39734",
-            "atual": "39741"
-          },
-          "id_registro_classe": {
-            "anterior": "2335",
-            "atual": "2334"
+            "anterior": "39741",
+            "atual": "39749"
           }
         }
       },
@@ -6340,18 +6160,18 @@
     {
       "siico": "7787",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "76931",
-            "atual": "76938"
+            "anterior": "76938",
+            "atual": "76946"
           },
           "id_registro_classe": {
-            "anterior": "16674",
-            "atual": "16670"
+            "anterior": "16670",
+            "atual": "16659"
           }
         }
       },
@@ -6371,18 +6191,18 @@
     {
       "siico": "7936",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "82408",
-            "atual": "82415"
+            "anterior": "82415",
+            "atual": "82423"
           },
           "id_registro_classe": {
-            "anterior": "20165",
-            "atual": "20160"
+            "anterior": "20160",
+            "atual": "20144"
           }
         }
       },
@@ -6402,18 +6222,18 @@
     {
       "siico": "8521",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "88904",
-            "atual": "88911"
+            "anterior": "88911",
+            "atual": "88919"
           },
           "id_registro_classe": {
-            "anterior": "25619",
-            "atual": "25607"
+            "anterior": "25607",
+            "atual": "25576"
           }
         }
       },
@@ -6433,18 +6253,14 @@
     {
       "siico": "5398",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "40903",
-            "atual": "40910"
-          },
-          "id_registro_classe": {
-            "anterior": "2590",
-            "atual": "2589"
+            "anterior": "40910",
+            "atual": "40918"
           }
         }
       },
@@ -6484,18 +6300,14 @@
     {
       "siico": "5413",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "41119",
-            "atual": "41126"
-          },
-          "id_registro_classe": {
-            "anterior": "2656",
-            "atual": "2655"
+            "anterior": "41126",
+            "atual": "41134"
           }
         }
       },
@@ -6515,18 +6327,18 @@
     {
       "siico": "7928",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "89015",
-            "atual": "89022"
+            "anterior": "89022",
+            "atual": "89030"
           },
           "id_registro_classe": {
-            "anterior": "25723",
-            "atual": "25711"
+            "anterior": "25711",
+            "atual": "25679"
           }
         }
       },
@@ -6566,18 +6378,18 @@
     {
       "siico": "8530",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "89019",
-            "atual": "89026"
+            "anterior": "89026",
+            "atual": "89034"
           },
           "id_registro_classe": {
-            "anterior": "25727",
-            "atual": "25715"
+            "anterior": "25715",
+            "atual": "25683"
           }
         }
       },
@@ -6597,18 +6409,18 @@
     {
       "siico": "5841",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "46507",
-            "atual": "46514"
+            "anterior": "46514",
+            "atual": "46522"
           },
           "id_registro_classe": {
-            "anterior": "3988",
-            "atual": "3987"
+            "anterior": "3987",
+            "atual": "3986"
           }
         }
       },
@@ -6648,18 +6460,14 @@
     {
       "siico": "5405",
       "resultado": "atualizado",
-      "referencia": "2026-12-24",
-      "candidata": "2026-12-24",
+      "referencia": "2026-12-28",
+      "candidata": "2026-12-28",
       "alias": false,
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "35502",
-            "atual": "35509"
-          },
-          "id_registro_classe": {
-            "anterior": "1692",
-            "atual": "1691"
+            "anterior": "35509",
+            "atual": "35517"
           }
         }
       },
@@ -6680,7 +6488,7 @@
       }
     }
   ],
-  "ponteiro_ativo": "run-52628399628-1",
+  "ponteiro_ativo": "run-52703956544-1",
   "gate": {
     "liberar": false
   },
