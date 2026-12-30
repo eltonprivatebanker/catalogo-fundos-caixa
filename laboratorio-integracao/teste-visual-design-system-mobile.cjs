@@ -763,9 +763,13 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    const readLabels=()=>p.locator('#selic109Chart svg').evaluate(svg=>{
     const labels=[...svg.querySelectorAll('.r362-selic-rate-label')].map(e=>{const b=e.getBBox(),s=getComputedStyle(e);return {label:e.textContent,x:b.x,y:b.y,w:b.width,h:b.height,fill:s.fill,opacity:s.opacity};});
     const theme=getComputedStyle(document.documentElement).getPropertyValue('--radar-text').trim();
-    return {labels,theme,overflow:labels.some(b=>b.x<41||b.x+b.w>311||b.y<7||b.y+b.h>141),overlap:labels.some((a,i)=>labels.slice(i+1).some(b=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y))};
+    const ticks=[...svg.querySelectorAll('text[font-size="10"][text-anchor="end"]')].filter(e=>!e.classList.contains('r363-selic-axis')).map(e=>({value:Number(e.textContent.replace('%','').replace(',','.')),y:+e.getAttribute('y')-3})).sort((a,b)=>a.value-b.value);
+    const lo=ticks[0],hi=ticks.at(-1),rateY=v=>lo.y+(v-lo.value)/(hi.value-lo.value)*(hi.y-lo.y);
+    return {labels,theme,ticks,allAbove:labels.every(b=>b.y+b.h<rateY(Number(b.label.replace('%','').replace(',','.')))),overflow:labels.some(b=>b.x<41||b.x+b.w>311||b.y<hi.y-1||b.y+b.h>lo.y+1),overlap:labels.some((a,i)=>labels.slice(i+1).some(b=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y))};
    });
    let result=await readLabels();assert.deepEqual(result.labels.map(x=>x.label).sort(),['13,75%','14,00%','14,25%','14,50%','14,75%','15,00%']);assert.equal(result.overlap,false);assert.equal(result.overflow,false);
+   // R368: all six annual rate labels must remain above their own plateau, with a half-point grid.
+   assert.equal(result.allAbove,true);assert.deepEqual(result.ticks.map(x=>x.value),[13.5,14,14.5,15,15.5]);
    for(const [name,pref] of presets){await apply(pref);result=await readLabels();const expected='rgb('+[1,3,5].map(i=>parseInt(result.theme.slice(i,i+2),16)).join(', ')+')';assert.ok(result.labels.every(x=>x.fill===expected&&x.opacity==='1'),name);}
    const before=await p.locator('#selic109Read span').textContent();await p.locator('#selic109Chart button').first().evaluate(e=>e.click());assert.notEqual(await p.locator('#selic109Read span').textContent(),before);
    const setRange=async (range,dense)=>{await p.evaluate(({range,dense})=>{
