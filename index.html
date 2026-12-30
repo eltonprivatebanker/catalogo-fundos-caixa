@@ -195,7 +195,7 @@
 </style>
 <!-- Etapa 2 — preferência desktop antes do primeiro paint; nenhum atributo mobile é alterado. -->
 <script id="radar-desktop-theme-bootstrap">(()=>{try{const r=document.documentElement,q=matchMedia('(min-width: 821px) and (not ((pointer: coarse) and (orientation: landscape) and (max-width: 1024px) and (max-height: 600px)))');q.addEventListener('change',()=>{if(!q.matches)window.__radarDesktopReleaseFrames?.();window.__radarDesktopStylesheetSync?.(q.matches)});if(q.matches){const t=localStorage.getItem('radar-desktop-appearance-v1');if(t==='caixa-dark'||t==='caixa-light')r.setAttribute('data-desktop-theme',t);else r.removeAttribute('data-desktop-theme')}}catch(_){}})();</script>
-<link rel="preload" as="style" href="themes-desktop.css?v=desktop-themes-e3-r16" media="(min-width: 821px) and (not ((pointer: coarse) and (orientation: landscape) and (max-width: 1024px) and (max-height: 600px)))">
+<link rel="preload" as="style" href="themes-desktop.css?v=desktop-themes-e3-r17-d56" media="(min-width: 821px) and (not ((pointer: coarse) and (orientation: landscape) and (max-width: 1024px) and (max-height: 600px)))">
 <style id="radar-desktop-critical-boot-r11">
 /* Early paint only: same desktop boundary, no dependence on data-d06-desktop or the late theme stylesheet. */
 @media (min-width: 821px) and (not ((pointer: coarse) and (orientation: landscape) and (max-width: 1024px) and (max-height: 600px))){
