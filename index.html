@@ -167,8 +167,8 @@ html[data-market-r393][data-v875-view="mercado"][data-v875-market="selic"] .rate
 html[data-market-r393][data-v875-view="mercado"][data-v875-market="selic"] .rates-reference-v167[data-r393-layout] :is(.r393-rates-card .market-reference-head-v167,.r393-rates-card .rates-summary-v167){margin:0!important}
 html[data-market-r393][data-v875-view="mercado"][data-v875-market="selic"] .rates-reference-v167[data-r393-layout] .r393-rates-card .rates-summary-v167{margin-top:8px!important}
 html[data-market-r393][data-v875-view="mercado"][data-v875-market="selic"] #cdiYearHistory,html[data-market-r393][data-v875-view="mercado"][data-v875-market="selic"] .copom-compact-v167 .copom-footnote-v256{display:none!important}
-html[data-market-r393][data-v875-view="mercado"][data-v875-market="selic"] #copom109Panel .r390-trajectory{background:transparent;border:0;padding:3px 0}
-html[data-market-r393][data-v875-view="mercado"][data-v875-market="selic"] #copom109Panel .r390-next:not(:empty){background:var(--radar-control);padding:8px;border:0;border-radius:8px}
+html[data-market-r393][data-v875-view="mercado"][data-v875-market="selic"] #copom109Panel .r390-trajectory{background:transparent!important;border:0!important;padding:3px 0!important}
+html[data-market-r393][data-v875-view="mercado"][data-v875-market="selic"] #copom109Panel .r390-next:not(:empty){background:var(--radar-control)!important;padding:8px!important;border:0!important;border-radius:8px!important}
 html[data-market-r393][data-v875-view="mercado"][data-v875-market="selic"] #copom109Panel .r393-next-date{display:flex;align-items:center;gap:5px}
 .r393-calendar{width:15px;height:15px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7}
 html[data-market-r393][data-v875-view="mercado"][data-v875-market="selic"] #copom109Panel .r109-copom-grid{display:flex!important;gap:8px!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:none;touch-action:pan-x pan-y;padding:2px 0 4px!important;margin:0!important;min-width:0!important;max-width:100%!important}
@@ -2228,7 +2228,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R393" data-date="2026-12-31"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R394" data-date="2026-12-31"/>
 <meta name="radar-desktop-release" content="1.0.0" data-revision="D53" data-date="2026-12-20"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
@@ -17046,7 +17046,7 @@ function selic(){
  var start=+rows[0]._dt,end=+rows.at(-1)._dt,x=t=>L+(t-start)/(end-start)*(W-L-R),y=v=>T+(hi-v)/(hi-lo)*(H-T-B),fmt=v=>Number(v).toLocaleString('pt-BR',{maximumFractionDigits:2,minimumFractionDigits:2})+'%',date=d=>new Date(d).toLocaleDateString('pt-BR'),month=d=>new Date(d).toLocaleDateString('pt-BR',{month:'short'}).replace('.','')+'/'+String(new Date(d).getFullYear()).slice(-2);
  var marks='';for(var i=0;i<=Math.round((hi-lo)/step);i++){var v=lo+i*step,yy=y(v);marks+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'" stroke="#273447"/><text x="'+(L-4)+'" y="'+(yy+3)+'" text-anchor="end" fill="#aebbd0" font-size="10">'+fmt(v)+'</text>';}
  var path=selicStepPathR368(rows,x,y);
- var labels362=selicLabelsForRangeR368(rows,range,x,y,fmt,{left:L,right:W-R,top:T,bottom:H-B}).map(function(p){return (p.leader?'<line class="r363-selic-leader" x1="'+p.x.toFixed(2)+'" y1="'+p.leader.from.toFixed(2)+'" x2="'+p.leader.x.toFixed(2)+'" y2="'+p.leader.y.toFixed(2)+'" aria-hidden="true"/>':'')+'<text class="r362-selic-rate-label" aria-hidden="true" x="'+p.x.toFixed(2)+'" y="'+p.y.toFixed(2)+'" text-anchor="middle" fill="var(--radar-text,#eaf0fc)" font-size="11" font-weight="650">'+p.label+'</text>';}).join('');
+ var labels362=selicLabelsForRangeR368(rows,range,x,y,fmt,{left:L+(short?0:5),right:W-R-(short?0:5),top:T+(short?0:4),bottom:H-B-(short?0:4)}).map(function(p){return (p.leader?'<line class="r363-selic-leader" x1="'+p.x.toFixed(2)+'" y1="'+p.leader.from.toFixed(2)+'" x2="'+p.leader.x.toFixed(2)+'" y2="'+p.leader.y.toFixed(2)+'" aria-hidden="true"/>':'')+'<text class="r362-selic-rate-label" aria-hidden="true" x="'+p.x.toFixed(2)+'" y="'+p.y.toFixed(2)+'" text-anchor="middle" fill="var(--radar-text,#eaf0fc)" font-size="11" font-weight="650">'+p.label+'</text>';}).join('');
  var axis363='<text class="r363-selic-axis" x="'+L+'" y="'+(H-5)+'">'+month(start)+'</text>';
  if(end-start>=2*365*86400000){
   for(var fraction of [1/3,2/3]){

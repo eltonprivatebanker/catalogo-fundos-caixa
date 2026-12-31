@@ -823,7 +823,7 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
     document.getElementById('econSparkSelicV367').textContent=range;
    },{range,dense});await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));};
    for(const [range,max] of [['36',6],['60',5],['120',3],['all',3],['custom',3]]){
-    await setRange(range,true);result=await readLabels();assert.ok(result.labels.length>0&&result.labels.length<=max,JSON.stringify({range,result}));assert.equal(result.overlap,false);assert.equal(result.overflow,false);assert.equal(new Set(result.labels.map(x=>x.label)).size,result.labels.length);
+    await setRange(range,true);result=await readLabels();assert.ok(result.labels.length>0&&result.labels.length<=max,JSON.stringify({range,result}));assert.equal(result.overlap,false,JSON.stringify({range,result}));assert.equal(result.overflow,false,JSON.stringify({range,result}));assert.equal(new Set(result.labels.map(x=>x.label)).size,result.labels.length);
    }
    await setRange('custom',false);result=await readLabels();assert.equal(result.labels.length,6);assert.equal(result.overlap,false);
    await setRange(12,false);result=await readLabels();assert.equal(result.labels.length,6);assert.equal(result.overlap,false);assert.equal(result.allAbove,true);
