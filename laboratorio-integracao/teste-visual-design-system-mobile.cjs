@@ -468,7 +468,8 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
     assert.equal((await p.evaluate(()=>window.r335State())).sort,'dia_asc');
     await p.evaluate(()=>window.r335Start('app:asc'));assert.deepEqual((await p.evaluate(()=>window.r335State())).selected,[]);
     await quick.locator('[data-period=m12]').click();assert.equal((await p.evaluate(()=>window.r335State())).sort,'m12_asc');
-    await p.evaluate(()=>window.r335Start('base'));assert.deepEqual((await p.evaluate(()=>window.r335State())).selected,[]);
+    await p.evaluate(()=>window.r335Start('base'));assert.deepEqual((await p.evaluate(()=>window.r335State())).selected,['m12']);assert.equal((await p.evaluate(()=>window.r335State())).sort,'base');
+    await p.evaluate(()=>window.r335Start('cdi_desc'));assert.deepEqual((await p.evaluate(()=>window.r335State())).selected,['m12']);
     await p.evaluate(()=>window.r335Start('mes_desc','cards'));assert.equal(await quick.isVisible(),false);
     await p.evaluate(()=>window.r335Start('mes_desc','lista',false));assert.equal(await quick.isVisible(),false);
     console.log('R335 immediate period shortcuts, direction, geometry and themes',name,'PASS');
@@ -945,6 +946,35 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    }
   }
 
+  // R399 — shared mobile roles: the same period state across routes, secondary
+  // segments distinct from periods, stable touch target and desktop isolation.
+  {
+   const hierarchy=index.match(/<style id="radar-mobile-hierarchy-r399">([\s\S]*?)<\/style>/)[1];
+   for(const width of [320,390,430]){
+    const p=await browser.newPage({viewport:{width,height:820},isMobile:true,hasTouch:true});
+    const buttons=(labels,span=false)=>labels.map((t,i)=>'<button aria-pressed="'+(i===0)+'">'+(span?'<span>'+t+'</span>':t)+'</button>').join('');
+    const period=buttons(['Mês','Ano','12M']),modes=buttons(['Geral','Por categoria','Negativos']);
+    const fixture='<main id="v877-stage"><div id="fundFilterShell"></div><div id="mc335Periods">'+buttons(['Dia','Mês','Ano','12M'],true)+'</div><div id="mr887"><div class="mr-seg" aria-label="Período">'+period+'</div><div class="mr-seg" aria-label="Visão do ranking">'+modes+'</div></div><div id="radarQuickCompareR229"><div class="r365-quick-modes">'+buttons(['Ranking geral','Por categoria'])+'</div></div><div id="compareRangesV932851">'+period+'</div></main>';
+    await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>#mc335Periods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}.mr-seg,#compareRangesV932851{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.r365-quick-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#mc335Periods>button{height:44px;min-width:0}#mc335Periods>button>span{display:block}</style></head><body>'+fixture+'</body></html>');
+    await p.evaluate(cls=>{const r=document.documentElement;r.className=cls;r.setAttribute('data-mobile-foundation-v932860','');r.setAttribute('data-mobile-catalog-v932862','');r.setAttribute('data-market-r393','');r.dataset.v875View='catalogo';},originalClass);
+    await p.addStyleTag({content:roleCss});await p.addStyleTag({content:hierarchy});
+    for(const [name,pref] of presets){
+     const state=await p.evaluate(({props,dataset})=>{
+      const root=document.documentElement;Object.assign(root.dataset,dataset);for(const [k,v] of Object.entries(props))root.style.setProperty(k,v,'important');
+      const c=document.createElement('canvas');c.width=c.height=1;const cx=c.getContext('2d',{willReadFrequently:true});const rgb=v=>{cx.clearRect(0,0,1,1);cx.fillStyle=v;cx.fillRect(0,0,1,1);return Array.from(cx.getImageData(0,0,1,1).data).slice(0,3);};
+      const lum=a=>a.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+      const contrast=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
+      const read=(sel,span=false)=>{const b=document.querySelector(sel),e=span?b.firstElementChild:b,st=getComputedStyle(e),fg=rgb(st.color),bg=rgb(st.backgroundColor);return {height:b.getBoundingClientRect().height,bg,fg,contrast:contrast(fg,bg),overflow:b.scrollWidth>b.clientWidth+1};};
+      const catalog=read('#mc335Periods button',true);root.dataset.v875View='rankings';const rank=read('#mr887 [aria-label="Período"] button'),rankView=read('#mr887 [aria-label="Visão do ranking"] button');root.dataset.v875View='comparador';const quick=read('.r365-quick-modes button');root.dataset.v875View='mercado';const market=read('#compareRangesV932851 button');
+      const surface=rgb(props['--radar-surface']),accent=rgb(props['--radar-accent']);return {catalog,rank,rankView,quick,market,surface,accent};
+     },tokens(pref));
+     assert.deepEqual(state.catalog.bg,state.rank.bg,name);assert.deepEqual(state.market.bg,state.rank.bg,name);assert.deepEqual(state.rankView.bg,state.surface,name);assert.deepEqual(state.quick.bg,state.surface,name);
+     for(const face of [state.catalog,state.rank,state.market,state.rankView,state.quick]){assert.ok(face.height>=44&&!face.overflow&&face.contrast>=4.5,JSON.stringify({name,width,face}));assert.deepEqual(face.fg,state.accent,name);}
+    }
+    await p.setViewportSize({width:1200,height:820});assert.equal(await p.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--r399-soft').trim()),'');
+    await p.close();console.log('R399 universal mobile hierarchy and desktop isolation',width,'PASS');
+   }
+  }
   // R366 — real computed geometry of the bottom navigation and comparator controls.
   // The visual viewport can be 16 CSS px shorter than the Android layout viewport.
   for(const width of [360,390,430]){

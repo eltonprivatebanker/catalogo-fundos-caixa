@@ -1257,9 +1257,11 @@ function mc335PeriodSync(ready){
  const anchor=mc121Head?.isConnected?mc121Head:cards;
  if(mc335Periods.nextElementSibling!==anchor)anchor.before(mc335Periods);
  mc335Periods.hidden=!ready||mc120Mode!=='lista';
- const [metric,direction]=mc868Mode(sort.value);
+ const [,direction]=mc868Mode(sort.value);
+ // R399: destaque o período exibido, independentemente do critério de ordenação.
+ const displayed=mc121Keys().keys[0];
  for(const b of mc335Periods.children){
-  mc120SetAttr(b,'aria-pressed',String(b.dataset.period===metric));
+  mc120SetAttr(b,'aria-pressed',String(b.dataset.period===displayed));
   const wanted=mc868SortValue(b.dataset.period,direction);
   const disabled=!Array.from(sort.options).some(o=>o.value===wanted);
   if(b.disabled!==disabled)b.disabled=disabled;
