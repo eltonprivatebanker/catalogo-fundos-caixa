@@ -714,7 +714,7 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
   // changed the three summary cards after the official cache arrived.
   const firstPaint361=index.match(/<style id="radar-market-first-paint-r359">([\s\S]*?)<\/style>/)[1];
   const rates361=index.match(/<script id="mobile-rates-v9328109-js">([\s\S]*?)<\/script>/)[1];
-  const rateCss361=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).filter(x=>x!==firstPaint361&&/cp138-rates|cdiYearHistoryTitle/.test(x));
+  const rateCss361=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).filter(x=>x!==firstPaint361&&/cp138-rates|cdiYearHistoryTitle|r390-trajectory/.test(x));
   for(const width of [320,390,430]){
    const p=await browser.newPage({viewport:{width,height:820},isMobile:true,hasTouch:true});
    await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main id="v877-stage"><section id="sec-mercado"><div class="rates-reference-v167 rates-executive-v255"><div class="rates-summary-v167"><article class="rate-summary-card-v167"><span>Meta Selic</span><div class="rate-summary-value-v167"><strong>13,75%</strong><em>a.a.</em></div><small>Vigente desde 17/09/2026</small></article><article class="rate-summary-card-v167"><span>CDI anualizado</span><div class="rate-summary-value-v167"><strong>13,65%</strong><em>a.a.</em></div><small>No ano: +13,86%</small></article></div><div class="rates-detail-grid-v167"><section class="copom-compact-v167"><div class="reference-subhead-v167"><div><strong id="copomCompactTitleV167">Copom</strong></div></div><div id="copomLegacySlotR389"><div id="copomScrollHintV413">Deslize</div><div id="copomExecutiveSummaryV270" style="display:flex!important"><article>Legacy</article></div></div></section><section id="cdiYearHistory"><div class="reference-subhead-v167"><div><strong id="cdiYearHistoryTitle">CDI mensal 2026</strong></div></div><div id="cdiMonthCarouselV322"><article class="cdi-month-card-v322"><span class="cdi-month-kicker-v322">JAN</span><strong class="cdi-month-value-v322">+1,16%</strong><small class="cdi-month-accum-v322">Ano +1,16%</small></article></div></section></div></div></section></main></body></html>');
@@ -745,19 +745,22 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    const titleStyle=()=>p.locator('#cdiYearHistoryTitle').evaluate(e=>({ink:getComputedStyle(e).color,expected:getComputedStyle(document.documentElement).getPropertyValue('--radar-text').trim(),opacity:getComputedStyle(e).opacity}));
    const hexRGB=h=>'rgb('+[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)).join(', ')+')';
    let titleState=await titleStyle();assert.equal(titleState.ink,hexRGB(titleState.expected));assert.equal(titleState.opacity,'1');
-   await p.evaluate(()=>window.finish361());await p.waitForSelector('#copom109Panel .cp138-rates>.cp138-metric');
+   await p.evaluate(()=>window.finish361());await p.waitForSelector('#copom109Panel .cp138-rates>.r390-trajectory');
    assert.equal(await p.locator('#copom109Panel').evaluate(e=>e.previousElementSibling?.id),'copomLegacySlotR389','new panel mounts outside the hidden slot');
    await p.evaluate(()=>document.getElementById('copomExecutiveSummaryV270').style.setProperty('display','grid','important'));
    assert.equal(await p.locator('#copomExecutiveSummaryV270').evaluate(e=>e.getClientRects().length),0,'late legacy rewrite cannot leak');
-   const state=()=>p.locator('#copom109Panel').evaluate(e=>({closed:e.hasAttribute('data-r279-closed'),values:[...e.querySelectorAll('.cp138-rates strong')].map(n=>n.textContent),rects:[...e.querySelectorAll('.cp138-rates>.cp138-metric')].map(n=>{const b=n.getBoundingClientRect();return [b.x,b.y,b.width,b.height]}),calls:window.calls361}));
+   const state=()=>p.locator('#copom109Panel').evaluate(e=>({closed:e.hasAttribute('data-r279-closed'),values:[...e.querySelectorAll('.cp138-rates strong')].map(n=>n.textContent),rects:[...e.querySelectorAll('.cp138-rates>.r390-trajectory')].map(n=>{const b=n.getBoundingClientRect();return [b.x,b.y,b.width,b.height]}),calls:window.calls361}));
    const first=await state();assert.equal(first.closed,true);assert.deepEqual(first.values,['15,00%','13,75%','−1,25 p.p.']);assert.equal(first.calls,1);
-   assert.ok(first.rects.every(r=>r[2]>0));if(width>=360)assert.ok(first.rects.every(r=>r[1]===first.rects[0][1]));
-   await p.evaluate(()=>{window.card361=document.querySelector('.cp138-rates>.cp138-metric');document.getElementById('copomExecutiveSummaryV270').textContent='Legacy refresh';});
+   assert.equal(first.rects.length,1);assert.ok(first.rects[0][2]>0);assert.equal(await p.locator('#copom109Panel .r390-stat').count(),3);assert.equal(await p.locator('#copom109Panel .cp139-share').count(),0);assert.equal(await p.locator('#copom109Panel .r390-next strong').textContent(),'26–27 jan 2027');
+   await p.evaluate(()=>{window.card361=document.querySelector('.cp138-rates>.r390-trajectory');document.getElementById('copomExecutiveSummaryV270').textContent='Legacy refresh';});
    await p.addStyleTag({content:'html[data-radar-color-mode="light"] #cdiYearHistoryTitle{color:#f5f8ff!important;opacity:.2!important} #copom109Panel[data-r279-closed] .cp138-rates{grid-template-columns:1fr!important}'});
    await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
    assert.deepEqual(await state(),first,'no remount or geometry change after legacy update');
-   assert.ok(await p.evaluate(()=>window.card361===document.querySelector('.cp138-rates>.cp138-metric')));
-   for(const [name,pref] of presets){await apply361(pref);titleState=await titleStyle();assert.equal(titleState.ink,hexRGB(titleState.expected),name);assert.equal(titleState.opacity,'1');}
+   assert.ok(await p.evaluate(()=>window.card361===document.querySelector('.cp138-rates>.r390-trajectory')));
+   for(const [name,pref] of presets){await apply361(pref);titleState=await titleStyle();assert.equal(titleState.ink,hexRGB(titleState.expected),name);assert.equal(titleState.opacity,'1');
+    const compact=await p.locator('#copom109Panel').evaluate(e=>{const rates=e.querySelector('.r390-trajectory'),stats=[...e.querySelectorAll('.r390-stat')],grid=e.querySelector('.r109-copom-grid');return {overflow:e.scrollWidth>e.clientWidth+1,rates:rates.getBoundingClientRect().width,host:rates.parentElement.getBoundingClientRect().width,stats:stats.map(x=>({background:getComputedStyle(x).backgroundColor,overflow:x.scrollWidth>x.clientWidth+1})),meetings:grid.children.length,columns:getComputedStyle(grid).gridTemplateColumns.split(' ').length};});
+    assert.ok(!compact.overflow&&Math.abs(compact.rates-compact.host)<=2&&compact.stats.every(x=>!x.overflow&&x.background==='rgba(0, 0, 0, 0)')&&compact.meetings===compact.columns,JSON.stringify({name,width,compact}));
+   }
    await p.locator('#copom109Panel .cp180-year button[data-year="2027"]').evaluate(e=>e.click());
    assert.equal(await p.locator('#copom109Panel .cp138-progress').evaluate(e=>getComputedStyle(e).display),'none');
    assert.equal(await p.locator('#copom109Panel .cp138-rates small').textContent(),'Última decisão de 2026');
