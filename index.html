@@ -2145,7 +2145,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R386" data-date="2026-12-31"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R387" data-date="2026-12-31"/>
 <meta name="radar-desktop-release" content="1.0.0" data-revision="D53" data-date="2026-12-20"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
@@ -10965,9 +10965,12 @@ function options(){
  preview();
 }
 
-/* V911: geometria do catálogo depende só da largura real; painel nunca participa do fluxo. */
+/* R387: do not measure or decorate an inactive mobile catalog. The new
+ catalog owns its geometry; legacy desktop and mobile fallback keep theirs. */
+function catalogHiddenR387(){const html=document.documentElement;return html.hasAttribute('data-mobile-foundation-v932860')&&html.dataset.v875View!=='catalogo'}
+function skipCatalogGeometryR387(){const html=document.documentElement;return catalogHiddenR387()||(html.hasAttribute('data-mobile-foundation-v932860')&&html.hasAttribute('data-mobile-catalog-v932862'))}
 function syncStrategyGeometry(){
- if(document.documentElement.hasAttribute('data-mobile-foundation-v932860')&&document.documentElement.hasAttribute('data-mobile-catalog-v932862'))return;
+ if(skipCatalogGeometryR387())return;
  const root=$('sec-fundos');if(!root)return;
  const style=getComputedStyle(root);
  const width=root.clientWidth-(parseFloat(style.paddingLeft)||0)-(parseFloat(style.paddingRight)||0);
@@ -11263,6 +11266,7 @@ function clearNativeSortMarks(){
  document.querySelectorAll('#tableHead th:not([data-application-v907])').forEach(th=>th.classList.remove('sa','sd'));
 }
 function decorate(){
+ if(catalogHiddenR387())return;
  if(typeof filtered==='undefined')return;
  const head=$('tableHead')?.querySelector('tr');
  const fundHead=head&&[...head.cells].find(c=>c.dataset.column==='Fundo'||/^Fundo\b/i.test(c.textContent.trim()));
@@ -11306,7 +11310,7 @@ function decorate(){
  });
 }
 window.__catalogDecorateApplicationV9294=decorate;
-function schedule(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;decorate();summary();window.__catalogCommitGeometryV9294?.()})}
+function schedule(){if(scheduled||catalogHiddenR387())return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;if(catalogHiddenR387())return;decorate();summary();window.__catalogCommitGeometryV9294?.()})}
 function refresh(){if(typeof applyFilter==='function')applyFilter();schedule()}
 function start(){
  build();
@@ -11330,8 +11334,10 @@ function start(){
  applyFilter=wrapped;window.applyFilter=wrapped;
  autoDesktopMq.addEventListener('change',()=>{mountAutoDesktop();resetDateOnMobileD55();schedule()});
  matchMedia('(pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)').addEventListener('change',()=>{resetDateOnMobileD55();schedule();});
- window.addEventListener('resize',()=>{syncStrategyGeometry();schedule()},{passive:true});
- const catalogRoot=$('sec-fundos');if(catalogRoot&&typeof ResizeObserver==='function'){let lastWidth=-1;new ResizeObserver(()=>{const width=catalogRoot.clientWidth;if(width!==lastWidth){lastWidth=width;syncStrategyGeometry();}}).observe(catalogRoot)}
+ window.addEventListener('resize',()=>{if(catalogHiddenR387())return;syncStrategyGeometry();schedule()},{passive:true});
+ const catalogRoot=$('sec-fundos');if(catalogRoot&&typeof ResizeObserver==='function'){let lastWidth=-1;new ResizeObserver(()=>{if(skipCatalogGeometryR387())return;const width=catalogRoot.clientWidth;if(width!==lastWidth){lastWidth=width;syncStrategyGeometry();}}).observe(catalogRoot)}
+ // Resume pending catalog decoration on a real navigation back, not on unrelated rotations.
+ new MutationObserver(()=>{if(document.documentElement.dataset.v875View==='catalogo'){syncStrategyGeometry();schedule();}}).observe(document.documentElement,{attributes:true,attributeFilter:['data-v875-view']});
  syncStrategyGeometry();
  const pp=$('perPage');
  if(pp){
@@ -11807,7 +11813,7 @@ function initialGateV9293(){
 }
 let queued=false;
 let geometryBusyV9294=false;
-function commitGeometryV9294(d){if(geometryBusyV9294||(root.hasAttribute('data-mobile-foundation-v932860')&&root.hasAttribute('data-mobile-catalog-v932862')))return;geometryBusyV9294=true;try{window.__catalogDecorateApplicationV9294?.();window.__catalogPolishMetadataV9294?.();table(typeof d==='string'?d:cvmDate());if(window.__desktopD06Active?.()||$('tableBody')?.querySelector('.fundo-identificacao-d16'))window.__catalogSyncDesktopCodesV9294?.();fitTableV9291();initialGateV9293()}finally{geometryBusyV9294=false}}
+function commitGeometryV9294(d){if(geometryBusyV9294||(root.hasAttribute('data-mobile-foundation-v932860')&&(root.dataset.v875View!=='catalogo'||root.hasAttribute('data-mobile-catalog-v932862'))))return;geometryBusyV9294=true;try{window.__catalogDecorateApplicationV9294?.();window.__catalogPolishMetadataV9294?.();table(typeof d==='string'?d:cvmDate());if(window.__desktopD06Active?.()||$('tableBody')?.querySelector('.fundo-identificacao-d16'))window.__catalogSyncDesktopCodesV9294?.();fitTableV9291();initialGateV9293()}finally{geometryBusyV9294=false}}
 window.__catalogCommitGeometryV9294=commitGeometryV9294;
 function update(){queued=false;const d=cvmDate();banner();navigation();kpi();text($('cvmBaseDateV929'),d||'Indisponível');text($('v93283HomeDate'),d||'Indisponível');commitGeometryV9294(d)}
 function schedule(){if(!queued){queued=true;requestAnimationFrame(update)}}

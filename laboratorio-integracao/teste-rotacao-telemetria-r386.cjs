@@ -36,3 +36,17 @@ function harness(w=390,h=844,coarse=true){
  const h=harness(1366,768,false);assert.equal(h.api,undefined);assert.equal(h.frames(),0);
 }
 console.log('R386: telemetry unit PASS (batch, two directions, interruption, timeout, breakpoint, desktop idle)');
+
+// R387: inactive legacy geometry is never reached on modern mobile, but
+// native catalog fallback and the existing desktop path remain available.
+{
+ const m=html.match(/function catalogHiddenR387\(\)\{[^\n]+\}\nfunction skipCatalogGeometryR387\(\)\{[^\n]+\}/);
+ assert.ok(m);
+ let mode=true,native=false,route='rankings';
+ const root={dataset:{get v875View(){return route;}},hasAttribute:k=>k==='data-mobile-foundation-v932860'?mode:k==='data-mobile-catalog-v932862'?native:false};
+ const api=vm.runInNewContext(m[0]+';({hidden:catalogHiddenR387,skip:skipCatalogGeometryR387})',{document:{documentElement:root}});
+ for(const r of ['inicio','comparador','rankings','mercado']){route=r;assert.equal(api.hidden(),true);assert.equal(api.skip(),true);}
+ route='catalogo';assert.equal(api.hidden(),false);assert.equal(api.skip(),false);native=true;assert.equal(api.skip(),true);
+ mode=false;route='rankings';assert.equal(api.hidden(),false);assert.equal(api.skip(),false);
+}
+console.log('R387: active route / hidden legacy catalog / desktop fallback PASS');

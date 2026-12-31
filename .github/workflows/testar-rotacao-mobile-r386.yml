@@ -1,7 +1,7 @@
 name: Radar mobile - regressao de rotacao
 on:
   push:
-    branches: ['mobile-r386-rotacao']
+    branches: ['mobile-r386-rotacao', 'mobile-r387-rotacao']
   workflow_dispatch:
 permissions:
   contents: read
