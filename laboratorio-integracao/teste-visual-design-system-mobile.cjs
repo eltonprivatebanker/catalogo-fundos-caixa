@@ -933,5 +933,43 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    }
    await p.close();console.log('R367 mobile nav reported-zero Android overlay and quick segment geometry, all presets',width,'PASS');
   }
+  // R373 — actual component mount, operational selectors, theme tokens and desktop isolation.
+  const hoursSource=fs.readFileSync('mobile-catalog-v932862.js','utf8');
+  const hoursCode=hoursSource.slice(hoursSource.indexOf('const r373Labels='),hoursSource.indexOf('const exclusionState='));
+  const hoursInline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).filter(x=>x.includes('#mc862Toolbar')||x.includes('.fund-primary-toolbar-v217'));
+  for(const width of [360,390,430]){
+   const p=await browser.newPage({viewport:{width,height:820},isMobile:true,hasTouch:true});
+   await p.route('**/*',r=>r.abort());
+   await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main id="v877-stage"><section id="sec-fundos"><div id="fundFilterShell"><div class="fund-primary-toolbar-v217"><div id="mc862Toolbar"><button id="mc862Toggle">Filtros</button><button id="mc135Auto">Mov. automática</button></div></div></div></section></main></body></html>');
+   await p.evaluate(cls=>{const r=document.documentElement;r.className=cls;r.setAttribute('data-mobile-foundation-v932860','');r.setAttribute('data-mobile-catalog-v932862','');r.dataset.v875View='catalogo';},originalClass);
+   for(const content of [roleCss,...cssFiles,...hoursInline])await p.addStyleTag({content});
+   await p.addScriptTag({content:"const mq=matchMedia('(max-width:820px)'),$=id=>document.getElementById(id),toolbar=$('mc862Toolbar');let mc120Expanded,cards;const active=()=>mq.matches,schedule=()=>r373Sync(),mc120SetAttr=(e,k,v)=>e.setAttribute(k,v);window.applyFilter=()=>{};"+hoursCode+";r373Mount();"});
+   for(const [name,pref] of presets){
+    await p.evaluate(({props,dataset})=>{const r=document.documentElement;Object.assign(r.dataset,dataset);for(const [k,v] of Object.entries(props))r.style.setProperty(k,v,'important');},tokens(pref));
+    const trigger=p.locator('#r373Hours');
+    const box=await trigger.boundingBox();const toolbar=await p.locator('#mc862Toolbar').boundingBox();
+    assert.ok(box&&box.height>=44&&box.width>=toolbar.width-2,name+' '+width+' hours button');
+    assert.ok(box.x>=0&&box.x+box.width<=width+1,name+' '+width+' overflow');
+    await trigger.click();assert.ok(await p.locator('#r373HoursPanel').isVisible());
+    await p.locator('#r373Time').selectOption('at18');
+    assert.equal(await trigger.getAttribute('aria-pressed'),'true');assert.ok((await trigger.innerText()).includes('18h'));
+    await trigger.click();await p.locator('#r373Operation').selectOption('redeem');
+    assert.ok((await trigger.innerText()).includes('Resgate'));
+    await p.locator('#r373Time').selectOption('all');assert.equal(await trigger.getAttribute('aria-pressed'),'false');
+    await p.evaluate(()=>window.__mobileHoursR373.set('all','apply'));
+   }
+   await p.setViewportSize({width:1200,height:820});assert.equal(await p.locator('#r373Hours').isVisible(),false);assert.equal(await p.evaluate(()=>window.__mobileHoursR373.active()),false);
+   await p.close();console.log('R373 operational filters, touch geometry, themes and desktop',width,'PASS');
+  }
  }finally{await browser.close();}
+ // Real catalog integration uses the same checkout, never production/network writes.
+ const {spawn}=require('node:child_process'),os=require('node:os'),path=require('node:path');
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'radar-r373-'));
+ fs.symlinkSync(process.cwd(),path.join(dir,'catalogo-fundos-caixa'),'dir');
+ const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1','--directory',dir],{stdio:'ignore'});
+ try{
+  let ready=false;for(let i=0;i<30;i++){try{const r=await fetch('http://127.0.0.1:8765/catalogo-fundos-caixa/');if(r.ok){ready=true;await r.body.cancel();break;}}catch(e){}await new Promise(r=>setTimeout(r,250));}
+  assert.ok(ready,'Servidor local R373');
+  await new Promise((resolve,reject)=>{const child=spawn(process.execPath,['laboratorio-integracao/teste-horarios-mobile-r373.cjs'],{stdio:'inherit',env:process.env});child.on('exit',code=>code===0?resolve():reject(Error('R373 catalog integration exit '+code)));child.on('error',reject);});
+ }finally{server.kill();fs.rmSync(dir,{recursive:true,force:true});}
 })().catch(e=>{console.error(e);process.exitCode=1});
