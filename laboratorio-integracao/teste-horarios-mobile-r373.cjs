@@ -21,12 +21,13 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
    await p.setViewportSize({width,height:844});
    const g=await p.locator('#mc862Toolbar').evaluate(row=>{
     const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom,h:r.height,radius:getComputedStyle(e).borderRadius,face:e.matches('#mc862Toggle,#mc135Auto')?{top:getComputedStyle(e,'::before').top,bottom:getComputedStyle(e,'::before').bottom}:null};};
-    return {row:rect(row),buttons:[...row.querySelectorAll(':scope > button')].map(rect),scroll:row.scrollWidth-row.clientWidth,overflow:getComputedStyle(row).overflowX,status:rect(document.getElementById('mc862Status'))};
+    return {row:rect(row),buttons:[...row.querySelectorAll(':scope > button')].map(rect),scroll:row.scrollWidth-row.clientWidth,overflow:getComputedStyle(row).overflowX,status:rect(document.getElementById('mc862Status')),search:rect(document.getElementById('searchInput').closest('.search-wrap'))};
    });
    assert.equal(g.buttons.length,3);
    assert.ok(g.buttons.every(b=>b.h===44&&b.y===g.buttons[0].y&&b.radius===g.buttons[0].radius),JSON.stringify(g));
    assert.ok(g.buttons.slice(1).every((b,i)=>Math.abs(b.x-g.buttons[i].right-6)<=1),JSON.stringify(g));
    assert.equal(g.overflow,'auto');
+   assert.ok(g.row.y-g.search.bottom>=6&&g.row.y-g.search.bottom<=8,JSON.stringify(g));
    assert.ok(g.buttons.slice(0,2).every(b=>b.face.top==='0px'&&b.face.bottom==='0px'),JSON.stringify(g));
    assert.ok(g.status.y-g.row.bottom>=10&&g.status.y-g.row.bottom<=14,JSON.stringify(g));
    if(width>=360)assert.ok(g.scroll<=1,JSON.stringify(g));

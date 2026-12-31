@@ -131,7 +131,7 @@ function r373Sync(){
 function r377Layout(){
  toolbar.dataset.r377Quick='';
  const put=(el,props)=>{if(el)for(const [k,v] of Object.entries(props))el.style.setProperty(k,v,'important');};
- put(toolbar,{display:'flex','flex-wrap':'nowrap','align-items':'center',gap:'var(--r377-gap,6px)',width:'100%','max-width':'100%','min-width':'0','overflow-x':'auto','overflow-y':'hidden','box-sizing':'border-box',padding:'0',margin:'0 0 var(--r377-after-gap,10px)'});
+ put(toolbar,{display:'flex','flex-wrap':'nowrap','align-items':'center',gap:'var(--r377-gap,6px)',width:'100%','max-width':'100%','min-width':'0','overflow-x':'auto','overflow-y':'hidden','box-sizing':'border-box',padding:'0',margin:'var(--r381-before-gap,6px) 0 var(--r377-after-gap,10px)'});
  const buttons=[...toolbar.querySelectorAll(':scope > #mc862Toggle,:scope > #mc135Auto,:scope > #r373Hours')];
  for(const button of buttons){
   put(button,{display:'flex',flex:'1 0 auto',width:'auto','min-width':'0','max-width':'none','height':'44px','min-height':'44px','max-height':'44px','box-sizing':'border-box','border-radius':'var(--mds-radius,8px)','align-items':'center','justify-content':'center',gap:'var(--r377-inner-gap,3px)',padding:'0 var(--r377-pad,3px)',margin:'0','font-size':'var(--r377-font,11px)','white-space':'nowrap','line-height':'1.2'});

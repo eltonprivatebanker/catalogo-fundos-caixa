@@ -97,7 +97,7 @@ for(const [stored,wanted] of [[{},[5,5]],[{'cards':10,'lista':25},[10,25]],[{'ca
  const actual=vm.runInNewContext("const mc120Storage='pref';"+sizesSource+";[mc121Prefs.cards,mc121Prefs.lista]",{localStorage:{getItem:key=>stored[key.split('-').pop()]??null}});
  assert.equal(JSON.stringify(actual),JSON.stringify(wanted));
 }
-assert.match(index,/mobile-catalog-v932862\.js\?v=R380/);
+assert.match(index,/mobile-catalog-v932862\.js\?v=R381/);
 assert.match(catalog,/window\.__V932_AUDIT__/);
 console.log('R342 mobile pagination defaults and saved choices PASS');
 require('../scripts/test-mobile-catalog-r345.cjs');
@@ -308,7 +308,7 @@ console.log('R344 parallel catalog input and unchanged hash checks PASS');
  const css=fs.readFileSync('mobile-foundation-v932860.css','utf8');
  assert.match(css,/inset:auto 0 var\(--mf860-viewport-gap,0px\) 0!important/);
  assert.match(css,/--mf860-safe-bottom:calc\(var\(--mf860-nav-height\) \+ var\(--mf860-viewport-gap,0px\)/);
- assert.equal((index.match(/mobile-foundation-v932860\.css\?v=R380/g)||[]).length,2);
+ assert.equal((index.match(/mobile-foundation-v932860\.css\?v=R381/g)||[]).length,2);
  assert.match(index,/mobile-foundation-r306\.js\?v=R367/);
  console.log('R366 viewport gap, resize/pan, keyboard and safe reserve PASS');
  }
@@ -372,3 +372,7 @@ assert.match(catalog,/<span>Até 18h<\/span>/);
 assert.match(catalog,/'white-space':'nowrap'/);
 assert.match(fs.readFileSync('mobile-foundation-v932860.css','utf8'),/--r377-gap:6px/);
 console.log('R377: atalho curto, linha única, rolagem e tokens de tema PASS');
+
+// R381 - separation of search and quick filters, mobile only.
+assert.match(catalog,/margin:'var\(--r381-before-gap,6px\) 0 var\(--r377-after-gap,10px\)'/);
+assert.match(fs.readFileSync('mobile-foundation-v932860.css','utf8'),/--r381-before-gap:6px/);
