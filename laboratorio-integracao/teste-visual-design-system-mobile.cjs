@@ -950,15 +950,27 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
     const box=await trigger.boundingBox();const toolbar=await p.locator('#mc862Toolbar').boundingBox();
     assert.ok(box&&box.height>=44&&box.width>=toolbar.width-2,name+' '+width+' hours button');
     assert.ok(box.x>=0&&box.x+box.width<=width+1,name+' '+width+' overflow');
-    assert.equal((await trigger.innerText()).trim(),'Após 17h');
-    await trigger.click();
+    assert.equal((await trigger.innerText()).trim(),'Aplicação até 18h');
+    const contrastCheck=async loading=>{
+     await p.evaluate(loading=>{document.documentElement.dataset.r332CatalogData=loading?'loading':'ready';},loading);
+     const result=await trigger.evaluate(e=>{
+      const rgb=v=>(v.match(/[\d.]+/g)||[]).slice(0,3).map(Number);
+      const lum=c=>c.map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4;}).reduce((a,x,i)=>a+x*[.2126,.7152,.0722][i],0);
+      const s=getComputedStyle(e),t=getComputedStyle(e.querySelector('span')),icon=getComputedStyle(e.querySelector('svg'));
+      const bg=lum(rgb(s.backgroundColor)),fg=lum(rgb(t.webkitTextFillColor||t.color)),ic=lum(rgb(icon.color));
+      return {ratio:(Math.max(bg,fg)+.05)/(Math.min(bg,fg)+.05),icon:(Math.max(bg,ic)+.05)/(Math.min(bg,ic)+.05),opacity:[s.opacity,t.opacity,icon.opacity],background:s.backgroundColor,text:t.color};
+     });
+     assert.ok(result.ratio>=4.5&&result.icon>=3&&result.opacity.every(x=>x==='1'),name+' '+width+' '+JSON.stringify(result));
+    };
+    await contrastCheck(true);await contrastCheck(false);await trigger.click();
     assert.equal(await trigger.getAttribute('aria-pressed'),'true');
     assert.equal(await p.locator('#r373HoursPanel').count(),0);
-    assert.equal((await trigger.innerText()).trim(),'Após 17h');
+    assert.equal((await trigger.innerText()).trim(),'Aplicação até 18h');
+    await contrastCheck(true);await contrastCheck(false);
     await trigger.click();assert.equal(await trigger.getAttribute('aria-pressed'),'false');
    }
    await p.setViewportSize({width:1200,height:820});assert.equal(await p.locator('#r373Hours').isVisible(),false);assert.equal(await p.evaluate(()=>window.__mobileHoursR373.active()),false);
-   await p.close();console.log('R375 single shortcut, touch geometry, themes and desktop',width,'PASS');
+   await p.close();console.log('R376 shortcut contrast while loading and ready, themes and desktop',width,'PASS');
   }
  }finally{await browser.close();}
  // Real catalog integration uses the same checkout, never production/network writes.
