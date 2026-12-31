@@ -157,14 +157,34 @@ function r373Mount(){
 function r373Unmount(){r373Button?.remove();r373Button=null;cards?.querySelectorAll('.r373-hour-mark').forEach(x=>x.remove());}
 // R380: shared compact operational line. Inline theme roles outrank legacy gold list marks.
 function r380Mark(mark){
- const props={display:'inline-flex','align-items':'center',gap:'3px',padding:'0',margin:'0',border:'0',background:'transparent',color:'var(--radar-text)','-webkit-text-fill-color':'var(--radar-text)',font:'600 10px/1.35 Inter,system-ui,sans-serif','white-space':'nowrap','flex':'0 0 auto'};
+ const props={display:'inline-flex','align-items':'center',gap:'3px',padding:'0',margin:'0',border:'0',background:'transparent',color:'var(--radar-muted)','-webkit-text-fill-color':'var(--radar-muted)',font:'550 10px/1.35 Inter,system-ui,sans-serif','white-space':'nowrap','flex':'0 0 auto'};
  for(const [k,v] of Object.entries(props))if(mark.style.getPropertyValue(k)!==v||mark.style.getPropertyPriority(k)!=='important')mark.style.setProperty(k,v,'important');
+}
+// R382: distinguish the application cut-off from automatic movement.
+function r382HourContent(mark,value){
+ let label=mark.querySelector('.r382-hour-label');
+ if(!label){
+  mark.innerHTML='<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" class="r382-hour-clock"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="r382-hour-label"></span>';
+  label=mark.querySelector('.r382-hour-label');
+ }
+ const text=value.replace(/^Aplic\. até /,'Até ');
+ if(label.textContent!==text)label.textContent=text;
+ const aria=value.replace(/^Aplic\. /,'Aplicação ');if(mark.getAttribute('aria-label')!==aria)mark.setAttribute('aria-label',aria);
 }
 function r380Operations(parent,marks){
  let group=parent.querySelector(':scope > .r380-operations');
  if(!marks.length){group?.remove();return;}
  if(!group){group=document.createElement('span');group.className='r380-operations';parent.append(group);}
- for(const mark of marks){r380Mark(mark);if(mark.parentElement!==group)group.append(mark);}
+ const paired=marks.some(m=>m.classList.contains('mc135AutoMark'))&&marks.some(m=>m.classList.contains('r373-hour-mark'));
+ for(const mark of marks){
+  r380Mark(mark);
+  if(mark.classList.contains('r373-hour-mark')){
+   let dot=mark.querySelector('.r382-operation-separator');
+   if(paired&&!dot){dot=document.createElement('span');dot.className='r382-operation-separator';dot.setAttribute('aria-hidden','true');dot.textContent='·';mark.prepend(dot);}
+   else if(!paired)dot?.remove();
+  }
+  if(mark.parentElement!==group)group.append(mark);
+ }
 }
 function r373Card(card){
  const tags=card.querySelector('.fund-card-list-tags');if(!tags)return;
@@ -172,7 +192,7 @@ function r373Card(card){
  const value=r373Text(rowFor(card)?.row);
  if(!value){mark?.remove();mark=null;}
  else {if(!mark){mark=document.createElement('span');mark.className='r373-hour-mark';tags.append(mark);}
-  const text=value.replace(/^Aplic\. /,'');if(mark.textContent!==text)mark.textContent=text;mark.setAttribute('aria-label',value);}
+  r382HourContent(mark,value);}
  r380Operations(tags,[tags.querySelector('.mc135AutoMark'),mark].filter(Boolean));
 }
 const exclusionState=window.__mobileExclusionsV9328117.catalog; // V932.8.117.1: limpar categoria isoladamente preserva exclusões.
@@ -1426,7 +1446,7 @@ function mc120Row(card){
  meta.append(node('small','mc120Category',category+(selected?' · Selecionado':'')));
  if(productCode){const code=node('span','mc136Code',mc161CodeText(productCode));code.title=productCode.label==='SIICO'?'SIICO':'SIART';code.setAttribute('aria-label',code.title+' '+productCode.value);meta.append(code);}
  name.append(node('strong','mc120Name',short),meta);
- const op=[];if(eligible)op.push(makeAutoMark(true));if(hour){const mark=node('small','r373-hour-mark',hour.replace(/^Aplic\. /,''));mark.setAttribute('aria-label',hour);op.push(mark);}r380Operations(name,op);
+ const op=[];if(eligible)op.push(makeAutoMark(true));if(hour){const mark=node('small','r373-hour-mark');r382HourContent(mark,hour);op.push(mark);}r380Operations(name,op);
  const cells=metrics.map(m=>{const n=node('span','mc120Metric');n.append(node('strong','mc120-'+m.sign,m.value));n.setAttribute('aria-label',m.label+': '+m.value);return n;});
  b.replaceChildren(name,...cells,node('span','mc120Chevron',expanded?'⌃':'⌄'));
 }

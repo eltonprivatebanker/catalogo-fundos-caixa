@@ -370,3 +370,13 @@
  }
  html[data-mobile-catalog-v932862][data-v875-view="catalogo"] #mobileFundCards .r380-operations:empty{display:none!important;}
 }
+
+/* R382 — the clock and separator belong to the application label, not the auto service. */
+@media(max-width:820px){
+ html[data-mobile-catalog-v932862][data-v875-view="catalogo"] #mobileFundCards .r380-operations .r382-hour-clock{
+  width:11px!important;height:11px!important;flex:0 0 11px!important;stroke:currentColor!important;
+ }
+ html[data-mobile-catalog-v932862][data-v875-view="catalogo"] #mobileFundCards .r380-operations .r382-operation-separator{
+  flex:0 0 auto!important;
+ }
+}

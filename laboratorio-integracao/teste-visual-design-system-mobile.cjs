@@ -946,6 +946,17 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    await p.addScriptTag({content:"const mq=matchMedia('(max-width:820px)'),$=id=>document.getElementById(id),toolbar=$('mc862Toolbar');let mc120Expanded,cards;const active=()=>mq.matches,schedule=()=>r373Sync(),mc120SetAttr=(e,k,v)=>e.setAttribute(k,v);window.applyFilter=()=>{};"+hoursCode+";r373Mount();"});
    for(const [name,pref] of presets){
     await p.evaluate(({props,dataset})=>{const r=document.documentElement;Object.assign(r.dataset,dataset);for(const [k,v] of Object.entries(props))r.style.setProperty(k,v,'important');},tokens(pref));
+    const markCheck=await p.evaluate(()=>{
+     const host=document.createElement('div');host.id='mobileFundCards';document.getElementById('sec-fundos').append(host);
+     const parent=document.createElement('div');parent.className='mc120Identity';host.append(parent);
+     const auto=document.createElement('span');auto.className='mc135AutoMark';auto.textContent='Mov. automática';
+     const hour=document.createElement('span');hour.className='r373-hour-mark';r382HourContent(hour,'Aplic. até 18h');
+     r380Operations(parent,[auto,hour]);
+     const sample=document.createElement('span');sample.style.setProperty('color','var(--radar-muted)','important');host.append(sample);
+     const out={colors:[getComputedStyle(auto).color,getComputedStyle(hour).color],expected:getComputedStyle(sample).color,pair:!!hour.querySelector('.r382-operation-separator'),clock:!!hour.querySelector('.r382-hour-clock'),label:hour.querySelector('.r382-hour-label')?.textContent};
+     auto.remove();r380Operations(parent,[hour]);out.single=!hour.querySelector('.r382-operation-separator');host.remove();return out;
+    });
+    assert.ok(markCheck.colors.every(c=>c===markCheck.expected)&&markCheck.pair&&markCheck.clock&&markCheck.single&&markCheck.label==='Até 18h',name+' '+JSON.stringify(markCheck));
     const trigger=p.locator('#r373Hours');
     const geometry=await p.locator('#mc862Toolbar').evaluate(row=>{
      const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,width:r.width,height:r.height,radius:getComputedStyle(e).borderRadius,nowrap:getComputedStyle(e).whiteSpace,face:e.matches('#mc862Toggle,#mc135Auto')?{top:getComputedStyle(e,'::before').top,bottom:getComputedStyle(e,'::before').bottom}:null};};
