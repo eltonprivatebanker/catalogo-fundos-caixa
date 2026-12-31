@@ -19,13 +19,26 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
    console.log('R384 rotação',JSON.stringify(m));return m;
   };
   let id=0;
+  const cdp=await p.context().newCDPSession(p);
+  await cdp.send('Profiler.enable');
+  async function profileRotation(route,w,h,id){
+   await cdp.send('Profiler.start');
+   try{return await rotate(w,h,route,id);}
+   finally{
+    const {profile}=await cdp.send('Profiler.stop');
+    const byId=new Map(profile.nodes.map(n=>[n.id,n.callFrame]));
+    const time=new Map();
+    for(let i=0;i<(profile.samples||[]).length;i++){const f=byId.get(profile.samples[i]);if(!f||f.functionName==='(idle)')continue;const key=f.functionName+' '+(f.url||'native').split('/').pop()+':'+(f.lineNumber+1);time.set(key,(time.get(key)||0)+(profile.timeDeltas?.[i]||0)/1000);}
+    console.log('R385 CPU '+route,JSON.stringify([...time].sort((a,b)=>b[1]-a[1]).slice(0,12).map(([fn,ms])=>({fn,ms:Math.round(ms)}))));
+   }
+  }
   for(const route of ['catalogo','comparador','rankings','mercado']){
    if(route!=='catalogo')await p.evaluate(route=>window.__radarNavigateR220(route),route);
    await p.waitForFunction(route=>document.documentElement.dataset.v875View===route&&document.getElementById('mf860Nav'),route);
    await p.waitForTimeout(500);
    await p.evaluate(()=>{window.__r384Nav=document.getElementById('mf860Nav');window.__r384Header=document.getElementById('mf860Header');});
    for(const [w,h] of [[780,390],[390,844]]){
-    const m=await rotate(w,h,route,id);id=m.id;
+    const m=await (w===780&&['rankings','mercado'].includes(route)?profileRotation(route,w,h,id):rotate(w,h,route,id));id=m.id;
     assert.equal(m.modeSwitches,0,JSON.stringify(m));
     assert.ok(m.skippedLegacy>0,JSON.stringify(m));
     assert.equal(await p.evaluate(route=>document.documentElement.dataset.v875View===route&&window.__r384Nav===document.getElementById('mf860Nav')&&window.__r384Header===document.getElementById('mf860Header'),route),true);
@@ -36,6 +49,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   const wide=await rotate(844,390,'mercado',id,false);id=wide.id;
   const back=await rotate(390,844,await p.evaluate(()=>document.documentElement.dataset.v875View),id,true);
   assert.equal(back.from.mobile,false);
+  await p.evaluate(()=>window.__radarNavigateR220('catalogo'));
   await p.waitForSelector('#mf860Header .mf138-info');
   await p.locator('#mf860Header .mf138-info').click();
   await p.locator('.ra198-technical-toggle').click();

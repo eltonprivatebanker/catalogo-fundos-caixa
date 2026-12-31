@@ -430,14 +430,14 @@ function openAboutR182(){
     }
    }
    if(open&&window.__radarRotationR384){
-    const m=window.__radarRotationR384.snapshot();const ms=n=>Number.isFinite(n)?n+' ms':'—';const num=n=>Number.isFinite(n)?String(n):'—';
+    const m=window.__radarRotationR384.snapshot();const ms=n=>Number.isFinite(n)?n+' ms':'—';const num=n=>Number.isFinite(n)?String(n):'—';const estimate=x=>x?.pending?'Em medição…':x?.timedOut?'≥ '+ms(x.totalMs)+' (limite)':x?.interrupted?'Interrompida':ms(x?.totalMs);const worst=window.__radarRotationR384.history().sort((a,b)=>b.totalMs-a.totalMs)[0];
     const direction=m?m.from.orientation+' → '+m.to.orientation:'Nenhuma rotação';
     const scope=m?m.route+' · '+m.from.w+'×'+m.from.h+' → '+m.to.w+'×'+m.to.h:'—';
-    const entries=[['direction','Última rotação',direction],['scope','Aba e viewport',scope],['time','Estabilização estimada',m?.pending?'Em medição…':ms(m?.totalMs)],
+    const entries=[['direction','Última rotação',direction],['scope','Aba e viewport',scope],['time','Estabilização estimada',estimate(m)],
      ['after','Após último resize',ms(m?.afterResizeMs)],['events','Eventos resize / viewport',m&&!m.pending?num(m.resize)+' / '+num(m.visualResize):'—'],
      ['remounts','Remontagens detectadas',num(m?.remounts)],['mode','Trocas de modo mobile',m&&!m.pending?(m.from.mobile===m.to.mobile?num(m.modeSwitches):'Sim · '+num(m.modeSwitches)):'—'],
      ['requests','Consultas de dados (fetch/XHR)',m?.resourceSupported?num(m.requests):'—'],['long','Tarefas longas',m?.longTaskSupported?num(m.longTasks)+' · '+ms(m.longTaskMs):'—'],
-     ['skip','Rotinas legadas evitadas',num(m?.skippedLegacy)],['frame','Maior intervalo de quadro',ms(m?.maxFrameMs)]];
+     ['skip','Rotinas legadas evitadas',num(m?.skippedLegacy)],['frame','Maior intervalo de quadro',ms(m?.maxFrameMs)],['worst','Pior rotação da sessão',worst?worst.route+' · '+estimate(worst):'—']];
     for(const [key,label,value] of entries){let row=techValues.querySelector('[data-r384-rotation="'+key+'"]');if(!row){row=document.createElement('div');row.className='ra182-tech';row.dataset.r384Rotation=key;row.append(document.createElement('span'),document.createElement('strong'));row.firstElementChild.textContent=label;row.lastElementChild.style.cssText='text-align:right;max-width:60%;overflow-wrap:anywhere';techValues.append(row);}row.lastElementChild.textContent=value;}
    }
    technical.setAttribute('aria-expanded',String(open));techValues.hidden=!open;taps=0;lastTap=0;
