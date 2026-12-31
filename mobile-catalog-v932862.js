@@ -78,7 +78,7 @@ function presentAuto(card){
  if(tags&&!mark)tags.append(makeAutoMark());
 }
 /* R373 — consulta operacional, somente catálogo mobile. Horário-limite não é confirmação de execução. */
-const r373Labels={all:'Todos os horários',now:'Abertos agora',at17:'Limite às 17h',at18:'Limite às 18h',after18:'Após as 18h'};
+const r373Labels={all:'Todos os horários',now:'Antes do limite agora',at17:'Limite às 17h',at18:'Limite às 18h',after18:'Após as 18h'};
 const r373Ops={apply:'Aplicação',redeem:'Resgate'};
 const r373Closed=new Set(['2026-01-01','2026-02-16','2026-02-17','2026-04-03','2026-04-21','2026-05-01','2026-06-04','2026-09-07','2026-10-12','2026-11-02','2026-11-20','2026-12-24','2026-12-25','2026-12-31','2027-01-01','2027-02-08','2027-02-09','2027-03-26','2027-04-21','2027-05-27','2027-09-07','2027-10-12','2027-11-02','2027-11-15','2027-12-24','2027-12-31']);
 const r373Clock=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
@@ -136,7 +136,7 @@ function r373Sync(){
  mc120SetAttr(r373Button,'aria-pressed',String(r373Active()));
  const op=$('r373Operation'),mode=$('r373Time');if(op.value!==r373Op)op.value=r373Op;if(mode.value!==r373Mode)mode.value=r373Mode;
  const note=$('r373HoursNote'),ctx=r373Now();
- const message=r373Mode==='now'&&!ctx.business?'Sem expediente pelo calendário B3 de referência.':'Horário-limite (Brasília). Calendário B3 2026–27; confirme no canal.';
+ const message=r373Mode==='now'&&!ctx.business?'Sem expediente pelo calendário B3 de referência.':'Horário-limite (Brasília); abertura não informada. Calendário B3 2026–27.';
  if(note.textContent!==message)note.textContent=message;
 }
 function r373Mount(){

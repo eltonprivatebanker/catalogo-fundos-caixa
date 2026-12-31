@@ -13,7 +13,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   await trigger.click();await p.locator('#r373Time').selectOption('at18');
   await p.waitForFunction(()=>filtered.length>0&&filtered.every(window.__mobileHoursR373.allows));
   const apply=await p.evaluate(()=>filtered.length);assert.equal(apply,7);
-  await p.waitForSelector('#mobileFundCards .r373-hour-mark',{timeout:10000});
+  await p.locator('#mobileFundCards .r373-hour-mark:visible').first().waitFor({timeout:10000});
   await trigger.click();await p.locator('#r373Operation').selectOption('redeem');
   await p.waitForFunction(()=>filtered.length===8);
   await p.locator('#r373Time').selectOption('after18');

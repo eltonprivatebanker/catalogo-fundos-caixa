@@ -219,9 +219,9 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
      });
      const info=p.getByRole('button',{name:'Informações e metodologia do ranking'}),note=p.locator('#r195EligibilityNote');
      assert.equal(await info.getAttribute('aria-expanded'),'false');assert.equal(await note.isVisible(),false);
-     assert.ok((await info.boundingBox()).height>=44);await info.click();assert.equal(await note.isVisible(),true);
+     await p.waitForFunction(()=>{const e=document.querySelector('.r195-eligibility-btn');return e&&e.getBoundingClientRect().height>=44;});await info.click();await note.waitFor({state:'visible'});
      assert.match(await note.innerText(),/% CDI =/);assert.match(await note.innerText(),/Fonte: CVM/);
-     await info.click();assert.equal(await note.isVisible(),false);assert.doesNotMatch(await p.locator('.mr-board>.mr-footer').innerText(),/% CDI =/);
+     await info.click();await note.waitFor({state:'hidden'});assert.doesNotMatch(await p.locator('.mr-board>.mr-footer').innerText(),/% CDI =/);
      assert.equal(g.rows.length,3);assert.equal(g.medals,view==='geral'?3:0);
      assert.ok(!g.overflow&&g.rows.every(r=>!r.overflow&&r.height>=44&&r.right.every((x,j)=>Math.abs(x-g.head[j])<=1)),JSON.stringify({name,width,view,g}));
     }
