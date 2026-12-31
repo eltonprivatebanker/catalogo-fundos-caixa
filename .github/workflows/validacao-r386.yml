@@ -28,4 +28,4 @@ jobs:
           mkdir -p /tmp/radar-r386
           ln -s "$PWD" /tmp/radar-r386/catalogo-fundos-caixa
           python3 -m http.server 8765 --bind 127.0.0.1 --directory /tmp/radar-r386 >/tmp/radar-r386-server.log 2>&1 &
-          node laboratorio-integracao/teste-rotacao-mobile-r384.cjs
+          node laboratorio-integracao/perfil-rotacao-r386.cjs
