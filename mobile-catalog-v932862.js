@@ -78,7 +78,7 @@ function presentAuto(card){
  if(tags&&!mark)tags.append(makeAutoMark());
 }
 /* R376 — atalho único Aplicação até 18h, somente catálogo mobile. */
-const r373Labels={all:'Todos os horários',apply18:'Aplicação até 18h'};
+const r373Labels={all:'Todos os horários',apply18:'Até 18h'};
 function r373Parse(value){
  const m=String(value??'').trim().match(/^(\d{1,2})[:hH](\d{2})$/);
  if(!m||Number(m[1])>23||Number(m[2])>59)return null;
@@ -126,12 +126,28 @@ function r373Sync(){
  for(const el of r373Button.querySelectorAll('svg'))put(el,'stroke','currentColor');
 
 }
+// R377 — geometry belongs to the mobile toolbar; use theme-responsive CSS variables.
+// Explicit inline geometry avoids older high-specificity two-column rules on this inherited toolbar.
+function r377Layout(){
+ toolbar.dataset.r377Quick='';
+ const put=(el,props)=>{if(el)for(const [k,v] of Object.entries(props))el.style.setProperty(k,v,'important');};
+ put(toolbar,{display:'flex','flex-wrap':'nowrap','align-items':'center',gap:'var(--r377-gap,6px)',width:'100%','max-width':'100%','min-width':'0','overflow-x':'auto','overflow-y':'hidden','box-sizing':'border-box',padding:'0',margin:'0 0 var(--r377-after-gap,10px)'});
+ const buttons=[...toolbar.querySelectorAll(':scope > #mc862Toggle,:scope > #mc135Auto,:scope > #r373Hours')];
+ for(const button of buttons){
+  put(button,{display:'flex',flex:'1 0 auto',width:'auto','min-width':'0','max-width':'none','height':'44px','min-height':'44px','max-height':'44px','box-sizing':'border-box','border-radius':'var(--mds-radius,8px)','align-items':'center','justify-content':'center',gap:'var(--r377-inner-gap,3px)',padding:'0 var(--r377-pad,3px)',margin:'0','font-size':'var(--r377-font,11px)','white-space':'nowrap','line-height':'1.2'});
+  for(const label of button.querySelectorAll(':scope > span:not(.mc167-filter-count)'))put(label,{flex:'0 0 auto','white-space':'nowrap','font-size':'inherit','min-width':'0',margin:'0',padding:'0'});
+  for(const icon of button.querySelectorAll(':scope > svg'))put(icon,{width:'var(--r377-icon,13px)',height:'var(--r377-icon,13px)',flex:'0 0 var(--r377-icon,13px)',margin:'0'});
+ }
+ put(toolbar.querySelector('.mc167-filter-count'),{'min-width':'16px',width:'auto',height:'16px',padding:'0 3px','font-size':'10px',flex:'0 0 auto',margin:'0'});
+ put(toolbar.querySelector('#mc862Sort'),{display:'none'});
+}
 function r373Mount(){
  r373Button=document.createElement('button');r373Button.type='button';r373Button.id='r373Hours';
  r373Button.title='Fundos com captação aberta e limite de aplicação às 18h ou posterior (Brasília), conforme cadastro. Confirme no canal.';
  r373Button.setAttribute('aria-label','Fundos com aplicação até 18h');
- r373Button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Aplicação até 18h</span><svg class="r375-hours-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>';
+ r373Button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Até 18h</span><svg class="r375-hours-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>';
  toolbar.append(r373Button);
+ r377Layout();
  r373Button.addEventListener('click',()=>{if(active())r373Set(r373Active()?'all':'apply18');});
  r373Sync();
 }

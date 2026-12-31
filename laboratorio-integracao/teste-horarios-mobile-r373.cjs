@@ -16,13 +16,28 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   await clear();await p.waitForTimeout(400);
   const total=await p.evaluate(()=>filtered.length);assert.ok(total>100);
   const trigger=p.locator('#r373Hours');
-  assert.equal((await trigger.innerText()).trim(),'Aplicação até 18h');
+  assert.equal((await trigger.innerText()).trim(),'Até 18h');
+  const inspect=async width=>{
+   await p.setViewportSize({width,height:844});
+   const g=await p.locator('#mc862Toolbar').evaluate(row=>{
+    const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom,h:r.height,radius:getComputedStyle(e).borderRadius};};
+    return {row:rect(row),buttons:[...row.querySelectorAll(':scope > button')].map(rect),scroll:row.scrollWidth-row.clientWidth,overflow:getComputedStyle(row).overflowX,status:rect(document.getElementById('mc862Status'))};
+   });
+   assert.equal(g.buttons.length,3);
+   assert.ok(g.buttons.every(b=>b.h===44&&b.y===g.buttons[0].y&&b.radius===g.buttons[0].radius),JSON.stringify(g));
+   assert.ok(g.buttons.slice(1).every((b,i)=>Math.abs(b.x-g.buttons[i].right-6)<=1),JSON.stringify(g));
+   assert.equal(g.overflow,'auto');
+   if(width>=360)assert.ok(g.scroll<=1,JSON.stringify(g));
+   console.log('R377 catálogo real',width,JSON.stringify(g));
+  };
+  for(const width of [320,360,390,430])await inspect(width);
+  await p.setViewportSize({width:390,height:844});
   await trigger.click();
   await p.waitForFunction(()=>filtered.length===7&&filtered.every(window.__mobileHoursR373.allows));
   await p.locator('#mobileFundCards .r373-hour-mark:visible').first().waitFor({timeout:10000});
   assert.equal(await trigger.getAttribute('aria-pressed'),'true');
   assert.equal(await p.locator('#r373HoursPanel').count(),0);
-  assert.equal(await p.locator('#mc870Chips button').filter({hasText:'Aplicação até 18h'}).count(),0);
+  assert.equal(await p.locator('#mc870Chips button').filter({hasText:'Até 18h'}).count(),0);
   const app=await p.evaluate(()=>filtered.filter(r=>r.__fundosMeta?.ic_aberto_captacao===true).length);
   assert.equal(app,7);
   await trigger.click();await p.waitForFunction(n=>filtered.length===n,total);
@@ -34,6 +49,6 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   await p.setViewportSize({width:1280,height:900});
   await p.waitForFunction(()=>!window.__mobileHoursR373.active()&&filtered.length>100);
   assert.equal(await trigger.isVisible(),false);
-  console.log('R376 catálogo real: 7 fundos com aplicação até 18h, toggle, limpar e desktop PASS');
+  console.log('R377 catálogo real: 7 fundos, linha única, toggle, limpar e desktop PASS');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});

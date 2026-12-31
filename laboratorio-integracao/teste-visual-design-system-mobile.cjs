@@ -937,20 +937,26 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
   const hoursSource=fs.readFileSync('mobile-catalog-v932862.js','utf8');
   const hoursCode=hoursSource.slice(hoursSource.indexOf('const r373Labels='),hoursSource.indexOf('const exclusionState='));
   const hoursInline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).filter(x=>x.includes('#mc862Toolbar')||x.includes('.fund-primary-toolbar-v217'));
-  for(const width of [360,390,430]){
+  for(const width of [320,360,390,430]){
    const p=await browser.newPage({viewport:{width,height:820},isMobile:true,hasTouch:true});
    await p.route('**/*',r=>r.abort());
-   await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main id="v877-stage"><section id="sec-fundos"><div id="fundFilterShell"><div class="fund-primary-toolbar-v217"><div id="mc862Toolbar"><button id="mc862Toggle">Filtros</button><button id="mc135Auto">Mov. automática</button></div></div></div></section></main></body></html>');
+   await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main id="v877-stage"><section id="sec-fundos"><div id="fundFilterShell"><div class="fund-primary-toolbar-v217"><div id="mc862Toolbar"><button id="mc862Toggle"><svg viewBox="0 0 24 24"></svg><span>Filtros</span><span class="mc167-filter-count">2</span></button><button id="mc135Auto" aria-pressed="false"><svg viewBox="0 0 24 24"></svg><span class="mc135-label">Mov. automática</span><span id="mc135AutoCount">13</span></button></div></div></div></section></main></body></html>');
    await p.evaluate(cls=>{const r=document.documentElement;r.className=cls;r.setAttribute('data-mobile-foundation-v932860','');r.setAttribute('data-mobile-catalog-v932862','');r.dataset.v875View='catalogo';},originalClass);
    for(const content of [roleCss,...cssFiles,...hoursInline])await p.addStyleTag({content});
    await p.addScriptTag({content:"const mq=matchMedia('(max-width:820px)'),$=id=>document.getElementById(id),toolbar=$('mc862Toolbar');let mc120Expanded,cards;const active=()=>mq.matches,schedule=()=>r373Sync(),mc120SetAttr=(e,k,v)=>e.setAttribute(k,v);window.applyFilter=()=>{};"+hoursCode+";r373Mount();"});
    for(const [name,pref] of presets){
     await p.evaluate(({props,dataset})=>{const r=document.documentElement;Object.assign(r.dataset,dataset);for(const [k,v] of Object.entries(props))r.style.setProperty(k,v,'important');},tokens(pref));
     const trigger=p.locator('#r373Hours');
-    const box=await trigger.boundingBox();const toolbar=await p.locator('#mc862Toolbar').boundingBox();
-    assert.ok(box&&box.height>=44&&box.width>=toolbar.width-2,name+' '+width+' hours button');
-    assert.ok(box.x>=0&&box.x+box.width<=width+1,name+' '+width+' overflow');
-    assert.equal((await trigger.innerText()).trim(),'Aplicação até 18h');
+    const geometry=await p.locator('#mc862Toolbar').evaluate(row=>{
+     const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,width:r.width,height:r.height,radius:getComputedStyle(e).borderRadius,nowrap:getComputedStyle(e).whiteSpace};};
+     return {row:rect(row),buttons:[...row.querySelectorAll(':scope > button')].map(rect),scroll:row.scrollWidth-row.clientWidth,overflow:getComputedStyle(row).overflowX,gap:getComputedStyle(row).gap};
+    });
+    const {buttons}=geometry;
+    assert.equal(buttons.length,3);assert.ok(buttons.every(b=>b.height===44&&b.radius===buttons[0].radius&&b.y===buttons[0].y&&b.nowrap==='nowrap'),name+' '+width+' '+JSON.stringify(geometry));
+    assert.ok(buttons.slice(1).every((b,i)=>Math.abs(b.x-buttons[i].right-6)<=1),name+' '+width+' gap');
+    assert.equal(geometry.overflow,'auto');
+    if(width>=360)assert.ok(geometry.scroll<=1,name+' '+width+' overflow '+JSON.stringify(geometry));
+    assert.equal((await trigger.innerText()).trim(),'Até 18h');
     const contrastCheck=async loading=>{
      await p.evaluate(loading=>{document.documentElement.dataset.r332CatalogData=loading?'loading':'ready';},loading);
      const result=await trigger.evaluate(e=>{
@@ -962,15 +968,15 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
      });
      assert.ok(result.ratio>=4.5&&result.icon>=3&&result.opacity.every(x=>x==='1'),name+' '+width+' '+JSON.stringify(result));
     };
-    await contrastCheck(true);await contrastCheck(false);await trigger.click();
-    assert.equal(await trigger.getAttribute('aria-pressed'),'true');
+    await contrastCheck(true);await contrastCheck(false);assert.equal(await trigger.locator('.r375-hours-check').evaluate(e=>getComputedStyle(e).visibility),'hidden');await trigger.click();
+    assert.equal(await trigger.getAttribute('aria-pressed'),'true');assert.equal(await trigger.locator('.r375-hours-check').evaluate(e=>getComputedStyle(e).visibility),'visible');
     assert.equal(await p.locator('#r373HoursPanel').count(),0);
-    assert.equal((await trigger.innerText()).trim(),'Aplicação até 18h');
+    assert.equal((await trigger.innerText()).trim(),'Até 18h');
     await contrastCheck(true);await contrastCheck(false);
-    await trigger.click();assert.equal(await trigger.getAttribute('aria-pressed'),'false');
+    await trigger.click();assert.equal(await trigger.getAttribute('aria-pressed'),'false');await p.locator('#mc862Toolbar').evaluate(e=>{e.scrollLeft=0;});
    }
    await p.setViewportSize({width:1200,height:820});assert.equal(await p.locator('#r373Hours').isVisible(),false);assert.equal(await p.evaluate(()=>window.__mobileHoursR373.active()),false);
-   await p.close();console.log('R376 shortcut contrast while loading and ready, themes and desktop',width,'PASS');
+   await p.close();console.log('R377 three-button row, contrast, width and themes',width,'PASS');
   }
  }finally{await browser.close();}
  // Real catalog integration uses the same checkout, never production/network writes.
