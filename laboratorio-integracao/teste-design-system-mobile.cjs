@@ -309,7 +309,7 @@ console.log('R344 parallel catalog input and unchanged hash checks PASS');
  assert.match(css,/inset:auto 0 var\(--mf860-viewport-gap,0px\) 0!important/);
  assert.match(css,/--mf860-safe-bottom:calc\(var\(--mf860-nav-height\) \+ var\(--mf860-viewport-gap,0px\)/);
  assert.equal((index.match(/mobile-foundation-v932860\.css\?v=R384/g)||[]).length,2);
- assert.match(index,/mobile-foundation-r306\.js\?v=R385/);
+ assert.match(index,/mobile-foundation-r306\.js\?v=R386/);
  console.log('R366 viewport gap, resize/pan, keyboard and safe reserve PASS');
  }
 
@@ -385,3 +385,8 @@ assert.match(rotationSource,/const quietMs=400,maxMs=3500/);
 assert.match(foundation,/data-r384-rotation/);
 assert.match(fs.readFileSync('app-previa-financeira-v932-9-5.js','utf8'),/forceCardsAfterResizeR384/);
 console.log('R384: rotation telemetry, technical panel and legacy resize guards PASS');
+
+assert.match(rotationSource,/radar:rotation-r386/);
+assert.match(rotationSource,/run.to/);
+assert.match(foundation,/refreshRotationR386/);
+assert.match(fs.readFileSync('catalog-detail-original-r386.js','utf8'),/!document.documentElement.hasAttribute\('data-mobile-foundation-v932860'\)/);

@@ -1,0 +1,35 @@
+name: Radar mobile - regressao de rotacao
+on:
+  push:
+    branches: ['mobile-r386-rotacao']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rotacao:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Telemetria e contratos do Design System
+        run: |
+          node laboratorio-integracao/teste-rotacao-telemetria-r386.cjs
+          node laboratorio-integracao/teste-design-system-mobile.cjs
+      - name: Instalar Playwright
+        run: npm install --no-audit --no-save --prefix /tmp/radar-rotation playwright@1.58.2
+      - name: Servir checkout completo
+        run: |
+          mkdir -p "$RUNNER_TEMP/radar-rotation-root"
+          ln -s "$GITHUB_WORKSPACE" "$RUNNER_TEMP/radar-rotation-root/catalogo-fundos-caixa"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/radar-rotation-root" >"$RUNNER_TEMP/radar-rotation-http.log" 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/catalogo-fundos-caixa/ -o /dev/null && exit 0; sleep 1; done
+          exit 1
+      - name: Rotacao real em quatro abas
+        env:
+          NODE_PATH: /tmp/radar-rotation/node_modules
+        run: node laboratorio-integracao/teste-rotacao-mobile-r384.cjs

@@ -5,11 +5,11 @@
 <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
 <meta content="#0a0e17" name="theme-color"/>
 <!-- R342: discover mobile-only startup assets before parsing the large legacy document. -->
-<script id="radar-preload-mobile-core-r342">(()=>{if(!matchMedia("(max-width:820px)").matches)return;const q=new URLSearchParams(location.search);if(q.get("contingencia")==="tecnica")return;for(const href of ["publicacao-seletiva-v934-1.js?v=9370","app-previa-financeira-v932-9-5.js?v=R384-D58"]){const l=document.createElement("link");l.rel="preload";l.as="script";l.href=href;document.head.append(l)}})();</script>
+<script id="radar-preload-mobile-core-r342">(()=>{if(!matchMedia("(max-width:820px)").matches)return;const q=new URLSearchParams(location.search);if(q.get("contingencia")==="tecnica")return;for(const href of ["publicacao-seletiva-v934-1.js?v=9370","app-previa-financeira-v932-9-5.js?v=R386-D58"]){const l=document.createElement("link");l.rel="preload";l.as="script";l.href=href;document.head.append(l)}})();</script>
 <link rel="preload" as="style" href="mobile-foundation-v932860.css?v=R384" media="(max-width:820px)">
 <link rel="preload" as="style" href="mobile-home-v932861.css?v=932874" media="(max-width:820px)">
 <link rel="preload" as="style" href="mobile-catalog-v932862.css?v=R351" media="(max-width:820px)">
-<link rel="preload" as="script" href="mobile-foundation-r306.js?v=R385" media="(max-width:820px)">
+<link rel="preload" as="script" href="mobile-foundation-r306.js?v=R386" media="(max-width:820px)">
 <link rel="preload" as="script" href="mobile-catalog-v932862.js?v=R384" media="(max-width:820px)">
 <script id="radar-market-snapshot-r358">
 (function(){
@@ -60,23 +60,28 @@
  const touchLandscape=matchMedia('(pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)');
  if(!mobile.matches&&!touchLandscape.matches)return;
  const root=document.documentElement,now=()=>performance.now();
- const size=()=>({w:innerWidth,h:innerHeight,orientation:innerWidth>innerHeight?'horizontal':'vertical',mobile:mobile.matches});
- let previous=size(),run=null,latest=null,history=[],serial=0;
+ const size=()=>{const w=innerWidth,h=innerHeight;return {w,h,orientation:w>h?'horizontal':'vertical',mobile:mobile.matches};};
+ let previous=size(),run=null,latest=null,history=[],serial=0,worst=null;
+ let signalFrame=0,batch=null;
+ const publish=()=>dispatchEvent(new Event('radar:rotation-r386'));
  const quietMs=400,maxMs=3500;
  function finish(r,interrupted=false){
   if(run!==r)return;
   r.observer?.disconnect();for(const o of r.performanceObservers)o.disconnect();
   if(r.frame)cancelAnimationFrame(r.frame);if(r.timer)clearTimeout(r.timer);
   const end=now(),last=Math.max(r.lastSignal,r.lastWork);
-  latest={id:r.id,route:r.route,from:r.from,to:size(),resize:r.resize,visualResize:r.visualResize,orientationEvents:r.orientationEvents,
+  const timedOut=!interrupted&&end-r.start>=maxMs;
+  latest={id:r.id,route:r.route,from:r.from,to:r.to,resize:r.resize,visualResize:r.visualResize,orientationEvents:r.orientationEvents,
    remounts:r.remounts,modeSwitches:r.modeSwitches,requests:r.requests,longTasks:r.longTasks,longTaskMs:Math.round(r.longTaskMs),skippedLegacy:r.skippedLegacy,
-   totalMs:Math.round(last-r.start),afterResizeMs:Math.round(Math.max(0,last-r.lastSignal)),observedMs:Math.round(end-r.start),maxFrameMs:Math.round(r.maxFrameMs),
-   interrupted,timedOut:end-r.start>=maxMs,resourceSupported:r.resourceSupported,longTaskSupported:r.longTaskSupported};
-  history=[...history.slice(-7),latest];run=null;
+   totalMs:Math.round(timedOut?Math.max(maxMs,last-r.start):last-r.start),afterResizeMs:Math.round(Math.max(0,last-r.lastSignal)),observedMs:Math.round(end-r.start),maxFrameMs:Math.round(r.maxFrameMs),
+   interrupted,timedOut,resourceSupported:r.resourceSupported,longTaskSupported:r.longTaskSupported};
+  history=[...history.slice(-23),latest];
+  if(!interrupted&&(!worst||latest.totalMs>worst.totalMs))worst=latest;
+  run=null;publish();
  }
- function start(from,to){
+ function start(from,to,firstSignal){
   if(run)finish(run,true);
-  const start=now(),r=run={id:++serial,route:root.dataset.v875View||'—',from,to,start,lastSignal:start,lastWork:start,resize:0,visualResize:0,orientationEvents:0,
+  const start=firstSignal,r=run={id:++serial,route:root.dataset.v875View||'—',from,to,start,lastSignal:start,lastWork:start,resize:0,visualResize:0,orientationEvents:0,
    remounts:0,modeSwitches:0,requests:0,longTasks:0,longTaskMs:0,skippedLegacy:0,maxFrameMs:0,lastFrame:start,performanceObservers:[],resourceSupported:false,longTaskSupported:false};
   const stage=document.getElementById('v877-stage');
   if(stage&&typeof MutationObserver==='function'){
@@ -95,27 +100,37 @@
    r.observer.observe(root,{attributes:true,attributeOldValue:true,attributeFilter:['data-mobile-foundation-v932860']});
   }
   if(typeof PerformanceObserver==='function'){
-   const observe=(type,fn)=>{try{if(PerformanceObserver.supportedEntryTypes&&!PerformanceObserver.supportedEntryTypes.includes(type))return false;const o=new PerformanceObserver(list=>{if(run===r)for(const entry of list.getEntries())if(entry.startTime>=r.start)fn(entry);});o.observe({type,buffered:false});r.performanceObservers.push(o);return true;}catch(_){return false;}};
+   const observe=(type,fn)=>{try{if(PerformanceObserver.supportedEntryTypes&&!PerformanceObserver.supportedEntryTypes.includes(type))return false;const o=new PerformanceObserver(list=>{if(run===r)for(const entry of list.getEntries())if(entry.startTime>=r.start)fn(entry);});o.observe({type,buffered:true});r.performanceObservers.push(o);return true;}catch(_){return false;}};
    r.resourceSupported=observe('resource',e=>{if(e.initiatorType==='fetch'||e.initiatorType==='xmlhttprequest'){r.requests++;r.lastWork=Math.max(r.lastWork,e.responseEnd||now());}});
    r.longTaskSupported=observe('longtask',e=>{r.longTasks++;r.longTaskMs+=e.duration;r.lastWork=Math.max(r.lastWork,e.startTime+e.duration);});
   }
-  const frame=t=>{if(run!==r)return;r.maxFrameMs=Math.max(r.maxFrameMs,t-r.lastFrame);r.lastFrame=t;
+  const frame=t=>{if(run!==r)return;const gap=Math.max(0,t-r.lastFrame);r.maxFrameMs=Math.max(r.maxFrameMs,gap);r.lastFrame=t;
+   if(gap>50)r.lastWork=Math.max(r.lastWork,t);
    if(t-r.start>=maxMs||t-Math.max(r.lastSignal,r.lastWork)>=quietMs){finish(r);return;}r.frame=requestAnimationFrame(frame);};
-  r.frame=requestAnimationFrame(frame);r.timer=setTimeout(()=>finish(r),maxMs+100);
+  r.frame=requestAnimationFrame(frame);r.timer=setTimeout(()=>finish(r),Math.max(0,maxMs+100-(now()-start)));publish();
  }
  function signal(source){
-  const next=size(),widthChanged=Math.abs(next.w-previous.w)>=12;
-  if(widthChanged&&next.orientation!==previous.orientation)start(previous,next);
-  if(widthChanged)previous=next;
-  if(!run)return;
-  run.lastSignal=now();if(source==='resize')run.resize++;else if(source==='visual')run.visualResize++;else run.orientationEvents++;
+  const t=now();
+  if(!batch)batch={first:t,last:t,resize:0,visual:0,orientation:0,skippedLegacy:0};
+  batch.last=t;batch[source]++;
+  if(signalFrame)return;
+  signalFrame=requestAnimationFrame(()=>{
+   signalFrame=0;const events=batch;batch=null;
+   const next=size(),widthChanged=Math.abs(next.w-previous.w)>=12;
+   if(widthChanged&&next.orientation!==previous.orientation)start(previous,next,events.first);
+   if(widthChanged)previous=next;
+   if(!run)return;
+   run.to=next;run.lastSignal=events.last;
+   run.resize+=events.resize;run.visualResize+=events.visual;run.orientationEvents+=events.orientation;run.skippedLegacy+=events.skippedLegacy;
+  });
  }
  window.__radarRotationR384=Object.freeze({
-  snapshot:()=>run?{pending:true,route:run.route,from:run.from,to:size()}:latest,
+  snapshot:()=>run?{pending:true,id:run.id,route:run.route,from:run.from,to:run.to}:latest,
+  worst:()=>worst?{...worst}:null,
   history:()=>history.map(x=>({...x})),
   skipLegacyCatalog:()=>{
    const skip=mobile.matches&&root.hasAttribute('data-mobile-foundation-v932860')&&(root.dataset.v875View!=='catalogo'||root.hasAttribute('data-mobile-catalog-v932862'));
-   if(skip&&run)run.skippedLegacy++;return skip;
+   if(skip){if(batch)batch.skippedLegacy++;else if(run)run.skippedLegacy++;}return skip;
   }
  });
  addEventListener('resize',()=>signal('resize'),{passive:true});
@@ -2130,7 +2145,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R385" data-date="2026-12-31"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R386" data-date="2026-12-31"/>
 <meta name="radar-desktop-release" content="1.0.0" data-revision="D53" data-date="2026-12-20"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
@@ -2335,9 +2350,9 @@ const modoFinanceiroV934=new URLSearchParams(location.search).get('financeiro');
 const desktopCoreRevisionD05=matchMedia('(min-width:821px)').matches&&!matchMedia('(pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)').matches?'D08':'R237';
 document.documentElement.toggleAttribute('data-d30-catalog',desktopCoreRevisionD05==='D08'&&modoFinanceiroV934!=='anterior');
 if(modoFinanceiroV934==='previa'){
- document.write('<script src="previa-v933-bootstrap.js?v='+ (desktopCoreRevisionD05==='D08'?'D07':'1') +'"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v='+ (desktopCoreRevisionD05==='D08'?'D30.3c-DPERF1-D55-desktop-themes-e3-r5-D58':'R384-D58') +'"><\/script>');
+ document.write('<script src="previa-v933-bootstrap.js?v='+ (desktopCoreRevisionD05==='D08'?'D07':'1') +'"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v='+ (desktopCoreRevisionD05==='D08'?'D30.3c-DPERF1-D55-desktop-themes-e3-r5-D58':'R386-D58') +'"><\/script>');
 }else if(modoFinanceiroV934!=='anterior'){
- document.write('<script src="publicacao-seletiva-v934-1.js?v=9370"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v='+ (desktopCoreRevisionD05==='D08'?'D30.3c-DPERF1-D55-desktop-themes-e3-r5-D58':'R384-D58') +'"><\/script>');
+ document.write('<script src="publicacao-seletiva-v934-1.js?v=9370"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v='+ (desktopCoreRevisionD05==='D08'?'D30.3c-DPERF1-D55-desktop-themes-e3-r5-D58':'R386-D58') +'"><\/script>');
 }else{
  document.write('<script defer src="app-v932-8-31-executive.js?v='+ (desktopCoreRevisionD05==='D08'?'D28-desktop-themes-e3-r5':'R358') +'"><\/script>');
 }
@@ -8125,7 +8140,7 @@ html[data-radar-native] .radar-ref{display:block!important;white-space:nowrap;fo
 <script src="comparador-v849-bar-visibility.js?v=comparador-v849" defer></script>
 <script src="comparador-v843-compact.js?v=comparador-v843" defer></script>
 <script src="comparador-v844-guidance.js?v=comparador-v844" defer></script>
-<script src="catalog-detail-v845.js?v=catalog-detail-v845" defer></script>
+<script src="catalog-detail-v845.js?v=R386" defer></script>
 <script src="catalog-detail-v848-docs.js?v=catalog-detail-v848" defer></script>
 <script src="rates-reference-v932822-desktop.js?v=932822" defer></script>
 <script src="rates-reference-v852-final.js?v=rates-reference-v852" defer></script>
@@ -10375,6 +10390,7 @@ html[data-radar-native] .radar-ref{display:block!important;white-space:nowrap;fo
     return {tab:tab,rows:rows};
   }
   function enforce(){
+    if(document.documentElement.hasAttribute('data-mobile-foundation-v932860'))return;
     var tab=currentTab();
     if(!['indicadores','comparar','selic','poupanca','dolar'].includes(tab))return;
     var nodes=getNodes(),want=expected(tab);
@@ -10399,7 +10415,7 @@ html[data-radar-native] .radar-ref{display:block!important;white-space:nowrap;fo
     }
   }
   function schedule(){
-    if(frame)return;
+    if(frame||document.documentElement.hasAttribute('data-mobile-foundation-v932860'))return;
     frame=requestAnimationFrame(function(){frame=0;enforce();});
   }
   observer=new MutationObserver(schedule);
@@ -10951,6 +10967,7 @@ function options(){
 
 /* V911: geometria do catálogo depende só da largura real; painel nunca participa do fluxo. */
 function syncStrategyGeometry(){
+ if(document.documentElement.hasAttribute('data-mobile-foundation-v932860')&&document.documentElement.hasAttribute('data-mobile-catalog-v932862'))return;
  const root=$('sec-fundos');if(!root)return;
  const style=getComputedStyle(root);
  const width=root.clientWidth-(parseFloat(style.paddingLeft)||0)-(parseFloat(style.paddingRight)||0);
@@ -11790,7 +11807,7 @@ function initialGateV9293(){
 }
 let queued=false;
 let geometryBusyV9294=false;
-function commitGeometryV9294(d){if(geometryBusyV9294)return;geometryBusyV9294=true;try{window.__catalogDecorateApplicationV9294?.();window.__catalogPolishMetadataV9294?.();table(typeof d==='string'?d:cvmDate());if(window.__desktopD06Active?.()||$('tableBody')?.querySelector('.fundo-identificacao-d16'))window.__catalogSyncDesktopCodesV9294?.();fitTableV9291();initialGateV9293()}finally{geometryBusyV9294=false}}
+function commitGeometryV9294(d){if(geometryBusyV9294||(root.hasAttribute('data-mobile-foundation-v932860')&&root.hasAttribute('data-mobile-catalog-v932862')))return;geometryBusyV9294=true;try{window.__catalogDecorateApplicationV9294?.();window.__catalogPolishMetadataV9294?.();table(typeof d==='string'?d:cvmDate());if(window.__desktopD06Active?.()||$('tableBody')?.querySelector('.fundo-identificacao-d16'))window.__catalogSyncDesktopCodesV9294?.();fitTableV9291();initialGateV9293()}finally{geometryBusyV9294=false}}
 window.__catalogCommitGeometryV9294=commitGeometryV9294;
 function update(){queued=false;const d=cvmDate();banner();navigation();kpi();text($('cvmBaseDateV929'),d||'Indisponível');text($('v93283HomeDate'),d||'Indisponível');commitGeometryV9294(d)}
 function schedule(){if(!queued){queued=true;requestAnimationFrame(update)}}
@@ -14191,7 +14208,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(loaded||!mq.matches)return;
   loaded=true;
   const script=document.createElement('script');
-  script.src='mobile-foundation-r306.js?v=R385';
+  script.src='mobile-foundation-r306.js?v=R386';
   script.onerror=function(){loaded=false;script.remove();if(++attempts<=2)setTimeout(load,800*attempts);};
   document.head.appendChild(script);
  }
