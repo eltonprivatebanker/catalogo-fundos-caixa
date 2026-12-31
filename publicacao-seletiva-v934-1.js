@@ -131,8 +131,23 @@ function note(parent,q,cls=""){
  let el=parent.querySelector(":scope > .v9352-quote");
  if(!q){el?.remove();return}
  if(!el){el=document.createElement("div");el.className="v9352-quote "+cls;parent.append(el)}
- const signature=q.siico+"|"+q.data+"|"+q.cota+"|"+q.serie;if(el.dataset.signature===signature)return;
+ const mobile=document.documentElement.hasAttribute("data-mobile-foundation-v932860")||matchMedia("(max-width:820px)").matches;
+ const cardSummary=mobile&&parent.classList.contains("fund-card-list-left");
+ const signature=q.siico+"|"+q.data+"|"+q.cota+"|"+q.serie+"|"+mobile+"|"+cardSummary;if(el.dataset.signature===signature)return;
  el.dataset.signature=signature;el.dataset.siico=q.siico;el.dataset.dataCota=q.data;el.dataset.dataSerie=q.serie;
+ if(mobile&&!cls){
+  const native=window.__radarNativeBridgeV9369,financial=native?.financial(q.siico);
+  const published=financial?.cotaPublicada?.valor;
+  const details=document.createElement("details"),label=document.createElement("summary"),info=document.createElement("div");
+  label.textContent="ⓘ Em conferência";
+  info.textContent="Cota CVM "+short(q.data)+" · "+money(q.cota)+" — observação pontual. A rentabilidade permanece na série de "+short(q.serie)+".";
+  label.style.cssText="cursor:pointer;color:var(--radar-text,#d7e7ee);font-weight:550";
+  info.style.cssText="margin-top:4px;color:var(--radar-muted,#aebbd0)";
+  details.append(label,info);
+  const quote=document.createElement("span");quote.textContent="Cota em "+short(q.serie)+(published!=null&&Number.isFinite(Number(published))?" · "+money(String(published)):"");
+  quote.style.color="var(--radar-text,#d7e7ee)";
+  el.replaceChildren(...(cardSummary?[]:[quote]),details);el.removeAttribute("title");return;
+ }
  const strong=document.createElement("strong");strong.textContent="Cota CVM "+short(q.data)+": "+money(q.cota);
  const small=document.createElement("span");small.textContent="Rentab. "+short(q.serie)+" · em conferência";
  const native=window.__radarNativeBridgeV9369;
@@ -178,7 +193,7 @@ function mount(p){
  coverage.textContent=total+" cotas CVM localizadas · "+dates.get(mostRecent)+" em "+br(mostRecent)+" · "+map.size+" com rentabilidades em referência anterior. ";
  const a=document.createElement("a");a.href="./conferencia-cvm.html";a.textContent="Conferir cotas";coverage.append(a);
  const wrap=section.querySelector(".table-wrap");if(wrap)wrap.before(coverage);else section.prepend(coverage);
- active=true;new MutationObserver(schedule).observe(section,{childList:true,subtree:true});window.addEventListener("hashchange",schedule);schedule();
+ active=true;new MutationObserver(schedule).observe(section,{childList:true,subtree:true});window.addEventListener("hashchange",schedule);matchMedia("(max-width:820px)").addEventListener("change",schedule);schedule();
  window.__V9352_QUOTE_AUDIT__=Object.freeze({estado:"ativo",pontuais:map.size,total,referencias:Object.fromEntries(dates),homologado:false});
 }
 window.__V9352_QUOTE_AUDIT__=Object.freeze({estado:"carregando",pontuais:0});

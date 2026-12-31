@@ -1753,8 +1753,9 @@ function atualizarTabelaIndicadores(){
     cdiCurSub.title = `${contexto.title}. ${contexto.detail}${cdiAtualInfo.origem ? ` · fonte ${cdiAtualInfo.origem}` : ''}`;
   }
 
-  setPct('cdi-ano', cdiAno, 'bar-cdi-ano', 15);
-  setSubSimple('cdi-ano-sub', atePeriodo(cdiParcial !== null ? cdiParcialLabel : (cards.cdi?.mes_ref || fallbackMesFechado)));
+  const waitCdiYearR388=(matchMedia('(max-width:820px)').matches||document.documentElement.hasAttribute('data-mobile-foundation-v932860'))&&!cdiHasCurrentYearR388(cards.cdi,hoje.getFullYear());
+  setPct('cdi-ano', waitCdiYearR388?null:cdiAno, 'bar-cdi-ano', 15,false,waitCdiYearR388?'Aguardando divulgação':'—');
+  setSubSimple('cdi-ano-sub',waitCdiYearR388?String(hoje.getFullYear()):atePeriodo(cdiParcial !== null ? cdiParcialLabel : (cards.cdi?.mes_ref || fallbackMesFechado)));
 
   setPct('cdi-acum-v2', cdiAcum, 'bar-cdi-acum', 50);
   if($('cdi-acum-v2') && cdiAcum !== null) $('cdi-acum-v2').classList.add('pos');
@@ -2142,6 +2143,9 @@ function atualizarResumoCenario(d){
 
 let _chartCdiYearV271 = null;
 
+function cdiHasCurrentYearR388(card,year){
+  return (Array.isArray(card?.historico)?card.historico:[]).some(x=>String(x?.key||'').startsWith(year+'-')&&x.valor!=null&&x.valor!==''&&Number.isFinite(Number(x.valor)));
+}
 function renderCdiYearHistory(d){
   const chartCanvas = $('cdiYearChartV271');
   if(!chartCanvas) return;
@@ -2193,13 +2197,14 @@ function renderCdiYearHistory(d){
   };
 
   if(!hist.length){
-    if(title) title.textContent = 'CDI no ano';
-    if(totalEl) totalEl.textContent = 'Ano —';
+    const waiting=matchMedia('(max-width:820px)').matches||document.documentElement.hasAttribute('data-mobile-foundation-v932860');
+    if(title) title.textContent = waiting?'CDI mensal · '+new Date().getFullYear():'CDI no ano';
+    if(totalEl) totalEl.textContent = waiting?'No ano: aguardando divulgação':'Ano —';
     if(currentLabelEl) currentLabelEl.textContent = 'Mês atual';
     if(currentValueEl) currentValueEl.textContent = '—';
     if(lastLabelEl) lastLabelEl.textContent = 'Último fechado';
     if(lastValueEl) lastValueEl.textContent = '—';
-    if(accumEl) accumEl.textContent = '—';
+    if(accumEl) accumEl.textContent = waiting?'Aguardando divulgação':'—';
     if(accumLabelElV298) accumLabelElV298.textContent = 'Ano';
     if(last12mElV296) last12mElV296.textContent = '—';
     if(last12mLabelElV298) last12mLabelElV298.textContent = '12 meses';
@@ -2210,7 +2215,24 @@ function renderCdiYearHistory(d){
 
   const ordenado = [...hist].sort((a,b) => String(a?.key || '').localeCompare(String(b?.key || '')));
   const last = ordenado[ordenado.length - 1];
-  const ano = String(last?.key || '').slice(0,4) || String(new Date().getFullYear());
+  // R388: no celular, o ano exibido acompanha o calendário, não o último cache.
+  const mobileRatesR388 = matchMedia('(max-width:820px)').matches || document.documentElement.hasAttribute('data-mobile-foundation-v932860');
+  const currentYearR388 = String(new Date().getFullYear());
+  const ano = mobileRatesR388 ? currentYearR388 : String(last?.key || '').slice(0,4) || currentYearR388;
+  if(mobileRatesR388&&!cdiHasCurrentYearR388(cdi,ano)){
+    if(title)title.textContent='CDI mensal · '+ano;
+    if(totalEl)totalEl.textContent='No ano: aguardando divulgação';
+    if(accumLabelElV298)accumLabelElV298.textContent='No ano · '+ano;
+    if(accumEl)accumEl.textContent='Aguardando divulgação';
+    if(currentLabelEl)currentLabelEl.textContent='Mês atual';
+    if(currentValueEl)currentValueEl.textContent='Aguardando divulgação';
+    if(lastLabelEl)lastLabelEl.textContent=labelMesAno(last)+' · último dado';
+    if(lastValueEl)lastValueEl.textContent=fmtPctLocal(last.valor);
+    if(last12mElV296){const v=resolverCdiPeriodoV229(cdi,12);last12mElV296.textContent=v===null?'—':fmtPctLocal(v);}
+    if(cdiMonthCarouselV322)cdiMonthCarouselV322.innerHTML='<span class="cdi-month-empty-v322">Aguardando os primeiros dados de CDI de '+ano+'.</span>';
+    if(_chartCdiYearV271){_chartCdiYearV271.destroy();_chartCdiYearV271=null;}
+    return;
+  }
   const mesesAno = ordenado.filter(x => String(x?.key || '').startsWith(ano + '-'));
 
   const parcialRef = normalizar(cdi.parcial_ref);
@@ -22090,7 +22112,7 @@ function openCdiAnalyticTableV274(){
       setImportant(h2, 'margin', '0 0 12px');
       setImportant(h2, 'padding', '0');
       setImportant(h2, 'width', '100%');
-      setImportant(h2, 'color', '#f8fafc');
+      setImportant(h2, 'color', h2.classList.contains('compar-title')?'var(--r284-text,#f8fafc)':'#f8fafc');
       setImportant(h2, 'font-family', 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif');
       setImportant(h2, 'font-size', titleSize);
       setImportant(h2, 'line-height', '1.12');
@@ -22129,7 +22151,7 @@ function openCdiAnalyticTableV274(){
         label.classList.add('section-title-text-v303-final');
         setImportant(label, 'display', 'inline-block');
         setImportant(label, 'min-width', '0');
-        setImportant(label, 'color', '#f8fafc');
+        setImportant(label, 'color', h2.classList.contains('compar-title')?'var(--r284-text,#f8fafc)':'#f8fafc');
         setImportant(label, 'font-size', 'inherit');
         setImportant(label, 'line-height', 'inherit');
         setImportant(label, 'font-weight', 'inherit');
@@ -34643,7 +34665,7 @@ console.info('[Catálogo CAIXA] Selic oficial v720 ativo');
       ensureGroupLabels(summary);
       const year = clean(document.getElementById('cdiAccumYearValueV271')?.textContent) || '—';
       const m12 = clean(document.getElementById('cdiLast12mValueV296')?.textContent) || '—';
-      ensureTopCard(summary,'ratesCdiYearSummaryV649','cdi-year-summary-v649','CDI em 2026',year,'Acumulado no ano');
+      ensureTopCard(summary,'ratesCdiYearSummaryV649','cdi-year-summary-v649','CDI em '+new Date().getFullYear(),year,'Acumulado no ano');
       ensureTopCard(summary,'ratesCdi12mSummaryV649','cdi-12m-summary-v649','CDI em 12 meses',m12,'Acumulado em 12 meses');
     }
 

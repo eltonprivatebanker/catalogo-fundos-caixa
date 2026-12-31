@@ -1004,15 +1004,15 @@ function r256Summary(card){
  const initial=r257Minimum(row,app?.querySelector('.mc864-app-value')?.textContent.trim());
  const point=left.querySelector('.v9352-quote[data-data-cota][data-data-serie]');
  const seriesDiff=!!(point?.dataset.dataCota&&point.dataset.dataSerie&&point.dataset.dataCota!==point.dataset.dataSerie);
- const sig=JSON.stringify([initial,cota,date,seriesDiff,'R265.2']);
+ const sig=JSON.stringify([initial,cota,date,seriesDiff,'R388']);
  let summary=left.querySelector('.r256-commercial-summary');
  if(!summary){summary=document.createElement('div');summary.className='r256-commercial-summary';if(app)app.after(summary);else left.append(summary);}
  if(summary.dataset.signature!==sig){
   const field=(label,value,note)=>{const box=document.createElement('div'),l=document.createElement('small'),v=document.createElement('strong');l.textContent=label;v.textContent=value;box.append(l,v);if(note){const n=document.createElement('small');n.textContent=note;box.append(n);}return box;};
-  const initialField=field('Aplicação mínima inicial',initial),quoteField=field(seriesDiff?'Cota da série':'Valor da cota',cota||'—');
+  const initialField=field('Aplicação mínima inicial',initial),quoteField=field(seriesDiff&&date?'Cota em '+date.slice(0,5):'Valor da cota',cota||'—');
   quoteField.setAttribute('data-r265-quote','');
   const reference=document.createElement('small');reference.className='r265-reference';reference.textContent=cota?(date?(seriesDiff?'Referência da rentabilidade: ':'Data da cota: ')+date:'Data da cota não informada'):'Cota não disponível';
-  summary.replaceChildren(initialField,quoteField,reference);summary.dataset.signature=sig;
+  summary.replaceChildren(initialField,quoteField,...(seriesDiff&&date?[]:[reference]));summary.dataset.signature=sig;
  }
  card.setAttribute('data-r256-summary','');if(app)mobileStyle(app,'display','none');card.toggleAttribute('data-r256-cota',!!(cota&&date));
 

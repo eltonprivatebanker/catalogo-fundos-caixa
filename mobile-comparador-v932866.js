@@ -376,6 +376,7 @@ function setupOverlay(){
   insights.querySelector('#mc866InsightsToggle')?.remove();
   const generated=insights.querySelector('[data-mc866-generated-id]');if(generated){generated.removeAttribute('id');generated.removeAttribute('data-mc866-generated-id');}
   insights.removeAttribute('data-mc866-ready');insights.removeAttribute('data-mc866-expanded');
+  overlay.querySelector('#r388FmpNotice')?.remove();
   overlay.querySelector('#mc866ScrollHint')?.remove();overlay.removeAttribute('data-mc866-mobile');overlay.removeAttribute('data-mc877-count');
   table.style.removeProperty('--mc877-min-width');table.style.removeProperty('--mc877-label-width');
   if(resultOrigin){if(overlay.parentNode===document.body&&resultOrigin.isConnected)resultOrigin.insertBefore(overlay,resultNext?.parentNode===resultOrigin?resultNext:null);resultOrigin=resultNext=null;}
@@ -412,6 +413,15 @@ function setupOverlay(){
  mc878Result(overlay,table);mc879SyncLabels(table);r254DocumentSync(table);if(mq.matches){r266Presentation(overlay,table);}else{r266Restore();r263Restore();r262Restore();}
  const scroller=overlay.querySelector('.compar-scroll');
  if(scroller){
+  const hasFmp=Array.from(table.querySelectorAll('thead .ct-fundo-cat')).some(el=>/\bFMP\b/i.test(el.textContent));
+  let notice=overlay.querySelector('#r388FmpNotice');
+  if(hasFmp&&!notice){
+   notice=document.createElement('div');notice.id='r388FmpNotice';notice.setAttribute('role','note');
+   notice.style.cssText='margin:6px 10px;padding:9px 10px;border:1px solid var(--radar-border,#40556b);border-radius:8px;background:var(--radar-control,#202b38);color:var(--radar-text,#f2f3f5);font:500 12px/1.45 Inter,system-ui,sans-serif';
+   const lead=document.createElement('strong');lead.textContent='Aplicação com recursos do FGTS. Resgate sujeito às regras do FGTS.';
+   const detail=document.createElement('div');detail.textContent='Prazo de pagamento, aplicação mínima e tributação não são diretamente comparáveis com fundos comuns.';
+   notice.append(lead,detail);scroller.before(notice);
+  }else if(!hasFmp)notice?.remove();
   let hint=overlay.querySelector('#mc866ScrollHint');
   if(!hint){hint=document.createElement('p');hint.id='mc866ScrollHint';scroller.before(hint);}
   text(hint,n<=2?'Comparação lado a lado · '+n+' fundos':'Comparação · '+n+' fundos · deslize para os lados');
