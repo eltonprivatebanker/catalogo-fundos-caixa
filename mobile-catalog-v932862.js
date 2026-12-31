@@ -135,6 +135,7 @@ function r377Layout(){
  const buttons=[...toolbar.querySelectorAll(':scope > #mc862Toggle,:scope > #mc135Auto,:scope > #r373Hours')];
  for(const button of buttons){
   put(button,{display:'flex',flex:'1 0 auto',width:'auto','min-width':'0','max-width':'none','height':'44px','min-height':'44px','max-height':'44px','box-sizing':'border-box','border-radius':'var(--mds-radius,8px)','align-items':'center','justify-content':'center',gap:'var(--r377-inner-gap,3px)',padding:'0 var(--r377-pad,3px)',margin:'0','font-size':'var(--r377-font,11px)','white-space':'nowrap','line-height':'1.2'});
+  if(button.id==='r373Hours')button.style.removeProperty('display'); // Mobile CSS owns visibility across the desktop breakpoint.
   for(const label of button.querySelectorAll(':scope > span:not(.mc167-filter-count)'))put(label,{flex:'0 0 auto','white-space':'nowrap','font-size':'inherit','min-width':'0',margin:'0',padding:'0'});
   for(const icon of button.querySelectorAll(':scope > svg'))put(icon,{width:'var(--r377-icon,13px)',height:'var(--r377-icon,13px)',flex:'0 0 var(--r377-icon,13px)',margin:'0'});
  }
