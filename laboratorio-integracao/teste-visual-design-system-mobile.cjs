@@ -505,7 +505,7 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    await p.evaluate(cls=>{const r=document.documentElement;r.className=cls;r.setAttribute('data-mobile-foundation-v932860','');r.setAttribute('data-mobile-catalog-v932862','');r.dataset.v875View='catalogo';},originalClass);
    await p.addStyleTag({content:roleCss});for(const content of [...cssFiles,...r338Inline])await p.addStyleTag({content});
    const semantics=index.slice(index.indexOf('function semantics138(on)'),index.indexOf('function copomModel138('));
-   await p.addScriptTag({content:'var ratesLabels138=new Map(),copomYear138=2026;function byId(id){return document.getElementById(id)};'+semantics+';window.r339Labels=semantics138;'});
+   await p.addScriptTag({content:'var ratesLabels138=new Map(),copomYear138=2026,copomAgendaOnlyR388=false;function byId(id){return document.getElementById(id)};'+semantics+';window.r339Labels=semantics138;'});
    await p.addScriptTag({content:`const $=id=>document.getElementById(id),active=()=>true,copyOriginals=new Map(),mobileCopy=(el,txt)=>el.textContent=txt,root=document.documentElement,mc120SetAttr=(el,k,v)=>{if(el.getAttribute(k)!==v)el.setAttribute(k,v)};root.dataset.r332CatalogData='ready';let filtered=Array(210).fill({}),currentPage=1,perPage=25,mc870Pager;window.changeFundPageV168=()=>{};function mc156ChangePage(n){currentPage=n;mc870SyncPagination()} `+pagerFn+`;window.r338Set=(n,size,page)=>{filtered=Array(n).fill({});perPage=size;currentPage=page;mc870SyncPagination()};`});
    // R340: invoke both actual legacy writers and the actual monthly renderer.
    for(const file of ['app-previa-financeira-v932-9-5.js','app-v932-8-31-executive.js']){
