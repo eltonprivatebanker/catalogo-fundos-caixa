@@ -308,7 +308,7 @@ console.log('R344 parallel catalog input and unchanged hash checks PASS');
  const css=fs.readFileSync('mobile-foundation-v932860.css','utf8');
  assert.match(css,/inset:auto 0 var\(--mf860-viewport-gap,0px\) 0!important/);
  assert.match(css,/--mf860-safe-bottom:calc\(var\(--mf860-nav-height\) \+ var\(--mf860-viewport-gap,0px\)/);
- assert.match(index,/mobile-foundation-v932860\.css\?v=R367/);
+ assert.equal((index.match(/mobile-foundation-v932860\.css\?v=R370/g)||[]).length,2);
  assert.match(index,/mobile-foundation-r306\.js\?v=R367/);
  console.log('R366 viewport gap, resize/pan, keyboard and safe reserve PASS');
  }
@@ -335,3 +335,6 @@ console.log('R344 parallel catalog input and unchanged hash checks PASS');
  assert.match(index,/bottom:calc\(var\(--mf860-nav-height,56px\) \+ var\(--mf860-safe-inset,env\(safe-area-inset-bottom,0px\)\) \+ var\(--mf860-viewport-gap,0px\) \+ 4px\)/);
  console.log('R367 Android zero-reported inset, additive reserve and comparison action PASS');
  }
+
+// R370 — ranking-specific presentation and snapshot regression.
+require("../scripts/test-mobile-rankings-r370.cjs");

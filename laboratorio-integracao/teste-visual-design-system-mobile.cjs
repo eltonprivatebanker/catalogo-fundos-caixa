@@ -192,9 +192,13 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
      assert.equal(await periodGroup.getByRole('button',{name:label,exact:true}).getAttribute('aria-pressed'),'true');
     }
     const viewGroup=p.getByRole('group',{name:'Visão do ranking'});
-    for(const [view,label] of [['geral','Ranking geral'],['lideres','Líder por categoria'],['negativos','Retornos negativos']]){
+    assert.deepEqual(await viewGroup.locator('button').allTextContents(),['Geral','Por categoria','Negativos']);
+    for(const [view,label] of [['geral','Ranking geral'],['lideres','Líderes por categoria'],['negativos','Maiores quedas']]){
      await viewGroup.getByRole('button',{name:label,exact:true}).click();
      await p.waitForSelector('.mr-board[data-mr894-view="'+view+'"] .mr-row');
+     assert.equal(await p.locator('.mr-board-head h3').textContent(),label);
+     assert.deepEqual(await p.locator('.mr-columns>span').allTextContents(),['Fundo','Retorno','% CDI']);
+     if(view==='negativos')assert.match(await p.locator('.mr-board-head .mr-meta').textContent(),/3 fundos com retorno negativo/);
      const g=await p.locator('.mr-board').evaluate(e=>{
       const rect=n=>n.getBoundingClientRect();const head=[...e.querySelectorAll('.mr-columns .mr208-col')].map(n=>rect(n).right);
       return {head,rows:[...e.querySelectorAll('.mr-row')].map(r=>({right:[...r.querySelectorAll('.mr-val,.mr208-cdi')].map(n=>rect(n).right),height:rect(r).height,overflow:r.scrollWidth>r.clientWidth+1})),overflow:e.scrollWidth>e.clientWidth+1,medals:e.querySelectorAll('.mr-pos[role="img"]').length};
