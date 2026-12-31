@@ -6,7 +6,7 @@
 <meta content="#0a0e17" name="theme-color"/>
 <!-- R342: discover mobile-only startup assets before parsing the large legacy document. -->
 <script id="radar-preload-mobile-core-r342">(()=>{if(!matchMedia("(max-width:820px)").matches)return;const q=new URLSearchParams(location.search);if(q.get("contingencia")==="tecnica")return;for(const href of ["publicacao-seletiva-v934-1.js?v=9370","app-previa-financeira-v932-9-5.js?v=R358-D58"]){const l=document.createElement("link");l.rel="preload";l.as="script";l.href=href;document.head.append(l)}})();</script>
-<link rel="preload" as="style" href="mobile-foundation-v932860.css?v=R367" media="(max-width:820px)">
+<link rel="preload" as="style" href="mobile-foundation-v932860.css?v=R370" media="(max-width:820px)">
 <link rel="preload" as="style" href="mobile-home-v932861.css?v=932874" media="(max-width:820px)">
 <link rel="preload" as="style" href="mobile-catalog-v932862.css?v=R351" media="(max-width:820px)">
 <link rel="preload" as="script" href="mobile-foundation-r306.js?v=R367" media="(max-width:820px)">
@@ -14110,7 +14110,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 
 <!-- V932.8.60: camada mobile independente; desktop continua V932.8.59. -->
-<link rel="stylesheet" href="mobile-foundation-v932860.css?v=R367" media="(max-width:820px)">
+<link rel="stylesheet" href="mobile-foundation-v932860.css?v=R370" media="(max-width:820px)">
 <link rel="stylesheet" href="mobile-home-v932861.css?v=932874" media="(max-width:820px)">
 <script id="mobile-foundation-loader-v932860">
 (function(){
@@ -15165,7 +15165,7 @@ function mr151Start(){section.removeAttribute('data-mr128-fallback');mr151Status
 window.__rankingMobileOwnsV932892=()=>ownsScreen&&mq.matches&&root.dataset.v875View==='rankings'&&section?.hasAttribute('data-mr887');
 const defaults=()=>({period:'12m',view:'geral',universe:'todos',categories:[],risk:'',audience:'',strategies:[],amount:'',fee:'',liquidity:'',mono:false,fmp:false});
 let state=defaults(),fields={};
-const labels={geral:'Ranking geral',lideres:'Líder por categoria',negativos:'Retornos negativos',mes:'No mês',ano:'No ano','12m':'12 meses'};
+const labels={geral:'Ranking geral',lideres:'Líderes por categoria',negativos:'Maiores quedas',mes:'No mês',ano:'No ano','12m':'12 meses'};
 const cats=[['renda-fixa-simples','RF simples'],['renda-fixa','Renda fixa'],['renda-fixa-referenciado','RF referenciado'],['renda-fixa-curto-prazo','RF curto prazo'],['multimercado','Multimercado'],['cambial','Cambial'],['acoes','Ações'],['fundo-de-indice','Fundo de índice'],['fmp','FMP']];
 const categoryNames={'ACOES':'Ações','FUNDOS MUTUOS DE PRIVATIZACAO':'FMP','MULTIMERCADO':'Multimercado','CAMBIAL':'Cambial','RENDA FIXA':'Renda fixa','RENDA FIXA SIMPLES':'RF simples','RENDA FIXA REFERENCIADO':'RF referenciado','RENDA FIXA CURTO PRAZO':'RF curto prazo','FUNDO DE INDICE':'Fundo de índice'};
 const format=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -15319,7 +15319,7 @@ function build(){
  const head=el('div','mr-head');head.append(el('span','mr-icon','🏆'),el('h2','','Rankings de fundos'));host.append(head);
  const filters=el('div','mr-box mr893-filters');
  const periods=segment('period',[['mes','Mês'],['ano','Ano'],['12m','12M']]);periods.setAttribute('role','group');periods.setAttribute('aria-label','Período');fields.period.buttons.forEach(([key,b])=>b.setAttribute('aria-label',labels[key]));
- const views=segment('view',[['geral','Geral'],['lideres','Líderes'],['negativos','Negativos']]);views.setAttribute('role','group');views.setAttribute('aria-label','Visão do ranking');
+ const views=segment('view',[['geral','Geral'],['lideres','Por categoria'],['negativos','Negativos']]);views.setAttribute('role','group');views.setAttribute('aria-label','Visão do ranking');
  fields.view.buttons.forEach(([key,b])=>b.setAttribute('aria-label',labels[key]));
  filters.append(el('span','mr-label','Período'),periods,views);
  const pair=el('div','mr893-main-filters');
@@ -15376,7 +15376,7 @@ function r266Open(r,entry,i,s,leaders){
  const op=typeof obterDadosOperacionaisFundo==='function'?obterDadosOperacionaisFundo(r):null;
  const code=mr150Code(r),legal=read('Razão Social','Fundo'),ref=date(read('Data Rentabilidade Ref'));
  const close=button('×',()=>d.close());close.className='r266-close';close.setAttribute('aria-label','Fechar detalhes');
- const hd=el('header','r266-head');hd.append(el('small','r266-kicker',(i+1)+'º lugar · '+(leaders?'Líder por categoria':labels[state.view])+' · '+labels[s.period]),close);
+ const hd=el('header','r266-head');hd.append(el('small','r266-kicker',(leaders?'Líder por categoria':(i+1)+'º lugar · '+labels[state.view])+' · '+labels[s.period]),close);
  const title=el('h2','',name(r));title.id='r266DetailTitle';hd.append(title,el('p','r266-muted',legal),el('p','r266-muted',[cat(r),read('Perfil de Risco'),code?code.label+' '+code.value:''].filter(v=>v&&v!=='—').join(' · ')));
  const body=el('div','r266-body'),foot=el('footer','r266-footer');
  function metric(label,value,cls=''){const box=el('div','r266-field '+cls);box.append(el('small','',label),el('strong','',value));return box;}
@@ -15455,12 +15455,12 @@ function render(snapshot){
  const list=leaders?s.rows:s.rows.slice(0,visibleCount);
  results.dataset.mr894View=state.view;
  results.replaceChildren();const header=el('div','mr-board-head');
- const count=s.total+(leaders?(s.total===1?' categoria':' categorias'):(s.total===1?' fundo':' fundos'));
+ const count=s.total+(leaders?(s.total===1?' categoria':' categorias'):negative?(s.total===1?' fundo com retorno negativo':' fundos com retorno negativo'):(s.total===1?' fundo elegível':' fundos elegíveis'));
  const explain=s.loaded&&!s.invalid&&!leaders;
- const meta=el('p','mr-meta',labels[state.period]+' · '+count+(explain?(s.total===1?' elegível':' elegíveis'):''));
- header.append(el('h3','',leaders?'Líderes por categoria':labels[state.view]),meta);
+ const meta=el('p','mr-meta',labels[state.period]+' · '+count);
+ header.append(el('h3','',labels[state.view]),meta);
  if(explain){
-  const note=el('p','r194-eligibility','O catálogo reúne os fundos disponíveis na base. Este ranking considera a data-base, o período e os filtros selecionados, e exige histórico suficiente para calcular o retorno. Fundos fora desses critérios não aparecem.');
+  const note=el('p','r194-eligibility','O ranking considera a data-base, o período e os filtros selecionados. Exige retorno disponível e histórico elegível. '+(negative?'Maiores quedas inclui somente retornos inferiores a zero, da maior perda para a menor.':'Ranking geral ordena os retornos do maior para o menor.'));
   note.id='r195EligibilityNote';note.hidden=true;
   const info=button('ⓘ',()=>{note.hidden=!note.hidden;info.setAttribute('aria-expanded',String(!note.hidden));});
   info.className='r195-eligibility-btn';info.setAttribute('aria-label','Entenda os critérios de elegibilidade');info.setAttribute('aria-controls',note.id);info.setAttribute('aria-expanded','false');
@@ -15468,7 +15468,7 @@ function render(snapshot){
  }results.append(header);
  if(!s.loaded||s.invalid||!list.length){results.append(el('p','mr-footer',!s.loaded?'Carregando base de fundos…':s.invalid?'Revise os filtros selecionados.':negative?'Nenhum fundo com retorno negativo para os filtros selecionados.':'Nenhum fundo elegível para os filtros selecionados.'));}
  else{
- const columns=el('div','mr-columns');const periodLabel={mes:'Mês',ano:'Ano','12m':'12M'}[s.period]||'Retorno';const returnHead=el('span','mr208-col',periodLabel);returnHead.title='Rentabilidade no período';const cdiHead=el('span','mr208-col','% CDI');cdiHead.title='Percentual do CDI no mesmo período e data-base';columns.append(el('span','',leaders?'Fundo líder':'Posição · Fundo'),returnHead,cdiHead);results.append(columns);
+ const columns=el('div','mr-columns');const returnHead=el('span','mr208-col','Retorno');returnHead.title='Rentabilidade · '+labels[s.period];const cdiHead=el('span','mr208-col','% CDI');cdiHead.title='Percentual do CDI no mesmo período e data-base';columns.append(el('span','','Fundo'),returnHead,cdiHead);results.append(columns);
  list.forEach((entry,i)=>{
  const row=el('div','mr-row'),r=entry.row;
  if(!leaders){
@@ -15498,7 +15498,7 @@ function render(snapshot){
  }
  if(s.excluded)foot.append(el('p','mr-note',s.excluded+(s.excluded===1?' fundo sem histórico completo no período.':' fundos sem histórico completo no período.')));
  if(state.universe==='abertos')foot.append(el('p','mr-note','Captação: cadastro histórico; confirme vigência na fonte oficial.'));
- foot.append(el('p','mr-note','% CDI: referência comparativa no mesmo período e data-base. — indica dado indisponível.'));foot.append(el('p','mr-note','Rentabilidade histórica não garante resultados futuros.'));results.append(foot);
+ foot.append(el('p','mr-note','% CDI = retorno do fundo ÷ CDI acumulado na mesma janela e data-base × 100. Com CDI positivo, um retorno negativo produz % CDI negativo; não é perda adicional. — indica dado indisponível.'));foot.append(el('p','mr-note','Rentabilidade histórica não garante resultados futuros.'));results.append(foot);
  high.replaceChildren();
  function metric(label,value){const line=el('div','mr-summary-row'),left=el('div');left.append(el('p','mr-label',label));line.append(left,el('strong','mr-val',value));high.append(line);}
  function highlight(label,entry){const line=el('div','mr-summary-row'),left=el('div');left.append(el('p','mr-label',label+' · '+labels[state.period]),el('strong','',entry?name(entry.row):'—'));line.append(left,val(entry?.value));high.append(line);}
