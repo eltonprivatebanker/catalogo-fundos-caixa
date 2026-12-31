@@ -1,0 +1,31 @@
+name: R386 rotacao - validacao antes da publicacao
+on:
+  push:
+    branches: [validacao-r386-rotacao]
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Testes locais
+        run: |
+          node laboratorio-integracao/teste-design-system-mobile.cjs
+          node scripts/test-mobile-catalog-r345.cjs
+          node scripts/test-mobile-rankings-r370.cjs
+      - name: Rotacao das quatro abas e painel
+        env:
+          NODE_PATH: /tmp/radar-mobile-browser/node_modules
+        run: |
+          npm install --fetch-retries=1 --no-audit --prefix /tmp/radar-mobile-browser playwright@1.58.2
+          mkdir -p /tmp/radar-r386
+          ln -s "$PWD" /tmp/radar-r386/catalogo-fundos-caixa
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory /tmp/radar-r386 >/tmp/radar-r386-server.log 2>&1 &
+          node laboratorio-integracao/teste-rotacao-mobile-r384.cjs
