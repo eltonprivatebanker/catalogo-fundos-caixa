@@ -27,6 +27,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
    assert.ok(g.buttons.every(b=>b.h===44&&b.y===g.buttons[0].y&&b.radius===g.buttons[0].radius),JSON.stringify(g));
    assert.ok(g.buttons.slice(1).every((b,i)=>Math.abs(b.x-g.buttons[i].right-6)<=1),JSON.stringify(g));
    assert.equal(g.overflow,'auto');
+   assert.ok(g.status.y-g.row.bottom>=10&&g.status.y-g.row.bottom<=14,JSON.stringify(g));
    if(width>=360)assert.ok(g.scroll<=1,JSON.stringify(g));
    console.log('R377 catálogo real',width,JSON.stringify(g));
   };
