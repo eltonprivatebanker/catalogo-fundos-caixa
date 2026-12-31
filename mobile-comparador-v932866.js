@@ -442,7 +442,7 @@ function init(){
  window.addEventListener('ranking-mobile-data-v932892',()=>{if(active())schedule();});
  new MutationObserver(()=>{if(active())schedule();}).observe(root,{attributes:true,attributeFilter:['data-r332-catalog-data']});
  document.addEventListener('change',e=>{if(active()&&e.target?.closest('#comparWorkspaceV723'))schedule();});
- mq.addEventListener('change',schedule);resultMq.addEventListener('change',schedule);window.addEventListener('pageshow',schedule);window.addEventListener('resize',schedule);
+ mq.addEventListener('change',schedule);resultMq.addEventListener('change',schedule);window.addEventListener('pageshow',schedule);window.addEventListener('resize',()=>{if(!mq.matches||active()||$('comparOverlay')?.classList.contains('open'))schedule();},{passive:true});
  sync();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();

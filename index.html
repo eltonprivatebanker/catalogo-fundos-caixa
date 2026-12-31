@@ -5,12 +5,12 @@
 <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
 <meta content="#0a0e17" name="theme-color"/>
 <!-- R342: discover mobile-only startup assets before parsing the large legacy document. -->
-<script id="radar-preload-mobile-core-r342">(()=>{if(!matchMedia("(max-width:820px)").matches)return;const q=new URLSearchParams(location.search);if(q.get("contingencia")==="tecnica")return;for(const href of ["publicacao-seletiva-v934-1.js?v=9370","app-previa-financeira-v932-9-5.js?v=R358-D58"]){const l=document.createElement("link");l.rel="preload";l.as="script";l.href=href;document.head.append(l)}})();</script>
-<link rel="preload" as="style" href="mobile-foundation-v932860.css?v=R383" media="(max-width:820px)">
+<script id="radar-preload-mobile-core-r342">(()=>{if(!matchMedia("(max-width:820px)").matches)return;const q=new URLSearchParams(location.search);if(q.get("contingencia")==="tecnica")return;for(const href of ["publicacao-seletiva-v934-1.js?v=9370","app-previa-financeira-v932-9-5.js?v=R384-D58"]){const l=document.createElement("link");l.rel="preload";l.as="script";l.href=href;document.head.append(l)}})();</script>
+<link rel="preload" as="style" href="mobile-foundation-v932860.css?v=R384" media="(max-width:820px)">
 <link rel="preload" as="style" href="mobile-home-v932861.css?v=932874" media="(max-width:820px)">
 <link rel="preload" as="style" href="mobile-catalog-v932862.css?v=R351" media="(max-width:820px)">
-<link rel="preload" as="script" href="mobile-foundation-r306.js?v=R367" media="(max-width:820px)">
-<link rel="preload" as="script" href="mobile-catalog-v932862.js?v=R383" media="(max-width:820px)">
+<link rel="preload" as="script" href="mobile-foundation-r306.js?v=R384" media="(max-width:820px)">
+<link rel="preload" as="script" href="mobile-catalog-v932862.js?v=R384" media="(max-width:820px)">
 <script id="radar-market-snapshot-r358">
 (function(){
  'use strict';
@@ -50,6 +50,77 @@
  for(const href of ['laboratorio-integracao/carregador-dinamico-v932-9-5.mjs','laboratorio-integracao/ponte-layout-nativo-v936-9.mjs']){
   const l=document.createElement('link');l.rel='modulepreload';l.href=href;document.head.append(l);
  }
+})();
+</script>
+<script id="radar-rotation-r384">
+(function(){
+ 'use strict';
+ // R384: local, session-only rotation telemetry. No polling outside a rotation.
+ const mobile=matchMedia('(max-width:820px)');
+ const touchLandscape=matchMedia('(pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)');
+ if(!mobile.matches&&!touchLandscape.matches)return;
+ const root=document.documentElement,now=()=>performance.now();
+ const size=()=>({w:innerWidth,h:innerHeight,orientation:innerWidth>innerHeight?'horizontal':'vertical',mobile:mobile.matches});
+ let previous=size(),run=null,latest=null,history=[],serial=0;
+ const quietMs=400,maxMs=3500;
+ function finish(r,interrupted=false){
+  if(run!==r)return;
+  r.observer?.disconnect();for(const o of r.performanceObservers)o.disconnect();
+  if(r.frame)cancelAnimationFrame(r.frame);if(r.timer)clearTimeout(r.timer);
+  const end=now(),last=Math.max(r.lastSignal,r.lastWork);
+  latest={id:r.id,route:r.route,from:r.from,to:size(),resize:r.resize,visualResize:r.visualResize,orientationEvents:r.orientationEvents,
+   remounts:r.remounts,modeSwitches:r.modeSwitches,requests:r.requests,longTasks:r.longTasks,longTaskMs:Math.round(r.longTaskMs),skippedLegacy:r.skippedLegacy,
+   totalMs:Math.round(last-r.start),afterResizeMs:Math.round(Math.max(0,last-r.lastSignal)),observedMs:Math.round(end-r.start),maxFrameMs:Math.round(r.maxFrameMs),
+   interrupted,timedOut:end-r.start>=maxMs,resourceSupported:r.resourceSupported,longTaskSupported:r.longTaskSupported};
+  history=[...history.slice(-7),latest];run=null;
+ }
+ function start(from,to){
+  if(run)finish(run,true);
+  const start=now(),r=run={id:++serial,route:root.dataset.v875View||'—',from,to,start,lastSignal:start,lastWork:start,resize:0,visualResize:0,orientationEvents:0,
+   remounts:0,modeSwitches:0,requests:0,longTasks:0,longTaskMs:0,skippedLegacy:0,maxFrameMs:0,lastFrame:start,performanceObservers:[],resourceSupported:false,longTaskSupported:false};
+  const stage=document.getElementById('v877-stage');
+  if(stage&&typeof MutationObserver==='function'){
+   const keys=new Set(['mf860Header','mf860Nav','mc862Toolbar','mobileFundCards','mc121ListHead','comparWorkspaceV723','comparTable','rankingsSection']);
+   const isKey=n=>n.nodeType===1&&(keys.has(n.id)||n.tagName==='CANVAS');
+   r.observer=new MutationObserver(records=>{
+    let work=0;
+    for(const m of records){
+     if(m.type==='attributes'){if(m.oldValue!==root.getAttribute('data-mobile-foundation-v932860')){r.modeSwitches++;r.lastWork=now();}continue;}
+     if(m.target.id==='mobileFundCards'&&(m.addedNodes.length||m.removedNodes.length)){work++;continue;}
+     if([...m.addedNodes,...m.removedNodes].some(isKey))work++;
+    }
+    if(work){r.remounts+=work;r.lastWork=now();}
+   });
+   r.observer.observe(stage,{subtree:true,childList:true});
+   r.observer.observe(root,{attributes:true,attributeOldValue:true,attributeFilter:['data-mobile-foundation-v932860']});
+  }
+  if(typeof PerformanceObserver==='function'){
+   const observe=(type,fn)=>{try{if(PerformanceObserver.supportedEntryTypes&&!PerformanceObserver.supportedEntryTypes.includes(type))return false;const o=new PerformanceObserver(list=>{if(run===r)for(const entry of list.getEntries())if(entry.startTime>=r.start)fn(entry);});o.observe({type,buffered:false});r.performanceObservers.push(o);return true;}catch(_){return false;}};
+   r.resourceSupported=observe('resource',e=>{if(e.initiatorType==='fetch'||e.initiatorType==='xmlhttprequest'){r.requests++;r.lastWork=Math.max(r.lastWork,e.responseEnd||now());}});
+   r.longTaskSupported=observe('longtask',e=>{r.longTasks++;r.longTaskMs+=e.duration;r.lastWork=Math.max(r.lastWork,e.startTime+e.duration);});
+  }
+  const frame=t=>{if(run!==r)return;r.maxFrameMs=Math.max(r.maxFrameMs,t-r.lastFrame);r.lastFrame=t;
+   if(t-r.start>=maxMs||t-Math.max(r.lastSignal,r.lastWork)>=quietMs){finish(r);return;}r.frame=requestAnimationFrame(frame);};
+  r.frame=requestAnimationFrame(frame);r.timer=setTimeout(()=>finish(r),maxMs+100);
+ }
+ function signal(source){
+  const next=size(),widthChanged=Math.abs(next.w-previous.w)>=12;
+  if(widthChanged&&next.orientation!==previous.orientation)start(previous,next);
+  if(widthChanged)previous=next;
+  if(!run)return;
+  run.lastSignal=now();if(source==='resize')run.resize++;else if(source==='visual')run.visualResize++;else run.orientationEvents++;
+ }
+ window.__radarRotationR384=Object.freeze({
+  snapshot:()=>run?{pending:true,route:run.route,from:run.from,to:size()}:latest,
+  history:()=>history.map(x=>({...x})),
+  skipLegacyCatalog:()=>{
+   const skip=mobile.matches&&root.hasAttribute('data-mobile-foundation-v932860')&&(root.dataset.v875View!=='catalogo'||root.hasAttribute('data-mobile-catalog-v932862'));
+   if(skip&&run)run.skippedLegacy++;return skip;
+  }
+ });
+ addEventListener('resize',()=>signal('resize'),{passive:true});
+ window.visualViewport?.addEventListener('resize',()=>signal('visual'),{passive:true});
+ addEventListener('orientationchange',()=>signal('orientation'),{passive:true});
 })();
 </script>
 <script id="radar-mobile-timing-r343">(()=>{if(!matchMedia('(max-width:820px)').matches)return;const root=document.documentElement,metrics=window.__radarMobileStartupR343={interfaceMs:null,catalogMs:null,commercialMs:null,validationMs:null,listMs:null};let queued=false;const sync=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>requestAnimationFrame(()=>{queued=false;if(!matchMedia('(max-width:820px)').matches||root.dataset.r332Interface!=='ready')return;if(metrics.interfaceMs===null)metrics.interfaceMs=Math.round(performance.now());if(metrics.catalogMs===null&&root.dataset.v875View==='catalogo'&&root.dataset.r332CatalogData==='ready')metrics.catalogMs=Math.round(performance.now());if(metrics.interfaceMs!==null&&metrics.catalogMs!==null)observer.disconnect()}))};const observer=new MutationObserver(sync);observer.observe(root,{attributes:true,attributeFilter:['data-r332-interface','data-r332-catalog-data','data-v875-view']});sync()})();</script>
@@ -2059,7 +2130,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R383" data-date="2026-12-31"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R384" data-date="2026-12-31"/>
 <meta name="radar-desktop-release" content="1.0.0" data-revision="D53" data-date="2026-12-20"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
@@ -2264,9 +2335,9 @@ const modoFinanceiroV934=new URLSearchParams(location.search).get('financeiro');
 const desktopCoreRevisionD05=matchMedia('(min-width:821px)').matches&&!matchMedia('(pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)').matches?'D08':'R237';
 document.documentElement.toggleAttribute('data-d30-catalog',desktopCoreRevisionD05==='D08'&&modoFinanceiroV934!=='anterior');
 if(modoFinanceiroV934==='previa'){
- document.write('<script src="previa-v933-bootstrap.js?v='+ (desktopCoreRevisionD05==='D08'?'D07':'1') +'"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v='+ (desktopCoreRevisionD05==='D08'?'D30.3c-DPERF1-D55-desktop-themes-e3-r5-D58':'R358-D58') +'"><\/script>');
+ document.write('<script src="previa-v933-bootstrap.js?v='+ (desktopCoreRevisionD05==='D08'?'D07':'1') +'"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v='+ (desktopCoreRevisionD05==='D08'?'D30.3c-DPERF1-D55-desktop-themes-e3-r5-D58':'R384-D58') +'"><\/script>');
 }else if(modoFinanceiroV934!=='anterior'){
- document.write('<script src="publicacao-seletiva-v934-1.js?v=9370"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v='+ (desktopCoreRevisionD05==='D08'?'D30.3c-DPERF1-D55-desktop-themes-e3-r5-D58':'R358-D58') +'"><\/script>');
+ document.write('<script src="publicacao-seletiva-v934-1.js?v=9370"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v='+ (desktopCoreRevisionD05==='D08'?'D30.3c-DPERF1-D55-desktop-themes-e3-r5-D58':'R384-D58') +'"><\/script>');
 }else{
  document.write('<script defer src="app-v932-8-31-executive.js?v='+ (desktopCoreRevisionD05==='D08'?'D28-desktop-themes-e3-r5':'R358') +'"><\/script>');
 }
@@ -14110,7 +14181,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 
 <!-- V932.8.60: camada mobile independente; desktop continua V932.8.59. -->
-<link rel="stylesheet" href="mobile-foundation-v932860.css?v=R383" media="(max-width:820px)">
+<link rel="stylesheet" href="mobile-foundation-v932860.css?v=R384" media="(max-width:820px)">
 <link rel="stylesheet" href="mobile-home-v932861.css?v=932874" media="(max-width:820px)">
 <script id="mobile-foundation-loader-v932860">
 (function(){
@@ -14120,7 +14191,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(loaded||!mq.matches)return;
   loaded=true;
   const script=document.createElement('script');
-  script.src='mobile-foundation-r306.js?v=R367';
+  script.src='mobile-foundation-r306.js?v=R384';
   script.onerror=function(){loaded=false;script.remove();if(++attempts<=2)setTimeout(load,800*attempts);};
   document.head.appendChild(script);
  }
@@ -14191,7 +14262,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   const script=document.createElement('script');
   const root=document.documentElement;
   root.setAttribute('data-r152-catalog-loading','');
-  script.src='mobile-catalog-v932862.js?v=R383';
+  script.src='mobile-catalog-v932862.js?v=R384';
   script.onerror=function(){loaded=false;script.remove();if(++attempts<=2)setTimeout(load,800*attempts);};
   document.head.appendChild(script);
  }
@@ -14211,7 +14282,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(warm!==true&&root.dataset.v875View!=='comparar'&&root.dataset.v875View!=='comparador'&&!document.getElementById('comparOverlay')?.classList.contains('open'))return;
   loaded=true;attempts++;
   const script=document.createElement('script');
-  script.src='mobile-comparador-v932866.js?v=R365';
+  script.src='mobile-comparador-v932866.js?v=R384';
   script.onerror=function(){loaded=false;script.remove();setTimeout(load,1000);};
   document.head.appendChild(script);
  }

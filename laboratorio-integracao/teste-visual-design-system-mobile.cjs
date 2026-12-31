@@ -1000,5 +1000,6 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
   let ready=false;for(let i=0;i<30;i++){try{const r=await fetch('http://127.0.0.1:8765/catalogo-fundos-caixa/');if(r.ok){ready=true;await r.body.cancel();break;}}catch(e){}await new Promise(r=>setTimeout(r,250));}
   assert.ok(ready,'Servidor local R373');
   await new Promise((resolve,reject)=>{const child=spawn(process.execPath,['laboratorio-integracao/teste-horarios-mobile-r373.cjs'],{stdio:'inherit',env:process.env});child.on('exit',code=>code===0?resolve():reject(Error('R373 catalog integration exit '+code)));child.on('error',reject);});
+  await new Promise((resolve,reject)=>{const child=spawn(process.execPath,['laboratorio-integracao/teste-rotacao-mobile-r384.cjs'],{stdio:'inherit',env:process.env});child.on('exit',code=>code===0?resolve():reject(Error('R384 rotation integration exit '+code)));child.on('error',reject);});
  }finally{server.kill();fs.rmSync(dir,{recursive:true,force:true});}
 })().catch(e=>{console.error(e);process.exitCode=1});

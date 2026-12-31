@@ -97,7 +97,7 @@ for(const [stored,wanted] of [[{},[5,5]],[{'cards':10,'lista':25},[10,25]],[{'ca
  const actual=vm.runInNewContext("const mc120Storage='pref';"+sizesSource+";[mc121Prefs.cards,mc121Prefs.lista]",{localStorage:{getItem:key=>stored[key.split('-').pop()]??null}});
  assert.equal(JSON.stringify(actual),JSON.stringify(wanted));
 }
-assert.match(index,/mobile-catalog-v932862\.js\?v=R383/);
+assert.match(index,/mobile-catalog-v932862\.js\?v=R384/);
 assert.match(catalog,/window\.__V932_AUDIT__/);
 console.log('R342 mobile pagination defaults and saved choices PASS');
 require('../scripts/test-mobile-catalog-r345.cjs');
@@ -193,7 +193,7 @@ console.log('R344 parallel catalog input and unchanged hash checks PASS');
   if(mode==='early-tap'){root.dataset.v875View='comparador';callbacks[0]();}
   idle.forEach(fn=>fn());
   assert.equal(scripts.length,mode==='desktop'?0:1,mode+' exactly one load');
-  if(scripts.length)assert.match(scripts[0].src,/R365$/);
+  if(scripts.length)assert.match(scripts[0].src,/R384$/);
  }
  const setup=compare.slice(compare.indexOf('function setupWorkspace()'),compare.indexOf('// V932.8.79'));
  const attrs=new Map(),list={dataset:{}},strip={querySelector:()=>({append(){}})},workspace={setAttribute:(k,v)=>attrs.set(k,v),hasAttribute:k=>attrs.has(k),getAttribute:k=>attrs.get(k)};
@@ -308,8 +308,8 @@ console.log('R344 parallel catalog input and unchanged hash checks PASS');
  const css=fs.readFileSync('mobile-foundation-v932860.css','utf8');
  assert.match(css,/inset:auto 0 var\(--mf860-viewport-gap,0px\) 0!important/);
  assert.match(css,/--mf860-safe-bottom:calc\(var\(--mf860-nav-height\) \+ var\(--mf860-viewport-gap,0px\)/);
- assert.equal((index.match(/mobile-foundation-v932860\.css\?v=R383/g)||[]).length,2);
- assert.match(index,/mobile-foundation-r306\.js\?v=R367/);
+ assert.equal((index.match(/mobile-foundation-v932860\.css\?v=R384/g)||[]).length,2);
+ assert.match(index,/mobile-foundation-r306\.js\?v=R384/);
  console.log('R366 viewport gap, resize/pan, keyboard and safe reserve PASS');
  }
 
@@ -376,3 +376,12 @@ console.log('R377: atalho curto, linha única, rolagem e tokens de tema PASS');
 // R381 - separation of search and quick filters, mobile only.
 assert.match(catalog,/margin:'var\(--r381-before-gap,6px\) 0 var\(--r377-after-gap,10px\)'/);
 assert.match(fs.readFileSync('mobile-foundation-v932860.css','utf8'),/--r381-before-gap:6px/);
+
+// R384 — telemetry is read-only outside the measured rotation, and mobile legacy guards are local.
+const rotationSource=index.match(/<script id="radar-rotation-r384">([\s\S]*?)<\/script>/)[1];
+new vm.Script(rotationSource);
+assert.match(rotationSource,/skipLegacyCatalog/);
+assert.match(rotationSource,/const quietMs=400,maxMs=3500/);
+assert.match(foundation,/data-r384-rotation/);
+assert.match(fs.readFileSync('app-previa-financeira-v932-9-5.js','utf8'),/forceCardsAfterResizeR384/);
+console.log('R384: rotation telemetry, technical panel and legacy resize guards PASS');

@@ -11056,7 +11056,7 @@ document.addEventListener('DOMContentLoaded', function(){
     };
   }catch(e){console.warn('Não foi possível acoplar renderização mobile:',e);}
 
-  window.addEventListener('resize',()=>applyViewMode(localStorage.getItem('fundMobileView')));
+  window.addEventListener('resize',()=>{if(!window.__radarRotationR384?.skipLegacyCatalog())applyViewMode(localStorage.getItem('fundMobileView'));});
 })();
 (function(){
   'use strict';
@@ -14669,8 +14669,9 @@ async function sharePainelMercado(){
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true});
   else init();
-  window.addEventListener('resize',()=>setTimeout(forceCards,80),{passive:true});
-  window.addEventListener('orientationchange',()=>setTimeout(forceCards,180),{passive:true});
+  const forceCardsAfterResizeR384=delay=>{if(!window.__radarRotationR384?.skipLegacyCatalog())setTimeout(()=>{if(!window.__radarRotationR384?.skipLegacyCatalog())forceCards();},delay);};
+  window.addEventListener('resize',()=>forceCardsAfterResizeR384(80),{passive:true});
+  window.addEventListener('orientationchange',()=>forceCardsAfterResizeR384(180),{passive:true});
   document.addEventListener('input',function(ev){
     if(ev.target && (ev.target.id==='searchInput' || ev.target.id==='gfbSearch')){
       setTimeout(forceCards,340);
@@ -15214,10 +15215,11 @@ async function sharePainelMercado(){
   document.addEventListener('input',ev=>{
     if(ev.target && (ev.target.id==='searchInput' || ev.target.id==='gfbSearch')) setTimeout(()=>applyMode(getMode()),360);
   },true);
-  window.addEventListener('resize',()=>setTimeout(()=>applyMode(getMode()),160),{passive:true});
-  window.addEventListener('orientationchange',()=>setTimeout(()=>applyMode(getMode()),260),{passive:true});
+  const applyModeAfterResizeR384=delay=>{if(!window.__radarRotationR384?.skipLegacyCatalog())setTimeout(()=>{if(!window.__radarRotationR384?.skipLegacyCatalog())applyMode(getMode());},delay);};
+  window.addEventListener('resize',()=>applyModeAfterResizeR384(160),{passive:true});
+  window.addEventListener('orientationchange',()=>applyModeAfterResizeR384(260),{passive:true});
   // O adaptador atual não precisa reconstruir o catálogo a cada 1,8 s.
-  setInterval(()=>{ if(isMobile()) { ensureToggle(); if(document.documentElement.dataset.v875View!=='catalogo')applyMode(getMode()); } },1800);
+  setInterval(()=>{ if(isMobile()) { ensureToggle(); if(document.documentElement.dataset.v875View!=='catalogo'&&!window.__radarRotationR384?.skipLegacyCatalog())applyMode(getMode()); } },1800);
 })();
 
 /* Build UI: ELTAUM_BUSCA_SCROLL_RESULTADOS_20260605_v46 */

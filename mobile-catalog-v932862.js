@@ -1908,7 +1908,7 @@ function init(){
  document.addEventListener('click',e=>{if(active()&&e.target.id!=='searchInput')schedule();});
  document.addEventListener('elton:fund-cards-rendered',enable);
  window.addEventListener('pageshow',()=>{enable();syncCompareCount();if(active()){mc122InitSort();mc122ScheduleSticky();}});
- let r345Width=window.innerWidth;window.addEventListener('resize',()=>{const width=window.innerWidth;if(width!==r345Width){r345Width=width;schedule();}},{passive:true});
+ let r345Width=window.innerWidth;window.addEventListener('resize',()=>{const width=window.innerWidth;if(width!==r345Width){r345Width=width;if(active())schedule();}},{passive:true});
  window.addEventListener('load',enable,{once:true});
  enable();root.setAttribute('data-r332-catalog-init','');
 }
