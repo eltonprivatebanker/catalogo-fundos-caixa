@@ -45,7 +45,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   await p.waitForFunction(()=>document.querySelectorAll('#mobileFundCards > .fund-card-mobile-v26').length===7&&perPage===10);
   assert.equal(await p.locator('#mc870Pager').isVisible(),false);
   assert.equal(await p.locator('#mc121PageControl').isVisible(),false);
-  const ops=await p.locator('.mc120Row .r380-operations').first().evaluate(group=>({labels:[...group.children].map(m=>m.textContent),ys:[...group.children].map(m=>m.getBoundingClientRect().y),color:[...group.children].map(m=>getComputedStyle(m).color),theme:getComputedStyle(group).getPropertyValue('--radar-text').trim()}));
+  const ops=await p.locator('.mc120Row .r380-operations').filter({has:p.locator('.mc135AutoMark')}).first().evaluate(group=>({labels:[...group.children].map(m=>m.textContent),ys:[...group.children].map(m=>m.getBoundingClientRect().y),color:[...group.children].map(m=>getComputedStyle(m).color),theme:getComputedStyle(group).getPropertyValue('--radar-text').trim()}));
   assert.equal(ops.labels.length,2,JSON.stringify(ops));assert.ok(ops.ys[0]===ops.ys[1],JSON.stringify(ops));
   assert.equal(ops.color[0],ops.color[1],JSON.stringify(ops));
   console.log('R380 7 fundos sem paginação; indicações alinhadas',JSON.stringify(ops));
