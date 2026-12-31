@@ -144,8 +144,22 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    for(const content of [...cssFiles,...[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).filter(s=>/mr889Sheet|mr889-sheet|mr893|mr323|r323-filter|mr-row|mr-columns/.test(s))])await p.addStyleTag({content});
    await p.addScriptTag({content:rankSource});
    await p.waitForSelector('#mr887');
+   // R372 — status follows actual date control and remains visible if it does not exist yet.
+   await p.evaluate(()=>{const header=document.createElement('header');header.id='mf860Header';document.body.prepend(header);const source=document.createElement('div');source.id='desktopNavUpdateBoxV730';source.style.display='none';source.innerHTML='<span class="v9328a-base-notice">Em conferência</span>';document.body.append(source);});
+   await p.addScriptTag({content:index.match(/<script id="radar-mobile-commercial-context-r256">([\s\S]*?)<\/script>/)[1]});
+   await p.waitForSelector('#r372RankStatus.r372-rank-status-fallback');
+   assert.equal(await p.locator('#r372RankStatus').textContent(),'Em conferência');
+   await p.evaluate(()=>{const date=document.createElement('button');date.className='mr131-date-trigger';date.innerHTML='<span>24/12/2026</span><span class="mr131-date-chevron"></span>';document.getElementById('mf860Header').append(date);});
+   await p.waitForSelector('#mf860Header .mr131-date-trigger>#r372RankStatus');
+   assert.equal(await p.locator('#mr887 .r256-context').count(),0);
+   assert.equal(await p.locator('.mr131-date-trigger').getAttribute('aria-describedby'),'r372RankStatus');
+   await p.evaluate(()=>document.querySelector('.v9328a-base-notice').textContent='Base anterior em conferência');
+   await p.waitForFunction(()=>document.getElementById('r372RankStatus').textContent==='Base anterior em conferência');
    for(const [name,pref] of presets){
     await p.evaluate(({props,dataset})=>{const r=document.documentElement;Object.assign(r.dataset,dataset);for(const [k,v] of Object.entries(props))r.style.setProperty(k,v,'important');},tokens(pref));
+    assert.equal(await p.locator('.mr893-main-filters .mr-field>.mr-label').count(),0);
+    assert.equal(await p.locator('.mr893-main-filters .mr889-trigger').first().textContent(),'Todas as categorias');
+    assert.ok(await p.locator('#r372RankStatus').isVisible());
     await p.locator('.mr893-extra').click();
     const a=p.locator('#mr893Advanced');await a.waitFor({state:'visible'});
     const st=await a.evaluate(e=>{const buttons=[...e.querySelectorAll('footer button')],r=e.getBoundingClientRect();return {width:r.width,height:r.height,buttons:buttons.map(b=>({width:b.getBoundingClientRect().width,height:b.getBoundingClientRect().height,top:getComputedStyle(b,'::before').top,content:getComputedStyle(b,'::before').content})),overflow:e.scrollWidth>e.clientWidth+1};});
@@ -203,6 +217,11 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
       const rect=n=>n.getBoundingClientRect();const head=[...e.querySelectorAll('.mr-columns .mr208-col')].map(n=>rect(n).right);
       return {head,rows:[...e.querySelectorAll('.mr-row')].map(r=>({right:[...r.querySelectorAll('.mr-val,.mr208-cdi')].map(n=>rect(n).right),height:rect(r).height,overflow:r.scrollWidth>r.clientWidth+1})),overflow:e.scrollWidth>e.clientWidth+1,medals:e.querySelectorAll('.mr-pos[role="img"]').length};
      });
+     const info=p.getByRole('button',{name:'Informações e metodologia do ranking'}),note=p.locator('#r195EligibilityNote');
+     assert.equal(await info.getAttribute('aria-expanded'),'false');assert.equal(await note.isVisible(),false);
+     assert.ok((await info.boundingBox()).height>=44);await info.click();assert.equal(await note.isVisible(),true);
+     assert.match(await note.innerText(),/% CDI =/);assert.match(await note.innerText(),/Fonte: CVM/);
+     await info.click();assert.equal(await note.isVisible(),false);assert.doesNotMatch(await p.locator('.mr-board>.mr-footer').innerText(),/% CDI =/);
      assert.equal(g.rows.length,3);assert.equal(g.medals,view==='geral'?3:0);
      assert.ok(!g.overflow&&g.rows.every(r=>!r.overflow&&r.height>=44&&r.right.every((x,j)=>Math.abs(x-g.head[j])<=1)),JSON.stringify({name,width,view,g}));
     }

@@ -6,7 +6,7 @@
 <meta content="#0a0e17" name="theme-color"/>
 <!-- R342: discover mobile-only startup assets before parsing the large legacy document. -->
 <script id="radar-preload-mobile-core-r342">(()=>{if(!matchMedia("(max-width:820px)").matches)return;const q=new URLSearchParams(location.search);if(q.get("contingencia")==="tecnica")return;for(const href of ["publicacao-seletiva-v934-1.js?v=9370","app-previa-financeira-v932-9-5.js?v=R358-D58"]){const l=document.createElement("link");l.rel="preload";l.as="script";l.href=href;document.head.append(l)}})();</script>
-<link rel="preload" as="style" href="mobile-foundation-v932860.css?v=R370" media="(max-width:820px)">
+<link rel="preload" as="style" href="mobile-foundation-v932860.css?v=R372" media="(max-width:820px)">
 <link rel="preload" as="style" href="mobile-home-v932861.css?v=932874" media="(max-width:820px)">
 <link rel="preload" as="style" href="mobile-catalog-v932862.css?v=R351" media="(max-width:820px)">
 <link rel="preload" as="script" href="mobile-foundation-r306.js?v=R367" media="(max-width:820px)">
@@ -14110,7 +14110,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 
 <!-- V932.8.60: camada mobile independente; desktop continua V932.8.59. -->
-<link rel="stylesheet" href="mobile-foundation-v932860.css?v=R370" media="(max-width:820px)">
+<link rel="stylesheet" href="mobile-foundation-v932860.css?v=R372" media="(max-width:820px)">
 <link rel="stylesheet" href="mobile-home-v932861.css?v=932874" media="(max-width:820px)">
 <script id="mobile-foundation-loader-v932860">
 (function(){
@@ -15189,7 +15189,7 @@ function mr208CdiCell(row,period){const n=mr208Cdi(row,period);const cell=el('sp
 function change(){const shared=window.__mobileExclusionsV9328117.catalog;const changed=shared.mono!==state.mono||shared.fmp!==state.fmp;shared.mono=state.mono;shared.fmp=state.fmp;visibleCount=10;lastKey='';syncControls();schedule();if(changed)window.dispatchEvent(new Event('mobile-exclusions-v9328119'));}
 function segment(key,options){const wrap=el('div','mr-seg');fields[key]={options,buttons:[]};for(const [v,label] of options){const b=button(label,()=>{state[key]=v;change();});fields[key].buttons.push([v,b]);wrap.append(b);}return wrap;}
 function choices(key,title,options,multi=false,searchable=false){
- const wrap=el('div','mr-field');const label=el('span','mr-label',title);wrap.append(label);
+ const wrap=el('div','mr-field');if(key!=='categories'){const label=el('span','mr-label',title);wrap.append(label);}
  const trigger=button('',()=>openSheet(key));trigger.className='mr889-trigger';trigger.setAttribute('aria-haspopup','dialog');trigger.setAttribute('aria-expanded','false');
  trigger.setAttribute('aria-controls','mr889Sheet');wrap.append(trigger);
  fields[key]={options,multi,title,trigger,searchable};paint(key);return wrap;
@@ -15213,7 +15213,7 @@ function paint(key){
  const f=fields[key];if(!f?.trigger)return;
  const values=r323Values(key);
  const selected=f.multi?values[key]:[values[key]];
- const text=f.multi?selected.length?selected.length===1?(f.options.find(x=>x[0]===selected[0])?.[1]||'1 selecionado'):selected.length+' selecionados':'Todas':f.options.find(x=>x[0]===values[key])?.[1]||'Todos';
+ const text=f.multi?selected.length?selected.length===1?(f.options.find(x=>x[0]===selected[0])?.[1]||'1 selecionado'):selected.length+' selecionados':key==='categories'?'Todas as categorias':'Todas':f.options.find(x=>x[0]===values[key])?.[1]||'Todos';
  f.trigger.textContent=text;f.trigger.setAttribute('aria-label',f.title+': '+text);
 }
 function fold(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
@@ -15456,16 +15456,19 @@ function render(snapshot){
  results.dataset.mr894View=state.view;
  results.replaceChildren();const header=el('div','mr-board-head');
  const count=s.total+(leaders?(s.total===1?' categoria':' categorias'):negative?(s.total===1?' fundo com retorno negativo':' fundos com retorno negativo'):(s.total===1?' fundo elegível':' fundos elegíveis'));
- const explain=s.loaded&&!s.invalid&&!leaders;
  const meta=el('p','mr-meta',labels[state.period]+' · '+count);
  header.append(el('h3','',labels[state.view]),meta);
- if(explain){
-  const note=el('p','r194-eligibility','O ranking considera a data-base, o período e os filtros selecionados. Exige retorno disponível e histórico elegível. '+(negative?'Maiores quedas inclui somente retornos inferiores a zero, da maior perda para a menor.':'Ranking geral ordena os retornos do maior para o menor.'));
-  note.id='r195EligibilityNote';note.hidden=true;
-  const info=button('ⓘ',()=>{note.hidden=!note.hidden;info.setAttribute('aria-expanded',String(!note.hidden));});
-  info.className='r195-eligibility-btn';info.setAttribute('aria-label','Entenda os critérios de elegibilidade');info.setAttribute('aria-controls',note.id);info.setAttribute('aria-expanded','false');
-  meta.append(info);header.append(note);
- }results.append(header);
+ const note=el('div','r194-eligibility');
+ note.id='r195EligibilityNote';note.hidden=true;
+ const order=negative?'Somente retornos inferiores a zero, da maior perda para a menor.':leaders?'O fundo com maior retorno de cada categoria elegível.':'Fundos elegíveis ordenados do maior para o menor retorno.';
+ note.append(el('p','','O ranking considera a data-base, o período e os filtros selecionados. Exige retorno disponível e histórico elegível. '+order),
+  el('p','','% CDI = retorno do fundo ÷ CDI acumulado na mesma janela e data-base × 100. Com CDI positivo, um retorno negativo produz % CDI negativo; não é perda adicional. — indica dado indisponível.'),
+  el('p','','Fonte: CVM.'));
+ if(s.excluded)note.append(el('p','',s.excluded+(s.excluded===1?' fundo sem histórico completo no período.':' fundos sem histórico completo no período.')));
+ const moreInfo=button('Fontes e metodologia',()=>document.querySelector('#mf860Header .mf138-info')?.click());moreInfo.className='r372-method-more';note.append(moreInfo);
+ const info=button('ⓘ',()=>{note.hidden=!note.hidden;info.setAttribute('aria-expanded',String(!note.hidden));});
+ info.className='r195-eligibility-btn';info.setAttribute('aria-label','Informações e metodologia do ranking');info.setAttribute('aria-controls',note.id);info.setAttribute('aria-expanded','false');
+ header.append(info,note);results.append(header);
  if(!s.loaded||s.invalid||!list.length){results.append(el('p','mr-footer',!s.loaded?'Carregando base de fundos…':s.invalid?'Revise os filtros selecionados.':negative?'Nenhum fundo com retorno negativo para os filtros selecionados.':'Nenhum fundo elegível para os filtros selecionados.'));}
  else{
  const columns=el('div','mr-columns');const returnHead=el('span','mr208-col','Retorno');returnHead.title='Rentabilidade · '+labels[s.period];const cdiHead=el('span','mr208-col','% CDI');cdiHead.title='Percentual do CDI no mesmo período e data-base';columns.append(el('span','','Fundo'),returnHead,cdiHead);results.append(columns);
@@ -15496,9 +15499,9 @@ function render(snapshot){
   if(visibleCount>10){const less=button('Recolher',ev=>mr186ResizeList(10,ev));less.className='mr895-less';less.setAttribute('aria-label','Recolher lista');actions.append(less);}
   if(s.rows.length>10){const top=button('↑ Voltar ao topo',()=>document.getElementById('topo')?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));top.className='mr186-top';top.title='Voltar ao topo';top.setAttribute('aria-label','Voltar ao topo do ranking');actions.append(top);}if(actions.childElementCount)foot.append(actions);
  }
- if(s.excluded)foot.append(el('p','mr-note',s.excluded+(s.excluded===1?' fundo sem histórico completo no período.':' fundos sem histórico completo no período.')));
+ // R372: exclusions are described in the on-demand methodology panel.
  if(state.universe==='abertos')foot.append(el('p','mr-note','Captação: cadastro histórico; confirme vigência na fonte oficial.'));
- foot.append(el('p','mr-note','% CDI = retorno do fundo ÷ CDI acumulado na mesma janela e data-base × 100. Com CDI positivo, um retorno negativo produz % CDI negativo; não é perda adicional. — indica dado indisponível.'));foot.append(el('p','mr-note','Rentabilidade histórica não garante resultados futuros.'));results.append(foot);
+ foot.append(el('p','mr-note r372-legal','Rentabilidade passada não garante resultados futuros.'));results.append(foot);
  high.replaceChildren();
  function metric(label,value){const line=el('div','mr-summary-row'),left=el('div');left.append(el('p','mr-label',label));line.append(left,el('strong','mr-val',value));high.append(line);}
  function highlight(label,entry){const line=el('div','mr-summary-row'),left=el('div');left.append(el('p','mr-label',label+' · '+labels[state.period]),el('strong','',entry?name(entry.row):'—'));line.append(left,val(entry?.value));high.append(line);}
@@ -23429,16 +23432,30 @@ html[data-mobile-catalog-v932862] body #mobileFundCards .r256-official-page{colo
 (function(){
 'use strict';
 const mq=matchMedia('(max-width:820px)'),root=document.documentElement;
-let ctx,critical,queued=false;
+let ctx,critical,rankStatus,queued=false;
 function schedule(){if(!queued){queued=true;requestAnimationFrame(sync);}}
 function sync(){
  queued=false;const route=root.dataset.v875View;
- if(!mq.matches||!root.hasAttribute('data-mobile-foundation-v932860')){ctx?.remove();critical?.remove();root.removeAttribute('data-r-mobile-coverage');return;}
+ if(!mq.matches||!root.hasAttribute('data-mobile-foundation-v932860')){ctx?.remove();critical?.remove();rankStatus?.remove();root.removeAttribute('data-r-mobile-coverage');return;}
  const header=document.getElementById('mf860Header');if(!header)return;
  if(!critical){critical=document.createElement('div');critical.id='r256CriticalStatus';}
  if(!critical.isConnected)header.after(critical);
+ if(route!=='rankings')rankStatus?.remove();
  if(!['catalogo','rankings','comparador'].includes(route)){ctx?.remove();root.removeAttribute('data-r-mobile-coverage');return;}
  const target=route==='catalogo'?document.getElementById('fundFilterShell'):route==='rankings'?document.querySelector('#mr887 .mr893-filters'):document.getElementById('radarQuickCompareR229');
+ if(route==='rankings'){
+  ctx?.remove();root.removeAttribute('data-r-mobile-coverage');
+  const dateControl=header.querySelector('.mr131-date-trigger');
+  if(!rankStatus){rankStatus=document.createElement('span');rankStatus.id='r372RankStatus';rankStatus.setAttribute('role','status');}
+  const status=document.querySelector('#desktopNavUpdateBoxV730 .v9328a-base-notice')?.textContent.trim()||'Em conferência';
+  if(rankStatus.textContent!==status)rankStatus.textContent=status;
+  const destination=dateControl||target||critical;
+  const cls=dateControl?'r372-rank-date-status':'r372-rank-status-fallback';
+  if(rankStatus.className!==cls)rankStatus.className=cls;
+  if(rankStatus.parentElement!==destination)destination.append(rankStatus);
+  if(dateControl&&dateControl.getAttribute('aria-describedby')!==rankStatus.id)dateControl.setAttribute('aria-describedby',rankStatus.id);
+  return;
+ }
  if(!ctx){ctx=document.createElement('div');ctx.className='r256-context';const button=document.createElement('button');button.type='button';button.addEventListener('click',()=>{const coverage=ctx.dataset.route==='catalogo'?ctx.querySelector('details[data-kind="coverage"]'):null;if(coverage){coverage.open=!coverage.open;}else document.querySelector('#mf860Header .mf138-info')?.click();});const state=document.createElement('span');state.className='r256-state';ctx.append(button,state);}
  const date=(document.getElementById('v93283HomeDate')||document.getElementById('cvmBaseDateV929'))?.textContent.trim()||'—';
  const audit=window.__V9352_QUOTE_AUDIT__,latest=Object.keys(audit?.referencias||{}).sort().at(-1);
@@ -23478,7 +23495,7 @@ function sync(){
 }
 function init(){
  new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['data-v875-view','data-mobile-foundation-v932860']});
- new MutationObserver(records=>{if(!mq.matches)return;for(const rec of records){if(rec.target===ctx||ctx?.contains(rec.target))continue;if((rec.target.nodeType===1?rec.target:rec.target.parentElement)?.closest('#comparWorkspaceSelectedV723,#v9352Coverage')){schedule();return;}if((rec.target.nodeType===1?rec.target:rec.target.parentElement)?.closest('#v93283HomeDate,#cvmBaseDateV929,#desktopNavUpdateBoxV730 .v9328a-base-notice')){schedule();return;}if([...rec.addedNodes,...rec.removedNodes].some(n=>n.nodeType===1&&(n.matches('#mf860Header,#fundFilterShell,#mr887,#radarQuickCompareR229,#v93283HomeDate,#cvmBaseDateV929,#v9352Coverage,#comparWorkspaceSelectedV723')||n.querySelector('#mf860Header,#fundFilterShell,#mr887,#radarQuickCompareR229,#v93283HomeDate,#cvmBaseDateV929,#v9352Coverage,#comparWorkspaceSelectedV723')))){schedule();return;}}}).observe(document.body,{childList:true,subtree:true,characterData:true});
+ new MutationObserver(records=>{if(!mq.matches)return;for(const rec of records){if(rec.target===ctx||ctx?.contains(rec.target)||rec.target===rankStatus||rankStatus?.contains(rec.target))continue;if((rec.target.nodeType===1?rec.target:rec.target.parentElement)?.closest('#comparWorkspaceSelectedV723,#v9352Coverage')){schedule();return;}if((rec.target.nodeType===1?rec.target:rec.target.parentElement)?.closest('#v93283HomeDate,#cvmBaseDateV929,#desktopNavUpdateBoxV730 .v9328a-base-notice')){schedule();return;}if([...rec.addedNodes,...rec.removedNodes].some(n=>n.nodeType===1&&(n.matches('#mf860Header,.mr131-date-trigger,#fundFilterShell,#mr887,#radarQuickCompareR229,#v93283HomeDate,#cvmBaseDateV929,#v9352Coverage,#comparWorkspaceSelectedV723')||n.querySelector('#mf860Header,.mr131-date-trigger,#fundFilterShell,#mr887,#radarQuickCompareR229,#v93283HomeDate,#cvmBaseDateV929,#v9352Coverage,#comparWorkspaceSelectedV723')))){schedule();return;}}}).observe(document.body,{childList:true,subtree:true,characterData:true});
  mq.addEventListener('change',schedule);window.addEventListener('pageshow',schedule);window.addEventListener('ranking-mobile-data-v932892',schedule);window.addEventListener('load',schedule,{once:true});schedule();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();

@@ -24,11 +24,14 @@ for(const period of ['mes','ano','12m'])for(const [view,title,data,count] of [['
  assert.equal(find(results,n=>n.className==='mr-row').length,data.length);
  assert.equal(find(results,n=>n.className==='mr-pos').length,view==='lideres'?0:data.length);
  assert.equal(find(results,n=>n.className==='mr-pos'&&!!n.innerHTML).length,view==='geral'?3:0);
- assert.match(results.textContent,/não é perda adicional/);
+ const method=find(results,n=>n.className==='r194-eligibility')[0],info=find(results,n=>n.className==='r195-eligibility-btn')[0],footer=find(results,n=>n.className==='mr-footer').at(-1);
+ assert.equal(method.hidden,true);assert.equal(info.attributes['aria-expanded'],'false');assert.match(method.textContent,/não é perda adicional/);assert.match(method.textContent,/Fonte: CVM/);
+ assert.doesNotMatch(footer.textContent,/% CDI =/);assert.match(footer.textContent,/Rentabilidade passada/);
+ info.click();assert.equal(method.hidden,false);assert.equal(info.attributes['aria-expanded'],'true');info.click();assert.equal(method.hidden,true);
 }
 ui.state.view='negativos';ui.render(snap([]));assert.match(results.textContent,/Nenhum fundo com retorno negativo/);
 assert.match(script,/\['lideres','Por categoria'\]/);assert.match(script,/state\.view=view;state\.period=period/);
-assert.equal((html.match(/mobile-foundation-v932860\.css\?v=R370/g)||[]).length,2);
+assert.equal((html.match(/mobile-foundation-v932860\.css\?v=R372/g)||[]).length,2);
 const layer=extract(css,'@layer radarMobileRankingR337','/* R338');
 assert.match(layer,/@media\(max-width:820px\)/);assert.match(layer,/font-variant-numeric:tabular-nums/);assert.match(layer,/grid-template-columns:20px minmax\(0,1fr\) var\(--mds-rank-return\) var\(--mds-rank-cdi\)/);assert.match(layer,/grid-template-columns:minmax\(0,1fr\) var\(--mds-rank-return\) var\(--mds-rank-cdi\)/);
 assert.match(layer,/min-height:44px/);assert(!/#(?:[0-9a-f]{6})\b/i.test(layer));
