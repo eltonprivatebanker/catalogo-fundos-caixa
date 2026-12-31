@@ -1,7 +1,7 @@
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 (async()=>{
- const browser=await chromium.launch({channel:'chrome',headless:true});
+ const browser=await chromium.launch({...(process.env.RADAR_CHROME_PATH?{executablePath:process.env.RADAR_CHROME_PATH}:{channel:'chrome'}),headless:true});
  try{
   const p=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'});
   await p.addInitScript(()=>{localStorage.setItem('catalogo-caixa-mobile-view-v1','lista');localStorage.setItem('radar-mobile-appearance-v1',JSON.stringify({base:'classic',surface:'classic',accent:'classicBlue',density:'balanced'}));});
@@ -55,6 +55,17 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   await p.locator('.ra198-technical-toggle').click();
   await p.locator('[data-r384-rotation="time"]').waitFor();
   assert.match(await p.locator('[data-r384-rotation="time"] strong').innerText(),/\d+ ms/);
+  assert.match(await p.locator('[data-r384-rotation="direction"] strong').innerText(),/horizontal.*vertical/);
+  for(const route of ['catalogo','comparador','rankings','mercado']){
+   const value=await p.locator('[data-r384-rotation="route-'+route+'"] strong').innerText();
+   assert.match(value,/ ms.* \/ .*ms/,route+' '+value);
+  }
+  // Keep the technical panel open during a fresh rotation: it must update without reopening.
+  await p.setViewportSize({width:699,height:330});
+  await p.waitForFunction(()=>window.__radarRotationR384.snapshot()?.to.w===699&&!window.__radarRotationR384.snapshot()?.pending,{},{timeout:15000});
+  assert.match(await p.locator('[data-r384-rotation="direction"] strong').innerText(),/vertical.*horizontal/);
+  await p.setViewportSize({width:360,height:699});
+  await p.waitForFunction(()=>window.__radarRotationR384.snapshot()?.to.w===360&&!window.__radarRotationR384.snapshot()?.pending,{},{timeout:15000});
   assert.match(await p.locator('[data-r384-rotation="direction"] strong').innerText(),/horizontal.*vertical/);
   console.log('R384 4 abas, estados, retorno de viewport e painel técnico PASS');
  }finally{await browser.close();}

@@ -20,7 +20,7 @@
 (() => {
   'use strict';
 
-  const ORIGINAL_V845_URL = 'https://cdn.jsdelivr.net/gh/eltonprivatebanker/catalogo-fundos-caixa@dab771a588e5d2b4b0cbf08a572d2691446db78e/catalog-detail-v845.js';
+  const ORIGINAL_V845_URL = './catalog-detail-original-r386.js?v=R386';
   const FLAG = '__CATALOG_ADMIN_FEE_NATIVE_V867__';
 
   function formatFeeV867(value) {

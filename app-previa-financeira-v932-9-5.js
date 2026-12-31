@@ -17544,18 +17544,19 @@ async function sharePainelMercado(){
 
       const title = qs('#sec-dolar .dolar-chart-title');
       if(title && isMobile()){
-        title.textContent = 'Histórico PTAX';
+        if(title.textContent !== 'Histórico PTAX') title.textContent = 'Histórico PTAX';
       }
 
       const chartSub = qs('#dolar-chart-sub');
       if(chartSub && isMobile()){
-        chartSub.textContent = chartSub.textContent || 'Série histórica do dólar PTAX';
+        if(!chartSub.textContent) chartSub.textContent = 'Série histórica do dólar PTAX';
       }
 
       const chartBtn = qs('#dolarChartToggle');
       if(chartBtn && isMobile()){
         const expanded = chartBtn.getAttribute('aria-expanded') === 'true';
-        chartBtn.textContent = expanded ? 'Ocultar' : 'Abrir gráfico';
+        const label=expanded ? 'Ocultar' : 'Abrir gráfico';
+        if(chartBtn.textContent!==label)chartBtn.textContent=label;
       }
 
       const toggle = qs('#dolarTimelineToggle');
@@ -17641,7 +17642,7 @@ async function sharePainelMercado(){
       row.parentElement.insertBefore(hint, row);
     }else{
       const span = hint.querySelector('span');
-      if(span) span.textContent = text;
+      if(span && span.textContent !== text) span.textContent = text;
     }
     return hint;
   }
@@ -17684,6 +17685,8 @@ async function sharePainelMercado(){
       if(sec) sec.classList.add('dolar-mobile-scroll-hint-v99');
 
       if(!isMobile()) return;
+      const root=document.documentElement;
+      if(root.hasAttribute('data-mobile-foundation-v932860') && (root.dataset.v875View!=='mercado'||root.dataset.v875Market!=='dolar'||root.dataset.fxReadyV932853==='true'))return;
 
       const kpiRow = qs('#sec-dolar .dolar-kpi-row');
       const monthRow = qs('#sec-dolar .dolar-compact-card .dolar-months');
@@ -17727,6 +17730,7 @@ async function sharePainelMercado(){
   setTimeout(normalizePtaxScrollHintsV99,1600);
   setTimeout(normalizePtaxScrollHintsV99,3000);
 
+  new MutationObserver(()=>{const root=document.documentElement;if(root.dataset.v875View==='mercado'&&root.dataset.v875Market==='dolar')requestAnimationFrame(normalizePtaxScrollHintsV99);}).observe(document.documentElement,{attributes:true,attributeFilter:['data-v875-view','data-v875-market','data-fx-ready-v932853']});
   window.__ELTAUM_MOBILE_PTAX_SCROLL_HINT_V99__ = {sync:normalizePtaxScrollHintsV99};
 })();
 
