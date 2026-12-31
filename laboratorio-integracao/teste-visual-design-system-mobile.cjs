@@ -948,13 +948,14 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
     await p.evaluate(({props,dataset})=>{const r=document.documentElement;Object.assign(r.dataset,dataset);for(const [k,v] of Object.entries(props))r.style.setProperty(k,v,'important');},tokens(pref));
     const trigger=p.locator('#r373Hours');
     const geometry=await p.locator('#mc862Toolbar').evaluate(row=>{
-     const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,width:r.width,height:r.height,radius:getComputedStyle(e).borderRadius,nowrap:getComputedStyle(e).whiteSpace};};
+     const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,width:r.width,height:r.height,radius:getComputedStyle(e).borderRadius,nowrap:getComputedStyle(e).whiteSpace,face:e.matches('#mc862Toggle,#mc135Auto')?{top:getComputedStyle(e,'::before').top,bottom:getComputedStyle(e,'::before').bottom}:null};};
      return {row:rect(row),buttons:[...row.querySelectorAll(':scope > button')].map(rect),scroll:row.scrollWidth-row.clientWidth,overflow:getComputedStyle(row).overflowX,gap:getComputedStyle(row).gap};
     });
     const {buttons}=geometry;
     assert.equal(buttons.length,3);assert.ok(buttons.every(b=>b.height===44&&b.radius===buttons[0].radius&&b.y===buttons[0].y&&b.nowrap==='nowrap'),name+' '+width+' '+JSON.stringify(geometry));
     assert.ok(buttons.slice(1).every((b,i)=>Math.abs(b.x-buttons[i].right-6)<=1),name+' '+width+' gap');
     assert.equal(geometry.overflow,'auto');
+    assert.ok(buttons.slice(0,2).every(b=>b.face?.top==='0px'&&b.face?.bottom==='0px'),name+' '+width+' face '+JSON.stringify(geometry));
     if(width>=360)assert.ok(geometry.scroll<=1,name+' '+width+' overflow '+JSON.stringify(geometry));
     assert.equal((await trigger.innerText()).trim(),'Até 18h');
     const contrastCheck=async loading=>{

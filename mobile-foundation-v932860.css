@@ -361,3 +361,12 @@
 }
 
 @media(min-width:821px){#r373Hours,.r373-hour-mark{display:none!important;}}
+
+/* R380 — compact operational labels, Catalog mobile only. */
+@media(max-width:820px){
+ html[data-mobile-catalog-v932862][data-v875-view="catalogo"] #mobileFundCards .r380-operations{
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:2px 6px!important;
+  width:100%!important;min-width:0!important;max-width:100%!important;
+ }
+ html[data-mobile-catalog-v932862][data-v875-view="catalogo"] #mobileFundCards .r380-operations:empty{display:none!important;}
+}
