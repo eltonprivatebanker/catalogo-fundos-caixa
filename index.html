@@ -10390,6 +10390,7 @@ html[data-radar-native] .radar-ref{display:block!important;white-space:nowrap;fo
     return {tab:tab,rows:rows};
   }
   function enforce(){
+    if(document.documentElement.hasAttribute('data-mobile-foundation-v932860'))return;
     var tab=currentTab();
     if(!['indicadores','comparar','selic','poupanca','dolar'].includes(tab))return;
     var nodes=getNodes(),want=expected(tab);
@@ -10414,7 +10415,7 @@ html[data-radar-native] .radar-ref{display:block!important;white-space:nowrap;fo
     }
   }
   function schedule(){
-    if(frame)return;
+    if(frame||document.documentElement.hasAttribute('data-mobile-foundation-v932860'))return;
     frame=requestAnimationFrame(function(){frame=0;enforce();});
   }
   observer=new MutationObserver(schedule);
@@ -10966,6 +10967,7 @@ function options(){
 
 /* V911: geometria do catálogo depende só da largura real; painel nunca participa do fluxo. */
 function syncStrategyGeometry(){
+ if(document.documentElement.hasAttribute('data-mobile-foundation-v932860')&&document.documentElement.hasAttribute('data-mobile-catalog-v932862'))return;
  const root=$('sec-fundos');if(!root)return;
  const style=getComputedStyle(root);
  const width=root.clientWidth-(parseFloat(style.paddingLeft)||0)-(parseFloat(style.paddingRight)||0);
@@ -11805,7 +11807,7 @@ function initialGateV9293(){
 }
 let queued=false;
 let geometryBusyV9294=false;
-function commitGeometryV9294(d){if(geometryBusyV9294)return;geometryBusyV9294=true;try{window.__catalogDecorateApplicationV9294?.();window.__catalogPolishMetadataV9294?.();table(typeof d==='string'?d:cvmDate());if(window.__desktopD06Active?.()||$('tableBody')?.querySelector('.fundo-identificacao-d16'))window.__catalogSyncDesktopCodesV9294?.();fitTableV9291();initialGateV9293()}finally{geometryBusyV9294=false}}
+function commitGeometryV9294(d){if(geometryBusyV9294||(root.hasAttribute('data-mobile-foundation-v932860')&&root.hasAttribute('data-mobile-catalog-v932862')))return;geometryBusyV9294=true;try{window.__catalogDecorateApplicationV9294?.();window.__catalogPolishMetadataV9294?.();table(typeof d==='string'?d:cvmDate());if(window.__desktopD06Active?.()||$('tableBody')?.querySelector('.fundo-identificacao-d16'))window.__catalogSyncDesktopCodesV9294?.();fitTableV9291();initialGateV9293()}finally{geometryBusyV9294=false}}
 window.__catalogCommitGeometryV9294=commitGeometryV9294;
 function update(){queued=false;const d=cvmDate();banner();navigation();kpi();text($('cvmBaseDateV929'),d||'Indisponível');text($('v93283HomeDate'),d||'Indisponível');commitGeometryV9294(d)}
 function schedule(){if(!queued){queued=true;requestAnimationFrame(update)}}

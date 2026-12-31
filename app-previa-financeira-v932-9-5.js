@@ -17730,7 +17730,7 @@ async function sharePainelMercado(){
   setTimeout(normalizePtaxScrollHintsV99,1600);
   setTimeout(normalizePtaxScrollHintsV99,3000);
 
-  new MutationObserver(()=>{const root=document.documentElement;if(root.dataset.v875View==='mercado'&&root.dataset.v875Market==='dolar')requestAnimationFrame(normalizePtaxScrollHintsV99);}).observe(document.documentElement,{attributes:true,attributeFilter:['data-v875-view','data-v875-market','data-fx-ready-v932853']});
+  new MutationObserver(()=>{const root=document.documentElement;if(root.hasAttribute('data-mobile-foundation-v932860')&&root.dataset.v875View==='mercado'&&root.dataset.v875Market==='dolar')requestAnimationFrame(normalizePtaxScrollHintsV99);}).observe(document.documentElement,{attributes:true,attributeFilter:['data-v875-view','data-v875-market','data-fx-ready-v932853']});
   window.__ELTAUM_MOBILE_PTAX_SCROLL_HINT_V99__ = {sync:normalizePtaxScrollHintsV99};
 })();
 
@@ -24470,6 +24470,7 @@ function openCdiAnalyticTableV274(){
     clearTimeout(window.__selicMobileV407ResizeT);
     window.__selicMobileV407ResizeT = setTimeout(function(){
       try{
+        if(document.documentElement.hasAttribute('data-mobile-foundation-v932860')&&(document.documentElement.dataset.v875View!=='mercado'||document.documentElement.dataset.v875Market!=='selic'))return;
         if(typeof econRenderTargetV378 === 'function') econRenderTargetV378('selic');
       }catch(e){}
     }, 180);
@@ -24622,14 +24623,17 @@ function openCdiAnalyticTableV274(){
 /* PATCH v427 — Juros e CDI: remove conflitos legados e fixa 3 cards */
 (function(){
   const BUILD = 'ELTAUM_RATES_HARD_THREE_v427';
-  let observerStarted = false;
+  let observerStarted = false, frameR386=0;
+  const modernR386=()=>document.documentElement.hasAttribute('data-mobile-foundation-v932860');
+  const ratesVisibleR386=()=>document.documentElement.dataset.v875View==='mercado'&&document.documentElement.dataset.v875Market==='selic';
 
   function setImportant(el, prop, val){
-    if(el) el.style.setProperty(prop, val, 'important');
+    if(el&&(el.style.getPropertyValue(prop)!==val||el.style.getPropertyPriority(prop)!=='important')) el.style.setProperty(prop, val, 'important');
   }
 
   function forceThreeCardsV427(){
     try{
+      if(observerStarted&&modernR386()&&!ratesVisibleR386())return;
       const root = document.documentElement;
       root.classList.add('mobile-v427','rates-hard-three-v427');
       root.classList.remove('mobile-rates-final-v352','mobile-v414','mobile-v413');
@@ -24700,9 +24704,14 @@ function openCdiAnalyticTableV274(){
           document.getElementById('cdiYearHistory')
         ].filter(Boolean);
 
-        const obs = new MutationObserver(() => {
-          requestAnimationFrame(forceThreeCardsV427);
+        const queueR386=()=>{if(frameR386)return;frameR386=requestAnimationFrame(()=>{frameR386=0;forceThreeCardsV427();});};
+        const obs = new MutationObserver(records => {
+          if(modernR386()){
+            if(!ratesVisibleR386()||!records.some(m=>m.type==='childList'))return;
+            queueR386();
+          }else requestAnimationFrame(forceThreeCardsV427);
         });
+        new MutationObserver(()=>{if(modernR386()&&ratesVisibleR386())queueR386();}).observe(root,{attributes:true,attributeFilter:['data-v875-view','data-v875-market']});
         targets.forEach(target => obs.observe(target, {
           childList:true,
           subtree:true,
@@ -25236,7 +25245,7 @@ window.__ELTAUM_SAVINGS_MOBILE_TEXT_STABLE_V434__ = {
       cell.prepend(icon);
     }
     const html = ICONS[type] || '';
-    if(icon.innerHTML !== html) icon.innerHTML = html;
+    if(icon.__r386IconSource!==html||icon.innerHTML!==icon.__r386IconMarkup){icon.innerHTML=html;icon.__r386IconSource=html;icon.__r386IconMarkup=icon.innerHTML;}
   }
 
   function applyMobileTopKpiIconsV435(){
@@ -25252,7 +25261,7 @@ window.__ELTAUM_SAVINGS_MOBILE_TEXT_STABLE_V434__ = {
       const header = document.querySelector('.site-header-clean');
       const status = header?.querySelector('.header-data-status-v343');
       const last = document.getElementById('lastUpdate');
-      if(status && last && last.parentElement !== status){
+      if(!html.hasAttribute('data-mobile-foundation-v932860') && status && last && last.parentElement !== status){
         status.appendChild(last);
       }
 
@@ -25343,7 +25352,7 @@ window.__ELTAUM_SAVINGS_MOBILE_TEXT_STABLE_V434__ = {
       const brandText = header?.querySelector('.brand-text');
       const title = brandText?.querySelector('h1');
       const last = document.getElementById('lastUpdate');
-      if(brandText && last && last.parentElement !== brandText){
+      if(!html.hasAttribute('data-mobile-foundation-v932860') && brandText && last && last.parentElement !== brandText){
         if(title?.nextSibling){
           brandText.insertBefore(last, title.nextSibling);
         }else{
@@ -27977,7 +27986,8 @@ window.__ELTAUM_MOBILE_FUND_DETAIL_NO_CUT_V467__ = {
           decision.className = 'copom-decision-v473';
           card.appendChild(decision);
         }
-        decision.textContent = decisionFor(card, results[index]);
+        const value=decisionFor(card, results[index]);
+        if(decision.textContent!==value)decision.textContent=value;
       });
 
       if(!observerStarted && window.MutationObserver){
