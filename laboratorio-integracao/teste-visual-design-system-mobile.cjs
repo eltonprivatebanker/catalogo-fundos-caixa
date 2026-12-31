@@ -558,6 +558,10 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
     assert.equal(await cdi.locator('.r393-partial').count(),1);assert.equal(await cdi.locator('[role=columnheader]').allTextContents().then(a=>a.join('|')),'Mês|Mensal|Acum.');
     assert.ok((await cdi.locator('.r395-cdi-row:not(.r395-cdi-head)').last().textContent()).includes('+13,74%'));
     assert.equal(await cdi.evaluate(e=>e.scrollWidth>e.clientWidth+1),false);
+    const polish=await cdi.evaluate(e=>{const row=e.querySelector('.r395-cdi-row:not(.r395-cdi-head):not([hidden])'),badge=e.querySelector('.r393-partial'),head=e.querySelector('h3'),s=getComputedStyle(head);return {row:row.getBoundingClientRect().height,badgeGap:parseFloat(getComputedStyle(badge).marginInlineStart),titleOpacity:s.opacity,titleColor:s.color,expected:getComputedStyle(document.documentElement).getPropertyValue('--radar-text').trim()};});
+    assert.ok(polish.row>=30&&polish.badgeGap>=4&&polish.titleOpacity==='1',JSON.stringify(polish));
+    assert.equal(polish.titleColor,'rgb('+[1,3,5].map(i=>parseInt(polish.expected.slice(i,i+2),16)).join(', ')+')');
+
     await cdi.locator('button').evaluate(e=>e.click());assert.equal(await cdi.locator('.r395-cdi-row:not(.r395-cdi-head):not([hidden])').count(),12);
     await cdi.locator('button').evaluate(e=>e.click());assert.equal(await cdi.locator('.r395-cdi-row:not(.r395-cdi-head):not([hidden])').count(),6);
     await p.evaluate(()=>document.documentElement.removeAttribute('data-market-r393'));
