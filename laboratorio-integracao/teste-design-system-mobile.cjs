@@ -97,7 +97,7 @@ for(const [stored,wanted] of [[{},[5,5]],[{'cards':10,'lista':25},[10,25]],[{'ca
  const actual=vm.runInNewContext("const mc120Storage='pref';"+sizesSource+";[mc121Prefs.cards,mc121Prefs.lista]",{localStorage:{getItem:key=>stored[key.split('-').pop()]??null}});
  assert.equal(JSON.stringify(actual),JSON.stringify(wanted));
 }
-assert.match(index,/mobile-catalog-v932862\.js\?v=R374/);
+assert.match(index,/mobile-catalog-v932862\.js\?v=R375/);
 assert.match(catalog,/window\.__V932_AUDIT__/);
 console.log('R342 mobile pagination defaults and saved choices PASS');
 require('../scripts/test-mobile-catalog-r345.cjs');
@@ -308,7 +308,7 @@ console.log('R344 parallel catalog input and unchanged hash checks PASS');
  const css=fs.readFileSync('mobile-foundation-v932860.css','utf8');
  assert.match(css,/inset:auto 0 var\(--mf860-viewport-gap,0px\) 0!important/);
  assert.match(css,/--mf860-safe-bottom:calc\(var\(--mf860-nav-height\) \+ var\(--mf860-viewport-gap,0px\)/);
- assert.equal((index.match(/mobile-foundation-v932860\.css\?v=R373/g)||[]).length,2);
+ assert.equal((index.match(/mobile-foundation-v932860\.css\?v=R375/g)||[]).length,2);
  assert.match(index,/mobile-foundation-r306\.js\?v=R367/);
  console.log('R366 viewport gap, resize/pan, keyboard and safe reserve PASS');
  }
@@ -339,32 +339,30 @@ console.log('R344 parallel catalog input and unchanged hash checks PASS');
 // R370 — ranking-specific presentation and snapshot regression.
 require("../scripts/test-mobile-rankings-r370.cjs");
 
-// R373 — exact operational hours, independent redemption, verified local calendar.
+// R375 — one-tap filter, strict after 17h, independent application and redemption.
 {
  const source=catalog.slice(catalog.indexOf('const r373Labels='),catalog.indexOf('let r373Mode='));
- const {parse,limit,match,ctx}=vm.runInNewContext(source+';({parse:r373Parse,limit:r373Limit,match:r373Matches,ctx:r373Context})');
+ const {parse,limit,match,eligible,description}=vm.runInNewContext(source+';({parse:r373Parse,limit:r373Limit,match:r373Matches,eligible:r373Eligible,description:r373Description})');
  const row=(a,b,open=true)=>({'__fundosMeta':{de_horario_limite:a,de_horario_resgate:b,ic_aberto_captacao:open}});
- const at=(d)=>ctx(new Date(d));
- const before=at('2026-12-30T20:59:00Z'),cutoff=at('2026-12-30T21:00:00Z');
- assert.equal(before.minute,1079);assert.equal(before.business,true);
- assert.equal(cutoff.minute,1080);assert.equal(at('2026-12-31T15:00:00Z').business,false);
- assert.equal(at('2027-01-02T15:00:00Z').business,false);assert.equal(at('2027-02-08T15:00:00Z').business,false);
- assert.equal(at('2028-01-03T15:00:00Z').business,false);
- for(const [value,n] of [['18:00',1080],['18h00',1080],['14:30',870],['---',null],['25:00',null],['17:99',null],['',null]])assert.equal(parse(value),n);
- assert.equal(match(row('18:00','18h00'),'now','apply',before),true);
- assert.equal(match(row('18:00','18h00'),'now','apply',cutoff),false);
- assert.equal(match(row('18:00','18h00',false),'at18','apply',before),false);
- assert.equal(match(row('18:00','18h00',false),'at18','redeem',before),true);
- assert.equal(match(row('18:30','18h30'),'after18','apply',before),true);
- assert.equal(match(row('18:00','18h00'),'after18','apply',before),false);
- assert.equal(match(row('17:00','18h00'),'at17','apply',before),true);
- assert.equal(match(row('17:00','18h00'),'at17','redeem',before),false);
+ for(const [value,n] of [['18:00',1080],['18h00',1080],['17:30',1050],['17:00',1020],['14:30',870],['---',null],['25:00',null],['17:99',null],['',null]])assert.equal(parse(value),n);
+ assert.equal(eligible(row('17:00','17h00')),false);
+ assert.equal(eligible(row('17:01','17h00')),true);
+ assert.equal(eligible(row('17:00','17h30')),true);
+ assert.equal(eligible(row('18:00','18h00')),true);
+ assert.equal(match(row('18:00','18h00',false),'apply'),false);
+ assert.equal(match(row('18:00','18h00',false),'redeem'),true);
+ assert.equal(eligible(row('18:00','17h00',false)),false);
+ assert.equal(eligible(row('18:00',null,null)),false);
  assert.equal(limit({...row('18:00',null),'Horário Limite Resgate':'18h00'},'redeem'),null);
+ assert.equal(description(row('18:00','18h00')),'Aplic. 18h · Resg. 18h');
+ assert.equal(description(row('18:00','18h00',false)),'Aplic. fechada · Resg. 18h');
+ assert.equal(description(row('17:00','17h30')),'Aplic. 17h · Resg. 17h30');
  const funds=JSON.parse(fs.readFileSync('fundos.json','utf8')).map(m=>({__fundosMeta:m}));
- assert.equal(funds.filter(r=>match(r,'at18','apply',before)).length,7);
- assert.equal(funds.filter(r=>match(r,'at18','redeem',before)).length,8);
- assert.equal(funds.filter(r=>match(r,'after18','apply',before)).length,0);
+ assert.equal(funds.filter(r=>match(r,'apply')).length,7);
+ assert.equal(funds.filter(r=>match(r,'redeem')).length,8);
+ assert.equal(funds.filter(eligible).length,8);
  assert.match(index,/__mobileHoursR373\?\.allows\(r\)/);
  assert.match(index,/__mobileHoursR373\?\.active\(\)/);
- console.log('R373: horários, captação, resgate, fuso, feriados, corte exato e base real PASS');
+ assert.doesNotMatch(catalog,/#r373HoursPanel|r373Operation|r373Time|entries.push\(\{id:'r373Hours'/);
+ console.log('R375: corte estrito após 17h, aplicação/resgate independentes, base real e atalho único PASS');
 }

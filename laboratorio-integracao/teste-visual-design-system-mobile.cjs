@@ -950,16 +950,15 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
     const box=await trigger.boundingBox();const toolbar=await p.locator('#mc862Toolbar').boundingBox();
     assert.ok(box&&box.height>=44&&box.width>=toolbar.width-2,name+' '+width+' hours button');
     assert.ok(box.x>=0&&box.x+box.width<=width+1,name+' '+width+' overflow');
-    await trigger.click();assert.ok(await p.locator('#r373HoursPanel').isVisible());
-    await p.locator('#r373Time').selectOption('at18');
-    assert.equal(await trigger.getAttribute('aria-pressed'),'true');assert.ok((await trigger.innerText()).includes('18h'));
-    await trigger.click();await p.locator('#r373Operation').selectOption('redeem');
-    assert.ok((await trigger.innerText()).includes('Resgate'));
-    await p.locator('#r373Time').selectOption('all');assert.equal(await trigger.getAttribute('aria-pressed'),'false');
-    await p.evaluate(()=>window.__mobileHoursR373.set('all','apply'));
+    assert.equal((await trigger.innerText()).trim(),'Após 17h');
+    await trigger.click();
+    assert.equal(await trigger.getAttribute('aria-pressed'),'true');
+    assert.equal(await p.locator('#r373HoursPanel').count(),0);
+    assert.equal((await trigger.innerText()).trim(),'Após 17h');
+    await trigger.click();assert.equal(await trigger.getAttribute('aria-pressed'),'false');
    }
    await p.setViewportSize({width:1200,height:820});assert.equal(await p.locator('#r373Hours').isVisible(),false);assert.equal(await p.evaluate(()=>window.__mobileHoursR373.active()),false);
-   await p.close();console.log('R373 operational filters, touch geometry, themes and desktop',width,'PASS');
+   await p.close();console.log('R375 single shortcut, touch geometry, themes and desktop',width,'PASS');
   }
  }finally{await browser.close();}
  // Real catalog integration uses the same checkout, never production/network writes.
