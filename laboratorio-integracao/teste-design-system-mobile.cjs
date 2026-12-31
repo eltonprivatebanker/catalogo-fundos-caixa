@@ -392,3 +392,27 @@ assert.match(foundation,/refreshRotationR386/);
 assert.match(fs.readFileSync('catalog-detail-original-r386.js','utf8'),/!document.documentElement.hasAttribute\('data-mobile-foundation-v932860'\)/);
 
 require('./teste-etapa1-mobile-r388.cjs');
+
+// R393 — use the same confirmed Copom cache for the mobile history.
+// In particular, the underlying market history must not skip the missing decisions.
+{
+ const vm393=require('node:vm'),fs393=require('node:fs'),assert393=require('node:assert/strict');
+ const html393=fs393.readFileSync('index.html','utf8');
+ const code393=html393.slice(html393.indexOf('function selicDay393('),html393.indexOf('function selicMetrics393('));
+ const market393=JSON.parse(fs393.readFileSync('mercado_atual.json','utf8'));
+ const cache393=JSON.parse(fs393.readFileSync('copom-comunicados-oficiais.json','utf8'));
+ const rows393=market393.historico_selic.map(r=>({...r,_dt:new Date(String(r.DataReuniaoCopom).slice(0,10)+'T12:00:00'),_valor:Number(r.valor)}));
+ const official393=new Map(cache393.conteudo.map(r=>[r.dataReferencia,Number(r.titulo.match(/Selic\s+(?:em|para|de)\s*(\d{1,2}[,.]\d{1,2})\s*%/i)?.[1]?.replace(',','.'))]).filter(r=>Number.isFinite(r[1])));
+ const sandbox393={Date,Map,rows393,official393,meta393:market393.cards.selic_meta};
+ const result393=vm393.runInNewContext(code393+`
+ const all=selicFullSeries393(rows393,official393,meta393,'2026-12-31');
+ const year=selicRangeSeries393(all,'ytd',{},'2026-12-31');
+ const custom=selicRangeSeries393(all,'custom',{start:'2026-06',end:'2026-08'},'2026-12-31');
+ JSON.stringify({rates:year.map(r=>r._valor),end:selicKey393(year.at(-1)._dt),effective:selicKey393(all.at(-1)._dt),customEnd:selicKey393(custom.at(-1)._dt),customRates:custom.map(r=>r._valor)})
+ `,sandbox393);
+ const out393=JSON.parse(result393);
+ assert393.deepEqual([...new Set(out393.rates)],[15,14.75,14.5,14.25,14,13.75]);
+ assert393.equal(out393.end,'2026-12-31');assert393.equal(out393.effective,'2026-09-17');
+ assert393.equal(out393.customEnd,'2026-08-31');assert393.deepEqual([...new Set(out393.customRates)],[14.5,14.25,14]);
+ console.log('R393: comunicados oficiais, cinco cortes, vigência, fim do período e recorte personalizado PASS');
+}

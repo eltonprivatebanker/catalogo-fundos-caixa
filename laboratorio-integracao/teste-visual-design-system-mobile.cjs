@@ -513,7 +513,7 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
     assert.ok(start>=0&&end>start);await p.addScriptTag({content:src.slice(start,end)});
    }
    const cdiFn=index.slice(index.indexOf('function cdi(){'),index.indexOf('// V932.8.138'));
-   await p.addScriptTag({content:'function make(tag,cls,txt){const e=document.createElement(tag);e.className=cls||"";if(txt!=null)e.textContent=txt;return e}function txt(el,s){return el.querySelector(s)?.textContent.trim()||""}function setOriginal(el,on){el.hidden=on}'+cdiFn+';cdi();'});
+   await p.addScriptTag({content:'function make(tag,cls,txt){const e=document.createElement(tag);e.className=cls||"";if(txt!=null)e.textContent=txt;return e}function txt(el,s){return el.querySelector(s)?.textContent.trim()||""}function setOriginal(el,on){el.hidden=on}var cdiExpanded393=false;'+cdiFn+';cdi();'});
    for(const [name,pref] of presets){
     await p.evaluate(({props,dataset})=>{const r=document.documentElement;Object.assign(r.dataset,dataset);for(const [k,v] of Object.entries(props))r.style.setProperty(k,v,'important');r.dataset.v875View='catalogo';document.querySelector('#sec-fundos').hidden=false;document.querySelector('#sec-mercado').hidden=true;document.querySelector('#sec-graficos').hidden=true;document.querySelector('#radarMarketDatesR243').hidden=true;window.r339Labels(false);window.r338Set(210,25,1);},tokens(pref));
     const pager=p.locator('#mc870Pager');await pager.waitFor({state:'visible'});
@@ -548,13 +548,19 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
     assert.ok(compact.btns.length===5&&compact.btns.every(b=>b.height===44&&Math.abs(b.face-34)<=1&&!b.overflow&&b.outer==='0px'&&b.inner==='1px')&&compact.navs.every(b=>b.width>=44&&b.height===44&&b.face===34&&b.outer==='0px'&&b.inner==='1px')&&compact.gap<=24,JSON.stringify({name,width,compact}));
     const metrics=await p.evaluate(()=>{
      const rect=e=>e.getBoundingClientRect(),rgb=s=>(s.match(/[\d.]+/g)||[]).map(Number),lum=a=>a.slice(0,3).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0),contrast=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
-     const read=e=>{const cs=getComputedStyle(e),bg=rgb(cs.backgroundColor);return {w:rect(e).width,h:rect(e).height,pad:cs.paddingTop,radius:cs.borderRadius,overflow:e.scrollWidth>e.clientWidth+1,ink:[...e.querySelectorAll('span,strong,em,small')].map(n=>contrast(rgb(getComputedStyle(n).color),bg)),inline:e.getAttribute('style'),text:e.textContent}};
-     const top=document.querySelector('.rates-summary-v167'),grid=document.querySelector('#cdi109Grid');
-     return {top:[...top.children].map(read),wrapStyle:top.getAttribute('style'),gap:getComputedStyle(top).gap,months:[...grid.children].map(read),partial:grid.querySelectorAll('[data-r340-partial]').length,negative:getComputedStyle(grid.querySelector('.neg strong')).color,monthGap:getComputedStyle(grid).gap,gridOverflow:grid.scrollWidth>grid.clientWidth+1};
+     const read=e=>{const cs=getComputedStyle(e),bg=rgb(cs.backgroundColor);return {w:rect(e).width,h:rect(e).height,overflow:e.scrollWidth>e.clientWidth+1,ink:[...e.querySelectorAll('span,strong,em,small')].map(n=>contrast(rgb(getComputedStyle(n).color),bg)),inline:e.getAttribute('style')}};
+     const top=document.querySelector('.rates-summary-v167');return {top:[...top.children].map(read),wrapStyle:top.getAttribute('style'),gap:getComputedStyle(top).gap};
     });
-    assert.equal(metrics.top.length,2);assert.equal(metrics.months.length,12);assert.equal(metrics.partial,1);
-    assert.ok(!metrics.wrapStyle&&metrics.top.every(x=>!x.inline&&x.w>0&&!x.overflow&&x.ink.every(n=>n>=4.5))&&Math.abs(metrics.top[0].h-metrics.top[1].h)<=1&&metrics.gap==='4px'&&metrics.monthGap==='4px'&&!metrics.gridOverflow&&metrics.months.every(x=>x.w>0&&!x.overflow&&x.ink.every(n=>n>=4.5)&&x.pad===(width<360?'6px':'8px')),JSON.stringify({name,width,metrics}));
-    assert.match(metrics.months.at(-1).text,/dez · parcial\+0,87%Acum\. \+13,74%/);
+    assert.equal(metrics.top.length,2);
+    assert.ok(!metrics.wrapStyle&&metrics.top.every(x=>!x.inline&&x.w>0&&!x.overflow&&x.ink.every(n=>n>=4.5))&&Math.abs(metrics.top[0].h-metrics.top[1].h)<=1&&metrics.gap==='4px',JSON.stringify({name,width,metrics}));
+    await p.evaluate(()=>document.documentElement.setAttribute('data-market-r393',''));
+    const cdi=p.locator('#cdi393Card');assert.equal(await cdi.locator('tbody tr').count(),12);assert.equal(await cdi.locator('tbody tr:not([hidden])').count(),6);
+    assert.equal(await cdi.locator('.r393-partial').count(),1);assert.equal(await cdi.locator('thead th').allTextContents().then(a=>a.join('|')),'Mês|Mensal|Acum.');
+    assert.ok((await cdi.locator('tbody tr').last().textContent()).includes('+13,74%'));
+    assert.equal(await cdi.evaluate(e=>e.scrollWidth>e.clientWidth+1),false);
+    await cdi.locator('button').evaluate(e=>e.click());assert.equal(await cdi.locator('tbody tr:not([hidden])').count(),12);
+    await cdi.locator('button').evaluate(e=>e.click());assert.equal(await cdi.locator('tbody tr:not([hidden])').count(),6);
+    await p.evaluate(()=>document.documentElement.removeAttribute('data-market-r393'));
     console.log('R340 economic metric family and legacy writer stopped',name,width,'PASS');
     await p.evaluate(()=>window.r339Labels(false));
     assert.deepEqual(await historical.locator('button').allTextContents(),['Ano atual','3 anos','5 anos','10 anos','Histórico']);
@@ -758,9 +764,11 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    assert.deepEqual(await state(),first,'no remount or geometry change after legacy update');
    assert.ok(await p.evaluate(()=>window.card361===document.querySelector('.cp138-rates>.r390-trajectory')));
    for(const [name,pref] of presets){await apply361(pref);titleState=await titleStyle();assert.equal(titleState.ink,hexRGB(titleState.expected),name);assert.equal(titleState.opacity,'1');
-    const compact=await p.locator('#copom109Panel').evaluate(e=>{const rates=e.querySelector('.r390-trajectory'),stats=[...e.querySelectorAll('.r390-stat')],grid=e.querySelector('.r109-copom-grid');return {overflow:e.scrollWidth>e.clientWidth+1,overflows:[e,...e.querySelectorAll('*')].filter(n=>n.scrollWidth>n.clientWidth+1||n.getBoundingClientRect().right>e.getBoundingClientRect().right+1).map(n=>({cls:n.className,w:n.clientWidth,scroll:n.scrollWidth,right:n.getBoundingClientRect().right,hostRight:e.getBoundingClientRect().right})),rates:rates.getBoundingClientRect().width,host:rates.parentElement.getBoundingClientRect().width,stats:stats.map(x=>({background:getComputedStyle(x).backgroundColor,overflow:x.scrollWidth>x.clientWidth+1})),meetings:grid.children.length,columns:getComputedStyle(grid).gridTemplateColumns.split(' ').length};});
-    assert.ok(!compact.overflow&&Math.abs(compact.rates-compact.host)<=2&&compact.stats.every(x=>!x.overflow&&x.background==='rgba(0, 0, 0, 0)')&&compact.meetings===compact.columns,JSON.stringify({name,width,compact}));
+    const compact=await p.locator('#copom109Panel').evaluate(e=>{const rates=e.querySelector('.r390-trajectory'),stats=[...e.querySelectorAll('.r390-stat')],grid=e.querySelector('.r109-copom-grid'),cards=[...grid.children],r=grid.getBoundingClientRect();return {overflow:e.scrollWidth>e.clientWidth+1,rates:rates.getBoundingClientRect().width,host:rates.parentElement.getBoundingClientRect().width,stats:stats.map(x=>({background:getComputedStyle(x).backgroundColor,overflow:x.scrollWidth>x.clientWidth+1})),meetings:cards.length,widths:cards.map(c=>c.getBoundingClientRect().width),scroll:grid.scrollWidth>grid.clientWidth,first:cards[0].getAttribute('aria-label'),third:cards[2].getBoundingClientRect().left<r.right&&cards[2].getBoundingClientRect().right>r.right,snap:getComputedStyle(grid).scrollSnapType};});
+    assert.ok(!compact.overflow&&Math.abs(compact.rates-compact.host)<=2&&compact.stats.every(x=>!x.overflow&&x.background==='rgba(0, 0, 0, 0)')&&compact.meetings===8&&compact.scroll&&compact.third&&compact.first==='8ª reunião'&&compact.snap.includes('mandatory')&&compact.widths.every(w=>Math.abs(w-compact.widths[0])<=1),JSON.stringify({name,width,compact}));
+
    }
+   const allButton=p.locator('#copom109Panel .r393-see-all');assert.equal(await allButton.textContent(),'Ver todas (8) ›');await allButton.evaluate(e=>e.click());assert.equal(await allButton.getAttribute('aria-expanded'),'true');assert.equal(await p.locator('#r393Meetings').evaluate(e=>getComputedStyle(e).display),'grid');await allButton.evaluate(e=>e.click());
    await p.locator('#copom109Panel .cp180-year button[data-year="2027"]').evaluate(e=>e.click());
    assert.equal(await p.locator('#copom109Panel .cp138-progress').evaluate(e=>getComputedStyle(e).display),'none');
    assert.equal(await p.locator('#copom109Panel .cp138-rates small').textContent(),'Última decisão de 2026');
@@ -788,6 +796,7 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    await p.evaluate(()=>{
     window._dataKeyHojeLocal=()=> '2026-12-29';
     const rows=[['2026-01-01',15],['2026-01-28',15],['2026-03-18',14.75],['2026-04-29',14.5],['2026-06-17',14.25],['2026-08-05',14],['2026-09-16',13.75],['2026-12-09',13.75]].map(([d,_valor])=>({_dt:new Date(d+'T12:00:00'),_valor}));
+    window.COPOM_OFFICIAL_V932821=new Map([['2026-03-18',14.75],['2026-04-29',14.5],['2026-06-17',14.25],['2026-08-05',14],['2026-09-16',13.75]]);
     window.__ECON_DASH_STATE_V378__={range:{selic:'ytd'},selicNorm:rows};
     window.econSelicVisibleRowsV381=r=>r;
     window.rows362=rows;
@@ -809,7 +818,7 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    for(const [name,pref] of presets){await apply(pref);result=await readLabels();const expected='rgb('+[1,3,5].map(i=>parseInt(result.theme.slice(i,i+2),16)).join(', ')+')';assert.ok(result.labels.every(x=>x.fill===expected&&x.opacity==='1'),name);}
    const before=await p.locator('#selic109Read span').textContent();await p.locator('#selic109Chart button').first().evaluate(e=>e.click());assert.notEqual(await p.locator('#selic109Read span').textContent(),before);
    const setRange=async (range,dense)=>{await p.evaluate(({range,dense})=>{
-    const s=window.__ECON_DASH_STATE_V378__;s.range.selic=range;
+    const s=window.__ECON_DASH_STATE_V378__;s.range.selic=range;window.COPOM_OFFICIAL_V932821=new Map();
     s.selicNorm=dense?Array.from({length:100},(_,i)=>({_dt:new Date(2016,0,1+i*40,12),_valor:5+(i%17)*.75})):window.rows362;
     document.getElementById('econSparkSelicV367').textContent=range;
    },{range,dense});await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));};
@@ -823,7 +832,7 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    for(const range of ['all','120']){
     const expected=await p.evaluate(({history,range})=>{
      let rows=history.map(([d,_valor])=>({_dt:new Date(d+'T12:00:00'),_valor})).sort((a,b)=>+a._dt-+b._dt);
-     if(range==='120'){const cutoff=new Date(rows.at(-1)._dt);cutoff.setMonth(cutoff.getMonth()-120);rows=rows.filter(r=>r._dt>=cutoff);}
+     if(range==='120'){const cutoff=new Date('2026-12-29T12:00:00');cutoff.setMonth(cutoff.getMonth()-120);const prior=rows.filter(r=>r._dt<cutoff).at(-1);rows=rows.filter(r=>r._dt>=cutoff);if(prior)rows.unshift(prior);}
      const s=window.__ECON_DASH_STATE_V378__;s.range.selic=range;s.selicNorm=rows;
      document.getElementById('econSparkSelicV367').textContent='real '+range;
      const fmt=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
