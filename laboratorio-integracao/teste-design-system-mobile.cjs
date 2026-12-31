@@ -309,7 +309,7 @@ console.log('R344 parallel catalog input and unchanged hash checks PASS');
  assert.match(css,/inset:auto 0 var\(--mf860-viewport-gap,0px\) 0!important/);
  assert.match(css,/--mf860-safe-bottom:calc\(var\(--mf860-nav-height\) \+ var\(--mf860-viewport-gap,0px\)/);
  assert.equal((index.match(/mobile-foundation-v932860\.css\?v=R384/g)||[]).length,2);
- assert.match(index,/mobile-foundation-r306\.js\?v=R386/);
+ assert.match(index,/mobile-foundation-r306\.js\?v=R395/);
  console.log('R366 viewport gap, resize/pan, keyboard and safe reserve PASS');
  }
 

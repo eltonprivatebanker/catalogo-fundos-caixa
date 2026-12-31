@@ -554,12 +554,12 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
     assert.equal(metrics.top.length,2);
     assert.ok(!metrics.wrapStyle&&metrics.top.every(x=>!x.inline&&x.w>0&&!x.overflow&&x.ink.every(n=>n>=4.5))&&Math.abs(metrics.top[0].h-metrics.top[1].h)<=1&&metrics.gap==='4px',JSON.stringify({name,width,metrics}));
     await p.evaluate(()=>document.documentElement.setAttribute('data-market-r393',''));
-    const cdi=p.locator('#cdi393Card');assert.equal(await cdi.locator('tbody tr').count(),12);assert.equal(await cdi.locator('tbody tr:not([hidden])').count(),6);
-    assert.equal(await cdi.locator('.r393-partial').count(),1);assert.equal(await cdi.locator('thead th').allTextContents().then(a=>a.join('|')),'Mês|Mensal|Acum.');
-    assert.ok((await cdi.locator('tbody tr').last().textContent()).includes('+13,74%'));
+    const cdi=p.locator('#cdi393Card');await p.addStyleTag({content:'table{display:none!important}'});assert.ok(await cdi.locator('#r395CdiTable').isVisible());assert.equal(await cdi.locator('.r395-cdi-row:not(.r395-cdi-head)').count(),12);assert.equal(await cdi.locator('.r395-cdi-row:not(.r395-cdi-head):not([hidden])').count(),6);
+    assert.equal(await cdi.locator('.r393-partial').count(),1);assert.equal(await cdi.locator('[role=columnheader]').allTextContents().then(a=>a.join('|')),'Mês|Mensal|Acum.');
+    assert.ok((await cdi.locator('.r395-cdi-row:not(.r395-cdi-head)').last().textContent()).includes('+13,74%'));
     assert.equal(await cdi.evaluate(e=>e.scrollWidth>e.clientWidth+1),false);
-    await cdi.locator('button').evaluate(e=>e.click());assert.equal(await cdi.locator('tbody tr:not([hidden])').count(),12);
-    await cdi.locator('button').evaluate(e=>e.click());assert.equal(await cdi.locator('tbody tr:not([hidden])').count(),6);
+    await cdi.locator('button').evaluate(e=>e.click());assert.equal(await cdi.locator('.r395-cdi-row:not(.r395-cdi-head):not([hidden])').count(),12);
+    await cdi.locator('button').evaluate(e=>e.click());assert.equal(await cdi.locator('.r395-cdi-row:not(.r395-cdi-head):not([hidden])').count(),6);
     await p.evaluate(()=>document.documentElement.removeAttribute('data-market-r393'));
     console.log('R340 economic metric family and legacy writer stopped',name,width,'PASS');
     await p.evaluate(()=>window.r339Labels(false));
@@ -723,9 +723,9 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
   const rateCss361=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).filter(x=>x!==firstPaint361&&/cp138-rates|cdiYearHistoryTitle|r390-trajectory/.test(x));
   for(const width of [320,390,430]){
    const p=await browser.newPage({viewport:{width,height:820},isMobile:true,hasTouch:true});
-   await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main id="v877-stage"><section id="sec-mercado"><div class="rates-reference-v167 rates-executive-v255"><div class="rates-summary-v167"><article class="rate-summary-card-v167"><span>Meta Selic</span><div class="rate-summary-value-v167"><strong>13,75%</strong><em>a.a.</em></div><small>Vigente desde 17/09/2026</small></article><article class="rate-summary-card-v167"><span>CDI anualizado</span><div class="rate-summary-value-v167"><strong>13,65%</strong><em>a.a.</em></div><small>No ano: +13,86%</small></article></div><div class="rates-detail-grid-v167"><section class="copom-compact-v167"><div class="reference-subhead-v167"><div><strong id="copomCompactTitleV167">Copom</strong></div></div><div id="copomLegacySlotR389"><div id="copomScrollHintV413">Deslize</div><div id="copomExecutiveSummaryV270" style="display:flex!important"><article>Legacy</article></div></div></section><section id="cdiYearHistory"><div class="reference-subhead-v167"><div><strong id="cdiYearHistoryTitle">CDI mensal 2026</strong></div></div><div id="cdiMonthCarouselV322"><article class="cdi-month-card-v322"><span class="cdi-month-kicker-v322">JAN</span><strong class="cdi-month-value-v322">+1,16%</strong><small class="cdi-month-accum-v322">Ano +1,16%</small></article></div></section></div></div></section></main></body></html>');
+   await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main id="v877-stage"><div id="v875-market-menu"><div class="v875-market-bar"><button data-v875-market="comparar" aria-pressed="false">Comparar índices</button><button data-v875-market="juros" aria-pressed="true">Juros e poupança</button><button data-v875-market="dolar" aria-pressed="false">Câmbio e ouro</button></div></div><div id="v932812RateNav"><div class="v932812-subtabs"><button data-v875-market="selic" aria-pressed="true">Selic e CDI</button><button data-v875-market="poupanca" aria-pressed="false">Poupança</button><button data-v875-market="curva" aria-pressed="false">Curva de juros</button></div></div><section id="sec-mercado"><div class="rates-reference-v167 rates-executive-v255"><div class="rates-summary-v167"><article class="rate-summary-card-v167"><span>Meta Selic</span><div class="rate-summary-value-v167"><strong>13,75%</strong><em>a.a.</em></div><small>Vigente desde 17/09/2026</small></article><article class="rate-summary-card-v167"><span>CDI anualizado</span><div class="rate-summary-value-v167"><strong>13,65%</strong><em>a.a.</em></div><small>No ano: +13,86%</small></article></div><div class="rates-detail-grid-v167"><section class="copom-compact-v167"><div class="reference-subhead-v167"><div><strong id="copomCompactTitleV167">Copom</strong></div></div><div id="copomLegacySlotR389"><div id="copomScrollHintV413">Deslize</div><div id="copomExecutiveSummaryV270" style="display:flex!important"><article>Legacy</article></div></div></section><section id="cdiYearHistory"><div class="reference-subhead-v167"><div><strong id="cdiYearHistoryTitle">CDI mensal 2026</strong></div></div><div id="cdiMonthCarouselV322"><article class="cdi-month-card-v322"><span class="cdi-month-kicker-v322">JAN</span><strong class="cdi-month-value-v322">+1,16%</strong><small class="cdi-month-accum-v322">Ano +1,16%</small></article></div></section></div></div></section></main></body></html>');
    await p.evaluate(cls=>{const r=document.documentElement;r.className=cls;r.dataset.v875View='mercado';r.dataset.v875Market='selic';r.setAttribute('data-mobile-foundation-v932860','');},originalClass);
-   await p.addStyleTag({content:firstPaint361});await p.addStyleTag({content:roleCss});
+   await p.addStyleTag({content:firstPaint361});await p.evaluate(css=>{const style=document.createElement('style');style.textContent=css;document.head.prepend(style);},roleCss);
    for(const content of [...cssFiles,...rateCss361])await p.addStyleTag({content});
    const pref=presets.find(x=>x[0]==='classic')[1];
    const apply361=async pref=>p.evaluate(({props,dataset})=>{const r=document.documentElement;Object.assign(r.dataset,dataset);for(const [k,v] of Object.entries(props))r.style.setProperty(k,v,'important');},tokens(pref));
@@ -752,9 +752,14 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    const hexRGB=h=>'rgb('+[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)).join(', ')+')';
    let titleState=await titleStyle();assert.equal(titleState.ink,hexRGB(titleState.expected));assert.equal(titleState.opacity,'1');
    await p.evaluate(()=>window.finish361());await p.waitForSelector('#copom109Panel .cp138-rates>.r390-trajectory');
+   const navStyle=await p.evaluate(()=>{const a=document.querySelector('#v875-market-menu button[aria-pressed=true]'),b=document.querySelector('#v932812RateNav button[aria-pressed=true]');return {bg:getComputedStyle(a).backgroundColor,border:getComputedStyle(a).borderBottomWidth,before:getComputedStyle(a,'::before').display,segment:getComputedStyle(b).backgroundColor,surface:getComputedStyle(document.documentElement).getPropertyValue('--radar-surface').trim()};});
+   assert.equal(navStyle.bg,'rgba(0, 0, 0, 0)');assert.equal(navStyle.border,'2px');assert.equal(navStyle.before,'none');assert.equal(navStyle.segment,hexRGB(navStyle.surface));
+
    assert.equal(await p.locator('#copom109Panel').evaluate(e=>e.previousElementSibling?.id),'copomLegacySlotR389','new panel mounts outside the hidden slot');
    await p.evaluate(()=>document.getElementById('copomExecutiveSummaryV270').style.setProperty('display','grid','important'));
    assert.equal(await p.locator('#copomExecutiveSummaryV270').evaluate(e=>e.getClientRects().length),0,'late legacy rewrite cannot leak');
+   await p.evaluate(()=>document.getElementById('cdiYearHistory').style.setProperty('display','block','important'));
+   assert.equal(await p.locator('#r395CdiLegacySlot').evaluate(e=>getComputedStyle(e).display),'none');assert.equal(await p.locator('#cdiYearHistory').evaluate(e=>e.getClientRects().length),0,'old CDI cannot reappear with inline important');
    const state=()=>p.locator('#copom109Panel').evaluate(e=>({closed:e.hasAttribute('data-r279-closed'),values:[...e.querySelectorAll('.cp138-rates strong')].map(n=>n.textContent),rects:[...e.querySelectorAll('.cp138-rates>.r390-trajectory')].map(n=>{const b=n.getBoundingClientRect();return [b.x,b.y,b.width,b.height]}),calls:window.calls361}));
    const first=await state();assert.equal(first.closed,true);assert.deepEqual(first.values,['15,00%','13,75%','−1,25 p.p.']);assert.equal(first.calls,1);
    assert.equal(first.rects.length,1);assert.ok(first.rects[0][2]>0);assert.equal(await p.locator('#copom109Panel .r390-stat').count(),3);assert.equal(await p.locator('#copom109Panel .cp139-share').count(),0);assert.equal(await p.locator('#copom109Panel .r390-next strong').textContent(),'26–27 jan 2027');
@@ -764,8 +769,8 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    assert.deepEqual(await state(),first,'no remount or geometry change after legacy update');
    assert.ok(await p.evaluate(()=>window.card361===document.querySelector('.cp138-rates>.r390-trajectory')));
    for(const [name,pref] of presets){await apply361(pref);titleState=await titleStyle();assert.equal(titleState.ink,hexRGB(titleState.expected),name);assert.equal(titleState.opacity,'1');
-    const compact=await p.locator('#copom109Panel').evaluate(e=>{const rates=e.querySelector('.r390-trajectory'),stats=[...e.querySelectorAll('.r390-stat')],grid=e.querySelector('.r109-copom-grid'),cards=[...grid.children],r=grid.getBoundingClientRect();return {overflow:e.scrollWidth>e.clientWidth+1,rates:rates.getBoundingClientRect().width,host:rates.parentElement.getBoundingClientRect().width,stats:stats.map(x=>({background:getComputedStyle(x).backgroundColor,overflow:x.scrollWidth>x.clientWidth+1})),meetings:cards.length,widths:cards.map(c=>c.getBoundingClientRect().width),scroll:grid.scrollWidth>grid.clientWidth,first:cards[0].getAttribute('aria-label'),third:cards[2].getBoundingClientRect().left<r.right&&cards[2].getBoundingClientRect().right>r.right,snap:getComputedStyle(grid).scrollSnapType};});
-    assert.ok(!compact.overflow&&Math.abs(compact.rates-compact.host)<=2&&compact.stats.every(x=>!x.overflow&&x.background==='rgba(0, 0, 0, 0)')&&compact.meetings===8&&compact.scroll&&compact.third&&compact.first==='8ª reunião'&&compact.snap.includes('mandatory')&&compact.widths.every(w=>Math.abs(w-compact.widths[0])<=1),JSON.stringify({name,width,compact}));
+    const compact=await p.locator('#copom109Panel').evaluate(e=>{const rates=e.querySelector('.r390-trajectory'),stats=[...e.querySelectorAll('.r390-stat')],grid=e.querySelector('.r109-copom-grid'),cards=[...grid.children],r=grid.getBoundingClientRect();return {overflow:e.scrollWidth>e.clientWidth+1,rates:rates.getBoundingClientRect().width,host:rates.parentElement.getBoundingClientRect().width,stats:stats.map(x=>({background:getComputedStyle(x).backgroundColor,overflow:x.scrollWidth>x.clientWidth+1})),meetings:cards.length,widths:cards.map(c=>c.getBoundingClientRect().width),scroll:grid.scrollWidth>grid.clientWidth,first:cards[0].getAttribute('aria-label'),third:cards[2].getBoundingClientRect().left<r.right&&cards[2].getBoundingClientRect().right>r.right,snap:getComputedStyle(grid).scrollSnapType,wrap:getComputedStyle(grid).flexWrap};});
+    assert.ok(!compact.overflow&&Math.abs(compact.rates-compact.host)<=2&&compact.stats.every(x=>!x.overflow&&x.background==='rgba(0, 0, 0, 0)')&&compact.meetings===8&&compact.scroll&&compact.third&&compact.first==='8ª reunião'&&compact.snap.includes('mandatory')&&compact.wrap==='nowrap'&&compact.widths.every(w=>Math.abs(w-compact.widths[0])<=1),JSON.stringify({name,width,compact}));
 
    }
    const allButton=p.locator('#copom109Panel .r393-see-all');assert.equal(await allButton.textContent(),'Ver todas (8) ›');await allButton.evaluate(e=>e.click());assert.equal(await allButton.getAttribute('aria-expanded'),'true');assert.equal(await p.locator('#r393Meetings').evaluate(e=>getComputedStyle(e).display),'grid');await allButton.evaluate(e=>e.click());
@@ -789,9 +794,9 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
   // duplicate daily/meeting records, long ranges and dense custom periods.
   for(const width of [320,390,430]){
    const p=await browser.newPage({viewport:{width,height:820},isMobile:true,hasTouch:true});
-   await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main id="v877-stage"><section id="sec-graficos"><div id="mobileSelicV400"><div id="econSparkSelicV367"></div></div></section></main></body></html>');
+   await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main id="v877-stage"><section id="sec-graficos"><div id="mobileSelicV400"><div class="selic-kpis-focus-v415"><div class="is-current"><span>ATUAL</span><strong id="selicHojeResumo">—</strong><small id="selicHojeData">—</small></div><div><span id="selicMaxLabelV381">Máxima antiga</span><strong id="selicMaxResumo">—</strong><small id="selicMaxData">—</small></div></div><div id="econSparkSelicV367"></div></div></section></main></body></html>');
    await p.evaluate(cls=>{const r=document.documentElement;r.className=cls;r.dataset.v875View='mercado';r.dataset.v875Market='selic';r.setAttribute('data-mobile-foundation-v932860','');},originalClass);
-   await p.addStyleTag({content:firstPaint361});await p.addStyleTag({content:roleCss});
+   await p.addStyleTag({content:firstPaint361});await p.evaluate(css=>{const style=document.createElement('style');style.textContent=css;document.head.prepend(style);},roleCss);
    await p.addStyleTag({content:'#selic109Chart svg{display:block;width:100%;height:auto} #selic109Chart{max-width:100%;padding:8px;box-sizing:border-box}'});
    await p.evaluate(()=>{
     window._dataKeyHojeLocal=()=> '2026-12-29';
@@ -800,6 +805,7 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
     window.__ECON_DASH_STATE_V378__={range:{selic:'ytd'},selicNorm:rows};
     window.econSelicVisibleRowsV381=r=>r;
     window.rows362=rows;
+    window.nativeR395=0;window.econRenderTargetV378=function(){window.nativeR395++;document.getElementById('econSparkSelicV367').textContent='legacy';};
    });
    const apply=async pref=>p.evaluate(({props,dataset})=>{const r=document.documentElement;Object.assign(r.dataset,dataset);for(const [k,v] of Object.entries(props))r.style.setProperty(k,v,'important');},tokens(pref));
    await apply(presets.find(x=>x[0]==='classic')[1]);
@@ -816,6 +822,10 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    // R368: all six annual rate labels must remain above their own plateau, with a half-point grid.
    assert.equal(result.allAbove,true);assert.deepEqual(result.ticks.map(x=>x.value),[13.5,14,14.5,15,15.5]);
    for(const [name,pref] of presets){await apply(pref);result=await readLabels();const expected='rgb('+[1,3,5].map(i=>parseInt(result.theme.slice(i,i+2),16)).join(', ')+')';assert.ok(result.labels.every(x=>x.fill===expected&&x.opacity==='1'),name);}
+   assert.equal(await p.locator('#r395SelicLegacySlot').evaluate(e=>getComputedStyle(e).display),'none');
+   assert.deepEqual(await p.locator('#r395SelicKpis strong').allTextContents(),['13,75%','15,00%','13,75%']);
+   const stable=await p.evaluate(async()=>{const chart=document.querySelector('#selic109Chart svg'),metric=document.querySelector('#r395SelicKpis strong'),old=document.getElementById('selicHojeResumo'),legacy=document.getElementById('econSparkSelicV367');const initial=metric.textContent;for(let i=0;i<8;i++){old.textContent=i%2?'13,75% a.a.':'—';legacy.textContent='old '+i;legacy.style.setProperty('display','block','important');window.econRenderTargetV378('selic');await new Promise(r=>requestAnimationFrame(r));}await new Promise(r=>setTimeout(r,100));return {sameChart:chart===document.querySelector('#selic109Chart svg'),sameMetric:metric===document.querySelector('#r395SelicKpis strong'),value:metric.textContent,initial,native:window.nativeR395,old:old.textContent,oldVisible:legacy.getClientRects().length};});
+   assert.deepEqual(stable,{sameChart:true,sameMetric:true,value:'13,75%',initial:'13,75%',native:0,old:'13,75% a.a.',oldVisible:0});
    const before=await p.locator('#selic109Read span').textContent();await p.locator('#selic109Chart button').first().evaluate(e=>e.click());assert.notEqual(await p.locator('#selic109Read span').textContent(),before);
    const setRange=async (range,dense)=>{await p.evaluate(({range,dense})=>{
     const s=window.__ECON_DASH_STATE_V378__;s.range.selic=range;window.COPOM_OFFICIAL_V932821=new Map();
@@ -842,6 +852,10 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
     result=await readLabels();assert.deepEqual(result.labels.map(x=>x.label).sort(),expected,range);assert.equal(result.overlap,false);assert.equal(result.overflow,false);
     assert.ok(await p.locator('#selic109Chart .r363-selic-axis').count()>=3);
    }
+   await p.setViewportSize({width:1100,height:820});
+   await p.waitForFunction(()=>!document.getElementById('r395SelicLegacySlot'));
+   assert.equal(await p.locator('#r395SelicKpis').count(),0);
+   assert.equal(await p.evaluate(()=>{window.econRenderTargetV378('selic');return window.nativeR395;}),1,'desktop retains native renderer');
    await p.close();console.log('R363 real Selic extremes, intermediate dates and bounds',width,'PASS');
   }
 
