@@ -161,6 +161,9 @@
 }
 }
 
+/* R389 — legacy layout sits in its own presentation slot; desktop keeps the same box tree. */
+#copomLegacySlotR389{display:contents}
+
 /* R361 — Mercado: first paint uses the semantic roles, not the idle legacy recolor.
    The Copom calendar waits for the official stored evidence before mounting. */
 @layer radarMarketFirstPaintR359 {
@@ -171,7 +174,8 @@
  html[data-v875-view="mercado"][data-v875-market="selic"] :is(#cdiYearHistory>.reference-subhead-v167,#cdiYearHistory>.reference-subhead-v167>div,.copom-compact-v167>.reference-subhead-v167,.copom-compact-v167>.reference-subhead-v167>div){
   opacity:1!important;transition:none!important;animation:none!important;
  }
- html[data-v875-view="mercado"][data-v875-market="selic"] #copomExecutiveSummaryV270{display:none!important}
+ #copomLegacySlotR389,html[data-v875-view="mercado"][data-v875-market="selic"] #copomExecutiveSummaryV270{display:none!important}
+ html[data-v875-view="mercado"][data-v875-market="selic"] .copom-compact-v167 .reference-subhead-v167::after{content:none!important;display:none!important}
  html[data-v875-view="mercado"][data-v875-market="selic"] .copom-compact-v167:not(:has(#copom109Panel))::after{
   content:"Preparando decisões do Copom…"!important;display:grid!important;place-items:center;min-height:72px;box-sizing:border-box;background:var(--radar-control,#111827)!important;color:var(--radar-muted,#aebbd0)!important;border:1px solid var(--radar-border,#344155)!important;border-radius:var(--mds-radius,8px)!important;font:500 12px/1.4 system-ui,sans-serif!important;
  }
@@ -2145,7 +2149,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R388" data-date="2026-12-31"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R389" data-date="2026-12-31"/>
 <meta name="radar-desktop-release" content="1.0.0" data-revision="D53" data-date="2026-12-20"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
@@ -7397,6 +7401,7 @@ html[data-radar-native] .radar-ref{display:block!important;white-space:nowrap;fo
 <small>Copom e Focus como contexto de juros.</small>
 </div>
 </div>
+<div id="copomLegacySlotR389">
 <div aria-label="Resumo executivo do Copom" class="copom-exec-summary-v270" id="copomExecutiveSummaryV270" role="group">
 <article class="copom-exec-card-v270 is-last" id="copomLastExecutiveV270">
 <span class="copom-exec-kicker-v270">Última decisão</span>
@@ -7416,6 +7421,7 @@ html[data-radar-native] .radar-ref{display:block!important;white-space:nowrap;fo
 </div>
 <p class="copom-exec-desc-v270">Carregando próxima reunião.</p>
 </article>
+</div>
 </div>
 <div aria-hidden="true" class="copom-meetings-store-v271" hidden="" id="copomMeetings"></div>
 <div class="reference-footnote-v167 copom-footnote-v256">Atas publicadas na terça-feira seguinte.</div>
@@ -16536,7 +16542,6 @@ html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-mer
 html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-mercado#sec-mercado#sec-mercado .rates-reference-v167.rates-executive-v255 #copom109Panel button{min-height:44px;min-width:44px;border:1px solid #344257;border-radius:7px;background:var(--radar-custom-control,#111827);color:#e5edf8;font:650 15px/1 Inter,system-ui,sans-serif}
 html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-mercado#sec-mercado#sec-mercado .rates-reference-v167.rates-executive-v255 #copom109Panel button:disabled{opacity:.35}
 html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-mercado#sec-mercado#sec-mercado .rates-reference-v167.rates-executive-v255 #copom109Panel .r109-count{font:500 11px/1.3 Inter,system-ui,sans-serif;color:#aebbd0}
-html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-mercado#sec-mercado#sec-mercado .rates-reference-v167.rates-executive-v255 .copom-compact-v167:has(#copom109Panel) .reference-subhead-v167::after{content:none!important;display:none!important}
 html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-graficos#sec-graficos #mobileSelicV400#mobileSelicV400{padding:9px!important}
 html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-graficos#sec-graficos #mobileSelicV400#mobileSelicV400 .econ-dash-card-head-v378{padding:0!important;margin:0 0 5px!important;gap:4px!important}
 html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-graficos#sec-graficos #mobileSelicV400#mobileSelicV400 .econ-dash-range-v378{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px!important}
@@ -16615,7 +16620,8 @@ function copomModel138(year,today,agenda,rateFor,prior){
 }
 function copom(){
  var source=byId('copomExecutiveSummaryV270');if(!source)return;
- if(typeof copomAgendaV932821!=='function'||typeof copomRateV932821!=='function'||typeof _dataKeyHojeLocal!=='function'){setOriginal(source,false);return;}
+ setOriginal(source,true);
+ if(typeof copomAgendaV932821!=='function'||typeof copomRateV932821!=='function'||typeof _dataKeyHojeLocal!=='function')return;
  if(!prepareCopom361())return;
  var today=_dataKeyHojeLocal(),currentYear=Number(today.slice(0,4));
  var years=[2026,2027].filter(y=>copomAgendaV932821(y+'-01-01').length);
@@ -16623,7 +16629,7 @@ function copom(){
  // Historical years are exposed only when the eight known 2025 meeting dates have official records.
  var historical2025=['2025-01-29','2025-03-19','2025-05-07','2025-06-18','2025-07-30','2025-09-17','2025-11-05','2025-12-10'];
  if(historical2025.every(k=>copomRateV932821(k)?.source==='BCB'))years.unshift(2025);
- if(!years.length){setOriginal(source,false);return;}
+ if(!years.length)return;
  if(copomClockYearR388!==null&&copomClockYearR388!==currentYear&&copomYear138===copomClockYearR388)copomYear138=null;
  copomClockYearR388=currentYear;
  if(!years.includes(copomYear138))copomYear138=years.includes(currentYear)?currentYear:years.filter(y=>y<=currentYear).at(-1)||years[0];
@@ -16678,7 +16684,7 @@ function copom(){
  function show(){var first=copomPage,last=Math.min(model.rows.length,first+3),key=sig+'|'+first;if(grid.dataset.signature===key)return;grid.dataset.signature=key;grid.replaceChildren();
  model.rows.slice(first,last).forEach(function(r){var n=make('article','r109-copom-card '+r.kind);n.setAttribute('aria-label',r.num+'ª reunião');n.append(make('strong','r282-copom-date',r.short));var kind={cut:'Corte',hike:'Alta',hold:'Manutenção',future:'Prevista',pending:'Aguardando decisão',unknown:'Movimento pendente'}[r.kind];n.append(make('span','cp138-kind',kind));if(r.delta!==null)n.append(make('strong','cp138-move',pp(r.delta)));if(r.confirmed)n.append(make('small','cp138-rate','Selic '+pct(r.rate)));grid.append(n);});
  label.textContent=model.rows.length?(first+1)+'–'+last+' de '+model.rows.length:'Sem reuniões';buttons[0].disabled=first===0;buttons[1].disabled=last>=model.rows.length;}
- buttons[0].onclick=function(){if(copomPage>0){copomPage=Math.max(0,copomPage-3);show();}};buttons[1].onclick=function(){if(copomPage+3<model.rows.length){copomPage+=3;show();}};show();setOriginal(source,true);if(insertPanel361)source.after(panel);
+ buttons[0].onclick=function(){if(copomPage>0){copomPage=Math.max(0,copomPage-3);show();}};buttons[1].onclick=function(){if(copomPage+3<model.rows.length){copomPage+=3;show();}};show();if(insertPanel361)(byId('copomLegacySlotR389')||source).after(panel);
 }
 // R368 — patamares da Selic no mobile: escala temporal preservada, rótulos
 // próximos ao próprio trecho horizontal e acima dele sempre que possível.

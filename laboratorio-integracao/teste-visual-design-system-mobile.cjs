@@ -717,13 +717,15 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
   const rateCss361=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).filter(x=>x!==firstPaint361&&/cp138-rates|cdiYearHistoryTitle/.test(x));
   for(const width of [320,390,430]){
    const p=await browser.newPage({viewport:{width,height:820},isMobile:true,hasTouch:true});
-   await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main id="v877-stage"><section id="sec-mercado"><div class="rates-reference-v167 rates-executive-v255"><div class="rates-summary-v167"><article class="rate-summary-card-v167"><span>Meta Selic</span><div class="rate-summary-value-v167"><strong>13,75%</strong><em>a.a.</em></div><small>Vigente desde 17/09/2026</small></article><article class="rate-summary-card-v167"><span>CDI anualizado</span><div class="rate-summary-value-v167"><strong>13,65%</strong><em>a.a.</em></div><small>No ano: +13,86%</small></article></div><div class="rates-detail-grid-v167"><section class="copom-compact-v167"><div class="reference-subhead-v167"><div><strong id="copomCompactTitleV167">Copom</strong></div></div><div id="copomExecutiveSummaryV270">Legacy</div></section><section id="cdiYearHistory"><div class="reference-subhead-v167"><div><strong id="cdiYearHistoryTitle">CDI mensal 2026</strong></div></div><div id="cdiMonthCarouselV322"><article class="cdi-month-card-v322"><span class="cdi-month-kicker-v322">JAN</span><strong class="cdi-month-value-v322">+1,16%</strong><small class="cdi-month-accum-v322">Ano +1,16%</small></article></div></section></div></div></section></main></body></html>');
+   await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main id="v877-stage"><section id="sec-mercado"><div class="rates-reference-v167 rates-executive-v255"><div class="rates-summary-v167"><article class="rate-summary-card-v167"><span>Meta Selic</span><div class="rate-summary-value-v167"><strong>13,75%</strong><em>a.a.</em></div><small>Vigente desde 17/09/2026</small></article><article class="rate-summary-card-v167"><span>CDI anualizado</span><div class="rate-summary-value-v167"><strong>13,65%</strong><em>a.a.</em></div><small>No ano: +13,86%</small></article></div><div class="rates-detail-grid-v167"><section class="copom-compact-v167"><div class="reference-subhead-v167"><div><strong id="copomCompactTitleV167">Copom</strong></div></div><div id="copomLegacySlotR389"><div id="copomScrollHintV413">Deslize</div><div id="copomExecutiveSummaryV270" style="display:flex!important"><article>Legacy</article></div></div></section><section id="cdiYearHistory"><div class="reference-subhead-v167"><div><strong id="cdiYearHistoryTitle">CDI mensal 2026</strong></div></div><div id="cdiMonthCarouselV322"><article class="cdi-month-card-v322"><span class="cdi-month-kicker-v322">JAN</span><strong class="cdi-month-value-v322">+1,16%</strong><small class="cdi-month-accum-v322">Ano +1,16%</small></article></div></section></div></div></section></main></body></html>');
    await p.evaluate(cls=>{const r=document.documentElement;r.className=cls;r.dataset.v875View='mercado';r.dataset.v875Market='selic';r.setAttribute('data-mobile-foundation-v932860','');},originalClass);
    await p.addStyleTag({content:firstPaint361});await p.addStyleTag({content:roleCss});
    for(const content of [...cssFiles,...rateCss361])await p.addStyleTag({content});
    const pref=presets.find(x=>x[0]==='classic')[1];
    const apply361=async pref=>p.evaluate(({props,dataset})=>{const r=document.documentElement;Object.assign(r.dataset,dataset);for(const [k,v] of Object.entries(props))r.style.setProperty(k,v,'important');},tokens(pref));
    await apply361(pref);
+   assert.equal(await p.locator('#copomLegacySlotR389').evaluate(e=>getComputedStyle(e).display),'none','legacy slot already hidden before renderer starts');
+   assert.equal(await p.locator('#copomExecutiveSummaryV270').evaluate(e=>e.getClientRects().length),0,'no old cards on first paint');
    await p.evaluate(()=>{
     const dates=['2026-01-28','2026-03-18','2026-04-29','2026-06-17','2026-08-05','2026-09-16','2026-11-04','2026-12-09'];
     const rates=[15,14.75,14.5,14.25,14,13.75,13.75,13.75];
@@ -736,11 +738,17 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    await p.addScriptTag({content:rates361});
    await p.waitForFunction(()=>typeof window.finish361==='function');
    assert.equal(await p.locator('#copom109Panel').count(),0,'no provisional Copom cards');
-   assert.equal(await p.locator('#copomExecutiveSummaryV270').evaluate(e=>getComputedStyle(e).display),'none');
+   assert.equal(await p.locator('#copomLegacySlotR389').evaluate(e=>getComputedStyle(e).display),'none');
+   assert.equal(await p.locator('#copomExecutiveSummaryV270').evaluate(e=>e.getClientRects().length),0,'inline important must not reveal the old carousel');
+   assert.equal(await p.locator('#copomScrollHintV413').evaluate(e=>e.getClientRects().length),0,'old swipe hint stays hidden');
+   assert.equal(await p.locator('.copom-compact-v167 .reference-subhead-v167').evaluate(e=>getComputedStyle(e,'::after').content),'none','no premature swipe affordance');
    const titleStyle=()=>p.locator('#cdiYearHistoryTitle').evaluate(e=>({ink:getComputedStyle(e).color,expected:getComputedStyle(document.documentElement).getPropertyValue('--radar-text').trim(),opacity:getComputedStyle(e).opacity}));
    const hexRGB=h=>'rgb('+[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)).join(', ')+')';
    let titleState=await titleStyle();assert.equal(titleState.ink,hexRGB(titleState.expected));assert.equal(titleState.opacity,'1');
    await p.evaluate(()=>window.finish361());await p.waitForSelector('#copom109Panel .cp138-rates>.cp138-metric');
+   assert.equal(await p.locator('#copom109Panel').evaluate(e=>e.previousElementSibling?.id),'copomLegacySlotR389','new panel mounts outside the hidden slot');
+   await p.evaluate(()=>document.getElementById('copomExecutiveSummaryV270').style.setProperty('display','grid','important'));
+   assert.equal(await p.locator('#copomExecutiveSummaryV270').evaluate(e=>e.getClientRects().length),0,'late legacy rewrite cannot leak');
    const state=()=>p.locator('#copom109Panel').evaluate(e=>({closed:e.hasAttribute('data-r279-closed'),values:[...e.querySelectorAll('.cp138-rates strong')].map(n=>n.textContent),rects:[...e.querySelectorAll('.cp138-rates>.cp138-metric')].map(n=>{const b=n.getBoundingClientRect();return [b.x,b.y,b.width,b.height]}),calls:window.calls361}));
    const first=await state();assert.equal(first.closed,true);assert.deepEqual(first.values,['15,00%','13,75%','−1,25 p.p.']);assert.equal(first.calls,1);
    assert.ok(first.rects.every(r=>r[2]>0));if(width>=360)assert.ok(first.rects.every(r=>r[1]===first.rects[0][1]));
@@ -761,7 +769,9 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
     });
     assert.equal(metrics.length,4);assert.ok(metrics.every(m=>m.padding===metrics[0].padding&&m.background===metrics[0].background&&m.font===metrics[0].font&&m.align==='left'&&!m.overflow&&m.wrap==='normal'),JSON.stringify({name,width,metrics}));
    }
-   await p.close();console.log('R363 mobile Copom future agenda and metric contract',width,'PASS');
+   await p.setViewportSize({width:1100,height:820});
+   assert.equal(await p.locator('#copomLegacySlotR389').evaluate(e=>getComputedStyle(e).display),'contents','desktop retains original box tree');
+   await p.close();console.log('R389 Copom first paint, hidden legacy, desktop box tree and R363 metric contract',width,'PASS');
   }
 
   // R362 — real mobile SVG renderer with a staircase of six distinct rates,
