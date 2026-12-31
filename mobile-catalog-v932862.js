@@ -1448,7 +1448,18 @@ function mc120Row(card){
  name.append(node('strong','mc120Name',short),meta);
  const op=[];if(eligible)op.push(makeAutoMark(true));if(hour){const mark=node('small','r373-hour-mark');r382HourContent(mark,hour);op.push(mark);}r380Operations(name,op);
  const cells=metrics.map(m=>{const n=node('span','mc120Metric');n.append(node('strong','mc120-'+m.sign,m.value));n.setAttribute('aria-label',m.label+': '+m.value);return n;});
- b.replaceChildren(name,...cells,node('span','mc120Chevron',expanded?'⌃':'⌄'));
+ // R383: reserve the compact operational line across the grid when both attributes exist.
+ // This prevents a second line inside the narrow identity column without shrinking text.
+ const operations=name.querySelector(':scope > .r380-operations');
+ if(op.length===2&&operations){
+  operations.style.setProperty('grid-column','1 / -1','important');
+  operations.style.setProperty('grid-row','2','important');
+  b.style.setProperty('row-gap','2px','important');
+  b.replaceChildren(name,...cells,node('span','mc120Chevron',expanded?'⌃':'⌄'),operations);
+ }else{
+  b.style.removeProperty('row-gap');
+  b.replaceChildren(name,...cells,node('span','mc120Chevron',expanded?'⌃':'⌄'));
+ }
 }
 function mc120Sync(){
  if(!mc120Control||!cards)return;

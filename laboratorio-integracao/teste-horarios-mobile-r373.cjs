@@ -49,7 +49,14 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   const ops=await p.locator('.mc120Row .r380-operations').filter({has:p.locator('.mc135AutoMark')}).first().evaluate(group=>({labels:[...group.children].map(m=>m.textContent),ys:[...group.children].map(m=>m.getBoundingClientRect().y),color:[...group.children].map(m=>getComputedStyle(m).color),theme:getComputedStyle(group).getPropertyValue('--radar-muted').trim(),clock:!!group.querySelector('.r382-hour-clock'),separator:group.querySelector('.r382-operation-separator')?.textContent,aria:group.querySelector('.r373-hour-mark')?.getAttribute('aria-label'),label:group.querySelector('.r382-hour-label')?.textContent}));
   assert.equal(ops.labels.length,2,JSON.stringify(ops));assert.ok(ops.ys[0]===ops.ys[1],JSON.stringify(ops));
   assert.equal(ops.color[0],ops.color[1],JSON.stringify(ops));assert.equal(ops.clock,true);assert.equal(ops.separator,'·');assert.equal(ops.aria,'Aplicação até 18h');assert.equal(ops.label,'Até 18h');
-  console.log('R380 7 fundos sem paginação; indicações alinhadas',JSON.stringify(ops));
+  console.log('R383 7 fundos sem paginação; indicações alinhadas',JSON.stringify(ops));
+  for(const width of [320,360,390,430]){
+   await p.setViewportSize({width,height:844});
+   const lines=await p.locator('.mc120Row > .r380-operations').evaluateAll(groups=>groups.map(g=>({height:g.getBoundingClientRect().height,ys:[...g.children].map(m=>m.getBoundingClientRect().y),width:g.getBoundingClientRect().width,scroll:g.scrollWidth-g.clientWidth})));
+   assert.equal(lines.length,7);assert.ok(lines.every(g=>g.ys[0]===g.ys[1]&&g.scroll<=1),width+' '+JSON.stringify(lines));
+   console.log('R383 operational row',width,JSON.stringify(lines[0]));
+  }
+  await p.setViewportSize({width:390,height:844});
   await trigger.click();await p.waitForFunction(n=>filtered.length===n,total);
   assert.equal(await trigger.getAttribute('aria-pressed'),'false');
   await p.waitForFunction(()=>perPage===5&&document.querySelectorAll('#mobileFundCards > .fund-card-mobile-v26').length===5);
