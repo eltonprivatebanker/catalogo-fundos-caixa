@@ -898,7 +898,7 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
 
   // R370 — five mobile periods, true rolling 12 months, responsive isolation.
   {
-   const controls=index.match(/<div aria-label="Período da Selic meta" class="econ-dash-range-v378" role="group">[\s\S]*?<\/div>/)[0];
+   const controls=index.match(/<article class="econ-dash-card-v378 econ-dash-card-selic-v378" id="mobileSelicV400">\s*(<header class="econ-dash-card-head-v378">[\s\S]*?<\/header>)/)[1];
    const periodScript=index.match(/<script id="radar-mobile-selic-periods-r369">([\s\S]*?)<\/script>/)[1];
    const periodCss=index.match(/<style id="radar-mobile-r279-selic-cdi">([\s\S]*?)<\/style>/)[1];
    const coreJs=fs.readFileSync('app-previa-financeira-v932-9-5.js','utf8');
@@ -909,13 +909,16 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
     const p=await browser.newPage({viewport:{width,height:820}});
     await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><section id="sec-graficos"><article id="mobileSelicV400">'+controls+'</article></section></body></html>');
     await p.evaluate(({cls,mobile})=>{const r=document.documentElement;r.className=cls;r.dataset.v875View='mercado';r.dataset.v875Market='selic';r.toggleAttribute('data-mobile-foundation-v932860',mobile);},{cls:originalClass,mobile});
-    await p.addStyleTag({content:periodCss});await p.addStyleTag({content:roleCss});
+    await p.addStyleTag({content:periodCss});await p.addStyleTag({content:roleCss});await p.addStyleTag({content:firstPaint361});await p.evaluate(()=>document.documentElement.setAttribute('data-market-r393',''));
     await p.addScriptTag({content:periodScript});
     const read=()=>p.evaluate(()=>{
      const group=document.querySelector('#mobileSelicV400 .econ-dash-range-v378'),buttons=[...group.querySelectorAll('button')],state=window.__ECON_DASH_STATE_V378__;
      return {ranges:buttons.map(b=>b.dataset.dashRange),pressed:buttons.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.dataset.dashRange),range:state?.range.selic??null,columns:getComputedStyle(group).gridTemplateColumns.split(/\s+/).length,overflow:group.scrollWidth>group.clientWidth+1,seeded:!!state};
     });
     let result=await read();
+    const calendar=p.locator('#mobileSelicV400 .selic-custom-details-v713');
+    assert.equal(await calendar.isVisible(),!mobile,'R397 calendar visible only on desktop');
+    if(mobile){const geometry=await p.locator('#mobileSelicV400 .econ-dash-range-v378').evaluate(e=>({width:e.getBoundingClientRect().width,parent:e.parentElement.getBoundingClientRect().width,buttons:[...e.children].map(b=>b.getBoundingClientRect().width)}));assert.ok(Math.abs(geometry.width-geometry.parent)<2&&Math.max(...geometry.buttons)-Math.min(...geometry.buttons)<1,JSON.stringify(geometry));}
     assert.deepEqual(result.ranges,mobile?['ytd','12','60','120','all']:['ytd','36','60','120','all']);
     assert.deepEqual(result.pressed,[mobile?'ytd':'120']);assert.equal(result.seeded,mobile);
     if(mobile){assert.equal(result.range,'ytd');assert.equal(result.columns,5);assert.equal(result.overflow,false);assert.equal(await p.locator('[data-dash-range="36"]').count(),0);const geometry=await p.locator('#mobileSelicV400 .econ-dash-range-v378 button').evaluateAll(bs=>bs.map(b=>({top:b.offsetTop,height:b.getBoundingClientRect().height})));assert.equal(new Set(geometry.map(b=>b.top)).size,1);assert.ok(geometry.every(b=>b.height>=44));}
@@ -935,8 +938,8 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
     assert.deepEqual(await p.evaluate(()=>[r369Rendered[0]._dt.getFullYear(),r369Rendered[0]._dt.getMonth(),r369Rendered[0]._dt.getDate(),r369Rendered[0]._valor,r369Rendered.at(-1)._valor]),[2025,11,9,14,13.75]);
     await p.locator('[data-dash-range="ytd"]').click();assert.equal((await read()).range,'ytd');
     await p.locator('[data-dash-range="12"]').click();
-    await p.setViewportSize({width:1200,height:820});await p.waitForSelector('[data-r369-12m]',{state:'detached'});result=await read();assert.equal(result.range,mobile?120:36);assert.deepEqual(result.ranges,['ytd','36','60','120','all']);assert.deepEqual(result.pressed,[mobile?'120':'36']);await p.locator('[data-dash-range="36"]').click();assert.equal((await read()).range,36);
-    await p.setViewportSize({width:390,height:820});await p.waitForSelector('[data-r369-12m]');result=await read();assert.equal(result.range,12);assert.deepEqual(result.pressed,['12']);assert.deepEqual(result.ranges,['ytd','12','60','120','all']);
+    await p.setViewportSize({width:1200,height:820});await p.waitForSelector('[data-r369-12m]',{state:'detached'});result=await read();assert.equal(await calendar.isVisible(),true);assert.equal(result.range,mobile?120:36);assert.deepEqual(result.ranges,['ytd','36','60','120','all']);assert.deepEqual(result.pressed,[mobile?'120':'36']);await p.locator('[data-dash-range="36"]').click();assert.equal((await read()).range,36);
+    await p.setViewportSize({width:390,height:820});await p.waitForSelector('[data-r369-12m]');result=await read();assert.equal(await calendar.isVisible(),false);assert.equal(result.range,12);assert.deepEqual(result.pressed,['12']);assert.deepEqual(result.ranges,['ytd','12','60','120','all']);
     assert.deepEqual(await p.evaluate(()=>[window.__ECON_DASH_STATE_V378__.range.ipca,window.__ECON_DASH_STATE_V378__.range.meta]),[12,12]);
     await p.close();console.log('R370 five mobile periods, 12M window, desktop 3A isolation',width,'PASS');
    }
