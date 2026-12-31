@@ -97,7 +97,7 @@ for(const [stored,wanted] of [[{},[5,5]],[{'cards':10,'lista':25},[10,25]],[{'ca
  const actual=vm.runInNewContext("const mc120Storage='pref';"+sizesSource+";[mc121Prefs.cards,mc121Prefs.lista]",{localStorage:{getItem:key=>stored[key.split('-').pop()]??null}});
  assert.equal(JSON.stringify(actual),JSON.stringify(wanted));
 }
-assert.match(index,/mobile-catalog-v932862\.js\?v=R384/);
+assert.match(index,/mobile-catalog-v932862\.js\?v=R388/);
 assert.match(catalog,/window\.__V932_AUDIT__/);
 console.log('R342 mobile pagination defaults and saved choices PASS');
 require('../scripts/test-mobile-catalog-r345.cjs');
@@ -193,7 +193,7 @@ console.log('R344 parallel catalog input and unchanged hash checks PASS');
   if(mode==='early-tap'){root.dataset.v875View='comparador';callbacks[0]();}
   idle.forEach(fn=>fn());
   assert.equal(scripts.length,mode==='desktop'?0:1,mode+' exactly one load');
-  if(scripts.length)assert.match(scripts[0].src,/R384$/);
+  if(scripts.length)assert.match(scripts[0].src,/R388$/);
  }
  const setup=compare.slice(compare.indexOf('function setupWorkspace()'),compare.indexOf('// V932.8.79'));
  const attrs=new Map(),list={dataset:{}},strip={querySelector:()=>({append(){}})},workspace={setAttribute:(k,v)=>attrs.set(k,v),hasAttribute:k=>attrs.has(k),getAttribute:k=>attrs.get(k)};
@@ -390,3 +390,5 @@ assert.match(rotationSource,/radar:rotation-r386/);
 assert.match(rotationSource,/run.to/);
 assert.match(foundation,/refreshRotationR386/);
 assert.match(fs.readFileSync('catalog-detail-original-r386.js','utf8'),/!document.documentElement.hasAttribute\('data-mobile-foundation-v932860'\)/);
+
+require('./teste-etapa1-mobile-r388.cjs');
