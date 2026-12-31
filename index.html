@@ -2149,7 +2149,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R390" data-date="2026-12-31"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R391" data-date="2026-12-31"/>
 <meta name="radar-desktop-release" content="1.0.0" data-revision="D53" data-date="2026-12-20"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
@@ -16559,6 +16559,10 @@ html.v875-real[data-v875-view="mercado"][data-v875-market="selic"] body #sec-gra
 
 <style id="radar-market-r390-compact">
 @media(max-width:820px){
+#copom109Panel{grid-template-columns:minmax(0,1fr)}
+#copom109Panel>*{min-width:0;max-width:100%;box-sizing:border-box}
+#copom109Panel .cp180-year{box-sizing:border-box;max-width:100%}
+#copom109Panel .r390-stat>span,#copom109Panel .cp138-source,#copom109Panel .r390-next>span{overflow-wrap:anywhere}
 #copom109Panel .r390-trajectory{grid-column:1/-1;display:grid;gap:6px;min-width:0;padding:9px 10px;border:1px solid var(--radar-border,#344155);border-radius:var(--mds-card-radius,9px);background:var(--radar-control,#151c29);color:var(--radar-text,#eaf0fc)}
 #copom109Panel .r390-rate-pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
 #copom109Panel .r390-rate{display:grid;gap:2px;min-width:0}
