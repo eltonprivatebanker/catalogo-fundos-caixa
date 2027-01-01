@@ -58,6 +58,30 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    }
    await p.close();
   }
+  // R412 — monthly history: contrast under the actual legacy cascade and all presets.
+  {
+   const p=await browser.newPage({viewport:{width:360,height:699},isMobile:true,hasTouch:true});
+   await p.route('**/*',r=>r.abort());
+   const item='<div class="monthly-mobile-all-item-v634"><em>CDI</em><strong>+1,07%</strong></div>';
+   const month=(name,open,partial)=>'<tr class="mm897-month-row"><td>'+name+'</td><td><details class="mm897-month" '+(open?'open':'')+'><summary><span class="r160-month-label">'+name+'</span><small class="r160-month-partial" '+(partial?'':'hidden')+'>Parcial</small></summary><div class="monthly-mobile-all-grid-v634">'+item+'</div></details></td></tr>';
+   await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main id="v877-stage"><section id="sec-mercado"><div id="monthlyIndicatorsV445"><div class="monthly-indicators-table-shell-v445"><table class="monthly-indicators-table-v445"><tbody>'+month('dezembro de 2026',true,true)+month('novembro de 2026',false,false)+'</tbody></table></div></div></section></main></body></html>');
+   await p.evaluate(cls=>{const r=document.documentElement;r.className=cls;r.setAttribute('data-mobile-foundation-v932860','');r.dataset.v875View='mercado';r.dataset.v875Market='indicadores';},originalClass);
+   await p.addStyleTag({content:roleCss});
+   for(const content of [...cssFiles,...[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).filter(s=>/monthlyIndicatorsV445|monthly-indicators-table|mm897-month/.test(s))])await p.addStyleTag({content});
+   for(const [name,pref] of presets){
+    const reads=await p.evaluate(({props,dataset})=>{
+     const r=document.documentElement;for(const k of ['radarCustomTheme','radarPreset','radarColorMode','radarAccent','radarDensity'])delete r.dataset[k];Object.assign(r.dataset,dataset);for(const [k,v] of Object.entries(props))r.style.setProperty(k,v,'important');
+     const parse=c=>c.match(/[\d.]+/g).map(Number),hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+     const lum=c=>c.slice(0,3).map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4}).reduce((a,x,i)=>a+x*[.2126,.7152,.0722][i],0);
+     const ratio=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
+     const bg=parse(getComputedStyle(document.querySelector('.monthly-indicators-table-shell-v445')).backgroundColor);
+     const targets=[['details[open] .r160-month-label','--radar-text'],['details:not([open]) .r160-month-label','--radar-text'],['.r160-month-partial:not([hidden])','--radar-warning'],['.monthly-mobile-all-item-v634 em','--radar-muted'],['details[open] summary','--radar-muted','::after']];
+     return targets.map(([s,token,pseudo])=>{const st=getComputedStyle(document.querySelector(s),pseudo||null),c=parse(pseudo?st.borderRightColor:st.color).slice(0,3);return {s,c,expected:hex(props[token]),ratio:ratio(c,bg),opacity:st.opacity};});
+    },tokens(pref));
+    for(const row of reads){assert.deepEqual(row.c,row.expected,name+' '+row.s);assert.ok(row.ratio>=4.5,name+' '+JSON.stringify(row));assert.equal(row.opacity,'1',name+' '+row.s);}
+   }
+   await p.close();console.log('R412 monthly history expanded/collapsed, contrast and five presets + custom PASS');
+  }
   // Regressão R318: modal reconstruído com as mesmas classes e estados do catálogo.
   const sortMarkup='<dialog id="mc868Dialog" data-mc871-sort open><div class="mc868-panel"><header><h2>Ordenar fundos</h2><button class="mc868-close">×</button></header><div class="mc868-body"><p class="mc868-caption">Critério</p><button class="mc868-option" aria-pressed="false">Padrão</button><button class="mc868-option" aria-pressed="true">12 meses</button><button class="mc868-option" aria-pressed="false">% CDI 12M</button></div><div class="mc870-direction"><p class="mc868-caption">Sentido da ordenação</p><div class="mc868-directions"><button class="mc868-option" aria-pressed="true">Maior para menor</button><button class="mc868-option" aria-pressed="false">Menor para maior</button></div></div><footer class="mc868-footer"><button class="mc868-cancel">Cancelar</button><button class="mc868-primary">Aplicar ordenação</button></footer></div></dialog>';
   for(const width of [360,390,430]){
@@ -440,7 +464,7 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    for(const css of [...cssFiles,...[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).filter(s=>/mc120Row|fund-card-mobile/.test(s))])await p.addStyleTag({content:css});
    const segment=(a,b)=>adapter.slice(adapter.indexOf(a),adapter.indexOf(b,adapter.indexOf(a)));
    const exclusions=index.match(/<script id="mobile-exclusions-v9328117">([\s\S]*?)<\/script>/)[1];
-   const actual=segment('function r380Mark(','function r373Card(')+segment('function mobileCopy(','function mobileStyle(')+segment('function rowFor(','// V932.8.62.2')+segment('function mc334CdiMetric(','function mc120Metrics(')+segment('function detailKey(','function detailState(')+segment('function r322RatioText(','// V932.8.70')+segment('const mc297Names=','function mc121Header(')+segment('function mc136ProductCode(','function mc120Sync(')+segment('function mc120SetAttr(','function mc120Mount(')+segment('function r322PrepareCard(','function r322CardsMutated(')+segment('function publishExclusions(','function syncComparatorExclusions(')+segment('function mountExclusions(','function resetExclusions(');
+   const actual=segment('function r380Mark(','function r373Card(')+segment('function mobileCopy(','function mobileStyle(')+segment('function rowFor(','// V932.8.62.2')+segment('function mc334CdiMetric(','function mc120Metrics(')+segment('function detailKey(','function detailState(')+segment('function r322RatioText(','// V932.8.70')+segment('const mc297Names=','function mc121Header(')+segment('function mc136ProductCode(','function mc120Sync(')+segment('function mc120SetAttr(','function mc120Mount(')+segment('function r322PrepareCard(','function r322CardsMutated(')+segment('function publishExclusions(','let r345ExclusionRows=')+segment('function mountExclusions(','function resetExclusions(');
    await p.addScriptTag({content:exclusions+`
     const root=document.documentElement,cards=document.getElementById('mobileFundCards'),copyOriginals=new Map(),originals=new Map(),fmt=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
     const exclusionState=window.__mobileExclusionsV9328117.catalog,active=()=>true,autoApi=()=>null,comparSet=new Set();

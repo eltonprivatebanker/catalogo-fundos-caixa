@@ -450,8 +450,18 @@ require('./teste-etapa1-mobile-r388.cjs');
  assert.deepEqual(Array.from(select(rows,'mes','').dates),['2026-12-24','2026-12-23']);
  env.window.__radarNativeBridgeV9369=null;env.v93295Preview={grupos_comparaveis:groups.mes.map(g=>({...g,periodo:'mes'}))};check('mes','','2026-12-24',[1]);
  env.v93295Preview=null;check('mes','','',[1,2,3,4]);
- assert.match(index,/data-revision="R411"/);
+ assert.match(index,/data-revision="R412"/);
  assert.doesNotMatch(index,/<script id="mobile-ranking-date-menu-js-r131">/);
  assert.match(index,/r409-rank-date/);
  console.log('R405: automatic period reference, alternative, no group mixing, fallback and desktop isolation PASS');
+}
+
+// R412: monthly history uses theme semantic tokens at the source, not a delayed JS recolor.
+{
+ const history=index.split('\n').filter(l=>l.includes('data-v875-market="indicadores"'));
+ for(const [needle,token] of [['.mm897-month>summary{','--radar-text'],['.monthly-mobile-all-item-v634)>em{','--radar-muted'],['.mm897-month>summary::after{','--radar-muted'],['.r160-month-label{','--radar-text'],['.r160-month-partial:not([hidden]){','--radar-warning']]){
+  assert.ok(history.some(l=>l.includes(needle)&&l.includes('var('+token)),needle+' uses '+token);
+ }
+ assert.ok(history.filter(l=>l.includes('.r160-month-partial')&&l.includes('color:')).every(l=>l.includes('var(--radar-warning')), 'partial month color is theme-bound');
+ console.log('R412 mobile monthly history semantic contrast contract PASS');
 }
