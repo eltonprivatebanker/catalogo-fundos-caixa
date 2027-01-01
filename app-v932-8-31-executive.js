@@ -25932,6 +25932,16 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
     });
   }
 
+  // R413: mobile history is independent of the summary's calendar-year/12M window.
+  function mobileHistoryKeysR413(dados, maps){
+    const base=marketReferenceV932842(dados);
+    const available=new Set(getConsolidatedMonthlyV448(dados).map(normalizeMonthKeyV445));
+    return Array.from({length:13},(_,i)=>{
+      const d=new Date(base.getFullYear(),base.getMonth()-12+i,1);
+      return keyFromPartsV445(d.getFullYear(),d.getMonth());
+    }).filter((key,i)=>i===12 || available.has(key) || maps.some(map=>toNumV445(map?.get(key))!==null));
+  }
+
   function compoundV445(values){
     const nums = values.map(toNumV445).filter(v => v !== null);
     if(!nums.length) return null;
@@ -26549,9 +26559,11 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
     const tableMaps = [cdiMap, ipcaMap, ibovMap, dolarMap];
     const usMapsV632 = [sp500Map, nasdaqMap, dowMap];
     const keys = getMonthKeysV445(tableMaps.concat(usMapsV632));
+    const historyMobileR413=window.matchMedia('(max-width:820px)').matches;
+    const historyKeys=historyMobileR413 ? mobileHistoryKeysR413(dados,tableMaps.concat(usMapsV632)) : keys;
     const maps = {cdi:cdiMap, ipca:ipcaMap, ibov:ibovMap, dolar:dolarMap, sp500:sp500Map, nasdaq:nasdaqMap, dow:dowMap};
     let activeView = indicatorMetaV446[view] ? view : 'all';
-    if(activeView !== 'all' && !mapHasDataForKeysV447(maps[activeView], keys)){
+    if(activeView !== 'all' && !mapHasDataForKeysV447(maps[activeView], historyKeys)){
       activeView = 'all';
       view = 'all';
     }
@@ -26570,6 +26582,7 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
       range,activeView,usCurrency,monthlyComparisonViewV797,[...selectedChartIndicatorsV580],marketReferenceV932842(dados).getTime(),
       document.documentElement.dataset.v875View,document.documentElement.dataset.v875Market,!!window.Chart,
       keys,Object.values(maps).map(map=>keys.map(key=>map.get(key) ?? null)),
+      ...(historyMobileR413?[historyKeys,Object.values(maps).map(map=>historyKeys.map(key=>map.get(key)??null))]:[]),
       [cdiCard.acum_12m,cdiCard.acum_ano_com_parcial,cdiCard.acum_ano,cdiCard.ano,
        ipcaCard.acum_12m,ipcaCard.acum_ano,ipcaCard.ano,ipcaCard.label_mes,ibovIdx.acum_12m,ibovCard.acum_12m,ibovIdx.acum_ano,ibovCard.acum_ano,
        dolarIdx.acum_12m,dolarCard.acum_12m,dolarIdx.acum_ano,dolarCard.acum_ano],
@@ -26577,7 +26590,7 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
     ]) : null;
     const renderKeyV9328131=stableMobileV9328131?'mobile:'+signatureV932840:signatureV932840;
     const validMobileRowsV9328131=stableMobileV9328131&&tbody.rows.length>0&&root.dataset.monthlyViewV630===activeView&&Array.from(tbody.rows).every(row=>row.classList.contains('monthly-single-indicator-row-v633')||row.querySelector('.monthly-mobile-all-grid-v633,.monthly-mobile-all-grid-v634')||row.classList.contains('monthly-empty-row-v447')||(desktopV576&&row.cells.length===9&&row.querySelector('td[data-market-indicator="sp500"]')));
-    const mobileRowsKeyV9328132=stableMobileV9328131?JSON.stringify([desktopV576,range,activeView,usCurrency,keys,Object.values(maps).map(map=>keys.map(key=>map.get(key)??null))]):null;
+    const mobileRowsKeyV9328132=stableMobileV9328131?JSON.stringify([desktopV576,range,activeView,usCurrency,historyKeys,Object.values(maps).map(map=>historyKeys.map(key=>map.get(key)??null))]):null;
     const keepMobileRowsV9328132=validMobileRowsV9328131&&mobileRowsKeyV9328132===monthlyMobileRowsSignatureV9328132;
     if((stableDesktopV932840||validMobileRowsV9328131) && renderKeyV9328131 === monthlyRenderSignatureV932840 && tbody.rows.length) return;
     if(!stableMobileV9328131 || root.dataset.monthlyViewV630!==activeView)root.dataset.monthlyViewV630 = activeView;
@@ -26677,7 +26690,7 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
 
     // V789 — a tabela prioriza o dado mais recente.
     // A ordem cronológica original de `keys` permanece intacta para o gráfico.
-    const tableKeysV789 = [...keys].reverse();
+    const tableKeysV789 = [...historyKeys].reverse();
 
     const sameRowsV932840 = stableDesktopV932840 && activeView==='all' &&
       tbody.rows.length===tableKeysV789.length &&
@@ -26732,7 +26745,7 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
       </tr>`;
     }).join('');
 
-    if(!keepMobileRowsV9328132 && activeView !== 'all' && !mapHasDataForKeysV447(maps[activeView], keys)){
+    if(!keepMobileRowsV9328132 && activeView !== 'all' && !mapHasDataForKeysV447(maps[activeView], historyKeys)){
       const label = indicatorMetaV446[activeView]?.label || 'indicador';
       tbody.innerHTML = `<tr class="monthly-empty-row-v447"><td colspan="2">Série mensal de ${label} indisponível no JSON atual.</td></tr>`;
     }
@@ -26743,7 +26756,7 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
     Array.from(tbody.rows).forEach((row,i)=>{
       const cell=row.cells[0];
       if(!cell || cell.hasAttribute('colspan'))return;
-      const partial=range==='year' && tableKeysV789[i]===partialKeyV932846;
+      const partial=(historyMobileR413 || range==='year') && tableKeysV789[i]===partialKeyV932846;
       if(cell.hasAttribute('data-month-partial-v932846')!==partial)cell.toggleAttribute('data-month-partial-v932846',partial);
       if(partial){
         const label=cell.textContent.trim()+' · mês em andamento; valores parciais';
@@ -26760,7 +26773,7 @@ window.__ELTAUM_MOBILE_FUND_CARD_HIERARCHY_V444__ = {
       setMonthlyAttrV9328132(btn,'aria-pressed',isActive ? 'true' : 'false');
     });
 
-    syncIndicatorButtonsV447(root, maps, keys, activeView);
+    syncIndicatorButtonsV447(root, maps, historyKeys, activeView);
     syncUsCurrencyButtonsV578(root);
     if(desktopV576){
       renderMonthlyComparisonChartV580(root, maps, keys);

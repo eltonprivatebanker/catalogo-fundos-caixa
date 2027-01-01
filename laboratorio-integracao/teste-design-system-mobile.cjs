@@ -450,7 +450,7 @@ require('./teste-etapa1-mobile-r388.cjs');
  assert.deepEqual(Array.from(select(rows,'mes','').dates),['2026-12-24','2026-12-23']);
  env.window.__radarNativeBridgeV9369=null;env.v93295Preview={grupos_comparaveis:groups.mes.map(g=>({...g,periodo:'mes'}))};check('mes','','2026-12-24',[1]);
  env.v93295Preview=null;check('mes','','',[1,2,3,4]);
- assert.match(index,/data-revision="R412"/);
+ assert.match(index,/data-revision="R413"/);
  assert.doesNotMatch(index,/<script id="mobile-ranking-date-menu-js-r131">/);
  assert.match(index,/r409-rank-date/);
  console.log('R405: automatic period reference, alternative, no group mixing, fallback and desktop isolation PASS');
@@ -464,4 +464,41 @@ require('./teste-etapa1-mobile-r388.cjs');
  }
  assert.ok(history.filter(l=>l.includes('.r160-month-partial')&&l.includes('color:')).every(l=>l.includes('var(--radar-warning')), 'partial month color is theme-bound');
  console.log('R412 mobile monthly history semantic contrast contract PASS');
+}
+
+// R413: year rollover must not remove prior monthly rows; summaries retain their existing window.
+{
+ for(const path of ['app-previa-financeira-v932-9-5.js','app-v932-8-31-executive.js']){
+  const source=fs.readFileSync(path,'utf8');
+  let data={atualizado_em:'01/01/2027',indicadores_mensais:Array.from({length:12},(_,i)=>({key:'2026-'+String(i+1).padStart(2,'0'),cdi:1}))};
+  const env={range:'year',getMercadoV445:()=>data,keyFromPartsV445:(y,m)=>y+'-'+String(m+1).padStart(2,'0'),getConsolidatedMonthlyV448:d=>d.indicadores_mensais,normalizeMonthKeyV445:x=>x.key,toNumV445:x=>typeof x==='number'?x:null};
+  const fn=vm.runInNewContext(source.slice(source.indexOf('  function marketReferenceV932842('),source.indexOf('  function compoundV445('))+';({history:mobileHistoryKeysR413,summary:getMonthKeysV445})',env);
+  const maps=[new Map(data.indicadores_mensais.map(x=>[x.key,x.cdi]))];
+  const expected=[...maps[0].keys(),'2027-01'];
+  assert.deepEqual(Array.from(fn.history(data,maps)),expected);
+  assert.deepEqual(Array.from(fn.summary(maps)),['2027-01']);
+  env.range='12m';
+  assert.deepEqual(Array.from(fn.summary(maps)),expected.slice(0,-1));
+  assert.deepEqual(Array.from(fn.history(data,maps)),expected);
+  assert.match(source,/historyMobileR413 \? mobileHistoryKeysR413\(dados,tableMaps.concat\(usMapsV632\)\) : keys/);
+  assert.match(source,/const tableKeysV789 = \[\.\.\.historyKeys\]\.reverse\(\)/);
+  assert.match(source,/summaryValueForKeysV449\(cdiMap, keys,/);
+  assert.match(source,/syncIndicatorButtonsV447\(root, maps, historyKeys, activeView\)/);
+  data={atualizado_em:'2027-02-01',indicadores_mensais:[]};
+  assert.deepEqual(Array.from(fn.history(data,[new Map()])),['2027-02']);
+ }
+ const script=index.match(/<script id="mobile-market-history-r158">([\s\S]*?)<\/script>/)[1];
+ let pending;const makeRow=()=>{const attrs=new Set();return {cells:[{},{}],classList:{contains:()=>false},hasAttribute:k=>attrs.has(k),toggleAttribute:(k,v)=>v?attrs.add(k):attrs.delete(k)};};
+ const tbody={rows:[makeRow()]},attrs=new Set(),more={toggleAttribute:(k,v)=>v?attrs.add(k):attrs.delete(k)};
+ const html={dataset:{v875View:'mercado',v875Market:'indicadores'}};
+ const root={};const document={documentElement:html,getElementById:k=>({monthlyIndicatorsV445:root,monthlyIndicatorsRowsV445:tbody,monthlyIndicatorsMoreV445:more})[k],addEventListener(){}};
+ const ctx={document,window:{addEventListener(){}},matchMedia:()=>({matches:true,addEventListener(){}}),requestAnimationFrame:f=>(pending=f,1),MutationObserver:class{observe(){}}};
+ vm.runInNewContext(script,ctx);pending();
+ assert.ok(attrs.has('data-r413-no-more'));
+ tbody.rows=Array.from({length:13},makeRow);
+ vm.runInNewContext(script,ctx);pending();
+ assert.ok(!attrs.has('data-r413-no-more'));
+ assert.deepEqual(tbody.rows.map(r=>r.hasAttribute('data-r158-show')),[false,false,false,true,true,true,false,false,false,false,false,false,false]);
+ assert.match(index,/#monthlyIndicatorsMoreV445:is\(\[hidden\],\[data-r413-no-more\]\)\{display:none!important\}/);
+ console.log('R413: year rollover, financial summary isolation, six-month history and expansion contract PASS');
 }
