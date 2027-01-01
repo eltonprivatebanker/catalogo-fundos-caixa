@@ -6,7 +6,7 @@
 <meta content="#0a0e17" name="theme-color"/>
 <!-- R342: discover mobile-only startup assets before parsing the large legacy document. -->
 <script id="radar-preload-mobile-core-r342">(()=>{if(!matchMedia("(max-width:820px)").matches)return;const q=new URLSearchParams(location.search);if(q.get("contingencia")==="tecnica")return;for(const href of ["publicacao-seletiva-v934-1.js?v=9388","app-previa-financeira-v932-9-5.js?v=R405-D58"]){const l=document.createElement("link");l.rel="preload";l.as="script";l.href=href;document.head.append(l)}})();</script>
-<link rel="preload" as="style" href="mobile-foundation-v932860.css?v=R408" media="(max-width:820px)">
+<link rel="preload" as="style" href="mobile-foundation-v932860.css?v=R409" media="(max-width:820px)">
 <link rel="preload" as="style" href="mobile-home-v932861.css?v=932874" media="(max-width:820px)">
 <link rel="preload" as="style" href="mobile-catalog-v932862.css?v=R351" media="(max-width:820px)">
 <link rel="preload" as="script" href="mobile-foundation-r306.js?v=R404" media="(max-width:820px)">
@@ -2385,7 +2385,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R408" data-date="2027-01-01"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R409" data-date="2027-01-01"/>
 <meta name="radar-desktop-release" content="1.0.0" data-revision="D53" data-date="2026-12-20"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
@@ -14447,7 +14447,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 
 <!-- V932.8.60: camada mobile independente; desktop continua V932.8.59. -->
-<link rel="stylesheet" href="mobile-foundation-v932860.css?v=R408" media="(max-width:820px)">
+<link rel="stylesheet" href="mobile-foundation-v932860.css?v=R409" media="(max-width:820px)">
 <link rel="stylesheet" href="mobile-home-v932861.css?v=932874" media="(max-width:820px)">
 <script id="mobile-foundation-loader-v932860">
 (function(){
@@ -15797,17 +15797,27 @@ function render(snapshot){
  const count=s.total+(leaders?(s.total===1?' categoria':' categorias'):negative?(s.total===1?' fundo com retorno negativo':' fundos com retorno negativo'):(s.total===1?' fundo elegível':' fundos elegíveis'));
  const meta=el('p','mr-meta',labels[state.period]+' · '+count);
  header.append(el('h3','',labels[state.view]),meta);
+ const context=el('div','r409-rank-context');
+ const date=String(s.referenceDate||'');
+ context.append(el('span','r409-rank-date','Data-base: '+(/^\d{4}-\d{2}-\d{2}$/.test(date)?date.split('-').reverse().join('/'):'—')));
+ const sheet=el('dialog','r409-method-sheet');sheet.id='r409RankMethod';sheet.setAttribute('aria-labelledby','r409RankMethodTitle');
+ const sheetTitle=el('h3','','Informações do ranking');sheetTitle.id='r409RankMethodTitle';
+ const sheetHead=el('div','r409-method-head');
+ const closeMethod=button('×',()=>sheet.close());closeMethod.className='r409-method-close';closeMethod.setAttribute('aria-label','Fechar informações');closeMethod.setAttribute('autofocus','');sheetHead.append(sheetTitle,closeMethod);
  const note=el('div','r194-eligibility');
- note.id='r195EligibilityNote';note.hidden=true;
+ note.id='r195EligibilityNote';
  const order=negative?'Somente retornos inferiores a zero, da maior perda para a menor.':leaders?'O fundo com maior retorno de cada categoria elegível; as posições classificam apenas os líderes exibidos, do maior para o menor retorno.':'Fundos elegíveis ordenados do maior para o menor retorno.';
  note.append(el('p','','O ranking considera a data-base, o período e os filtros selecionados. A última cota publicada no Catálogo pode ser mais recente que a data-base comparável do ranking. Exige retorno disponível e histórico elegível. '+order),
   el('p','','% CDI = retorno do fundo ÷ CDI acumulado na mesma janela e data-base × 100. Com CDI positivo, um retorno negativo produz % CDI negativo; não é perda adicional. — indica dado indisponível.'),
   el('p','','Fonte: CVM.'));
  if(s.excluded)note.append(el('p','',s.excluded+(s.excluded===1?' fundo sem histórico completo no período.':' fundos sem histórico completo no período.')));
- const moreInfo=button('Fontes e metodologia',()=>document.querySelector('#mf860Header .mf138-info')?.click());moreInfo.className='r372-method-more';note.append(moreInfo);
- const info=button('ⓘ',()=>{note.hidden=!note.hidden;info.setAttribute('aria-expanded',String(!note.hidden));});
- info.className='r195-eligibility-btn';info.setAttribute('aria-label','Informações e metodologia do ranking');info.setAttribute('aria-controls',note.id);info.setAttribute('aria-expanded','false');
- header.append(info,note);results.append(header);
+ const moreInfo=button('Fontes e metodologia',()=>{sheet.close();document.querySelector('#mf860Header .mf138-info')?.click();});moreInfo.className='r372-method-more';note.append(moreInfo);
+ sheet.append(sheetHead,note);
+ const info=button('ⓘ',()=>{if(!sheet.open){sheet.showModal();info.setAttribute('aria-expanded','true');}});
+ info.className='r195-eligibility-btn';info.setAttribute('aria-label','Informações e metodologia do ranking');info.setAttribute('aria-haspopup','dialog');info.setAttribute('aria-controls',sheet.id);info.setAttribute('aria-expanded','false');
+ sheet.addEventListener('close',()=>info.setAttribute('aria-expanded','false'));
+ sheet.addEventListener('click',ev=>{if(ev.target===sheet){const r=sheet.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)sheet.close();}});
+ header.append(info,context,sheet);results.append(header);
  if(!s.loaded||s.invalid||!list.length){results.append(el('p','mr-footer',!s.loaded?'Carregando base de fundos…':s.invalid?'Revise os filtros selecionados.':negative?'Nenhum fundo com retorno negativo para os filtros selecionados.':'Nenhum fundo elegível para os filtros selecionados.'));}
  else{
  const columns=el('div','mr-columns');const returnHead=el('span','mr208-col','Retorno');returnHead.title='Rentabilidade · '+labels[s.period];const cdiHead=el('span','mr208-col','% CDI');cdiHead.title='Percentual do CDI no mesmo período e data-base';columns.append(el('span','','Fundo'),returnHead,cdiHead);results.append(columns);
@@ -15885,6 +15895,7 @@ function run(){
  frame=0;const active=mq.matches&&root.dataset.v875View==='rankings';
  if(!active){
   mr128Clear();
+  const method=results?.querySelector?.('.r409-method-sheet[open]');if(method)method.close();
   // R353: manter a tela pronta nas outras abas mobile, mas devolver o DOM ao desktop.
   if(!mq.matches){if(activeVisit||ownsScreen||hiddenLegacy.size)release();}
   else if(activeVisit){closeSheet();r323CloseAdvanced();}
@@ -19227,40 +19238,14 @@ html[data-mobile-foundation-v932860] #pwa124Tech button{display:block;width:100%
 }
 </style>
 
-<!-- R405 — data-base informativa; referências alternativas nos filtros do ranking. -->
+<!-- R405/R409 — data-base no card; referências alternativas nos filtros do ranking. -->
 <style id="mobile-ranking-date-menu-r131">
 @media(max-width:820px){
  html[data-mobile-foundation-v932860][data-v875-view="rankings"] #rankingsSection[data-mr887] :is(#v934Notice>label,#mr141RankRef){display:none!important}
- html[data-mobile-foundation-v932860][data-v875-view="rankings"] #mf860Header>.mr131-date-trigger[data-r405-static]{grid-template-columns:auto!important;justify-items:end!important;cursor:default!important}
- html[data-mobile-foundation-v932860][data-v875-view="rankings"] #mf860Header>.mr131-date-trigger[data-r405-static]::after{content:none!important;display:none!important}
 }
 @media(min-width:821px){.mr131-date-trigger{display:none!important}}
 </style>
-<script id="mobile-ranking-date-menu-js-r131">
-(function(){
-'use strict';
-const mq=matchMedia('(max-width:820px)'),root=document.documentElement;
-let display,caption,frame=0;
-function schedule(){if(!frame)frame=requestAnimationFrame(sync);}
-function sync(){
- frame=0;const section=document.getElementById('rankingsSection'),header=document.getElementById('mf860Header');
- const date=section?.dataset.r405Reference;
- if(!mq.matches||root.dataset.v875View!=='rankings'||!root.hasAttribute('data-mobile-foundation-v932860')||!section?.hasAttribute('data-mr887')||!date||!header){display?.remove();return;}
- if(!display){display=document.createElement('div');display.className='mr131-date-trigger';display.dataset.r405Static='';display.setAttribute('role','group');caption=document.createElement('span');display.append(caption);}
- const label=date.split('-').reverse().join('/');
- if(caption.textContent!==label){caption.textContent=label;display.setAttribute('aria-label','Data-base: '+label);}
- if(display.parentElement!==header)header.append(display);
-}
-function init(){
- new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['data-v875-view','data-mobile-foundation-v932860']});
- const section=document.getElementById('rankingsSection');
- if(section)new MutationObserver(schedule).observe(section,{attributes:true,attributeFilter:['data-mr887','data-r405-reference']});
- new MutationObserver(records=>{if(records.some(r=>r.target.id==='mf860Header'||[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===1&&(n.id==='mf860Header'||n.querySelector('#mf860Header')))))schedule();}).observe(document.body,{childList:true,subtree:true});
- mq.addEventListener('change',schedule);window.addEventListener('pageshow',schedule);schedule();
-}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
-})();
-</script>
+
 
 <!-- R133 — navegação direta, somente mobile; mantém as rotas e a tela inicial desktop. -->
 <style id="mobile-direct-catalog-r133">
@@ -23780,15 +23765,14 @@ function sync(){
  const target=route==='catalogo'?document.getElementById('fundFilterShell'):route==='rankings'?document.querySelector('#mr887 .mr893-filters'):document.getElementById('radarQuickCompareR229');
  if(route==='rankings'){
   ctx?.remove();root.removeAttribute('data-r-mobile-coverage');
-  const dateControl=header.querySelector('.mr131-date-trigger');
+  const dateControl=document.querySelector('#mr887 .r409-rank-context');
   if(!rankStatus){rankStatus=document.createElement('span');rankStatus.id='r372RankStatus';rankStatus.setAttribute('role','status');}
   const status=document.querySelector('#desktopNavUpdateBoxV730 .v9328a-base-notice')?.textContent.trim()||'Em conferência';
   if(rankStatus.textContent!==status)rankStatus.textContent=status;
   const destination=dateControl||target||critical;
-  const cls=dateControl?'r372-rank-date-status':'r372-rank-status-fallback';
+  const cls=dateControl?'r409-rank-status':'r372-rank-status-fallback';
   if(rankStatus.className!==cls)rankStatus.className=cls;
   if(rankStatus.parentElement!==destination)destination.append(rankStatus);
-  if(dateControl&&dateControl.getAttribute('aria-describedby')!==rankStatus.id)dateControl.setAttribute('aria-describedby',rankStatus.id);
   return;
  }
  if(!ctx){ctx=document.createElement('div');ctx.className='r256-context';const button=document.createElement('button');button.type='button';button.addEventListener('click',()=>{const coverage=ctx.dataset.route==='catalogo'?ctx.querySelector('details[data-kind="coverage"]'):null;if(coverage){coverage.open=!coverage.open;}else document.querySelector('#mf860Header .mf138-info')?.click();});const state=document.createElement('span');state.className='r256-state';ctx.append(button,state);}
@@ -23831,7 +23815,7 @@ function sync(){
 }
 function init(){
  new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['data-v875-view','data-mobile-foundation-v932860','data-r332-catalog-data']});
- new MutationObserver(records=>{if(!mq.matches)return;for(const rec of records){if(rec.target===ctx||ctx?.contains(rec.target)||rec.target===rankStatus||rankStatus?.contains(rec.target))continue;if((rec.target.nodeType===1?rec.target:rec.target.parentElement)?.closest('#comparWorkspaceSelectedV723,#v9352Coverage')){schedule();return;}if((rec.target.nodeType===1?rec.target:rec.target.parentElement)?.closest('#v93283HomeDate,#cvmBaseDateV929,#desktopNavUpdateBoxV730 .v9328a-base-notice')){schedule();return;}if([...rec.addedNodes,...rec.removedNodes].some(n=>n.nodeType===1&&(n.matches('#mf860Header,.mr131-date-trigger,#fundFilterShell,#mr887,#radarQuickCompareR229,#v93283HomeDate,#cvmBaseDateV929,#v9352Coverage,#comparWorkspaceSelectedV723')||n.querySelector('#mf860Header,.mr131-date-trigger,#fundFilterShell,#mr887,#radarQuickCompareR229,#v93283HomeDate,#cvmBaseDateV929,#v9352Coverage,#comparWorkspaceSelectedV723')))){schedule();return;}}}).observe(document.body,{childList:true,subtree:true,characterData:true});
+ new MutationObserver(records=>{if(!mq.matches)return;for(const rec of records){if(rec.target===ctx||ctx?.contains(rec.target)||rec.target===rankStatus||rankStatus?.contains(rec.target))continue;if((rec.target.nodeType===1?rec.target:rec.target.parentElement)?.closest('#comparWorkspaceSelectedV723,#v9352Coverage')){schedule();return;}if((rec.target.nodeType===1?rec.target:rec.target.parentElement)?.closest('#v93283HomeDate,#cvmBaseDateV929,#desktopNavUpdateBoxV730 .v9328a-base-notice')){schedule();return;}if([...rec.addedNodes,...rec.removedNodes].some(n=>n.nodeType===1&&(n.matches('#mf860Header,.r409-rank-context,#fundFilterShell,#mr887,#radarQuickCompareR229,#v93283HomeDate,#cvmBaseDateV929,#v9352Coverage,#comparWorkspaceSelectedV723')||n.querySelector('#mf860Header,.r409-rank-context,#fundFilterShell,#mr887,#radarQuickCompareR229,#v93283HomeDate,#cvmBaseDateV929,#v9352Coverage,#comparWorkspaceSelectedV723')))){schedule();return;}}}).observe(document.body,{childList:true,subtree:true,characterData:true});
  mq.addEventListener('change',schedule);window.addEventListener('pageshow',schedule);window.addEventListener('ranking-mobile-data-v932892',schedule);window.addEventListener('load',schedule,{once:true});schedule();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();

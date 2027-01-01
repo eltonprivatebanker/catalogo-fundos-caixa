@@ -142,11 +142,11 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
    assert.ok(await p.evaluate(d=>{const r=v93295RankRows(allRows);return r.length>0&&r.every(x=>x["Data Rentabilidade Ref"]===d.split("-").reverse().join("/"));},dates[0]));
   }else{
    // R405: fixed header and period-specific alternatives using the standard filter sheet.
-   const header=p.locator('#mf860Header > .mr131-date-trigger[data-r405-static]');
+   const header=p.locator('#mr887 .r409-rank-context');
    const native=p.locator('#v934Notice select');
    await header.waitFor({state:"visible",timeout:30000});
    assert.equal(await native.isVisible(),false);
-   assert.equal(await p.locator('button.mr131-date-trigger,#mr131DateMenu').count(),0);
+   assert.equal(await p.locator('#mf860Header .mr131-date-trigger,#mf860Header #r372RankStatus,#mr131DateMenu').count(),0);
    const refs=await p.evaluate(()=>window.__rankingMobileSnapshotV932887({period:'12m',mobilePresentationV894:true}).referenceOptions);
    const selectDate=async d=>{
     await p.locator('.mr893-extra').click();
@@ -161,7 +161,7 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
      return {date:s.referenceDate,loaded:s.loaded,sameGroup:s.rows.every(x=>data.rows.includes(x.row))};
     },{period,requested});
     assert.ok(snap.loaded&&snap.sameGroup);
-    if(snap.date)await p.waitForFunction(date=>document.querySelector('#mf860Header .mr131-date-trigger>span')?.textContent===date.split('-').reverse().join('/'),snap.date);
+    if(snap.date)await p.waitForFunction(date=>document.querySelector('#mr887 .r409-rank-date')?.textContent==='Data-base: '+date.split('-').reverse().join('/'),snap.date);
     assert.equal(await p.evaluate(()=>window.__v93295RankDate),dates[0]);
    };
    await validate('12m','');

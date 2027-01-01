@@ -301,7 +301,7 @@ console.log('R344 parallel catalog input and unchanged hash checks PASS');
  const css=fs.readFileSync('mobile-foundation-v932860.css','utf8');
  assert.match(css,/inset:auto 0 var\(--mf860-viewport-gap,0px\) 0!important/);
  assert.match(css,/--mf860-safe-bottom:calc\(var\(--mf860-nav-height\) \+ var\(--mf860-viewport-gap,0px\)/);
- assert.equal((index.match(/mobile-foundation-v932860\.css\?v=R408/g)||[]).length,2);
+ assert.equal((index.match(/mobile-foundation-v932860\.css\?v=R409/g)||[]).length,2);
  assert.match(index,/mobile-foundation-r306\.js\?v=R404/);
  console.log('R366 viewport gap, resize/pan, keyboard and safe reserve PASS');
  }
@@ -448,7 +448,8 @@ require('./teste-etapa1-mobile-r388.cjs');
  assert.deepEqual(Array.from(select(rows,'mes','').dates),['2026-12-24','2026-12-23']);
  env.window.__radarNativeBridgeV9369=null;env.v93295Preview={grupos_comparaveis:groups.mes.map(g=>({...g,periodo:'mes'}))};check('mes','','2026-12-24',[1]);
  env.v93295Preview=null;check('mes','','',[1,2,3,4]);
- assert.match(index,/data-revision="R408"/);
- assert.doesNotMatch(boot(index,'mobile-ranking-date-menu-js-r131'),/showPopover|createElement\('button'\)/);
+ assert.match(index,/data-revision="R409"/);
+ assert.doesNotMatch(index,/<script id="mobile-ranking-date-menu-js-r131">/);
+ assert.match(index,/r409-rank-date/);
  console.log('R405: automatic period reference, alternative, no group mixing, fallback and desktop isolation PASS');
 }

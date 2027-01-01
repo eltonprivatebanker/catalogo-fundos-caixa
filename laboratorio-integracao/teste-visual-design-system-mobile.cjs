@@ -144,37 +144,36 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    for(const content of [...cssFiles,...[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).filter(s=>/mr889Sheet|mr889-sheet|mr893|mr323|r323-filter|mr-row|mr-columns|mr141RankRef|mr131-date-trigger|mr150-all|mr895-page-actions|r372-legal|mr-highlights/.test(s))])await p.addStyleTag({content});
    await p.addScriptTag({content:rankSource});
    await p.waitForSelector('#mr887');
-   // R372 — status follows actual date control and remains visible if it does not exist yet.
+   // R409 — status and actual reference in the result card, not in the global header.
    await p.evaluate(()=>{const header=document.createElement('header');header.id='mf860Header';document.body.prepend(header);const source=document.createElement('div');source.id='desktopNavUpdateBoxV730';source.style.display='none';source.innerHTML='<span class="v9328a-base-notice">Em conferência</span>';document.body.append(source);});
    await p.addScriptTag({content:index.match(/<script id="radar-mobile-commercial-context-r256">([\s\S]*?)<\/script>/)[1]});
-   await p.waitForSelector('#r372RankStatus.r372-rank-status-fallback');
+   await p.waitForSelector('.r409-rank-context>#r372RankStatus');
    assert.equal(await p.locator('#r372RankStatus').textContent(),'Em conferência');
-   await p.addScriptTag({content:index.match(/<script id="mobile-ranking-date-menu-js-r131">([\s\S]*?)<\/script>/)[1]});
    await p.evaluate(()=>{window.__r405Fixture=true;window.dispatchEvent(new Event('ranking-mobile-data-v932892'));});
-   await p.waitForSelector('#mf860Header .mr131-date-trigger[data-r405-static]');
-   assert.equal(await p.locator('#mf860Header button.mr131-date-trigger').count(),0);
+   await p.waitForFunction(()=>document.querySelector('.r409-rank-date')?.textContent==='Data-base: 24/12/2026');
+   assert.equal(await p.locator('#mf860Header .mr131-date-trigger,#mf860Header #r372RankStatus').count(),0);
    assert.equal(await p.locator('#mr131DateMenu').count(),0);
    await p.evaluate(()=>{const box=document.querySelector('#mr887 .mr893-filters');const legacy=document.createElement('label');legacy.id='mr141RankRef';legacy.innerHTML='Data-base<select><option>23/12/2026</option></select>';const original=document.createElement('aside');original.id='v934Notice';original.dataset.mn142Placed='';original.innerHTML='<span hidden>Em conferência</span><label>Data-base<select><option>24/12/2026</option></select></label><a hidden>Base anterior</a>';box.prepend(legacy,original);});
    assert.equal(await p.locator('#mr141RankRef').isVisible(),false);
    assert.equal(await p.locator('#v934Notice').isVisible(),false);
 
-   await p.waitForSelector('#mf860Header .mr131-date-trigger>#r372RankStatus');
+   await p.waitForSelector('.r409-rank-context>#r372RankStatus');
    assert.equal(await p.locator('#mr887 .r256-context').count(),0);
-   assert.equal(await p.locator('.mr131-date-trigger').getAttribute('aria-describedby'),'r372RankStatus');
+   assert.equal(await p.locator('.r409-rank-date').textContent(),'Data-base: 24/12/2026');
    await p.evaluate(()=>document.querySelector('.v9328a-base-notice').textContent='Base anterior em conferência');
    await p.waitForFunction(()=>document.getElementById('r372RankStatus').textContent==='Base anterior em conferência');
    await p.locator('.mr893-extra').click();
    await p.locator('#r405ReferenceField button').click();
    await p.locator('#mr889Sheet').getByRole('radio',{name:'23/12/2026'}).click();
    await p.locator('#mr893Advanced').getByRole('button',{name:'Aplicar filtros'}).click();
-   await p.waitForFunction(()=>window.__r323Snapshot.reference==='2026-12-23'&&document.querySelector('.mr131-date-trigger>span').textContent==='23/12/2026');
+   await p.waitForFunction(()=>window.__r323Snapshot.reference==='2026-12-23'&&document.querySelector('.r409-rank-date').textContent==='Data-base: 23/12/2026');
    await p.getByRole('button',{name:'No mês',exact:true}).click();
-   await p.waitForFunction(()=>window.__r323Snapshot.reference===''&&document.querySelector('.mr131-date-trigger>span').textContent==='21/12/2026');
+   await p.waitForFunction(()=>window.__r323Snapshot.reference===''&&document.querySelector('.r409-rank-date').textContent==='Data-base: 21/12/2026');
    await p.locator('.mr893-extra').click();
    assert.equal(await p.locator('#r405ReferenceField').isVisible(),false);
    await p.locator('#mr893Advanced').getByRole('button',{name:'Fechar sem aplicar'}).click();
    await p.getByRole('button',{name:'12 meses',exact:true}).click();
-   await p.waitForFunction(()=>document.querySelector('.mr131-date-trigger>span').textContent==='24/12/2026');
+   await p.waitForFunction(()=>document.querySelector('.r409-rank-date').textContent==='Data-base: 24/12/2026');
 
    for(const [name,pref] of presets){
     await p.evaluate(({props,dataset})=>{const r=document.documentElement;Object.assign(r.dataset,dataset);for(const [k,v] of Object.entries(props))r.style.setProperty(k,v,'important');},tokens(pref));
@@ -242,11 +241,16 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
      });
      await p.evaluate(()=>document.documentElement.removeAttribute('data-market-r393'));
      assert.ok(g.rows.every(r=>r.arrowGap===null||r.arrowGap>=6),JSON.stringify({name,width,view,g}));
-     const info=p.getByRole('button',{name:'Informações e metodologia do ranking'}),note=p.locator('#r195EligibilityNote');
+     const info=p.getByRole('button',{name:'Informações e metodologia do ranking'}),note=p.locator('#r195EligibilityNote'),dialog=p.locator('#r409RankMethod');
      assert.equal(await info.getAttribute('aria-expanded'),'false');assert.equal(await note.isVisible(),false);
+     assert.equal(await p.locator('.mr-highlights').getAttribute('open'),null);
+     const rowOffset=await p.locator('.mr-row').first().evaluate(e=>e.offsetTop);
      await p.waitForFunction(()=>{const e=document.querySelector('.r195-eligibility-btn');return e&&e.getBoundingClientRect().height>=44;});await info.click();await note.waitFor({state:'visible'});
      assert.match(await note.innerText(),/% CDI =/);assert.match(await note.innerText(),/Fonte: CVM/);
-     await info.click();await note.waitFor({state:'hidden'});assert.doesNotMatch(await p.locator('.mr-board>.mr-footer').innerText(),/% CDI =/);
+     const geometry=await dialog.evaluate(e=>({modal:e.matches(':modal'),bottom:e.getBoundingClientRect().bottom,height:e.getBoundingClientRect().height,viewport:innerHeight}));assert.ok(geometry.modal&&Math.abs(geometry.bottom-geometry.viewport)<=2&&geometry.height<=geometry.viewport,JSON.stringify(geometry));
+     assert.equal(await p.locator('.mr-row').first().evaluate(e=>e.offsetTop),rowOffset);
+     await dialog.getByRole('button',{name:'Fechar informações'}).click();await note.waitFor({state:'hidden'});await p.waitForFunction(()=>document.querySelector('.r195-eligibility-btn').getAttribute('aria-expanded')==='false');
+     assert.doesNotMatch(await p.locator('.mr-board>.mr-footer').innerText(),/% CDI =/);
      assert.equal(g.rows.length,3);assert.equal(g.medals,view==='geral'?3:0);
      assert.equal(g.positions.length,g.rows.length);
      if(rankGrid===null)rankGrid=g.grid;else assert.equal(g.grid,rankGrid,'same ranking columns');
