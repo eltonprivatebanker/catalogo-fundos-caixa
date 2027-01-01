@@ -36,7 +36,7 @@ ui.state.view='geral';ui.visibleCount=120;ui.render(snap(Array.from({length:105}
  ui.visibleCount=10;
  ui.state.view='negativos';ui.render(snap([]));assert.match(results.textContent,/Nenhum fundo com retorno negativo/);
 assert.match(script,/\['lideres','Por categoria'\]/);assert.match(script,/state\.view=view;state\.period=period/);
-assert.equal((html.match(/mobile-foundation-v932860\.css\?v=R407/g)||[]).length,2);
+assert.equal((html.match(/mobile-foundation-v932860\.css\?v=R408/g)||[]).length,2);
 const layer=extract(css,'@layer radarMobileRankingR337','/* R338');
 assert.match(layer,/@media\(max-width:820px\)/);assert.match(layer,/font-variant-numeric:tabular-nums/);assert.match(layer,/grid-template-columns:28px minmax\(0,1fr\) var\(--mds-rank-return\) var\(--mds-rank-cdi\)/);assert.doesNotMatch(layer,/data-mr894-view="lideres"/);
 assert.match(layer,/min-height:44px/);assert(!/#(?:[0-9a-f]{6})\b/i.test(layer));

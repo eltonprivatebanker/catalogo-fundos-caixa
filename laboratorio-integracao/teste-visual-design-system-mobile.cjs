@@ -139,9 +139,9 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    const p=await browser.newPage({viewport:{width,height:820},isMobile:true,hasTouch:true});
    await p.route('**/*',r=>r.abort());
    await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main id="v877-stage"><section id="rankingsSection"><div id="rankingGrid"></div></section></main></body></html>');
-   await p.evaluate(cls=>{const r=document.documentElement;r.className=cls;r.setAttribute('data-mobile-foundation-v932860','');r.dataset.v875View='rankings';window.__mobileExclusionsV9328117={catalog:{mono:false,fmp:false}};window.__radarMobileFundNameR300=n=>n;window.__openFundSpotlightRowV793=()=>{};window.v927CdiRatio=(r,p)=>r.SIART===6446?123.23:r.SIART===6447?117.49:-157.05;window.__rankingMobileSnapshotV932887=s=>{window.__r323Snapshot=s;const values=s.view==='negativos'?[-22.09,-11.8,-10.55]:[17.33,16.52,16.08];const rows=values.map((value,j)=>({row:{Fundo:['Indexa Short Dólar MM LP','Hedge MM Longo Prazo','Brasil IMA-B 5 TP RF LP'][j],Categoria:['MULTIMERCADO','MULTIMERCADO','RENDA FIXA'][j],SIART:6446+j},value}));const dates=window.__r405Fixture?(s.period==='12m'?['2026-12-24','2026-12-23']:['2026-12-21']):[];return {loaded:true,referenceDate:dates.includes(s.reference)?s.reference:dates[0]||'',referenceOptions:dates,period:s.period,total:3,eligibleTotal:3,rows,excluded:0};};},originalClass);
+   await p.evaluate(cls=>{const r=document.documentElement;r.className=cls;r.setAttribute('data-mobile-foundation-v932860','');r.dataset.v875View='rankings';window.__mobileExclusionsV9328117={catalog:{mono:false,fmp:false}};window.__radarMobileFundNameR300=n=>n;window.__openFundSpotlightRowV793=()=>{};window.v927CdiRatio=(r,p)=>r.SIART===6446?123.23:r.SIART===6447?117.49:-157.05;window.__rankingMobileSnapshotV932887=s=>{window.__r323Snapshot=s;const values=s.view==='negativos'?[-22.09,-11.8,-10.55]:[17.33,16.52,16.08];if(window.__r408PaginationFixture&&s.view==='geral')values.push(...Array.from({length:20},(_,i)=>15-i/10));const rows=values.map((value,j)=>({row:{Fundo:['Indexa Short Dólar MM LP','Hedge MM Longo Prazo','Brasil IMA-B 5 TP RF LP'][j]||'Fundo teste '+(j+1),Categoria:['MULTIMERCADO','MULTIMERCADO','RENDA FIXA'][j]||'RENDA FIXA',SIART:6446+j},value}));const dates=window.__r405Fixture?(s.period==='12m'?['2026-12-24','2026-12-23']:['2026-12-21']):[];return {loaded:true,referenceDate:dates.includes(s.reference)?s.reference:dates[0]||'',referenceOptions:dates,period:s.period,total:rows.length,eligibleTotal:rows.length,rows,excluded:0};};},originalClass);
    await p.addStyleTag({content:roleCss});
-   for(const content of [...cssFiles,...[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).filter(s=>/mr889Sheet|mr889-sheet|mr893|mr323|r323-filter|mr-row|mr-columns|mr141RankRef|mr131-date-trigger/.test(s))])await p.addStyleTag({content});
+   for(const content of [...cssFiles,...[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).filter(s=>/mr889Sheet|mr889-sheet|mr893|mr323|r323-filter|mr-row|mr-columns|mr141RankRef|mr131-date-trigger|mr150-all|mr895-page-actions|r372-legal|mr-highlights/.test(s))])await p.addStyleTag({content});
    await p.addScriptTag({content:rankSource});
    await p.waitForSelector('#mr887');
    // R372 — status follows actual date control and remains visible if it does not exist yet.
@@ -253,6 +253,26 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
      for(const [i,pos] of g.positions.entries()){assert.equal(pos.label,(i+1)+'º '+(view==='lideres'?'entre os líderes':'lugar'));if(view!=='geral')assert.equal(pos.text,(i+1)+'º');assert.ok(pos.width>=26&&!pos.overflow,JSON.stringify({view,pos}));}
      assert.ok(!g.overflow&&g.rows.every(r=>!r.overflow&&r.height>=44&&r.right.every((x,j)=>Math.abs(x-g.head[j])<=1)),JSON.stringify({name,width,view,g}));
     }
+    // R408: exercise actual pagination with more than one page in every appearance.
+    await p.evaluate(()=>{window.__r408PaginationFixture=true;});
+    await viewGroup.getByRole('button',{name:'Ranking geral',exact:true}).click();
+    await p.waitForFunction(()=>document.querySelectorAll('.mr-board .mr-row').length===10);
+    const contrast=async selectors=>p.evaluate(selectors=>{
+     const parse=c=>c.match(/[\d.]+/g).map(Number),lum=c=>c.slice(0,3).map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4}).reduce((a,x,i)=>a+x*[.2126,.7152,.0722][i],0);
+     return selectors.map(sel=>{const e=document.querySelector(sel),cs=getComputedStyle(e);let bg=[0,0,0,0],opacity=1;for(let n=e;n;n=n.parentElement){const c=getComputedStyle(n),b=parse(c.backgroundColor);opacity*=Number(c.opacity);if(bg[3]===0&&b[3]!==0)bg=b;}if(bg[3]===0)bg=[255,255,255];const fg=parse(cs.color),a=lum(fg),b=lum(bg);return {sel,fg,bg,opacity,ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05),disabled:e.matches(':disabled')};});
+    },selectors);
+    const controls=await contrast(['.mr895-more','.mr150-all','.mr186-top','.mr895-page-count','.r372-legal','.mr-highlights>summary']);
+    assert.ok(controls.every(c=>c.ratio>=4.49&&c.opacity>=.99&&!c.disabled),JSON.stringify({name,width,controls}));
+    await p.locator('.mr895-more').click();await p.waitForFunction(()=>document.querySelectorAll('.mr-board .mr-row').length===20);
+    await p.locator('.mr150-all').click();await p.waitForFunction(()=>document.querySelectorAll('.mr-board .mr-row').length===23);
+    assert.equal(await p.locator('.mr150-all').count(),0);
+    const less=await contrast(['.mr895-less']);assert.ok(less[0].ratio>=4.49&&less[0].opacity>=.99,JSON.stringify({name,width,less}));
+    await p.locator('.mr895-less').click();await p.waitForFunction(()=>document.querySelectorAll('.mr-board .mr-row').length===10);
+    await p.locator('.mr150-all').click();await p.waitForFunction(()=>document.querySelectorAll('.mr-board .mr-row').length===23);
+    await p.locator('.mr895-less').click();await p.waitForFunction(()=>document.querySelectorAll('.mr-board .mr-row').length===10);
+    await p.evaluate(()=>{window.__r408PaginationFixture=false;window.dispatchEvent(new Event('ranking-mobile-data-v932892'));});
+    await p.waitForFunction(()=>document.querySelectorAll('.mr-board .mr-row').length===3);
+    console.log('R408 pagination contrast and behavior',name,width,'PASS');
     console.log('R337 ranking period and column alignment',name,width,'PASS');
    }
    await p.close();
