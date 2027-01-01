@@ -1251,8 +1251,11 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    for(const [name,pref] of presets.slice(0,5)){
     const p=await real.newPage({viewport:{width:360,height:640},isMobile:true,hasTouch:true,serviceWorkers:'block'});
     await p.addInitScript(pref=>{localStorage.setItem('radar-mobile-appearance-v1',JSON.stringify({...pref,density:'balanced'}));},pref);
-    await p.goto('http://127.0.0.1:8765/catalogo-fundos-caixa/#mercado',{waitUntil:'commit'});
-    await p.waitForFunction(()=>document.documentElement.dataset.v875View==='mercado'&&document.getElementById('mf860Header')&&window.__marketSummaryR417?.('current','usd')?.keys?.length,{},{timeout:60000});
+    await p.goto('http://127.0.0.1:8765/catalogo-fundos-caixa/#catalogo',{waitUntil:'commit'});
+    await p.waitForFunction(()=>window.__radarNavigateR220&&document.getElementById('mf860Nav'),{},{timeout:60000});
+    await p.evaluate(()=>window.__radarNavigateR220('mercado'));
+    try{await p.waitForFunction(()=>document.documentElement.dataset.v875View==='mercado'&&document.getElementById('mf860Header')&&window.__marketSummaryR417?.('current','usd')?.keys?.length,{},{timeout:60000});}
+    catch(e){console.error('R418 route diagnostic',await p.evaluate(()=>({url:location.href,route:document.documentElement.dataset.v875View,market:document.documentElement.dataset.v875Market,header:!!document.getElementById('mf860Header'),model:typeof window.__marketSummaryR417,base:window.__radarPeekMarketR358?.()?.atualizado_em})));throw e;}
     await p.waitForFunction(name=>document.documentElement.dataset.radarPreset===name,name);
     const go=async route=>{
      await p.evaluate(route=>{
