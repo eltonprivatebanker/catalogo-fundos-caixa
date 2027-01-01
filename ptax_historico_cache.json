@@ -1,20 +1,12 @@
 {
-  "gerado_em": "31/12/2026 17:33:18",
-  "total": 37,
+  "gerado_em": "01/01/2027 17:53:37",
+  "total": 36,
   "ptax_historico": [
-    {
-      "key": "2023-12",
-      "mes": "dez/2023",
-      "cotacao": 4.8413,
-      "var_pct": null,
-      "data_ref": "2023-12-29",
-      "dataHoraCotacao": "2023-12-29 10:04:11.873"
-    },
     {
       "key": "2024-01",
       "mes": "jan/2024",
       "cotacao": 4.9535,
-      "var_pct": 2.32,
+      "var_pct": null,
       "data_ref": "2024-01-31",
       "dataHoraCotacao": "2024-01-31 15:06:26.221"
     },

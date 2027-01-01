@@ -1,5 +1,5 @@
 {
-    "atualizado_em": "01/01/2027 14:57:32",
+    "atualizado_em": "01/01/2027 17:53:51",
     "cards": {
         "selic_meta": {
             "valor": 13.75,
@@ -9028,7 +9028,7 @@
         }
     ],
     "focus": {
-        "data_coleta": "01/01/2027 14:57",
+        "data_coleta": "01/01/2027 17:53",
         "fonte": "odata",
         "IPCA": {
             "2026": {
