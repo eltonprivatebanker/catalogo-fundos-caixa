@@ -13182,6 +13182,8 @@ function comparWorkspaceRenderV723(options={}){
 
   let matches=discoveryActive
     ? rows.map((row,idx)=>({row,idx})).filter(({row,idx})=>{
+        // R401: preserve native discovery and apply the same mobile exclusions as the catalog.
+        if(window.__mobileExclusionsV9328117?.catalogAllows?.(row)===false) return false;
         if(category && String(row['Categoria']||'')!==category) return false;
         const rowRisk=String(row['Perfil de Risco']||row['Perfil']||'Sem classificação');
         if(risk && rowRisk!==risk) return false;
