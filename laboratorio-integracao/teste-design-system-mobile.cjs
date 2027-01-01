@@ -450,7 +450,7 @@ require('./teste-etapa1-mobile-r388.cjs');
  assert.deepEqual(Array.from(select(rows,'mes','').dates),['2026-12-24','2026-12-23']);
  env.window.__radarNativeBridgeV9369=null;env.v93295Preview={grupos_comparaveis:groups.mes.map(g=>({...g,periodo:'mes'}))};check('mes','','2026-12-24',[1]);
  env.v93295Preview=null;check('mes','','',[1,2,3,4]);
- assert.match(index,/data-revision="R414"/);
+ assert.match(index,/data-revision="R415"/);
  assert.doesNotMatch(index,/<script id="mobile-ranking-date-menu-js-r131">/);
  assert.match(index,/r409-rank-date/);
  console.log('R405: automatic period reference, alternative, no group mixing, fallback and desktop isolation PASS');
@@ -519,5 +519,13 @@ require('./teste-etapa1-mobile-r388.cjs');
  assert.deepEqual(JSON.parse(single),{n:1,rate:13.75,date:'2027-01-01',since:'2026-09-17'});
  assert.match(index,/pending.toggleAttribute\('data-r414-single',!!point\)/);
  assert.match(index,/Taxa vigente no início de/);assert.match(index,/aria-label="Ano do histórico do CDI"/);
- console.log('R414: CDI annual selection, missing data, compound coverage and first-day Selic PASS');
+
+ const note=vm.runInNewContext(code+';cdiCoverageNoteR415');
+ assert.equal(note(prior,'2027'),'');
+ assert.equal(note(empty,'2027'),'');
+ assert.equal(note(history({historico:[{key:'2023-06',valor:1},{key:'2023-07',valor:1}]},'2027','2023'),'2027'),'Histórico parcial — disponível desde junho.');
+ assert.equal(note(history({historico:[{key:'2024-01',valor:1},{key:'2024-03',valor:1}]},'2027','2024'),'2027'),'Histórico parcial — há meses sem dados.');
+ assert.equal(note(history({historico:[{key:'2024-01',valor:1}]},'2027','2024'),'2027'),'Histórico parcial — disponível até janeiro.');
+ assert.match(index,/Ver todos os meses/);assert.match(index,/b.hidden=i!==0/);assert.match(index,/Sem alterações na Selic em/);
+ console.log('R414/R415: CDI annual selection, missing data, compound coverage and first-day Selic PASS');
 }

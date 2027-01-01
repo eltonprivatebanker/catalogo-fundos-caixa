@@ -235,14 +235,15 @@ html[data-market-r393][data-v875-view="mercado"][data-v875-market="selic"] #mobi
 html[data-market-r393][data-v875-view="mercado"][data-v875-market="selic"] #selic109Chart .r393-step{stroke:var(--radar-accent)!important}
 html[data-market-r393][data-v875-view="mercado"][data-v875-market="selic"] #selic109Chart #s109Dot{fill:var(--radar-accent)!important;stroke:var(--radar-surface)!important}
 html[data-market-r393][data-v875-view="mercado"][data-v875-market="selic"] #cdi393Card{margin-top:8px!important}
-#cdi393Card .r414-cdi-year{min-height:36px;padding:5px 8px;border:1px solid var(--radar-border);border-radius:8px;background:var(--radar-control);color:var(--radar-text);font:650 12px/1.3 Inter,system-ui,sans-serif}
+#cdi393Card .r414-cdi-year{grid-column:3;grid-row:1;min-height:44px;min-width:62px;padding:4px 6px;border:1px solid var(--radar-border);border-radius:8px;background:var(--radar-control);color:var(--radar-text);font:650 12px/1.3 Inter,system-ui,sans-serif;color-scheme:inherit}
 #cdi393Card .r414-cdi-note{font:500 12px/1.4 Inter,system-ui,sans-serif;color:var(--radar-muted);margin:2px 0 8px}
-#cdi393Card .r414-cdi-note[hidden]{display:none!important}
-html[data-market-r393][data-v875-view="mercado"][data-v875-market="selic"] #mobileSelicV400:not(:has(#selic109Chart)) #r395SelicPending[data-r414-single]{min-height:0;padding:12px 4px;text-align:center}
+#cdi393Card :is(.r414-cdi-note,.r393-cdi-total,.r393-more-cdi)[hidden]{display:none!important}
+html[data-market-r393][data-v875-view="mercado"][data-v875-market="selic"] #mobileSelicV400:not(:has(#selic109Chart)) #r395SelicPending[data-r414-single]{min-height:0;padding:10px 4px 4px!important;margin-top:4px;text-align:center}
 #r395SelicKpis .r395-kpi>small{white-space:normal;text-align:center}
-#cdi393Card .r393-cdi-head{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 7px}
-#cdi393Card h3{margin:0;font:750 15px/1.3 Inter,system-ui,sans-serif;color:var(--radar-text)}
-#cdi393Card .r393-cdi-total{font:650 11px/1.2 Inter,system-ui,sans-serif;color:var(--radar-accent);background:color-mix(in srgb,var(--radar-accent) 12%,var(--radar-surface));padding:5px 7px;border-radius:6px}
+#r395SelicKpis .r395-kpi>small[hidden]{display:none!important}
+#cdi393Card .r393-cdi-head{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:5px;margin:0 0 6px;padding:0!important;min-height:0!important;height:auto!important;border:0!important;background:transparent!important;box-shadow:none!important}
+#cdi393Card h3{grid-column:1;grid-row:1;margin:0;min-width:0;font:750 15px/1.3 Inter,system-ui,sans-serif;color:var(--radar-text)}
+#cdi393Card .r393-cdi-total{grid-column:2;grid-row:1;font:650 11px/1.2 Inter,system-ui,sans-serif;color:var(--radar-accent);background:color-mix(in srgb,var(--radar-accent) 12%,var(--radar-surface));padding:5px 7px;border-radius:6px}
 #cdi393Card #r395CdiTable{display:block;width:100%;min-width:0;font:550 12px/1.3 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--radar-text)}
 #cdi393Card .r395-cdi-row{display:grid;grid-template-columns:minmax(0,30%) minmax(0,41%) minmax(0,29%);align-items:center;border-bottom:1px solid var(--radar-border)}
 #cdi393Card .r395-cdi-row[hidden]{display:none}
@@ -262,7 +263,7 @@ html[data-market-r393][data-v875-view="mercado"][data-v875-market="selic"] #cdi3
 html[data-market-r393][data-v875-view="mercado"][data-v875-market="selic"] :is(#copom109Panel .r390-stat small,#r395SelicKpis .r395-kpi>span,#r395SelicKpis .r395-kpi>small){color:var(--radar-muted)!important;opacity:1!important;transition:none!important;animation:none!important}
 html[data-market-r393][data-v875-view="mercado"][data-v875-market="selic"] #cdi393Card h3{color:var(--radar-text)!important;opacity:1!important;transition:none!important;animation:none!important;margin:0!important}
 html[data-market-r393][data-v875-view="mercado"][data-v875-market="selic"] #cdi393Card .r393-cdi-total{color:var(--radar-accent)!important;opacity:1!important;padding:4px 7px!important;white-space:nowrap!important}
-html[data-market-r393][data-v875-view="mercado"][data-v875-market="selic"] #cdi393Card .r393-cdi-head{margin:0 0 8px!important;gap:6px!important;align-items:center!important}
+html[data-market-r393][data-v875-view="mercado"][data-v875-market="selic"] #cdi393Card .r393-cdi-head{margin:0 0 6px!important;gap:5px!important;align-items:center!important}
 html[data-market-r393][data-v875-view="mercado"][data-v875-market="selic"] #cdi393Card #r395CdiTable .r395-cdi-row{grid-template-columns:minmax(0,31%) minmax(0,40%) minmax(0,29%)!important;min-height:30px!important}
 html[data-market-r393][data-v875-view="mercado"][data-v875-market="selic"] #cdi393Card #r395CdiTable .r395-cdi-row>div{box-sizing:border-box!important;padding:6px 2px!important;line-height:1.35!important;color:var(--radar-text)!important;opacity:1!important}
 html[data-market-r393][data-v875-view="mercado"][data-v875-market="selic"] #cdi393Card #r395CdiTable .r395-cdi-head>div{color:var(--radar-muted)!important;font-weight:600!important;font-size:11px!important}
@@ -2390,7 +2391,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R414" data-date="2027-01-01"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R415" data-date="2027-01-01"/>
 <meta name="radar-desktop-release" content="1.0.0" data-revision="D53" data-date="2026-12-20"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
@@ -16923,6 +16924,16 @@ function cdiHistoryR414(card,current,requested){
  }
  return {years,year,rows,total:rows.at(-1)?.acc??null,waiting:!([...months.keys()].some(k=>k.startsWith(current+'-')))};
 }
+// R415: explain only the selected year's actual data coverage.
+function cdiCoverageNoteR415(model,current){
+ var rows=model.rows;if(!rows.length)return '';
+ var monthNames=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+ var months=rows.map(r=>Number(r.key.slice(5))),first=months[0],last=months.at(-1);
+ if(months.length!==last-first+1)return 'Histórico parcial — há meses sem dados.';
+ if(first>1)return 'Histórico parcial — disponível desde '+monthNames[first-1]+'.';
+ if(model.year<current&&last<12)return 'Histórico parcial — disponível até '+monthNames[last-1]+'.';
+ return '';
+}
 function cdi(){
  var chart=byId('mobileSelicV400');if(!chart)return;
  var snapshot=window.__radarPeekMarketR358?.()||window.__ECON_DASH_STATE_V378__?.mercado;
@@ -16934,14 +16945,14 @@ function cdi(){
  var picker=host.querySelector('select');picker.replaceChildren(...model.years.map(y=>{var option=make('option','',y);option.value=y;return option;}));picker.value=model.year;
  var fmt=v=>v==null?'—':(v>=0?'+':'')+v.toFixed(2).replace('.',',')+'%';
  var badge=host.querySelector('.r393-cdi-total');badge.textContent=model.total==null?'':'Acum. '+fmt(model.total);badge.hidden=!badge.textContent;
- var note=host.querySelector('.r414-cdi-note');note.textContent=model.waiting&&model.year!==current?'CDI de '+current+' aguardando divulgação.':'';note.hidden=!note.textContent;
+ var note=host.querySelector('.r414-cdi-note');note.textContent=cdiCoverageNoteR415(model,current);note.hidden=!note.textContent;
  var body=host.querySelector('.r393-cdi-body'),toggle=host.querySelector('button');body.replaceChildren();
  var rows=model.rows;
  if(!rows.length){body.append(make('p','r414-cdi-note',!card?'Carregando histórico mensal…':model.year===current?'Aguardando os primeiros dados de CDI de '+current+'.':'Sem dados mensais para este ano.'));toggle.hidden=true;return;}
  var max=Math.max(0,...rows.map(r=>Math.abs(r.value))),table=make('div');table.id='r395CdiTable';table.setAttribute('role','table');table.setAttribute('aria-label','CDI mensal e acumulado em '+model.year);
  var head=make('div','r395-cdi-row r395-cdi-head');head.setAttribute('role','row');['Mês','Mensal','Acum.'].forEach(t=>{var cell=make('div','',t);cell.setAttribute('role','columnheader');head.append(cell);});table.append(head);
  var entries=rows.map(function(r){var tr=make('div','r395-cdi-row'),month=make('div','',r.name),monthly=make('div'),wrap=make('div','r393-month-value'),bar=make('span','r393-month-bar'),fill=make('i');tr.setAttribute('role','row');bar.setAttribute('aria-hidden','true');fill.style.width=(max?100*Math.abs(r.value)/max:0)+'%';bar.append(fill);wrap.append(bar,make('span','',fmt(r.value)));monthly.append(wrap);if(r.partial)month.append(make('span','r393-partial','parcial'));var acc=make('div','',fmt(r.acc));[month,monthly,acc].forEach(c=>c.setAttribute('role','cell'));tr.append(month,monthly,acc);table.append(tr);return tr;});body.append(table);
- function show(){entries.forEach((r,i)=>r.hidden=!cdiExpanded393&&i<rows.length-6);toggle.hidden=rows.length<=6;toggle.textContent=cdiExpanded393?'Mostrar últimos 6 meses':'Ver ano completo';toggle.setAttribute('aria-expanded',String(cdiExpanded393));}
+ function show(){entries.forEach((r,i)=>r.hidden=!cdiExpanded393&&i<rows.length-6);toggle.hidden=rows.length<=6;toggle.textContent=cdiExpanded393?'Mostrar últimos 6 meses':'Ver todos os meses';toggle.setAttribute('aria-expanded',String(cdiExpanded393));}
  toggle.onclick=function(){cdiExpanded393=!cdiExpanded393;show();};show();
 }
 // V932.8.138 — mobile executive view of official Copom decisions.
@@ -17260,7 +17271,7 @@ function selicMetrics393(all,rows){
  var current=all.at(-1),max=rows.reduce((a,b)=>b._valor>a._valor?b:a),min=rows.reduce((a,b)=>b._valor<a._valor?b:a);
  var fmt=v=>Number(v).toFixed(2).replace('.',',')+'%',date=r=>(r._effective||r._dt).toLocaleDateString('pt-BR');
  var nodes=byId('r395SelicKpis')?.children;if(!nodes)return;
- [current,max,min].forEach((r,i)=>{var a=nodes[i]?.querySelector('strong'),b=nodes[i]?.querySelector('small');if(a&&a.textContent!==fmt(r._valor))a.textContent=fmt(r._valor);if(b){var since='Desde '+date(r);if(b.textContent!==since)b.textContent=since;}});
+ [current,max,min].forEach((r,i)=>{var a=nodes[i]?.querySelector('strong'),b=nodes[i]?.querySelector('small');if(a&&a.textContent!==fmt(r._valor))a.textContent=fmt(r._valor);if(b){var since='Desde '+date(r);if(b.textContent!==since)b.textContent=since;b.hidden=i!==0;if(i!==0)nodes[i].title='Vigência da taxa: '+date(r);}});
 
 }
 function selic(){
@@ -17278,7 +17289,7 @@ function selic(){
  if(rows.length<2||+rows[0]._dt===+rows.at(-1)._dt){
   host?.remove();var pending=byId('r395SelicPending');
   if(pending){var point=rows[0];pending.toggleAttribute('data-r414-single',!!point);
-   pending.textContent=point?(range==='ytd'?'Taxa vigente no início de '+point._dt.getFullYear()+'. O gráfico será exibido quando houver intervalo de datas.':'Taxa vigente na data selecionada. Não há intervalo para traçar o gráfico.'):'Histórico indisponível no momento.';}
+   pending.textContent=point?(range==='ytd'?(point._effective&&+point._effective<+point._dt?'Sem alterações na Selic em '+point._dt.getFullYear()+'.':'Taxa vigente no início de '+point._dt.getFullYear()+'.'):'Taxa vigente na data selecionada.'):'Histórico indisponível no momento.';}
   selicSignature='';return;
  }
  byId('r395SelicPending')?.removeAttribute('data-r414-single');
