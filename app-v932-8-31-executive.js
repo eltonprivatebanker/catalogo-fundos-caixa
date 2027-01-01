@@ -21781,7 +21781,7 @@ function openCdiAnalyticTableV274(){
       setImportant(h2, 'margin', '0 0 12px');
       setImportant(h2, 'padding', '0');
       setImportant(h2, 'width', '100%');
-      setImportant(h2, 'color', '#f8fafc');
+      setImportant(h2, 'color', h2.classList.contains('compar-title')?'var(--r402-header-ink,#f8fafc)':'#f8fafc');
       setImportant(h2, 'font-family', 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif');
       setImportant(h2, 'font-size', titleSize);
       setImportant(h2, 'line-height', '1.12');
@@ -21804,9 +21804,9 @@ function openCdiAnalyticTableV274(){
         setImportant(icon, 'display', 'inline-flex');
         setImportant(icon, 'align-items', 'center');
         setImportant(icon, 'justify-content', 'center');
-        setImportant(icon, 'background', 'linear-gradient(135deg, rgba(246,200,97,.18), rgba(76,104,255,.13))');
-        setImportant(icon, 'border', '1px solid rgba(246,200,97,.22)');
-        setImportant(icon, 'box-shadow', 'inset 0 1px 0 rgba(255,255,255,.08), 0 6px 14px rgba(0,0,0,.18)');
+        setImportant(icon, 'background', h2.classList.contains('compar-title')?'var(--r403-title-icon-bg,linear-gradient(135deg, rgba(246,200,97,.18), rgba(76,104,255,.13)))':'linear-gradient(135deg, rgba(246,200,97,.18), rgba(76,104,255,.13))');
+        setImportant(icon, 'border', h2.classList.contains('compar-title')?'var(--r403-title-icon-border,1px solid rgba(246,200,97,.22))':'1px solid rgba(246,200,97,.22)');
+        setImportant(icon, 'box-shadow', h2.classList.contains('compar-title')?'var(--r403-title-icon-shadow,inset 0 1px 0 rgba(255,255,255,.08), 0 6px 14px rgba(0,0,0,.18))':'inset 0 1px 0 rgba(255,255,255,.08), 0 6px 14px rgba(0,0,0,.18)');
         setImportant(icon, 'color', 'inherit');
         setImportant(icon, 'font-size', iconFont);
         setImportant(icon, 'font-weight', '400');
@@ -21820,7 +21820,7 @@ function openCdiAnalyticTableV274(){
         label.classList.add('section-title-text-v303-final');
         setImportant(label, 'display', 'inline-block');
         setImportant(label, 'min-width', '0');
-        setImportant(label, 'color', '#f8fafc');
+        setImportant(label, 'color', h2.classList.contains('compar-title')?'var(--r402-header-ink,#f8fafc)':'#f8fafc');
         setImportant(label, 'font-size', 'inherit');
         setImportant(label, 'line-height', 'inherit');
         setImportant(label, 'font-weight', 'inherit');

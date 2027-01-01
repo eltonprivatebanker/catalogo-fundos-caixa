@@ -5,7 +5,7 @@
 <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
 <meta content="#0a0e17" name="theme-color"/>
 <!-- R342: discover mobile-only startup assets before parsing the large legacy document. -->
-<script id="radar-preload-mobile-core-r342">(()=>{if(!matchMedia("(max-width:820px)").matches)return;const q=new URLSearchParams(location.search);if(q.get("contingencia")==="tecnica")return;for(const href of ["publicacao-seletiva-v934-1.js?v=9388","app-previa-financeira-v932-9-5.js?v=R401-D58"]){const l=document.createElement("link");l.rel="preload";l.as="script";l.href=href;document.head.append(l)}})();</script>
+<script id="radar-preload-mobile-core-r342">(()=>{if(!matchMedia("(max-width:820px)").matches)return;const q=new URLSearchParams(location.search);if(q.get("contingencia")==="tecnica")return;for(const href of ["publicacao-seletiva-v934-1.js?v=9388","app-previa-financeira-v932-9-5.js?v=R403-D58"]){const l=document.createElement("link");l.rel="preload";l.as="script";l.href=href;document.head.append(l)}})();</script>
 <link rel="preload" as="style" href="mobile-foundation-v932860.css?v=R384" media="(max-width:820px)">
 <link rel="preload" as="style" href="mobile-home-v932861.css?v=932874" media="(max-width:820px)">
 <link rel="preload" as="style" href="mobile-catalog-v932862.css?v=R351" media="(max-width:820px)">
@@ -369,6 +369,10 @@ html[data-mobile-foundation-v932860][data-v875-view="comparador"] #comparWorkspa
 html[data-mobile-foundation-v932860][data-v875-view="comparador"] #comparWorkspaceV723[data-mc866-active] :is(.compar-workspace-empty-v723>span,.compar-workspace-status-v723,.compar-workspace-status-v723>span,#mc866SelectionHelp){color:var(--radar-muted)!important;opacity:1!important;-webkit-text-fill-color:currentColor!important}
 html[data-mobile-foundation-v932860][data-v875-view="comparador"] #comparWorkspaceV723[data-mc866-active] .compar-workspace-empty-v723::before{background-color:var(--radar-muted)!important;opacity:1!important}
 html[data-mobile-foundation-v932860][data-v875-view="comparador"] #comparWorkspaceV723[data-mc866-active] .compar-workspace-empty-v723{padding:10px 8px!important;gap:5px!important}
+/* R403 — a search with no results uses inline feedback, not a nested dark card. */
+html[data-mobile-foundation-v932860][data-v875-view="comparador"] #comparWorkspaceV723[data-mc866-active]:not([data-mc876-idle]) .compar-workspace-empty-v723{background:transparent!important;border:0!important;box-shadow:none!important;padding:12px 4px!important;text-align:left!important;align-items:flex-start!important}
+html[data-mobile-foundation-v932860][data-v875-view="comparador"] #comparWorkspaceV723[data-mc866-active]:not([data-mc876-idle]):not(.has-results-v780):has(#comparWorkspaceListV723>.compar-workspace-empty-v723) .compar-workspace-status-v723{display:none!important}
+html[data-mobile-foundation-v932860][data-v875-view="comparador"] #comparWorkspaceV723[data-mc866-active]:not([data-mc876-idle]) .compar-workspace-empty-v723>strong{display:block!important}
 html[data-mobile-foundation-v932860][data-v875-view="comparador"] #comparWorkspaceV723[data-mc866-active] .compar-workspace-item-v723>.compar-workspace-check-ui-v723{box-sizing:border-box!important;background:var(--radar-surface)!important;border:1.5px solid var(--radar-muted)!important;border-radius:5px!important;opacity:1!important;box-shadow:none!important}
 html[data-mobile-foundation-v932860][data-v875-view="comparador"] #comparWorkspaceV723[data-mc866-active] .compar-workspace-item-v723:is(.is-selected,:has(>.compar-workspace-check-v723:checked))>.compar-workspace-check-ui-v723{background:var(--radar-primary)!important;border-color:var(--radar-primary)!important}
 html[data-mobile-foundation-v932860][data-v875-view="comparador"] #comparWorkspaceV723[data-mc866-active] .compar-workspace-item-v723:is(.is-selected,:has(>.compar-workspace-check-v723:checked))>.compar-workspace-check-ui-v723::after{color:var(--radar-primary-ink)!important;opacity:1!important}
@@ -385,6 +389,9 @@ html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data
 html[data-mobile-foundation-v932860][data-radar-preset="classic"] #comparOverlay.open[data-mc866-mobile][data-mc880][data-r284-flat] .compar-header{background:linear-gradient(105deg,var(--radar-primary),var(--radar-classic-deep)) 0 0/100% 52px no-repeat,var(--radar-surface)!important}
 html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc880][data-r284-flat] .compar-header :is(.compar-title,.section-title-text-v302,.section-title-icon-v302,#mc880Count,#comparClose){color:var(--r402-header-ink)!important;opacity:1!important;text-shadow:none!important;-webkit-text-fill-color:currentColor!important}
 html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc880][data-r284-flat] .compar-header :is(.section-title-icon-v302,#comparClose){background:transparent!important;border:0!important;box-shadow:none!important}
+/* The v303 inline title normalizer reads these tokens instead of hardcoded colors. */
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc880][data-r284-flat] .compar-header>.compar-title{--r403-title-icon-bg:transparent;--r403-title-icon-border:0;--r403-title-icon-shadow:none}
+html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc880][data-r284-flat] .compar-title .section-title-icon-v302 svg{color:var(--r402-header-ink)!important;stroke:currentColor!important;opacity:1!important}
 html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc880][data-r284-flat] #comparClose{inset:4px 10px auto auto!important;height:44px!important;width:44px!important;min-height:44px!important;min-width:44px!important;max-height:44px!important}
 html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc880][data-r284-flat] #comparClose:focus-visible{outline:2px solid var(--r402-header-ink)!important;outline-offset:-2px!important}
 html[data-mobile-foundation-v932860] #comparOverlay.open[data-mc866-mobile][data-mc880][data-r284-flat] #comparAddFundBtnV724{min-height:44px!important;height:44px!important;max-height:44px!important;min-width:44px!important}
@@ -2337,7 +2344,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R402" data-date="2026-12-31"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R403" data-date="2026-12-31"/>
 <meta name="radar-desktop-release" content="1.0.0" data-revision="D53" data-date="2026-12-20"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
@@ -2542,11 +2549,11 @@ const modoFinanceiroV934=new URLSearchParams(location.search).get('financeiro');
 const desktopCoreRevisionD05=matchMedia('(min-width:821px)').matches&&!matchMedia('(pointer:coarse) and (orientation:landscape) and (max-width:1024px) and (max-height:600px)').matches?'D08':'R237';
 document.documentElement.toggleAttribute('data-d30-catalog',desktopCoreRevisionD05==='D08'&&modoFinanceiroV934!=='anterior');
 if(modoFinanceiroV934==='previa'){
- document.write('<script src="previa-v933-bootstrap.js?v='+ (desktopCoreRevisionD05==='D08'?'D07':'1') +'"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v='+ (desktopCoreRevisionD05==='D08'?'D30.3c-DPERF1-D55-desktop-themes-e3-r5-D58':'R401-D58') +'"><\/script>');
+ document.write('<script src="previa-v933-bootstrap.js?v='+ (desktopCoreRevisionD05==='D08'?'D07':'1') +'"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v='+ (desktopCoreRevisionD05==='D08'?'D30.3c-DPERF1-D55-desktop-themes-e3-r5-D58':'R403-D58') +'"><\/script>');
 }else if(modoFinanceiroV934!=='anterior'){
- document.write('<script src="publicacao-seletiva-v934-1.js?v=9388"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v='+ (desktopCoreRevisionD05==='D08'?'D30.3c-DPERF1-D55-desktop-themes-e3-r5-D58':'R401-D58') +'"><\/script>');
+ document.write('<script src="publicacao-seletiva-v934-1.js?v=9388"><\/script><script defer src="app-previa-financeira-v932-9-5.js?v='+ (desktopCoreRevisionD05==='D08'?'D30.3c-DPERF1-D55-desktop-themes-e3-r5-D58':'R403-D58') +'"><\/script>');
 }else{
- document.write('<script defer src="app-v932-8-31-executive.js?v='+ (desktopCoreRevisionD05==='D08'?'D28-desktop-themes-e3-r5':'R401') +'"><\/script>');
+ document.write('<script defer src="app-v932-8-31-executive.js?v='+ (desktopCoreRevisionD05==='D08'?'D28-desktop-themes-e3-r5':'R403') +'"><\/script>');
 }
 </script>
 
