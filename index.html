@@ -381,6 +381,21 @@ html[data-market-r393][data-v875-view] #mc120View>button[aria-pressed=true]:not(
 html[data-market-r393][data-v875-view] :is(#fundFilterShell,#mr887 .mr-box,#comparWorkspaceV723 .compar-workspace-filter-v723,#radarQuickCompareR229){border-radius:var(--r399-panel-radius)!important;border-color:var(--radar-border)!important;background-color:var(--radar-surface)!important;box-shadow:none!important}
 html[data-market-r393][data-v875-view] :is(#fundFilterShell #mc862Toggle .mc167-filter-count:not([hidden]),#mr887 .r315-rank-filter-count){background:var(--radar-surface)!important;color:var(--radar-accent)!important;border-color:var(--radar-border)!important;opacity:1!important}
 html[data-market-r393][data-v875-view] :is(#mr887 .mr-seg,#radarQuickCompareR229 .r365-quick-modes,#mc335Periods)>button:focus-visible{outline:2px solid var(--radar-accent)!important;outline-offset:-2px!important}
+/* R400 — finish the mobile hierarchy without changing the renderers or state. */
+html[data-market-r393][data-v875-view="rankings"] #mr887 .mr-board :is(.mr-columns,.mr-row){box-sizing:border-box!important;padding-inline-end:24px!important}
+html[data-market-r393][data-v875-view="rankings"] #mr887 .mr-board .mr-row:has(.mr889-fund){position:relative!important}
+html[data-market-r393][data-v875-view="rankings"] #mr887 .mr-board .mr-row:has(.mr889-fund)::after{content:"›"!important;display:block!important;position:absolute!important;right:8px!important;top:50%!important;width:8px!important;text-align:center!important;transform:translateY(-50%)!important;font:400 18px/1 system-ui,sans-serif!important;color:var(--radar-muted)!important;pointer-events:none!important}
+html[data-market-r393][data-v875-view="comparador"] #comparWorkspaceV723[data-mc866-active] .compar-workspace-controls-v723{height:auto!important;min-height:0!important;grid-template-rows:none!important;grid-auto-rows:auto!important;align-content:start!important;row-gap:3px!important;padding-block:6px!important}
+html[data-market-r393][data-v875-view="comparador"] #comparWorkspaceV723[data-mc866-active] .compar-workspace-controls-v723>label{margin:0!important;gap:2px!important}
+html[data-market-r393][data-v875-view="comparador"] #comparWorkspaceV723[data-mc866-active] .compar-workspace-controls-v723>.mobile119-exclude{box-sizing:border-box!important;height:44px!important;min-height:44px!important;max-height:44px!important;margin:0!important;padding-block:0!important;align-self:center!important}
+html[data-market-r393][data-v875-view="mercado"] #monthlyIndicatorsV445 .monthly-us-currency-toggle-v578{box-sizing:border-box!important;display:inline-grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;position:relative!important;isolation:isolate!important;width:100px!important;flex:0 0 100px!important;height:44px!important;min-height:44px!important;max-height:44px!important;gap:2px!important;padding:0 3px!important;border:0!important;background:transparent!important;box-shadow:none!important}
+html[data-market-r393][data-v875-view="mercado"] #monthlyIndicatorsV445 .monthly-us-currency-toggle-v578::before{content:""!important;display:block!important;position:absolute!important;inset:5px 0!important;box-sizing:border-box!important;background:var(--radar-control)!important;border:1px solid var(--radar-border)!important;border-radius:var(--r399-control-radius)!important;pointer-events:none!important;z-index:-1!important}
+html[data-market-r393][data-v875-view="mercado"] #monthlyIndicatorsV445 .monthly-us-currency-toggle-v578>span{display:none!important}
+html[data-market-r393][data-v875-view="mercado"] #monthlyIndicatorsV445 .monthly-us-currency-toggle-v578>button{box-sizing:border-box!important;position:relative!important;isolation:isolate!important;display:grid!important;place-items:center!important;width:100%!important;min-width:44px!important;height:44px!important;min-height:44px!important;max-height:44px!important;margin:0!important;padding:0!important;border:0!important;border-radius:var(--r399-control-radius)!important;background:transparent!important;color:var(--radar-muted)!important;box-shadow:none!important;font:600 12px/1 Inter,system-ui,sans-serif!important;transition:none!important}
+html[data-market-r393][data-v875-view="mercado"] #monthlyIndicatorsV445 .monthly-us-currency-toggle-v578>button::before{content:""!important;display:block!important;position:absolute!important;inset:8px 0!important;border:0!important;border-radius:var(--r399-control-radius)!important;background:transparent!important;box-shadow:none!important;z-index:-1!important;pointer-events:none!important}
+html[data-market-r393][data-v875-view="mercado"] #monthlyIndicatorsV445 .monthly-us-currency-toggle-v578>button[aria-pressed=true]{color:var(--radar-accent)!important;font-weight:750!important}
+html[data-market-r393][data-v875-view="mercado"] #monthlyIndicatorsV445 .monthly-us-currency-toggle-v578>button[aria-pressed=true]::before{background:var(--radar-surface)!important;box-shadow:0 1px 3px #0002!important}
+html[data-market-r393][data-v875-view="mercado"] #monthlyIndicatorsV445 .monthly-us-currency-toggle-v578>button:focus-visible{outline:2px solid var(--radar-accent)!important;outline-offset:-2px!important}
 }
 }
 </style>
@@ -2277,7 +2292,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R399" data-date="2026-12-31"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R400" data-date="2026-12-31"/>
 <meta name="radar-desktop-release" content="1.0.0" data-revision="D53" data-date="2026-12-20"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>

@@ -213,10 +213,13 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
      assert.equal(await p.locator('.mr-board-head h3').textContent(),label);
      assert.deepEqual(await p.locator('.mr-columns>span').allTextContents(),['Fundo','Retorno','% CDI']);
      if(view==='negativos')assert.match(await p.locator('.mr-board-head .mr-meta').textContent(),/3 fundos com retorno negativo/);
+     await p.evaluate(()=>document.documentElement.setAttribute('data-market-r393',''));
      const g=await p.locator('.mr-board').evaluate(e=>{
       const rect=n=>n.getBoundingClientRect();const head=[...e.querySelectorAll('.mr-columns .mr208-col')].map(n=>rect(n).right);
-      return {head,rows:[...e.querySelectorAll('.mr-row')].map(r=>({right:[...r.querySelectorAll('.mr-val,.mr208-cdi')].map(n=>rect(n).right),height:rect(r).height,overflow:r.scrollWidth>r.clientWidth+1})),overflow:e.scrollWidth>e.clientWidth+1,medals:e.querySelectorAll('.mr-pos[role="img"]').length};
+      return {head,rows:[...e.querySelectorAll('.mr-row')].map(r=>({right:[...r.querySelectorAll('.mr-val,.mr208-cdi')].map(n=>rect(n).right),height:rect(r).height,arrowGap:r.querySelector('.mr889-fund')?rect(r).right-parseFloat(getComputedStyle(r,'::after').right)-parseFloat(getComputedStyle(r,'::after').width)-rect(r.querySelector('.mr208-cdi')).right:null,overflow:r.scrollWidth>r.clientWidth+1})),overflow:e.scrollWidth>e.clientWidth+1,medals:e.querySelectorAll('.mr-pos[role="img"]').length};
      });
+     await p.evaluate(()=>document.documentElement.removeAttribute('data-market-r393'));
+     assert.ok(g.rows.every(r=>r.arrowGap===null||r.arrowGap>=6),JSON.stringify({name,width,view,g}));
      const info=p.getByRole('button',{name:'Informações e metodologia do ranking'}),note=p.locator('#r195EligibilityNote');
      assert.equal(await info.getAttribute('aria-expanded'),'false');assert.equal(await note.isVisible(),false);
      await p.waitForFunction(()=>{const e=document.querySelector('.r195-eligibility-btn');return e&&e.getBoundingClientRect().height>=44;});await info.click();await note.waitFor({state:'visible'});
@@ -954,7 +957,7 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
     const p=await browser.newPage({viewport:{width,height:820},isMobile:true,hasTouch:true});
     const buttons=(labels,span=false)=>labels.map((t,i)=>'<button aria-pressed="'+(i===0)+'">'+(span?'<span>'+t+'</span>':t)+'</button>').join('');
     const period=buttons(['Mês','Ano','12M']),modes=buttons(['Geral','Por categoria','Negativos']);
-    const fixture='<main id="v877-stage"><div id="fundFilterShell"></div><div id="mc335Periods">'+buttons(['Dia','Mês','Ano','12M'],true)+'</div><div id="mr887"><div class="mr-seg" aria-label="Período">'+period+'</div><div class="mr-seg" aria-label="Visão do ranking">'+modes+'</div></div><div id="radarQuickCompareR229"><div class="r365-quick-modes">'+buttons(['Ranking geral','Por categoria'])+'</div></div><div id="compareRangesV932851">'+period+'</div></main>';
+    const fixture='<main id="v877-stage"><div id="fundFilterShell"></div><div id="mc335Periods">'+buttons(['Dia','Mês','Ano','12M'],true)+'</div><div id="mr887"><div class="mr-seg" aria-label="Período">'+period+'</div><div class="mr-seg" aria-label="Visão do ranking">'+modes+'</div></div><div id="radarQuickCompareR229"><div class="r365-quick-modes">'+buttons(['Ranking geral','Por categoria'])+'</div></div><div id="compareRangesV932851">'+period+'</div><div id="monthlyIndicatorsV445"><div class="monthly-us-currency-toggle-v578">'+buttons(['US$','R$'])+'</div></div><section id="comparWorkspaceV723" data-mc866-active><div class="compar-workspace-controls-v723" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:240px;grid-template-rows:60px 70px 100px"><label style="grid-column:1/-1">Buscar<input style="height:44px"></label><label>Categoria<select style="height:44px"></select></label><label>Perfil<select style="height:44px"></select></label><button class="mobile119-exclude" style="grid-column:1/-1">Ocultar monoação e FMP</button></div></section></main>';
     await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>#mc335Periods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}.mr-seg,#compareRangesV932851{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.r365-quick-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#mc335Periods>button{height:44px;min-width:0}#mc335Periods>button>span{display:block}</style></head><body>'+fixture+'</body></html>');
     await p.evaluate(cls=>{const r=document.documentElement;r.className=cls;r.setAttribute('data-mobile-foundation-v932860','');r.setAttribute('data-mobile-catalog-v932862','');r.setAttribute('data-market-r393','');r.dataset.v875View='catalogo';},originalClass);
     await p.addStyleTag({content:roleCss});await p.addStyleTag({content:hierarchy});
@@ -966,9 +969,14 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
       const contrast=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
       const read=(sel,span=false)=>{const b=document.querySelector(sel),e=span?b.firstElementChild:b,st=getComputedStyle(e),fg=rgb(st.color),bg=rgb(st.backgroundColor);return {height:b.getBoundingClientRect().height,bg,fg,contrast:contrast(fg,bg),overflow:b.scrollWidth>b.clientWidth+1};};
       const catalog=read('#mc335Periods button',true);root.dataset.v875View='rankings';const rank=read('#mr887 [aria-label="Período"] button'),rankView=read('#mr887 [aria-label="Visão do ranking"] button');root.dataset.v875View='comparador';const quick=read('.r365-quick-modes button');root.dataset.v875View='mercado';const market=read('#compareRangesV932851 button');
-      const surface=rgb(props['--radar-surface']),accent=rgb(props['--radar-accent']);return {catalog,rank,rankView,quick,market,surface,accent};
+      const currency=[...document.querySelectorAll('.monthly-us-currency-toggle-v578 button')].map(b=>({height:b.getBoundingClientRect().height,width:b.getBoundingClientRect().width,fg:rgb(getComputedStyle(b).color),bg:rgb(getComputedStyle(b,'::before').backgroundColor)}));
+      const surface=rgb(props['--radar-surface']),accent=rgb(props['--radar-accent']);root.dataset.v875View='comparador';const filters=document.querySelector('.compar-workspace-controls-v723'),toggle=filters.querySelector('.mobile119-exclude'),last=filters.querySelector('label:last-of-type');
+      const compact={height:filters.getBoundingClientRect().height,touch:toggle.getBoundingClientRect().height,above:toggle.getBoundingClientRect().top-last.getBoundingClientRect().bottom,below:filters.getBoundingClientRect().bottom-toggle.getBoundingClientRect().bottom};
+      return {catalog,rank,rankView,quick,market,surface,accent,currency,compact};
      },tokens(pref));
      assert.deepEqual(state.catalog.bg,state.rank.bg,name);assert.deepEqual(state.market.bg,state.rank.bg,name);assert.deepEqual(state.rankView.bg,state.surface,name);assert.deepEqual(state.quick.bg,state.surface,name);
+     assert.deepEqual(state.currency[0].bg,state.surface,name);assert.deepEqual(state.currency[0].fg,state.accent,name);assert.ok(state.currency.every(b=>b.height===44&&b.width>=44),JSON.stringify(state.currency));
+     assert.ok(state.compact.height<200&&state.compact.touch===44&&state.compact.above<=4&&state.compact.below<=8,JSON.stringify(state.compact));
      for(const face of [state.catalog,state.rank,state.market,state.rankView,state.quick]){assert.ok(face.height>=44&&!face.overflow&&face.contrast>=4.5,JSON.stringify({name,width,face}));assert.deepEqual(face.fg,state.accent,name);}
     }
     await p.setViewportSize({width:1200,height:820});assert.equal(await p.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--r399-soft').trim()),'');
