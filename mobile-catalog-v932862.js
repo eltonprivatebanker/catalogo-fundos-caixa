@@ -197,21 +197,6 @@ function r373Card(card){
 }
 const exclusionState=window.__mobileExclusionsV9328117.catalog; // V932.8.117.1: limpar categoria isoladamente preserva exclusões.
 function publishExclusions(){window.dispatchEvent(new Event('mobile-exclusions-v9328119'));}
-function syncComparatorExclusions(){
- if(!mq.matches)return;
- for(const [id,key] of [['comparWorkspaceSearchV723','workspace'],['comparPickerSearch','picker'],['comparQuickAddSearchV724','quick']]){
-  const input=$(id),parent=input?.closest('label')||input?.parentElement;if(!parent||!parent.parentElement)continue;
-  let button=$('mc119-comparator-'+key);
-  if(!button){button=document.createElement('button');button.type='button';button.id='mc119-comparator-'+key;button.className='mobile119-exclude mc119-comparator';button.textContent='Ocultar monoação e FMP';button.setAttribute('aria-label','Ocultar fundos monoação e FMP');button.addEventListener('click',()=>{if(!mq.matches)return;const next=!(exclusionState.mono&&exclusionState.fmp);exclusionState.mono=exclusionState.fmp=next;publishExclusions();});parent.after(button);}
-  const both=exclusionState.mono&&exclusionState.fmp;button.setAttribute('aria-pressed',String(both));button.dataset.partial=String(!both&&(exclusionState.mono||exclusionState.fmp));
- }
-}
-function refreshComparatorExclusions(){
- syncComparatorExclusions();
- if(typeof comparWorkspaceRenderV723==='function'&&root.dataset.v875View==='comparador')comparWorkspaceRenderV723({preserveScroll:true});
- if(typeof comparPickerRenderV721==='function'&&$('comparPickerOverlay')?.classList.contains('open'))comparPickerRenderV721();
- if(typeof comparQuickAddRenderV724==='function'&&$('comparQuickAddV724')&&!$('comparQuickAddV724').hidden)comparQuickAddRenderV724();
-}
 let r345ExclusionRows=null,r345ExclusionCounts={mono:null,fmp:null};
 function syncExclusions(){
  const rules=window.__mobileExclusionsV9328117;
@@ -1896,12 +1881,11 @@ function r249CompareInit(){
 function init(){
  r248Init();r249CompareInit();
  window.addEventListener('mobile-auto-r135',schedule);
- window.addEventListener('mobile-exclusions-v9328119',()=>{if(mq.matches){window.applyFilter?.();refreshComparatorExclusions();schedule();}});
- syncComparatorExclusions();
- routeObserver=new MutationObserver(records=>{if(records.every(r=>r.attributeName==='data-mf860-keyboard'||(r.attributeName==='data-radar-preset'&&r.oldValue!=='classic'&&root.dataset.radarPreset!=='classic')))return;enable();syncCompareCount();syncSearchJump();syncComparatorExclusions();});routeObserver.observe(root,{attributes:true,attributeOldValue:true,attributeFilter:['data-v875-view','data-mobile-foundation-v932860','data-mf860-keyboard','data-radar-preset']});
+ window.addEventListener('mobile-exclusions-v9328119',()=>{if(mq.matches){window.applyFilter?.();schedule();}});
+ routeObserver=new MutationObserver(records=>{if(records.every(r=>r.attributeName==='data-mf860-keyboard'||(r.attributeName==='data-radar-preset'&&r.oldValue!=='classic'&&root.dataset.radarPreset!=='classic')))return;enable();syncCompareCount();syncSearchJump();});routeObserver.observe(root,{attributes:true,attributeOldValue:true,attributeFilter:['data-v875-view','data-mobile-foundation-v932860','data-mf860-keyboard','data-radar-preset']});
  const count=$('comparNavCountV723');if(count){countObserver=new MutationObserver(syncCompareCount);countObserver.observe(count,{subtree:true,childList:true,characterData:true});}
  window.addEventListener('scroll',syncSearchJump,{passive:true,capture:true});window.visualViewport?.addEventListener('scroll',syncSearchJump,{passive:true});window.visualViewport?.addEventListener('resize',syncSearchJump,{passive:true});
- mq.addEventListener('change',()=>{enable();if(r373Mode!=='all')window.applyFilter?.();mc121RestoreDesktop();mc122RestoreSort();syncComparatorExclusions();if(exclusionState.mono||exclusionState.fmp){window.applyFilter?.();if(root.dataset.v875View==='comparador'&&typeof comparWorkspaceRenderV723==='function')comparWorkspaceRenderV723({preserveScroll:true});}});
+ mq.addEventListener('change',()=>{enable();if(r373Mode!=='all')window.applyFilter?.();mc121RestoreDesktop();mc122RestoreSort();if(exclusionState.mono||exclusionState.fmp)window.applyFilter?.();});
  document.addEventListener('click',e=>{if(mq.matches&&e.target.closest?.('#clearFiltersTop,#clearAllV903')&&r373Mode!=='all')r373Set('all',false);if(e.target.closest?.('#clearFiltersTop,#clearAllV903')){const had=exclusionState.mono||exclusionState.fmp;resetExclusions();if(had&&mq.matches)setTimeout(()=>{window.applyFilter?.();schedule();},0);}},true);
  document.addEventListener('click',captureDetailIntent,true);
  // Search already has one native 280ms debounce; focus/input need not reprocess all visible cards.

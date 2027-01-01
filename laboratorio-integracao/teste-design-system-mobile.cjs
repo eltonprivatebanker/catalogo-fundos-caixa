@@ -97,7 +97,7 @@ for(const [stored,wanted] of [[{},[5,5]],[{'cards':10,'lista':25},[10,25]],[{'ca
  const actual=vm.runInNewContext("const mc120Storage='pref';"+sizesSource+";[mc121Prefs.cards,mc121Prefs.lista]",{localStorage:{getItem:key=>stored[key.split('-').pop()]??null}});
  assert.equal(JSON.stringify(actual),JSON.stringify(wanted));
 }
-assert.match(index,/mobile-catalog-v932862\.js\?v=R399/);
+assert.match(index,/mobile-catalog-v932862\.js\?v=R411/);
 assert.match(catalog,/window\.__V932_AUDIT__/);
 console.log('R342 mobile pagination defaults and saved choices PASS');
 require('../scripts/test-mobile-catalog-r345.cjs');
@@ -193,7 +193,7 @@ console.log('R344 parallel catalog input and unchanged hash checks PASS');
   if(mode==='early-tap'){root.dataset.v875View='comparador';callbacks[0]();}
   idle.forEach(fn=>fn());
   assert.equal(scripts.length,mode==='desktop'?0:1,mode+' exactly one load');
-  if(scripts.length)assert.match(scripts[0].src,/R388$/);
+  if(scripts.length)assert.match(scripts[0].src,/R411$/);
  }
  const setup=compare.slice(compare.indexOf('function setupWorkspace()'),compare.indexOf('// V932.8.79'));
  const attrs=new Map(),list={dataset:{}},strip={querySelector:()=>({append(){}})},workspace={setAttribute:(k,v)=>attrs.set(k,v),hasAttribute:k=>attrs.has(k),getAttribute:k=>attrs.get(k)};
@@ -278,14 +278,16 @@ console.log('R344 parallel catalog input and unchanged hash checks PASS');
   const get=()=>Array.from(vm.runInContext('comparWorkspaceRenderV723()',ctx));
   assert.deepEqual(get(),[]);nodes.comparWorkspaceSearchV723.value='a';assert.deepEqual(get(),[]);
   nodes.comparWorkspaceSearchV723.value='al';assert.deepEqual(get(),[0]);
-  nodes.comparWorkspaceSearchV723.value='be';assert.deepEqual(get(),[]);
-  nodes.comparWorkspaceSearchV723.value='';nodes.comparWorkspaceCategoryV723.value='RENDA FIXA';assert.deepEqual(get(),[0]);
+  nodes.comparWorkspaceSearchV723.value='be';assert.deepEqual(get(),[1]);
+  nodes.comparWorkspaceSearchV723.value='';nodes.comparWorkspaceCategoryV723.value='RENDA FIXA';assert.deepEqual(get(),[0,1]);
   exclude=false;assert.deepEqual(get(),[0,1]);nodes.comparWorkspaceRiskV723.value='Conservador';assert.deepEqual(get(),[]);
   assert.equal(comparSet.size,1);assert.equal(comparSet.get(1),rows[1]);
  }
  const compare=fs.readFileSync('mobile-comparador-v932866.js','utf8'),sheet=compare.slice(compare.indexOf('function mc876Open('),compare.indexOf('function mc876Sync('));new vm.Script(compare);
  assert.match(sheet,/select\.value=v;select\.dispatchEvent\(new Event\('change'/);assert.doesNotMatch(sheet,/mc876-primary|mc876-cancel/);assert.match(sheet,/mc876Close\(\)/);
- console.log('R401 native discovery, search, exclusions, selected funds and ranking shortcut PASS');
+ assert.doesNotMatch(catalog,/syncComparatorExclusions|refreshComparatorExclusions/);
+ assert.match(compare,/r411Chips\.replaceChildren/);assert.match(compare,/Remover filtro:/);assert.match(index,/radar-compare-filter-r411/);
+ console.log('R411 complete comparator universe independent of catalog exclusions, active chips and native discovery PASS');
 }
 
  // R366 — Android/PWA viewport loss, keyboard and zoom safety.
@@ -448,7 +450,7 @@ require('./teste-etapa1-mobile-r388.cjs');
  assert.deepEqual(Array.from(select(rows,'mes','').dates),['2026-12-24','2026-12-23']);
  env.window.__radarNativeBridgeV9369=null;env.v93295Preview={grupos_comparaveis:groups.mes.map(g=>({...g,periodo:'mes'}))};check('mes','','2026-12-24',[1]);
  env.v93295Preview=null;check('mes','','',[1,2,3,4]);
- assert.match(index,/data-revision="R410"/);
+ assert.match(index,/data-revision="R411"/);
  assert.doesNotMatch(index,/<script id="mobile-ranking-date-menu-js-r131">/);
  assert.match(index,/r409-rank-date/);
  console.log('R405: automatic period reference, alternative, no group mixing, fallback and desktop isolation PASS');

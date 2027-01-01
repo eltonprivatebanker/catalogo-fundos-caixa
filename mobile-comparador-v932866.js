@@ -16,6 +16,7 @@ function selectionCount(){
 // V932.8.76: mobile-only bottom sheet, retaining native select values and events.
 const mc876Controls=new Map(),mc876Copy=new Map();
 let mc876Dialog=null,mc876Invoker=null;
+let r411Chips=null;
 function mc876Set(el,value){
  if(!el)return;
  const old=mc876Copy.get(el);
@@ -72,7 +73,7 @@ function mc876Sync(workspace,list){
    button.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();mc876Open(select,button,title);});
   }
   const label=r261OptionLabel(select,select.selectedOptions[0]?.textContent.trim()||'Selecionar');
-  text(button,label);button.setAttribute('aria-label',title+': '+label);button.disabled=select.disabled;
+  text(button,label);button.setAttribute('aria-label',title+': '+label);button.toggleAttribute('data-r411-selected',!!select.value);button.disabled=select.disabled;
  }
  const empty=list.querySelector('.compar-workspace-empty-v723');
  const strong=empty?.querySelector('strong'),desc=empty?.querySelector('span');
@@ -161,20 +162,29 @@ function mc878Result(overlay,table){
 function r254FilterSync(workspace){
  const controls=workspace.querySelector('.compar-workspace-controls-v723'),search=$('comparWorkspaceSearchV723');
  if(!controls||!search)return;
- // R261 — filtros sempre visíveis, sem controle expansível duplicado.
- const riskLabel=$('comparWorkspaceRiskV723')?.closest('label'),exclude=$('mc119-comparator-workspace');
- if(riskLabel&&exclude&&riskLabel.parentNode===controls&&exclude.parentNode===controls&&riskLabel.nextElementSibling!==exclude)riskLabel.after(exclude);
+ // R411: visible filters, removable active choices, no shared catalog exclusion.
  if(!r254SearchOriginal)r254SearchOriginal={el:search,value:search.getAttribute('placeholder')};
  if(search.placeholder!=='Nome, SIART, CNPJ ou benchmark')search.placeholder='Nome, SIART, CNPJ ou benchmark';
- const nav=$('mf860Nav'),height=nav?.getBoundingClientRect().height;
- if(height>0&&workspace.style.getPropertyValue('--r254-nav-height')!==Math.ceil(height)+'px')workspace.style.setProperty('--r254-nav-height',Math.ceil(height)+'px');
+ const selected=['comparWorkspaceCategoryV723','comparWorkspaceRiskV723'].map($).filter(el=>el?.value);
+ const signature=JSON.stringify(selected.map(el=>[el.id,el.value,el.selectedOptions[0]?.textContent]));
+ if(!r411Chips){r411Chips=document.createElement('div');r411Chips.id='r411CompareChips';r411Chips.setAttribute('aria-label','Filtros ativos');controls.append(r411Chips);}
+ if(r411Chips.dataset.signature!==signature){
+  r411Chips.dataset.signature=signature;
+  r411Chips.replaceChildren(...selected.map(el=>{
+   const label=r261OptionLabel(el,el.selectedOptions[0]?.textContent.trim()||el.value);
+   const b=mc876Button(label+' ×','r411-filter-chip');b.setAttribute('aria-label','Remover filtro: '+label);
+   b.addEventListener('click',()=>{if(!active())return;el.value='';el.dispatchEvent(new Event('change',{bubbles:true}));mc876Controls.get(el)?.focus({preventScroll:true});});return b;
+  }));
+ }
+ r411Chips.hidden=!selected.length;
+ const clear=$('comparWorkspaceClearFiltersV758'),has=!!search.value.trim()||!!selected.length;
+ if(clear){clear.hidden=!has;clear.disabled=!has;}
 }
 function r254FilterRestore(workspace){
- const exclude=$('mc119-comparator-workspace'),searchLabel=$('comparWorkspaceSearchV723')?.closest('label');
- if(exclude&&searchLabel&&exclude.parentNode===searchLabel.parentNode&&searchLabel.nextElementSibling!==exclude)searchLabel.after(exclude);
+ r411Chips?.remove();r411Chips=null;
  if(r254SearchOriginal){const {el,value}=r254SearchOriginal;if(value===null)el.removeAttribute('placeholder');else el.setAttribute('placeholder',value);r254SearchOriginal=null;}
- workspace.style.removeProperty('--r254-nav-height');
 }
+
 function r254DocumentSync(table){
  for(const [node,original] of r254DocText)if(!node.isConnected||!table.contains(node))r254DocText.delete(node);
  for(const link of table.querySelectorAll('thead th.ct-fundo :is(a,button)')){
@@ -443,12 +453,10 @@ function init(){
  new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['data-v875-view','data-mobile-foundation-v932860']});
  const stage=$('v877-stage');if(stage)new MutationObserver(records=>{if(records.some(rec=>Array.from(rec.addedNodes).some(n=>n.nodeType===1&&n.id==='mf860Header')))schedule();}).observe(stage,{childList:true});
  const workspace=$('comparWorkspaceV723'),overlay=$('comparOverlay'),insights=$('comparInsightsV728');
- const count=$('comparWorkspaceAsideCountV758');
- if(count)new MutationObserver(schedule).observe(count,{childList:true,subtree:true,characterData:true});
  if(overlay)new MutationObserver(schedule).observe(overlay,{attributes:true,attributeFilter:['class'],childList:true});
  if(insights)new MutationObserver(schedule).observe(insights,{childList:true,subtree:true});
  const table=$('comparTable');if(table)new MutationObserver(schedule).observe(table,{childList:true,subtree:true,characterData:true});
- if(workspace)new MutationObserver(()=>{if(active())schedule();}).observe(workspace,{childList:true,subtree:true});
+ if(workspace){const changes=new MutationObserver(()=>{if(active()){setupWorkspace();r271HeaderCount();window.__radarCompareCopyR352?.();changes.takeRecords();}});changes.observe(workspace,{childList:true,subtree:true,characterData:true});}
  window.addEventListener('ranking-mobile-data-v932892',()=>{if(active())schedule();});
  new MutationObserver(()=>{if(active())schedule();}).observe(root,{attributes:true,attributeFilter:['data-r332-catalog-data']});
  document.addEventListener('change',e=>{if(active()&&e.target?.closest('#comparWorkspaceV723'))schedule();});
