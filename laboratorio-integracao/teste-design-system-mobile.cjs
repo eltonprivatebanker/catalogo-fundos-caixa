@@ -303,8 +303,8 @@ console.log('R344 parallel catalog input and unchanged hash checks PASS');
  const css=fs.readFileSync('mobile-foundation-v932860.css','utf8');
  assert.match(css,/inset:auto 0 var\(--mf860-viewport-gap,0px\) 0!important/);
  assert.match(css,/--mf860-safe-bottom:calc\(var\(--mf860-nav-height\) \+ var\(--mf860-viewport-gap,0px\)/);
- assert.equal((index.match(/mobile-foundation-v932860\.css\?v=R417/g)||[]).length,2);
- assert.match(index,/mobile-foundation-r306\.js\?v=R417/);
+ assert.equal((index.match(/mobile-foundation-v932860\.css\?v=R418/g)||[]).length,2);
+ assert.match(index,/mobile-foundation-r306\.js\?v=R418/);
  console.log('R366 viewport gap, resize/pan, keyboard and safe reserve PASS');
  }
 
@@ -450,7 +450,7 @@ require('./teste-etapa1-mobile-r388.cjs');
  assert.deepEqual(Array.from(select(rows,'mes','').dates),['2026-12-24','2026-12-23']);
  env.window.__radarNativeBridgeV9369=null;env.v93295Preview={grupos_comparaveis:groups.mes.map(g=>({...g,periodo:'mes'}))};check('mes','','2026-12-24',[1]);
  env.v93295Preview=null;check('mes','','',[1,2,3,4]);
- assert.match(index,/data-revision="R417"/);
+ assert.match(index,/data-revision="R418"/);
  assert.doesNotMatch(index,/<script id="mobile-ranking-date-menu-js-r131">/);
  assert.match(index,/r409-rank-date/);
  console.log('R405: automatic period reference, alternative, no group mixing, fallback and desktop isolation PASS');
@@ -526,7 +526,7 @@ require('./teste-etapa1-mobile-r388.cjs');
  assert.equal(note(history({historico:[{key:'2023-06',valor:1},{key:'2023-07',valor:1}]},'2027','2023'),'2027'),'Histórico parcial — disponível desde junho.');
  assert.equal(note(history({historico:[{key:'2024-01',valor:1},{key:'2024-03',valor:1}]},'2027','2024'),'2027'),'Histórico parcial — há meses sem dados.');
  assert.equal(note(history({historico:[{key:'2024-01',valor:1}]},'2027','2024'),'2027'),'Histórico parcial — disponível até janeiro.');
- assert.match(index,/Ver todos os meses/);assert.match(index,/b.hidden=i!==0/);assert.match(index,/Sem alterações no ano/);
+ assert.match(index,/Ver todos os meses/);assert.match(index,/b.hidden=i!==0/);assert.match(index,/Sem alterações em/);
  console.log('R414/R415: CDI annual selection, missing data, compound coverage and first-day Selic PASS');
 }
 
@@ -564,4 +564,18 @@ require('./teste-etapa1-mobile-r388.cjs');
  const css=fs.readFileSync('mobile-foundation-v932860.css','utf8').split('/* R417 —')[1];
  assert.match(css,/data-v875-view="mercado"[\s\S]*position:sticky/);assert.doesNotMatch(css,/#(?:[0-9a-f]{6})\b/i);
  console.log('R417: rollover, zero/partial, gaps, ambiguous savings, original data unchanged, horizontal navigation, Focus exception and token scope PASS');
+}
+
+// R418: use the same displayed month as anchor for the previous month, while desktop keeps its original model.
+{
+ const start=index.indexOf('function r144Model('),end=index.indexOf('function activeViewMode()',start);
+ const context={window:{radarPeriodR417:{today:()=> '2027-01'}},jsonData:{atualizado_em:'01/01/2027',cards:{ipca:{label_mes:'nov/26',acum_ano:4}}},monthsForRange:()=>[{key:'2026-11',cdi:1,ipca:.36},{key:'2026-12',cdi:1.07},{key:'2027-01',cdi:null}],valid:v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v)),Intl,Date};
+ vm.runInNewContext(index.slice(start,end),context);
+ const {window:w}=context;
+ assert.equal(w.__marketSummaryR417('current','usd').keys.join(),'2026-12');
+ assert.equal(w.__marketSummaryR417('previous','usd').keys.join(),'2026-11');
+ assert.ok(Math.abs(w.__marketSummaryR417('previous','usd').values.ipca-.36)<1e-9);
+ assert.equal(w.__marketSummaryR417('year','usd').keys.at(-1),'2026-12');
+ assert.equal(w.__marketSummaryR144('previous','usd').keys.join(),'2026-12');
+ console.log('R418 month and previous distinct on year rollover; desktop reference unchanged PASS');
 }
