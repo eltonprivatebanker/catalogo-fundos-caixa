@@ -263,7 +263,13 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
       const rect=n=>n.getBoundingClientRect();const head=[...e.querySelectorAll('.mr-columns .mr208-col')].map(n=>rect(n).right);
       return {head,grid:getComputedStyle(e.querySelector('.mr-row')).gridTemplateColumns,positions:[...e.querySelectorAll('.mr-pos')].map(n=>({text:n.textContent,label:n.getAttribute('aria-label'),width:rect(n).width,overflow:n.scrollWidth>n.clientWidth+1})),rows:[...e.querySelectorAll('.mr-row')].map(r=>({right:[...r.querySelectorAll('.mr-val,.mr208-cdi')].map(n=>rect(n).right),height:rect(r).height,arrowGap:r.querySelector('.mr889-fund')?rect(r).right-parseFloat(getComputedStyle(r,'::after').right)-parseFloat(getComputedStyle(r,'::after').width)-rect(r.querySelector('.mr208-cdi')).right:null,overflow:r.scrollWidth>r.clientWidth+1})),overflow:e.scrollWidth>e.clientWidth+1,medals:e.querySelectorAll('.mr-pos[role="img"]').length};
      });
-     await p.evaluate(()=>document.documentElement.removeAttribute('data-market-r393'));
+     await p.evaluate(()=>{window._dataKeyHojeLocal=()=> '2027-01-01';cdi();});
+    assert.equal(await cdi.locator('select').inputValue(),'2026');
+    assert.match(await cdi.locator('.r414-cdi-note').first().textContent(),/2027 aguardando/);
+    await cdi.locator('select').selectOption('2027');assert.match(await cdi.locator('.r393-cdi-body').textContent(),/Aguardando os primeiros dados/);
+    await cdi.locator('select').selectOption('2026');assert.equal(await cdi.locator('.r395-cdi-row:not(.r395-cdi-head):not([hidden])').count(),6);
+    await p.evaluate(()=>{window._dataKeyHojeLocal=()=> '2026-12-29';cdiYearR414=null;cdi();});
+    await p.evaluate(()=>document.documentElement.removeAttribute('data-market-r393'));
      assert.ok(g.rows.every(r=>r.arrowGap===null||r.arrowGap>=6),JSON.stringify({name,width,view,g}));
      const info=p.getByRole('button',{name:'Informações e metodologia do ranking'}),note=p.locator('#r195EligibilityNote'),dialog=p.locator('#r409RankMethod');
      assert.equal(await info.getAttribute('aria-expanded'),'false');assert.equal(await note.isVisible(),false);
@@ -589,7 +595,8 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
     const src=fs.readFileSync(file,'utf8'),start=src.indexOf('(function forceRatesGridV319(){'),end=src.indexOf('(function copomCarouselV321(){',start);
     assert.ok(start>=0&&end>start);await p.addScriptTag({content:src.slice(start,end)});
    }
-   const cdiFn=index.slice(index.indexOf('function cdi(){'),index.indexOf('// V932.8.138'));
+   const cdiFn=index.slice(index.indexOf('var cdiYearR414=null;'),index.indexOf('// V932.8.138'));
+   await p.evaluate(()=>{window._dataKeyHojeLocal=()=> '2026-12-29';window.__radarPeekMarketR358=()=>({cards:{cdi:{historico:Array.from({length:12},(_,i)=>({key:'2026-'+String(i+1).padStart(2,'0'),valor:(1.1374**(1/12)-1)*100})),parcial_ref:'dez/2026',mes_ref:'nov/2026'}}});});
    await p.addScriptTag({content:'function make(tag,cls,txt){const e=document.createElement(tag);e.className=cls||"";if(txt!=null)e.textContent=txt;return e}function txt(el,s){return el.querySelector(s)?.textContent.trim()||""}function setOriginal(el,on){el.hidden=on}var cdiExpanded393=false;'+cdiFn+';cdi();'});
    for(const [name,pref] of presets){
     await p.evaluate(({props,dataset})=>{const r=document.documentElement;Object.assign(r.dataset,dataset);for(const [k,v] of Object.entries(props))r.style.setProperty(k,v,'important');r.dataset.v875View='catalogo';document.querySelector('#sec-fundos').hidden=false;document.querySelector('#sec-mercado').hidden=true;document.querySelector('#sec-graficos').hidden=true;document.querySelector('#radarMarketDatesR243').hidden=true;window.r339Labels(false);window.r338Set(210,25,1);},tokens(pref));
@@ -933,6 +940,11 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
     result=await readLabels();assert.deepEqual(result.labels.map(x=>x.label).sort(),expected,range);assert.equal(result.overlap,false);assert.equal(result.overflow,false);
     assert.ok(await p.locator('#selic109Chart .r363-selic-axis').count()>=3);
    }
+   await p.evaluate(()=>{window._dataKeyHojeLocal=()=> '2027-01-01';const s=window.__ECON_DASH_STATE_V378__;s.range.selic='ytd';s.selicNorm=window.rows362;document.getElementById('econSparkSelicV367').textContent='R414 rollover';});
+   await p.waitForSelector('#r395SelicPending[data-r414-single]');
+   assert.match(await p.locator('#r395SelicPending').textContent(),/Taxa vigente no início de 2027/);
+   assert.equal(await p.locator('#selic109Chart').count(),0);
+   assert.deepEqual(await p.locator('#r395SelicKpis strong').allTextContents(),['13,75%','13,75%','13,75%']);
    await p.setViewportSize({width:1100,height:820});
    await p.waitForFunction(()=>!document.getElementById('r395SelicLegacySlot'));
    assert.equal(await p.locator('#r395SelicKpis').count(),0);

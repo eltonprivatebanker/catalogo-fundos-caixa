@@ -450,7 +450,7 @@ require('./teste-etapa1-mobile-r388.cjs');
  assert.deepEqual(Array.from(select(rows,'mes','').dates),['2026-12-24','2026-12-23']);
  env.window.__radarNativeBridgeV9369=null;env.v93295Preview={grupos_comparaveis:groups.mes.map(g=>({...g,periodo:'mes'}))};check('mes','','2026-12-24',[1]);
  env.v93295Preview=null;check('mes','','',[1,2,3,4]);
- assert.match(index,/data-revision="R413"/);
+ assert.match(index,/data-revision="R414"/);
  assert.doesNotMatch(index,/<script id="mobile-ranking-date-menu-js-r131">/);
  assert.match(index,/r409-rank-date/);
  console.log('R405: automatic period reference, alternative, no group mixing, fallback and desktop isolation PASS');
@@ -501,4 +501,23 @@ require('./teste-etapa1-mobile-r388.cjs');
  assert.deepEqual(tbody.rows.map(r=>r.hasAttribute('data-r158-show')),[false,false,false,true,true,true,false,false,false,false,false,false,false]);
  assert.match(index,/#monthlyIndicatorsMoreV445:is\(\[hidden\],\[data-r413-no-more\]\)\{display:none!important\}/);
  console.log('R413: year rollover, financial summary isolation, six-month history and expansion contract PASS');
+}
+
+// R414: January rollover in the independent mobile CDI history and single-point Selic chart.
+{
+ const code=index.slice(index.indexOf('function cdiHistoryR414('),index.indexOf('function cdi(){',index.indexOf('function cdiHistoryR414(')));
+ const history=vm.runInNewContext(code+';cdiHistoryR414');
+ const card={historico:[...Array.from({length:12},(_,i)=>({key:'2026-'+String(i+1).padStart(2,'0'),valor:1})),{key:'2027-01',valor:null}],parcial_ref:'jan/2027',mes_ref:'dez/2026'};
+ const prior=history(card,'2027',null);
+ assert.equal(prior.year,'2026');assert.equal(prior.rows.length,12);assert.equal(prior.waiting,true);assert.ok(Math.abs(prior.total-((1.01**12-1)*100))<1e-9);assert.equal(prior.rows.at(-1).partial,false);
+ const empty=history(card,'2027','2027');assert.equal(empty.year,'2027');assert.equal(empty.total,null);assert.equal(empty.rows.length,0);
+ card.historico.push({key:'2027-01',valor:.1});const january=history(card,'2027',null);assert.equal(january.year,'2027');assert.equal(january.waiting,false);assert.equal(january.rows[0].partial,true);
+ assert.equal(history(card,'2027','2026').rows.length,12);
+ const gap=history({historico:[{key:'2025-02',valor:1}]},'2027',null);assert.equal(gap.total,null);
+ const codeSelic=index.slice(index.indexOf('function selicDay393('),index.indexOf('function selicMetrics393('));
+ const single=vm.runInNewContext(codeSelic+`const all=[{_dt:selicDay393('2026-09-17'),_valor:13.75}]; const rows=selicRangeSeries393(all,'ytd',{},'2027-01-01');JSON.stringify({n:rows.length,rate:rows[0]._valor,date:selicKey393(rows[0]._dt),since:selicKey393(rows[0]._effective)})`);
+ assert.deepEqual(JSON.parse(single),{n:1,rate:13.75,date:'2027-01-01',since:'2026-09-17'});
+ assert.match(index,/pending.toggleAttribute\('data-r414-single',!!point\)/);
+ assert.match(index,/Taxa vigente no início de/);assert.match(index,/aria-label="Ano do histórico do CDI"/);
+ console.log('R414: CDI annual selection, missing data, compound coverage and first-day Selic PASS');
 }

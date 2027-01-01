@@ -196,7 +196,7 @@ html[data-market-r393][data-v875-view="mercado"][data-v875-market="selic"] #mobi
 html[data-market-r393][data-v875-view="mercado"][data-v875-market="selic"] #r395SelicKpis{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:6px 0 8px;padding:4px 0 8px;border-bottom:1px solid var(--radar-border);color:var(--radar-text)}
 #r395SelicKpis .r395-kpi{display:grid;justify-items:center;align-content:start;text-align:center;min-width:0;gap:3px;padding:3px 4px;background:transparent;border:0}
 #r395SelicKpis .r395-kpi+.r395-kpi{border-inline-start:1px solid var(--radar-border)}
-#r395SelicKpis .r395-kpi>span,#r395SelicKpis .r395-kpi>small{font:500 10px/1.3 Inter,system-ui,sans-serif;color:var(--radar-muted);white-space:nowrap}
+#r395SelicKpis .r395-kpi>span,#r395SelicKpis .r395-kpi>small{font:500 10px/1.3 Inter,system-ui,sans-serif;color:var(--radar-muted);white-space:normal}
 #r395SelicKpis .r395-kpi>strong{font:750 clamp(15px,4.5vw,19px)/1.2 Inter,system-ui,sans-serif;color:var(--radar-text);white-space:nowrap;font-variant-numeric:tabular-nums}
 html[data-market-r393][data-v875-view="mercado"][data-v875-market="selic"] .rates-reference-v167[data-r393-layout]{display:grid!important;gap:8px!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
 html[data-market-r393][data-v875-view="mercado"][data-v875-market="selic"] .rates-reference-v167[data-r393-layout] .r393-rates-card .market-reference-head-v167{display:block!important;padding:0 0 7px!important;border-bottom:1px solid var(--radar-border)!important}
@@ -235,6 +235,11 @@ html[data-market-r393][data-v875-view="mercado"][data-v875-market="selic"] #mobi
 html[data-market-r393][data-v875-view="mercado"][data-v875-market="selic"] #selic109Chart .r393-step{stroke:var(--radar-accent)!important}
 html[data-market-r393][data-v875-view="mercado"][data-v875-market="selic"] #selic109Chart #s109Dot{fill:var(--radar-accent)!important;stroke:var(--radar-surface)!important}
 html[data-market-r393][data-v875-view="mercado"][data-v875-market="selic"] #cdi393Card{margin-top:8px!important}
+#cdi393Card .r414-cdi-year{min-height:36px;padding:5px 8px;border:1px solid var(--radar-border);border-radius:8px;background:var(--radar-control);color:var(--radar-text);font:650 12px/1.3 Inter,system-ui,sans-serif}
+#cdi393Card .r414-cdi-note{font:500 12px/1.4 Inter,system-ui,sans-serif;color:var(--radar-muted);margin:2px 0 8px}
+#cdi393Card .r414-cdi-note[hidden]{display:none!important}
+html[data-market-r393][data-v875-view="mercado"][data-v875-market="selic"] #mobileSelicV400:not(:has(#selic109Chart)) #r395SelicPending[data-r414-single]{min-height:0;padding:12px 4px;text-align:center}
+#r395SelicKpis .r395-kpi>small{white-space:normal;text-align:center}
 #cdi393Card .r393-cdi-head{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 7px}
 #cdi393Card h3{margin:0;font:750 15px/1.3 Inter,system-ui,sans-serif;color:var(--radar-text)}
 #cdi393Card .r393-cdi-total{font:650 11px/1.2 Inter,system-ui,sans-serif;color:var(--radar-accent);background:color-mix(in srgb,var(--radar-accent) 12%,var(--radar-surface));padding:5px 7px;border-radius:6px}
@@ -2385,7 +2390,7 @@ document.documentElement.classList.add(
 <link rel="apple-touch-icon" href="./pwa/hub-e-r213-192.png"/>
 <meta name="apple-mobile-web-app-title" content="Radar Fundos"/>
 <!-- Fonte única de identificação mobile: atualizar revisão e data em toda implantação; versão pública só em lançamentos. -->
-<meta name="radar-app-release" content="1.0.0" data-revision="R413" data-date="2027-01-01"/>
+<meta name="radar-app-release" content="1.0.0" data-revision="R414" data-date="2027-01-01"/>
 <meta name="radar-desktop-release" content="1.0.0" data-revision="D53" data-date="2026-12-20"/>
 <meta content="Catálogo de Fundos CAIXA para consulta, análise de rentabilidade, rankings, indicadores de mercado e informações públicas sobre fundos de investimento." name="description"/>
 <meta content="ELTAUM_CATALOGO_OFICIAL_V732" name="app-build"/>
@@ -16896,23 +16901,46 @@ function layoutMobile393(on){
  var sources=byId('radarMarketDatesR243');
  if(sources&&!byId('r393Sources')){var foot=make('div','r393-sources');foot.id='r393Sources';foot.innerHTML='<div>Selic: meta e decisões do Copom. O gráfico mantém a última meta confirmada até a data exibida. Datas de vigência informadas; na falta delas, primeiro dia de semana após a decisão (referência estimada).</div><a href="https://www.bcb.gov.br/controleinflacao/historicotaxasjuros" target="_blank" rel="noopener noreferrer">Banco Central · Histórico das taxas de juros ↗</a><a href="https://www.bcb.gov.br/controleinflacao/copom" target="_blank" rel="noopener noreferrer">Banco Central · Decisões e calendário do Copom ↗</a><div>CDI mensal e acumulado: série SGS 4391; CDI anualizado: SGS 4389. Mês parcial quando indicado pela base.</div><a href="https://www3.bcb.gov.br/sgspub/" target="_blank" rel="noopener noreferrer">Banco Central · Séries temporais (SGS) ↗</a>';sources.append(foot);}
 }
+// R414 — independent annual CDI history using only the cached market series.
+var cdiYearR414=null;
+function cdiHistoryR414(card,current,requested){
+ var months=new Map(),names=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+ for(var item of (Array.isArray(card?.historico)?card.historico:[])){
+  var key=String(item?.key||''),v=item?.valor;
+  if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(key)||key.slice(0,4)>current||v==null||String(v).trim()===''||!Number.isFinite(Number(v)))continue;
+  months.set(key,Number(v));
+ }
+ var years=[...new Set([current,...[...months.keys()].map(k=>k.slice(0,4))])].sort().reverse();
+ var latest=[...months.keys()].sort().at(-1)?.slice(0,4);
+ var year=years.includes(requested)?requested:(latest||current);
+ var partial=String(card?.parcial_ref||'').trim().toLowerCase(),closed=String(card?.mes_ref||'').trim().toLowerCase();
+ var rows=[],factor=1,complete=true,next=1;
+ for(var [key,v] of [...months].sort((a,b)=>a[0].localeCompare(b[0]))){
+  if(!key.startsWith(year+'-'))continue;
+  var month=Number(key.slice(5)),name=names[month-1],ref=name+'/'+year;
+  complete=complete&&month===next;next=month+1;factor*=1+v/100;
+  rows.push({key,name,value:v,acc:complete?(factor-1)*100:null,partial:ref===partial && ref!==closed});
+ }
+ return {years,year,rows,total:rows.at(-1)?.acc??null,waiting:!([...months.keys()].some(k=>k.startsWith(current+'-')))};
+}
 function cdi(){
- var source=byId('cdiMonthCarouselV322'),chart=byId('mobileSelicV400');if(!source||!chart)return;
- var cards=Array.from(source.querySelectorAll('article.cdi-month-card-v322')),host=byId('cdi393Card');
- if(!host){host=make('section');host.id='cdi393Card';host.setAttribute('aria-labelledby','cdi393Title');host.innerHTML='<header class="r393-cdi-head"><h3 id="cdi393Title"></h3><span class="r393-cdi-total"></span></header><div class="r393-cdi-body"></div><button type="button" class="r393-more-cdi"></button>';chart.after(host);}
- var total=byId('cdiAccumYearValueV271')?.textContent.trim()||'';
- var totalRef=byId('cdiYearHistoryTotal')?.textContent.trim()||'';
- if(!/\d/.test(total))total=totalRef.match(/[+−-]?\d+[,.]\d+%/)?.[0]||'';
- var year=typeof _dataKeyHojeLocal==='function'?_dataKeyHojeLocal().slice(0,4):String(new Date().getFullYear());var originalTitle=byId('cdiYearHistoryTitle')?.textContent||'';var title='CDI mensal · '+(originalTitle.match(/\b20\d{2}\b/)?.[0]||year);
- var signature=JSON.stringify([title,total,cards.map(function(c){return [c.classList.contains('is-current'),c.classList.contains('is-partial')||c.dataset.partial==='true',txt(c,'.cdi-month-kicker-v322'),txt(c,'.cdi-month-value-v322'),txt(c,'.cdi-month-accum-v322')];})]);
- if(host.dataset.signature===signature)return;host.dataset.signature=signature;
- host.querySelector('h3').textContent=title;var badge=host.querySelector('.r393-cdi-total');badge.textContent=total&&total!=='—'?'Acum. '+total:'';badge.hidden=!badge.textContent;
+ var chart=byId('mobileSelicV400');if(!chart)return;
+ var snapshot=window.__radarPeekMarketR358?.()||window.__ECON_DASH_STATE_V378__?.mercado;
+ var card=snapshot?.cards?.cdi;
+ var current=typeof _dataKeyHojeLocal==='function'?_dataKeyHojeLocal().slice(0,4):String(new Date().getFullYear());
+ var model=cdiHistoryR414(card,current,cdiYearR414),host=byId('cdi393Card');
+ if(!host){host=make('section');host.id='cdi393Card';host.setAttribute('aria-labelledby','cdi393Title');host.innerHTML='<header class="r393-cdi-head"><h3 id="cdi393Title">CDI mensal</h3><select class="r414-cdi-year" aria-label="Ano do histórico do CDI"></select><span class="r393-cdi-total"></span></header><p class="r414-cdi-note" hidden></p><div class="r393-cdi-body"></div><button type="button" class="r393-more-cdi"></button>';chart.after(host);host.querySelector('select').onchange=function(){cdiYearR414=this.value;cdiExpanded393=false;cdi();};}
+ var signature=JSON.stringify([!!card,model,current]);if(host.dataset.signature===signature)return;host.dataset.signature=signature;
+ var picker=host.querySelector('select');picker.replaceChildren(...model.years.map(y=>{var option=make('option','',y);option.value=y;return option;}));picker.value=model.year;
+ var fmt=v=>v==null?'—':(v>=0?'+':'')+v.toFixed(2).replace('.',',')+'%';
+ var badge=host.querySelector('.r393-cdi-total');badge.textContent=model.total==null?'':'Acum. '+fmt(model.total);badge.hidden=!badge.textContent;
+ var note=host.querySelector('.r414-cdi-note');note.textContent=model.waiting&&model.year!==current?'CDI de '+current+' aguardando divulgação.':'';note.hidden=!note.textContent;
  var body=host.querySelector('.r393-cdi-body'),toggle=host.querySelector('button');body.replaceChildren();
- if(!cards.length){body.append(make('p','','Histórico mensal indisponível no momento.'));toggle.hidden=true;return;}
- var rows=cards.map(function(c){var name=txt(c,'.cdi-month-kicker-v322'),value=txt(c,'.cdi-month-value-v322'),acc=txt(c,'.cdi-month-accum-v322').replace(/^(?:Ano|Acum\.?)\s*/i,'');return {name:name.replace(/\bparcial\b/ig,'').replace(/[·()]/g,'').trim().toLowerCase(),value:value,acc:acc,partial:c.classList.contains('is-partial')||c.dataset.partial==='true'||/\bparcial\b/i.test(name),num:Math.abs(Number(value.replace('%','').replace('−','-').replace(',','.')))||0};});
- var max=Math.max(0,...rows.map(r=>r.num)),table=make('div');table.id='r395CdiTable';table.setAttribute('role','table');table.setAttribute('aria-label','CDI mensal e acumulado no ano');
+ var rows=model.rows;
+ if(!rows.length){body.append(make('p','r414-cdi-note',!card?'Carregando histórico mensal…':model.year===current?'Aguardando os primeiros dados de CDI de '+current+'.':'Sem dados mensais para este ano.'));toggle.hidden=true;return;}
+ var max=Math.max(0,...rows.map(r=>Math.abs(r.value))),table=make('div');table.id='r395CdiTable';table.setAttribute('role','table');table.setAttribute('aria-label','CDI mensal e acumulado em '+model.year);
  var head=make('div','r395-cdi-row r395-cdi-head');head.setAttribute('role','row');['Mês','Mensal','Acum.'].forEach(t=>{var cell=make('div','',t);cell.setAttribute('role','columnheader');head.append(cell);});table.append(head);
- var entries=rows.map(function(r){var tr=make('div','r395-cdi-row'),month=make('div','',r.name),monthly=make('div'),wrap=make('div','r393-month-value'),bar=make('span','r393-month-bar'),fill=make('i');tr.setAttribute('role','row');bar.setAttribute('aria-hidden','true');fill.style.width=(max?100*r.num/max:0)+'%';bar.append(fill);wrap.append(bar,make('span','',r.value));monthly.append(wrap);if(r.partial)month.append(make('span','r393-partial','parcial'));var acc=make('div','',r.acc);[month,monthly,acc].forEach(c=>c.setAttribute('role','cell'));tr.append(month,monthly,acc);table.append(tr);return tr;});body.append(table);
+ var entries=rows.map(function(r){var tr=make('div','r395-cdi-row'),month=make('div','',r.name),monthly=make('div'),wrap=make('div','r393-month-value'),bar=make('span','r393-month-bar'),fill=make('i');tr.setAttribute('role','row');bar.setAttribute('aria-hidden','true');fill.style.width=(max?100*Math.abs(r.value)/max:0)+'%';bar.append(fill);wrap.append(bar,make('span','',fmt(r.value)));monthly.append(wrap);if(r.partial)month.append(make('span','r393-partial','parcial'));var acc=make('div','',fmt(r.acc));[month,monthly,acc].forEach(c=>c.setAttribute('role','cell'));tr.append(month,monthly,acc);table.append(tr);return tr;});body.append(table);
  function show(){entries.forEach((r,i)=>r.hidden=!cdiExpanded393&&i<rows.length-6);toggle.hidden=rows.length<=6;toggle.textContent=cdiExpanded393?'Mostrar últimos 6 meses':'Ver ano completo';toggle.setAttribute('aria-expanded',String(cdiExpanded393));}
  toggle.onclick=function(){cdiExpanded393=!cdiExpanded393;show();};show();
 }
@@ -17232,7 +17260,7 @@ function selicMetrics393(all,rows){
  var current=all.at(-1),max=rows.reduce((a,b)=>b._valor>a._valor?b:a),min=rows.reduce((a,b)=>b._valor<a._valor?b:a);
  var fmt=v=>Number(v).toFixed(2).replace('.',',')+'%',date=r=>(r._effective||r._dt).toLocaleDateString('pt-BR');
  var nodes=byId('r395SelicKpis')?.children;if(!nodes)return;
- [current,max,min].forEach((r,i)=>{var a=nodes[i]?.querySelector('strong'),b=nodes[i]?.querySelector('small');if(a&&a.textContent!==fmt(r._valor))a.textContent=fmt(r._valor);if(b&&b.textContent!==date(r))b.textContent=date(r);});
+ [current,max,min].forEach((r,i)=>{var a=nodes[i]?.querySelector('strong'),b=nodes[i]?.querySelector('small');if(a&&a.textContent!==fmt(r._valor))a.textContent=fmt(r._valor);if(b){var since='Desde '+date(r);if(b.textContent!==since)b.textContent=since;}});
 
 }
 function selic(){
@@ -17247,7 +17275,13 @@ function selic(){
  var key=String(range)+'|'+JSON.stringify(state.selicCustomV596||{});if(selicRangeR390!==key||!selicRows393)selicRows393=selicRangeSeries393(selicFull393,range,state.selicCustomV596,today);var rows=selicRows393;selicMetrics393(selicFull393,rows);
  if(selicRangeR390===key&&existing?.firstChild){return;}selicRangeR390=key;
  var host=byId('selic109Chart');
- if(rows.length<2||+rows[0]._dt===+rows.at(-1)._dt){host?.remove();var pending=byId('r395SelicPending');if(pending)pending.textContent='Histórico indisponível no momento.';selicSignature='';return;}
+ if(rows.length<2||+rows[0]._dt===+rows.at(-1)._dt){
+  host?.remove();var pending=byId('r395SelicPending');
+  if(pending){var point=rows[0];pending.toggleAttribute('data-r414-single',!!point);
+   pending.textContent=point?(range==='ytd'?'Taxa vigente no início de '+point._dt.getFullYear()+'. O gráfico será exibido quando houver intervalo de datas.':'Taxa vigente na data selecionada. Não há intervalo para traçar o gráfico.'):'Histórico indisponível no momento.';}
+  selicSignature='';return;
+ }
+ byId('r395SelicPending')?.removeAttribute('data-r414-single');
  if(!host){host=make('div');host.id='selic109Chart';(byId('r395SelicPending')||byId('r395SelicLegacySlot')||original).after(host);}
  var signature=String(range)+'|'+rows.map(function(r){return +r._dt+':'+r._valor;}).join('|');
  if(signature===selicSignature&&host.firstChild){return;}
@@ -17269,7 +17303,7 @@ function selic(){
  axis363+='<text class="r363-selic-axis" x="'+(W-R)+'" y="'+(H-5)+'" text-anchor="end">'+month(end)+'</text>';
  host.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Histórico da Selic; toque para consultar a taxa">'+marks+'<defs><linearGradient id="r393SelicArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--radar-accent,#0038e6)" stop-opacity=".18"/><stop offset="100%" stop-color="var(--radar-accent,#0038e6)" stop-opacity=".015"/></linearGradient></defs><path d="'+path+' V '+(H-B)+' H '+L+' Z" fill="url(#r393SelicArea)"/><path class="r393-step" d="'+path+'" fill="none" stroke="var(--radar-accent,#0038e6)" stroke-width="2.4" stroke-linejoin="round"/>'+labels362+'<line id="s109Line" stroke="#aebbd0" stroke-dasharray="3 3" y1="'+T+'" y2="'+(H-B)+'"/><circle id="s109Dot" r="3.5" fill="var(--radar-accent,#0038e6)" stroke="var(--radar-surface,#fff)"/>'+axis363+'</svg><div class="r109-selic-nav"><button type="button" aria-label="Registro anterior">‹</button><div id="selic109Read" aria-live="polite"><span></span><strong></strong></div><button type="button" aria-label="Próximo registro">›</button></div>';
  var svg=host.querySelector('svg'),read=byId('selic109Read'),buttons=host.querySelectorAll('button');
- function show(i,t){selicIndex=Math.max(0,Math.min(rows.length-1,i));var r=rows[selicIndex],when=t==null?+r._dt:t,xx=x(when),yy=y(r._valor);host.querySelector('#s109Line').setAttribute('x1',xx);host.querySelector('#s109Line').setAttribute('x2',xx);host.querySelector('#s109Dot').setAttribute('cx',xx);host.querySelector('#s109Dot').setAttribute('cy',yy);read.firstElementChild.textContent=date(when);read.lastElementChild.textContent=fmt(r._valor)+' a.a.';buttons[0].disabled=selicIndex===0;buttons[1].disabled=selicIndex===rows.length-1;}
+ function show(i,t){selicIndex=Math.max(0,Math.min(rows.length-1,i));var r=rows[selicIndex],when=t==null?+r._dt:t,xx=x(when),yy=y(r._valor);host.querySelector('#s109Line').setAttribute('x1',xx);host.querySelector('#s109Line').setAttribute('x2',xx);host.querySelector('#s109Dot').setAttribute('cx',xx);host.querySelector('#s109Dot').setAttribute('cy',yy);read.firstElementChild.textContent='Consulta · '+date(when);read.lastElementChild.textContent=fmt(r._valor)+' a.a.';buttons[0].disabled=selicIndex===0;buttons[1].disabled=selicIndex===rows.length-1;}
  buttons[0].onclick=()=>show(selicIndex-1);buttons[1].onclick=()=>show(selicIndex+1);
  svg.addEventListener('click',function(e){var box=svg.getBoundingClientRect(),px=(e.clientX-box.left)/box.width*W;if(px<L||px>W-R)return;var t=start+(px-L)/(W-L-R)*(end-start),i=0;while(i+1<rows.length&&+rows[i+1]._dt<=t)i++;show(i,t);});show(selicIndex);
 }
@@ -17320,7 +17354,7 @@ function schedule(){if(!queued){queued=true;requestAnimationFrame(sync);}}
 function init(){hookCore395();prepareMobile395();byId('mobileSelicV400')?.addEventListener('click',function(e){if(active()&&e.target.closest('[data-dash-range-target="selic"],#selicCustomApplyV596,.selic-custom-details-v713>summary')){if(e.target.closest('#selicCustomApplyV596')){var d=byId('mobileSelicV400')?.querySelector('.selic-custom-details-v713');if(d)d.open=false;}schedule();}});
  // Observe data producers only; NEVER observe or rewrite the old KPI labels/values.
  ['cdiMonthCarouselV322','copomExecutiveSummaryV270','econSparkSelicV367','cdiYearHistoryTotal','cdiAccumYearValueV271'].forEach(function(id){var el=byId(id);if(el)new MutationObserver(function(){if(active())schedule();}).observe(el,{childList:true,subtree:true,characterData:true});});
- new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['data-v875-view','data-v875-market','data-mobile-foundation-v932860']});mq.addEventListener('change',schedule);window.addEventListener('load',schedule,{once:true});schedule();}
+ new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['data-v875-view','data-v875-market','data-mobile-foundation-v932860']});mq.addEventListener('change',schedule);window.addEventListener('load',schedule,{once:true});document.addEventListener('elton:market-data-refresh',schedule);schedule();}
 if(mq.matches)prepareMobile395();
 
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
