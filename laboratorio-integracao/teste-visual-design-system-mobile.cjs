@@ -231,7 +231,7 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
     for(const [view,label] of [['geral','Ranking geral'],['lideres','Líderes por categoria'],['negativos','Maiores quedas']]){
      await viewGroup.getByRole('button',{name:label,exact:true}).click();
      await p.waitForSelector('.mr-board[data-mr894-view="'+view+'"] .mr-row');
-     assert.equal(await p.locator('.mr-board-head h3').textContent(),label);
+     assert.equal(await p.locator('.mr-board-head>h3').textContent(),label);
      assert.deepEqual(await p.locator('.mr-columns>span').allTextContents(),['Fundo','Retorno','% CDI']);
      if(view==='negativos')assert.match(await p.locator('.mr-board-head .mr-meta').textContent(),/3 fundos com retorno negativo/);
      await p.evaluate(()=>document.documentElement.setAttribute('data-market-r393',''));
