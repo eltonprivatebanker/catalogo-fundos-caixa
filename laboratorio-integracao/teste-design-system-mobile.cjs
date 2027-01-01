@@ -302,7 +302,7 @@ console.log('R344 parallel catalog input and unchanged hash checks PASS');
  assert.match(css,/inset:auto 0 var\(--mf860-viewport-gap,0px\) 0!important/);
  assert.match(css,/--mf860-safe-bottom:calc\(var\(--mf860-nav-height\) \+ var\(--mf860-viewport-gap,0px\)/);
  assert.equal((index.match(/mobile-foundation-v932860\.css\?v=R384/g)||[]).length,2);
- assert.match(index,/mobile-foundation-r306\.js\?v=R395/);
+ assert.match(index,/mobile-foundation-r306\.js\?v=R404/);
  console.log('R366 viewport gap, resize/pan, keyboard and safe reserve PASS');
  }
 
@@ -378,6 +378,31 @@ assert.match(rotationSource,/const quietMs=400,maxMs=3500/);
 assert.match(foundation,/data-r384-rotation/);
 assert.match(fs.readFileSync('app-previa-financeira-v932-9-5.js','utf8'),/forceCardsAfterResizeR384/);
 console.log('R384: rotation telemetry, technical panel and legacy resize guards PASS');
+// R404: elapsed catalog time excludes time spent on other routes, not merely wall time.
+{
+ const code=boot(index,'radar-mobile-timing-r343'),root={dataset:{v875View:'comparador',r332Interface:'ready',r332CatalogData:'loading'}};
+ let now=1000,observe,frames=[],disconnected=false;const window={};
+ vm.runInNewContext(code,{window,document:{documentElement:root},matchMedia:()=>({matches:true}),performance:{now:()=>now},requestAnimationFrame:f=>frames.push(f),MutationObserver:class{constructor(f){observe=f}observe(){}disconnect(){disconnected=true}}});
+ const flush=()=>{while(frames.length)frames.shift()()};
+ flush();now=39000;root.dataset.v875View='catalogo';observe();flush();
+ now=39500;root.dataset.v875View='mercado';observe();flush();
+ now=60000;root.dataset.v875View='catalogo';root.dataset.r332CatalogData='ready';observe();now=60100;flush();
+ assert.equal(window.__radarMobileStartupR343.catalogMs,600);assert.equal(window.__radarMobileStartupR343.interfaceMs,1000);assert.equal(disconnected,true);
+}
+// R404: opt-in guards are mobile-only and preserve native/fallback paths.
+{
+ let mobile=true;const attrs=new Set(['data-mobile-foundation-v932860','data-market-r393','data-mobile-catalog-v932862']);
+ const root={dataset:{v875View:'comparador'},hasAttribute:k=>attrs.has(k)},window={};let nativeRank=false;
+ vm.runInNewContext(rotationSource,{window,document:{documentElement:root,querySelector:()=>nativeRank?{}:null},matchMedia:()=>({get matches(){return mobile}}),performance:{now:()=>100},innerWidth:360,innerHeight:700,addEventListener(){}});
+ const skip=window.__radarRotationR384.skipLegacyResize;
+ assert.equal(skip('rates'),true);assert.equal(skip('ptax'),true);assert.equal(skip('ranking-catalog'),true);
+ root.dataset.v875View='mercado';root.dataset.v875Market='dolar';assert.equal(skip('ptax'),false);
+ root.dataset.v875View='rankings';assert.equal(skip('ranking-catalog'),false);nativeRank=true;assert.equal(skip('ranking-catalog'),true);
+ root.dataset.v875View='catalogo';assert.equal(skip('ranking-catalog'),true);attrs.delete('data-mobile-catalog-v932862');assert.equal(skip('ranking-catalog'),false);
+ mobile=false;assert.equal(skip('rates'),false);assert.equal(skip('ptax'),false);
+}
+console.log('R404: catalog active-time measurement and mobile-only legacy resize guards PASS');
+
 
 assert.match(rotationSource,/radar:rotation-r386/);
 assert.match(rotationSource,/run.to/);

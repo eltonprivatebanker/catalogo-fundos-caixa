@@ -17298,7 +17298,7 @@ async function sharePainelMercado(){
   else setTimeout(normalizeMobilePtaxV98,120);
 
   document.addEventListener('click',()=>setTimeout(normalizeMobilePtaxV98,80),true);
-  window.addEventListener('resize',()=>setTimeout(normalizeMobilePtaxV98,80),{passive:true});
+  window.addEventListener('resize',()=>{if(!window.__radarRotationR384?.skipLegacyResize?.('ptax'))setTimeout(()=>{if(!window.__radarRotationR384?.skipLegacyResize?.('ptax'))normalizeMobilePtaxV98();},80);},{passive:true});
 
   setTimeout(normalizeMobilePtaxV98,700);
   setTimeout(normalizeMobilePtaxV98,1600);
@@ -17416,7 +17416,7 @@ async function sharePainelMercado(){
   else setTimeout(normalizePtaxScrollHintsV99,160);
 
   document.addEventListener('click',()=>setTimeout(normalizePtaxScrollHintsV99,100),true);
-  window.addEventListener('resize',()=>setTimeout(normalizePtaxScrollHintsV99,120),{passive:true});
+  window.addEventListener('resize',()=>{if(!window.__radarRotationR384?.skipLegacyResize?.('ptax'))setTimeout(()=>{if(!window.__radarRotationR384?.skipLegacyResize?.('ptax'))normalizePtaxScrollHintsV99();},120);},{passive:true});
 
   setTimeout(normalizePtaxScrollHintsV99,700);
   setTimeout(normalizePtaxScrollHintsV99,1600);
@@ -17540,7 +17540,7 @@ async function sharePainelMercado(){
   else setTimeout(normalizeMobileRankingsV100,160);
 
   document.addEventListener('click',()=>setTimeout(normalizeMobileRankingsV100,100),true);
-  window.addEventListener('resize',()=>setTimeout(normalizeMobileRankingsV100,120),{passive:true});
+  window.addEventListener('resize',()=>{if(!window.__radarRotationR384?.skipLegacyResize?.('ranking-catalog'))setTimeout(()=>{if(!window.__radarRotationR384?.skipLegacyResize?.('ranking-catalog'))normalizeMobileRankingsV100();},120);},{passive:true});
 
   setTimeout(normalizeMobileRankingsV100,700);
   setTimeout(normalizeMobileRankingsV100,1600);
@@ -24244,7 +24244,7 @@ function openCdiAnalyticTableV274(){
   }
 
   window.addEventListener('load', syncRatesCarouselsV425, {once:true});
-  window.addEventListener('resize', () => requestAnimationFrame(syncRatesCarouselsV425), {passive:true});
+  window.addEventListener('resize', () => {if(!window.__radarRotationR384?.skipLegacyResize?.('rates'))requestAnimationFrame(()=>{if(!window.__radarRotationR384?.skipLegacyResize?.('rates'))syncRatesCarouselsV425();});}, {passive:true});
   setTimeout(syncRatesCarouselsV425, 450);
   setTimeout(syncRatesCarouselsV425, 1500);
   setTimeout(syncRatesCarouselsV425, 3400);
@@ -24299,7 +24299,7 @@ function openCdiAnalyticTableV274(){
   }
 
   window.addEventListener('load', syncRatesThreeVisibleV426, {once:true});
-  window.addEventListener('resize', () => requestAnimationFrame(syncRatesThreeVisibleV426), {passive:true});
+  window.addEventListener('resize', () => {if(!window.__radarRotationR384?.skipLegacyResize?.('rates'))requestAnimationFrame(()=>{if(!window.__radarRotationR384?.skipLegacyResize?.('rates'))syncRatesThreeVisibleV426();});}, {passive:true});
   setTimeout(syncRatesThreeVisibleV426, 520);
   setTimeout(syncRatesThreeVisibleV426, 1650);
   setTimeout(syncRatesThreeVisibleV426, 3600);
@@ -24412,7 +24412,7 @@ function openCdiAnalyticTableV274(){
   }
 
   window.addEventListener('load', forceThreeCardsV427, {once:true});
-  window.addEventListener('resize', () => requestAnimationFrame(forceThreeCardsV427), {passive:true});
+  window.addEventListener('resize', () => {if(!window.__radarRotationR384?.skipLegacyResize?.('rates'))requestAnimationFrame(()=>{if(!window.__radarRotationR384?.skipLegacyResize?.('rates'))forceThreeCardsV427();});}, {passive:true});
   [350, 800, 1400, 2400, 4200, 6500].forEach(ms => setTimeout(forceThreeCardsV427, ms));
 
   window.__ELTAUM_RATES_HARD_THREE_V427__ = {
@@ -24514,7 +24514,7 @@ function openCdiAnalyticTableV274(){
   }
 
   window.addEventListener('load', syncRatesBorderlessCarouselsV429, {once:true});
-  window.addEventListener('resize', () => requestAnimationFrame(syncRatesBorderlessCarouselsV429), {passive:true});
+  window.addEventListener('resize', () => {if(!window.__radarRotationR384?.skipLegacyResize?.('rates'))requestAnimationFrame(()=>{if(!window.__radarRotationR384?.skipLegacyResize?.('rates'))syncRatesBorderlessCarouselsV429();});}, {passive:true});
   [600, 1600, 3200, 5200, 7600, 9800].forEach(ms => setTimeout(syncRatesBorderlessCarouselsV429, ms));
 
   window.__ELTAUM_RATES_BORDERLESS_CAROUSELS_V429__ = {

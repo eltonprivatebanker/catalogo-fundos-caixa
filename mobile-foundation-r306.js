@@ -445,7 +445,7 @@ function openAboutR182(){
    }
    if(open&&window.__radarMobileStartupR343){
     const metrics=window.__radarMobileStartupR343;
-    for(const [key,label] of [['interfaceMs','Interface pronta'],['commercialMs','Bases iniciais recebidas'],['validationMs','Dados financeiros validados'],['listMs','Lista montada'],['catalogMs','Catálogo pronto']]){
+    for(const [key,label] of [['interfaceMs','Interface pronta'],['commercialMs','Bases iniciais recebidas'],['validationMs','Dados financeiros validados'],['listMs','Lista montada'],['catalogMs','Catálogo · tempo na aba']]){
      let row=techValues.querySelector('[data-r343-metric="'+key+'"]');
      if(!row){row=document.createElement('div');row.className='ra182-tech';row.dataset.r343Metric=key;row.append(document.createElement('span'),document.createElement('strong'));row.firstElementChild.textContent=label;techValues.append(row);}
      row.lastElementChild.textContent=!Number.isFinite(metrics[key])?'—':(metrics[key]/1000).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' s';
