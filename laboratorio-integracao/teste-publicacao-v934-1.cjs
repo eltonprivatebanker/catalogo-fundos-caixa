@@ -141,50 +141,36 @@ const dates=Object.keys(ptr.resumo.datas_financeiras).filter(d=>d!=="sem_cota").
    assert.equal(await p.evaluate(()=>window.__v93295RankDate),dates[0]);
    assert.ok(await p.evaluate(d=>{const r=v93295RankRows(allRows);return r.length>0&&r.every(x=>x["Data Rentabilidade Ref"]===d.split("-").reverse().join("/"));},dates[0]));
   }else{
-   // MR131 hides the native select and forwards real menu clicks to its change event.
-   const native=p.locator('#rankingsSection :is(#v934Notice,#mr141RankRef) select[data-mr131-native]');
-   const trigger=p.locator('#mf860Header > button.mr131-date-trigger');
-   const menu=p.locator('#mr131DateMenu[role="listbox"]');
-   await trigger.waitFor({state:"visible",timeout:30000});
-   assert.equal(await native.count(),1);
-   assert.equal(await p.locator("button.mr131-date-trigger").count(),1);
+   // R405: fixed header and period-specific alternatives using the standard filter sheet.
+   const header=p.locator('#mf860Header > .mr131-date-trigger[data-r405-static]');
+   const native=p.locator('#v934Notice select');
+   await header.waitFor({state:"visible",timeout:30000});
    assert.equal(await native.isVisible(),false);
-   assert.equal(await trigger.getAttribute("aria-controls"),"mr131DateMenu");
-   assert.equal(await p.locator("#v934Notice > span").isVisible(),false);
-   const options=await native.locator('option').evaluateAll(os=>os.map(o=>({value:o.value,label:o.textContent.trim()})));
-   assert.deepEqual(options.map(o=>o.value).sort(),[...dates].sort());
-   // Exercise every date, including a genuine change back to the latest date.
-   for(const d of [...dates.slice().reverse(),dates[0]]){
-    const i=options.findIndex(o=>o.value===d),label=options[i].label;
-    await trigger.click();
-    await menu.waitFor({state:"visible",timeout:30000});
-    assert.equal(await trigger.getAttribute("aria-expanded"),"true");
-    assert.deepEqual(await menu.getByRole("option").evaluateAll(bs=>bs.map(b=>b.querySelector('span')?.textContent.trim())),options.map(o=>o.label));
-    const option=menu.locator('button[role="option"][data-index="'+i+'"]');
-    assert.ok(await option.isVisible());
-    assert.equal(await option.locator('span').first().textContent(),label);
-    await option.click();
-    await menu.waitFor({state:"hidden",timeout:30000});
-    await p.waitForFunction(({d,label})=>{
-     const n=document.querySelector('#rankingsSection :is(#v934Notice,#mr141RankRef) select[data-mr131-native]'),b=document.querySelector('#mf860Header > button.mr131-date-trigger');
-     return n?.value===d&&b?.getAttribute('aria-label')==='Data-base: '+label&&window.__v93295RankDate===d;
-    },{d,label},{timeout:30000});
-    assert.equal(await native.inputValue(),d);
-    assert.equal(await trigger.getAttribute("aria-expanded"),"false");
-    assert.equal(await trigger.getAttribute("aria-label"),"Data-base: "+label);
-    assert.ok(await p.evaluate(d=>{const r=v93295RankRows(allRows);return r.length>0&&r.every(x=>x["Data Rentabilidade Ref"]===d.split("-").reverse().join("/"));},d));
-    if(width===390){
-     // Uma data com cota pode nao ter nenhum retorno de 12 meses calculavel.
-     // O ranking deve estar carregado e nunca misturar referencias.
-     const payload=JSON.parse(fs.readFileSync("laboratorio-integracao/previa-seletiva-v933-4/"+ptr.pasta+"/previa-dinamica-v932-9-5.json"));
-     const has12m=payload.grupos_comparaveis.some(g=>g.periodo==="12m"&&g.fim===d&&g.total>0);
-     const result=await p.evaluate(d=>{const s=window.__rankingMobileSnapshotV932887({period:"12m",mobilePresentationV894:true});return {loaded:s.loaded,total:s.rows.length,sameDate:s.rows.every(x=>x.row["Data Rentabilidade Ref"]===d.split("-").reverse().join("/"))};},d);
-     assert.ok(result.loaded&&result.sameDate);
-     if(has12m)assert.ok(result.total>0,"Ranking 12m com dados elegiveis");
-     else assert.equal(result.total,0,"Ranking 12m sem historico deve permanecer vazio");
-    }
-    console.log("V934.2 MR131 OK",width,d,label);
-   }
+   assert.equal(await p.locator('button.mr131-date-trigger,#mr131DateMenu').count(),0);
+   const refs=await p.evaluate(()=>window.__rankingMobileSnapshotV932887({period:'12m',mobilePresentationV894:true}).referenceOptions);
+   const selectDate=async d=>{
+    await p.locator('.mr893-extra').click();
+    await p.locator('#r405ReferenceField button').click();
+    await p.locator('#mr889Sheet [role=radio][data-value="'+d+'"]').click();
+    await p.locator('#mr893Advanced .r323-apply').click();
+   };
+   const validate=async (period,requested)=>{
+    const snap=await p.evaluate(({period,requested})=>{
+     const s=window.__rankingMobileSnapshotV932887({period,reference:requested,mobilePresentationV894:true});
+     const data=r405MobileRankReference(allRows,period,requested);
+     return {date:s.referenceDate,loaded:s.loaded,sameGroup:s.rows.every(x=>data.rows.includes(x.row))};
+    },{period,requested});
+    assert.ok(snap.loaded&&snap.sameGroup);
+    if(snap.date)await p.waitForFunction(date=>document.querySelector('#mf860Header .mr131-date-trigger>span')?.textContent===date.split('-').reverse().join('/'),snap.date);
+    assert.equal(await p.evaluate(()=>window.__v93295RankDate),dates[0]);
+   };
+   await validate('12m','');
+   if(refs.length>1){for(const d of refs.slice(1)){await selectDate(d);await validate('12m',d);}await selectDate('');await validate('12m','');}
+   await p.getByRole('button',{name:'No mês',exact:true}).click();await validate('mes','');
+   await p.getByRole('button',{name:'No ano',exact:true}).click();await validate('ano','');
+   await p.getByRole('button',{name:'12 meses',exact:true}).click();await validate('12m','');
+   console.log("R405 reference filter OK",width,refs);
+
   }
   const compare=await p.evaluate(()=>{
    const gs=v93295Preview.grupos_comparaveis.filter(g=>g.periodo==="dia");

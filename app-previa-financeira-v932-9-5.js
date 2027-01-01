@@ -5181,7 +5181,8 @@ function setCdiSort(dir){
   window.__rankingMobileSnapshotV932887 = function(state){
     if(!window.matchMedia('(max-width:820px)').matches) return null;
     const period=['mes','ano','12m'].includes(state.period)?state.period:'12m';
-    const source=typeof allRows!=='undefined'&&Array.isArray(allRows)?v93295RankRows(allRows,period):[];
+    const reference=r405MobileRankReference(typeof allRows!=='undefined'&&Array.isArray(allRows)?allRows:[],period,state.reference);
+    const source=reference.rows;
     const campo=campoPorPeriodo(period);
     const limit=rankAmountV932815(state.amount),feeLimit=rankFeeV932815(state.fee);
     const f={strategies:new Set(state.strategies||[]),limit,feeLimit,days:state.liquidity?Number(state.liquidity):null,invalid:!!(String(state.amount||'').trim()&&limit===null||String(state.fee||'').trim()&&feeLimit===null)};
@@ -5194,7 +5195,7 @@ function setCdiSort(dir){
     const sorted=sortedRows(eligible,campo);
     const selected=state.view==='lideres'?categoryWinners(eligible,campo,sorted).map(x=>x.row):state.view==='negativos'?sortedRows(eligible,campo,true).filter(r=>finite(r[campo])<0):sorted;
     const wrap=r=>({row:r,value:finite(r[campo])});
-    return {loaded:source.length>0,period,campo,view:state.view,invalid:f.invalid,excluded:filtered.length-eligible.length,total:selected.length,eligibleTotal:sorted.length,rows:(state.mobilePresentationV894===true?selected:selected.slice(0,10)).map(wrap),best:sorted.length?wrap(sorted[0]):null,worst:sorted.length?wrap(sorted[sorted.length-1]):null,strategies:[...new Set(source.map(rankStrategyV932815).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'))};
+    return {loaded:reference.loaded,referenceDate:reference.date,referenceOptions:reference.dates,period,campo,view:state.view,invalid:f.invalid,excluded:filtered.length-eligible.length,total:selected.length,eligibleTotal:sorted.length,rows:(state.mobilePresentationV894===true?selected:selected.slice(0,10)).map(wrap),best:sorted.length?wrap(sorted[0]):null,worst:sorted.length?wrap(sorted[sorted.length-1]):null,strategies:[...new Set(source.map(rankStrategyV932815).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'))};
   };
   window.__renderRankingsV562 = renderRankingsV562;
   /* v726: uma única instalação; sem load + cascata de timers. */
@@ -7885,6 +7886,25 @@ function radarNativeDate(row,p){
  if(!b)return '';
  const t=b.financial(v921Code(row.codfundo)).periodos[p];
  return t?.referenciaBR?'<span class="radar-ref" data-period="'+p+'">'+t.referenciaBR+'</span>':'';
+}
+// R405: mobile-only reference selection, independent of the desktop global date.
+function r405MobileRankReference(rows,period,requested){
+ const bridge=window.__radarNativeBridgeV9369;
+ const byDate=new Map();
+ if(bridge){
+  for(const group of bridge.groups(period)){
+   if(!group.siicos.length)continue;
+   if(!byDate.has(group.fim))byDate.set(group.fim,new Set(group.siicos));
+  }
+ }else if(v93295Preview){
+  for(const group of v93295Preview.grupos_comparaveis.filter(g=>g.periodo===period)){
+   if(group.siicos.length&&!byDate.has(group.fim))byDate.set(group.fim,new Set(group.siicos));
+  }
+ }else return {rows,date:'',dates:[],loaded:rows.length>0};
+ const dates=[...byDate.keys()].sort().reverse();
+ const date=dates.includes(requested)?requested:(dates[0]||'');
+ const ids=byDate.get(date);
+ return {rows:ids?rows.filter(row=>ids.has(v921Code(row.codfundo))):[],date,dates,loaded:rows.length>0};
 }
 function v93295RankRows(rows,period){
  const b=window.__radarNativeBridgeV9369;

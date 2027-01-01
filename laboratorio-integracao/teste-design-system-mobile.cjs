@@ -218,7 +218,7 @@ console.log('R344 parallel catalog input and unchanged hash checks PASS');
  let builds=0,renders=0,starts=0,releases=0,closed=0;
  const snapshot={loaded:true,invalid:false,total:1,eligibleTotal:1,excluded:0,rows:[],period:'12m'};
  const section={setAttribute:k=>attrs.add(k),removeAttribute:k=>attrs.delete(k)};
- const ctx={root:{dataset:{v875View:'rankings'}},mq:{matches:true},section,legacy:{},host:null,results:null,ownsScreen:false,activeVisit:false,failedVisit:false,hiddenLegacy:new Map(),lastKey:'',visibleCount:10,frame:0,state,window:{__mobileExclusionsV9328117:{catalog:state},__rankingMobileSnapshotV932887:()=>snapshot},mr128Clear(){},mr151Start(){starts++;},mr151Status(){},hideLegacy(){},restoreLegacy(){releases++;},closeSheet(){closed++;},r323CloseAdvanced(){},syncControls(){},build(){builds++;ctx.host={parentNode:section};ctx.results={childElementCount:1};},render(){renders++;},mr150Code(){},mr208Cdi(){},mr128Fallback(){throw Error('unexpected fallback');},requestAnimationFrame(){return 1;},cancelAnimationFrame(){}};
+ const ctx={root:{dataset:{v875View:'rankings'}},mq:{matches:true},section,legacy:{},host:null,results:null,ownsScreen:false,activeVisit:false,failedVisit:false,hiddenLegacy:new Map(),lastKey:'',visibleCount:10,frame:0,state,window:{__mobileExclusionsV9328117:{catalog:state},__rankingMobileSnapshotV932887:()=>snapshot},mr128Clear(){},mr151Start(){starts++;},mr151Status(){},hideLegacy(){},restoreLegacy(){releases++;},closeSheet(){closed++;},r323CloseAdvanced(){},syncControls(){},build(){builds++;ctx.host={parentNode:section};ctx.results={childElementCount:1};},render(){renders++;},mr150Code(){},mr208Cdi(){},r405SyncReference(){},mr128Fallback(){throw Error('unexpected fallback');},requestAnimationFrame(){return 1;},cancelAnimationFrame(){}};
  vm.createContext(ctx);vm.runInContext(block,ctx);
  const go=page=>{ctx.root.dataset.v875View=page;vm.runInContext('run()',ctx);};
  go('rankings');assert.equal(builds,1);assert.equal(renders,1);assert.ok(attrs.has('data-mr887'));
@@ -433,4 +433,22 @@ require('./teste-etapa1-mobile-r388.cjs');
  assert393.equal(out393.end,'2026-12-31');assert393.equal(out393.effective,'2026-09-17');
  assert393.equal(out393.customEnd,'2026-08-31');assert393.deepEqual([...new Set(out393.customRates)],[14.5,14.25,14]);
  console.log('R393: comunicados oficiais, cinco cortes, vigência, fim do período e recorte personalizado PASS');
+}
+
+// R405: choose the latest compatible reference by period, never mix groups or alter desktop.
+{
+ const core=fs.readFileSync('app-previa-financeira-v932-9-5.js','utf8');
+ const groups={mes:[{fim:'2026-12-24',siicos:['1']},{fim:'2026-12-24',siicos:['4']},{fim:'2026-12-23',siicos:['2']}],ano:[{fim:'2026-12-21',siicos:['3']}],'12m':[]};
+ const env={window:{__radarNativeBridgeV9369:{groups:p=>groups[p]},__v93295RankDate:'2026-12-08'},v921Code:String,v93295Preview:null};
+ const select=vm.runInNewContext(core.slice(core.indexOf('function r405MobileRankReference'),core.indexOf('function v93295RankRows'))+';r405MobileRankReference',env);
+ const rows=[1,2,3,4].map(codfundo=>({codfundo}));
+ const check=(period,requested,date,ids)=>{const x=select(rows,period,requested);assert.equal(x.date,date);assert.deepEqual(Array.from(x.rows,r=>r.codfundo),ids);assert.ok(x.loaded);};
+ check('mes','','2026-12-24',[1]);check('mes','2026-12-23','2026-12-23',[2]);check('ano','2026-12-23','2026-12-21',[3]);check('12m','','',[]);
+ assert.equal(env.window.__v93295RankDate,'2026-12-08');
+ assert.deepEqual(Array.from(select(rows,'mes','').dates),['2026-12-24','2026-12-23']);
+ env.window.__radarNativeBridgeV9369=null;env.v93295Preview={grupos_comparaveis:groups.mes.map(g=>({...g,periodo:'mes'}))};check('mes','','2026-12-24',[1]);
+ env.v93295Preview=null;check('mes','','',[1,2,3,4]);
+ assert.match(index,/data-revision="R405"/);
+ assert.doesNotMatch(boot(index,'mobile-ranking-date-menu-js-r131'),/showPopover|createElement\('button'\)/);
+ console.log('R405: automatic period reference, alternative, no group mixing, fallback and desktop isolation PASS');
 }
