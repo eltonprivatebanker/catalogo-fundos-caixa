@@ -263,12 +263,6 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
       const rect=n=>n.getBoundingClientRect();const head=[...e.querySelectorAll('.mr-columns .mr208-col')].map(n=>rect(n).right);
       return {head,grid:getComputedStyle(e.querySelector('.mr-row')).gridTemplateColumns,positions:[...e.querySelectorAll('.mr-pos')].map(n=>({text:n.textContent,label:n.getAttribute('aria-label'),width:rect(n).width,overflow:n.scrollWidth>n.clientWidth+1})),rows:[...e.querySelectorAll('.mr-row')].map(r=>({right:[...r.querySelectorAll('.mr-val,.mr208-cdi')].map(n=>rect(n).right),height:rect(r).height,arrowGap:r.querySelector('.mr889-fund')?rect(r).right-parseFloat(getComputedStyle(r,'::after').right)-parseFloat(getComputedStyle(r,'::after').width)-rect(r.querySelector('.mr208-cdi')).right:null,overflow:r.scrollWidth>r.clientWidth+1})),overflow:e.scrollWidth>e.clientWidth+1,medals:e.querySelectorAll('.mr-pos[role="img"]').length};
      });
-     await p.evaluate(()=>{window._dataKeyHojeLocal=()=> '2027-01-01';cdi();});
-    assert.equal(await cdi.locator('select').inputValue(),'2026');
-    assert.match(await cdi.locator('.r414-cdi-note').first().textContent(),/2027 aguardando/);
-    await cdi.locator('select').selectOption('2027');assert.match(await cdi.locator('.r393-cdi-body').textContent(),/Aguardando os primeiros dados/);
-    await cdi.locator('select').selectOption('2026');assert.equal(await cdi.locator('.r395-cdi-row:not(.r395-cdi-head):not([hidden])').count(),6);
-    await p.evaluate(()=>{window._dataKeyHojeLocal=()=> '2026-12-29';cdiYearR414=null;cdi();});
     await p.evaluate(()=>document.documentElement.removeAttribute('data-market-r393'));
      assert.ok(g.rows.every(r=>r.arrowGap===null||r.arrowGap>=6),JSON.stringify({name,width,view,g}));
      const info=p.getByRole('button',{name:'Informações e metodologia do ranking'}),note=p.locator('#r195EligibilityNote'),dialog=p.locator('#r409RankMethod');
@@ -648,6 +642,12 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
 
     await cdi.locator('button').evaluate(e=>e.click());assert.equal(await cdi.locator('.r395-cdi-row:not(.r395-cdi-head):not([hidden])').count(),12);
     await cdi.locator('button').evaluate(e=>e.click());assert.equal(await cdi.locator('.r395-cdi-row:not(.r395-cdi-head):not([hidden])').count(),6);
+    await p.evaluate(()=>{window._dataKeyHojeLocal=()=> '2027-01-01';cdi();});
+    assert.equal(await cdi.locator('select').inputValue(),'2026');
+    assert.match(await cdi.locator('.r414-cdi-note').first().textContent(),/2027 aguardando/);
+    await cdi.locator('select').selectOption('2027');assert.match(await cdi.locator('.r393-cdi-body').textContent(),/Aguardando os primeiros dados/);
+    await cdi.locator('select').selectOption('2026');assert.equal(await cdi.locator('.r395-cdi-row:not(.r395-cdi-head):not([hidden])').count(),6);
+    await p.evaluate(()=>{window._dataKeyHojeLocal=()=> '2026-12-29';cdiYearR414=null;cdi();});
     await p.evaluate(()=>document.documentElement.removeAttribute('data-market-r393'));
     console.log('R340 economic metric family and legacy writer stopped',name,width,'PASS');
     await p.evaluate(()=>window.r339Labels(false));
