@@ -228,6 +228,7 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
     }
     const viewGroup=p.getByRole('group',{name:'Visão do ranking'});
     assert.deepEqual(await viewGroup.locator('button').allTextContents(),['Geral','Por categoria','Negativos']);
+    let rankGrid=null;
     for(const [view,label] of [['geral','Ranking geral'],['lideres','Líderes por categoria'],['negativos','Maiores quedas']]){
      await viewGroup.getByRole('button',{name:label,exact:true}).click();
      await p.waitForSelector('.mr-board[data-mr894-view="'+view+'"] .mr-row');
@@ -237,7 +238,7 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
      await p.evaluate(()=>document.documentElement.setAttribute('data-market-r393',''));
      const g=await p.locator('.mr-board').evaluate(e=>{
       const rect=n=>n.getBoundingClientRect();const head=[...e.querySelectorAll('.mr-columns .mr208-col')].map(n=>rect(n).right);
-      return {head,rows:[...e.querySelectorAll('.mr-row')].map(r=>({right:[...r.querySelectorAll('.mr-val,.mr208-cdi')].map(n=>rect(n).right),height:rect(r).height,arrowGap:r.querySelector('.mr889-fund')?rect(r).right-parseFloat(getComputedStyle(r,'::after').right)-parseFloat(getComputedStyle(r,'::after').width)-rect(r.querySelector('.mr208-cdi')).right:null,overflow:r.scrollWidth>r.clientWidth+1})),overflow:e.scrollWidth>e.clientWidth+1,medals:e.querySelectorAll('.mr-pos[role="img"]').length};
+      return {head,grid:getComputedStyle(e.querySelector('.mr-row')).gridTemplateColumns,positions:[...e.querySelectorAll('.mr-pos')].map(n=>({text:n.textContent,label:n.getAttribute('aria-label'),width:rect(n).width,overflow:n.scrollWidth>n.clientWidth+1})),rows:[...e.querySelectorAll('.mr-row')].map(r=>({right:[...r.querySelectorAll('.mr-val,.mr208-cdi')].map(n=>rect(n).right),height:rect(r).height,arrowGap:r.querySelector('.mr889-fund')?rect(r).right-parseFloat(getComputedStyle(r,'::after').right)-parseFloat(getComputedStyle(r,'::after').width)-rect(r.querySelector('.mr208-cdi')).right:null,overflow:r.scrollWidth>r.clientWidth+1})),overflow:e.scrollWidth>e.clientWidth+1,medals:e.querySelectorAll('.mr-pos[role="img"]').length};
      });
      await p.evaluate(()=>document.documentElement.removeAttribute('data-market-r393'));
      assert.ok(g.rows.every(r=>r.arrowGap===null||r.arrowGap>=6),JSON.stringify({name,width,view,g}));
@@ -247,6 +248,9 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
      assert.match(await note.innerText(),/% CDI =/);assert.match(await note.innerText(),/Fonte: CVM/);
      await info.click();await note.waitFor({state:'hidden'});assert.doesNotMatch(await p.locator('.mr-board>.mr-footer').innerText(),/% CDI =/);
      assert.equal(g.rows.length,3);assert.equal(g.medals,view==='geral'?3:0);
+     assert.equal(g.positions.length,g.rows.length);
+     if(rankGrid===null)rankGrid=g.grid;else assert.equal(g.grid,rankGrid,'same ranking columns');
+     for(const [i,pos] of g.positions.entries()){assert.equal(pos.label,(i+1)+'º '+(view==='lideres'?'entre os líderes':'lugar'));if(view!=='geral')assert.equal(pos.text,(i+1)+'º');assert.ok(pos.width>=26&&!pos.overflow,JSON.stringify({view,pos}));}
      assert.ok(!g.overflow&&g.rows.every(r=>!r.overflow&&r.height>=44&&r.right.every((x,j)=>Math.abs(x-g.head[j])<=1)),JSON.stringify({name,width,view,g}));
     }
     console.log('R337 ranking period and column alignment',name,width,'PASS');
