@@ -243,7 +243,7 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
     await p.locator('.mr895-clear').click();await p.waitForFunction(()=>window.__r323Snapshot.categories.length===0&&!window.__mobileExclusionsV9328117.catalog.mono);
     console.log('R323 staged ranking filters',name,width,'PASS');
     const periodGroup=p.getByRole('group',{name:'Período'});
-    assert.deepEqual(await periodGroup.locator('button').allTextContents(),['Mês','Ano','12M']);
+    assert.deepEqual(await periodGroup.locator('button').allTextContents(),['Mês','No ano','12M']);
     for(const [period,label] of [['mes','No mês'],['ano','No ano'],['12m','12 meses']]){
      await periodGroup.getByRole('button',{name:label,exact:true}).click();
      await p.waitForFunction(v=>window.__r323Snapshot.period===v,period);
@@ -614,7 +614,7 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
     });
     assert.ok(!stats.overflow&&stats.years.every(b=>b.w>0&&b.h>=44&&Math.abs(b.face-34)<=1&&b.contrast>=4.5&&b.opacity==='1')&&stats.cards.every(b=>!b.overflow&&b.divider==='1px'&&Number(b.weight)>=700&&b.contrast.every(v=>v>=4.5)&&Math.abs(b.h-stats.cards[0].h)<=1),JSON.stringify({name,width,stats}));
     const historical=p.locator('#mobileSelicV400 .econ-dash-range-v378');
-    assert.deepEqual(await historical.locator('button').allTextContents(),['Ano','3A','5A','10A','Tudo']);
+    assert.deepEqual(await historical.locator('button').allTextContents(),['No ano','3A','5A','10A','Tudo']);
     assert.equal(await historical.locator('[data-dash-range="120"]').getAttribute('aria-label'),'10 anos');
     const compact=await p.evaluate(()=>{
      const btns=[...document.querySelectorAll('#mobileSelicV400 .econ-dash-range-v378>button')];
