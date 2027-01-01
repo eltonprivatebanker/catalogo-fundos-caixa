@@ -640,21 +640,28 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
     assert.ok(polish.row>=30&&polish.badgeGap>=4&&polish.titleOpacity==='1',JSON.stringify(polish));
     assert.equal(polish.titleColor,'rgb('+[1,3,5].map(i=>parseInt(polish.expected.slice(i,i+2),16)).join(', ')+')');
 
-    await cdi.locator('button').evaluate(e=>e.click());assert.equal(await cdi.locator('.r395-cdi-row:not(.r395-cdi-head):not([hidden])').count(),12);
-    await cdi.locator('button').evaluate(e=>e.click());assert.equal(await cdi.locator('.r395-cdi-row:not(.r395-cdi-head):not([hidden])').count(),6);
-    const pickerBefore=await cdi.locator('select').evaluate(e=>e.getBoundingClientRect().right);
+    await cdi.locator('.r393-more-cdi').evaluate(e=>e.click());assert.equal(await cdi.locator('.r395-cdi-row:not(.r395-cdi-head):not([hidden])').count(),12);
+    await cdi.locator('.r393-more-cdi').evaluate(e=>e.click());assert.equal(await cdi.locator('.r395-cdi-row:not(.r395-cdi-head):not([hidden])').count(),6);
+    const pickerBefore=await cdi.locator('.r416-year-trigger').evaluate(e=>e.getBoundingClientRect().right);
     await p.evaluate(()=>{window._dataKeyHojeLocal=()=> '2027-01-01';cdi();});
-    assert.equal(await cdi.locator('select').inputValue(),'2026');
+    assert.equal(await cdi.locator('.r416-year-trigger span').textContent(),'2026');
+    assert.equal(await cdi.locator('select').count(),0);
+    await cdi.locator('.r416-year-trigger').evaluate(e=>e.click());
+    assert.equal(await cdi.locator('.r416-year-trigger').getAttribute('aria-expanded'),'true');
+    assert.equal(await cdi.locator('.r416-year-option[aria-selected="true"]').textContent(),'2026');
+    await p.keyboard.press('Escape');
+    assert.equal(await cdi.locator('.r416-year-trigger').getAttribute('aria-expanded'),'false');
+
     assert.equal(await cdi.locator('.r414-cdi-note').first().isVisible(),false);
-    await cdi.locator('select').selectOption('2027');assert.match(await cdi.locator('.r393-cdi-body').textContent(),/Aguardando os primeiros dados/);
-    await cdi.locator('select').selectOption('2026');assert.equal(await cdi.locator('.r395-cdi-row:not(.r395-cdi-head):not([hidden])').count(),6);
-    assert.ok(Math.abs(await cdi.locator('select').evaluate(e=>e.getBoundingClientRect().right)-pickerBefore)<2);
-    assert.equal(await cdi.locator('button').textContent(),'Ver todos os meses');
+    await cdi.locator('.r416-year-trigger').evaluate(e=>e.click());await cdi.locator('.r416-year-option[data-year="2027"]').evaluate(e=>e.click());assert.match(await cdi.locator('.r393-cdi-body').textContent(),/CDI de 2027 aguardando divulgação/);
+    await cdi.locator('.r416-year-trigger').evaluate(e=>e.click());await cdi.locator('.r416-year-option[data-year="2026"]').evaluate(e=>e.click());assert.equal(await cdi.locator('.r395-cdi-row:not(.r395-cdi-head):not([hidden])').count(),6);
+    assert.ok(Math.abs(await cdi.locator('.r416-year-trigger').evaluate(e=>e.getBoundingClientRect().right)-pickerBefore)<2);
+    assert.equal(await cdi.locator('.r393-more-cdi').textContent(),'Ver todos os meses');
     await p.evaluate(()=>{const orig=window.__radarPeekMarketR358;window.r415OldCdi=orig;window.__radarPeekMarketR358=()=>{const d=orig();d.cards.cdi.historico.push({key:'2023-06',valor:1},{key:'2023-07',valor:1});return d;};cdi();});
-    await cdi.locator('select').selectOption('2023');
+    await cdi.locator('.r416-year-trigger').evaluate(e=>e.click());await cdi.locator('.r416-year-option[data-year="2023"]').evaluate(e=>e.click());
     assert.match(await cdi.locator('.r414-cdi-note').first().textContent(),/disponível desde junho/);
     assert.equal(await cdi.locator('.r393-cdi-total').isVisible(),false);
-    assert.ok(Math.abs(await cdi.locator('select').evaluate(e=>e.getBoundingClientRect().right)-pickerBefore)<2);
+    assert.ok(Math.abs(await cdi.locator('.r416-year-trigger').evaluate(e=>e.getBoundingClientRect().right)-pickerBefore)<2);
     await p.evaluate(()=>{window.__radarPeekMarketR358=window.r415OldCdi;});
 
     await p.evaluate(()=>{window._dataKeyHojeLocal=()=> '2026-12-29';cdiYearR414=null;cdi();});
@@ -874,7 +881,10 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    const allButton=p.locator('#copom109Panel .r393-see-all');assert.equal(await allButton.textContent(),'Ver todas (8) ›');await allButton.evaluate(e=>e.click());assert.equal(await allButton.getAttribute('aria-expanded'),'true');assert.equal(await p.locator('#r393Meetings').evaluate(e=>getComputedStyle(e).display),'grid');await allButton.evaluate(e=>e.click());
    await p.locator('#copom109Panel .cp180-year button[data-year="2027"]').evaluate(e=>e.click());
    assert.equal(await p.locator('#copom109Panel .cp138-progress').evaluate(e=>getComputedStyle(e).display),'none');
-   assert.equal(await p.locator('#copom109Panel .cp138-rates small').textContent(),'Última decisão de 2026');
+   assert.equal(await p.locator('#copom109Panel .cp138-rates small').count(),0);
+   assert.equal(await p.locator('#copom109Panel .cp138-rates .cp138-metric').first().locator('span').textContent(),'Selic inicial');
+   assert.equal(await p.locator('#copom109Panel .r109-copom-card.future .cp138-kind').count(),0);
+   assert.ok(await p.locator('#copom109Panel .r109-copom-card.future').first().evaluate(e=>e.getBoundingClientRect().height<=60));
    for(const [name,pref] of presets){
     await apply361(pref);
     const metrics=await p.evaluate(()=>{
@@ -952,7 +962,7 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    }
    await p.evaluate(()=>{window._dataKeyHojeLocal=()=> '2027-01-01';const s=window.__ECON_DASH_STATE_V378__;s.range.selic='ytd';s.selicNorm=window.rows362;document.getElementById('econSparkSelicV367').textContent='R414 rollover';});
    await p.waitForSelector('#r395SelicPending[data-r414-single]');
-   assert.match(await p.locator('#r395SelicPending').textContent(),/Sem alterações na Selic em 2027/);
+   assert.match(await p.locator('#r395SelicPending').textContent(),/Sem alterações no ano/);
    assert.equal(await p.locator('#r395SelicKpis small:visible').count(),1);
    assert.equal(await p.locator('#selic109Chart').count(),0);
    assert.deepEqual(await p.locator('#r395SelicKpis strong').allTextContents(),['13,75%','13,75%','13,75%']);

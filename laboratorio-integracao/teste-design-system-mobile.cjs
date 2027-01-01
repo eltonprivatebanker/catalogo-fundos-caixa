@@ -450,7 +450,7 @@ require('./teste-etapa1-mobile-r388.cjs');
  assert.deepEqual(Array.from(select(rows,'mes','').dates),['2026-12-24','2026-12-23']);
  env.window.__radarNativeBridgeV9369=null;env.v93295Preview={grupos_comparaveis:groups.mes.map(g=>({...g,periodo:'mes'}))};check('mes','','2026-12-24',[1]);
  env.v93295Preview=null;check('mes','','',[1,2,3,4]);
- assert.match(index,/data-revision="R415"/);
+ assert.match(index,/data-revision="R416"/);
  assert.doesNotMatch(index,/<script id="mobile-ranking-date-menu-js-r131">/);
  assert.match(index,/r409-rank-date/);
  console.log('R405: automatic period reference, alternative, no group mixing, fallback and desktop isolation PASS');
@@ -526,6 +526,17 @@ require('./teste-etapa1-mobile-r388.cjs');
  assert.equal(note(history({historico:[{key:'2023-06',valor:1},{key:'2023-07',valor:1}]},'2027','2023'),'2027'),'Histórico parcial — disponível desde junho.');
  assert.equal(note(history({historico:[{key:'2024-01',valor:1},{key:'2024-03',valor:1}]},'2027','2024'),'2027'),'Histórico parcial — há meses sem dados.');
  assert.equal(note(history({historico:[{key:'2024-01',valor:1}]},'2027','2024'),'2027'),'Histórico parcial — disponível até janeiro.');
- assert.match(index,/Ver todos os meses/);assert.match(index,/b.hidden=i!==0/);assert.match(index,/Sem alterações na Selic em/);
+ assert.match(index,/Ver todos os meses/);assert.match(index,/b.hidden=i!==0/);assert.match(index,/Sem alterações no ano/);
  console.log('R414/R415: CDI annual selection, missing data, compound coverage and first-day Selic PASS');
+}
+
+// R416: the CDI year menu is native to the app, not the Android select dialog.
+{
+ assert.match(index,/aria-haspopup="listbox" aria-expanded="false"/);
+ assert.match(index,/class="r416-year-menu" role="listbox"/);
+ assert.match(index,/menu\.onkeydown/);assert.match(index,/pointerdown/);
+ assert.match(index,/progress.hidden=agendaOnly/);
+ assert.match(index,/if\(!agendaOnly\|\|r.kind!=='future'\)/);
+ assert.match(index,/No ano: —/);
+ console.log('R416: custom CDI year control and concise Copom calendar PASS');
 }
