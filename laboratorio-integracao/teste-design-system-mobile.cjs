@@ -448,7 +448,7 @@ require('./teste-etapa1-mobile-r388.cjs');
  assert.deepEqual(Array.from(select(rows,'mes','').dates),['2026-12-24','2026-12-23']);
  env.window.__radarNativeBridgeV9369=null;env.v93295Preview={grupos_comparaveis:groups.mes.map(g=>({...g,periodo:'mes'}))};check('mes','','2026-12-24',[1]);
  env.v93295Preview=null;check('mes','','',[1,2,3,4]);
- assert.match(index,/data-revision="R405"/);
+ assert.match(index,/data-revision="R406"/);
  assert.doesNotMatch(boot(index,'mobile-ranking-date-menu-js-r131'),/showPopover|createElement\('button'\)/);
  console.log('R405: automatic period reference, alternative, no group mixing, fallback and desktop isolation PASS');
 }

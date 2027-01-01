@@ -141,7 +141,7 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main id="v877-stage"><section id="rankingsSection"><div id="rankingGrid"></div></section></main></body></html>');
    await p.evaluate(cls=>{const r=document.documentElement;r.className=cls;r.setAttribute('data-mobile-foundation-v932860','');r.dataset.v875View='rankings';window.__mobileExclusionsV9328117={catalog:{mono:false,fmp:false}};window.__radarMobileFundNameR300=n=>n;window.__openFundSpotlightRowV793=()=>{};window.v927CdiRatio=(r,p)=>r.SIART===6446?123.23:r.SIART===6447?117.49:-157.05;window.__rankingMobileSnapshotV932887=s=>{window.__r323Snapshot=s;const values=s.view==='negativos'?[-22.09,-11.8,-10.55]:[17.33,16.52,16.08];const rows=values.map((value,j)=>({row:{Fundo:['Indexa Short Dólar MM LP','Hedge MM Longo Prazo','Brasil IMA-B 5 TP RF LP'][j],Categoria:['MULTIMERCADO','MULTIMERCADO','RENDA FIXA'][j],SIART:6446+j},value}));const dates=window.__r405Fixture?(s.period==='12m'?['2026-12-24','2026-12-23']:['2026-12-21']):[];return {loaded:true,referenceDate:dates.includes(s.reference)?s.reference:dates[0]||'',referenceOptions:dates,period:s.period,total:3,eligibleTotal:3,rows,excluded:0};};},originalClass);
    await p.addStyleTag({content:roleCss});
-   for(const content of [...cssFiles,...[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).filter(s=>/mr889Sheet|mr889-sheet|mr893|mr323|r323-filter|mr-row|mr-columns/.test(s))])await p.addStyleTag({content});
+   for(const content of [...cssFiles,...[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).filter(s=>/mr889Sheet|mr889-sheet|mr893|mr323|r323-filter|mr-row|mr-columns|mr141RankRef|mr131-date-trigger/.test(s))])await p.addStyleTag({content});
    await p.addScriptTag({content:rankSource});
    await p.waitForSelector('#mr887');
    // R372 — status follows actual date control and remains visible if it does not exist yet.
@@ -154,6 +154,10 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    await p.waitForSelector('#mf860Header .mr131-date-trigger[data-r405-static]');
    assert.equal(await p.locator('#mf860Header button.mr131-date-trigger').count(),0);
    assert.equal(await p.locator('#mr131DateMenu').count(),0);
+   await p.evaluate(()=>{const box=document.querySelector('#mr887 .mr893-filters');const legacy=document.createElement('label');legacy.id='mr141RankRef';legacy.innerHTML='Data-base<select><option>23/12/2026</option></select>';const original=document.createElement('aside');original.id='v934Notice';original.dataset.mn142Placed='';original.innerHTML='<span hidden>Em conferência</span><label>Data-base<select><option>24/12/2026</option></select></label><a hidden>Base anterior</a>';box.prepend(legacy,original);});
+   assert.equal(await p.locator('#mr141RankRef').isVisible(),false);
+   assert.equal(await p.locator('#v934Notice').isVisible(),false);
+
    await p.waitForSelector('#mf860Header .mr131-date-trigger>#r372RankStatus');
    assert.equal(await p.locator('#mr887 .r256-context').count(),0);
    assert.equal(await p.locator('.mr131-date-trigger').getAttribute('aria-describedby'),'r372RankStatus');
