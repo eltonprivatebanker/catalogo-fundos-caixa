@@ -58,7 +58,7 @@ async function verifyR418Real(){
     for(const route of ['indicadores','comparar','selic','poupanca','curva','dolar','juros','focus']){
      await go(route);
      if(route==='indicadores'){
-      await p.waitForSelector('#r144Periods:not([hidden])');
+      await p.waitForSelector('#r144Periods:not([hidden]) .r144-period-note');
       const refs=await p.evaluate(()=>{const current=window.__marketSummaryR417('current','usd'),previous=window.__marketSummaryR417('previous','usd');const h=document.querySelector('#mm111TabHeading h2')||document.querySelector('#monthlyIndicatorsTitleV445'),note=document.querySelector('.r144-period-note'),root=getComputedStyle(document.documentElement);return {current:current?.keys,previous:previous?.keys,heading:getComputedStyle(h).color,note:getComputedStyle(note).color,expectedHeading:root.getPropertyValue('--radar-text'),expectedNote:root.getPropertyValue('--radar-muted')};});
       assert.notDeepEqual(refs.current,refs.previous,name+' duplicate summary competence');
       // Computed colors are resolved rgb; compare with the actual token on a probe.

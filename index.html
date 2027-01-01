@@ -6,7 +6,7 @@
 <meta content="#0a0e17" name="theme-color"/>
 <!-- R342: discover mobile-only startup assets before parsing the large legacy document. -->
 <script id="radar-preload-mobile-core-r342">(()=>{if(!matchMedia("(max-width:820px)").matches)return;const q=new URLSearchParams(location.search);if(q.get("contingencia")==="tecnica")return;for(const href of ["publicacao-seletiva-v934-1.js?v=9388","app-previa-financeira-v932-9-5.js?v=R413-D58"]){const l=document.createElement("link");l.rel="preload";l.as="script";l.href=href;document.head.append(l)}})();</script>
-<link rel="preload" as="style" href="mobile-foundation-v932860.css?v=R418" media="(max-width:820px)">
+<link rel="preload" as="style" href="mobile-foundation-v932860.css?v=R418&fix=2" media="(max-width:820px)">
 <link rel="preload" as="style" href="mobile-home-v932861.css?v=932874" media="(max-width:820px)">
 <link rel="preload" as="style" href="mobile-catalog-v932862.css?v=R351" media="(max-width:820px)">
 <link rel="preload" as="script" href="mobile-foundation-r306.js?v=R418" media="(max-width:820px)">
@@ -14572,7 +14572,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 
 <!-- V932.8.60: camada mobile independente; desktop continua V932.8.59. -->
-<link rel="stylesheet" href="mobile-foundation-v932860.css?v=R418" media="(max-width:820px)">
+<link rel="stylesheet" href="mobile-foundation-v932860.css?v=R418&fix=2" media="(max-width:820px)">
 <link rel="stylesheet" href="mobile-home-v932861.css?v=932874" media="(max-width:820px)">
 <script id="mobile-foundation-loader-v932860">
 (function(){
@@ -19778,7 +19778,7 @@ html[data-mobile-foundation-v932860] #pwa124Tech button{display:block;width:100%
  var grid=document.createElement('div');grid.className='r144-period-grid';grid.setAttribute('role','group');grid.setAttribute('aria-label','Período do resumo');
  var buttons=new Map();
  options.forEach(function(p){var b=document.createElement('button');b.type='button';b.textContent=p[1];b.setAttribute('aria-label',p[2]);b.title=p[2];b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){period=p[0];try{localStorage.setItem('market-summary-period-r144',period);}catch(e){}sync();});buttons.set(p[0],b);grid.appendChild(b);});
- var note=document.createElement('p');note.className='r144-period-note';note.setAttribute('aria-live','polite');host.append(note,grid);tabs.after(host);
+ var note=document.createElement('div');note.className='r144-period-note';note.setAttribute('aria-live','polite');note.textContent='Aguardando dados';host.append(note,grid);tabs.after(host);
  var ids={cdi:'monthlySummaryCdiV445',ipca:'monthlySummaryIpcaV445',ibov:'monthlySummaryIbovV445',dolar:'monthlySummaryDolarV445',ouro:'goldSummaryValueV865',sp500:'monthlySummarySp500V576',nasdaq:'monthlySummaryNasdaqV576',dow:'monthlySummaryDowV576'};
  function active(){return mq.matches&&html.dataset.v875View==='mercado'&&html.dataset.v875Market==='indicadores';}
  function setText(n,t){if(n.textContent!==t)n.textContent=t;}
@@ -19789,13 +19789,13 @@ html[data-mobile-foundation-v932860] #pwa124Tech button{display:block;width:100%
   if(!on){host.hidden=true;root.removeAttribute('data-r144-periods');return;}
   buttons.forEach(function(b,key){var p=String(key===period);if(b.getAttribute('aria-pressed')!==p)b.setAttribute('aria-pressed',p);});
   root.setAttribute('data-r144-periods','');host.hidden=false;
+  if(note.parentElement!==host)host.prepend(note);
   if(!model){
    setText(note,'Aguardando dados');
    Object.values(ids).forEach(function(id){var article=document.getElementById(id)?.parentElement;if(!article)return;var n=article.querySelector('.r144-value');if(!n){n=document.createElement('strong');n.className='r144-value';article.appendChild(n);}setText(n,'—');n.dataset.tone='neutral';});
    return;
   }
   var nodes=Object.entries(ids).map(function(pair){return [pair[0],document.getElementById(pair[1])];});
-  if(nodes.some(function(pair){return !pair[1]?.parentElement;}))return;
   buttons.forEach(function(b,key){var p=String(key===period);if(b.getAttribute('aria-pressed')!==p)b.setAttribute('aria-pressed',p);});
   // R164: use the exact keys of the active summary, not the device's current month.
   var keys=model.keys||[];
@@ -19808,6 +19808,7 @@ html[data-mobile-foundation-v932860] #pwa124Tech button{display:block;width:100%
   var first=monthLabel(keys[0]),last=monthLabel(keys[keys.length-1]);
   var caption=first&&last?(period==='current'?'Ref. '+last+(model.referenceStatus==='closed'?' · último mês fechado':model.referenceStatus==='open'?' · em aberto':' · parcial'):period==='previous'?'Ref. '+last+(model.referenceStatus==='open'?' · em aberto':' · mês fechado'):period==='year'?(model.referenceStatus==='closed'&&keys.length===12?keys[0].slice(0,4)+' fechado':'Ref. '+last+(model.referenceStatus==='open'?' · em aberto':model.referenceStatus==='partial'?' · parcial':' · último fechamento')):(first===last?last:first+' a '+last)+' · meses fechados'):model.note;
   setText(note,caption);
+  if(nodes.some(function(pair){return !pair[1]?.parentElement;}))return;
   nodes.forEach(function(pair){
    var key=pair[0],old=pair[1],article=old.parentElement,n=article.querySelector('.r144-value');
    if(!n){n=document.createElement('strong');n.className='r144-value';article.appendChild(n);}
@@ -19821,6 +19822,7 @@ html[data-mobile-foundation-v932860] #pwa124Tech button{display:block;width:100%
  var frame=0;function queue(){if(!frame)frame=requestAnimationFrame(function(){frame=0;sync();});}
  new MutationObserver(sync).observe(html,{attributes:true,attributeFilter:['data-v875-view','data-v875-market']});
  new MutationObserver(queue).observe(root,{attributes:true,attributeFilter:['data-monthly-us-currency-v632']});
+ new MutationObserver(()=>{if(active()&&note.parentElement!==host)queue();}).observe(host,{childList:true});
  window.addEventListener('market-summary-r144-ready',queue);mq.addEventListener('change',queue);window.addEventListener('pageshow',queue);document.addEventListener('elton:market-data-refresh',queue);
  sync();
 })();
