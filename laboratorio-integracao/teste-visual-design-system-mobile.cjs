@@ -1217,6 +1217,24 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
    await p.setViewportSize({width:1200,height:820});assert.equal(await p.locator('#r373Hours').isVisible(),false);assert.equal(await p.evaluate(()=>window.__mobileHoursR373.active()),false);
    await p.close();console.log('R377 three-button row, contrast, width and themes',width,'PASS');
   }
+
+  // R417: sticky only on Mercado, source chevron and five period buttons at phone widths.
+  for(const width of [320,360,430]){
+   const p=await browser.newPage({viewport:{width,height:720},isMobile:true,hasTouch:true});
+   await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0}#v877-stage{min-height:1500px}#v875-market-menu{height:44px}#sec-dolar{padding:12px}#fxDeskV932853 .fx-controls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}#fxDeskV932853 button{padding-inline:2px}</style></head><body><main id="v877-stage"><div id="mf860Header" class="mf138-header mf139-header">Mercado</div><div id="v875-market-menu" data-r417-back data-r268-more><div class="v875-market-bar"><button>Comparar índices</button><button>Câmbio e ouro</button></div><button id="r417MarketBack">‹</button></div><section id="sec-dolar"><div id="fxDeskV932853"><div class="fx-controls">'+['Mês','No ano','12M','24M','36M'].map((t,i)=>'<button data-fx-range="'+i+'">'+t+'</button>').join('')+'</div><details class="fx-method"><summary>Fontes e metodologia</summary><p>Dados e fontes</p></details></div></section></main></body></html>');
+   await p.evaluate(cls=>{const r=document.documentElement;r.className=cls;r.setAttribute('data-mobile-foundation-v932860','');r.dataset.v875View='mercado';r.dataset.v875Market='dolar';r.dataset.fxReadyV932853='true';},originalClass);
+   await p.addStyleTag({content:fs.readFileSync('mobile-foundation-v932860.css','utf8')});
+   for(const [name,pref] of presets.slice(0,5)){
+    await p.evaluate(({props,dataset})=>{const r=document.documentElement;Object.assign(r.dataset,dataset);for(const [k,v] of Object.entries(props))r.style.setProperty(k,v,'important');},tokens(pref));
+    const state=await p.evaluate(()=>{const header=document.getElementById('mf860Header'),bar=document.getElementById('v875-market-menu'),year=document.querySelector('.fx-controls button:nth-child(2)'),chevron=getComputedStyle(document.querySelector('.fx-method summary'),'::after');return {header:getComputedStyle(header).position,bar:getComputedStyle(bar).position,year:getComputedStyle(year).whiteSpace,fit:year.scrollWidth<=year.clientWidth+1,chevron:chevron.borderRightStyle,back:getComputedStyle(document.getElementById('r417MarketBack')).display};});
+    assert.equal(state.header,'sticky',name+' '+width);assert.notEqual(state.bar,'sticky');assert.equal(state.year,'nowrap');assert.ok(state.fit,name+' year label '+width);assert.equal(state.chevron,'solid');assert.equal(state.back,'grid');
+   }
+   await p.evaluate(()=>scrollTo(0,230));await p.waitForTimeout(100);
+   assert.ok(Math.abs(await p.locator('#mf860Header').evaluate(x=>x.getBoundingClientRect().top))<2,'sticky header remains visible');
+   await p.evaluate(()=>{document.documentElement.dataset.v875View='rankings';});
+   assert.notEqual(await p.locator('#mf860Header').evaluate(x=>getComputedStyle(x).position),'sticky','other routes unchanged');
+   await p.close();console.log('R417 sticky header, five themes, period fit and disclosures',width,'PASS');
+  }
  }finally{await browser.close();}
  // Real catalog integration uses the same checkout, never production/network writes.
  const {spawn}=require('node:child_process'),os=require('node:os'),path=require('node:path');

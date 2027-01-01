@@ -303,8 +303,8 @@ console.log('R344 parallel catalog input and unchanged hash checks PASS');
  const css=fs.readFileSync('mobile-foundation-v932860.css','utf8');
  assert.match(css,/inset:auto 0 var\(--mf860-viewport-gap,0px\) 0!important/);
  assert.match(css,/--mf860-safe-bottom:calc\(var\(--mf860-nav-height\) \+ var\(--mf860-viewport-gap,0px\)/);
- assert.equal((index.match(/mobile-foundation-v932860\.css\?v=R410/g)||[]).length,2);
- assert.match(index,/mobile-foundation-r306\.js\?v=R404/);
+ assert.equal((index.match(/mobile-foundation-v932860\.css\?v=R417/g)||[]).length,2);
+ assert.match(index,/mobile-foundation-r306\.js\?v=R417/);
  console.log('R366 viewport gap, resize/pan, keyboard and safe reserve PASS');
  }
 
@@ -450,7 +450,7 @@ require('./teste-etapa1-mobile-r388.cjs');
  assert.deepEqual(Array.from(select(rows,'mes','').dates),['2026-12-24','2026-12-23']);
  env.window.__radarNativeBridgeV9369=null;env.v93295Preview={grupos_comparaveis:groups.mes.map(g=>({...g,periodo:'mes'}))};check('mes','','2026-12-24',[1]);
  env.v93295Preview=null;check('mes','','',[1,2,3,4]);
- assert.match(index,/data-revision="R416"/);
+ assert.match(index,/data-revision="R417"/);
  assert.doesNotMatch(index,/<script id="mobile-ranking-date-menu-js-r131">/);
  assert.match(index,/r409-rank-date/);
  console.log('R405: automatic period reference, alternative, no group mixing, fallback and desktop isolation PASS');
@@ -537,6 +537,31 @@ require('./teste-etapa1-mobile-r388.cjs');
  assert.match(index,/menu\.onkeydown/);assert.match(index,/pointerdown/);
  assert.match(index,/progress.hidden=agendaOnly/);
  assert.match(index,/if\(!agendaOnly\|\|r.kind!=='future'\)/);
- assert.match(index,/No ano: —/);
+ assert.match(index,/No ano: em aberto/);
  console.log('R416: custom CDI year control and concise Copom calendar PASS');
+}
+
+// R417: one display-only period resolver; reference year and status never inferred from a bare number.
+{
+ const context={window:{},Intl,Date};vm.runInNewContext(index.match(/<script id="mobile-period-r417">([\s\S]*?)<\/script>/)[1],context);
+ const api=context.window.radarPeriodR417;
+ const rows=Array.from({length:12},(_,i)=>({key:'2026-'+String(i+1).padStart(2,'0'),valor:1}));
+ const cdi={historico:rows,mensal:1,mes_ref:'dez/2026',parcial_ref:'jan/2027',parcial_mes_atual:null};
+ const before=JSON.stringify(cdi),last=api.resolve(cdi,'2027-01','cdi');
+ assert.equal(last.month.key,'2026-12');assert.equal(last.annual.key,'2026-12');assert.equal(last.annual.status,'closed');assert.ok(Math.abs(last.annual.value-12.682503)<.00001);
+ assert.equal(JSON.stringify(cdi),before);
+ const partial=api.resolve({...cdi,parcial_mes_atual:0},'2027-01','cdi');
+ assert.equal(partial.annual.key,'2027-01');assert.equal(partial.annual.status,'partial');assert.equal(partial.annual.value,0);
+ const empty=api.resolve({mensal:null,acum_ano:null,historico_ano:[]},'2027-01','savings');
+ assert.equal(empty.month.status,'open');assert.equal(empty.annual.key,'2027-01');assert.equal(api.pct(empty.annual.value),'Em aberto');
+ const savings=api.resolve({historico_ano:rows.map(x=>({data:'01/'+x.key.slice(5)+'/2026',valor:x.valor}))},'2027-01','savings');
+ assert.equal(savings.month.key,'2026-12');assert.equal(savings.annual.status,'closed');
+ const missing=api.resolve({historico:rows.filter((_,i)=>i!==3)},'2027-01','cdi');assert.equal(missing.annual.value,null);
+ const duplicate=api.resolve({historico_ano:[{data:'01/12/2026',valor:.5},{data:'02/12/2026',valor:.6}]},'2027-01','savings');assert.equal(duplicate.month.value,null);
+ assert.match(index,/marketBarV9344\.scrollTo\(\{left:target,behavior:'instant'\}\)/);
+ assert.match(foundation,/===\x27focus\x27\?\x27Datas e fontes\x27:\x27Fontes e metodologia\x27/);
+ assert.match(index,/\['previous','Mês ant\.','Mês anterior'\]/);
+ const css=fs.readFileSync('mobile-foundation-v932860.css','utf8').split('/* R417 —')[1];
+ assert.match(css,/data-v875-view="mercado"[\s\S]*position:sticky/);assert.doesNotMatch(css,/#(?:[0-9a-f]{6})\b/i);
+ console.log('R417: rollover, zero/partial, gaps, ambiguous savings, original data unchanged, horizontal navigation, Focus exception and token scope PASS');
 }

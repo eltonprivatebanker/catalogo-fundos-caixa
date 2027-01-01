@@ -315,6 +315,8 @@ function sync(){
   const route=active==='mercado'?'mercado/'+(root.dataset.v875Market||'indicadores'):active;
   if(route!==marketDatesRoute){marketDates.open=false;marketDatesRoute=route;}
   marketDates.hidden=active!=='mercado';
+  const label=root.dataset.v875Market==='focus'?'Datas e fontes':'Fontes e metodologia';
+  const summary=marketDates.querySelector('summary');if(summary.textContent!==label)summary.textContent=label;
  }
  nav.querySelectorAll('[data-v875-go]').forEach(a=>{
    if(a.dataset.v875Go===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
@@ -381,7 +383,7 @@ function enable(){
  stage.prepend(header);document.body.appendChild(nav);
  // R243: nota metodológica no fim do conteúdo de Mercado, nunca no cabeçalho.
  marketDates=document.createElement('details');marketDates.id='radarMarketDatesR243';marketDates.hidden=true;
- marketDates.innerHTML='<summary>Datas e fontes</summary><p>Cada indicador possui sua própria data de referência. Consulte a data e a fonte no respectivo painel, quando disponíveis. A atualização do aplicativo não altera essas referências.</p>';
+ marketDates.innerHTML='<summary>Fontes e metodologia</summary><p>Cada indicador possui sua própria data de referência. Consulte a data e a fonte no respectivo painel, quando disponíveis. A atualização do aplicativo não altera essas referências.</p>';
  stage.appendChild(marketDates);
  root.setAttribute('data-mobile-foundation-v932860','');applyAppearance();
  observer=new MutationObserver(schedule);
