@@ -481,7 +481,7 @@
   html.v875-real[data-mobile-foundation-v932860][data-v875-view="mercado"][data-radar-preset="classic"] #mf860Header{
    background:linear-gradient(105deg,var(--radar-primary),var(--radar-classic-deep))!important;
   }
-  html[data-mobile-foundation-v932860][data-v875-view="mercado"] #mm111TabHeading h2{
+  html[data-mobile-foundation-v932860][data-v875-view="mercado"] :is(#mm111TabHeading h2,#monthlyIndicatorsTitleV445,#v877-market-caption){
    color:var(--radar-text)!important;-webkit-text-fill-color:var(--radar-text)!important;
   }
   html[data-mobile-foundation-v932860][data-v875-view="mercado"] #r144Periods>.r144-period-note{

@@ -21,7 +21,81 @@ const originalClass=index.match(/<html class="([^"]+)"/)[1]+' v875-real';
 const markup='<main id="v877-stage"><section id="sec-fundos"><div id="mobileFundCards"><article class="fund-card-mobile fund-card-mobile-list fund-card-mobile-v26 fund-card-hierarchy-v444"><div class="fund-card-list-main"><div class="fund-card-list-left"><div class="fund-card-list-tags"><span class="cat-badge cat-MM">MULTIMERCADO</span><span class="perfil-chip pchip-TODOS" data-mc871-risk="moderado">Moderado</span><span class="perfil-chip pchip-TODOS" data-mc871-risk="conservador">Conservador</span><span class="perfil-chip pchip-TODOS" data-mc871-risk="arrojado">Arrojado</span><span class="fund-code-chip">SIART 6446</span></div><div class="fund-card-mobile-name fund-card-list-name">Fundo de teste</div></div></div><div class="fund-card-performance-v68" data-r313-shared-ref="23/12/2026"><div class="fund-card-perf-short-v68"><span class="fund-card-perf-chip-v68"><small>Dia</small><strong data-mc862-sign="pos">+0,09%</strong><span class="radar-ref" data-period="dia">23/12/2026</span></span><span class="fund-card-perf-chip-v68"><small>Mês</small><strong data-mc862-sign="neg">-0,12%</strong></span><span class="fund-card-perf-chip-v68"><small>No ano</small><strong data-mc862-sign="pos">+15,97%</strong></span></div><div class="fund-card-perf-highlight-v68"><span class="fund-card-perf-main-v68"><small>Rentabilidade 12M</small><strong data-mc862-sign="pos">+17,33%</strong></span><span class="fund-card-perf-main-v68 cdi"><small>% CDI 12M</small><strong data-mc862-sign="neutral">123,23%</strong></span></div><div class="r313-performance-reference">Rentabilidades · 23/12/2026</div></div></article></div></section></main>';
 const cssFiles=['style-v767.css','mobile-foundation-v932860.css','mobile-catalog-v932862.css'].map(p=>fs.readFileSync(p,'utf8'));
 const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).filter(s=>/fund-card-perf|fund-code-chip|fund-card-mobile|mc871-risk/.test(s));
+async function verifyR418Real(){
+ const {spawn}=require('node:child_process'),os=require('node:os'),path=require('node:path');
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'radar-r418-'));fs.symlinkSync(process.cwd(),path.join(dir,'catalogo-fundos-caixa'),'dir');
+ const server=spawn('python3',['-m','http.server','8766','--bind','127.0.0.1','--directory',dir],{stdio:'ignore'});
+ try{
+  let ready=false;for(let i=0;i<30;i++){try{const r=await fetch('http://127.0.0.1:8766/catalogo-fundos-caixa/');if(r.ok){ready=true;await r.body.cancel();break;}}catch(e){}await new Promise(r=>setTimeout(r,250));}
+  assert.ok(ready,'Servidor local R418');
+  // R418: full production DOM and styles served locally, not a sticky fixture.
+  const real=await chromium.launch({...(process.env.RADAR_CHROME_PATH?{executablePath:process.env.RADAR_CHROME_PATH}:{channel:'chrome'}),headless:true});
+  try{
+   for(const [name,pref] of presets.slice(0,5)){
+    const p=await real.newPage({viewport:{width:360,height:640},isMobile:true,hasTouch:true,serviceWorkers:'block'});
+    await p.addInitScript(pref=>{localStorage.setItem('radar-mobile-appearance-v1',JSON.stringify({...pref,density:'balanced'}));},pref);
+    await p.goto('http://127.0.0.1:8766/catalogo-fundos-caixa/#catalogo',{waitUntil:'commit'});
+    await p.waitForFunction(()=>window.__radarNavigateR220&&document.getElementById('mf860Nav'),{},{timeout:60000});
+    await p.evaluate(()=>window.__radarNavigateR220('mercado'));
+    try{await p.waitForFunction(()=>document.documentElement.dataset.v875View==='mercado'&&document.getElementById('mf860Header')&&window.__marketSummaryR417?.('current','usd')?.keys?.length,{},{timeout:60000});}
+    catch(e){console.error('R418 route diagnostic',await p.evaluate(()=>({url:location.href,route:document.documentElement.dataset.v875View,market:document.documentElement.dataset.v875Market,header:!!document.getElementById('mf860Header'),model:typeof window.__marketSummaryR417,base:window.__radarPeekMarketR358?.()?.atualizado_em})));throw e;}
+    await p.waitForFunction(name=>document.documentElement.dataset.radarPreset===name,name);
+    const go=async route=>{
+     await p.evaluate(route=>{
+      if(['poupanca','curva'].includes(route)&&!['selic','poupanca','curva'].includes(document.documentElement.dataset.v875Market))document.querySelector('#v875-market-menu [data-v875-market="selic"]').click();
+      const button=[...document.querySelectorAll('#v875-market-menu [data-v875-market],#v932812RateNav [data-v875-market]')].find(b=>b.dataset.v875Market===route&&b.getClientRects().length);
+      if(!button)throw Error('missing route '+route);button.click();
+     },route);
+     await p.waitForFunction(r=>document.documentElement.dataset.v875Market===r,route);
+     await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+    };
+    const readContrast=()=>p.evaluate(()=>{
+     function rgb(v){return (v.match(/[\d.]+/g)||[]).slice(0,3).map(Number);}
+     function lum(c){return c.map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4;}).reduce((n,x,i)=>n+x*[.2126,.7152,.0722][i],0);}
+     function check(e){const s=getComputedStyle(e),c=rgb(s.webkitTextFillColor||s.color);let a=e,bg;while(a){const v=getComputedStyle(a).backgroundColor;if(v!=='rgba(0, 0, 0, 0)'&&v!=='transparent'){bg=rgb(v);break;}a=a.parentElement;}const x=lum(c),y=lum(bg||rgb(getComputedStyle(document.documentElement).getPropertyValue('--radar-bg')));return {text:e.textContent.trim(),color:s.color,ratio:(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};}
+     return [...document.querySelectorAll('#poupRulesPanelV741 .sv-branch strong,#poupRulesPanelV741 .sv-branch>span,#poupRulesPanelV741 .sv-badge:not([hidden]),#poupRulesPanelV741 footer a')].map(check);
+    });
+    for(const route of ['indicadores','comparar','selic','poupanca','curva','dolar','juros','focus']){
+     await go(route);
+     if(route==='indicadores'){
+      await p.waitForSelector('#r144Periods:not([hidden])');
+      const refs=await p.evaluate(()=>{const current=window.__marketSummaryR417('current','usd'),previous=window.__marketSummaryR417('previous','usd');const h=document.querySelector('#mm111TabHeading h2')||document.querySelector('#monthlyIndicatorsTitleV445'),note=document.querySelector('.r144-period-note'),root=getComputedStyle(document.documentElement);return {current:current?.keys,previous:previous?.keys,heading:getComputedStyle(h).color,note:getComputedStyle(note).color,expectedHeading:root.getPropertyValue('--radar-text'),expectedNote:root.getPropertyValue('--radar-muted')};});
+      assert.notDeepEqual(refs.current,refs.previous,name+' duplicate summary competence');
+      // Computed colors are resolved rgb; compare with the actual token on a probe.
+      const semantic=await p.evaluate(()=>{const el=document.createElement('span');document.body.append(el);const h=document.querySelector('#mm111TabHeading h2')||document.querySelector('#monthlyIndicatorsTitleV445'),n=document.querySelector('.r144-period-note');el.style.color='var(--radar-text)';const heading=getComputedStyle(h).color===getComputedStyle(el).color;el.style.color='var(--radar-muted)';const note=getComputedStyle(n).color===getComputedStyle(el).color;el.remove();return {heading,note};});
+      assert.ok(semantic.heading&&semantic.note,name+' summary colors '+JSON.stringify(refs));
+     }
+     if(route==='poupanca'){
+      await p.waitForSelector('#poupRulesToggleV741');
+      const immediate=await p.evaluate(()=>{
+       const b=document.getElementById('poupRulesToggleV741');if(b.getAttribute('aria-expanded')!=='true')b.click();
+       const root=getComputedStyle(document.documentElement);const probe=document.createElement('span');document.body.append(probe);
+       const tests=[['.sv-branch:not(.is-current) strong','--radar-text'],['.sv-branch.is-current strong','--radar-info'],['footer a','--radar-info'],['.sv-branch>span','--radar-muted']];
+       const results=tests.map(([selector,token])=>{const e=document.querySelector('#poupRulesPanelV741 '+selector);probe.style.color='var('+token+')';return {selector,match:!e||getComputedStyle(e).color===getComputedStyle(probe).color};});probe.remove();return results;
+      });
+      assert.ok(immediate.every(x=>x.match),name+' first paint '+JSON.stringify(immediate));
+      const first=await readContrast();await p.waitForTimeout(300);const later=await readContrast();
+      assert.ok(first.length>=6&&first.every(x=>x.ratio>=4.5)&&later.every(x=>x.ratio>=4.5),name+' savings contrast '+JSON.stringify({first,later}));
+      console.log('R418 savings open immediately and after paint',name,'PASS',JSON.stringify(first));
+     }
+     // Scroll the actual document and verify both viewport geometry and actual scroll offset.
+     await p.evaluate(()=>scrollTo(0,0));await p.evaluate(()=>new Promise(r=>requestAnimationFrame(r)));
+     const state=await p.evaluate(async()=>{
+      const h=document.getElementById('mf860Header'),menu=document.getElementById('v875-market-menu'),initial=menu.getBoundingClientRect().top;
+      const chain=[];for(let e=h.parentElement;e;e=e.parentElement){const s=getComputedStyle(e);chain.push({id:e.id||e.tagName,x:s.overflowX,y:s.overflowY});}
+      const max=document.scrollingElement.scrollHeight-innerHeight;scrollTo(0,Math.min(280,max));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+      return {chain,max,scroll:scrollY,top:h.getBoundingClientRect().top,position:getComputedStyle(h).position,menuDelta:initial-menu.getBoundingClientRect().top,menuPosition:getComputedStyle(menu).position};
+     });
+     assert.ok(state.max>20&&state.scroll>20&&Math.abs(state.top)<3&&state.position==='sticky'&&state.menuPosition!=='sticky'&&state.menuDelta>10,name+' '+route+' '+JSON.stringify(state));
+     console.log('R418 real Mercado scroll',name,route,JSON.stringify(state),'PASS');
+    }
+    await p.close();
+   }
+  }finally{await real.close();}
+ }finally{server.kill();fs.rmSync(dir,{recursive:true,force:true});}
+}
 (async()=>{
+ await verifyR418Real();
  const browser=await chromium.launch({...(process.env.RADAR_CHROME_PATH?{executablePath:process.env.RADAR_CHROME_PATH}:{channel:'chrome'}),headless:true});
  try{
   for(const width of [360,390,430]){
@@ -1245,70 +1319,6 @@ const inline=[...index.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m
   let ready=false;for(let i=0;i<30;i++){try{const r=await fetch('http://127.0.0.1:8765/catalogo-fundos-caixa/');if(r.ok){ready=true;await r.body.cancel();break;}}catch(e){}await new Promise(r=>setTimeout(r,250));}
   assert.ok(ready,'Servidor local R373');
   await new Promise((resolve,reject)=>{const child=spawn(process.execPath,['laboratorio-integracao/teste-horarios-mobile-r373.cjs'],{stdio:'inherit',env:process.env});child.on('exit',code=>code===0?resolve():reject(Error('R373 catalog integration exit '+code)));child.on('error',reject);});
-  // R418: full production DOM and styles served locally, not a sticky fixture.
-  const real=await chromium.launch({...(process.env.RADAR_CHROME_PATH?{executablePath:process.env.RADAR_CHROME_PATH}:{channel:'chrome'}),headless:true});
-  try{
-   for(const [name,pref] of presets.slice(0,5)){
-    const p=await real.newPage({viewport:{width:360,height:640},isMobile:true,hasTouch:true,serviceWorkers:'block'});
-    await p.addInitScript(pref=>{localStorage.setItem('radar-mobile-appearance-v1',JSON.stringify({...pref,density:'balanced'}));},pref);
-    await p.goto('http://127.0.0.1:8765/catalogo-fundos-caixa/#catalogo',{waitUntil:'commit'});
-    await p.waitForFunction(()=>window.__radarNavigateR220&&document.getElementById('mf860Nav'),{},{timeout:60000});
-    await p.evaluate(()=>window.__radarNavigateR220('mercado'));
-    try{await p.waitForFunction(()=>document.documentElement.dataset.v875View==='mercado'&&document.getElementById('mf860Header')&&window.__marketSummaryR417?.('current','usd')?.keys?.length,{},{timeout:60000});}
-    catch(e){console.error('R418 route diagnostic',await p.evaluate(()=>({url:location.href,route:document.documentElement.dataset.v875View,market:document.documentElement.dataset.v875Market,header:!!document.getElementById('mf860Header'),model:typeof window.__marketSummaryR417,base:window.__radarPeekMarketR358?.()?.atualizado_em})));throw e;}
-    await p.waitForFunction(name=>document.documentElement.dataset.radarPreset===name,name);
-    const go=async route=>{
-     await p.evaluate(route=>{
-      if(['poupanca','curva'].includes(route)&&!['selic','poupanca','curva'].includes(document.documentElement.dataset.v875Market))document.querySelector('#v875-market-menu [data-v875-market="selic"]').click();
-      const button=[...document.querySelectorAll('#v875-market-menu [data-v875-market],#v932812RateNav [data-v875-market]')].find(b=>b.dataset.v875Market===route&&b.getClientRects().length);
-      if(!button)throw Error('missing route '+route);button.click();
-     },route);
-     await p.waitForFunction(r=>document.documentElement.dataset.v875Market===r,route);
-     await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
-    };
-    const readContrast=()=>p.evaluate(()=>{
-     function rgb(v){return (v.match(/[\d.]+/g)||[]).slice(0,3).map(Number);}
-     function lum(c){return c.map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4;}).reduce((n,x,i)=>n+x*[.2126,.7152,.0722][i],0);}
-     function check(e){const s=getComputedStyle(e),c=rgb(s.webkitTextFillColor||s.color);let a=e,bg;while(a){const v=getComputedStyle(a).backgroundColor;if(v!=='rgba(0, 0, 0, 0)'&&v!=='transparent'){bg=rgb(v);break;}a=a.parentElement;}const x=lum(c),y=lum(bg||rgb(getComputedStyle(document.documentElement).getPropertyValue('--radar-bg')));return {text:e.textContent.trim(),color:s.color,ratio:(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};}
-     return [...document.querySelectorAll('#poupRulesPanelV741 .sv-branch strong,#poupRulesPanelV741 .sv-branch>span,#poupRulesPanelV741 .sv-badge:not([hidden]),#poupRulesPanelV741 footer a')].map(check);
-    });
-    for(const route of ['indicadores','comparar','selic','poupanca','curva','dolar','juros','focus']){
-     await go(route);
-     if(route==='indicadores'){
-      await p.waitForSelector('#r144Periods:not([hidden])');
-      const refs=await p.evaluate(()=>{const current=window.__marketSummaryR417('current','usd'),previous=window.__marketSummaryR417('previous','usd');const h=document.querySelector('#mm111TabHeading h2'),note=document.querySelector('.r144-period-note'),root=getComputedStyle(document.documentElement);return {current:current?.keys,previous:previous?.keys,heading:getComputedStyle(h).color,note:getComputedStyle(note).color,expectedHeading:root.getPropertyValue('--radar-text'),expectedNote:root.getPropertyValue('--radar-muted')};});
-      assert.notDeepEqual(refs.current,refs.previous,name+' duplicate summary competence');
-      // Computed colors are resolved rgb; compare with the actual token on a probe.
-      const semantic=await p.evaluate(()=>{const el=document.createElement('span');document.body.append(el);const h=document.querySelector('#mm111TabHeading h2'),n=document.querySelector('.r144-period-note');el.style.color='var(--radar-text)';const heading=getComputedStyle(h).color===getComputedStyle(el).color;el.style.color='var(--radar-muted)';const note=getComputedStyle(n).color===getComputedStyle(el).color;el.remove();return {heading,note};});
-      assert.ok(semantic.heading&&semantic.note,name+' summary colors '+JSON.stringify(refs));
-     }
-     if(route==='poupanca'){
-      await p.waitForSelector('#poupRulesToggleV741');
-      const immediate=await p.evaluate(()=>{
-       const b=document.getElementById('poupRulesToggleV741');if(b.getAttribute('aria-expanded')!=='true')b.click();
-       const root=getComputedStyle(document.documentElement);const probe=document.createElement('span');document.body.append(probe);
-       const tests=[['.sv-branch:not(.is-current) strong','--radar-text'],['.sv-branch.is-current strong','--radar-info'],['footer a','--radar-info'],['.sv-branch>span','--radar-muted']];
-       const results=tests.map(([selector,token])=>{const e=document.querySelector('#poupRulesPanelV741 '+selector);probe.style.color='var('+token+')';return {selector,match:!e||getComputedStyle(e).color===getComputedStyle(probe).color};});probe.remove();return results;
-      });
-      assert.ok(immediate.every(x=>x.match),name+' first paint '+JSON.stringify(immediate));
-      const first=await readContrast();await p.waitForTimeout(300);const later=await readContrast();
-      assert.ok(first.length>=6&&first.every(x=>x.ratio>=4.5)&&later.every(x=>x.ratio>=4.5),name+' savings contrast '+JSON.stringify({first,later}));
-      console.log('R418 savings open immediately and after paint',name,'PASS',JSON.stringify(first));
-     }
-     // Scroll the actual document and verify both viewport geometry and actual scroll offset.
-     await p.evaluate(()=>scrollTo(0,0));await p.evaluate(()=>new Promise(r=>requestAnimationFrame(r)));
-     const state=await p.evaluate(async()=>{
-      const h=document.getElementById('mf860Header'),menu=document.getElementById('v875-market-menu'),initial=menu.getBoundingClientRect().top;
-      const chain=[];for(let e=h.parentElement;e;e=e.parentElement){const s=getComputedStyle(e);chain.push({id:e.id||e.tagName,x:s.overflowX,y:s.overflowY});}
-      const max=document.scrollingElement.scrollHeight-innerHeight;scrollTo(0,Math.min(280,max));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
-      return {chain,max,scroll:scrollY,top:h.getBoundingClientRect().top,position:getComputedStyle(h).position,menuDelta:initial-menu.getBoundingClientRect().top,menuPosition:getComputedStyle(menu).position};
-     });
-     assert.ok(state.max>20&&state.scroll>20&&Math.abs(state.top)<3&&state.position==='sticky'&&state.menuPosition!=='sticky'&&state.menuDelta>10,name+' '+route+' '+JSON.stringify(state));
-     console.log('R418 real Mercado scroll',name,route,JSON.stringify(state),'PASS');
-    }
-    await p.close();
-   }
-  }finally{await real.close();}
   await new Promise((resolve,reject)=>{const child=spawn(process.execPath,['laboratorio-integracao/teste-rotacao-mobile-r384.cjs'],{stdio:'inherit',env:process.env});child.on('exit',code=>code===0?resolve():reject(Error('R384 rotation integration exit '+code)));child.on('error',reject);});
  }finally{server.kill();fs.rmSync(dir,{recursive:true,force:true});}
 })().catch(e=>{console.error(e);process.exitCode=1});
