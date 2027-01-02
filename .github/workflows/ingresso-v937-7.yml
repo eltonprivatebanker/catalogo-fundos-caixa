@@ -1,0 +1,21 @@
+name: V937.7 - Serie integral de dois fundos sem cota
+on:
+  push:
+    branches: [auditoria-v937-7-cobertura-20270102]
+    paths: ['laboratorio-integracao/auditoria-ingresso-v937-7.py', '.github/workflows/ingresso-v937-7.yml']
+permissions:
+  contents: read
+jobs:
+  diagnostico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - run: python3 laboratorio-integracao/auditoria-ingresso-v937-7.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ingresso-v937-7
+          path: entrada-v937-7.json
