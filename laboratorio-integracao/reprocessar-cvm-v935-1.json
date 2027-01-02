@@ -69,5 +69,15 @@
     "homologado": false,
     "aplicar": false,
     "publicar": false
+  },
+  "recoleta_v938_2": {
+    "motivo": "Reconciliar nominalmente GIANT 6535, reproduzir cota e rentabilidades anteriores e validar publicacao sem alterar os demais fundos",
+    "run_auditoria": 53339701212,
+    "run_teste_nominal": 53340045706,
+    "run_teste_integrado": 53340721201,
+    "commit_integrado": "92e7f786527f70208c9861333873a2892a69ab1c",
+    "homologado": false,
+    "aplicar": false,
+    "publicar": false
   }
 }
