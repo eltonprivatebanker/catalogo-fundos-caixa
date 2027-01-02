@@ -24,10 +24,10 @@
   "publicar": false,
   "aplicar": false,
   "modo": "previa_experimental",
-  "run_id": 53266099071,
+  "run_id": 53301470852,
   "tentativa": 1,
-  "pasta": "run-53266099071-1",
-  "validado_em": "2027-01-02T13:07:19.883281+00:00",
-  "sha256_manifesto": "2b45c6f7f8c56e78629485974814b3a57d0c9017f44407200464ecee30881adb",
-  "sha256_payload": "1f63f06a2e3d64e6be2de7cad23d7faa91f3dbfca8442189585cfa16c5547f46"
+  "pasta": "run-53301470852-1",
+  "validado_em": "2027-01-02T13:09:01.239778+00:00",
+  "sha256_manifesto": "b88835b07b1d6f3d56809bc36bee0e0dbd21e8a9a35d4c423765385367fbfb7f",
+  "sha256_payload": "f8e96f53178e2448d25eea336de9921bc10c0e34436021733ba24ff4fd50d134"
 }
