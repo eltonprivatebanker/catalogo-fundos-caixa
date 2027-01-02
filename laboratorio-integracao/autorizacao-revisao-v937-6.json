@@ -1,0 +1,176 @@
+{
+  "versao": "937.6",
+  "modo": "revisao_nominal_experimental",
+  "auditoria": {
+    "run": 53246845324,
+    "artifact": 18445116333,
+    "sha256_zip": "9534bd16229c1cae7b9dee7fb01ff2961a8f77809696e5647e4ab9be901b8430"
+  },
+  "homologado": false,
+  "publicar": false,
+  "aplicar": false,
+  "registros": {
+    "7877": {
+      "nome": "CAIXA FIC FIF FOF SMART LONG SHORT LP RESP LTDA",
+      "cnpj": "51408738000123",
+      "identidade": {
+        "cnpj_financeiro": "51408738000123",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "referencia_anterior": "2026-12-21",
+      "sha256_linha_original": "db68ac8a23f4929510382d028f672f262890432582da1aa82994c226386c60bb",
+      "cota_original": "1.308983000000",
+      "cota_revisada": "1.308763000000",
+      "periodos_revisados": {
+        "dia": {
+          "fim": "2026-12-21",
+          "alvo_base": "2026-12-20",
+          "base": "2026-12-18",
+          "retorno_pct": "-0.0867242436248901632873984940823681825900",
+          "cdi_pct": "0.05078800",
+          "percentual_cdi": "-170.7573513918448517118187250578250425100",
+          "status": "calculado_preliminar",
+          "dias_cdi": 1
+        },
+        "mes": {
+          "fim": "2026-12-21",
+          "alvo_base": "2026-11-30",
+          "base": "2026-11-30",
+          "retorno_pct": "-0.4131055431778613779417314973763346603800",
+          "cdi_pct": "0.764534361748470198690533130230894109200",
+          "percentual_cdi": "-54.03361364073940982296990891689367784359",
+          "status": "calculado_preliminar",
+          "dias_cdi": 15
+        },
+        "ano": {
+          "fim": "2026-12-21",
+          "alvo_base": "2025-12-31",
+          "base": "2025-12-31",
+          "retorno_pct": "7.158922780020780641416031225001617090900",
+          "cdi_pct": "13.63600888313248115714412384757112301620",
+          "percentual_cdi": "52.50013285688197551392744731657285517561",
+          "status": "calculado_preliminar",
+          "dias_cdi": 242
+        },
+        "12m": {
+          "fim": "2026-12-21",
+          "alvo_base": "2025-12-21",
+          "base": "2025-12-19",
+          "retorno_pct": "7.768209455676106532808969519706461664100",
+          "cdi_pct": "14.07527554193868736732105267407041266200",
+          "percentual_cdi": "55.19046097911157508921262975013810681928",
+          "status": "calculado_preliminar",
+          "dias_cdi": 249
+        }
+      },
+      "cotas_recoletadas": {
+        "2026-12-21": "1.308763000000",
+        "2026-12-30": "1.313235000000",
+        "2026-12-18": "1.309899000000",
+        "2026-11-30": "1.314192000000",
+        "2025-12-31": "1.221329000000",
+        "2025-12-19": "1.214424000000"
+      },
+      "origem": {
+        "run": 51269828033,
+        "artifact": 17636156494,
+        "sha256_zip": "4c98724c1ea37b4b5eb57d71be5a5aa4fa827c1b03451df14e23679f36a76790",
+        "sha256_candidato": "114c905960323b48935debc0d729cb42e0a055c3506a638168a7562b04a09479"
+      },
+      "anbima": {
+        "url": "https://data.anbima.com.br/fundos/C0000713783/dados-periodicos",
+        "atualizado_em": "2026-12-31 13:21",
+        "consultado_em": "2027-01-02",
+        "precisao_decimais": 6,
+        "cotas": {
+          "2026-11-30": "1.314192",
+          "2026-12-18": "1.309899",
+          "2026-12-21": "1.308763",
+          "2026-12-30": "1.313235"
+        },
+        "observacao": "Dados divulgados pelos responsaveis, nao verificados pela ANBIMA; valores arredondados somente para corroboracao, CVM integral para calculo."
+      }
+    },
+    "8503": {
+      "nome": "CAIXA FOF SMART DEBENTURES INCENTIVADAS CDI RF CRED PRIV LP - RESP LTD",
+      "cnpj": "67702501000190",
+      "identidade": {
+        "cnpj_financeiro": "67702501000190",
+        "id_subclasse": "YET8D1782492083",
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "referencia_anterior": "2026-12-23",
+      "sha256_linha_original": "c0d4df1bfe286d7cb33d6e78b3a8e615e2d64c38b74a54d92bbadcb809f4a794",
+      "cota_original": "1.046562760000",
+      "cota_revisada": "1.049817420000",
+      "periodos_revisados": {
+        "dia": {
+          "fim": "2026-12-23",
+          "alvo_base": "2026-12-22",
+          "base": "2026-12-22",
+          "retorno_pct": "0.308597173626198236921726424297293467100",
+          "cdi_pct": "0.05078800",
+          "percentual_cdi": "607.6182831105738302782673550785490019296",
+          "status": "calculado_preliminar",
+          "dias_cdi": 1
+        },
+        "mes": {
+          "fim": "2026-12-23",
+          "alvo_base": "2026-11-30",
+          "base": "2026-11-30",
+          "retorno_pct": "1.516334715791131818243134162808012424300",
+          "cdi_pct": "0.866912936586794334947204072383510506500",
+          "percentual_cdi": "174.9119954030491175038744530296563680291",
+          "status": "calculado_preliminar",
+          "dias_cdi": 17
+        },
+        "ano": {
+          "fim": "2026-12-23",
+          "alvo_base": "2025-12-31",
+          "base": "2025-12-31",
+          "retorno_pct": null,
+          "cdi_pct": null,
+          "percentual_cdi": null,
+          "status": "historico_insuficiente"
+        },
+        "12m": {
+          "fim": "2026-12-23",
+          "alvo_base": "2025-12-23",
+          "base": "2025-12-23",
+          "retorno_pct": null,
+          "cdi_pct": null,
+          "percentual_cdi": null,
+          "status": "historico_insuficiente"
+        }
+      },
+      "cotas_recoletadas": {
+        "2026-12-23": "1.049817420000",
+        "2026-12-30": "1.049180520000",
+        "2026-12-22": "1.046587680000",
+        "2026-11-30": "1.034136450000"
+      },
+      "origem": {
+        "run": 51746337986,
+        "artifact": 17833265912,
+        "sha256_zip": "722777a9d85ae94e3bf033b9864434078ffd66dbb943a38835cb62c9f9849238",
+        "sha256_candidato": "ed22acb9efe5730a2179c0a737c7058d5fc9751066aa5730d317afe8cbe0f208"
+      },
+      "anbima": {
+        "url": "https://data.anbima.com.br/fundos/S0001416243/dados-periodicos",
+        "atualizado_em": "2026-12-31 13:21",
+        "consultado_em": "2027-01-02",
+        "precisao_decimais": 6,
+        "cotas": {
+          "2026-11-30": "1.034136",
+          "2026-12-22": "1.046588",
+          "2026-12-23": "1.049817",
+          "2026-12-30": "1.049181"
+        },
+        "observacao": "Dados divulgados pelos responsaveis, nao verificados pela ANBIMA; valores arredondados somente para corroboracao, CVM integral para calculo."
+      }
+    }
+  }
+}
