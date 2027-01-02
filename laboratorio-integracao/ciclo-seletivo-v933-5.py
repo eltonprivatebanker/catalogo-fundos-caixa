@@ -18,6 +18,7 @@ P8=runpy.run_path(str(ROOT/"politica-estruturado-v934-8.py"))
 P9=runpy.run_path(str(ROOT/"politica-ancoras-v934-9.py"))
 P10=runpy.run_path(str(ROOT/"politica-ancoras-v935.py"))
 P4=runpy.run_path(str(ROOT/"politica-p4-v937-3.py"))
+REV=runpy.run_path(str(ROOT/"politica-revisao-v937-6.py"))
 def historical_policy(s):return P4 if s in P4["ROWS"] else P7 if s in P7["ROWS"] else P1
 FLAGS=M["FLAGS"]; PERIODS=M["PERIODS"]; need=M["need"]
 PUBLIC="2026-12-08"
@@ -157,6 +158,8 @@ def verify_series(old,new,series,rates):
     why,_=historical_policy(old["siico"])["historical_check"](old,new,quotes)
     if why:return why
     if old["siico"] in P9["ROWS"] and not P9["verify_pinned_anchors"](new,quotes):return "ancora_nominal_recoleta_divergente"
+    if old["siico"] in P10["ROWS"] and not P10["verify_pinned_anchors"](new,quotes):return "ancora_nominal_recoleta_divergente"
+    if not REV["verify_evidence"](old,new,quotes):return "revisao_nominal_cvm_divergente"
     anchors=new["registro_fonte"]["asset"]["ancoras"]
     exact={x["data"] for x in anchors if x["status"]=="exata" and iso(x["data"]) in quotes and quotes[iso(x["data"])]==Decimal(x["asset"])}
     if len(exact)<2 or any((x["status"]=="divergente" and not (P9["anchor_allowed"](old,new,x,quotes) or P10["anchor_allowed"](old,new,x,quotes))) or (x["status"]=="exata" and x["data"] not in exact) for x in anchors):return "ancoras_asset_divergentes"
@@ -231,7 +234,7 @@ def main():
     need((a.run,a.attempt)>=(ptr["run_id"],ptr["tentativa"]),"Execucao anterior a base vigente")
     for x in list(oi.values())+list(ni.values()):M["locked"](x);M["locked"](x["registro_fonte"])
     selftest(next(oi[s] for s in p3 if oi[s]["data_referencia_financeira"]=="2026-12-10") if any(oi[s]["data_referencia_financeira"]=="2026-12-10" for s in p3) else next(oi[s] for s in p3))
-    gate={};p4proofs={}
+    gate={};p4proofs={};revproofs={}
     for s,o in oi.items():
         if s in (P9["ROWS"].keys()|P10["ROWS"].keys()):
             reconstructed=(P9 if s in P9["ROWS"] else P10)["candidate"](o,ni[s],a.source,a.run,a.attempt,source_hash)
@@ -245,6 +248,8 @@ def main():
         if effective is not None:effective,p10proof=P10["effective_old"](effective,ni[s],a.run,a.attempt,source_hash)
         p4proofs[s]=None
         if effective is not None:effective,p4proofs[s]=P4["effective_old"](effective,ni[s],a.run,a.attempt,source_hash)
+        revproofs[s]=None
+        if effective is not None:effective,revproofs[s]=REV["effective_old"](effective,ni[s],a.run,a.attempt,source_hash)
         screened="autorizacao_individual_incompativel" if effective is None else screen(effective,ni[s],s in allowed)
         if screened is None and (a.run,a.attempt)==(ptr["run_id"],ptr["tentativa"]):screened="aguardar_nova_execucao_cvm"
         gate[s]=(effective,proof,p1proof,p7proof,p8proof,p9proof,p10proof,screened)
@@ -272,7 +277,7 @@ def main():
         rows.append(n);decisions.append({"siico":s,"resultado":why,"referencia":n["data_referencia_financeira"],"candidata":ni[s]["data_referencia_financeira"],
             "alias":o["registro_fonte"]["status"]=="candidato_alias_explicito",
             "reconciliacao_cadastral":transition,"autorizacao_v934_4":proof if why=="atualizado" else None,
-            "autorizacao_v934_6":p1proof if why=="atualizado" else None,"autorizacao_v934_7":p7proof if why=="atualizado" else None,"autorizacao_v934_8":p8proof if why=="atualizado" else None,"autorizacao_v934_9":p9proof if why=="atualizado" else None,"autorizacao_v935":p10proof if why=="atualizado" else None,"autorizacao_v937_3":p4proofs[s] if why=="atualizado" else None,"saltos_reconciliados":confirmed,
+            "autorizacao_v934_6":p1proof if why=="atualizado" else None,"autorizacao_v934_7":p7proof if why=="atualizado" else None,"autorizacao_v934_8":p8proof if why=="atualizado" else None,"autorizacao_v934_9":p9proof if why=="atualizado" else None,"autorizacao_v935":p10proof if why=="atualizado" else None,"autorizacao_v937_3":p4proofs[s] if why=="atualizado" else None,"autorizacao_v937_6":revproofs[s] if why=="atualizado" else None,"saltos_reconciliados":confirmed,
             "verificacao_serie":{"executada":checked,"aprovada":checked and why=="atualizado","resultado":("ok" if why=="atualizado" else why) if checked else "nao_executada"}})
         need(why=="atualizado" or n==o,"Preservacao alterada")
         need(not o["data_referencia_financeira"] or n["data_referencia_financeira"]>=o["data_referencia_financeira"],"Retrocesso")

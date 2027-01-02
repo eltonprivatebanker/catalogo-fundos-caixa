@@ -1,0 +1,44 @@
+name: V937.6 - Validacao isolada revisoes nominais
+on:
+  push:
+    branches: [teste-v937-6-revisoes-20270102]
+    paths: ['.github/workflows/teste-v937-6.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  auditar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Verificar origem e digest do artefato CVM
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/53247283656" > /tmp/run.json
+          jq -e --arg repo "$GITHUB_REPOSITORY" '.conclusion=="success" and .head_branch=="main" and .head_repository.full_name==$repo and .path==".github/workflows/atualizacao-v932-2.yml" and .run_attempt==1' /tmp/run.json >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/53247283656/artifacts?per_page=100" > /tmp/artifacts.json
+          jq -e '[.artifacts[]|select(.name=="auditoria-financeira-v932-5" and .expired==false and .id==18443819586 and .digest=="sha256:da066c79465fdea3e7628942b624f03e19543af71b46be5d01025055a3411389")]|length==1' /tmp/artifacts.json >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18443819586/zip" > /tmp/source.zip
+          echo "da066c79465fdea3e7628942b624f03e19543af71b46be5d01025055a3411389  /tmp/source.zip" | sha256sum -c -
+          mkdir -p /tmp/source
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          with ZipFile('/tmp/source.zip') as z:
+              for n in ('previa-dinamica-v932-9-5.json','manifesto-dinamico-v932-9-5.json','candidato.json','reconciliacao-cadastral-v932-9-2.json','auditoria.json','registro-v932-5.json'):
+                  assert z.namelist().count(n)==1 and z.getinfo(n).file_size<=20*1024*1024
+                  (Path('/tmp/source')/n).write_bytes(z.read(n))
+          PY
+      - name: Recoletar CVM e CDI e validar revisoes nominais
+        run: |
+          set -euo pipefail
+          python laboratorio-integracao/teste-v937-6.py /tmp/source
+          git diff --exit-code

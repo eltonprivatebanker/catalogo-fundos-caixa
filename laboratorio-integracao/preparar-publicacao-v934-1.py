@@ -13,6 +13,7 @@ P8=runpy.run_path(str(LAB/"politica-estruturado-v934-8.py"))
 P9=runpy.run_path(str(LAB/"politica-ancoras-v934-9.py"))
 P10=runpy.run_path(str(LAB/"politica-ancoras-v935.py"))
 P4=runpy.run_path(str(LAB/"politica-p4-v937-3.py"))
+REV=runpy.run_path(str(LAB/"politica-revisao-v937-6.py"))
 def need(x,msg):
     if not x:raise ValueError(msg)
 def read(p):return json.loads(p.read_bytes())
@@ -125,6 +126,8 @@ def validate_transition(prior,candidate,report):
         need(effective is not None and row.get("autorizacao_v935")==p10proof,"Autorizacao V935 ausente/divergente "+s)
         effective,p4proof=P4["effective_old"](effective,z,report["run_origem"],report["tentativa"],report.get("sha256_payload_origem"))
         need(effective is not None and row.get("autorizacao_v937_3")==p4proof,"Autorizacao P4 ausente/divergente "+s)
+        effective,revproof=REV["effective_old"](effective,z,report["run_origem"],report["tentativa"],report.get("sha256_payload_origem"))
+        need(effective is not None and row.get("autorizacao_v937_6")==revproof,"Autorizacao de revisao ausente/divergente "+s)
         if s in P4["ROWS"]:
             expected=P4["events_for"](s,report["evidencias"]["inicio"],z["data_referencia_financeira"])
             need(row.get("saltos_reconciliados")==expected,"Prova P4 ausente/divergente "+s)
