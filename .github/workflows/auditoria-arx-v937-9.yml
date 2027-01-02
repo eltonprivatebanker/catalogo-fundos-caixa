@@ -1,0 +1,27 @@
+name: V937.9 - Auditoria nominal ARX isolada
+on:
+  push:
+    branches: [auditoria-v937-9-arx-20270102]
+    paths: ['laboratorio-integracao/auditoria-arx-v937-9.py','.github/workflows/auditoria-arx-v937-9.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Auditoria CVM CDI e divergencia nominal, sem publicacao
+        run: |
+          python laboratorio-integracao/auditoria-arx-v937-9.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: auditoria-arx-v937-9
+          path: auditoria-arx-v937-9.json
+          if-no-files-found: error
