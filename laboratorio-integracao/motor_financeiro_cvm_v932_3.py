@@ -8,6 +8,7 @@ from datetime import datetime, date, timezone
 from decimal import Decimal
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from urllib.error import HTTPError
 from coletor_cvm_v926 import ROOT, URL, download_month, digits, code, num
 from historico_cvm_v926_1 import BCB, month_keys, load_cdi, returns
 from diagnostico_cotas_cvm_v931_3 import extend, inspect
@@ -120,7 +121,34 @@ def test():
         pass
     else:
         raise AssertionError("Regressão de cobertura não bloqueada")
+    def missing(month, ids):
+        raise HTTPError(URL.format(month), 404, "Not Found", None, None)
+    assert collect_month("202701", set(), d("2027-01-01"), missing) is None
+    try:
+        collect_month("202612", set(), d("2027-01-01"), missing)
+    except HTTPError:
+        pass
+    else:
+        raise AssertionError("Arquivo histórico ausente não bloqueado")
+    def unavailable(month, ids):
+        raise HTTPError(URL.format(month), 503, "Unavailable", None, None)
+    try:
+        collect_month("202701", set(), d("2027-01-01"), unavailable)
+    except HTTPError:
+        pass
+    else:
+        raise AssertionError("Falha de rede não bloqueada")
+    assert collect_month("202612", set(), d("2027-01-01"), lambda m,i: {"ok": {}}) == {"ok": {}}
     print("Autotestes V932.3 OK")
+
+def collect_month(month, ids, today, downloader=download_month):
+    try:
+        return downloader(month, ids)
+    except HTTPError as exc:
+        if exc.code != 404 or month != today.strftime("%Y%m"):
+            raise
+        print("CVM: mês corrente ainda indisponível: " + month, flush=True)
+        return None
 
 def main():
     p=argparse.ArgumentParser()
@@ -151,9 +179,14 @@ def main():
     months=month_keys(today,14)
     rates=load_cdi(date(int(months[0][:4]),int(months[0][4:]),1),today)
     series=defaultdict(lambda:defaultdict(set))
+    collected_months=[]
     for month in months:
         print("CVM",month,flush=True)
-        for c,ds in download_month(month,ids).items():
+        data=collect_month(month,ids,today)
+        if data is None:
+            continue
+        collected_months.append(month)
+        for c,ds in data.items():
             for d,vs in ds.items():
                 series[c][d].update(vs)
     prepared=[]
@@ -209,7 +242,7 @@ def main():
              "financeiro":dict(Counter(r["financeiro"]["status"] for r in rows))}
     payload={"versao":"931.4","homologado":False,"aplicar":False,"publicar":False,
              "gerado_em":datetime.now(timezone.utc).isoformat(),"data_referencia":asof,
-             "fonte_cdi":BCB,"fonte_cvm":URL,"meses":months,"sha256_asset":previous["sha256_asset"],
+             "fonte_cdi":BCB,"fonte_cvm":URL,"meses":collected_months,"sha256_asset":previous["sha256_asset"],
              "sha256_cadastro_cvm":previous["sha256_cadastro_cvm"],"sha256_auditoria":previous["sha256_auditoria"],
              "sha256_snapshot_base":hashlib.sha256(raw).hexdigest(),"motor":"932.3-vinculos-fixos",
              "resumo":summary,"registros":rows}
