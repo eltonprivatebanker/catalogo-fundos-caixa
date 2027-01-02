@@ -50,5 +50,14 @@
     "homologado": false,
     "aplicar": false,
     "publicar": false
+  },
+  "recoleta_v937_8": {
+    "motivo": "Ingresso nominal SEBRAE 5053 com cinco ancoras coincidentes, serie integral e CDI; preservar os demais fundos e gates",
+    "run_auditoria": 53308566099,
+    "run_teste_integrado": 53309228185,
+    "commit_integrado": "db4805f193a96625732069b191b920ee84a9c80e",
+    "homologado": false,
+    "aplicar": false,
+    "publicar": false
   }
 }
