@@ -1,0 +1,22 @@
+name: V937.8 - Ingresso nominal SEBRAE isolado
+on:
+  push:
+    branches: [teste-v937-8-ingresso-sebrae-20270102]
+    paths: ['laboratorio-integracao/politica-ingresso-v937-8.py', '.github/workflows/teste-ingresso-v937-8.yml']
+permissions:
+  contents: read
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python laboratorio-integracao/politica-ingresso-v937-8.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ingresso-sebrae-v937-8
+          path: ingresso-sebrae-v937-8.json
