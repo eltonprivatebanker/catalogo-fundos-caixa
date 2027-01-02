@@ -6,6 +6,7 @@ from decimal import Decimal,localcontext
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 BASE=ROOT/"previa-seletiva-v933-4"
+PUB=ROOT/"publicacao-v934"
 M=runpy.run_path(str(ROOT/"motor-seletivo-v933-4.py"))
 R=runpy.run_path(str(ROOT/"reconstruir-financeiro-v933-2.py"))
 H=runpy.run_path(str(ROOT/"homologar-v933-3.py"))
@@ -31,6 +32,30 @@ def checked_pointer(p):
     need(sha(folder/MN)==p["sha256_manifesto"] and sha(folder/PN)==p["sha256_payload"]==m["sha256"] and p["resumo"]==m["resumo"]==d["resumo"],"Snapshot anterior divergente")
     M["locked"](m);M["locked"](d)
     return d
+def run_key(p):
+    return (int(p["run_id"]),int(p["tentativa"]))
+def select_base(active,public,run,attempt):
+    """A recurring cycle starts from the authenticated public snapshot, never a divergent preview."""
+    if public is None:public=active  # Bootstrap before first public pointer exists.
+    for k in ("referencia_publica","sha256_referencia_publica","sha256_asset"):
+        need(active[k]==public[k],"Base comercial publica/previa divergente")
+    need((run,attempt)>=max(run_key(active),run_key(public)),"Execucao anterior a base vigente")
+    if active!=public:
+        need((run,attempt)>max(run_key(active),run_key(public)),
+             "V937.1: nova execucao CVM necessaria para reconciliar previa e publicacao; snapshots anteriores intactos")
+    return public
+def test_public_base():
+    common={"referencia_publica":"2026-12-08","sha256_referencia_publica":"r","sha256_asset":"a","tentativa":1}
+    public={**common,"run_id":10,"sha256_payload":"public"}
+    active={**common,"run_id":20,"sha256_payload":"preview"}
+    need(select_base(active,public,21,1)==public,"Teste base publicada prevalece")
+    need(select_base(public,public,10,1)==public,"Teste repeticao idempotente")
+    need(select_base(active,None,21,1)==active,"Teste inicializacao")
+    for a,p,r,t in ((active,public,20,1),(active,public,19,1),(public,active,19,1),
+                    (active,{**public,"sha256_asset":"outro"},21,1)):
+        try:select_base(a,p,r,t)
+        except ValueError:continue
+        raise AssertionError("Base divergente ou execucao antiga aceita")
 def finance(row):
     x=row["registro_fonte"]
     return x["cota_data_comum"],x["rentabilidades"]
@@ -173,7 +198,14 @@ def main():
     p=argparse.ArgumentParser();p.add_argument("source",type=Path);p.add_argument("out",type=Path);p.add_argument("run",type=int);p.add_argument("attempt",type=int);a=p.parse_args()
     test_calendar_2027()
     test_di_excecao_natal_2026()
-    ptr=read(BASE/"atual.json");prior=checked_pointer(ptr)
+    test_public_base()
+    active=read(BASE/"atual.json");active_data=checked_pointer(active)
+    public=read(PUB/"atual.json") if (PUB/"atual.json").exists() else None
+    ptr=select_base(active,public,a.run,a.attempt)
+    prior=active_data if ptr==active else checked_pointer(ptr)
+    recovering=ptr!=active
+    if recovering:
+        print("V937.1: revalidar a partir da base publicada",ptr["pasta"],"previa anterior",active["pasta"],flush=True)
     # Immutable initial P3 audit plus the 11 separately reviewed and authorized P2 rows.
     audit=M["read"](ROOT/"auditoria-p3-v933-3-4.json",blob="6928426780496e7070ce2e3dc74bc5a5f0ff2ea5")
     allowed={x["siico"] for x in audit["registros"] if x["estado_financeiro"]=="evidencias_financeiras_conferidas"}
@@ -245,9 +277,10 @@ def main():
     out=a.out/"laboratorio-integracao/previa-seletiva-v933-4";out.mkdir(parents=True,exist_ok=True)
     reserve=BASE/"reserva.json"
     if updated:
-        need((a.run,a.attempt)>(ptr["run_id"],ptr["tentativa"]),"Mesmo run nao pode mudar dados")
+        need((a.run,a.attempt)>max(run_key(ptr),run_key(active)),"Mesmo run nao pode mudar dados")
+        need(not (BASE/f"run-{a.run}-{a.attempt}").exists(),"Snapshot imutavel ja existe")
         data=M["payload"]({"data_referencia":PUBLIC},src,audit,rows)
-        data["politica_seletiva"]="935.0"
+        data["politica_seletiva"]="935.0+P4-seis" if prior.get("politica_seletiva")=="935.0+P4-seis" else "935.0"
         folder=out/f"run-{a.run}-{a.attempt}"
         write(folder/PN,data)
         manifest={k:data[k] for k in ("versao","modo","referencia_publica","sha256_referencia_publica","sha256_asset","sha256_simulacao","resumo",*FLAGS)}
@@ -256,6 +289,7 @@ def main():
         nextptr={**ptr,"run_id":a.run,"tentativa":a.attempt,"pasta":folder.name,"validado_em":datetime.now(timezone.utc).isoformat(),"sha256_manifesto":sha(folder/MN),"sha256_payload":sha(folder/PN),"resumo":data["resumo"]}
         write(out/"reserva.json",ptr);write(out/"atual.json",nextptr)
     else:
+        need(not recovering,"V937.1: nenhuma nova linha validada contra a base publica; preservar previa e publicacao")
         data=prior;nextptr=ptr
         if not reserve.exists():write(out/"reserva.json",ptr)
         else:checked_pointer(read(reserve))
@@ -264,7 +298,7 @@ def main():
     summary={"executados":len(checks),"aprovados":sum(r["verificacao_serie"]["aprovada"] for r in checks),
              "aliases_elegiveis":sum(r["alias"] and r["siico"] in allowed for r in decisions),
              "aliases_executados":len(alias_checks),"aliases_aprovados":sum(r["verificacao_serie"]["aprovada"] for r in alias_checks)}
-    report={"sha256_payload_origem":source_hash,"sha256_payload_anterior":ptr["sha256_payload"],"sha256_payload_candidato":nextptr["sha256_payload"],"verificacao_series":summary,"versao":"933.5","run_origem":a.run,"tentativa":a.attempt,"verificado_em":datetime.now(timezone.utc).isoformat(),"atualizados":updated,"preservados":210-updated,"lote_elegivel":len(allowed),"datas_financeiras":data["resumo"]["datas_financeiras"],"decisoes":dict(counts),"erro_fonte":error,"evidencias":evidence,"registros":decisions,"ponteiro_ativo":nextptr["pasta"],"gate":{"liberar":False},**FLAGS}
+    report={"base_ciclo":"publicacao_vigente" if public is not None else "previa_inicial","sha256_previa_anterior":active["sha256_payload"],"reconciliacao_publicacao":recovering,"sha256_payload_origem":source_hash,"sha256_payload_anterior":ptr["sha256_payload"],"sha256_payload_candidato":nextptr["sha256_payload"],"verificacao_series":summary,"versao":"933.5","run_origem":a.run,"tentativa":a.attempt,"verificado_em":datetime.now(timezone.utc).isoformat(),"atualizados":updated,"preservados":210-updated,"lote_elegivel":len(allowed),"datas_financeiras":data["resumo"]["datas_financeiras"],"decisoes":dict(counts),"erro_fonte":error,"evidencias":evidence,"registros":decisions,"ponteiro_ativo":nextptr["pasta"],"gate":{"liberar":False},**FLAGS}
     write(out/"ultimo-ciclo-v933-5.json",report)
     print("V933.5",json.dumps({k:v for k,v in report.items() if k not in ("registros","evidencias")},ensure_ascii=False),flush=True)
 if __name__=="__main__":main()
