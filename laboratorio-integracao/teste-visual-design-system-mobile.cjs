@@ -78,6 +78,39 @@ async function verifyR418Real(){
       assert.ok(first.length>=6&&first.every(x=>x.ratio>=4.5)&&later.every(x=>x.ratio>=4.5),name+' savings contrast '+JSON.stringify({first,later}));
       console.log('R418 savings open immediately and after paint',name,'PASS',JSON.stringify(first));
      }
+     if(route==='focus'){
+      await p.waitForSelector('#focus115Panel tbody tr',{timeout:45000});
+      await p.waitForSelector('#focus173Dates .r419-focus-base',{timeout:30000});
+      // Alter only the rendered input fixture, never the shared engine or its data.
+      await p.evaluate(()=>{
+       const grid=document.getElementById('focusGrid');
+       const card=[...grid.querySelectorAll(':scope > .focus-card-v802')].find(n=>n.querySelector('.fcad-label')?.textContent.trim().endsWith('Selic'));
+       const vals=['—','12,75%','11,00%','10,50%'];
+       [...card.querySelectorAll('.fcad-val')].forEach((el,i)=>{el.textContent=vals[i]});
+      });
+      await p.waitForFunction(()=>document.querySelector('#focus115Panel tbody tr:first-child td')?.textContent==='—');
+      await p.evaluate(()=>{const e=document.querySelector('#focus115Panel button[data-focus115="Selic"]');if(e.getAttribute('aria-pressed')!=='true')e.click();});
+      const focus=await p.evaluate(()=>{
+       const q=s=>document.querySelector(s),detail=q('#focus115Detail'),row=q('#focus115Panel tbody tr[data-selected]');
+       const years=[...q('#focus115Panel thead tr').children].slice(1).map(e=>e.textContent);
+       const axis=[...detail.querySelectorAll('svg text')].filter(e=>/^\d{4}$/.test(e.textContent)).map(e=>({year:e.textContent,x:Number(e.getAttribute('x'))}));
+       const colors=[...row.querySelectorAll('td')].map(e=>getComputedStyle(e).color);
+       const dataBase=q('#focus173Dates').innerText,method=q('#focus115Panel .f175-methodology');
+       method.open=true;
+       const source={visible:getComputedStyle(method).display!=='none',link:method.querySelector('.r419-focus-agenda')?.href,generic:getComputedStyle(q('#radarMarketDatesR243')).display};
+       method.open=false;
+       return {years,axis,colors,variation:detail.querySelector('.f115-meta').textContent,note:detail.querySelector('.r419-focus-omitted')?.textContent,phrase:detail.querySelector('.f115-note').textContent,dataBase,source,summary:q('#focus146Summary .f116-summary-row')?.textContent};
+      });
+      assert.deepEqual(focus.axis.map(x=>x.year),focus.years.slice(1),name+' Focus axis '+JSON.stringify(focus));
+      assert.equal(focus.axis[1].x-focus.axis[0].x,focus.axis[2].x-focus.axis[1].x);
+      assert.match(focus.variation,/−2,25 p.p./);assert.ok(focus.note.includes(focus.years[0]));assert.match(focus.phrase,/horizonte disponível/);
+      assert.equal(new Set(focus.colors).size,1);assert.match(focus.summary,/Queda de/);
+      assert.equal((focus.dataBase.match(/Data-base:/g)||[]).length,1);assert.ok(focus.source.visible&&focus.source.link.includes('bcb.gov.br')&&focus.source.generic==='none');
+      await p.evaluate(()=>document.querySelector('#focus115Panel button[data-focus115="Câmbio"]').click());
+      assert.match(await p.locator('#focus115Detail h3').textContent(),/R\$\/US\$/);
+      await p.evaluate(()=>document.querySelector('#focus115Panel button[data-focus115="Câmbio"]').click());
+      console.log('R419 real Focus incomplete horizon, selected colors, source and unit',name,'PASS');
+     }
      // Scroll the actual document and verify both viewport geometry and actual scroll offset.
      await p.evaluate(()=>scrollTo(0,0));await p.evaluate(()=>new Promise(r=>requestAnimationFrame(r)));
      const state=await p.evaluate(async()=>{
@@ -89,6 +122,27 @@ async function verifyR418Real(){
      assert.ok(state.max>20&&state.scroll>20&&Math.abs(state.top)<3&&state.position==='sticky'&&state.menuPosition!=='sticky'&&state.menuDelta>10,name+' '+route+' '+JSON.stringify(state));
      console.log('R418 real Mercado scroll',name,route,JSON.stringify(state),'PASS');
     }
+    await p.evaluate(()=>window.__radarNavigateR220('rankings'));
+    await p.waitForSelector('#mr887 .mr-row',{timeout:45000});
+    const ranking=await p.evaluate(()=>{
+     const q=s=>document.querySelector(s),code=q('#mr887 .mr150-code'),filters=q('#mr887 .mr893-filters'),defaultRow=q('.mr895-active[data-r419-default]');
+     return {dot:code?getComputedStyle(code,'::before').content:null,nowrap:code?getComputedStyle(code).whiteSpace:null,height:filters.getBoundingClientRect().height,defaultsHidden:!defaultRow||getComputedStyle(defaultRow).display==='none'};
+    });
+    assert.ok(ranking.dot===null||ranking.dot==='none',JSON.stringify(ranking));assert.ok(ranking.nowrap===null||ranking.nowrap==='nowrap');assert.ok(ranking.defaultsHidden);
+    console.log('R419 real Rankings compact filters and non-orphan code',name,JSON.stringify(ranking),'PASS');
+    await p.evaluate(()=>window.__radarNavigateR220('comparador'));
+    await p.waitForSelector('#r419CompareShortcuts:not([hidden]) button',{timeout:45000});
+    assert.equal(await p.locator('#r419CompareShortcuts button').count(),2);
+    await p.evaluate(()=>{
+     const i=allRows.findIndex(r=>String(r.CNPJ||'').replace(/\D/g,'').length===14&&r.Fundo);if(i<0)throw Error('No real catalog row');comparToggle(i,allRows[i]);
+    });
+    await p.waitForFunction(()=>document.getElementById('r419CompareShortcuts').hidden);
+    await p.evaluate(()=>limparComparador());
+    await p.waitForFunction(()=>document.querySelector('#r419CompareShortcuts small')?.textContent==='Selecionados recentemente'&&!document.getElementById('r419CompareShortcuts').hidden);
+    await p.locator('#r419CompareShortcuts button').first().click();
+    await p.waitForFunction(()=>comparSet.size===1&&document.getElementById('r419CompareShortcuts').hidden);
+    await p.evaluate(()=>limparComparador());
+    console.log('R419 real Comparator empty, recently selected, add and hide',name,'PASS');
     await p.close();
    }
   }finally{await real.close();}

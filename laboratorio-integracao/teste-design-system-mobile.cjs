@@ -303,8 +303,8 @@ console.log('R344 parallel catalog input and unchanged hash checks PASS');
  const css=fs.readFileSync('mobile-foundation-v932860.css','utf8');
  assert.match(css,/inset:auto 0 var\(--mf860-viewport-gap,0px\) 0!important/);
  assert.match(css,/--mf860-safe-bottom:calc\(var\(--mf860-nav-height\) \+ var\(--mf860-viewport-gap,0px\)/);
- assert.equal((index.match(/mobile-foundation-v932860\.css\?v=R418/g)||[]).length,2);
- assert.match(index,/mobile-foundation-r306\.js\?v=R418/);
+ assert.equal((index.match(/mobile-foundation-v932860\.css\?v=R419/g)||[]).length,2);
+ assert.match(index,/mobile-foundation-r306\.js\?v=R419/);
  console.log('R366 viewport gap, resize/pan, keyboard and safe reserve PASS');
  }
 
@@ -450,7 +450,7 @@ require('./teste-etapa1-mobile-r388.cjs');
  assert.deepEqual(Array.from(select(rows,'mes','').dates),['2026-12-24','2026-12-23']);
  env.window.__radarNativeBridgeV9369=null;env.v93295Preview={grupos_comparaveis:groups.mes.map(g=>({...g,periodo:'mes'}))};check('mes','','2026-12-24',[1]);
  env.v93295Preview=null;check('mes','','',[1,2,3,4]);
- assert.match(index,/data-revision="R418"/);
+ assert.match(index,/data-revision="R419"/);
  assert.doesNotMatch(index,/<script id="mobile-ranking-date-menu-js-r131">/);
  assert.match(index,/r409-rank-date/);
  console.log('R405: automatic period reference, alternative, no group mixing, fallback and desktop isolation PASS');
@@ -578,4 +578,28 @@ require('./teste-etapa1-mobile-r388.cjs');
  assert.equal(w.__marketSummaryR417('year','usd').keys.at(-1),'2026-12');
  assert.equal(w.__marketSummaryR144('previous','usd').keys.join(),'2026-12');
  console.log('R418 month and previous distinct on year rollover; desktop reference unchanged PASS');
+}
+
+// R419 — exercise the actual mobile presentation functions across different years,
+// zeros, gaps and complete horizons (the shared projection model is never altered).
+{
+ const source=boot(index,'mobile-focus-v9328115-js');
+ const start=source.indexOf('function available('),end=source.indexOf('function node(');
+ const c={};vm.createContext(c);vm.runInContext(source.slice(start,end)+';this.api={available,trajectory,sentence,summary};',c);
+ const pts=(years,values)=>years.map((y,i)=>({year:String(y),value:values[i]}));
+ const years=[2031,2032,2033,2034],selic=pts(years,[null,12.75,11,10.5]);
+ assert.equal(c.api.trajectory(selic).kind,'down');assert.equal(c.api.summary([{name:'Selic',points:selic}])[0].label,'Queda de 2032 a 2034');
+ assert.match(c.api.sentence('Selic',selic),/recua no horizonte disponível \(2032–2034\)/);
+ assert.equal(c.api.trajectory(pts(years,[0,null,0,null])).kind,'flat');
+ assert.equal(c.api.trajectory(pts(years,[null,null,0,null])).kind,'missing');
+ const up=pts(years,[1,2,1,0]),down=pts(years,[2,1,2,3]);
+ assert.equal(c.api.trajectory(up).kind,'upDown');assert.equal(c.api.trajectory(down).kind,'downUp');
+ assert.notEqual(c.api.summary([{name:'IPCA',points:up}])[0].mark,c.api.summary([{name:'PIB',points:down}])[0].mark);
+ assert.match(source,/points\.length===1\?160:34\+i\*252\/\(points\.length-1\)/);
+ assert.match(source,/points\.length>=2\?last\.value-first\.value:null/);
+ assert.doesNotMatch(source,/selicReferenceR359|data-r359-vigente/);
+ assert.match(index,/data-r419-default/);assert.match(index,/radar_mobile_compare_recent_v1/);
+ const css=fs.readFileSync('mobile-foundation-v932860.css','utf8').split('@layer radarMobileR419')[1];
+ assert.ok(css&&css.includes('@media(max-width:820px)'));assert.doesNotMatch(css,/#[0-9a-f]{6}\b/i);
+ console.log('R419 available Focus series, year-generic trend, zero, gaps, direction icons, default ranking filters and mobile scope PASS');
 }

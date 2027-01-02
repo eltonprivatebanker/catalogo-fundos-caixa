@@ -45,10 +45,13 @@ try{
  await freshPage.goto(base+'#focus',{waitUntil:'domcontentloaded'});
  const focusYear=String(JSON.parse(fs.readFileSync('mercado_atual.json','utf8')).atualizado_em).slice(6,10);
  const focus=JSON.parse(fs.readFileSync('mercado_atual.json','utf8')).focus;
- if(!focus.Selic?.[focusYear]&&expected.selic_meta?.fallback!==true){
-  await freshPage.waitForFunction(()=>document.querySelector('#focus115Panel [data-r359-vigente]'),{},{timeout:45000});
-  assert.equal(await freshPage.locator('#focus115Panel [data-r359-vigente]').textContent(),formatted(expected.selic_meta.valor)+'*');
-  assert.match(await freshPage.locator('#focus115Panel .r359-selic-reference').textContent(),/Não é projeção do Focus/);
+ await freshPage.waitForSelector('#focus115Panel tbody tr');
+ const selicRow=freshPage.locator('#focus115Panel tbody tr').filter({has:freshPage.locator('button[data-focus115="Selic"]')});
+ assert.equal(await freshPage.locator('#focus115Panel [data-r359-vigente]').count(),0);
+ if(!focus.Selic?.[focusYear]){
+  assert.equal(await selicRow.locator('td').first().textContent(),'—');
+  await selicRow.locator('button').click();
+  assert.match(await freshPage.locator('#focus115Detail').textContent(),/Sem projeção/);
  }
 
  // R360: real canvas pixels outside the final plot edge, not just marker geometry.
@@ -84,7 +87,7 @@ try{
  }
  console.log('R360 full endpoint pixels at 320/390/430 px across four ranges PASS');
  await fresh.close();
- console.log('R359 first visible comparison frames without idle conversion and labeled Selic reference PASS');
+ console.log('R359 first visible comparison frames without idle conversion and Focus projection-only table PASS');
 
 }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
