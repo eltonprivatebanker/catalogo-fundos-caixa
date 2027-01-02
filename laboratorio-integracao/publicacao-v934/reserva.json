@@ -13,23 +13,24 @@
       "fora_do_lote_financeiro_p3": 31
     },
     "datas_financeiras": {
-      "2026-12-24": 177,
+      "2026-12-30": 170,
+      "2026-12-24": 7,
       "2026-12-08": 25,
       "2026-12-21": 1,
       "sem_cota": 6,
       "2026-12-23": 1
     },
     "cotas_publicas_reproduzidas": 179,
-    "grupos_comparaveis": 14
+    "grupos_comparaveis": 18
   },
   "homologado": false,
   "publicar": false,
   "aplicar": false,
   "modo": "previa_experimental",
-  "run_id": 52666826247,
+  "run_id": 53243252473,
   "tentativa": 1,
-  "pasta": "run-52666826247-1",
-  "validado_em": "2026-12-30T02:56:54.279374+00:00",
-  "sha256_manifesto": "e434f1a8bf9258440d54838517bbcb19a9dbb08bc008b89fa4f3a161699c2fc6",
-  "sha256_payload": "1a1a70e0e4a765160397ca4ee9bef062aa7cd50aa7616b83d5c5a270372a70e4"
+  "pasta": "run-53243252473-1",
+  "validado_em": "2027-01-02T03:42:10.490412+00:00",
+  "sha256_manifesto": "3172b655a6f7bfdf5523a799c88622abb6ae4085391808db831f0ad1bf1e2b32",
+  "sha256_payload": "03ee9e396bafa32839fe88b54611055c872e92a3800dd894ad98bc015d2e4bbd"
 }
