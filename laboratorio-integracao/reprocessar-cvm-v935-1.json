@@ -32,5 +32,14 @@
     "homologado": false,
     "aplicar": false,
     "publicar": false
+  },
+  "recoleta_v937_5": {
+    "motivo": "Recolher fonte oficial apos teste da quinta ancora nominal do 5490; nao alterar 7877, 8503, 5842 ou liberar outros fundos.",
+    "audit_run": 53246845324,
+    "teste_run": 53247094983,
+    "commit_integrado": "446de758102639ed435c04fab6614f54cf324e37",
+    "homologado": false,
+    "aplicar": false,
+    "publicar": false
   }
 }
