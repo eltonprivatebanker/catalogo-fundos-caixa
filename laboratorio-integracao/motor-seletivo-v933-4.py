@@ -93,7 +93,7 @@ def payload(public,source,audit,rows):
     summary={"total":len(rows),"estados":dict(Counter(r["estado"] for r in rows)),
         "motivos":dict(Counter(r["motivo"] for r in rows if r["motivo"])),
         "datas_financeiras":dict(Counter(r["data_referencia_financeira"] or "sem_cota" for r in rows)),
-        "cotas_publicas_reproduzidas":sum(r["estado"]=="avanco_simulado" for r in rows),"grupos_comparaveis":len(gs)}
+        "cotas_publicas_reproduzidas":sum(r["estado"]=="avanco_simulado" and r["cota_publica_reproduzida"] is not None for r in rows),"grupos_comparaveis":len(gs)}
     return {**{k:source[k] for k in ("versao","modo","referencia_publica","sha256_referencia_publica","sha256_asset","sha256_simulacao")},**FLAGS,
         "politica_seletiva":"933.4","resumo":summary,"grupos_comparaveis":gs,"registros":rows}
 def write(p,x):

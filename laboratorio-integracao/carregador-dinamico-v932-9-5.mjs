@@ -43,7 +43,9 @@ export function validatePreview(manifest,payload,trust){
     const dt=row.data_snapshot_origem;
     fail(iso(dt)&&dt>=trust.referenceDate,"Retrocesso de referência");
     const advanced=row.estado==="avanco_simulado";
-    fail(advanced?dt>trust.referenceDate&&row.motivo===null&&row.identidade_proposta&&finite(row.cota_publica_reproduzida):
+    const p=row.ingresso_v937_8;
+    const nominal=advanced&&row.siico==="5053"&&r.cnpj_caixa==="03737227000102"&&row.cota_publica_reproduzida===null&&p?.versao==="937.8"&&p.siico==="5053"&&p.referencia===dt&&p.identidade?.cnpj_financeiro==="03737227000102"&&p.identidade?.id_subclasse===null&&p.identidade?.tipo_fundo==="FI"&&hex(p.sha256_anterior)&&hex(p.sha256_cadastro)&&hex(p.sha256_cdi)&&[p.homologado,p.publicar,p.aplicar].every(v=>v===false)&&r.candidato?.cnpj_financeiro==="03737227000102"&&r.candidato?.id_subclasse===null&&row.identidade_proposta?.id_subclasse===null;
+    fail(advanced?dt>trust.referenceDate&&row.motivo===null&&row.identidade_proposta&&(finite(row.cota_publica_reproduzida)||nominal):
       row.estado==="referencia_publica_preservada"&&dt===trust.referenceDate&&typeof row.motivo==="string"&&row.identidade_proposta===null,"Estado incompatível");
     const has=r.cota_data_comum!==null;
     fail(row.data_referencia_financeira===(has?dt:null)&&(!has||(finite(r.cota_data_comum)&&Number(r.cota_data_comum)>0)),"Cota ou referência incompatível");
