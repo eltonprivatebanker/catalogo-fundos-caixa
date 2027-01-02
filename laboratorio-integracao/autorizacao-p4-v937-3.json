@@ -1,0 +1,193 @@
+{
+  "versao": "937.3",
+  "modo": "recorrente_experimental",
+  "auditoria_run": 53244865955,
+  "auditoria_artifact": 18444780316,
+  "sha256_auditoria_zip": "f2e4cb63dfa190e2db95741d24c02b4c31a5ebbbb6e5c25ca4bca0942665fb02",
+  "publicacao_p4_run": 52666826247,
+  "referencia_minima": "2026-12-24",
+  "fila_blob": "be11b6924989230ff8005484c08363a53b966d13",
+  "p4_blob": "b79aa83d45f3d551a8f5cb778e4822e92b293765",
+  "homologado": false,
+  "publicar": false,
+  "aplicar": false,
+  "registros": {
+    "5902": {
+      "nome": "CAIXA FIF INDEXA OURO MULTIMERCADO LP - RESP LTDA",
+      "cnpj": "16916060000199",
+      "identidade": {
+        "cnpj_financeiro": "16916060000199",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "ancoras": {
+        "2026-11-17": "4.153380000000",
+        "2026-11-16": "4.142450000000",
+        "2026-10-30": "4.183426000000",
+        "2025-12-31": "4.443203000000",
+        "2025-11-18": "4.145303000000"
+      },
+      "eventos": [
+        {
+          "base": "2026-01-29",
+          "fim": "2026-01-30",
+          "cota_base": "5.437663000000",
+          "cota_fim": "4.822081000000",
+          "retorno_pct": "-11.32070891484080569170983932"
+        }
+      ]
+    },
+    "5563": {
+      "nome": "CAIXA EXPERT VINCI VALOR RPPS FIC FIF ACOES - RESP LTDA",
+      "cnpj": "14507699000195",
+      "identidade": {
+        "cnpj_financeiro": "14507699000195",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "ancoras": {
+        "2026-11-17": "2.298627430000",
+        "2026-11-16": "2.290927410000",
+        "2026-10-30": "2.272247880000",
+        "2025-12-31": "2.363568230000",
+        "2025-11-18": "2.346454510000"
+      },
+      "eventos": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "2.979186270000",
+          "cota_fim": "2.384010980000",
+          "retorno_pct": "-19.97778037557886570147223456"
+        }
+      ]
+    },
+    "5567": {
+      "nome": "CAIXA FIF ACOES CONSUMO RESP LTDA",
+      "cnpj": "10577512000179",
+      "identidade": {
+        "cnpj_financeiro": "10577512000179",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "ancoras": {
+        "2026-11-17": "0.987241000000",
+        "2026-11-16": "0.979360000000",
+        "2026-10-30": "0.908473000000",
+        "2025-12-31": "1.163943000000",
+        "2025-11-18": "1.176620000000"
+      },
+      "eventos": [
+        {
+          "base": "2026-10-02",
+          "fim": "2026-10-05",
+          "cota_base": "1.139830000000",
+          "cota_fim": "1.257100000000",
+          "retorno_pct": "10.28837633682215769018186920"
+        },
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "1.321970000000",
+          "cota_fim": "0.979560000000",
+          "retorno_pct": "-25.90149549535919877153036756"
+        }
+      ]
+    },
+    "5397": {
+      "nome": "CAIXA FIF ACOES CONSTRUCAO CIVIL RESP LTDA",
+      "cnpj": "10551375000101",
+      "identidade": {
+        "cnpj_financeiro": "10551375000101",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "ancoras": {
+        "2026-11-17": "1.355746000000",
+        "2026-11-16": "1.370086000000",
+        "2026-10-30": "1.274785000000",
+        "2025-12-31": "1.901419000000",
+        "2025-11-18": "1.963629000000"
+      },
+      "eventos": [
+        {
+          "base": "2026-10-02",
+          "fim": "2026-10-05",
+          "cota_base": "1.813039000000",
+          "cota_fim": "2.004035000000",
+          "retorno_pct": "10.53457757941224650986548000"
+        },
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "2.159292000000",
+          "cota_fim": "1.455099000000",
+          "retorno_pct": "-32.61221733790520226074102067"
+        }
+      ]
+    },
+    "6160": {
+      "nome": "CAIXA EXPERT VINCI VALOR DIVIDENDOS RPPS FIC FIF ACOES - RESP LTDA",
+      "cnpj": "15154441000115",
+      "identidade": {
+        "cnpj_financeiro": "15154441000115",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "ancoras": {
+        "2026-11-17": "3.231731310000",
+        "2026-11-16": "3.224010260000",
+        "2026-10-30": "3.163648530000",
+        "2025-12-31": "3.253301360000",
+        "2025-11-18": "3.241101190000"
+      },
+      "eventos": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "4.054497700000",
+          "cota_fim": "3.326304390000",
+          "retorno_pct": "-17.96013622106629879207971927"
+        }
+      ]
+    },
+    "6530": {
+      "nome": "CAIXA FIF ACOES INDEXA SETOR FINANCEIRO RESP LTDA",
+      "cnpj": "40209029000100",
+      "identidade": {
+        "cnpj_financeiro": "40209029000100",
+        "id_subclasse": null,
+        "tipo_fundo": "FI",
+        "tipo_classe": "Classes de Cotas de Fundos FIF"
+      },
+      "ancoras": {
+        "2026-11-17": "1406.321216000000",
+        "2026-11-16": "1415.519101000000",
+        "2026-10-30": "1375.366690000000",
+        "2025-12-31": "1455.296395000000",
+        "2025-11-18": "1430.450102000000"
+      },
+      "eventos": [
+        {
+          "base": "2026-10-02",
+          "fim": "2026-10-05",
+          "cota_base": "1741.421269000000",
+          "cota_fim": "1986.446856000000",
+          "retorno_pct": "14.07043725500747860683215300"
+        },
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "1952.430023000000",
+          "cota_fim": "1518.397499000000",
+          "retorno_pct": "-22.23037542380590610288930186"
+        }
+      ]
+    }
+  }
+}

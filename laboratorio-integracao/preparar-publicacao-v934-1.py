@@ -12,6 +12,7 @@ P7=runpy.run_path(str(LAB/"politica-saltos-v934-7.py"))
 P8=runpy.run_path(str(LAB/"politica-estruturado-v934-8.py"))
 P9=runpy.run_path(str(LAB/"politica-ancoras-v934-9.py"))
 P10=runpy.run_path(str(LAB/"politica-ancoras-v935.py"))
+P4=runpy.run_path(str(LAB/"politica-p4-v937-3.py"))
 def need(x,msg):
     if not x:raise ValueError(msg)
 def read(p):return json.loads(p.read_bytes())
@@ -93,7 +94,8 @@ allowed.update(P1["ROWS"]);need(len(allowed)==153 and not allowed.intersection(P
 allowed.update(P7["ROWS"]);need(len(allowed)==170 and not allowed.intersection(P8["ROWS"]),"Lote V934.7 divergente")
 allowed.update(P8["ROWS"]);need(len(allowed)==171 and not allowed.intersection(P9["ROWS"]),"Lote V934.8 divergente")
 allowed.update(P9["ROWS"]);need(len(allowed)==172 and not allowed.intersection(P10["ROWS"]),"Lote V934.9 divergente")
-allowed.update(P10["ROWS"]);need(len(allowed)==173,"Lote V935 divergente")
+allowed.update(P10["ROWS"]);need(len(allowed)==173 and not allowed.intersection(P4["ROWS"]),"Lote V935 divergente")
+allowed.update(P4["ROWS"]);need(len(allowed)==179,"Lote V937.3 divergente")
 def validate_transition(prior,candidate,report):
     old=get(prior);payload=get(candidate)
     oi=M["index"](old["registros"],"siico");ni=M["index"](payload["registros"],"siico")
@@ -121,7 +123,12 @@ def validate_transition(prior,candidate,report):
         need(effective is not None and row.get("autorizacao_v934_9")==p9proof,"Autorizacao V934.9 ausente/divergente "+s)
         effective,p10proof=P10["effective_old"](effective,z,report["run_origem"],report["tentativa"],report.get("sha256_payload_origem"))
         need(effective is not None and row.get("autorizacao_v935")==p10proof,"Autorizacao V935 ausente/divergente "+s)
-        if s in (P1["ROWS"].keys()|P7["ROWS"].keys()):
+        effective,p4proof=P4["effective_old"](effective,z,report["run_origem"],report["tentativa"],report.get("sha256_payload_origem"))
+        need(effective is not None and row.get("autorizacao_v937_3")==p4proof,"Autorizacao P4 ausente/divergente "+s)
+        if s in P4["ROWS"]:
+            expected=P4["events_for"](s,report["evidencias"]["inicio"],z["data_referencia_financeira"])
+            need(row.get("saltos_reconciliados")==expected,"Prova P4 ausente/divergente "+s)
+        elif s in (P1["ROWS"].keys()|P7["ROWS"].keys()):
             event=(P7 if s in P7["ROWS"] else P1)["event_for"](effective,z)
             need(event is not None,"Identidade do salto divergente "+s)
             confirmed=row.get("saltos_reconciliados")
