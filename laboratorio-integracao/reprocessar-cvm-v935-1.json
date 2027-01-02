@@ -59,5 +59,15 @@
     "homologado": false,
     "aplicar": false,
     "publicar": false
+  },
+  "recoleta_v937_9": {
+    "motivo": "Ingresso nominal ARX 7938, quatro ancoras exatas e divergencia datada corroborada pela ANBIMA, CDI integral e testes negativos; preservar demais gates",
+    "run_auditoria": 53319783374,
+    "run_teste_nominal": 53320270097,
+    "run_teste_integrado": 53320567087,
+    "commit_integrado": "5063946ce054dab58998079bd56dcc270fd0e009",
+    "homologado": false,
+    "aplicar": false,
+    "publicar": false
   }
 }
