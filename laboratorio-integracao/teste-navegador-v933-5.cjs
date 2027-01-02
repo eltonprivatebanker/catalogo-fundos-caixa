@@ -1,5 +1,16 @@
 const {chromium}=require("playwright");
 const assert=require("node:assert/strict");
+const {readFileSync}=require("node:fs");
+const {join}=require("node:path");
+const read=p=>JSON.parse(readFileSync(p,"utf8"));
+const dir=join(__dirname,"previa-seletiva-v933-4");
+const pointer=read(join(dir,"atual.json"));
+const payload=read(join(dir,pointer.pasta,"previa-dinamica-v932-9-5.json"));
+const sebrae=payload.registros.find(x=>x.siico==="5053");
+const ingresso=sebrae?.ingresso_v937_8;
+if(ingresso){assert.equal(ingresso.siico,"5053");assert.equal(ingresso.versao,"937.8");assert.equal(ingresso.referencia,sebrae.data_referencia_financeira);assert.ok(Number(sebrae.registro_fonte.cota_data_comum)>0);}
+const expectedFinancial=ingresso?205:204;
+assert.equal(payload.registros.filter(x=>x.data_referencia_financeira).length,expectedFinancial);
 (async()=>{
  const browser=await chromium.launch({headless:true});
  const context=await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:"block"});
@@ -16,7 +27,7 @@ const assert=require("node:assert/strict");
    const valid=comparSet.size;comparToggle(c,allRows[c]);const blocked=comparSet.size;comparSet.clear();comparUpdateBar();
    return {valid,blocked,dates:window.__V932_AUDIT__.dates,financial:window.__V932_AUDIT__.financial,version:document.getElementById("platformVersionV917").textContent};
   });
-  assert.equal(r.valid,2);assert.equal(r.blocked,2);assert.equal(r.financial,204);assert.ok(r.version.includes("933.5"));
+  assert.equal(r.valid,2);assert.equal(r.blocked,2);assert.equal(r.financial,expectedFinancial);assert.ok(r.version.includes("933.5"));
   await page.goto(url+"?teste=rank#rankings",{waitUntil:"domcontentloaded"});await ready();
   for(const d of r.dates){
    await page.locator("#v93295Notice select").selectOption(d);
