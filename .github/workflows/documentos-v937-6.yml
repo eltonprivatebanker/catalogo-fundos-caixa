@@ -1,0 +1,21 @@
+name: V937.6 - Consulta documental isolada
+on:
+  push:
+    branches: [teste-v937-6-revisoes-20270102]
+    paths: ['.github/workflows/documentos-v937-6.yml']
+permissions:
+  contents: read
+jobs:
+  documentos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python laboratorio-integracao/documentos-v937-6.py
+      - uses: actions/upload-artifact@v6
+        with:
+          name: documentos-v937-6
+          path: /tmp/documentos-v937-6.json
