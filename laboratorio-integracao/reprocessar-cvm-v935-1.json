@@ -79,5 +79,13 @@
     "homologado": false,
     "aplicar": false,
     "publicar": false
+  },
+  "recoleta_v939": {
+    "motivo": "Reconciliacao nominal em lote 13 fundos; apenas 7875 e 7978 autorizados experimentalmente por evidencia nominal; manter controles",
+    "run_teste": 53342593822,
+    "commit_integrado": "7bfd7b35049744c5cc423782573c62cdadb4d795",
+    "homologado": false,
+    "aplicar": false,
+    "publicar": false
   }
 }
