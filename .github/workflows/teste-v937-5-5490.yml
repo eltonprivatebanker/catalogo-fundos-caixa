@@ -1,0 +1,59 @@
+name: V937.5 - Teste isolado 5490 e documento 5842
+on:
+  push:
+    branches: [auditoria-v937-4-pendencias-20270102]
+    paths: ['.github/workflows/teste-v937-5-5490.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  auditar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Verificar origem e digest do artefato CVM
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/53245626900" > /tmp/run.json
+          jq -e --arg repo "$GITHUB_REPOSITORY" '.conclusion=="success" and .head_branch=="main" and .head_repository.full_name==$repo and .path==".github/workflows/atualizacao-v932-2.yml" and .run_attempt==1' /tmp/run.json >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/53245626900/artifacts?per_page=100" > /tmp/artifacts.json
+          jq -e '[.artifacts[]|select(.name=="auditoria-financeira-v932-5" and .expired==false and .id==18443568522 and .digest=="sha256:991c045cb8593203decb6d703b012ef75f96cd27146d3fb380e2d52a03363184")]|length==1' /tmp/artifacts.json >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18443568522/zip" > /tmp/source.zip
+          echo "991c045cb8593203decb6d703b012ef75f96cd27146d3fb380e2d52a03363184  /tmp/source.zip" | sha256sum -c -
+          mkdir -p /tmp/source
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          with ZipFile('/tmp/source.zip') as z:
+              for n in ('previa-dinamica-v932-9-5.json','manifesto-dinamico-v932-9-5.json','candidato.json','reconciliacao-cadastral-v932-9-2.json','auditoria.json','registro-v932-5.json'):
+                  assert z.namelist().count(n)==1 and z.getinfo(n).file_size<=20*1024*1024
+                  (Path('/tmp/source')/n).write_bytes(z.read(n))
+          PY
+      - name: Validar CVM, CDI e cinco ancoras do 5490
+        run: |
+          set -euo pipefail
+          python laboratorio-integracao/teste-v937-5-5490.py /tmp/source
+          git diff --exit-code
+      - name: Recuperar fato relevante do 5842 para revisao documental separada
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/doc5842
+          curl --fail --location --retry 2 --max-time 45 'https://sistemas.cvm.gov.br/docsrecebidos/20261203144914UP7a0ddb828922497f9471dfeff874a790.pdf' -o /tmp/doc5842/fato-relevante.pdf
+          test "$(head -c 4 /tmp/doc5842/fato-relevante.pdf)" = '%PDF'
+          sha256sum /tmp/doc5842/fato-relevante.pdf
+          pdftotext -layout /tmp/doc5842/fato-relevante.pdf /tmp/doc5842/fato-relevante.txt
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: documento-5842-v937-5
+          path: /tmp/doc5842/
+          if-no-files-found: warn
