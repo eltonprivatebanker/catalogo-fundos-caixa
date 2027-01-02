@@ -1,0 +1,50 @@
+name: V937.2 - Auditoria isolada de 40 pendencias
+on:
+  push:
+    branches: [auditoria-v937-2-pendencias-20270102]
+    paths: ['.github/workflows/auditoria-pendencias-v937-2.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  auditar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Verificar origem e digest do artefato CVM
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/53243252473" > /tmp/run.json
+          jq -e --arg repo "$GITHUB_REPOSITORY" '.conclusion=="success" and .head_branch=="main" and .head_repository.full_name==$repo and .path==".github/workflows/atualizacao-v932-2.yml" and .run_attempt==1' /tmp/run.json >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/53243252473/artifacts?per_page=100" > /tmp/artifacts.json
+          jq -e '[.artifacts[]|select(.name=="auditoria-financeira-v932-5" and .expired==false and .id==18443059310 and .digest=="sha256:2df8c9efd06a795910e77c3b32aa26918b931dbf98654abd73b46ff0e81d25eb")]|length==1' /tmp/artifacts.json >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18443059310/zip" > /tmp/source.zip
+          echo "2df8c9efd06a795910e77c3b32aa26918b931dbf98654abd73b46ff0e81d25eb  /tmp/source.zip" | sha256sum -c -
+          mkdir -p /tmp/source
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          with ZipFile('/tmp/source.zip') as z:
+              for n in ('previa-dinamica-v932-9-5.json','candidato.json','registro-v932-5.json'):
+                  assert z.namelist().count(n)==1 and z.getinfo(n).file_size<=20*1024*1024
+                  (Path('/tmp/source')/n).write_bytes(z.read(n))
+          PY
+      - name: Recoletar CVM e SGS 12, reproduzir e classificar sem publicar
+        run: |
+          set -euo pipefail
+          python -m py_compile laboratorio-integracao/auditoria-pendencias-v937-2.py
+          python laboratorio-integracao/auditoria-pendencias-v937-2.py /tmp/source /tmp/auditoria/pendencias-v937-2.json
+          git diff --exit-code
+      - uses: actions/upload-artifact@v6
+        with:
+          name: auditoria-pendencias-v937-2
+          path: /tmp/auditoria/pendencias-v937-2.json
+          if-no-files-found: error
