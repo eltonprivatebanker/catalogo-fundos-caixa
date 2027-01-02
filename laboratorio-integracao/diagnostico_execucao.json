@@ -1,23 +1,23 @@
 {
   "versao": 1,
-  "inicio": "2027-01-01T05:54:35.223946-03:00",
-  "fim": "2027-01-01T05:54:47.206108-03:00",
+  "inicio": "2027-01-02T05:29:56.953497-03:00",
+  "fim": "2027-01-02T05:30:04.234854-03:00",
   "estado": "falha",
   "homologado": false,
   "publicar": false,
   "etapas": [
     {
       "nome": "Coleta CVM",
-      "inicio": "2027-01-01T05:54:35.233548-03:00",
+      "inicio": "2027-01-02T05:29:56.967806-03:00",
       "estado": "falha",
       "erro": "Falhas na fonte: {'202701': '404 Client Error: Not Found for url: https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202701.zip'}",
-      "fim": "2027-01-01T05:54:47.204878-03:00"
+      "fim": "2027-01-02T05:30:04.233805-03:00"
     }
   ],
-  "run_id": "53115826983",
-  "commit_origem": "73a1c6da38401aa3cd3bf56f00bf8eb1765e15b6",
+  "run_id": "53272433229",
+  "commit_origem": "c165e5510d96d44044c56d796a6504cdbf7776e3",
   "sha256_caixa": "66d789ce812ebbbf33930cdde637527410f9430aae69abea16c86d7d19e0181f",
   "registros_caixa": 184,
   "erro": "Falhas na fonte: {'202701': '404 Client Error: Not Found for url: https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202701.zip'}",
-  "duracao_segundos": 11.98
+  "duracao_segundos": 7.28
 }
