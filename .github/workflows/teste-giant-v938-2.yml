@@ -1,0 +1,28 @@
+name: V938.2 - Teste isolado integracao GIANT
+on:
+  push:
+    branches: [integracao-v938-2-giant-20270102]
+    paths:
+      - 'laboratorio-integracao/politica-giant-v938-2.py'
+      - '.github/workflows/teste-giant-v938-2.yml'
+permissions:
+  contents: read
+jobs:
+  teste:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile laboratorio-integracao/{politica-giant-v938-2,ciclo-seletivo-v933-5,preparar-publicacao-v934-1}.py
+      - run: python laboratorio-integracao/politica-giant-v938-2.py
+      - uses: actions/upload-artifact@v6
+        with:
+          name: prova-giant-v938-2
+          path: prova-v938-2.json
+          if-no-files-found: error
