@@ -41,31 +41,80 @@ jobs:
             validatePreview(m,p,trust);testFinancialView(m,p,trust);
           }
           JS
-      - name: Testar desktop e mobile com mesma base e protecoes
-        env:
-          NODE_PATH: /tmp/v9341-browser/node_modules
+      - name: Restaurar cache de dependencias Playwright
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/ms-playwright
+          key: radar-pw-ubuntu24-${{ runner.arch }}-node22-1.58.2-v9392
+      - name: Instalar Playwright 1.58.2 (npm limitado)
+        timeout-minutes: 3
         run: |
           set -euo pipefail
-          npm install --prefix /tmp/v9341-browser playwright@1.58.2
-          /tmp/v9341-browser/node_modules/.bin/playwright install --with-deps chromium
+          echo "::notice::V939.2 inicio npm"
+          time timeout --kill-after=10s 120s npm install --prefix /tmp/radar-browser --prefer-offline --no-audit --no-fund --fetch-retries=2 --fetch-timeout=30000 --fetch-retry-mintimeout=1000 --fetch-retry-maxtimeout=5000 playwright@1.58.2
+          node -e 'if(require("/tmp/radar-browser/node_modules/playwright/package.json").version!=="1.58.2")process.exit(1)'
+      - name: Preparar Chromium e verificar inicializacao
+        timeout-minutes: 7
+        env:
+          PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: '30000'
+        run: |
+          set -euo pipefail
+          echo "::notice::V939.2 inicio Chromium"
+          time timeout --kill-after=10s 180s /tmp/radar-browser/node_modules/.bin/playwright install chromium
+          smoke() {
+            timeout --kill-after=5s 30s node -e 'const {chromium}=require("/tmp/radar-browser/node_modules/playwright");(async()=>{const b=await chromium.launch({headless:true});try{const p=await b.newPage();await p.setContent("<title>radar-ci</title>");if(await p.title()!=="radar-ci")throw Error("smoke");}finally{await b.close();}})().catch(e=>{console.error(e);process.exit(1)});'
+          }
+          if ! smoke; then
+            echo "::warning::Inicializacao Chromium falhou; verificar dependencias do sistema uma vez"
+            time timeout --kill-after=10s 120s /tmp/radar-browser/node_modules/.bin/playwright install-deps chromium
+            smoke
+          fi
+          echo "::notice::V939.2 Chromium validado"
+      - name: Testar desktop e mobile com mesma base e protecoes
+        timeout-minutes: 12
+        env:
+          NODE_PATH: /tmp/radar-browser/node_modules
+          DEBUG: pw:api
+        run: |
+          set -euo pipefail
+          echo "::notice::V939.2 inicio v9341"
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/v9341-http.log 2>&1 &
           server=$!
           trap 'kill "$server" || true' EXIT
-          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
-          node laboratorio-integracao/teste-publicacao-v934-1.cjs --skip-market-ui
+          ready=false
+          for i in {1..20}; do
+            kill -0 "$server"
+            if curl --max-time 3 -fsS http://127.0.0.1:8765/index.html -o /dev/null; then ready=true; break; fi
+            sleep 1
+          done
+          test "$ready" = true
+          time timeout --kill-after=15s 660s node laboratorio-integracao/teste-publicacao-v934-1.cjs --skip-market-ui
           mkdir -p /tmp/v9341
           cp -a laboratorio-integracao/publicacao-v934 /tmp/v9341/
+          echo "::notice::V939.2 fim v9341"
       - name: Regressao visual de mercado (independente da integridade financeira)
         continue-on-error: true
+        timeout-minutes: 9
         env:
-          NODE_PATH: /tmp/v9341-browser/node_modules
+          NODE_PATH: /tmp/radar-browser/node_modules
+          DEBUG: pw:api
         run: |
           set -euo pipefail
+          echo "::notice::V939.2 inicio v9341-market"
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/v9341-market-http.log 2>&1 &
           server=$!
           trap 'kill "$server" || true' EXIT
-          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
-          node laboratorio-integracao/teste-publicacao-v934-1.cjs
+          ready=false
+          for i in {1..20}; do
+            kill -0 "$server"
+            if curl --max-time 3 -fsS http://127.0.0.1:8765/index.html -o /dev/null; then ready=true; break; fi
+            sleep 1
+          done
+          test "$ready" = true
+          time timeout --kill-after=15s 480s node laboratorio-integracao/teste-publicacao-v934-1.cjs
+          echo "::notice::V939.2 fim v9341-market"
       - name: Promover somente ponteiros aprovados
         id: promote
         run: |

@@ -1,0 +1,236 @@
+name: V939.2 - Diagnostico de desempenho e integridade sem publicacao
+on:
+  push:
+    branches: [integracao-v939-2-desempenho-20270102]
+    paths:
+      - '.github/workflows/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnostico:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: e20c8be92d15528012e7d368778a6c1d179c012e
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verificar origem e recuperar artefato financeiro
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_RUN: ''
+          MANUAL_RUN: '53342773729'
+        run: |
+          set -euo pipefail
+          run="${EVENT_RUN:-${MANUAL_RUN:-}}"
+          if [ -z "$run" ]; then
+            # Push/manual sem ID: selecionar ultima auditoria financeira autentica,
+            # evitando a referencia estatica antiga e execucoes somente indicadores.
+            gh api "repos/$GITHUB_REPOSITORY/actions/workflows/atualizacao-v932-2.yml/runs?branch=main&status=success&per_page=30" > /tmp/cycle-runs.json
+            for candidate in $(jq -r '.workflow_runs[].id' /tmp/cycle-runs.json); do
+              gh api "repos/$GITHUB_REPOSITORY/actions/runs/$candidate/artifacts?per_page=100" > /tmp/cycle-artifacts.json
+              n=$(jq '[.artifacts[]|select(.name=="auditoria-financeira-v932-5" and .expired==false)]|length' /tmp/cycle-artifacts.json)
+              if [ "$n" = 1 ]; then run="$candidate"; break; fi
+            done
+            if [ -z "$run" ]; then echo "::warning::Nenhuma auditoria financeira recente disponivel"; echo "ready=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          fi
+          [[ "$run" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > /tmp/run.json
+          jq -e --arg repo "$GITHUB_REPOSITORY" '.conclusion=="success" and .head_branch=="main" and .head_repository.full_name==$repo and .path==".github/workflows/atualizacao-v932-2.yml"' /tmp/run.json >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" > /tmp/artifacts.json
+          n=$(jq '[.artifacts[]|select(.name=="auditoria-financeira-v932-5" and .expired==false)]|length' /tmp/artifacts.json)
+          if [ "$n" = 0 ]; then echo "ready=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          test "$n" = 1
+          id=$(jq -r '.artifacts[]|select(.name=="auditoria-financeira-v932-5" and .expired==false)|.id' /tmp/artifacts.json)
+          digest=$(jq -r '.artifacts[]|select(.name=="auditoria-financeira-v932-5" and .expired==false)|.digest' /tmp/artifacts.json)
+          [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > /tmp/source.zip
+          echo "${digest#sha256:}  /tmp/source.zip" | sha256sum -c -
+          mkdir -p /tmp/source /tmp/piloto
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          with ZipFile('/tmp/source.zip') as z:
+              for n in ('manifesto-dinamico-v932-9-5.json','previa-dinamica-v932-9-5.json','registro-v932-5.json','candidato.json','reconciliacao-cadastral-v932-9-2.json','auditoria.json'):
+                  assert z.namelist().count(n)==1 and z.getinfo(n).file_size<=20*1024*1024
+                  (Path('/tmp/source')/n).write_bytes(z.read(n))
+          PY
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "attempt=$(jq -r .run_attempt /tmp/run.json)" >> "$GITHUB_OUTPUT"
+      - name: Compor ciclo seletivo e validar modelos
+        if: steps.source.outputs.ready == 'true'
+        env:
+          RUN_ID: ${{ steps.source.outputs.run }}
+          ATTEMPT: ${{ steps.source.outputs.attempt }}
+        run: |
+          set -euo pipefail
+          python -m py_compile laboratorio-integracao/ciclo-seletivo-v933-5.py laboratorio-integracao/montar-previa-v933-5.py laboratorio-integracao/reconciliacao-ids-ancoras-v935-1.py
+          python laboratorio-integracao/reconciliacao-ids-ancoras-v935-1.py
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs';
+          import {validatePreview} from './laboratorio-integracao/carregador-dinamico-v932-9-5.mjs';
+          const r=p=>JSON.parse(readFileSync(p,'utf8'));
+          const m=r('/tmp/source/manifesto-dinamico-v932-9-5.json'),p=r('/tmp/source/previa-dinamica-v932-9-5.json');
+          validatePreview(m,p,{referenceDate:'2026-12-08',publicHash:'e53bd45e643ccc934b3393753a67f4fe78ff9739e6612fa0640a26ececb99267',assetHash:'62b374977d3899ef64726eaefebb28cded24d244631ab880b623cfc9ad871bd9',total:210});
+          JS
+          python laboratorio-integracao/ciclo-seletivo-v933-5.py /tmp/source /tmp/piloto "$RUN_ID" "$ATTEMPT"
+          python laboratorio-integracao/montar-previa-v933-5.py /tmp/piloto
+          cp -a /tmp/piloto/. .
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          import {validatePreview} from './laboratorio-integracao/carregador-dinamico-v932-9-5.mjs';
+          import {testFinancialView} from './laboratorio-integracao/modelo-interface-financeira-v932-9-5.mjs';
+          const base='laboratorio-integracao/previa-seletiva-v933-4/';
+          for(const name of ['atual.json','reserva.json']){
+           const t=JSON.parse(readFileSync(base+name)),mb=readFileSync(base+t.pasta+'/manifesto-dinamico-v932-9-5.json'),pb=readFileSync(base+t.pasta+'/previa-dinamica-v932-9-5.json');
+           const hash=b=>createHash('sha256').update(b).digest('hex');
+           if(hash(mb)!==t.sha256_manifesto||hash(pb)!==t.sha256_payload)throw Error('Hash divergente');
+           const m=JSON.parse(mb),p=JSON.parse(pb),trust={referenceDate:t.referencia_publica,publicHash:t.sha256_referencia_publica,assetHash:t.sha256_asset,total:210};
+           validatePreview(m,p,trust);testFinancialView(m,p,trust);
+          }
+          JS
+      - name: Restaurar cache de dependencias Playwright
+        if: steps.source.outputs.ready == 'true'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/ms-playwright
+          key: radar-pw-ubuntu24-${{ runner.arch }}-node22-1.58.2-v9392
+      - name: Instalar Playwright 1.58.2 (npm limitado)
+        if: steps.source.outputs.ready == 'true'
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          echo "::notice::V939.2 inicio npm"
+          time timeout --kill-after=10s 120s npm install --prefix /tmp/radar-browser --prefer-offline --no-audit --no-fund --fetch-retries=2 --fetch-timeout=30000 --fetch-retry-mintimeout=1000 --fetch-retry-maxtimeout=5000 playwright@1.58.2
+          node -e 'if(require("/tmp/radar-browser/node_modules/playwright/package.json").version!=="1.58.2")process.exit(1)'
+      - name: Preparar Chromium e verificar inicializacao
+        if: steps.source.outputs.ready == 'true'
+        timeout-minutes: 7
+        env:
+          PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: '30000'
+        run: |
+          set -euo pipefail
+          echo "::notice::V939.2 inicio Chromium"
+          time timeout --kill-after=10s 180s /tmp/radar-browser/node_modules/.bin/playwright install chromium
+          smoke() {
+            timeout --kill-after=5s 30s node -e 'const {chromium}=require("/tmp/radar-browser/node_modules/playwright");(async()=>{const b=await chromium.launch({headless:true});try{const p=await b.newPage();await p.setContent("<title>radar-ci</title>");if(await p.title()!=="radar-ci")throw Error("smoke");}finally{await b.close();}})().catch(e=>{console.error(e);process.exit(1)});'
+          }
+          if ! smoke; then
+            echo "::warning::Inicializacao Chromium falhou; verificar dependencias do sistema uma vez"
+            time timeout --kill-after=10s 120s /tmp/radar-browser/node_modules/.bin/playwright install-deps chromium
+            smoke
+          fi
+          echo "::notice::V939.2 Chromium validado"
+      - name: Testar navegador desktop, comparacao, rankings e reserva
+        if: steps.source.outputs.ready == 'true'
+        timeout-minutes: 9
+        env:
+          NODE_PATH: /tmp/radar-browser/node_modules
+          DEBUG: pw:api
+        run: |
+          set -euo pipefail
+          echo "::notice::V939.2 inicio v9335"
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/v9335-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          ready=false
+          for i in {1..20}; do
+            kill -0 "$server"
+            if curl --max-time 3 -fsS http://127.0.0.1:8765/previa-financeira-v933-5.html -o /dev/null; then ready=true; break; fi
+            sleep 1
+          done
+          test "$ready" = true
+          time timeout --kill-after=15s 480s node laboratorio-integracao/teste-navegador-v933-5.cjs
+          echo "::notice::V939.2 fim v9335"
+      - name: Preparar e validar ponteiro publico separado
+        run: |
+          set -euo pipefail
+          node --check publicacao-seletiva-v934-1.js
+          python laboratorio-integracao/preparar-publicacao-v934-1.py
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs';
+          import {validatePreview} from './laboratorio-integracao/carregador-dinamico-v932-9-5.mjs';
+          import {testFinancialView} from './laboratorio-integracao/modelo-interface-financeira-v932-9-5.mjs';
+          const read=p=>JSON.parse(readFileSync(p));
+          for(const name of ['atual.json','reserva.json']){
+            const t=read('laboratorio-integracao/publicacao-v934/'+name),base='laboratorio-integracao/previa-seletiva-v933-4/'+t.pasta+'/';
+            const m=read(base+'manifesto-dinamico-v932-9-5.json'),p=read(base+'previa-dinamica-v932-9-5.json'),trust={referenceDate:t.referencia_publica,publicHash:t.sha256_referencia_publica,assetHash:t.sha256_asset,total:210};
+            validatePreview(m,p,trust);testFinancialView(m,p,trust);
+          }
+          JS
+      - name: Testar desktop e mobile com mesma base e protecoes
+        timeout-minutes: 12
+        env:
+          NODE_PATH: /tmp/radar-browser/node_modules
+          DEBUG: pw:api
+        run: |
+          set -euo pipefail
+          echo "::notice::V939.2 inicio v9341"
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/v9341-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          ready=false
+          for i in {1..20}; do
+            kill -0 "$server"
+            if curl --max-time 3 -fsS http://127.0.0.1:8765/index.html -o /dev/null; then ready=true; break; fi
+            sleep 1
+          done
+          test "$ready" = true
+          time timeout --kill-after=15s 660s node laboratorio-integracao/teste-publicacao-v934-1.cjs --skip-market-ui
+          mkdir -p /tmp/v9341
+          cp -a laboratorio-integracao/publicacao-v934 /tmp/v9341/
+          echo "::notice::V939.2 fim v9341"
+      - name: Regressao visual de mercado (independente da integridade financeira)
+        continue-on-error: true
+        timeout-minutes: 9
+        env:
+          NODE_PATH: /tmp/radar-browser/node_modules
+          DEBUG: pw:api
+        run: |
+          set -euo pipefail
+          echo "::notice::V939.2 inicio v9341-market"
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/v9341-market-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          ready=false
+          for i in {1..20}; do
+            kill -0 "$server"
+            if curl --max-time 3 -fsS http://127.0.0.1:8765/index.html -o /dev/null; then ready=true; break; fi
+            sleep 1
+          done
+          test "$ready" = true
+          time timeout --kill-after=15s 480s node laboratorio-integracao/teste-publicacao-v934-1.cjs
+          echo "::notice::V939.2 fim v9341-market"
+      - name: Verificar candidato sem alterar repositorio
+        if: steps.source.outputs.ready == 'true'
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path("laboratorio-integracao/publicacao-v934/atual.json").read_text())
+          assert p["resumo"]["datas_financeiras"]["2026-12-30"]>=185
+          assert p["homologado"] is p["aplicar"] is p["publicar"] is False
+          print("V939.2 candidato validado sem publicacao", p["resumo"])
+          PY
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: v939-2-diagnostico
+          path: |
+            /tmp/v9335-http.log
+            /tmp/v9341-http.log
+            /tmp/v9341-market-http.log
+            /tmp/piloto/laboratorio-integracao/previa-seletiva-v933-4/ultimo-ciclo-v933-5.json
+          if-no-files-found: ignore
