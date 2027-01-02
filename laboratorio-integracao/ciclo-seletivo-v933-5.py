@@ -156,6 +156,7 @@ def verify_series(old,new,series,rates):
     if any(d not in quotes for d in rates if min(quotes)<=d<=end) or any(d not in rates for d in quotes):return "lacuna_ou_data_extra"
     why,_=historical_policy(old["siico"])["historical_check"](old,new,quotes)
     if why:return why
+    if old["siico"] in P9["ROWS"] and not P9["verify_pinned_anchors"](new,quotes):return "ancora_nominal_recoleta_divergente"
     anchors=new["registro_fonte"]["asset"]["ancoras"]
     exact={x["data"] for x in anchors if x["status"]=="exata" and iso(x["data"]) in quotes and quotes[iso(x["data"])]==Decimal(x["asset"])}
     if len(exact)<2 or any((x["status"]=="divergente" and not (P9["anchor_allowed"](old,new,x,quotes) or P10["anchor_allowed"](old,new,x,quotes))) or (x["status"]=="exata" and x["data"] not in exact) for x in anchors):return "ancoras_asset_divergentes"

@@ -24,10 +24,24 @@ def verify_archive():
 def source_ok(run,attempt,source_hash):
     o=POLICY["origem"]
     return (run,attempt)>=(o["run"],o["tentativa"]) and isinstance(source_hash,str) and re.fullmatch(r"[a-f0-9]{64}",source_hash) and ((run,attempt)!=(o["run"],o["tentativa"]) or source_hash==o["sha256_payload"])
+# V937.5: the daily raw source can roll its collection window forward.
+# The only permitted alternate representation is the already pinned 18/11/2025
+# anchor missing from the short window; the full independent collection MUST
+# reproduce its value. The original source row is retained without rewriting.
+def anchor_variant(anchors):
+    if anchors==POLICY["ancoras"]:return "original"
+    alt=copy.deepcopy(POLICY["ancoras"])
+    need(alt[-1]=={"data":"2025-11-18","asset":"5.04883684","cvm":"5.048836840000","status":"exata"},"Ancora nominal divergente")
+    alt[-1]["cvm"]=None;alt[-1]["status"]="sem_cvm_mesma_data"
+    return "janela_curta" if anchors==alt else None
+def verify_pinned_anchors(new,quotes):
+    if new["siico"]!=S:return True
+    if not valid(new):return False
+    return all(quotes.get(date.fromisoformat(a["data"]))==Decimal(a["cvm"]) for a in POLICY["ancoras"])
 def valid(n):
     if not n or n.get("siico")!=S or n.get("reconciliacao_ancora_v934_9")!=E:return False
     z=n["registro_fonte"]
-    return (n["estado"]=="avanco_simulado" and z["cnpj_caixa"]=="03737200000110" and z["nome_caixa"]==POLICY["nome"] and z["candidato"]==POLICY["identidade_anterior"] and IDS["compatible_proposal"](n["identidade_proposta"],POLICY["identidade_proposta"]) and z["asset"]["ancoras"]==POLICY["ancoras"] and n["data_referencia_financeira"]==n["data_snapshot_origem"]==z["financeiro"]["ultima_cota"]["data"] and z["financeiro"]["ultima_cota"]["cota"]==z["cota_data_comum"] and n["cota_publica_reproduzida"]==POLICY["cota_publica"] and all(x.get(k) is False for k in ("homologado","publicar","aplicar") for x in (n,z)))
+    return (n["estado"]=="avanco_simulado" and z["cnpj_caixa"]=="03737200000110" and z["nome_caixa"]==POLICY["nome"] and z["candidato"]==POLICY["identidade_anterior"] and IDS["compatible_proposal"](n["identidade_proposta"],POLICY["identidade_proposta"]) and anchor_variant(z["asset"]["ancoras"]) is not None and n["data_referencia_financeira"]==n["data_snapshot_origem"]==z["financeiro"]["ultima_cota"]["data"] and z["financeiro"]["ultima_cota"]["cota"]==z["cota_data_comum"] and n["cota_publica_reproduzida"]==POLICY["cota_publica"] and all(x.get(k) is False for k in ("homologado","publicar","aplicar") for x in (n,z)))
 def candidate(old,preserved,source,run,attempt,source_hash):
     if old["siico"]!=S:return None
     try:
@@ -38,7 +52,9 @@ def candidate(old,preserved,source,run,attempt,source_hash):
         if len(zz)!=1 or len(rr)!=1:return None
         z=zz[0];r=rr[0];ref=raw["data_referencia"]
         if not all(x.get(k) is False for k in ("homologado","publicar","aplicar") for x in (raw,rec,r,z)):return None
-        if r["status"]!="revisao_financeira" or not r["evidencia_revalidada"] or r["ancoras_exatas_distintas"]!=4 or r["ancoras_divergentes"]!=1 or r["data_cota"]!=ref or r["identidade_anterior"]!=POLICY["identidade_anterior"] or not IDS["compatible_proposal"](r["identidade_proposta"],POLICY["identidade_proposta"]):return None
+        variant=anchor_variant(z["asset"]["ancoras"])
+        if variant is None or (variant=="janela_curta" and old["identidade_proposta"] is None):return None
+        if r["status"]!="revisao_financeira" or not r["evidencia_revalidada"] or r["ancoras_exatas_distintas"]!=(3 if variant=="janela_curta" else 4) or r["ancoras_divergentes"]!=1 or r["data_cota"]!=ref or r["identidade_anterior"]!=POLICY["identidade_anterior"] or not IDS["compatible_proposal"](r["identidade_proposta"],POLICY["identidade_proposta"]):return None
         # Entrada inicial continua vinculada aos hashes e IDs autorizados.
         # Recorrencia: so renumerar IDs se o cadastro CVM atual comprovar a identidade.
         if r["identidade_proposta"]!=POLICY["identidade_proposta"]:
