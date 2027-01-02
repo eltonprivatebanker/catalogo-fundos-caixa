@@ -40,8 +40,10 @@ def identity(cad):
     need(cl["denominacao_social"]==f["denominacao_social"]==LEGAL and f["tipo_fundo"]=="FI" and cl["tipo_classe"]=="Classes de Cotas de Fundos FIF","Natureza ou nome divergente")
     need(all(str(x).isdigit() and int(x)>0 for x in (cl["id_registro_fundo"],cl["id_registro_classe"])),"ID invalido")
     return {"cnpj_financeiro":CNPJ,"id_registro_fundo":cl["id_registro_fundo"],"id_registro_classe":cl["id_registro_classe"],"id_subclasse":None,"tipo_fundo":"FI","tipo_classe":cl["tipo_classe"]}
-def candidate(old,base,cad,obs,rates,ev,C,ref):
-    need(h(old)==OLD_HASH and old["siico"]==S and locked(old) and locked(old["registro_fonte"]),"Linha anterior divergente")
+def candidate(old,base,cad,obs,rates,ev,C,ref,cohort=None):
+    first=h(old)==OLD_HASH
+    need((first or valid(old)) and old["siico"]==S and locked(old) and locked(old["registro_fonte"]),"Linha anterior divergente")
+    need((first and ref=="2026-12-30") or (not first and ref>old["data_referencia_financeira"]),"Ingresso ou recorrencia fora da referencia autorizada")
     need(base["sha256_asset"]==ASSET_HASH and len([r for r in base["registros"] if r["registro_fonte"]["cnpj_caixa"]==CNPJ])==1,"Asset/identidade duplicada")
     ident=identity(cad)
     end=date.fromisoformat(ref);start=date(2025,11,4)
@@ -62,13 +64,44 @@ def candidate(old,base,cad,obs,rates,ev,C,ref):
     z["rentabilidades"]={}
     for p in C["PERIODS"]:
         got=C["R"]["compute"](q,rates,end,p);need(got["status"]=="calculado_preliminar","Periodo indisponivel "+p)
-        peers=[g for g in base["grupos_comparaveis"] if g["periodo"]==p and g["fim"]==ref]
+        peers=[g for g in (cohort or base)["grupos_comparaveis"] if g["periodo"]==p and g["fim"]==ref]
         need(len(peers)==1,"Sem grupo de comparacao "+p);g=peers[0]
         need(g["base"]==got["base"] and g["dias_cdi"]==got["dias_cdi"] and abs(Decimal(g["cdi_pct"])-Decimal(got["cdi_pct"]))<Decimal("0.0000001"),"CDI/intervalo divergente "+p)
         got["cdi_pct"]=g["cdi_pct"];got["percentual_cdi"]=str(Decimal(got["retorno_pct"])/Decimal(got["cdi_pct"])*100)
         z["rentabilidades"][p]=got
-    proof={"versao":"937.8","siico":S,"sha256_anterior":OLD_HASH,"identidade":ident,"sha256_cadastro":cad["fonte"]["sha256"],"sha256_cdi":ev["fonte_cdi"]["sha256"],"ancoras":ANCHORS,"dias":len(q),"referencia":ref,"sem_cota_anterior":True,**FLAGS}
+    proof={"versao":"937.8","siico":S,"sha256_anterior":h(old),"identidade":ident,"sha256_cadastro":cad["fonte"]["sha256"],"sha256_cdi":ev["fonte_cdi"]["sha256"],"ancoras":ANCHORS,"dias":len(q),"referencia":ref,"sem_cota_anterior":first,**FLAGS}
     return {**old,"estado":"avanco_simulado","motivo":None,"data_snapshot_origem":ref,"data_referencia_financeira":ref,"identidade_proposta":ident,"registro_fonte":z,"ingresso_v937_8":proof}
+APPROVED="1ec59d12a0087d9d828e6f2fb2d2978333ecac1c7140c14229d47186d5e43f37"
+def valid(n):
+    try:
+        f=n["registro_fonte"];p=n["ingresso_v937_8"];i=p["identidade"]
+        return (n["siico"]==S and f["codigo_siico"]==S and f["cnpj_caixa"]==CNPJ and f["nome_caixa"]==NAME and locked(n) and locked(f) and locked(p)
+          and n["estado"]=="avanco_simulado" and n["motivo"] is None and n["cota_publica_reproduzida"] is None and p["versao"]=="937.8" and p["siico"]==S and p["ancoras"]==ANCHORS
+          and p["referencia"]==n["data_referencia_financeira"]==n["data_snapshot_origem"]==f["financeiro"]["ultima_cota"]["data"] and Decimal(f["cota_data_comum"])==Decimal(f["financeiro"]["ultima_cota"]["cota"])>0
+          and f["candidato"]==n["identidade_proposta"]==i and i["cnpj_financeiro"]==CNPJ and i["id_subclasse"] is None and i["tipo_fundo"]=="FI" and i["tipo_classe"]=="Classes de Cotas de Fundos FIF"
+          and all(f["rentabilidades"][k]["status"]=="calculado_preliminar" and f["rentabilidades"][k]["fim"]==p["referencia"] for k in ("dia","mes","ano","12m")))
+    except (KeyError,TypeError,ValueError,ArithmeticError):return False
+def verify_transition(old,new,proof,cad,ev):
+    need(valid(new) and new["ingresso_v937_8"]==proof and proof["sha256_anterior"]==h(old),"Prova nominal divergente")
+    need(identity(cad)==new["identidade_proposta"] and proof["sha256_cadastro"]==cad["fonte"]["sha256"] and proof["sha256_cdi"]==ev["fonte_cdi"]["sha256"] and bool(ev["fontes_cvm"]),"Fonte da prova divergente")
+    if h(old)==OLD_HASH:
+        need(proof["sem_cota_anterior"] is True and h(new)==APPROVED,"Ingresso diferente do teste integral autorizado")
+    else:
+        need(valid(old) and proof["sem_cota_anterior"] is False and new["data_referencia_financeira"]>old["data_referencia_financeira"],"Recorrencia invalida")
+    return True
+def prepare(old,base,src,raw,C):
+    ref=raw["data_referencia"]
+    if old["data_referencia_financeira"] and ref<=old["data_referencia_financeira"]:return None
+    need(raw["sha256_asset"]==ASSET_HASH and locked(raw),"Origem comercial divergente")
+    cad=registry(C["R"]);ident=identity(cad)
+    target={"siico":S,"data_referencia_financeira":ref,"registro_fonte":{"candidato":ident,"rentabilidades":{}}}
+    obs,rates,ev=C["collect"]([(old,target)])
+    n=candidate(old,base,cad,obs[S],rates,ev,C,ref,cohort=src)
+    if old["data_referencia_financeira"]:
+        need(C["screen"](old,n,True) is None and C["verify_series"](old,n,obs[S],rates) is None,"Recorrencia nao reproduzida")
+    verify_transition(old,n,n["ingresso_v937_8"],cad,ev)
+    return n,{"cadastro":cad,"coleta":ev}
+
 def main():
     C=runpy.run_path(str(ROOT/"ciclo-seletivo-v933-5.py"))
     ptr=C["read"](ROOT/"publicacao-v934/atual.json");base=C["checked_pointer"](ptr)
