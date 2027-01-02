@@ -2,38 +2,360 @@
   "base_ciclo": "publicacao_vigente",
   "sha256_previa_anterior": "808758456637879ef3aded71ef70eb732637ea5feeebbb807dd58b7ce5e377c2",
   "reconciliacao_publicacao": false,
-  "sha256_payload_origem": "437c00a81e25bd6e867fa2640469c40a21737d74e309f45578a192775032f1cf",
+  "sha256_payload_origem": "cde18d6ee01db2a88a5ccf72467a1928ceefd7261d6fdecd46f59042bf8b2770",
   "sha256_payload_anterior": "808758456637879ef3aded71ef70eb732637ea5feeebbb807dd58b7ce5e377c2",
-  "sha256_payload_candidato": "808758456637879ef3aded71ef70eb732637ea5feeebbb807dd58b7ce5e377c2",
+  "sha256_payload_candidato": "639225bb1cf33d8130b5b6ba247af737aad42e7f25eb73e32eaa5921cf96e8eb",
   "verificacao_series": {
-    "executados": 0,
-    "aprovados": 0,
+    "executados": 1,
+    "aprovados": 1,
     "aliases_elegiveis": 13,
     "aliases_executados": 0,
     "aliases_aprovados": 0
   },
   "versao": "933.5",
-  "run_origem": 53309547198,
+  "run_origem": 53320855664,
   "tentativa": 1,
-  "verificado_em": "2027-01-02T15:56:23.751652+00:00",
-  "atualizados": 0,
-  "preservados": 210,
+  "verificado_em": "2027-01-02T15:58:58.885623+00:00",
+  "atualizados": 1,
+  "preservados": 209,
   "lote_elegivel": 181,
   "datas_financeiras": {
-    "2026-12-30": 180,
+    "2026-12-30": 181,
     "2026-12-08": 25,
-    "sem_cota": 5
+    "sem_cota": 4
   },
   "decisoes": {
     "sem_avanco": 180,
     "fora_lote_P3": 29,
-    "ingresso_nominal_pendente": 1
+    "atualizado": 1
   },
   "erro_fonte": null,
-  "evidencias": {},
+  "evidencias": {
+    "calendario": {
+      "observadas": 288,
+      "esperadas_ajustadas": 288,
+      "extras_documentadas": [
+        "2025-12-24",
+        "2025-12-31",
+        "2026-12-24"
+      ],
+      "evidencias_extras": {
+        "2025-12-24": {
+          "url": "https://arquivos.b3.com.br/bdi/download/bdi/2025-12-24/BDI_02_20251224.pdf",
+          "pagina": 1,
+          "taxa_aa": "14.90",
+          "fator_diario_publicado": "1.000551"
+        },
+        "2025-12-31": {
+          "url": "https://arquivos.b3.com.br/bdi/download/bdi/2025-12-31/BDI_02_20251231.pdf",
+          "pagina": 1,
+          "taxa_aa": "14.90",
+          "fator_diario_publicado": "1.000551"
+        },
+        "2026-12-24": {
+          "url": "https://www.b3.com.br/?trk=test",
+          "taxa_aa": "13.65",
+          "origem": "painel oficial Taxa DI B3 (consulta indexada em 29/12/2026)"
+        }
+      },
+      "fonte": "SGS 12 + calendario B3 de referencia",
+      "fonte_calendario_2027": "https://www.b3.com.br/data/files/30/44/54/98/ECAE1A108E6A2C1AAC094EA8/OC%20057-2026-VNC%20CALENDARIO%20DE%20FERIADOS%20EM%202027%20E%20FUNCIONAMENTO%20DA%20B3%20EM%2010022027%20QUARTAFEIRA%20DE%20CINZAS_PT.pdf"
+    },
+    "fonte_cdi": {
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?formato=json&dataInicial=04%2F11%2F2025&dataFinal=30%2F12%2F2026",
+      "sha256": "aa32a0c236163d06b997f28987a2d0e6f2f93283bec4360d0cf7c377d98403b9",
+      "bytes": 11809,
+      "observacoes": 288,
+      "unidade": "% a.d."
+    },
+    "fontes_cvm": [
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202511.zip",
+        "sha256": "4b67be52107576e0d8c51bf5018264eb89e815b4c28207785b0c3254ec3b83cb",
+        "last_modified": "Sat, 31 Oct 2026 09:24:51 GMT",
+        "bytes": 10343806
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202512.zip",
+        "sha256": "415363652777dd833ac1060429b4ad8f8f25acff98013477764996ff2fa7012b",
+        "last_modified": "Sat, 28 Nov 2026 09:24:48 GMT",
+        "bytes": 11937340
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202601.zip",
+        "sha256": "05be96eb1648909ac54ddc24cbfdca7cd4610c915eec819020fcaafed8ac1734",
+        "last_modified": "Sat, 26 Dec 2026 09:23:28 GMT",
+        "bytes": 11474246
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202602.zip",
+        "sha256": "ee70fd4f72903ee334cce15a52e6569fd8cc08d6a5aaec3657e1d8537902476a",
+        "last_modified": "Sat, 02 Jan 2027 09:23:30 GMT",
+        "bytes": 9941390
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202603.zip",
+        "sha256": "e31a7ed5cca3987b7550d6c3fc6d4978c163bea72d7d18f23d641a7aeaad7000",
+        "last_modified": "Sat, 02 Jan 2027 09:21:20 GMT",
+        "bytes": 12157109
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202604.zip",
+        "sha256": "10472deee24d0a5c353ee829f6a72579ec5229c9b3a9b3c85f272f98e4a6d637",
+        "last_modified": "Sat, 02 Jan 2027 09:18:49 GMT",
+        "bytes": 11063598
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202605.zip",
+        "sha256": "3bd7c36143149dcfbef089600f9c8f002b18e5807bca1fdce025be3920f7e57a",
+        "last_modified": "Sat, 02 Jan 2027 09:16:27 GMT",
+        "bytes": 11073265
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202606.zip",
+        "sha256": "263901045d4d32f79355522c6349a4bd1dfdb529a17b34d79b202c983c986bc9",
+        "last_modified": "Sat, 02 Jan 2027 09:14:06 GMT",
+        "bytes": 11633044
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202607.zip",
+        "sha256": "930b154918f872f8a753678b21865584294ae690441d1ad4a5d2c35930c56ab2",
+        "last_modified": "Sat, 02 Jan 2027 09:11:38 GMT",
+        "bytes": 12657581
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202608.zip",
+        "sha256": "cdbcd4754aab71f2560493c328108f6adda14c9d7499e0a21c9ea9cf73507408",
+        "last_modified": "Sat, 02 Jan 2027 09:09:17 GMT",
+        "bytes": 11619546
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202609.zip",
+        "sha256": "38442f30d87b549000bf79fb7cbd6753e39bc356690d88f2e55299935dafae05",
+        "last_modified": "Sat, 02 Jan 2027 09:07:12 GMT",
+        "bytes": 11640512
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202610.zip",
+        "sha256": "e866a39a9480e65c4a506c198abce8c0b56237ec18de46e34d1c3cb715383759",
+        "last_modified": "Sat, 02 Jan 2027 09:05:09 GMT",
+        "bytes": 11798979
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202611.zip",
+        "sha256": "a12aabc4917106f185f75fc64f486c00451835ba723ec58eddc20ee916e1f0b3",
+        "last_modified": "Sat, 02 Jan 2027 09:02:44 GMT",
+        "bytes": 10658990
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202612.zip",
+        "sha256": "2bf7abed987e7d49629e5b5ca7e6e29e5e49cc1705006d0d501a13599c16491b",
+        "last_modified": "Sat, 02 Jan 2027 03:51:41 GMT",
+        "bytes": 11431793
+      }
+    ],
+    "inicio": "2025-11-04",
+    "fim": "2026-12-30"
+  },
   "evidencias_ingresso_v937_8": null,
   "erro_ingresso_v937_8": null,
-  "evidencias_ingresso_v937_9": null,
+  "evidencias_ingresso_v937_9": {
+    "cadastro": {
+      "fundos": [
+        {
+          "id_registro_fundo": "84591",
+          "cnpj_fundo": "60138811000185",
+          "codigo_cvm": "565857",
+          "data_registro": "2025-03-28",
+          "data_constituicao": "2025-03-28",
+          "tipo_fundo": "FI",
+          "denominacao_social": "CAIXA EXPERT ARX IPCA DEBÊNTURES INCENTIVADAS FIC DE CLASSE DE FIF - INC EM INFRA RF CRÉD PRIV - RL",
+          "data_cancelamento": "",
+          "situacao": "Em Funcionamento Normal",
+          "data_inicio_situacao": "2025-07-01",
+          "data_adaptacao_rcvm175": "2025-03-28",
+          "data_inicio_exercicio_social": "2027-01-01",
+          "data_fim_exercicio_social": "2027-12-31",
+          "patrimonio_liquido": "",
+          "data_patrimonio_liquido": "",
+          "diretor": "RICARDO TROES",
+          "cnpj_administrador": "00360305000104",
+          "administrador": "CAIXA ECONOMICA FEDERAL",
+          "tipo_pessoa_gestor": "PJ",
+          "cpf_cnpj_gestor": "42040639000140",
+          "gestor": "CAIXA DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS S.A."
+        }
+      ],
+      "classes": [
+        {
+          "id_registro_fundo": "84591",
+          "id_registro_classe": "21704",
+          "cnpj_classe": "60138811000185",
+          "codigo_cvm": "134740",
+          "data_registro": "2025-03-28",
+          "data_constituicao": "2025-03-28",
+          "data_inicio": "2025-03-28",
+          "tipo_classe": "Classes de Cotas de Fundos FIF",
+          "denominacao_social": "CAIXA EXPERT ARX IPCA DEBÊNTURES INCENTIVADAS FIC DE CLASSE DE FIF - INC EM INFRA RF CRÉD PRIV - RL",
+          "situacao": "Em Funcionamento Normal",
+          "data_inicio_situacao": "2025-07-01",
+          "classificacao": "Renda Fixa",
+          "indicador_desempenho": "Índice de Mercado Andima NTN-B até 5 anos",
+          "classe_cotas": "S",
+          "classificacao_anbima": "Renda Fixa Duração Livre Crédito Livre",
+          "tributacao_longo_prazo": "N/A",
+          "entidade_investimento": "",
+          "permitido_aplicacao_cemporcento_exterior": "N",
+          "classe_esg": "N",
+          "forma_condominio": "Aberto",
+          "exclusivo": "N",
+          "publico_alvo": "Público Geral",
+          "patrimonio_liquido": "150769189.67",
+          "data_patrimonio_liquido": "2026-12-28",
+          "cnpj_auditor": "49928567000111",
+          "auditor": "DELOITTE TOUCHE TOHMATSU AUDITORES INDEPENDENTES LTDA.",
+          "cnpj_custodiante": "00360305000104",
+          "custodiante": "CAIXA ECONOMICA FEDERAL",
+          "cnpj_controlador": "00360305000104",
+          "controlador": "CAIXA ECONOMICA FEDERAL"
+        }
+      ],
+      "subclasses": [],
+      "fonte": {
+        "url": "https://dados.cvm.gov.br/dados/FI/CAD/DADOS/registro_fundo_classe.zip",
+        "sha256": "aaa663cbd4c5d25c5e8972dd7a48344e9258e00799821363b383f3cd163341fc",
+        "last_modified": "Sat, 02 Jan 2027 04:18:41 GMT",
+        "bytes": 6956706
+      }
+    },
+    "coleta": {
+      "calendario": {
+        "observadas": 288,
+        "esperadas_ajustadas": 288,
+        "extras_documentadas": [
+          "2025-12-24",
+          "2025-12-31",
+          "2026-12-24"
+        ],
+        "evidencias_extras": {
+          "2025-12-24": {
+            "url": "https://arquivos.b3.com.br/bdi/download/bdi/2025-12-24/BDI_02_20251224.pdf",
+            "pagina": 1,
+            "taxa_aa": "14.90",
+            "fator_diario_publicado": "1.000551"
+          },
+          "2025-12-31": {
+            "url": "https://arquivos.b3.com.br/bdi/download/bdi/2025-12-31/BDI_02_20251231.pdf",
+            "pagina": 1,
+            "taxa_aa": "14.90",
+            "fator_diario_publicado": "1.000551"
+          },
+          "2026-12-24": {
+            "url": "https://www.b3.com.br/?trk=test",
+            "taxa_aa": "13.65",
+            "origem": "painel oficial Taxa DI B3 (consulta indexada em 29/12/2026)"
+          }
+        },
+        "fonte": "SGS 12 + calendario B3 de referencia",
+        "fonte_calendario_2027": "https://www.b3.com.br/data/files/30/44/54/98/ECAE1A108E6A2C1AAC094EA8/OC%20057-2026-VNC%20CALENDARIO%20DE%20FERIADOS%20EM%202027%20E%20FUNCIONAMENTO%20DA%20B3%20EM%2010022027%20QUARTAFEIRA%20DE%20CINZAS_PT.pdf"
+      },
+      "fonte_cdi": {
+        "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?formato=json&dataInicial=04%2F11%2F2025&dataFinal=30%2F12%2F2026",
+        "sha256": "aa32a0c236163d06b997f28987a2d0e6f2f93283bec4360d0cf7c377d98403b9",
+        "bytes": 11809,
+        "observacoes": 288,
+        "unidade": "% a.d."
+      },
+      "fontes_cvm": [
+        {
+          "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202511.zip",
+          "sha256": "4b67be52107576e0d8c51bf5018264eb89e815b4c28207785b0c3254ec3b83cb",
+          "last_modified": "Sat, 31 Oct 2026 09:24:51 GMT",
+          "bytes": 10343806
+        },
+        {
+          "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202512.zip",
+          "sha256": "415363652777dd833ac1060429b4ad8f8f25acff98013477764996ff2fa7012b",
+          "last_modified": "Sat, 28 Nov 2026 09:24:48 GMT",
+          "bytes": 11937340
+        },
+        {
+          "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202601.zip",
+          "sha256": "05be96eb1648909ac54ddc24cbfdca7cd4610c915eec819020fcaafed8ac1734",
+          "last_modified": "Sat, 26 Dec 2026 09:23:28 GMT",
+          "bytes": 11474246
+        },
+        {
+          "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202602.zip",
+          "sha256": "ee70fd4f72903ee334cce15a52e6569fd8cc08d6a5aaec3657e1d8537902476a",
+          "last_modified": "Sat, 02 Jan 2027 09:23:30 GMT",
+          "bytes": 9941390
+        },
+        {
+          "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202603.zip",
+          "sha256": "e31a7ed5cca3987b7550d6c3fc6d4978c163bea72d7d18f23d641a7aeaad7000",
+          "last_modified": "Sat, 02 Jan 2027 09:21:20 GMT",
+          "bytes": 12157109
+        },
+        {
+          "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202604.zip",
+          "sha256": "10472deee24d0a5c353ee829f6a72579ec5229c9b3a9b3c85f272f98e4a6d637",
+          "last_modified": "Sat, 02 Jan 2027 09:18:49 GMT",
+          "bytes": 11063598
+        },
+        {
+          "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202605.zip",
+          "sha256": "3bd7c36143149dcfbef089600f9c8f002b18e5807bca1fdce025be3920f7e57a",
+          "last_modified": "Sat, 02 Jan 2027 09:16:27 GMT",
+          "bytes": 11073265
+        },
+        {
+          "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202606.zip",
+          "sha256": "263901045d4d32f79355522c6349a4bd1dfdb529a17b34d79b202c983c986bc9",
+          "last_modified": "Sat, 02 Jan 2027 09:14:06 GMT",
+          "bytes": 11633044
+        },
+        {
+          "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202607.zip",
+          "sha256": "930b154918f872f8a753678b21865584294ae690441d1ad4a5d2c35930c56ab2",
+          "last_modified": "Sat, 02 Jan 2027 09:11:38 GMT",
+          "bytes": 12657581
+        },
+        {
+          "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202608.zip",
+          "sha256": "cdbcd4754aab71f2560493c328108f6adda14c9d7499e0a21c9ea9cf73507408",
+          "last_modified": "Sat, 02 Jan 2027 09:09:17 GMT",
+          "bytes": 11619546
+        },
+        {
+          "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202609.zip",
+          "sha256": "38442f30d87b549000bf79fb7cbd6753e39bc356690d88f2e55299935dafae05",
+          "last_modified": "Sat, 02 Jan 2027 09:07:12 GMT",
+          "bytes": 11640512
+        },
+        {
+          "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202610.zip",
+          "sha256": "e866a39a9480e65c4a506c198abce8c0b56237ec18de46e34d1c3cb715383759",
+          "last_modified": "Sat, 02 Jan 2027 09:05:09 GMT",
+          "bytes": 11798979
+        },
+        {
+          "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202611.zip",
+          "sha256": "a12aabc4917106f185f75fc64f486c00451835ba723ec58eddc20ee916e1f0b3",
+          "last_modified": "Sat, 02 Jan 2027 09:02:44 GMT",
+          "bytes": 10658990
+        },
+        {
+          "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202612.zip",
+          "sha256": "2bf7abed987e7d49629e5b5ca7e6e29e5e49cc1705006d0d501a13599c16491b",
+          "last_modified": "Sat, 02 Jan 2027 03:51:41 GMT",
+          "bytes": 11431793
+        }
+      ],
+      "inicio": "2025-11-04",
+      "fim": "2026-12-30"
+    }
+  },
   "erro_ingresso_v937_9": null,
   "registros": [
     {
@@ -2876,14 +3198,67 @@
     },
     {
       "siico": "7938",
-      "resultado": "ingresso_nominal_pendente",
-      "referencia": null,
-      "candidata": null,
+      "resultado": "atualizado",
+      "referencia": "2026-12-30",
+      "candidata": "2026-12-30",
       "alias": false,
+      "autorizacao_v937_9": {
+        "versao": "937.9",
+        "siico": "7938",
+        "sha256_anterior": "46f38187a34a31e6a74597b1ef613130d6537d4f4850a18238d015a22b23d1e6",
+        "identidade": {
+          "cnpj_financeiro": "60138811000185",
+          "id_registro_fundo": "84591",
+          "id_registro_classe": "21704",
+          "id_subclasse": null,
+          "tipo_fundo": "FI",
+          "tipo_classe": "Classes de Cotas de Fundos FIF"
+        },
+        "sha256_cadastro": "aaa663cbd4c5d25c5e8972dd7a48344e9258e00799821363b383f3cd163341fc",
+        "sha256_cdi": "aa32a0c236163d06b997f28987a2d0e6f2f93283bec4360d0cf7c377d98403b9",
+        "ancoras": {
+          "2026-11-17": "1.14399658",
+          "2026-11-16": "1.14054977",
+          "2026-10-30": "1.145117",
+          "2025-12-31": "1.07869757",
+          "2025-11-18": "1.07056012"
+        },
+        "divergencia_nominal": {
+          "data": "2026-11-17",
+          "asset": "1.14053452",
+          "cvm": "1.14399658"
+        },
+        "anbima": {
+          "url_indicadores": "https://data.anbima.com.br/fundos/C0001255002/indicadores",
+          "url_cotas": "https://data.anbima.com.br/fundos/C0001255002/dados-periodicos",
+          "classe": "C0001255002",
+          "cnpj": "60138811000185",
+          "consulta": "2027-01-02",
+          "atualizado": "2026-12-31 13:21",
+          "periodo": [
+            "2026-11-16",
+            "2026-11-17"
+          ],
+          "retorno_pct": "0.30",
+          "retorno_12m_pct": "8.67",
+          "cotas_6_decimais": {
+            "2026-11-30": "1.152773",
+            "2026-12-29": "1.168614",
+            "2026-12-30": "1.171636"
+          },
+          "observacao": "Valores informados pelos responsaveis, nao verificados pela ANBIMA; corroboracao arredondada, nao substitui CVM nem prova a causa da divergencia."
+        },
+        "dias": 288,
+        "referencia": "2026-12-30",
+        "sem_cota_anterior": true,
+        "homologado": false,
+        "publicar": false,
+        "aplicar": false
+      },
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
@@ -4637,7 +5012,7 @@
       }
     }
   ],
-  "ponteiro_ativo": "run-53309547198-1",
+  "ponteiro_ativo": "run-53320855664-1",
   "gate": {
     "liberar": false
   },
