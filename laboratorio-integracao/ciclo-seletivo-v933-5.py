@@ -21,6 +21,7 @@ P4=runpy.run_path(str(ROOT/"politica-p4-v937-3.py"))
 REV=runpy.run_path(str(ROOT/"politica-revisao-v937-6.py"))
 ING=runpy.run_path(str(ROOT/"politica-ingresso-v937-8.py"))
 ARX=runpy.run_path(str(ROOT/"politica-ingresso-v937-9.py"))
+GIANT=runpy.run_path(str(ROOT/"politica-giant-v938-2.py"))
 def historical_policy(s):return P4 if s in P4["ROWS"] else P7 if s in P7["ROWS"] else P1
 FLAGS=M["FLAGS"]; PERIODS=M["PERIODS"]; need=M["need"]
 PUBLIC="2026-12-08"
@@ -271,10 +272,21 @@ def main():
     if not error and (a.run,a.attempt)>max(run_key(ptr),run_key(active)):
         try:arx=ARX["prepare"](oi[ARX["S"]],prior,src,read(a.source/"candidato.json"),globals())
         except Exception as e:arx_error=type(e).__name__+": "+str(e)[:250]
+    giant=None;giant_error=None
+    if not error and (a.run,a.attempt)>max(run_key(ptr),run_key(active)):
+        try:giant=GIANT["prepare"](oi[GIANT["S"]],prior,src,read(a.source/"candidato.json"),globals())
+        except Exception as e:giant_error=type(e).__name__+": "+str(e)[:250]
+    if giant and not targets and not ingress and not arx:evidence=giant[1]["coleta"]
     if ingress and not targets:evidence=ingress[1]["coleta"]
     if arx and not targets and not ingress:evidence=arx[1]["coleta"]
     rows=[];decisions=[]
     for s,o in oi.items():
+        if s==GIANT["S"]:
+            if giant:
+                n=giant[0];rows.append(n);decisions.append({"siico":s,"resultado":"atualizado","referencia":n["data_referencia_financeira"],"candidata":n["data_referencia_financeira"],"alias":False,"autorizacao_v938_2":n["reconciliacao_v938_2"],"verificacao_serie":{"executada":True,"aprovada":True,"resultado":"ok"}})
+            else:
+                rows.append(copy.deepcopy(o));decisions.append({"siico":s,"resultado":"reconciliacao_nominal_pendente" if giant_error else "sem_avanco","referencia":o["data_referencia_financeira"],"candidata":None,"alias":False,"verificacao_serie":{"executada":bool(giant_error),"aprovada":False,"resultado":giant_error or "nao_executada"}})
+            continue
         if s==ING["S"]:
             if ingress:
                 n=ingress[0];rows.append(n);decisions.append({"siico":s,"resultado":"atualizado","referencia":n["data_referencia_financeira"],"candidata":n["data_referencia_financeira"],"alias":False,"autorizacao_v937_8":n["ingresso_v937_8"],"verificacao_serie":{"executada":True,"aprovada":True,"resultado":"ok"}})
@@ -333,7 +345,7 @@ def main():
     summary={"executados":len(checks),"aprovados":sum(r["verificacao_serie"]["aprovada"] for r in checks),
              "aliases_elegiveis":sum(r["alias"] and r["siico"] in allowed for r in decisions),
              "aliases_executados":len(alias_checks),"aliases_aprovados":sum(r["verificacao_serie"]["aprovada"] for r in alias_checks)}
-    report={"base_ciclo":"publicacao_vigente" if public is not None else "previa_inicial","sha256_previa_anterior":active["sha256_payload"],"reconciliacao_publicacao":recovering,"sha256_payload_origem":source_hash,"sha256_payload_anterior":ptr["sha256_payload"],"sha256_payload_candidato":nextptr["sha256_payload"],"verificacao_series":summary,"versao":"933.5","run_origem":a.run,"tentativa":a.attempt,"verificado_em":datetime.now(timezone.utc).isoformat(),"atualizados":updated,"preservados":210-updated,"lote_elegivel":len(allowed)+2,"datas_financeiras":data["resumo"]["datas_financeiras"],"decisoes":dict(counts),"erro_fonte":error,"evidencias":evidence,"evidencias_ingresso_v937_8":ingress[1] if ingress else None,"erro_ingresso_v937_8":ingress_error,"evidencias_ingresso_v937_9":arx[1] if arx else None,"erro_ingresso_v937_9":arx_error,"registros":decisions,"ponteiro_ativo":nextptr["pasta"],"gate":{"liberar":False},**FLAGS}
+    report={"base_ciclo":"publicacao_vigente" if public is not None else "previa_inicial","sha256_previa_anterior":active["sha256_payload"],"reconciliacao_publicacao":recovering,"sha256_payload_origem":source_hash,"sha256_payload_anterior":ptr["sha256_payload"],"sha256_payload_candidato":nextptr["sha256_payload"],"verificacao_series":summary,"versao":"933.5","run_origem":a.run,"tentativa":a.attempt,"verificado_em":datetime.now(timezone.utc).isoformat(),"atualizados":updated,"preservados":210-updated,"lote_elegivel":len(allowed)+3,"datas_financeiras":data["resumo"]["datas_financeiras"],"decisoes":dict(counts),"erro_fonte":error,"evidencias":evidence,"evidencias_ingresso_v937_8":ingress[1] if ingress else None,"erro_ingresso_v937_8":ingress_error,"evidencias_ingresso_v937_9":arx[1] if arx else None,"erro_ingresso_v937_9":arx_error,"evidencias_v938_2":giant[1] if giant else None,"erro_v938_2":giant_error,"registros":decisions,"ponteiro_ativo":nextptr["pasta"],"gate":{"liberar":False},**FLAGS}
     write(out/"ultimo-ciclo-v933-5.json",report)
-    print("V933.5",json.dumps({k:v for k,v in report.items() if k not in ("registros","evidencias")},ensure_ascii=False),flush=True)
+    print("V933.5",json.dumps({k:v for k,v in report.items() if k not in ("registros","evidencias","evidencias_v938_2")},ensure_ascii=False),flush=True)
 if __name__=="__main__":main()
