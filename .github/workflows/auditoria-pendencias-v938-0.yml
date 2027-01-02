@@ -21,8 +21,10 @@ jobs:
           python-version: '3.12'
       - name: Recoletar e classificar sem publicar
         run: python laboratorio-integracao/auditoria-pendencias-v938-0.py
+      - name: Testar evidencia nominal GIANT 6535
+        run: python laboratorio-integracao/teste-ancora-v938-1.py
       - uses: actions/upload-artifact@v6
         with:
           name: auditoria-v938-0
-          path: auditoria-v938-0/relatorio.json
+          path: auditoria-v938-0/
           if-no-files-found: error
