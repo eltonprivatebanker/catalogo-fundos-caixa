@@ -2,7 +2,7 @@ name: V937.3 - Validacao isolada P4 recorrente
 on:
   push:
     branches: [teste-p4-v937-3-20270102]
-    paths: ['laboratorio-integracao/teste-p4-v937-3.py']
+    paths: ['laboratorio-integracao/teste-p4-v937-3.py', '.github/workflows/teste-p4-v937-3.yml']
 permissions:
   contents: read
 jobs:
@@ -11,6 +11,8 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
