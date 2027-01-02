@@ -28,3 +28,7 @@ Os três valores patrimoniais reproduzem PL dividido por cotas emitidas a menos 
 ## Próximo controle
 
 A política existente rejeita ingresso sem cota anterior reproduzida; não mudar o ciclo recorrente nem a publicação compartilhada até desenvolver uma porta de ingresso nominal, com identidade única, âncoras, documentação, série integral, controles negativos e validação do CDI. A tentativa integral 53307490228 foi bloqueada por resposta HTTP 403 do BCB; não substituir taxas. Iniciada nova conferência exclusivamente CVM, sem calcular CDI.
+
+## Conclusão da série integral
+
+Run 53307647718 concluído com sucesso; artefato 18468549219, ZIP SHA-256 22264583595aadc4b8b35fba9909d038d23ab8b5392aa134ad3f7f151829c749, conferido. Coletados 14 ZIPs mensais CVM, 288 observações válidas e sem duplicidades por produto, de novembro/2025 a dezembro/2026; sem variação diária absoluta superior a 10%. A fonte Asset arquivada no commit 3fe27e4347161b1c489333b540b1596834f27405 tem SHA-256 62b374977d3899ef64726eaefebb28cded24d244631ab880b623cfc9ad871bd9, igual ao ponteiro público. SEBRAE: cinco de cinco âncoras coincidentes; ARX: quatro de cinco, divergência única de 17/11. A ausência de CDI revalidado impede afirmar ausência de lacunas e calcular rentabilidades/CDI. A base pública permanece intocada. Próxima etapa: política nominal de primeiro ingresso de 5053, com fonte CDI revalidada e testes de rejeição; manter ARX bloqueado até conciliação da quinta âncora.
