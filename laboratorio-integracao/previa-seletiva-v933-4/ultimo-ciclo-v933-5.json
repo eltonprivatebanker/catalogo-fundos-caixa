@@ -1,23 +1,23 @@
 {
   "base_ciclo": "publicacao_vigente",
-  "sha256_previa_anterior": "6dcec17b77343ef1b4a5366440ae4cee9a93a28f86d98bff004442c6f3d9dc02",
+  "sha256_previa_anterior": "232c2e1a70ac26dcdaa09937a9bd379b2f9d0c9945b5b2603b59d70e48267f29",
   "reconciliacao_publicacao": false,
-  "sha256_payload_origem": "2d0834f02b32158c91a31d2be02c6db66fe425314e6756cd94b2b2a8349e29cd",
-  "sha256_payload_anterior": "6dcec17b77343ef1b4a5366440ae4cee9a93a28f86d98bff004442c6f3d9dc02",
+  "sha256_payload_origem": "249f89c6e9cb7cc6a32a5ed628b83a08663c788ce60774711a8356a294ef45e7",
+  "sha256_payload_anterior": "232c2e1a70ac26dcdaa09937a9bd379b2f9d0c9945b5b2603b59d70e48267f29",
   "sha256_payload_candidato": "232c2e1a70ac26dcdaa09937a9bd379b2f9d0c9945b5b2603b59d70e48267f29",
   "verificacao_series": {
-    "executados": 2,
-    "aprovados": 1,
+    "executados": 1,
+    "aprovados": 0,
     "aliases_elegiveis": 13,
     "aliases_executados": 0,
     "aliases_aprovados": 0
   },
   "versao": "933.5",
-  "run_origem": 53247283656,
+  "run_origem": 53266099071,
   "tentativa": 1,
-  "verificado_em": "2027-01-02T04:21:15.166359+00:00",
-  "atualizados": 1,
-  "preservados": 209,
+  "verificado_em": "2027-01-02T07:29:31.032773+00:00",
+  "atualizados": 0,
+  "preservados": 210,
   "lote_elegivel": 179,
   "datas_financeiras": {
     "2026-12-30": 177,
@@ -27,8 +27,7 @@
     "2026-12-23": 1
   },
   "decisoes": {
-    "sem_avanco": 176,
-    "atualizado": 1,
+    "sem_avanco": 177,
     "fora_lote_P3": 31,
     "autorizacao_individual_incompativel": 1,
     "cota_anterior_ou_nova_divergente": 1
@@ -857,49 +856,23 @@
     },
     {
       "siico": "5490",
-      "resultado": "atualizado",
+      "resultado": "sem_avanco",
       "referencia": "2026-12-30",
       "candidata": "2026-12-30",
       "alias": false,
-      "reconciliacao_cadastral": {
-        "identidade_proposta": {
-          "id_registro_fundo": {
-            "anterior": "29987",
-            "atual": "30015"
-          },
-          "id_registro_classe": {
-            "anterior": "498",
-            "atual": "497"
-          }
-        }
-      },
+      "reconciliacao_cadastral": null,
       "autorizacao_v934_4": null,
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
-      "autorizacao_v934_9": {
-        "sha256_politica": "4483fdc07fb8bb0dfdf62718b3f2952f348d22088d1dd97a51f29b5c00dd5c21",
-        "tipo": "recorrente_ancora",
-        "sha256_linha_anterior": "4df2f4cac05731b1dcf67c6f7045cc698f5897734cb8bca2cbc7306ff21dbd51",
-        "sha256_linha_candidata": "aaf629446f7964f2dec23dbe73967d1af9dec1bfa8e20722c0ad76d2242980ff",
-        "evidencia": {
-          "data": "2026-11-17",
-          "asset_original": "5.47629376",
-          "cvm": "5.482306520000",
-          "tabela_publica": "5.48230652",
-          "commit": "6ad58294c98574796b9b9e5b3d9b631020bfd851",
-          "blob": "61a7fd8f17c2a428b66d6fd10d71e1a9d9402a5a",
-          "arquivo": "sipii_caixa_20261118.csv",
-          "homologado": false
-        }
-      },
+      "autorizacao_v934_9": null,
       "autorizacao_v935": null,
       "autorizacao_v937_3": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": true,
-        "aprovada": true,
-        "resultado": "ok"
+        "executada": false,
+        "aprovada": false,
+        "resultado": "nao_executada"
       }
     },
     {
@@ -3621,7 +3594,7 @@
         "identidade_proposta": {
           "id_registro_fundo": {
             "anterior": "88549",
-            "atual": "88584"
+            "atual": "88585"
           },
           "id_registro_classe": {
             "anterior": "25282",
