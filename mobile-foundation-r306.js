@@ -599,7 +599,7 @@ function installSemanticStyles(){
  style.textContent=`/* R309: contracts for component roles, independent of the selected preset.
    Keep selectors scoped to mobile. No geometry, financial values or desktop styles. */
 /* Declare Classic first even when this sheet is prepended before all head styles. */
-@layer radarMarketR393, radarMarketFirstPaintR359, radarMobileGeometryR316, radarClassicR315, radarMobileDesignR309;
+@layer radarMobileR419, radarMarketR418, radarMarketR393, radarMarketFirstPaintR359, radarMobileGeometryR316, radarClassicR315, radarMobileDesignR309;
 @layer radarMobileDesignR309 {
 @media(max-width:820px){
 html[data-radar-custom-theme] #v93286Loading .pwa129-brand strong{color:var(--radar-text)!important;opacity:1!important}
@@ -641,7 +641,7 @@ html[data-mobile-foundation-v932860][data-radar-custom-theme] :where(
   #fxQuotesV932853>button[aria-pressed=true] .fx-name,#fx112Returns thead th,
   #fxDeskV932853 .fx-method>summary,#fxDeskV932853 .fx-monthly>summary,
   #fxDeskV932853 .fx112-method-group>summary,#focus115Panel thead th,#focus115Panel button[aria-pressed=true],
-  #focus115Panel tbody tr[data-selected] td:nth-child(2),#focus115Panel .f175-method-toggle,
+  #focus115Panel tbody tr[data-selected] td,#focus115Panel .f175-method-toggle,
   #iv58Calendar .ipca15-calendar-v712 b,.iv59Help,.ipca15-source-v712,
   .iv56-primary [data-iv56=current],#ipca15DozeV712
 ){color:var(--radar-accent)!important;opacity:1!important}

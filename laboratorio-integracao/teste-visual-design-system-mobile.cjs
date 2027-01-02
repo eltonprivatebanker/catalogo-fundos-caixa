@@ -104,8 +104,8 @@ async function verifyR418Real(){
       assert.deepEqual(focus.axis.map(x=>x.year),focus.years.slice(1),name+' Focus axis '+JSON.stringify(focus));
       assert.equal(focus.axis[1].x-focus.axis[0].x,focus.axis[2].x-focus.axis[1].x);
       assert.match(focus.variation,/−2,25 p.p./);assert.ok(focus.note.includes(focus.years[0]));assert.match(focus.phrase,/horizonte disponível/);
-      assert.equal(new Set(focus.colors).size,1);assert.match(focus.summary,/Queda de/);
-      assert.equal((focus.dataBase.match(/Data-base:/g)||[]).length,1);assert.ok(focus.source.visible&&focus.source.link.includes('bcb.gov.br')&&focus.source.generic==='none');
+      assert.equal(new Set(focus.colors).size,1,JSON.stringify(focus));assert.match(focus.summary,/Queda de/);
+      assert.equal((focus.dataBase.match(/Data-base:/g)||[]).length,1);assert.ok(focus.source.visible&&focus.source.link.includes('bcb.gov.br')&&focus.source.generic==='none',JSON.stringify(focus));
       await p.evaluate(()=>document.querySelector('#focus115Panel button[data-focus115="Câmbio"]').click());
       assert.match(await p.locator('#focus115Detail h3').textContent(),/R\$\/US\$/);
       await p.evaluate(()=>document.querySelector('#focus115Panel button[data-focus115="Câmbio"]').click());
