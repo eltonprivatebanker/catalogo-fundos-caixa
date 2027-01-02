@@ -1,0 +1,33 @@
+name: V937.6 - Documentos complementares ETF 5842
+on:
+  push:
+    branches: [teste-v937-6-revisoes-20270102]
+    paths: ['.github/workflows/documentos-etf-v937-6.yml']
+permissions:
+  contents: read
+jobs:
+  documentos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Recuperar quatro documentos CVM
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/etf
+          fetch_doc() {
+            if curl -fsSL --max-time 45 --retry 1 "$2" -o "/tmp/etf/$1.pdf" && [ "$(head -c 4 "/tmp/etf/$1.pdf")" = '%PDF' ]; then
+              sha256sum "/tmp/etf/$1.pdf"
+            else
+              rm -f "/tmp/etf/$1.pdf"
+              echo "Documento indisponivel: $1"
+            fi
+          }
+          fetch_doc anexo 'https://web.cvm.gov.br/app/fundosweb/classes/cotas/anexo/obter/por/arquivo/DOC_ANEXO_18594_62839_2026_12.pdf'
+          fetch_doc regulamento 'https://web.cvm.gov.br/app/fundosweb/fundos/regulamento/obter/por/arquivo/DOC_REGUL_25617_210132_2026_12_1xaZCU.pdf'
+          fetch_doc df23 'https://sistemas.cvm.gov.br/docsrecebidos/20261223174618UP2c0222f6c07f428ba388a3982a3c85b2.pdf'
+          fetch_doc df29 'https://sistemas.cvm.gov.br/docsrecebidos/20261229135019UP5cf458f7ba1948f880f2b650fdc76a8c.pdf'
+      - uses: actions/upload-artifact@v6
+        with:
+          name: documentos-etf-v937-6
+          path: /tmp/etf/
+          if-no-files-found: warn
