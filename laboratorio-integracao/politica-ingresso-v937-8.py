@@ -85,7 +85,7 @@ def main():
         raise AssertionError("Entrada invalida aceita")
     t=copy.deepcopy(old);t["registro_fonte"]["cnpj_caixa"]="00000000000000";rejected(o=t)
     t=copy.deepcopy(cad);t["subclasses"]=[{"id_subclasse":"X"}];rejected(c=t)
-    t=copy.deepcopy(cad);t["fundos"][0]["situacao"]="Em Funcionamento Normal";rejected(c=t)
+    t=copy.deepcopy(cad);next(f for f in t["fundos"] if f["situacao"]=="Cancelado")["situacao"]="Em Funcionamento Normal";rejected(c=t)
     t=copy.deepcopy(obs[S]);t.pop(date(2026,11,17));rejected(q=t)
     t=copy.deepcopy(obs[S]);t[date(2026,11,17)]=[Decimal("18.996400")];rejected(q=t)
     t=copy.deepcopy(obs[S]);t[date(2026,12,30)]=[Decimal("19.282342"),Decimal("19.282342")];rejected(q=t)
