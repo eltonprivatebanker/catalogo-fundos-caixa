@@ -23,5 +23,14 @@
     "homologado": false,
     "aplicar": false,
     "publicar": false
+  },
+  "recoleta_v937_3": {
+    "motivo": "Revalidar seis fundos P4 previamente publicados em 24/12 e autorizados individualmente para ciclo recorrente; preservar demais gates.",
+    "run_auditoria": 53244865955,
+    "run_teste": 53245428607,
+    "commit_integrado": "afead3601f8026cf5bea207dc346292fa05443c4",
+    "homologado": false,
+    "aplicar": false,
+    "publicar": false
   }
 }
