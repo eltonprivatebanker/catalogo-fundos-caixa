@@ -41,5 +41,14 @@
     "homologado": false,
     "aplicar": false,
     "publicar": false
+  },
+  "recoleta_v937_6": {
+    "motivo": "Revisoes nominais comprovadas CVM e ANBIMA de 7877 e 8503; preservar demais pendencias e snapshots",
+    "audit_run": 53246845324,
+    "teste_run": 53301263718,
+    "commit_integrado": "262e777293320a9574d95fff09e0eb2a4dfb4956",
+    "homologado": false,
+    "aplicar": false,
+    "publicar": false
   }
 }
