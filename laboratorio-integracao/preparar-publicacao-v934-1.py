@@ -16,6 +16,7 @@ P4=runpy.run_path(str(LAB/"politica-p4-v937-3.py"))
 REV=runpy.run_path(str(LAB/"politica-revisao-v937-6.py"))
 ING=runpy.run_path(str(LAB/"politica-ingresso-v937-8.py"))
 ARX=runpy.run_path(str(LAB/"politica-ingresso-v937-9.py"))
+GIANT=runpy.run_path(str(LAB/"politica-giant-v938-2.py"))
 def need(x,msg):
     if not x:raise ValueError(msg)
 def read(p):return json.loads(p.read_bytes())
@@ -101,6 +102,7 @@ allowed.update(P10["ROWS"]);need(len(allowed)==173 and not allowed.intersection(
 allowed.update(P4["ROWS"]);need(len(allowed)==179,"Lote V937.3 divergente")
 need(ING["S"] not in allowed,"Ingresso nominal duplicado");allowed.add(ING["S"])
 need(ARX["S"] not in allowed,"Ingresso ARX duplicado");allowed.add(ARX["S"])
+need(GIANT["S"] not in allowed,"GIANT duplicado");allowed.add(GIANT["S"])
 def validate_transition(prior,candidate,report):
     old=get(prior);payload=get(candidate)
     oi=M["index"](old["registros"],"siico");ni=M["index"](payload["registros"],"siico")
@@ -116,6 +118,12 @@ def validate_transition(prior,candidate,report):
     for s in changed:
         a,z=oi[s],ni[s];x,y=a["registro_fonte"],z["registro_fonte"]
         row=evidence_rows[s]
+        if s==GIANT["S"]:
+            e=report.get("evidencias_v938_2") or {}
+            need(row.get("verificacao_serie")=={"executada":True,"aprovada":True,"resultado":"ok"} and row["referencia"]==row["candidata"]==z["data_referencia_financeira"],"Serie GIANT nao validada")
+            C=runpy.run_path(str(LAB/"ciclo-seletivo-v933-5.py"))
+            need(GIANT["verify_transition"](a,z,row.get("autorizacao_v938_2"),e,old,payload,C),"GIANT invalido")
+            continue
         if s==ING["S"]:
             e=report.get("evidencias_ingresso_v937_8") or {}
             need(row.get("verificacao_serie")=={"executada":True,"aprovada":True,"resultado":"ok"} and row["referencia"]==row["candidata"]==z["data_referencia_financeira"],"Serie ingresso nao validada")
