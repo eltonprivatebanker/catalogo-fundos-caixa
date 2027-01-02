@@ -2,26 +2,26 @@
   "base_ciclo": "publicacao_vigente",
   "sha256_previa_anterior": "03ee9e396bafa32839fe88b54611055c872e92a3800dd894ad98bc015d2e4bbd",
   "reconciliacao_publicacao": false,
-  "sha256_payload_origem": "2b70ec2e782fffed8ed6bdc94bd400aa5181f023adb723162a67803e85022304",
+  "sha256_payload_origem": "e4485744b5b9fe8165dd1a5704fd39abae3e36ba508b19c920e038297af9f9df",
   "sha256_payload_anterior": "03ee9e396bafa32839fe88b54611055c872e92a3800dd894ad98bc015d2e4bbd",
-  "sha256_payload_candidato": "03ee9e396bafa32839fe88b54611055c872e92a3800dd894ad98bc015d2e4bbd",
+  "sha256_payload_candidato": "6dcec17b77343ef1b4a5366440ae4cee9a93a28f86d98bff004442c6f3d9dc02",
   "verificacao_series": {
-    "executados": 0,
-    "aprovados": 0,
+    "executados": 7,
+    "aprovados": 6,
     "aliases_elegiveis": 13,
     "aliases_executados": 0,
     "aliases_aprovados": 0
   },
   "versao": "933.5",
-  "run_origem": 53243252473,
+  "run_origem": 53245626900,
   "tentativa": 1,
-  "verificado_em": "2027-01-02T04:03:19.240951+00:00",
-  "atualizados": 0,
-  "preservados": 210,
+  "verificado_em": "2027-01-02T04:05:25.281671+00:00",
+  "atualizados": 6,
+  "preservados": 204,
   "lote_elegivel": 179,
   "datas_financeiras": {
-    "2026-12-30": 170,
-    "2026-12-24": 7,
+    "2026-12-30": 176,
+    "2026-12-24": 1,
     "2026-12-08": 25,
     "2026-12-21": 1,
     "sem_cota": 6,
@@ -29,12 +29,139 @@
   },
   "decisoes": {
     "sem_avanco": 170,
-    "aguardar_nova_execucao_cvm": 7,
+    "atualizado": 6,
     "autorizacao_individual_incompativel": 2,
-    "fora_lote_P3": 31
+    "fora_lote_P3": 31,
+    "cota_anterior_ou_nova_divergente": 1
   },
   "erro_fonte": null,
-  "evidencias": {},
+  "evidencias": {
+    "calendario": {
+      "observadas": 288,
+      "esperadas_ajustadas": 288,
+      "extras_documentadas": [
+        "2025-12-24",
+        "2025-12-31",
+        "2026-12-24"
+      ],
+      "evidencias_extras": {
+        "2025-12-24": {
+          "url": "https://arquivos.b3.com.br/bdi/download/bdi/2025-12-24/BDI_02_20251224.pdf",
+          "pagina": 1,
+          "taxa_aa": "14.90",
+          "fator_diario_publicado": "1.000551"
+        },
+        "2025-12-31": {
+          "url": "https://arquivos.b3.com.br/bdi/download/bdi/2025-12-31/BDI_02_20251231.pdf",
+          "pagina": 1,
+          "taxa_aa": "14.90",
+          "fator_diario_publicado": "1.000551"
+        },
+        "2026-12-24": {
+          "url": "https://www.b3.com.br/?trk=test",
+          "taxa_aa": "13.65",
+          "origem": "painel oficial Taxa DI B3 (consulta indexada em 29/12/2026)"
+        }
+      },
+      "fonte": "SGS 12 + calendario B3 de referencia",
+      "fonte_calendario_2027": "https://www.b3.com.br/data/files/30/44/54/98/ECAE1A108E6A2C1AAC094EA8/OC%20057-2026-VNC%20CALENDARIO%20DE%20FERIADOS%20EM%202027%20E%20FUNCIONAMENTO%20DA%20B3%20EM%2010022027%20QUARTAFEIRA%20DE%20CINZAS_PT.pdf"
+    },
+    "fonte_cdi": {
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?formato=json&dataInicial=04%2F11%2F2025&dataFinal=30%2F12%2F2026",
+      "sha256": "aa32a0c236163d06b997f28987a2d0e6f2f93283bec4360d0cf7c377d98403b9",
+      "bytes": 11809,
+      "observacoes": 288,
+      "unidade": "% a.d."
+    },
+    "fontes_cvm": [
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202511.zip",
+        "sha256": "4b67be52107576e0d8c51bf5018264eb89e815b4c28207785b0c3254ec3b83cb",
+        "last_modified": "Sat, 31 Oct 2026 09:24:51 GMT",
+        "bytes": 10343806
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202512.zip",
+        "sha256": "415363652777dd833ac1060429b4ad8f8f25acff98013477764996ff2fa7012b",
+        "last_modified": "Sat, 28 Nov 2026 09:24:48 GMT",
+        "bytes": 11937340
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202601.zip",
+        "sha256": "05be96eb1648909ac54ddc24cbfdca7cd4610c915eec819020fcaafed8ac1734",
+        "last_modified": "Sat, 26 Dec 2026 09:23:28 GMT",
+        "bytes": 11474246
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202602.zip",
+        "sha256": "f56b4b0258617389a2f0fb9b3cfa3162719eea80d1fa54fbab434f951c11b087",
+        "last_modified": "Sat, 26 Dec 2026 09:20:58 GMT",
+        "bytes": 9941418
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202603.zip",
+        "sha256": "f288f333b0bcdd6a514ad1c91bb8739e0c9109f97c55c8c6ed48053f3bc112b3",
+        "last_modified": "Sat, 26 Dec 2026 09:18:51 GMT",
+        "bytes": 12157047
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202604.zip",
+        "sha256": "931dd53dc8e11520328314cfb5a8095e229eef55539a70e3c499c5568a36841a",
+        "last_modified": "Sat, 26 Dec 2026 09:16:16 GMT",
+        "bytes": 11063508
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202605.zip",
+        "sha256": "3e35f9a0f51df2fc42b7d48df9395c8cbed854aa6982a95d096e59810a046711",
+        "last_modified": "Sat, 26 Dec 2026 09:13:54 GMT",
+        "bytes": 11074031
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202606.zip",
+        "sha256": "51dd017472520927c775c5e16f62b62e2cbca30f5a263bb95c92884862e467d8",
+        "last_modified": "Sat, 26 Dec 2026 09:11:34 GMT",
+        "bytes": 11632181
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202607.zip",
+        "sha256": "c73946a872e3f08912082627d81c3ecbd8d0cb849ae71c2054d02aaa51710f9c",
+        "last_modified": "Sat, 26 Dec 2026 09:09:19 GMT",
+        "bytes": 12658271
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202608.zip",
+        "sha256": "f5e1e3e8e005b125cd343e18b8dc1e4b4e4535e8caf7359fb14d509c971e6f52",
+        "last_modified": "Sat, 26 Dec 2026 09:07:02 GMT",
+        "bytes": 11619770
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202609.zip",
+        "sha256": "c44440f7f0db9e0a1c078bfd7b7d43d31f4b4e00b0d928120ab91d238d7a92d7",
+        "last_modified": "Sat, 26 Dec 2026 09:04:57 GMT",
+        "bytes": 11640480
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202610.zip",
+        "sha256": "b78fb7e6c5e2f1f5741123549af61fdb942ac87fb0b01c62f3e160b844cf897f",
+        "last_modified": "Sat, 26 Dec 2026 09:02:34 GMT",
+        "bytes": 11799021
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202611.zip",
+        "sha256": "de6c5e031fbecd38c3c59d4e6bbc2b61356ef3607dec06e1d363e6890c5e5c45",
+        "last_modified": "Thu, 31 Dec 2026 03:53:33 GMT",
+        "bytes": 10659280
+      },
+      {
+        "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202612.zip",
+        "sha256": "2bf7abed987e7d49629e5b5ca7e6e29e5e49cc1705006d0d501a13599c16491b",
+        "last_modified": "Sat, 02 Jan 2027 03:51:41 GMT",
+        "bytes": 11431793
+      }
+    ],
+    "inicio": "2025-11-04",
+    "fim": "2026-12-30"
+  },
   "registros": [
     {
       "siico": "5395",
@@ -479,23 +606,46 @@
     },
     {
       "siico": "5902",
-      "resultado": "aguardar_nova_execucao_cvm",
-      "referencia": "2026-12-24",
+      "resultado": "atualizado",
+      "referencia": "2026-12-30",
       "candidata": "2026-12-30",
       "alias": false,
-      "reconciliacao_cadastral": null,
+      "reconciliacao_cadastral": {
+        "identidade_proposta": {
+          "id_registro_fundo": {
+            "anterior": "47623",
+            "atual": "47651"
+          },
+          "id_registro_classe": {
+            "anterior": "4254",
+            "atual": "4250"
+          }
+        }
+      },
       "autorizacao_v934_4": null,
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
       "autorizacao_v934_9": null,
       "autorizacao_v935": null,
-      "autorizacao_v937_3": null,
-      "saltos_reconciliados": [],
+      "autorizacao_v937_3": {
+        "politica": "937.3",
+        "sha256": "42f74ad52db59ce5ef40942a814ebe188b378386ff2a2a921e7f0d54992141f7",
+        "siico": "5902"
+      },
+      "saltos_reconciliados": [
+        {
+          "base": "2026-01-29",
+          "fim": "2026-01-30",
+          "cota_base": "5.437663000000",
+          "cota_fim": "4.822081000000",
+          "retorno_pct": "-11.32070891484080569170983932"
+        }
+      ],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
@@ -836,23 +986,46 @@
     },
     {
       "siico": "5563",
-      "resultado": "aguardar_nova_execucao_cvm",
-      "referencia": "2026-12-24",
+      "resultado": "atualizado",
+      "referencia": "2026-12-30",
       "candidata": "2026-12-30",
       "alias": false,
-      "reconciliacao_cadastral": null,
+      "reconciliacao_cadastral": {
+        "identidade_proposta": {
+          "id_registro_fundo": {
+            "anterior": "46055",
+            "atual": "46083"
+          },
+          "id_registro_classe": {
+            "anterior": "3883",
+            "atual": "3879"
+          }
+        }
+      },
       "autorizacao_v934_4": null,
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
       "autorizacao_v934_9": null,
       "autorizacao_v935": null,
-      "autorizacao_v937_3": null,
-      "saltos_reconciliados": [],
+      "autorizacao_v937_3": {
+        "politica": "937.3",
+        "sha256": "42f74ad52db59ce5ef40942a814ebe188b378386ff2a2a921e7f0d54992141f7",
+        "siico": "5563"
+      },
+      "saltos_reconciliados": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "2.979186270000",
+          "cota_fim": "2.384010980000",
+          "retorno_pct": "-19.97778037557886570147223456"
+        }
+      ],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
@@ -1277,23 +1450,53 @@
     },
     {
       "siico": "5567",
-      "resultado": "aguardar_nova_execucao_cvm",
-      "referencia": "2026-12-24",
+      "resultado": "atualizado",
+      "referencia": "2026-12-30",
       "candidata": "2026-12-30",
       "alias": false,
-      "reconciliacao_cadastral": null,
+      "reconciliacao_cadastral": {
+        "identidade_proposta": {
+          "id_registro_fundo": {
+            "anterior": "40946",
+            "atual": "40974"
+          },
+          "id_registro_classe": {
+            "anterior": "2600",
+            "atual": "2598"
+          }
+        }
+      },
       "autorizacao_v934_4": null,
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
       "autorizacao_v934_9": null,
       "autorizacao_v935": null,
-      "autorizacao_v937_3": null,
-      "saltos_reconciliados": [],
+      "autorizacao_v937_3": {
+        "politica": "937.3",
+        "sha256": "42f74ad52db59ce5ef40942a814ebe188b378386ff2a2a921e7f0d54992141f7",
+        "siico": "5567"
+      },
+      "saltos_reconciliados": [
+        {
+          "base": "2026-10-02",
+          "fim": "2026-10-05",
+          "cota_base": "1.139830000000",
+          "cota_fim": "1.257100000000",
+          "retorno_pct": "10.28837633682215769018186920"
+        },
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "1.321970000000",
+          "cota_fim": "0.979560000000",
+          "retorno_pct": "-25.90149549535919877153036756"
+        }
+      ],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
@@ -1508,23 +1711,53 @@
     },
     {
       "siico": "5397",
-      "resultado": "aguardar_nova_execucao_cvm",
-      "referencia": "2026-12-24",
+      "resultado": "atualizado",
+      "referencia": "2026-12-30",
       "candidata": "2026-12-30",
       "alias": false,
-      "reconciliacao_cadastral": null,
+      "reconciliacao_cadastral": {
+        "identidade_proposta": {
+          "id_registro_fundo": {
+            "anterior": "40909",
+            "atual": "40937"
+          },
+          "id_registro_classe": {
+            "anterior": "2588",
+            "atual": "2586"
+          }
+        }
+      },
       "autorizacao_v934_4": null,
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
       "autorizacao_v934_9": null,
       "autorizacao_v935": null,
-      "autorizacao_v937_3": null,
-      "saltos_reconciliados": [],
+      "autorizacao_v937_3": {
+        "politica": "937.3",
+        "sha256": "42f74ad52db59ce5ef40942a814ebe188b378386ff2a2a921e7f0d54992141f7",
+        "siico": "5397"
+      },
+      "saltos_reconciliados": [
+        {
+          "base": "2026-10-02",
+          "fim": "2026-10-05",
+          "cota_base": "1.813039000000",
+          "cota_fim": "2.004035000000",
+          "retorno_pct": "10.53457757941224650986548000"
+        },
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "2.159292000000",
+          "cota_fim": "1.455099000000",
+          "retorno_pct": "-32.61221733790520226074102067"
+        }
+      ],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
@@ -1613,23 +1846,46 @@
     },
     {
       "siico": "6160",
-      "resultado": "aguardar_nova_execucao_cvm",
-      "referencia": "2026-12-24",
+      "resultado": "atualizado",
+      "referencia": "2026-12-30",
       "candidata": "2026-12-30",
       "alias": false,
-      "reconciliacao_cadastral": null,
+      "reconciliacao_cadastral": {
+        "identidade_proposta": {
+          "id_registro_fundo": {
+            "anterior": "46524",
+            "atual": "46552"
+          },
+          "id_registro_classe": {
+            "anterior": "3996",
+            "atual": "3992"
+          }
+        }
+      },
       "autorizacao_v934_4": null,
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
       "autorizacao_v934_9": null,
       "autorizacao_v935": null,
-      "autorizacao_v937_3": null,
-      "saltos_reconciliados": [],
+      "autorizacao_v937_3": {
+        "politica": "937.3",
+        "sha256": "42f74ad52db59ce5ef40942a814ebe188b378386ff2a2a921e7f0d54992141f7",
+        "siico": "6160"
+      },
+      "saltos_reconciliados": [
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "4.054497700000",
+          "cota_fim": "3.326304390000",
+          "retorno_pct": "-17.96013622106629879207971927"
+        }
+      ],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
@@ -1655,23 +1911,53 @@
     },
     {
       "siico": "6530",
-      "resultado": "aguardar_nova_execucao_cvm",
-      "referencia": "2026-12-24",
+      "resultado": "atualizado",
+      "referencia": "2026-12-30",
       "candidata": "2026-12-30",
       "alias": false,
-      "reconciliacao_cadastral": null,
+      "reconciliacao_cadastral": {
+        "identidade_proposta": {
+          "id_registro_fundo": {
+            "anterior": "68100",
+            "atual": "68128"
+          },
+          "id_registro_classe": {
+            "anterior": "12356",
+            "atual": "12330"
+          }
+        }
+      },
       "autorizacao_v934_4": null,
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
       "autorizacao_v934_8": null,
       "autorizacao_v934_9": null,
       "autorizacao_v935": null,
-      "autorizacao_v937_3": null,
-      "saltos_reconciliados": [],
+      "autorizacao_v937_3": {
+        "politica": "937.3",
+        "sha256": "42f74ad52db59ce5ef40942a814ebe188b378386ff2a2a921e7f0d54992141f7",
+        "siico": "6530"
+      },
+      "saltos_reconciliados": [
+        {
+          "base": "2026-10-02",
+          "fim": "2026-10-05",
+          "cota_base": "1741.421269000000",
+          "cota_fim": "1986.446856000000",
+          "retorno_pct": "14.07043725500747860683215300"
+        },
+        {
+          "base": "2026-10-23",
+          "fim": "2026-10-26",
+          "cota_base": "1952.430023000000",
+          "cota_fim": "1518.397499000000",
+          "retorno_pct": "-22.23037542380590610288930186"
+        }
+      ],
       "verificacao_serie": {
-        "executada": false,
-        "aprovada": false,
-        "resultado": "nao_executada"
+        "executada": true,
+        "aprovada": true,
+        "resultado": "ok"
       }
     },
     {
@@ -3461,11 +3747,22 @@
     },
     {
       "siico": "8503",
-      "resultado": "aguardar_nova_execucao_cvm",
+      "resultado": "cota_anterior_ou_nova_divergente",
       "referencia": "2026-12-23",
       "candidata": "2026-12-30",
       "alias": false,
-      "reconciliacao_cadastral": null,
+      "reconciliacao_cadastral": {
+        "identidade_proposta": {
+          "id_registro_fundo": {
+            "anterior": "88549",
+            "atual": "88584"
+          },
+          "id_registro_classe": {
+            "anterior": "25282",
+            "atual": "25183"
+          }
+        }
+      },
       "autorizacao_v934_4": null,
       "autorizacao_v934_6": null,
       "autorizacao_v934_7": null,
@@ -3475,9 +3772,9 @@
       "autorizacao_v937_3": null,
       "saltos_reconciliados": [],
       "verificacao_serie": {
-        "executada": false,
+        "executada": true,
         "aprovada": false,
-        "resultado": "nao_executada"
+        "resultado": "cota_anterior_ou_nova_divergente"
       }
     },
     {
@@ -4447,7 +4744,7 @@
       }
     }
   ],
-  "ponteiro_ativo": "run-53243252473-1",
+  "ponteiro_ativo": "run-53245626900-1",
   "gate": {
     "liberar": false
   },
