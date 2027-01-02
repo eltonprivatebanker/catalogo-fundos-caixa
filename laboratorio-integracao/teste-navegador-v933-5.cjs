@@ -9,7 +9,10 @@ const payload=read(join(dir,pointer.pasta,"previa-dinamica-v932-9-5.json"));
 const sebrae=payload.registros.find(x=>x.siico==="5053");
 const ingresso=sebrae?.ingresso_v937_8;
 if(ingresso){assert.equal(ingresso.siico,"5053");assert.equal(ingresso.versao,"937.8");assert.equal(ingresso.referencia,sebrae.data_referencia_financeira);assert.ok(Number(sebrae.registro_fonte.cota_data_comum)>0);}
-const expectedFinancial=ingresso?205:204;
+const arx=payload.registros.find(x=>x.siico==="7938");
+const ingressoArx=arx?.ingresso_v937_9;
+if(ingressoArx){assert.equal(ingressoArx.siico,"7938");assert.equal(ingressoArx.versao,"937.9");assert.equal(ingressoArx.referencia,arx.data_referencia_financeira);assert.ok(Number(arx.registro_fonte.cota_data_comum)>0);assert.equal(ingressoArx.divergencia_nominal.cvm,"1.14399658");}
+const expectedFinancial=204+Number(Boolean(ingresso))+Number(Boolean(ingressoArx));
 assert.equal(payload.registros.filter(x=>x.data_referencia_financeira).length,expectedFinancial);
 (async()=>{
  const browser=await chromium.launch({headless:true});

@@ -15,6 +15,7 @@ P10=runpy.run_path(str(LAB/"politica-ancoras-v935.py"))
 P4=runpy.run_path(str(LAB/"politica-p4-v937-3.py"))
 REV=runpy.run_path(str(LAB/"politica-revisao-v937-6.py"))
 ING=runpy.run_path(str(LAB/"politica-ingresso-v937-8.py"))
+ARX=runpy.run_path(str(LAB/"politica-ingresso-v937-9.py"))
 def need(x,msg):
     if not x:raise ValueError(msg)
 def read(p):return json.loads(p.read_bytes())
@@ -99,6 +100,7 @@ allowed.update(P9["ROWS"]);need(len(allowed)==172 and not allowed.intersection(P
 allowed.update(P10["ROWS"]);need(len(allowed)==173 and not allowed.intersection(P4["ROWS"]),"Lote V935 divergente")
 allowed.update(P4["ROWS"]);need(len(allowed)==179,"Lote V937.3 divergente")
 need(ING["S"] not in allowed,"Ingresso nominal duplicado");allowed.add(ING["S"])
+need(ARX["S"] not in allowed,"Ingresso ARX duplicado");allowed.add(ARX["S"])
 def validate_transition(prior,candidate,report):
     old=get(prior);payload=get(candidate)
     oi=M["index"](old["registros"],"siico");ni=M["index"](payload["registros"],"siico")
@@ -118,6 +120,11 @@ def validate_transition(prior,candidate,report):
             e=report.get("evidencias_ingresso_v937_8") or {}
             need(row.get("verificacao_serie")=={"executada":True,"aprovada":True,"resultado":"ok"} and row["referencia"]==row["candidata"]==z["data_referencia_financeira"],"Serie ingresso nao validada")
             need(ING["verify_transition"](a,z,row.get("autorizacao_v937_8"),e["cadastro"],e["coleta"]),"Ingresso invalido")
+            continue
+        if s==ARX["S"]:
+            e=report.get("evidencias_ingresso_v937_9") or {}
+            need(row.get("verificacao_serie")=={"executada":True,"aprovada":True,"resultado":"ok"} and row["referencia"]==row["candidata"]==z["data_referencia_financeira"],"Serie ingresso nao validada")
+            need(ARX["verify_transition"](a,z,row.get("autorizacao_v937_9"),e["cadastro"],e["coleta"]),"Ingresso invalido")
             continue
         effective,proof=P2["effective_old"](a,z,report["run_origem"],report["tentativa"],report.get("sha256_payload_origem"))
         need(effective is not None and row.get("autorizacao_v934_4")==proof,"Autorizacao P2 ausente/divergente "+s)

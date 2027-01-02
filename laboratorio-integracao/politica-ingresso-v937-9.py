@@ -6,7 +6,6 @@ from decimal import Decimal,ROUND_HALF_UP
 ROOT=Path(__file__).resolve().parent
 S="7938"; CNPJ="60138811000185"; NAME="CAIXA EXPERT ARX IPCA DEB INCENT FIC FIF RF CRED PRIV - RESP LTDA"
 LEGAL="CAIXA EXPERT ARX IPCA"
-OLD_ROW=json.loads("{\"siico\":\"7938\",\"estado\":\"referencia_publica_preservada\",\"motivo\":\"fora_do_lote_financeiro_p3\",\"data_snapshot_origem\":\"2026-12-08\",\"data_referencia_financeira\":null,\"cota_publica_reproduzida\":null,\"identidade_proposta\":null,\"registro_fonte\":{\"codigo_siico\":\"7938\",\"nome_caixa\":\"CAIXA EXPERT ARX IPCA DEB INCENT FIC FIF RF CRED PRIV - RESP LTDA\",\"cnpj_caixa\":\"60138811000185\",\"status_anterior\":\"cnpj_classe_exato_nome_revisar\",\"status_financeiro\":\"nao_validado\",\"historico_auditoria_anterior\":{\"status\":\"divergencia_historica_revisar\",\"ancoras_exatas\":4,\"cnpj\":\"60138811000185\"},\"status\":\"nome_cadastral_residual\",\"candidato\":null,\"evidencias\":{},\"homologado\":false,\"aplicar\":false,\"publicar\":false,\"financeiro\":{\"status\":\"identidade_pendente\",\"ultima_cota\":null,\"observacoes\":[],\"dias_cota_valida\":0},\"asset\":{\"data\":\"2026-11-17\",\"cota\":\"1.14053452\",\"cvm_mesma_data\":null,\"diferenca_pct\":null,\"ancoras\":[{\"data\":\"2026-11-17\",\"asset\":\"1.14053452\",\"cvm\":null,\"status\":\"sem_cvm_mesma_data\"},{\"data\":\"2026-11-16\",\"asset\":\"1.14054977\",\"cvm\":null,\"status\":\"sem_cvm_mesma_data\"},{\"data\":\"2026-10-30\",\"asset\":\"1.145117\",\"cvm\":null,\"status\":\"sem_cvm_mesma_data\"},{\"data\":\"2025-12-31\",\"asset\":\"1.07869757\",\"cvm\":null,\"status\":\"sem_cvm_mesma_data\"},{\"data\":\"2025-11-18\",\"asset\":\"1.07056012\",\"cvm\":null,\"status\":\"sem_cvm_mesma_data\"}],\"retornos_asset\":{\"dia\":\"-0.001337074488209313\",\"mes\":\"-0.4001757025701304\",\"ano\":\"5.732556716522501\",\"12m\":\"6.5362419814405195\"}},\"categoria_caixa\":\"Renda Fixa\",\"benchmark_caixa\":\"IMA-B5\",\"rentabilidades\":{\"dia\":{\"status\":\"nao_calculado\",\"fim\":\"2026-12-08\",\"base\":null,\"retorno_pct\":null,\"cdi_pct\":null,\"percentual_cdi\":null},\"mes\":{\"status\":\"nao_calculado\",\"fim\":\"2026-12-08\",\"base\":null,\"retorno_pct\":null,\"cdi_pct\":null,\"percentual_cdi\":null},\"ano\":{\"status\":\"nao_calculado\",\"fim\":\"2026-12-08\",\"base\":null,\"retorno_pct\":null,\"cdi_pct\":null,\"percentual_cdi\":null},\"12m\":{\"status\":\"nao_calculado\",\"fim\":\"2026-12-08\",\"base\":null,\"retorno_pct\":null,\"cdi_pct\":null,\"percentual_cdi\":null}},\"cota_data_comum\":null},\"homologado\":false,\"publicar\":false,\"aplicar\":false}")
 ASSET_HASH="62b374977d3899ef64726eaefebb28cded24d244631ab880b623cfc9ad871bd9"
 ANCHORS={"2026-11-17":"1.14399658","2026-11-16":"1.14054977","2026-10-30":"1.145117","2025-12-31":"1.07869757","2025-11-18":"1.07056012"}
 ASSET_17="1.14053452"
@@ -15,7 +14,7 @@ FLAGS={"homologado":False,"publicar":False,"aplicar":False}
 def need(ok,msg):
     if not ok:raise ValueError(msg)
 def h(x):return hashlib.sha256(json.dumps(x,sort_keys=True,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
-OLD_HASH=h(OLD_ROW)
+OLD_HASH="46f38187a34a31e6a74597b1ef613130d6537d4f4850a18238d015a22b23d1e6"
 def locked(x):return all(x.get(k) is False for k in FLAGS)
 def registry(R):
     z,meta=R["download"](R["BASE"]+"CAD/DADOS/registro_fundo_classe.zip")
@@ -78,13 +77,16 @@ def candidate(old,base,cad,obs,rates,ev,C,ref,cohort=None):
         z["rentabilidades"][p]=got
     proof={"versao":"937.9","siico":S,"sha256_anterior":h(old),"identidade":ident,"sha256_cadastro":cad["fonte"]["sha256"],"sha256_cdi":ev["fonte_cdi"]["sha256"],"ancoras":ANCHORS,"divergencia_nominal":{"data":"2026-11-17","asset":ASSET_17,"cvm":ANCHORS["2026-11-17"]},"anbima":ANBIMA,"dias":len(q),"referencia":ref,"sem_cota_anterior":first,**FLAGS}
     return {**old,"estado":"avanco_simulado","motivo":None,"data_snapshot_origem":ref,"data_referencia_financeira":ref,"identidade_proposta":ident,"registro_fonte":z,"ingresso_v937_9":proof}
-APPROVED=None  # apenas teste isolado; fixar hash antes de integrar
+APPROVED="20f51362f22ee0b8e0c1bf9197e47d819f95de0451798d89ec62c8f2df12b273"
 def valid(n):
     try:
         f=n["registro_fonte"];p=n["ingresso_v937_9"];i=p["identidade"]
         return (n["siico"]==S and f["codigo_siico"]==S and f["cnpj_caixa"]==CNPJ and f["nome_caixa"]==NAME and locked(n) and locked(f) and locked(p)
           and n["estado"]=="avanco_simulado" and n["motivo"] is None and n["cota_publica_reproduzida"] is None and p["versao"]=="937.9" and p["siico"]==S and p["ancoras"]==ANCHORS and p["anbima"]==ANBIMA and p["divergencia_nominal"]=={"data":"2026-11-17","asset":ASSET_17,"cvm":ANCHORS["2026-11-17"]}
           and p["referencia"]==n["data_referencia_financeira"]==n["data_snapshot_origem"]==f["financeiro"]["ultima_cota"]["data"] and Decimal(f["cota_data_comum"])==Decimal(f["financeiro"]["ultima_cota"]["cota"])>0
+          and f["asset"]["cota"]==ASSET_17 and Decimal(f["asset"]["cvm_mesma_data"])==Decimal(ANCHORS["2026-11-17"])
+          and len(f["asset"]["ancoras"])==5 and {a["data"]:Decimal(a["cvm"]) for a in f["asset"]["ancoras"]}=={d:Decimal(q) for d,q in ANCHORS.items()}
+          and all(a["status"]==("divergente" if a["data"]=="2026-11-17" else "exata") and (Decimal(a["asset"])==Decimal(ASSET_17) if a["data"]=="2026-11-17" else Decimal(a["asset"])==Decimal(a["cvm"])) for a in f["asset"]["ancoras"])
           and f["candidato"]==n["identidade_proposta"]==i and i["cnpj_financeiro"]==CNPJ and i["id_registro_fundo"]=="84591" and i["id_registro_classe"]=="21704" and i["id_subclasse"] is None and i["tipo_fundo"]=="FI" and i["tipo_classe"]=="Classes de Cotas de Fundos FIF"
           and all(f["rentabilidades"][k]["status"]=="calculado_preliminar" and f["rentabilidades"][k]["fim"]==p["referencia"] for k in ("dia","mes","ano","12m")))
     except (KeyError,TypeError,ValueError,ArithmeticError):return False

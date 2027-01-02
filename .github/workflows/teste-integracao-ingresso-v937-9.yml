@@ -1,0 +1,86 @@
+name: V937.9 - Integracao ARX e regressao isolada
+on:
+  push:
+    branches: [auditoria-v937-9-arx-20270102]
+    paths: ['.github/workflows/teste-integracao-ingresso-v937-9.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  teste:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduzir fonte arquivada e testar publicador em ambiente isolado
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/entrada9379 /tmp/saida9379
+          gh api repos/${{ github.repository }}/actions/artifacts/18470183388/zip > /tmp/fonte9379.zip
+          echo '152b697ddd6552f28f9181fb075fe68961844161fdb0cea59f861dc56a43d3c9  /tmp/fonte9379.zip' | sha256sum -c
+          unzip -q /tmp/fonte9379.zip -d /tmp/entrada9379
+          python - <<'PY'
+          import os,json
+          from pathlib import Path
+          p=Path('/tmp/entrada9379/registro-v932-5.json');x=json.loads(p.read_text());assert x['run_id']==53309547198
+          # Identificador de teste apenas nesta copia descartavel.
+          x['run_id']=int(os.environ['GITHUB_RUN_ID']);x['tentativa']=1;p.write_text(json.dumps(x))
+          PY
+          python laboratorio-integracao/ciclo-seletivo-v933-5.py /tmp/entrada9379 /tmp/saida9379 "$GITHUB_RUN_ID" 1
+          python laboratorio-integracao/montar-previa-v933-5.py /tmp/saida9379
+          cp -a /tmp/saida9379/. .
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          base=Path('laboratorio-integracao/previa-seletiva-v933-4')
+          read=lambda p:json.loads(p.read_text())
+          r=read(base/'ultimo-ciclo-v933-5.json')
+          assert r['atualizados']==1 and r['datas_financeiras']=={'2026-12-30':181,'2026-12-08':25,'sem_cota':4},r
+          def rows(p):return {x['siico']:x for x in read(base/p['pasta']/'previa-dinamica-v932-9-5.json')['registros']}
+          old=rows(read(Path('laboratorio-integracao/publicacao-v934/atual.json')));new=rows(read(base/'atual.json'))
+          assert {s for s in old if old[s]!=new[s]}=={'7938'}
+          print('Somente ARX avancou; outros 209 intactos')
+          PY
+          python laboratorio-integracao/preparar-publicacao-v934-1.py
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {validatePreview} from './laboratorio-integracao/carregador-dinamico-v932-9-5.mjs';
+          import {testFinancialView} from './laboratorio-integracao/modelo-interface-financeira-v932-9-5.mjs';
+          const read=p=>JSON.parse(readFileSync(p));
+          const t=read('laboratorio-integracao/publicacao-v934/atual.json'),base='laboratorio-integracao/previa-seletiva-v933-4/'+t.pasta+'/';
+          const m=read(base+'manifesto-dinamico-v932-9-5.json'),p=read(base+'previa-dinamica-v932-9-5.json'),trust={referenceDate:t.referencia_publica,publicHash:t.sha256_referencia_publica,assetHash:t.sha256_asset,total:210};
+          validatePreview(m,p,trust);testFinancialView(m,p,trust);
+          const x=p.registros.find(r=>r.siico==='7938');assert.equal(x.registro_fonte.cota_data_comum,'1.171635670000');
+          for(const mutate of [x=>delete x.ingresso_v937_9,x=>x.ingresso_v937_9.divergencia_nominal.cvm='1.14053452',x=>x.ingresso_v937_9.anbima.retorno_pct='0.00']){
+            const bad=structuredClone(p);mutate(bad.registros.find(r=>r.siico==='7938'));assert.throws(()=>validatePreview(m,bad,trust));
+          }
+          console.log('Carregador aceita exclusivamente ingresso nominal ARX');
+          JS
+      - name: Teste navegador mobile desktop e reserva
+        env:
+          NODE_PATH: /tmp/v9341-browser/node_modules
+        run: |
+          set -euo pipefail
+          npm install --prefix /tmp/v9341-browser playwright@1.58.2
+          /tmp/v9341-browser/node_modules/.bin/playwright install --with-deps chromium
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/v9379-http.log 2>&1 &
+          trap 'kill $! || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
+          node laboratorio-integracao/teste-navegador-v933-5.cjs
+          node laboratorio-integracao/teste-publicacao-v934-1.cjs --finance-only
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: teste-integracao-ingresso-v937-9
+          path: laboratorio-integracao/previa-seletiva-v933-4/ultimo-ciclo-v933-5.json
