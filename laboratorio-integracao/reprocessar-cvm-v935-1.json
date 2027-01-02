@@ -14,5 +14,14 @@
     "homologado": false,
     "aplicar": false,
     "publicar": false
+  },
+  "recoleta_v937_1": {
+    "motivo": "Nova coleta CVM para reconciliar a previa a partir da publicacao vigente, preservar fundos P4 e validar series novamente.",
+    "run_auditado": 53236042654,
+    "commit_ciclo": "046f6957bc123270fa9d5f0f8f3924548ea5ce73",
+    "commit_protecao_publicacao": "3e797344228a6e6d754eed80bee2ff7c6a869ecb",
+    "homologado": false,
+    "aplicar": false,
+    "publicar": false
   }
 }
