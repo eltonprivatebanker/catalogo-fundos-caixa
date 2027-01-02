@@ -1,7 +1,10 @@
 {
-  "sha256_payload_origem": "d4eb2e80d34b62c97b2101a83fd4c68e2fed101ecbca91c9882702319e542e1b",
-  "sha256_payload_anterior": "58de6a2695178eef2762ffc5b5ac67b069183ece05e0a672be280d6903b042ad",
-  "sha256_payload_candidato": "e47a42ce3eb5c14c7bbbae3f8ce2f44c7540a8ebd476efa323c70f64cb1f4b49",
+  "base_ciclo": "publicacao_vigente",
+  "sha256_previa_anterior": "e47a42ce3eb5c14c7bbbae3f8ce2f44c7540a8ebd476efa323c70f64cb1f4b49",
+  "reconciliacao_publicacao": true,
+  "sha256_payload_origem": "2b70ec2e782fffed8ed6bdc94bd400aa5181f023adb723162a67803e85022304",
+  "sha256_payload_anterior": "1a1a70e0e4a765160397ca4ee9bef062aa7cd50aa7616b83d5c5a270372a70e4",
+  "sha256_payload_candidato": "03ee9e396bafa32839fe88b54611055c872e92a3800dd894ad98bc015d2e4bbd",
   "verificacao_series": {
     "executados": 171,
     "aprovados": 170,
@@ -10,16 +13,16 @@
     "aliases_aprovados": 12
   },
   "versao": "933.5",
-  "run_origem": 53236042654,
+  "run_origem": 53243252473,
   "tentativa": 1,
-  "verificado_em": "2027-01-02T02:32:19.959510+00:00",
+  "verificado_em": "2027-01-02T03:42:10.491709+00:00",
   "atualizados": 170,
   "preservados": 40,
   "lote_elegivel": 173,
   "datas_financeiras": {
     "2026-12-30": 170,
-    "2026-12-08": 31,
-    "2026-12-29": 1,
+    "2026-12-24": 7,
+    "2026-12-08": 25,
     "2026-12-21": 1,
     "sem_cota": 6,
     "2026-12-23": 1
@@ -168,7 +171,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "35662",
+            "anterior": "35646",
             "atual": "35674"
           },
           "id_registro_classe": {
@@ -219,7 +222,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "32089",
+            "anterior": "32073",
             "atual": "32101"
           },
           "id_registro_classe": {
@@ -250,11 +253,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "40961",
+            "anterior": "40945",
             "atual": "40973"
           },
           "id_registro_classe": {
-            "anterior": "2598",
+            "anterior": "2599",
             "atual": "2597"
           }
         }
@@ -284,11 +287,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "48688",
+            "anterior": "48672",
             "atual": "48700"
           },
           "id_registro_classe": {
-            "anterior": "4532",
+            "anterior": "4536",
             "atual": "4531"
           }
         }
@@ -315,7 +318,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "28457",
+            "anterior": "28441",
             "atual": "28469"
           }
         }
@@ -342,7 +345,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "31018",
+            "anterior": "31002",
             "atual": "31030"
           },
           "id_registro_classe": {
@@ -393,7 +396,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "32098",
+            "anterior": "32082",
             "atual": "32110"
           },
           "id_registro_classe": {
@@ -444,7 +447,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "35663",
+            "anterior": "35647",
             "atual": "35675"
           },
           "id_registro_classe": {
@@ -475,7 +478,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "28078",
+            "anterior": "28062",
             "atual": "28090"
           }
         }
@@ -502,7 +505,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "30002",
+            "anterior": "29986",
             "atual": "30014"
           },
           "id_registro_classe": {
@@ -536,11 +539,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "41146",
+            "anterior": "41130",
             "atual": "41158"
           },
           "id_registro_classe": {
-            "anterior": "2655",
+            "anterior": "2656",
             "atual": "2654"
           }
         }
@@ -567,11 +570,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "45624",
+            "anterior": "45608",
             "atual": "45636"
           },
           "id_registro_classe": {
-            "anterior": "3733",
+            "anterior": "3736",
             "atual": "3732"
           }
         }
@@ -598,7 +601,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "28298",
+            "anterior": "28282",
             "atual": "28310"
           }
         }
@@ -625,7 +628,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "29476",
+            "anterior": "29460",
             "atual": "29488"
           },
           "id_registro_classe": {
@@ -659,11 +662,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "41616",
+            "anterior": "41600",
             "atual": "41628"
           },
           "id_registro_classe": {
-            "anterior": "2779",
+            "anterior": "2780",
             "atual": "2778"
           }
         }
@@ -690,7 +693,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "30174",
+            "anterior": "30158",
             "atual": "30186"
           },
           "id_registro_classe": {
@@ -721,11 +724,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "41606",
+            "anterior": "41590",
             "atual": "41618"
           },
           "id_registro_classe": {
-            "anterior": "2771",
+            "anterior": "2772",
             "atual": "2770"
           }
         }
@@ -752,11 +755,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "40924",
+            "anterior": "40908",
             "atual": "40936"
           },
           "id_registro_classe": {
-            "anterior": "2586",
+            "anterior": "2587",
             "atual": "2585"
           }
         }
@@ -783,7 +786,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "30013",
+            "anterior": "29997",
             "atual": "30025"
           },
           "id_registro_classe": {
@@ -834,7 +837,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "32087",
+            "anterior": "32071",
             "atual": "32099"
           },
           "id_registro_classe": {
@@ -865,11 +868,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "48687",
+            "anterior": "48671",
             "atual": "48699"
           },
           "id_registro_classe": {
-            "anterior": "4531",
+            "anterior": "4535",
             "atual": "4530"
           }
         }
@@ -890,7 +893,7 @@
     {
       "siico": "5902",
       "resultado": "fora_lote_P3",
-      "referencia": "2026-12-08",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-30",
       "alias": false,
       "reconciliacao_cadastral": null,
@@ -916,11 +919,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "88956",
+            "anterior": "88940",
             "atual": "88969"
           },
           "id_registro_classe": {
-            "anterior": "25550",
+            "anterior": "25634",
             "atual": "25547"
           }
         }
@@ -947,11 +950,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "41091",
+            "anterior": "41075",
             "atual": "41103"
           },
           "id_registro_classe": {
-            "anterior": "2638",
+            "anterior": "2639",
             "atual": "2637"
           }
         }
@@ -978,11 +981,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "40960",
+            "anterior": "40944",
             "atual": "40972"
           },
           "id_registro_classe": {
-            "anterior": "2597",
+            "anterior": "2598",
             "atual": "2596"
           }
         }
@@ -1009,11 +1012,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "48285",
+            "anterior": "48269",
             "atual": "48297"
           },
           "id_registro_classe": {
-            "anterior": "4409",
+            "anterior": "4413",
             "atual": "4408"
           }
         }
@@ -1040,11 +1043,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "41092",
+            "anterior": "41076",
             "atual": "41104"
           },
           "id_registro_classe": {
-            "anterior": "2639",
+            "anterior": "2640",
             "atual": "2638"
           }
         }
@@ -1071,7 +1074,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "31544",
+            "anterior": "31528",
             "atual": "31556"
           },
           "id_registro_classe": {
@@ -1102,7 +1105,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "33172",
+            "anterior": "33156",
             "atual": "33184"
           },
           "id_registro_classe": {
@@ -1153,11 +1156,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "40964",
+            "anterior": "40948",
             "atual": "40976"
           },
           "id_registro_classe": {
-            "anterior": "2601",
+            "anterior": "2602",
             "atual": "2600"
           }
         }
@@ -1184,7 +1187,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "28448",
+            "anterior": "28432",
             "atual": "28460"
           }
         }
@@ -1214,7 +1217,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "32004",
+            "anterior": "31988",
             "atual": "32016"
           },
           "id_registro_classe": {
@@ -1245,7 +1248,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "30175",
+            "anterior": "30159",
             "atual": "30187"
           },
           "id_registro_classe": {
@@ -1270,7 +1273,7 @@
     {
       "siico": "5490",
       "resultado": "autorizacao_individual_incompativel",
-      "referencia": "2026-12-29",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-08",
       "alias": false,
       "reconciliacao_cadastral": null,
@@ -1296,11 +1299,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "63327",
+            "anterior": "63311",
             "atual": "63339"
           },
           "id_registro_classe": {
-            "anterior": "10176",
+            "anterior": "10191",
             "atual": "10173"
           }
         }
@@ -1327,11 +1330,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "74418",
+            "anterior": "74402",
             "atual": "74430"
           },
           "id_registro_classe": {
-            "anterior": "15300",
+            "anterior": "15329",
             "atual": "15296"
           }
         }
@@ -1378,7 +1381,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "28959",
+            "anterior": "28943",
             "atual": "28971"
           },
           "id_registro_classe": {
@@ -1412,7 +1415,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "35607",
+            "anterior": "35591",
             "atual": "35619"
           },
           "id_registro_classe": {
@@ -1457,7 +1460,7 @@
     {
       "siico": "5563",
       "resultado": "fora_lote_P3",
-      "referencia": "2026-12-08",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-30",
       "alias": false,
       "reconciliacao_cadastral": null,
@@ -1483,11 +1486,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "70957",
+            "anterior": "70941",
             "atual": "70969"
           },
           "id_registro_classe": {
-            "anterior": "13639",
+            "anterior": "13665",
             "atual": "13635"
           }
         }
@@ -1514,7 +1517,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "28563",
+            "anterior": "28547",
             "atual": "28575"
           }
         }
@@ -1561,7 +1564,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "29540",
+            "anterior": "29524",
             "atual": "29552"
           },
           "id_registro_classe": {
@@ -1592,7 +1595,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "31543",
+            "anterior": "31527",
             "atual": "31555"
           },
           "id_registro_classe": {
@@ -1623,11 +1626,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "52732",
+            "anterior": "52716",
             "atual": "52744"
           },
           "id_registro_classe": {
-            "anterior": "5755",
+            "anterior": "5759",
             "atual": "5754"
           }
         }
@@ -1654,11 +1657,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "53466",
+            "anterior": "53450",
             "atual": "53478"
           },
           "id_registro_classe": {
-            "anterior": "5984",
+            "anterior": "5989",
             "atual": "5983"
           }
         }
@@ -1685,7 +1688,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "28960",
+            "anterior": "28944",
             "atual": "28972"
           },
           "id_registro_classe": {
@@ -1716,11 +1719,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "40610",
+            "anterior": "40594",
             "atual": "40622"
           },
           "id_registro_classe": {
-            "anterior": "2517",
+            "anterior": "2518",
             "atual": "2516"
           }
         }
@@ -1747,7 +1750,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "32091",
+            "anterior": "32075",
             "atual": "32103"
           },
           "id_registro_classe": {
@@ -1798,11 +1801,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "46533",
+            "anterior": "46517",
             "atual": "46545"
           },
           "id_registro_classe": {
-            "anterior": "3986",
+            "anterior": "3989",
             "atual": "3985"
           }
         }
@@ -1829,7 +1832,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "29018",
+            "anterior": "29002",
             "atual": "29030"
           },
           "id_registro_classe": {
@@ -1860,11 +1863,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "40920",
+            "anterior": "40904",
             "atual": "40932"
           },
           "id_registro_classe": {
-            "anterior": "2584",
+            "anterior": "2585",
             "atual": "2583"
           }
         }
@@ -1891,11 +1894,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "41127",
+            "anterior": "41111",
             "atual": "41139"
           },
           "id_registro_classe": {
-            "anterior": "2647",
+            "anterior": "2648",
             "atual": "2646"
           }
         }
@@ -1922,11 +1925,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "41618",
+            "anterior": "41602",
             "atual": "41630"
           },
           "id_registro_classe": {
-            "anterior": "2781",
+            "anterior": "2782",
             "atual": "2780"
           }
         }
@@ -1953,11 +1956,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "58585",
+            "anterior": "58569",
             "atual": "58597"
           },
           "id_registro_classe": {
-            "anterior": "8019",
+            "anterior": "8026",
             "atual": "8017"
           }
         }
@@ -1984,11 +1987,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "53255",
+            "anterior": "53239",
             "atual": "53267"
           },
           "id_registro_classe": {
-            "anterior": "5904",
+            "anterior": "5908",
             "atual": "5903"
           }
         }
@@ -2015,7 +2018,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "30171",
+            "anterior": "30155",
             "atual": "30183"
           },
           "id_registro_classe": {
@@ -2046,7 +2049,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "30001",
+            "anterior": "29985",
             "atual": "30013"
           },
           "id_registro_classe": {
@@ -2077,7 +2080,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "32093",
+            "anterior": "32077",
             "atual": "32105"
           },
           "id_registro_classe": {
@@ -2108,11 +2111,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "45623",
+            "anterior": "45607",
             "atual": "45635"
           },
           "id_registro_classe": {
-            "anterior": "3732",
+            "anterior": "3735",
             "atual": "3731"
           }
         }
@@ -2133,7 +2136,7 @@
     {
       "siico": "5567",
       "resultado": "fora_lote_P3",
-      "referencia": "2026-12-08",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-30",
       "alias": false,
       "reconciliacao_cadastral": null,
@@ -2159,11 +2162,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "51095",
+            "anterior": "51079",
             "atual": "51107"
           },
           "id_registro_classe": {
-            "anterior": "5222",
+            "anterior": "5226",
             "atual": "5221"
           }
         }
@@ -2190,11 +2193,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "41093",
+            "anterior": "41077",
             "atual": "41105"
           },
           "id_registro_classe": {
-            "anterior": "2640",
+            "anterior": "2641",
             "atual": "2639"
           }
         }
@@ -2241,11 +2244,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "57936",
+            "anterior": "57920",
             "atual": "57948"
           },
           "id_registro_classe": {
-            "anterior": "7749",
+            "anterior": "7756",
             "atual": "7747"
           }
         }
@@ -2272,11 +2275,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "67404",
+            "anterior": "67388",
             "atual": "67416"
           },
           "id_registro_classe": {
-            "anterior": "12040",
+            "anterior": "12061",
             "atual": "12036"
           }
         }
@@ -2303,7 +2306,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "31542",
+            "anterior": "31526",
             "atual": "31554"
           },
           "id_registro_classe": {
@@ -2334,7 +2337,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "28297",
+            "anterior": "28281",
             "atual": "28309"
           }
         }
@@ -2361,11 +2364,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "41617",
+            "anterior": "41601",
             "atual": "41629"
           },
           "id_registro_classe": {
-            "anterior": "2780",
+            "anterior": "2781",
             "atual": "2779"
           }
         }
@@ -2392,7 +2395,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "29837",
+            "anterior": "29821",
             "atual": "29849"
           },
           "id_registro_classe": {
@@ -2423,7 +2426,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "31545",
+            "anterior": "31529",
             "atual": "31557"
           },
           "id_registro_classe": {
@@ -2448,7 +2451,7 @@
     {
       "siico": "5397",
       "resultado": "fora_lote_P3",
-      "referencia": "2026-12-08",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-30",
       "alias": false,
       "reconciliacao_cadastral": null,
@@ -2474,11 +2477,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "44355",
+            "anterior": "44339",
             "atual": "44367"
           },
           "id_registro_classe": {
-            "anterior": "3409",
+            "anterior": "3412",
             "atual": "3408"
           }
         }
@@ -2525,11 +2528,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "41147",
+            "anterior": "41131",
             "atual": "41159"
           },
           "id_registro_classe": {
-            "anterior": "2656",
+            "anterior": "2657",
             "atual": "2655"
           }
         }
@@ -2556,11 +2559,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "41140",
+            "anterior": "41124",
             "atual": "41152"
           },
           "id_registro_classe": {
-            "anterior": "2653",
+            "anterior": "2654",
             "atual": "2652"
           }
         }
@@ -2587,11 +2590,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "53250",
+            "anterior": "53234",
             "atual": "53262"
           },
           "id_registro_classe": {
-            "anterior": "5902",
+            "anterior": "5906",
             "atual": "5901"
           }
         }
@@ -2632,7 +2635,7 @@
     {
       "siico": "6160",
       "resultado": "fora_lote_P3",
-      "referencia": "2026-12-08",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-30",
       "alias": false,
       "reconciliacao_cadastral": null,
@@ -2658,11 +2661,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "57935",
+            "anterior": "57919",
             "atual": "57947"
           },
           "id_registro_classe": {
-            "anterior": "7748",
+            "anterior": "7755",
             "atual": "7746"
           }
         }
@@ -2683,7 +2686,7 @@
     {
       "siico": "6530",
       "resultado": "fora_lote_P3",
-      "referencia": "2026-12-08",
+      "referencia": "2026-12-24",
       "candidata": "2026-12-30",
       "alias": false,
       "reconciliacao_cadastral": null,
@@ -2709,11 +2712,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "77513",
+            "anterior": "77497",
             "atual": "77525"
           },
           "id_registro_classe": {
-            "anterior": "16923",
+            "anterior": "16954",
             "atual": "16919"
           }
         }
@@ -2740,11 +2743,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "80754",
+            "anterior": "80738",
             "atual": "80766"
           },
           "id_registro_classe": {
-            "anterior": "18912",
+            "anterior": "18949",
             "atual": "18908"
           }
         }
@@ -2771,11 +2774,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "82427",
+            "anterior": "82411",
             "atual": "82439"
           },
           "id_registro_classe": {
-            "anterior": "20113",
+            "anterior": "20156",
             "atual": "20109"
           }
         }
@@ -2822,11 +2825,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "88867",
+            "anterior": "88851",
             "atual": "88880"
           },
           "id_registro_classe": {
-            "anterior": "25465",
+            "anterior": "25549",
             "atual": "25462"
           }
         }
@@ -2853,11 +2856,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "40963",
+            "anterior": "40947",
             "atual": "40975"
           },
           "id_registro_classe": {
-            "anterior": "2600",
+            "anterior": "2601",
             "atual": "2599"
           }
         }
@@ -2884,11 +2887,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "48847",
+            "anterior": "48831",
             "atual": "48859"
           },
           "id_registro_classe": {
-            "anterior": "4585",
+            "anterior": "4589",
             "atual": "4584"
           }
         }
@@ -2918,11 +2921,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "58586",
+            "anterior": "58570",
             "atual": "58598"
           },
           "id_registro_classe": {
-            "anterior": "8020",
+            "anterior": "8027",
             "atual": "8018"
           }
         }
@@ -2969,11 +2972,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "70836",
+            "anterior": "70820",
             "atual": "70848"
           },
           "id_registro_classe": {
-            "anterior": "13581",
+            "anterior": "13607",
             "atual": "13577"
           }
         }
@@ -3060,11 +3063,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "63328",
+            "anterior": "63312",
             "atual": "63340"
           },
           "id_registro_classe": {
-            "anterior": "10177",
+            "anterior": "10192",
             "atual": "10174"
           }
         }
@@ -3091,11 +3094,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "74284",
+            "anterior": "74268",
             "atual": "74296"
           },
           "id_registro_classe": {
-            "anterior": "15224",
+            "anterior": "15253",
             "atual": "15220"
           }
         }
@@ -3122,11 +3125,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "58532",
+            "anterior": "58516",
             "atual": "58544"
           },
           "id_registro_classe": {
-            "anterior": "8000",
+            "anterior": "8007",
             "atual": "7998"
           }
         }
@@ -3153,11 +3156,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "74421",
+            "anterior": "74405",
             "atual": "74433"
           },
           "id_registro_classe": {
-            "anterior": "15303",
+            "anterior": "15332",
             "atual": "15299"
           }
         }
@@ -3184,11 +3187,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "77515",
+            "anterior": "77499",
             "atual": "77527"
           },
           "id_registro_classe": {
-            "anterior": "16925",
+            "anterior": "16956",
             "atual": "16921"
           }
         }
@@ -3215,11 +3218,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "82428",
+            "anterior": "82412",
             "atual": "82440"
           },
           "id_registro_classe": {
-            "anterior": "20114",
+            "anterior": "20157",
             "atual": "20110"
           }
         }
@@ -3246,11 +3249,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "40450",
+            "anterior": "40434",
             "atual": "40462"
           },
           "id_registro_classe": {
-            "anterior": "2489",
+            "anterior": "2490",
             "atual": "2488"
           }
         }
@@ -3280,11 +3283,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "57932",
+            "anterior": "57916",
             "atual": "57944"
           },
           "id_registro_classe": {
-            "anterior": "7746",
+            "anterior": "7753",
             "atual": "7744"
           }
         }
@@ -3311,11 +3314,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "39756",
+            "anterior": "39740",
             "atual": "39768"
           },
           "id_registro_classe": {
-            "anterior": "2332",
+            "anterior": "2333",
             "atual": "2331"
           }
         }
@@ -3342,11 +3345,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "45793",
+            "anterior": "45777",
             "atual": "45805"
           },
           "id_registro_classe": {
-            "anterior": "3790",
+            "anterior": "3793",
             "atual": "3789"
           }
         }
@@ -3373,11 +3376,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "40959",
+            "anterior": "40943",
             "atual": "40971"
           },
           "id_registro_classe": {
-            "anterior": "2596",
+            "anterior": "2597",
             "atual": "2595"
           }
         }
@@ -3404,11 +3407,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "45621",
+            "anterior": "45605",
             "atual": "45633"
           },
           "id_registro_classe": {
-            "anterior": "3730",
+            "anterior": "3733",
             "atual": "3729"
           }
         }
@@ -3435,11 +3438,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "80829",
+            "anterior": "80813",
             "atual": "80841"
           },
           "id_registro_classe": {
-            "anterior": "18964",
+            "anterior": "19001",
             "atual": "18960"
           }
         }
@@ -3466,11 +3469,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "62538",
+            "anterior": "62522",
             "atual": "62550"
           },
           "id_registro_classe": {
-            "anterior": "9804",
+            "anterior": "9816",
             "atual": "9801"
           }
         }
@@ -3517,11 +3520,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "73781",
+            "anterior": "73765",
             "atual": "73793"
           },
           "id_registro_classe": {
-            "anterior": "14971",
+            "anterior": "15000",
             "atual": "14967"
           }
         }
@@ -3551,11 +3554,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "77694",
+            "anterior": "77678",
             "atual": "77706"
           },
           "id_registro_classe": {
-            "anterior": "17026",
+            "anterior": "17057",
             "atual": "17022"
           }
         }
@@ -3582,11 +3585,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "82430",
+            "anterior": "82414",
             "atual": "82442"
           },
           "id_registro_classe": {
-            "anterior": "20116",
+            "anterior": "20159",
             "atual": "20112"
           }
         }
@@ -3613,11 +3616,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "84389",
+            "anterior": "84373",
             "atual": "84401"
           },
           "id_registro_classe": {
-            "anterior": "21561",
+            "anterior": "21617",
             "atual": "21557"
           }
         }
@@ -3664,11 +3667,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "88926",
+            "anterior": "88910",
             "atual": "88939"
           },
           "id_registro_classe": {
-            "anterior": "25522",
+            "anterior": "25606",
             "atual": "25519"
           }
         }
@@ -3735,11 +3738,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "79176",
+            "anterior": "79160",
             "atual": "79188"
           },
           "id_registro_classe": {
-            "anterior": "17889",
+            "anterior": "17922",
             "atual": "17885"
           }
         }
@@ -3766,11 +3769,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "77588",
+            "anterior": "77572",
             "atual": "77600"
           },
           "id_registro_classe": {
-            "anterior": "16961",
+            "anterior": "16992",
             "atual": "16957"
           }
         }
@@ -3797,11 +3800,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "82429",
+            "anterior": "82413",
             "atual": "82441"
           },
           "id_registro_classe": {
-            "anterior": "20115",
+            "anterior": "20158",
             "atual": "20111"
           }
         }
@@ -3828,11 +3831,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "74422",
+            "anterior": "74406",
             "atual": "74434"
           },
           "id_registro_classe": {
-            "anterior": "15304",
+            "anterior": "15333",
             "atual": "15300"
           }
         }
@@ -3899,11 +3902,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "74420",
+            "anterior": "74404",
             "atual": "74432"
           },
           "id_registro_classe": {
-            "anterior": "15302",
+            "anterior": "15331",
             "atual": "15298"
           }
         }
@@ -3970,11 +3973,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "88994",
+            "anterior": "88978",
             "atual": "89007"
           },
           "id_registro_classe": {
-            "anterior": "25584",
+            "anterior": "25668",
             "atual": "25581"
           }
         }
@@ -4021,11 +4024,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "77567",
+            "anterior": "77551",
             "atual": "77579"
           },
           "id_registro_classe": {
-            "anterior": "16951",
+            "anterior": "16982",
             "atual": "16947"
           }
         }
@@ -4052,11 +4055,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "40958",
+            "anterior": "40942",
             "atual": "40970"
           },
           "id_registro_classe": {
-            "anterior": "2595",
+            "anterior": "2596",
             "atual": "2594"
           }
         }
@@ -4103,11 +4106,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "74423",
+            "anterior": "74407",
             "atual": "74435"
           },
           "id_registro_classe": {
-            "anterior": "15305",
+            "anterior": "15334",
             "atual": "15301"
           }
         }
@@ -4134,11 +4137,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "53463",
+            "anterior": "53447",
             "atual": "53475"
           },
           "id_registro_classe": {
-            "anterior": "5982",
+            "anterior": "5987",
             "atual": "5981"
           }
         }
@@ -4165,11 +4168,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "68099",
+            "anterior": "68083",
             "atual": "68111"
           },
           "id_registro_classe": {
-            "anterior": "12328",
+            "anterior": "12350",
             "atual": "12324"
           }
         }
@@ -4196,11 +4199,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "74282",
+            "anterior": "74266",
             "atual": "74294"
           },
           "id_registro_classe": {
-            "anterior": "15222",
+            "anterior": "15251",
             "atual": "15218"
           }
         }
@@ -4247,11 +4250,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "82466",
+            "anterior": "82450",
             "atual": "82478"
           },
           "id_registro_classe": {
-            "anterior": "20140",
+            "anterior": "20183",
             "atual": "20136"
           }
         }
@@ -4298,11 +4301,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "46538",
+            "anterior": "46522",
             "atual": "46550"
           },
           "id_registro_classe": {
-            "anterior": "3991",
+            "anterior": "3994",
             "atual": "3990"
           }
         }
@@ -4332,11 +4335,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "51322",
+            "anterior": "51306",
             "atual": "51334"
           },
           "id_registro_classe": {
-            "anterior": "5288",
+            "anterior": "5292",
             "atual": "5287"
           }
         }
@@ -4363,11 +4366,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "58589",
+            "anterior": "58573",
             "atual": "58601"
           },
           "id_registro_classe": {
-            "anterior": "8023",
+            "anterior": "8030",
             "atual": "8021"
           }
         }
@@ -4434,11 +4437,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "39755",
+            "anterior": "39739",
             "atual": "39767"
           },
           "id_registro_classe": {
-            "anterior": "2331",
+            "anterior": "2332",
             "atual": "2330"
           }
         }
@@ -4465,11 +4468,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "63325",
+            "anterior": "63309",
             "atual": "63337"
           },
           "id_registro_classe": {
-            "anterior": "10174",
+            "anterior": "10189",
             "atual": "10171"
           }
         }
@@ -4516,11 +4519,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "46539",
+            "anterior": "46523",
             "atual": "46551"
           },
           "id_registro_classe": {
-            "anterior": "3992",
+            "anterior": "3995",
             "atual": "3991"
           }
         }
@@ -4550,11 +4553,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "47592",
+            "anterior": "47576",
             "atual": "47604"
           },
           "id_registro_classe": {
-            "anterior": "4238",
+            "anterior": "4241",
             "atual": "4237"
           }
         }
@@ -4621,11 +4624,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "88998",
+            "anterior": "88982",
             "atual": "89011"
           },
           "id_registro_classe": {
-            "anterior": "25588",
+            "anterior": "25672",
             "atual": "25585"
           }
         }
@@ -4672,7 +4675,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "32006",
+            "anterior": "31990",
             "atual": "32018"
           },
           "id_registro_classe": {
@@ -4703,11 +4706,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "58584",
+            "anterior": "58568",
             "atual": "58596"
           },
           "id_registro_classe": {
-            "anterior": "8018",
+            "anterior": "8025",
             "atual": "8016"
           }
         }
@@ -4754,11 +4757,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "58581",
+            "anterior": "58565",
             "atual": "58593"
           },
           "id_registro_classe": {
-            "anterior": "8015",
+            "anterior": "8022",
             "atual": "8013"
           }
         }
@@ -4785,11 +4788,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "68098",
+            "anterior": "68082",
             "atual": "68110"
           },
           "id_registro_classe": {
-            "anterior": "12327",
+            "anterior": "12349",
             "atual": "12323"
           }
         }
@@ -4816,7 +4819,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "38673",
+            "anterior": "38657",
             "atual": "38685"
           },
           "id_registro_classe": {
@@ -4847,11 +4850,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "80755",
+            "anterior": "80739",
             "atual": "80767"
           },
           "id_registro_classe": {
-            "anterior": "18913",
+            "anterior": "18950",
             "atual": "18909"
           }
         }
@@ -4898,11 +4901,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "77454",
+            "anterior": "77438",
             "atual": "77466"
           },
           "id_registro_classe": {
-            "anterior": "16896",
+            "anterior": "16927",
             "atual": "16892"
           }
         }
@@ -4969,7 +4972,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "32095",
+            "anterior": "32079",
             "atual": "32107"
           },
           "id_registro_classe": {
@@ -5000,7 +5003,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "30011",
+            "anterior": "29995",
             "atual": "30023"
           },
           "id_registro_classe": {
@@ -5031,11 +5034,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "85103",
+            "anterior": "85087",
             "atual": "85115"
           },
           "id_registro_classe": {
-            "anterior": "22149",
+            "anterior": "22210",
             "atual": "22145"
           }
         }
@@ -5082,11 +5085,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "46087",
+            "anterior": "46071",
             "atual": "46099"
           },
           "id_registro_classe": {
-            "anterior": "3888",
+            "anterior": "3891",
             "atual": "3887"
           }
         }
@@ -5113,11 +5116,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "51096",
+            "anterior": "51080",
             "atual": "51108"
           },
           "id_registro_classe": {
-            "anterior": "5223",
+            "anterior": "5227",
             "atual": "5222"
           }
         }
@@ -5144,11 +5147,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "62537",
+            "anterior": "62521",
             "atual": "62549"
           },
           "id_registro_classe": {
-            "anterior": "9803",
+            "anterior": "9815",
             "atual": "9800"
           }
         }
@@ -5175,11 +5178,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "72926",
+            "anterior": "72910",
             "atual": "72938"
           },
           "id_registro_classe": {
-            "anterior": "14557",
+            "anterior": "14584",
             "atual": "14553"
           }
         }
@@ -5206,11 +5209,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "80800",
+            "anterior": "80784",
             "atual": "80812"
           },
           "id_registro_classe": {
-            "anterior": "18941",
+            "anterior": "18978",
             "atual": "18937"
           }
         }
@@ -5257,11 +5260,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "74205",
+            "anterior": "74189",
             "atual": "74217"
           },
           "id_registro_classe": {
-            "anterior": "15177",
+            "anterior": "15206",
             "atual": "15173"
           }
         }
@@ -5319,11 +5322,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "88993",
+            "anterior": "88977",
             "atual": "89006"
           },
           "id_registro_classe": {
-            "anterior": "25583",
+            "anterior": "25667",
             "atual": "25580"
           }
         }
@@ -5350,7 +5353,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "38671",
+            "anterior": "38655",
             "atual": "38683"
           },
           "id_registro_classe": {
@@ -5381,11 +5384,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "82261",
+            "anterior": "82245",
             "atual": "82273"
           },
           "id_registro_classe": {
-            "anterior": "19987",
+            "anterior": "20029",
             "atual": "19983"
           }
         }
@@ -5412,11 +5415,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "89039",
+            "anterior": "89023",
             "atual": "89052"
           },
           "id_registro_classe": {
-            "anterior": "25627",
+            "anterior": "25712",
             "atual": "25624"
           }
         }
@@ -5463,11 +5466,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "87901",
+            "anterior": "87885",
             "atual": "87913"
           },
           "id_registro_classe": {
-            "anterior": "24578",
+            "anterior": "24658",
             "atual": "24574"
           }
         }
@@ -5494,11 +5497,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "88809",
+            "anterior": "88793",
             "atual": "88822"
           },
           "id_registro_classe": {
-            "anterior": "25409",
+            "anterior": "25493",
             "atual": "25406"
           }
         }
@@ -5525,11 +5528,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "47640",
+            "anterior": "47624",
             "atual": "47652"
           },
           "id_registro_classe": {
-            "anterior": "4252",
+            "anterior": "4255",
             "atual": "4251"
           }
         }
@@ -5556,11 +5559,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "88995",
+            "anterior": "88979",
             "atual": "89008"
           },
           "id_registro_classe": {
-            "anterior": "25585",
+            "anterior": "25669",
             "atual": "25582"
           }
         }
@@ -5647,11 +5650,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "45876",
+            "anterior": "45860",
             "atual": "45888"
           },
           "id_registro_classe": {
-            "anterior": "3815",
+            "anterior": "3818",
             "atual": "3814"
           }
         }
@@ -5678,11 +5681,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "70917",
+            "anterior": "70901",
             "atual": "70929"
           },
           "id_registro_classe": {
-            "anterior": "13620",
+            "anterior": "13646",
             "atual": "13616"
           }
         }
@@ -5709,11 +5712,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "78040",
+            "anterior": "78024",
             "atual": "78052"
           },
           "id_registro_classe": {
-            "anterior": "17212",
+            "anterior": "17244",
             "atual": "17208"
           }
         }
@@ -5760,11 +5763,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "46076",
+            "anterior": "46060",
             "atual": "46088"
           },
           "id_registro_classe": {
-            "anterior": "3882",
+            "anterior": "3885",
             "atual": "3881"
           }
         }
@@ -5811,11 +5814,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "40443",
+            "anterior": "40427",
             "atual": "40455"
           },
           "id_registro_classe": {
-            "anterior": "2488",
+            "anterior": "2489",
             "atual": "2487"
           }
         }
@@ -5842,11 +5845,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "88997",
+            "anterior": "88981",
             "atual": "89010"
           },
           "id_registro_classe": {
-            "anterior": "25587",
+            "anterior": "25671",
             "atual": "25584"
           }
         }
@@ -5873,7 +5876,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "29518",
+            "anterior": "29502",
             "atual": "29530"
           },
           "id_registro_classe": {
@@ -5904,11 +5907,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "46537",
+            "anterior": "46521",
             "atual": "46549"
           },
           "id_registro_classe": {
-            "anterior": "3990",
+            "anterior": "3993",
             "atual": "3989"
           }
         }
@@ -5955,11 +5958,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "48689",
+            "anterior": "48673",
             "atual": "48701"
           },
           "id_registro_classe": {
-            "anterior": "4533",
+            "anterior": "4537",
             "atual": "4532"
           }
         }
@@ -6006,11 +6009,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "81385",
+            "anterior": "81369",
             "atual": "81397"
           },
           "id_registro_classe": {
-            "anterior": "19350",
+            "anterior": "19388",
             "atual": "19346"
           }
         }
@@ -6037,11 +6040,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "89399",
+            "anterior": "89383",
             "atual": "89412"
           },
           "id_registro_classe": {
-            "anterior": "25956",
+            "anterior": "26050",
             "atual": "25953"
           }
         }
@@ -6068,11 +6071,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "88996",
+            "anterior": "88980",
             "atual": "89009"
           },
           "id_registro_classe": {
-            "anterior": "25586",
+            "anterior": "25670",
             "atual": "25583"
           }
         }
@@ -6099,7 +6102,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "30007",
+            "anterior": "29991",
             "atual": "30019"
           },
           "id_registro_classe": {
@@ -6130,11 +6133,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "46085",
+            "anterior": "46069",
             "atual": "46097"
           },
           "id_registro_classe": {
-            "anterior": "3886",
+            "anterior": "3889",
             "atual": "3885"
           }
         }
@@ -6181,11 +6184,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "58590",
+            "anterior": "58574",
             "atual": "58602"
           },
           "id_registro_classe": {
-            "anterior": "8024",
+            "anterior": "8031",
             "atual": "8022"
           }
         }
@@ -6212,7 +6215,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "35526",
+            "anterior": "35510",
             "atual": "35538"
           },
           "id_registro_classe": {
@@ -6286,11 +6289,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "46086",
+            "anterior": "46070",
             "atual": "46098"
           },
           "id_registro_classe": {
-            "anterior": "3887",
+            "anterior": "3890",
             "atual": "3886"
           }
         }
@@ -6317,7 +6320,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "30008",
+            "anterior": "29992",
             "atual": "30020"
           },
           "id_registro_classe": {
@@ -6348,11 +6351,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "39757",
+            "anterior": "39741",
             "atual": "39769"
           },
           "id_registro_classe": {
-            "anterior": "2333",
+            "anterior": "2334",
             "atual": "2332"
           }
         }
@@ -6379,11 +6382,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "76954",
+            "anterior": "76938",
             "atual": "76966"
           },
           "id_registro_classe": {
-            "anterior": "16639",
+            "anterior": "16670",
             "atual": "16635"
           }
         }
@@ -6410,11 +6413,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "82431",
+            "anterior": "82415",
             "atual": "82443"
           },
           "id_registro_classe": {
-            "anterior": "20117",
+            "anterior": "20160",
             "atual": "20113"
           }
         }
@@ -6441,11 +6444,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "88927",
+            "anterior": "88911",
             "atual": "88940"
           },
           "id_registro_classe": {
-            "anterior": "25523",
+            "anterior": "25607",
             "atual": "25520"
           }
         }
@@ -6472,11 +6475,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "40926",
+            "anterior": "40910",
             "atual": "40938"
           },
           "id_registro_classe": {
-            "anterior": "2588",
+            "anterior": "2589",
             "atual": "2587"
           }
         }
@@ -6523,11 +6526,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "41142",
+            "anterior": "41126",
             "atual": "41154"
           },
           "id_registro_classe": {
-            "anterior": "2654",
+            "anterior": "2655",
             "atual": "2653"
           }
         }
@@ -6554,11 +6557,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "89038",
+            "anterior": "89022",
             "atual": "89051"
           },
           "id_registro_classe": {
-            "anterior": "25626",
+            "anterior": "25711",
             "atual": "25623"
           }
         }
@@ -6605,11 +6608,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "89042",
+            "anterior": "89026",
             "atual": "89055"
           },
           "id_registro_classe": {
-            "anterior": "25630",
+            "anterior": "25715",
             "atual": "25627"
           }
         }
@@ -6636,11 +6639,11 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "46530",
+            "anterior": "46514",
             "atual": "46542"
           },
           "id_registro_classe": {
-            "anterior": "3984",
+            "anterior": "3987",
             "atual": "3983"
           }
         }
@@ -6687,7 +6690,7 @@
       "reconciliacao_cadastral": {
         "identidade_proposta": {
           "id_registro_fundo": {
-            "anterior": "35525",
+            "anterior": "35509",
             "atual": "35537"
           },
           "id_registro_classe": {
@@ -6713,7 +6716,7 @@
       }
     }
   ],
-  "ponteiro_ativo": "run-53236042654-1",
+  "ponteiro_ativo": "run-53243252473-1",
   "gate": {
     "liberar": false
   },
