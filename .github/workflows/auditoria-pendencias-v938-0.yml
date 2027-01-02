@@ -1,0 +1,28 @@
+name: V938.0 - Auditoria isolada 25 series
+on:
+  push:
+    branches: [auditoria-v938-0-25-series-20270102]
+    paths:
+      - 'laboratorio-integracao/auditoria-pendencias-v938-0.py'
+      - '.github/workflows/auditoria-pendencias-v938-0.yml'
+permissions:
+  contents: read
+jobs:
+  auditoria:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Recoletar e classificar sem publicar
+        run: python laboratorio-integracao/auditoria-pendencias-v938-0.py
+      - uses: actions/upload-artifact@v6
+        with:
+          name: auditoria-v938-0
+          path: auditoria-v938-0/relatorio.json
+          if-no-files-found: error
