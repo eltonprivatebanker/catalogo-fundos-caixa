@@ -17,6 +17,7 @@ REV=runpy.run_path(str(LAB/"politica-revisao-v937-6.py"))
 ING=runpy.run_path(str(LAB/"politica-ingresso-v937-8.py"))
 ARX=runpy.run_path(str(LAB/"politica-ingresso-v937-9.py"))
 GIANT=runpy.run_path(str(LAB/"politica-giant-v938-2.py"))
+V939=runpy.run_path(str(LAB/"politica-lote-a-v939.py"))
 def need(x,msg):
     if not x:raise ValueError(msg)
 def read(p):return json.loads(p.read_bytes())
@@ -103,6 +104,7 @@ allowed.update(P4["ROWS"]);need(len(allowed)==179,"Lote V937.3 divergente")
 need(ING["S"] not in allowed,"Ingresso nominal duplicado");allowed.add(ING["S"])
 need(ARX["S"] not in allowed,"Ingresso ARX duplicado");allowed.add(ARX["S"])
 need(GIANT["S"] not in allowed,"GIANT duplicado");allowed.add(GIANT["S"])
+need(not allowed.intersection(V939["APPROVED"]),"Lote V939 duplicado");allowed.update(V939["APPROVED"])
 def validate_transition(prior,candidate,report):
     old=get(prior);payload=get(candidate)
     oi=M["index"](old["registros"],"siico");ni=M["index"](payload["registros"],"siico")
@@ -118,6 +120,12 @@ def validate_transition(prior,candidate,report):
     for s in changed:
         a,z=oi[s],ni[s];x,y=a["registro_fonte"],z["registro_fonte"]
         row=evidence_rows[s]
+        if s in V939["APPROVED"]:
+            e=report.get("evidencias_v939",{}).get(s)
+            need(e and row.get("verificacao_serie")=={"executada":True,"aprovada":True,"resultado":"ok"} and row["referencia"]==row["candidata"]==z["data_referencia_financeira"],"Serie V939 nao validada")
+            C=runpy.run_path(str(LAB/"ciclo-seletivo-v933-5.py"))
+            need(V939["verify_transition"](a,z,row.get("autorizacao_v939"),e,old,payload,C),"V939 invalido")
+            continue
         if s==GIANT["S"]:
             e=report.get("evidencias_v938_2") or {}
             need(row.get("verificacao_serie")=={"executada":True,"aprovada":True,"resultado":"ok"} and row["referencia"]==row["candidata"]==z["data_referencia_financeira"],"Serie GIANT nao validada")
@@ -185,3 +193,4 @@ if not (PUB/"reserva.json").exists():write(PUB/"reserva.json",prior)
 else:get(read(PUB/"reserva.json"))
 write(PUB/"atual.json",candidate)
 print("V934.1 candidatos",len(changed),"datas",candidate["resumo"]["datas_financeiras"])
+

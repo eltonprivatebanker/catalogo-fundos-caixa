@@ -1,0 +1,536 @@
+{
+  "5911": {
+    "cnpj": "17433039000103",
+    "nome": "CAIXA EXPERT BTG PACTUAL X 10 FIC FF MM LP - RESP LTDA",
+    "legal": "CAIXA EXPERT BTG PACTUAL X 10 FIC DE CLASSE DE FIF MULTIMERCADO LONGO PRAZO - RESP LIMITADA",
+    "sha256_anterior": "7c40c2e2128621d58399d0eeb26f0dd2872b652d1e82041b85432d6156ccd075",
+    "prior": "7.095808000000",
+    "ancoras": [
+      {
+        "data": "2026-11-17",
+        "asset": "7.078589",
+        "cvm": "7.079462000000",
+        "status": "divergente"
+      },
+      {
+        "data": "2026-11-16",
+        "asset": "7.078882",
+        "cvm": "7.078882000000",
+        "status": "exata"
+      },
+      {
+        "data": "2026-10-30",
+        "asset": "7.052065",
+        "cvm": "7.052065000000",
+        "status": "exata"
+      },
+      {
+        "data": "2025-12-31",
+        "asset": "6.43131",
+        "cvm": "6.431310000000",
+        "status": "exata"
+      },
+      {
+        "data": "2025-11-18",
+        "asset": "6.363738",
+        "cvm": "6.363738000000",
+        "status": "exata"
+      }
+    ],
+    "inicio_cadastro": "2025-05-22"
+  },
+  "7940": {
+    "cnpj": "59861817000105",
+    "nome": "CAIXA EXPERT ABSOLUTE CRETA FIC FIF RF CRED PRIV LP - RESP LTDA",
+    "legal": "CAIXA EXPERT ABSOLUTE CRETA FIC DE CLASSE DE FIF RENDA FIXA CRÉDITO PRIVADO LP - RESP LIMITADA",
+    "sha256_anterior": "bc359eeae05a9193c163eb1a9ebca105e9622735a1b41ef259bf3a0b2f015bdc",
+    "prior": "1.244428000000",
+    "ancoras": [
+      {
+        "data": "2026-11-17",
+        "asset": "1.234948",
+        "cvm": "1.235361000000",
+        "status": "divergente"
+      },
+      {
+        "data": "2026-11-16",
+        "asset": "1.234966",
+        "cvm": "1.234966000000",
+        "status": "exata"
+      },
+      {
+        "data": "2026-10-30",
+        "asset": "1.233378",
+        "cvm": "1.233378000000",
+        "status": "exata"
+      },
+      {
+        "data": "2025-12-31",
+        "asset": "1.110443",
+        "cvm": "1.110443000000",
+        "status": "exata"
+      },
+      {
+        "data": "2025-11-18",
+        "asset": "1.093522",
+        "cvm": "1.093522000000",
+        "status": "exata"
+      }
+    ],
+    "inicio_cadastro": "2025-03-12"
+  },
+  "6475": {
+    "cnpj": "34660453000166",
+    "nome": "CAIXA EXPERT SPX NIMITZ FIC FIF MM - RESP LTDA",
+    "legal": "CAIXA EXPERT SPX NIMITZ FIC DE CLASSE DE FIF MULTIMERCADO - RESPONSABILIDADE LIMITADA",
+    "sha256_anterior": "23fa0b04f390bede280b9750054f3b52369a02d84d027db8989deb48ed6630f8",
+    "prior": "1.927485000000",
+    "ancoras": [
+      {
+        "data": "2026-11-17",
+        "asset": "1.916076",
+        "cvm": "1.916428000000",
+        "status": "divergente"
+      },
+      {
+        "data": "2026-11-16",
+        "asset": "1.916115",
+        "cvm": "1.916115000000",
+        "status": "exata"
+      },
+      {
+        "data": "2026-10-30",
+        "asset": "1.890108",
+        "cvm": "1.890108000000",
+        "status": "exata"
+      },
+      {
+        "data": "2025-12-31",
+        "asset": "1.766526",
+        "cvm": "1.766526000000",
+        "status": "exata"
+      },
+      {
+        "data": "2025-11-18",
+        "asset": "1.742421",
+        "cvm": "1.742421000000",
+        "status": "exata"
+      }
+    ],
+    "inicio_cadastro": "2025-05-22"
+  },
+  "7987": {
+    "cnpj": "63455348000193",
+    "nome": "CAIXA EXPERT VOX DESENV SUSTENTAVEL IS RF CRED PRIV LP - RESP LTDA",
+    "legal": "CAIXA EXPERT VOX DESENVOLVIMENTO SUSTENTÁVEL IS FIC DE CLASSE DE FIF RF CRÉD PRIV LP - RESP LIMITADA",
+    "sha256_anterior": "23b28f123c52b286ed9d49f35b599ad75f35ab2bf78496ee0219d4dc6ace1706",
+    "prior": "1.107093000000",
+    "ancoras": [
+      {
+        "data": "2026-11-17",
+        "asset": "1.098945",
+        "cvm": "1.099492000000",
+        "status": "divergente"
+      },
+      {
+        "data": "2026-11-16",
+        "asset": "1.098959",
+        "cvm": "1.098959000000",
+        "status": "exata"
+      },
+      {
+        "data": "2026-10-30",
+        "asset": "1.093403",
+        "cvm": "1.093403000000",
+        "status": "exata"
+      },
+      {
+        "data": "2025-12-31",
+        "asset": "0.980545",
+        "cvm": "0.980545000000",
+        "status": "exata"
+      },
+      {
+        "data": "2025-11-18",
+        "asset": "1.00109",
+        "cvm": "1.001090000000",
+        "status": "exata"
+      }
+    ],
+    "inicio_cadastro": "2025-10-31"
+  },
+  "7874": {
+    "cnpj": "51408514000111",
+    "nome": "CAIXA FIC FOF SMART MACRO MM LP RESP LTDA",
+    "legal": "CAIXA FOF SMART MACRO FIC DE CLASSE DE FIF MULTIMERCADO LONGO PRAZO - RESPONSABILIDADE LIMITADA",
+    "sha256_anterior": "303d2a0e11f4808cdde3ae7b6dd6d3162b3b616c26cd71b72dc635efa4b47856",
+    "prior": "1.339225000000",
+    "ancoras": [
+      {
+        "data": "2026-11-17",
+        "asset": "1.335027",
+        "cvm": "1.334330000000",
+        "status": "divergente"
+      },
+      {
+        "data": "2026-11-16",
+        "asset": "1.335086",
+        "cvm": "1.335086000000",
+        "status": "exata"
+      },
+      {
+        "data": "2026-10-30",
+        "asset": "1.323785",
+        "cvm": "1.323785000000",
+        "status": "exata"
+      },
+      {
+        "data": "2025-12-31",
+        "asset": "1.262147",
+        "cvm": "1.262147000000",
+        "status": "exata"
+      },
+      {
+        "data": "2025-11-18",
+        "asset": "1.237199",
+        "cvm": "1.237199000000",
+        "status": "exata"
+      }
+    ],
+    "inicio_cadastro": "2025-03-17"
+  },
+  "5954": {
+    "cnpj": "18007710000109",
+    "nome": "CAIXA FIC FOF SMART MULTIESTRATEGIA MM RESP LTDA",
+    "legal": "CAIXA FOF SMART MULTIESTRATÉGIA FIC DE CLASSE DE FIF MULTIMERCADO - RESPONSABILIDADE LIMITADA",
+    "sha256_anterior": "08dc38ed735e24abae329e2dc237000491055d88c7749a5da084944750a8c27e",
+    "prior": "2.942683000000",
+    "ancoras": [
+      {
+        "data": "2026-11-17",
+        "asset": "2.933201",
+        "cvm": "2.932439000000",
+        "status": "divergente"
+      },
+      {
+        "data": "2026-11-16",
+        "asset": "2.93333",
+        "cvm": "2.933330000000",
+        "status": "exata"
+      },
+      {
+        "data": "2026-10-30",
+        "asset": "2.907894",
+        "cvm": "2.907894000000",
+        "status": "exata"
+      },
+      {
+        "data": "2025-12-31",
+        "asset": "2.793055",
+        "cvm": "2.793055000000",
+        "status": "exata"
+      },
+      {
+        "data": "2025-11-18",
+        "asset": "2.743233",
+        "cvm": "2.743233000000",
+        "status": "exata"
+      }
+    ],
+    "inicio_cadastro": "2025-03-17"
+  },
+  "6518": {
+    "cnpj": "39528038000177",
+    "nome": "CAIXA FIC FIF MULTIGESTOR GLOBAL EQUITIES IE MM RESP LTDA",
+    "legal": "CAIXA MULTIGESTOR GLOBAL EQUITIES INVESTIMENTO NO EXTERIOR FIC DE CLASSE DE FIF MULT - RESP LIMITADA",
+    "sha256_anterior": "eeac1c7097c14aa5c0e4ed5e89f3a4827abc7ac166efeb35844f942810c2f85d",
+    "prior": "1342.582808000000",
+    "ancoras": [
+      {
+        "data": "2026-11-17",
+        "asset": "1364.771703",
+        "cvm": "1365.068335000000",
+        "status": "divergente"
+      },
+      {
+        "data": "2026-11-16",
+        "asset": "1369.701134",
+        "cvm": "1385.003893000000",
+        "status": "divergente"
+      },
+      {
+        "data": "2026-10-30",
+        "asset": "1315.896986",
+        "cvm": "1315.896986000000",
+        "status": "exata"
+      },
+      {
+        "data": "2025-12-31",
+        "asset": "1254.787618",
+        "cvm": "1254.787618000000",
+        "status": "exata"
+      },
+      {
+        "data": "2025-11-18",
+        "asset": "1190.860138",
+        "cvm": "1190.860138000000",
+        "status": "exata"
+      }
+    ],
+    "inicio_cadastro": "2025-04-07"
+  },
+  "7875": {
+    "cnpj": "51659921000100",
+    "nome": "CAIXA EXPERT PIMCO INCOME IE FIC FIF MM LP - RESP LTDA",
+    "legal": "CAIXA EXPERT PIMCO INCOME IE FIC DE CLASSE DE FIF MULTIMERCADO LONGO PRAZO - RESP LIMITADA",
+    "sha256_anterior": "d74df82ce3e467e9d737eaa2b1ec88696d5d5071a0b1cc4bcb2868e83e9f1c25",
+    "prior": "1.451446000000",
+    "ancoras": [
+      {
+        "data": "2026-11-17",
+        "asset": "1.435909",
+        "cvm": "1.437301000000",
+        "status": "divergente"
+      },
+      {
+        "data": "2026-11-16",
+        "asset": "1.435964",
+        "cvm": "1.435964000000",
+        "status": "exata"
+      },
+      {
+        "data": "2026-10-30",
+        "asset": "1.448098",
+        "cvm": "1.448098000000",
+        "status": "exata"
+      },
+      {
+        "data": "2025-12-31",
+        "asset": "1.37769",
+        "cvm": "1.377690000000",
+        "status": "exata"
+      },
+      {
+        "data": "2025-11-18",
+        "asset": "1.346843",
+        "cvm": "1.346843000000",
+        "status": "exata"
+      }
+    ],
+    "inicio_cadastro": "2025-05-22",
+    "anbima": {
+      "url": "https://data.anbima.com.br/fundos/C0000717851/indicadores",
+      "cnpj": "51659921000100",
+      "consulta": "2027-01-02",
+      "periodo": [
+        "2026-11-16",
+        "2026-11-17"
+      ],
+      "retorno_pct": "0.09",
+      "retorno_12m_pct": "6.37",
+      "data_retorno_12m": "2026-12-30",
+      "observacao": "Corroboracao arredondada informada pelos responsaveis, nao verificada pela ANBIMA; nao prova causa da divergencia."
+    }
+  },
+  "7999": {
+    "cnpj": "65789297000161",
+    "nome": "CAIXA EXPERT VINLAND DEB INCENT FIC FIF RF CRED PRIV - RESP LTDA",
+    "legal": "CAIXA EXPERT VINLAND DEBÊNTURE INCENTIVADO FIC DE CLASSE DE FIF - INC EM INFRA RF CRÉD PRIV - RL",
+    "sha256_anterior": "185cb42e22729973997ed7e425737a2985da84c077556d25b59875a5dc1478ea",
+    "prior": "0.999386160000",
+    "ancoras": [
+      {
+        "data": "2026-11-17",
+        "asset": "1.01110959",
+        "cvm": "1.010239130000",
+        "status": "divergente"
+      },
+      {
+        "data": "2026-11-16",
+        "asset": "1.01113459",
+        "cvm": "1.011134590000",
+        "status": "exata"
+      },
+      {
+        "data": "2026-10-30",
+        "asset": "1.02704188",
+        "cvm": "1.027041880000",
+        "status": "exata"
+      }
+    ],
+    "inicio_cadastro": "2026-03-19"
+  },
+  "7931": {
+    "cnpj": "58113332000162",
+    "nome": "CAIXA FIF FIC EXPERT SULAMERICA RF CRED PRI LP - RESP LTDA",
+    "legal": "CAIXA EXPERT SULAMÉRICA CRÉDITO ATIVO FIC DE CLASSE DE FIF RF CRÉDITO PRIVADO LP - RESP LIMITADA",
+    "sha256_anterior": "929216a655c3d1954910afb5f383b9021076f583503fafe7d9b22c9330f00b2a",
+    "prior": "1.320047000000",
+    "ancoras": [
+      {
+        "data": "2026-11-17",
+        "asset": "1.309917",
+        "cvm": "1.310570000000",
+        "status": "divergente"
+      },
+      {
+        "data": "2026-11-16",
+        "asset": "1.309935",
+        "cvm": "1.309935000000",
+        "status": "exata"
+      },
+      {
+        "data": "2026-10-30",
+        "asset": "1.305495",
+        "cvm": "1.305495000000",
+        "status": "exata"
+      },
+      {
+        "data": "2025-12-31",
+        "asset": "1.171207",
+        "cvm": "1.171207000000",
+        "status": "exata"
+      },
+      {
+        "data": "2025-11-18",
+        "asset": "1.152775",
+        "cvm": "1.152775000000",
+        "status": "exata"
+      }
+    ],
+    "inicio_cadastro": "2024-11-14"
+  },
+  "6479": {
+    "cnpj": "35536472000148",
+    "nome": "CAIXA FIC FIF FUNCIONARIOS ESTRATEGIA LIVRE MM LP RESP LTDA",
+    "legal": "CAIXA FUNCIONÁRIOS ESTRATÉGIA LIVRE FIC DE CLASSE DE FIF MULTIMERCADO LONGO PRAZO - RESP LIMITADA",
+    "sha256_anterior": "587f22fec062a6dde4996d66d4591ffb2b8c6435c4334ec462b1440984a4eea1",
+    "prior": "1735.560070000000",
+    "ancoras": [
+      {
+        "data": "2026-11-17",
+        "asset": "1716.348972",
+        "cvm": "1716.134938000000",
+        "status": "divergente"
+      },
+      {
+        "data": "2026-11-16",
+        "asset": "1716.398628",
+        "cvm": "1716.398628000000",
+        "status": "exata"
+      },
+      {
+        "data": "2026-10-30",
+        "asset": "1716.230426",
+        "cvm": "1716.230426000000",
+        "status": "exata"
+      },
+      {
+        "data": "2025-12-31",
+        "asset": "1581.484756",
+        "cvm": "1581.484756000000",
+        "status": "exata"
+      },
+      {
+        "data": "2025-11-18",
+        "asset": "1555.479265",
+        "cvm": "1555.479265000000",
+        "status": "exata"
+      }
+    ],
+    "inicio_cadastro": "2025-02-14"
+  },
+  "7880": {
+    "cnpj": "51943346000164",
+    "nome": "CAIXA FIC FIF FOF SMART CRED PRIV MM LP RESP LTDA",
+    "legal": "CAIXA FOF SMART FIC DE CLASSE DE FIF CRÉDITO PRIVADO MULTIMERCADO LONGO PRAZO - RESP LIMITADA",
+    "sha256_anterior": "95f6665e1a7a60fc454ba84aa05ed945a79adc3ef13e374352d66693f6afbc04",
+    "prior": "1.502621000000",
+    "ancoras": [
+      {
+        "data": "2026-11-17",
+        "asset": "1.490937",
+        "cvm": "1.491489000000",
+        "status": "divergente"
+      },
+      {
+        "data": "2026-11-16",
+        "asset": "1.49094",
+        "cvm": "1.490940000000",
+        "status": "exata"
+      },
+      {
+        "data": "2026-10-30",
+        "asset": "1.487111",
+        "cvm": "1.487111000000",
+        "status": "exata"
+      },
+      {
+        "data": "2025-12-31",
+        "asset": "1.33885",
+        "cvm": "1.338850000000",
+        "status": "exata"
+      },
+      {
+        "data": "2025-11-18",
+        "asset": "1.318391",
+        "cvm": "1.318391000000",
+        "status": "exata"
+      }
+    ],
+    "inicio_cadastro": "2025-03-17"
+  },
+  "7978": {
+    "cnpj": "62890286000185",
+    "nome": "CAIXA EXPERT RB ASSET CDI DEB INC FIC FIF RF CRED PRIV - RESP LTDA",
+    "legal": "CAIXA EXPERT RB ASSET CDI DEBÊNTURES INCENTIVADAS FIC DE CLASSE DE FIF-INC EM INFRA RF CRÉD PRIV-RL",
+    "sha256_anterior": "0e13a5f2c932632b48975c27e29854098b1a3cfd3344f4beca49753f2f4bc41c",
+    "prior": "1.072607140000",
+    "ancoras": [
+      {
+        "data": "2026-11-17",
+        "asset": "1.07636424",
+        "cvm": "1.074736650000",
+        "status": "divergente"
+      },
+      {
+        "data": "2026-11-16",
+        "asset": "1.07637875",
+        "cvm": "1.076378750000",
+        "status": "exata"
+      },
+      {
+        "data": "2026-10-30",
+        "asset": "1.09775841",
+        "cvm": "1.097758410000",
+        "status": "exata"
+      },
+      {
+        "data": "2025-12-31",
+        "asset": "1.03331226",
+        "cvm": "1.033312260000",
+        "status": "exata"
+      },
+      {
+        "data": "2025-11-18",
+        "asset": "1.01795072",
+        "cvm": "1.017950720000",
+        "status": "exata"
+      }
+    ],
+    "inicio_cadastro": "2025-09-25",
+    "anbima": {
+      "url": "https://data.anbima.com.br/fundos/C0001297767/indicadores",
+      "cnpj": "62890286000185",
+      "consulta": "2027-01-02",
+      "periodo": [
+        "2026-11-16",
+        "2026-11-17"
+      ],
+      "retorno_pct": "-0.15",
+      "retorno_12m_pct": "3.62",
+      "data_retorno_12m": "2026-12-30",
+      "observacao": "Corroboracao arredondada informada pelos responsaveis, nao verificada pela ANBIMA; nao prova causa da divergencia."
+    }
+  }
+}

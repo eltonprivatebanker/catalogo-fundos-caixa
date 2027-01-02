@@ -1,0 +1,28 @@
+name: V939 - Reconciliacao em lote isolada
+on:
+  push:
+    branches: [integracao-v939-lote-a-20270102]
+    paths:
+      - 'laboratorio-integracao/**'
+      - '.github/workflows/teste-lote-a-v939.yml'
+permissions:
+  contents: read
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m py_compile laboratorio-integracao/politica-lote-a-v939.py laboratorio-integracao/ciclo-seletivo-v933-5.py laboratorio-integracao/preparar-publicacao-v934-1.py
+          python laboratorio-integracao/politica-lote-a-v939.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prova-v939
+          path: prova-v939.json
